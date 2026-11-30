@@ -1,57 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class by5 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class by5 extends ra9 {
+    public final /* synthetic */ fy5 f3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public by5(fy5 fy5Var, Context context) {
+        super(context, null);
+        this.f3 = fy5Var;
     }
 
-    public static boolean a(Object obj, Object obj2) {
-        int i;
-        if (obj == null) {
-            return obj2 == null;
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.f3.t1) {
+            return;
         }
-        if (obj2 != null) {
-            try {
-                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
-                    JSONObject jSONObject = (JSONObject) obj;
-                    JSONObject jSONObject2 = (JSONObject) obj2;
-                    if (jSONObject.length() == jSONObject2.length()) {
-                        Iterator<String> keys = jSONObject.keys();
-                        while (keys.hasNext()) {
-                            String next = keys.next();
-                            if (jSONObject2.has(next)) {
-                                vye.h(next);
-                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
-                                }
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
-                        return obj.equals(obj2);
-                    }
-                    JSONArray jSONArray = (JSONArray) obj;
-                    JSONArray jSONArray2 = (JSONArray) obj2;
-                    if (jSONArray.length() == jSONArray2.length()) {
-                        for (0; i < jSONArray.length(); i + 1) {
-                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
-                        }
-                        return true;
-                    }
-                }
-            } catch (JSONException unused) {
-            }
-        }
-        return false;
+        super.requestLayout();
     }
 }

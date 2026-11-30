@@ -1,159 +1,67 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.util.Pair;
-import android.view.View;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sn7 implements Comparator {
-    public final /* synthetic */ byte a;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class sn7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ sn7[] b;
 
-    public /* synthetic */ sn7(byte b) {
-        this.a = b;
+    /* JADX INFO: Fake field, exist only in values array */
+    sn7 EF0;
+
+    static {
+        sn7 sn7Var = new sn7("MOBILE", 0);
+        sn7 sn7Var2 = new sn7("WIFI", 1);
+        sn7 sn7Var3 = new sn7("MOBILE_MMS", 2);
+        sn7 sn7Var4 = new sn7("MOBILE_SUPL", 3);
+        sn7 sn7Var5 = new sn7("MOBILE_DUN", 4);
+        sn7 sn7Var6 = new sn7("MOBILE_HIPRI", 5);
+        sn7 sn7Var7 = new sn7("WIMAX", 6);
+        sn7 sn7Var8 = new sn7("BLUETOOTH", 7);
+        sn7 sn7Var9 = new sn7("DUMMY", 8);
+        sn7 sn7Var10 = new sn7("ETHERNET", 9);
+        sn7 sn7Var11 = new sn7("MOBILE_FOTA", 10);
+        sn7 sn7Var12 = new sn7("MOBILE_IMS", 11);
+        sn7 sn7Var13 = new sn7("MOBILE_CBS", 12);
+        sn7 sn7Var14 = new sn7("WIFI_P2P", 13);
+        sn7 sn7Var15 = new sn7("MOBILE_IA", 14);
+        sn7 sn7Var16 = new sn7("MOBILE_EMERGENCY", 15);
+        sn7 sn7Var17 = new sn7("PROXY", 16);
+        sn7 sn7Var18 = new sn7("VPN", 17);
+        sn7 sn7Var19 = new sn7("NONE", 18);
+        b = new sn7[]{sn7Var, sn7Var2, sn7Var3, sn7Var4, sn7Var5, sn7Var6, sn7Var7, sn7Var8, sn7Var9, sn7Var10, sn7Var11, sn7Var12, sn7Var13, sn7Var14, sn7Var15, sn7Var16, sn7Var17, sn7Var18, sn7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, sn7Var);
+        sparseArray.put(1, sn7Var2);
+        sparseArray.put(2, sn7Var3);
+        sparseArray.put(3, sn7Var4);
+        sparseArray.put(4, sn7Var5);
+        sparseArray.put(5, sn7Var6);
+        sparseArray.put(6, sn7Var7);
+        sparseArray.put(7, sn7Var8);
+        sparseArray.put(8, sn7Var9);
+        sparseArray.put(9, sn7Var10);
+        sparseArray.put(10, sn7Var11);
+        sparseArray.put(11, sn7Var12);
+        sparseArray.put(12, sn7Var13);
+        sparseArray.put(13, sn7Var14);
+        sparseArray.put(14, sn7Var15);
+        sparseArray.put(15, sn7Var16);
+        sparseArray.put(16, sn7Var17);
+        sparseArray.put(17, sn7Var18);
+        sparseArray.put(-1, sn7Var19);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
-            case 1:
-                long j = pdc.h(((Integer) obj).intValue()).Z;
-                long j2 = pdc.h(((Integer) obj2).intValue()).Z;
-                if (j > j2) {
-                    return 1;
-                }
-                return j < j2 ? -1 : 0;
-            case 2:
-                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
-            case 3:
-                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
-            case 4:
-                int g1 = z28.g1((String) obj);
-                int g12 = z28.g1((String) obj2);
-                if (g1 < g12) {
-                    return -1;
-                }
-                return g1 > g12 ? 1 : 0;
-            case 5:
-                int g13 = z28.g1((String) obj);
-                int g14 = z28.g1((String) obj2);
-                if (g13 < g14) {
-                    return -1;
-                }
-                return g13 > g14 ? 1 : 0;
-            case 6:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                return ((y57) obj).e1() - ((y57) obj2).e1();
-            case 7:
-                float f = ((tk8) obj).a;
-                float f2 = ((tk8) obj2).a;
-                if (f > f2) {
-                    return -1;
-                }
-                return f < f2 ? 1 : 0;
-            case 8:
-                return (int) ((((ho8) obj).a * 100.0f) - (((ho8) obj2).a * 100.0f));
-            case 9:
-                return (int) (((View) obj).getY() - ((View) obj2).getY());
-            case 10:
-                int i = obj instanceof ku8 ? ((ku8) obj).g : obj instanceof pd7 ? ((pd7) obj).d : 0;
-                int i2 = obj2 instanceof ku8 ? ((ku8) obj2).g : obj2 instanceof pd7 ? ((pd7) obj2).d : 0;
-                if (i < i2) {
-                    return -1;
-                }
-                return i > i2 ? 1 : 0;
-            case 11:
-                int i3 = ProfileStoriesView.t0;
-                return (int) (((ox8) obj2).i - ((ox8) obj).i);
-            case 12:
-                return Long.compare(((jha) obj).b, ((jha) obj2).b);
-            case 13:
-                return ((i39) obj).c - ((i39) obj2).c;
-            case 14:
-                return (int) (f79.j((TLObject) obj) - f79.j((TLObject) obj2));
-            case 15:
-                return Float.compare(((h99) obj).a, ((h99) obj2).a);
-            case 16:
-                return ((im9) obj).d - ((im9) obj2).d;
-            case 17:
-                return ((vv9) obj2).c() - ((vv9) obj).c();
-            case 18:
-                return ((vv9) obj).k - ((vv9) obj2).k;
-            case 19:
-                return ((vv9) obj2).c() - ((vv9) obj).c();
-            case 20:
-                int i4 = ((ay9) obj).b;
-                int i5 = ((ay9) obj2).b;
-                if (i4 < i5) {
-                    return 1;
-                }
-                return i4 > i5 ? -1 : 0;
-            case 21:
-                return gl.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
-            case 22:
-                int i6 = ((g0a) obj).b.out_seq_no;
-                int i7 = ((g0a) obj2).b.out_seq_no;
-                if (i6 > i7) {
-                    return 1;
-                }
-                return i6 < i7 ? -1 : 0;
-            case 23:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
-            case 24:
-                Pair pair3 = (Pair) obj;
-                Pair pair4 = (Pair) obj2;
-                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair4.first).floatValue() > ((Float) pair3.first).floatValue() ? -1 : 0;
-            case 25:
-                return ((h80) ((mz2) obj)).a.compareTo(((h80) ((mz2) obj2)).a);
-            case 26:
-                long j3 = pdc.h(((Integer) obj).intValue()).Z;
-                long j4 = pdc.h(((Integer) obj2).intValue()).Z;
-                if (j3 > j4) {
-                    return 1;
-                }
-                return j3 < j4 ? -1 : 0;
-            case 27:
-                int i8 = ((mga) obj).c;
-                int i9 = ((mga) obj2).c;
-                if (i8 < i9) {
-                    return 1;
-                }
-                return i8 > i9 ? -1 : 0;
-            case 28:
-                jha jhaVar = (jha) obj;
-                jha jhaVar2 = (jha) obj2;
-                jha jhaVar3 = kha.x1;
-                long j5 = jhaVar3 == jhaVar ? -200000L : 0L;
-                if (!jhaVar.d) {
-                    j5 += 100000;
-                }
-                long j6 = jhaVar3 == jhaVar2 ? -200000L : 0L;
-                if (!jhaVar2.d) {
-                    j6 += 100000;
-                }
-                return Long.compare(jhaVar.b + j5, jhaVar2.b + j6);
-            default:
-                return ((ska) obj2).c - ((ska) obj).c;
-        }
+    public static sn7 valueOf(String str) {
+        return (sn7) Enum.valueOf(sn7.class, str);
     }
 
-    public /* synthetic */ sn7(Object obj, byte b) {
-        this.a = b;
+    public static sn7[] values() {
+        return (sn7[]) b.clone();
     }
 }

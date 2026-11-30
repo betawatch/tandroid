@@ -1,19 +1,102 @@
 // default package
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ss5 extends r6d implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public abstract class ss5 {
+    public static Context a;
+    public static Boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ss5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
+    }
+
+    public static boolean b(Context context) {
+        Display.HdrCapabilities hdrCapabilities;
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
+        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
+            return false;
+        }
+        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
+            if (i == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static PackageInfo c() {
+        return WebView.getCurrentWebViewPackage();
+    }
+
+    public static float d(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHorizontalScrollFactor();
+    }
+
+    public static float e(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledVerticalScrollFactor();
+    }
+
+    public static synchronized boolean f(Context context) {
+        Boolean bool;
+        Boolean bool2;
+        synchronized (ss5.class) {
+            Context applicationContext = context.getApplicationContext();
+            Context context2 = a;
+            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
+                return bool2.booleanValue();
+            }
+            b = null;
+            if (m0f.a()) {
+                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
+                b = bool;
+            } else {
+                try {
+                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
+                    bool = Boolean.TRUE;
+                    b = bool;
+                } catch (ClassNotFoundException unused) {
+                    bool = Boolean.FALSE;
+                    b = bool;
+                }
+            }
+            a = applicationContext;
+            return bool.booleanValue();
+        }
+    }
+
+    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    }
+
+    public static void h(Notification.Builder builder) {
+        builder.setBadgeIconType(0);
+    }
+
+    public static void i(Notification.Builder builder, int i) {
+        builder.setGroupAlertBehavior(i);
+    }
+
+    public static void j(Notification.Builder builder) {
+        builder.setSettingsText(null);
+    }
+
+    public static void k(Notification.Builder builder, String str) {
+        builder.setShortcutId(str);
+    }
+
+    public static void l(Notification.Builder builder, long j) {
+        builder.setTimeoutAfter(j);
     }
 }

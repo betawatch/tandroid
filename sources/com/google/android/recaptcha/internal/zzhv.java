@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzhv extends oib implements ft4 {
+final class zzhv extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzib zzb;
     final /* synthetic */ zzxn zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhv(zzib zzibVar, zzxn zzxnVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzhv(zzib zzibVar, zzxn zzxnVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzibVar;
         this.zzc = zzxnVar;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, kx2Var);
         zzhvVar.zzd = obj;
         return zzhvVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhv) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzhv) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0045, code lost:
@@ -46,10 +46,10 @@ final class zzhv extends oib implements ft4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
             if (i == 0) {
-                k0f.b(obj);
+                e2f.b(obj);
                 zzhkVar = (zzhk) this.zzd;
                 zzib zzibVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -60,11 +60,11 @@ final class zzhv extends oib implements ft4 {
                 obj = new zzhg(new zzhw(zzibVar, zzN, zzM, null));
             } else {
                 if (i != 1) {
-                    k0f.b(obj);
-                    return cgb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
+                    e2f.b(obj);
+                    return jhb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
                 }
                 zzhkVar = (zzhk) this.zzd;
-                k0f.b(obj);
+                e2f.b(obj);
             }
             this.zzd = null;
             this.zza = 2;

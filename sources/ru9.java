@@ -1,13 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class ru9 {
-    public static final ht4 a;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-    static {
-        qu9 qu9Var = qu9.a;
-        iac.a(3, qu9Var);
-        a = qu9Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ru9 extends jl0 {
+    public final RectF j0;
+
+    public ru9(su9 su9Var) {
+        super(su9Var, su9Var, su9Var);
+        this.j0 = new RectF();
+    }
+
+    @Override // jl0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
+        }
+        RectF rectF = this.j0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        t29.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

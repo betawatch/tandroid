@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ka0 extends jp9 {
+public final class ka0 extends qq9 {
     public final String b;
     public final String c;
     public final String d;
@@ -11,18 +11,18 @@ public final class ka0 extends jp9 {
 
     public ka0(String str, String str2, String str3, String str4, long j) {
         if (str == null) {
-            m6d.h("Null rolloutId");
+            p4d.j("Null rolloutId");
             throw null;
         }
         this.b = str;
         if (str2 == null) {
-            m6d.h("Null parameterKey");
+            p4d.j("Null parameterKey");
             throw null;
         }
         this.c = str2;
         this.d = str3;
         if (str4 == null) {
-            m6d.h("Null variantId");
+            p4d.j("Null variantId");
             throw null;
         }
         this.e = str4;
@@ -33,10 +33,10 @@ public final class ka0 extends jp9 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof jp9)) {
+        if (!(obj instanceof qq9)) {
             return false;
         }
-        ka0 ka0Var = (ka0) ((jp9) obj);
+        ka0 ka0Var = (ka0) ((qq9) obj);
         return this.b.equals(ka0Var.b) && this.c.equals(ka0Var.c) && this.d.equals(ka0Var.d) && this.e.equals(ka0Var.e) && this.f == ka0Var.f;
     }
 
@@ -56,6 +56,6 @@ public final class ka0 extends jp9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return uv6.p(sb, this.f, "}");
+        return uv6.q(sb, this.f, "}");
     }
 }

@@ -1,112 +1,39 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class u93 {
-    public static final Object[] a = new Object[0];
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u93 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    public static final String a(Object obj) {
-        return Integer.toHexString(System.identityHashCode(obj));
+    public /* synthetic */ u93(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public static final Object[] b(Collection collection) {
-        int size = collection.size();
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                Object[] objArr = new Object[size];
-                int i = 0;
-                while (true) {
-                    int i2 = i + 1;
-                    objArr[i] = it.next();
-                    if (i2 >= objArr.length) {
-                        if (!it.hasNext()) {
-                            return objArr;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr = Arrays.copyOf(objArr, i3);
-                    } else if (!it.hasNext()) {
-                        return Arrays.copyOf(objArr, i2);
-                    }
-                    i = i2;
-                }
-            }
-        }
-        return a;
-    }
-
-    public static final Object[] c(Collection collection, Object[] objArr) {
-        Object[] objArr2;
-        int size = collection.size();
-        int i = 0;
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                if (size <= objArr.length) {
-                    objArr2 = objArr;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    qia.v(i2);
+                    break;
                 } else {
-                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
-                    newInstance.getClass();
-                    objArr2 = (Object[]) newInstance;
+                    qia.v(-1);
+                    break;
                 }
-                while (true) {
-                    int i2 = i + 1;
-                    objArr2[i] = it.next();
-                    if (i2 >= objArr2.length) {
-                        if (!it.hasNext()) {
-                            return objArr2;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr2 = Arrays.copyOf(objArr2, i3);
-                    } else if (!it.hasNext()) {
-                        if (objArr2 != objArr) {
-                            return Arrays.copyOf(objArr2, i2);
-                        }
-                        objArr[i2] = null;
-                        return objArr;
-                    }
-                    i = i2;
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    qia.v(i3);
+                    break;
+                } else {
+                    qia.v(-1);
+                    break;
                 }
-            } else if (objArr.length > 0) {
-                objArr[0] = null;
-            }
-        } else if (objArr.length > 0) {
-            objArr[0] = null;
-            return objArr;
         }
-        return objArr;
-    }
-
-    public static final String d(ix2 ix2Var) {
-        Object qg9Var;
-        if (ix2Var instanceof ip3) {
-            return ((ip3) ix2Var).toString();
-        }
-        try {
-            qg9Var = ix2Var + '@' + a(ix2Var);
-        } catch (Throwable th) {
-            qg9Var = new qg9(th);
-        }
-        if (rg9.a(qg9Var) != null) {
-            qg9Var = ix2Var.getClass().getName() + '@' + a(ix2Var);
-        }
-        return (String) qg9Var;
     }
 }

@@ -1,49 +1,42 @@
 // default package
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class msa {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class msa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qsa b;
 
-    static {
-        String str = xec.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public /* synthetic */ msa(qsa qsaVar, byte b) {
+        this.a = b;
+        this.b = qsaVar;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                bid.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else {
-            if (!find2) {
-                return null;
-            }
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        wa waVar;
+        jdc jdcVar;
+        byte b = this.a;
+        qsa qsaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(qsaVar.n, DictationAsr.I()) && qsaVar.getParentActivity() != null && qsaVar.a != null) {
+                    qsaVar.d0(qsaVar.getParentActivity());
+                    qsaVar.a.g3.O(true);
+                    break;
+                } else if (qsaVar.s != DictationAsr.l() && (waVar = qsaVar.a) != null && (jdcVar = waVar.g3) != null) {
+                    jdcVar.O(true);
+                    break;
+                } else {
+                    qsaVar.f0();
+                    break;
+                }
+            default:
+                qsaVar.showDialog(new io8((e) qsaVar, 8, true));
+                break;
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

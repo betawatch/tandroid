@@ -1,44 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class sdc extends ay2 {
+    public static final sdc c = new sdc();
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class sdc extends ju3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ UserInfoActivity G;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sdc(UserInfoActivity userInfoActivity, Context context, String str, int i, kqb kqbVar) {
-        super(context, str, true, false, i, kqbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    @Override // ay2
+    public final void c(xx2 xx2Var, Runnable runnable) {
+        cd3.d.c.b(runnable, true);
     }
 
-    @Override // ju3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
-        switch (b) {
-            case 0:
-                userInfoActivity.d0(true);
-                break;
-            case 1:
-                userInfoActivity.d0(true);
-                break;
-            default:
-                userInfoActivity.d0(true);
-                userInfoActivity.h0();
-                break;
-        }
+    @Override // ay2
+    public final ay2 e(int i) {
+        exe.a(i);
+        return i >= wnb.d ? this : super.e(i);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sdc(UserInfoActivity userInfoActivity, Context context, String str, kqb kqbVar, byte b) {
-        super(context, str, false, false, -1, kqbVar);
-        this.F = b;
-        this.G = userInfoActivity;
+    @Override // ay2
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

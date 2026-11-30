@@ -1,158 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class k34 extends FrameLayout {
-    public final kqb a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final m49 d;
-    public boolean e;
-    public int f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class k34 implements Map, Serializable, j$.util.Map {
+    public static final k34 a = new k34();
 
-    public k34(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, que.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        m49 m49Var = new m49(context);
-        this.d = m49Var;
-        m49Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        m49Var.setImportantForAccessibility(2);
-        m49Var.setVisibility(8);
-        linearLayout.addView(m49Var, que.t(ep7.f2, ep7.f2, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        nrb.X(textView, pqb.c7, kqbVar);
-        ck9.q(textView, 1, null, 2131747890);
-        linearLayout.addView(textView, que.r(-2, -2, 17));
-        addView(linearLayout, que.c(-2.0f, -2));
-        gl.U3(textView, false, 2.0f, true, false);
-        gl.U3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new e02((byte) 9));
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final void a(int i, int i2, int i3) {
-        int i4 = i != 0 ? 0 : 8;
-        m49 m49Var = this.d;
-        m49Var.setVisibility(i4);
-        if (i != 0) {
-            m49Var.f(i, i2, i3, null);
-            m49Var.d();
-        }
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    public final void b() {
-        gl.U3(this.b, false, 0.9f, true, true);
-        gl.U3(this.c, true, 1.0f, true, true);
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
     }
 
-    public final void c() {
-        gl.U3(this.b, true, 0.9f, true, true);
-        gl.U3(this.c, false, 1.0f, true, true);
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
         return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (gl.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
-            }
-        }
-        this.e = false;
+    @Override // java.util.Map
+    public final /* bridge */ boolean containsValue(Object obj) {
+        return false;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e) {
-            return;
-        }
-        super.requestLayout();
+    @Override // java.util.Map
+    public final /* bridge */ Set entrySet() {
+        return m34.a;
     }
 
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (km8.A(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
-        }
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
     }
 
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
     }
 
-    public void setShowAtTop(boolean z) {
-        this.f = z ? 2 : 0;
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        return null;
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
+        return Map.-CC.$default$getOrDefault(this, obj, obj2);
     }
 
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        nrb.q(textView);
-        textView.setTextColor(i);
+    @Override // java.util.Map
+    public final int hashCode() {
+        return 0;
     }
 
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return true;
     }
 
-    public void setTopImage(int i) {
-        TextView textView = this.b;
-        if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
-        }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            nrb.x(this, mutate, pqb.c7, this.a, PorterDuff.Mode.MULTIPLY);
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(gl.M(1.0f));
+    @Override // java.util.Map
+    public final /* bridge */ Set keySet() {
+        return m34.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Collection values() {
+        return j34.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

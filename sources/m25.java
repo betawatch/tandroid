@@ -1,35 +1,25 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m25 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class m25 implements xl5 {
+    public LatLngBounds a;
 
-    public /* synthetic */ m25(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                break;
-            default:
-                bg0 bg0Var = new bg0();
-                bg0Var.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, bg0Var);
-                break;
+    public final dm5 a() {
+        LatLngBounds latLngBounds = this.a;
+        LatLng latLng = latLngBounds.a;
+        double d = latLng.a;
+        LatLng latLng2 = latLngBounds.b;
+        double d2 = (d + latLng2.a) / 2.0d;
+        double d3 = latLng2.b;
+        double d4 = latLng.b;
+        if (d4 > d3) {
+            d3 += 360.0d;
         }
+        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
+        return new dm5(latLng3.a, latLng3.b);
     }
 }

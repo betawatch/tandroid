@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class so0 extends ovd {
+public final class so0 extends mxd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,59 +11,59 @@ public final class so0 extends ovd {
         this.b = obj;
     }
 
-    @Override // ovd
+    @Override // mxd
     public final void a(int i, CharSequence charSequence) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                yc4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ed4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 uo0 uo0Var = (uo0) obj;
-                ze2 ze2Var = uo0Var.j;
-                if (ze2Var != null) {
+                af2 af2Var = uo0Var.j;
+                if (af2Var != null) {
                     uo0Var.j = null;
-                    ze2Var.a(Boolean.FALSE, null);
+                    af2Var.a(Boolean.FALSE, null);
                     break;
                 }
                 break;
             default:
-                yc4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((e18) obj).o(true);
+                ed4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((k28) obj).o(true);
                 break;
         }
     }
 
-    @Override // ovd
+    @Override // mxd
     public final void b() {
         switch (this.a) {
             case 0:
-                yc4.b("BotBiometry onAuthenticationFailed");
+                ed4.b("BotBiometry onAuthenticationFailed");
                 break;
             default:
-                yc4.b("PasscodeView onAuthenticationFailed");
-                ((e18) this.b).o(true);
+                ed4.b("PasscodeView onAuthenticationFailed");
+                ((k28) this.b).o(true);
                 break;
         }
     }
 
-    @Override // ovd
+    @Override // mxd
     public final void c(gj0 gj0Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                yc4.b("BotBiometry onAuthenticationSucceeded");
+                ed4.b("BotBiometry onAuthenticationSucceeded");
                 uo0 uo0Var = (uo0) obj;
-                ze2 ze2Var = uo0Var.j;
-                if (ze2Var != null) {
+                af2 af2Var = uo0Var.j;
+                if (af2Var != null) {
                     uo0Var.j = null;
-                    ze2Var.a(Boolean.TRUE, gj0Var);
+                    af2Var.a(Boolean.TRUE, gj0Var);
                     break;
                 }
                 break;
             default:
-                yc4.b("PasscodeView onAuthenticationSucceeded");
-                ((e18) obj).n(true);
+                ed4.b("PasscodeView onAuthenticationSucceeded");
+                ((k28) obj).n(true);
                 break;
         }
     }

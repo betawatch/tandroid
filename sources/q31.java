@@ -13,9 +13,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q31 implements bt4 {
+public final /* synthetic */ class q31 implements gt4 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ q31(byte b) {
@@ -49,7 +49,7 @@ public final /* synthetic */ class q31 implements bt4 {
     /* JADX WARN: Type inference failed for: r30v0 */
     /* JADX WARN: Type inference failed for: r30v1, types: [boolean] */
     /* JADX WARN: Type inference failed for: r30v2 */
-    @Override // bt4
+    @Override // gt4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -67,18 +67,18 @@ public final /* synthetic */ class q31 implements bt4 {
         String str3;
         int i4;
         int i5;
-        rb9 f3;
-        rb9 b;
+        yc9 f3;
+        yc9 b;
         byte b2 = 18;
         byte b3 = 1;
         switch (this.a) {
             case 0:
-                return ((n84) obj).a().getClass().getSimpleName();
+                return ((p84) obj).a().getClass().getSimpleName();
             case 1:
                 Bundle bundle = (Bundle) obj;
-                ?? charSequence2 = bundle.getCharSequence(v43.s);
+                ?? charSequence2 = bundle.getCharSequence(x43.s);
                 if (charSequence2 != 0) {
-                    ArrayList parcelableArrayList = bundle.getParcelableArrayList(v43.t);
+                    ArrayList parcelableArrayList = bundle.getParcelableArrayList(x43.t);
                     if (parcelableArrayList != null) {
                         charSequence2 = SpannableString.valueOf(charSequence2);
                         int size = parcelableArrayList.size();
@@ -87,67 +87,67 @@ public final /* synthetic */ class q31 implements bt4 {
                             Object obj2 = parcelableArrayList.get(i6);
                             i6++;
                             Bundle bundle2 = (Bundle) obj2;
-                            int i7 = bundle2.getInt(x53.a);
-                            int i8 = bundle2.getInt(x53.b);
-                            int i9 = bundle2.getInt(x53.c);
-                            int i10 = bundle2.getInt(x53.d, -1);
-                            Bundle bundle3 = bundle2.getBundle(x53.e);
+                            int i7 = bundle2.getInt(z53.a);
+                            int i8 = bundle2.getInt(z53.b);
+                            int i9 = bundle2.getInt(z53.c);
+                            int i10 = bundle2.getInt(z53.d, -1);
+                            Bundle bundle3 = bundle2.getBundle(z53.e);
                             if (i10 == 1) {
                                 bundle3.getClass();
-                                String string = bundle3.getString(fu9.c);
+                                String string = bundle3.getString(nv9.c);
                                 string.getClass();
-                                charSequence2.setSpan(new fu9(string, bundle3.getInt(fu9.d)), i7, i8, i9);
+                                charSequence2.setSpan(new nv9(string, bundle3.getInt(nv9.d)), i7, i8, i9);
                             } else if (i10 == 2) {
                                 bundle3.getClass();
-                                charSequence2.setSpan(new vnb(bundle3.getInt(vnb.d), bundle3.getInt(vnb.e), bundle3.getInt(vnb.f)), i7, i8, i9);
+                                charSequence2.setSpan(new dpb(bundle3.getInt(dpb.d), bundle3.getInt(dpb.e), bundle3.getInt(dpb.f)), i7, i8, i9);
                             } else if (i10 == 3) {
-                                charSequence2.setSpan(new zi5(), i7, i8, i9);
+                                charSequence2.setSpan(new dk5(), i7, i8, i9);
                             } else if (i10 == 4) {
                                 bundle3.getClass();
-                                String string2 = bundle3.getString(uqc.b);
+                                String string2 = bundle3.getString(esc.b);
                                 string2.getClass();
-                                charSequence2.setSpan(new uqc(string2), i7, i8, i9);
+                                charSequence2.setSpan(new esc(string2), i7, i8, i9);
                             }
                         }
                     }
                 } else {
                     charSequence2 = 0;
                 }
-                Layout.Alignment alignment = (Layout.Alignment) bundle.getSerializable(v43.u);
+                Layout.Alignment alignment = (Layout.Alignment) bundle.getSerializable(x43.u);
                 Layout.Alignment alignment2 = alignment != null ? alignment : null;
-                Layout.Alignment alignment3 = (Layout.Alignment) bundle.getSerializable(v43.v);
+                Layout.Alignment alignment3 = (Layout.Alignment) bundle.getSerializable(x43.v);
                 Layout.Alignment alignment4 = alignment3 != null ? alignment3 : null;
-                Bitmap bitmap2 = (Bitmap) bundle.getParcelable(v43.w);
+                Bitmap bitmap2 = (Bitmap) bundle.getParcelable(x43.w);
                 if (bitmap2 == null) {
-                    byte[] byteArray = bundle.getByteArray(v43.x);
+                    byte[] byteArray = bundle.getByteArray(x43.x);
                     if (byteArray == null) {
                         charSequence = charSequence2;
                         bitmap = null;
-                        String str4 = v43.y;
+                        String str4 = x43.y;
                         containsKey = bundle.containsKey(str4);
                         int i11 = TLObject.FLAG_31;
                         if (containsKey) {
-                            String str5 = v43.z;
+                            String str5 = x43.z;
                             if (bundle.containsKey(str5)) {
                                 f = bundle.getFloat(str4);
                                 i = bundle.getInt(str5);
-                                String str6 = v43.A;
+                                String str6 = x43.A;
                                 int i12 = bundle.containsKey(str6) ? bundle.getInt(str6) : Integer.MIN_VALUE;
-                                String str7 = v43.B;
+                                String str7 = x43.B;
                                 float f4 = bundle.containsKey(str7) ? bundle.getFloat(str7) : -3.4028235E38f;
-                                String str8 = v43.C;
+                                String str8 = x43.C;
                                 int i13 = bundle.containsKey(str8) ? bundle.getInt(str8) : Integer.MIN_VALUE;
-                                str = v43.E;
+                                str = x43.E;
                                 if (bundle.containsKey(str)) {
-                                    String str9 = v43.D;
+                                    String str9 = x43.D;
                                     if (bundle.containsKey(str9)) {
                                         f2 = bundle.getFloat(str);
                                         i2 = bundle.getInt(str9);
-                                        String str10 = v43.F;
+                                        String str10 = x43.F;
                                         float f5 = !bundle.containsKey(str10) ? bundle.getFloat(str10) : -3.4028235E38f;
-                                        String str11 = v43.G;
+                                        String str11 = x43.G;
                                         float f6 = bundle.containsKey(str11) ? bundle.getFloat(str11) : -3.4028235E38f;
-                                        str2 = v43.H;
+                                        str2 = x43.H;
                                         if (bundle.containsKey(str2)) {
                                             i3 = -16777216;
                                             b3 = 0;
@@ -155,225 +155,225 @@ public final /* synthetic */ class q31 implements bt4 {
                                             i3 = bundle.getInt(str2);
                                         }
                                         int i14 = i3;
-                                        ?? r30 = bundle.getBoolean(v43.I, false) ? 0 : b3;
-                                        str3 = v43.J;
+                                        ?? r30 = bundle.getBoolean(x43.I, false) ? 0 : b3;
+                                        str3 = x43.J;
                                         if (bundle.containsKey(str3)) {
                                             i11 = bundle.getInt(str3);
                                         }
                                         int i15 = i11;
-                                        String str12 = v43.K;
+                                        String str12 = x43.K;
                                         float f7 = !bundle.containsKey(str12) ? bundle.getFloat(str12) : 0.0f;
-                                        String str13 = v43.L;
-                                        return new v43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f6, r30, i14, i15, f7, bundle.containsKey(str13) ? bundle.getInt(str13) : 0);
+                                        String str13 = x43.L;
+                                        return new x43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f6, r30, i14, i15, f7, bundle.containsKey(str13) ? bundle.getInt(str13) : 0);
                                     }
                                 }
                                 f2 = -3.4028235E38f;
                                 i2 = Integer.MIN_VALUE;
-                                String str102 = v43.F;
+                                String str102 = x43.F;
                                 if (!bundle.containsKey(str102)) {
                                 }
-                                String str112 = v43.G;
+                                String str112 = x43.G;
                                 float f62 = bundle.containsKey(str112) ? bundle.getFloat(str112) : -3.4028235E38f;
-                                str2 = v43.H;
+                                str2 = x43.H;
                                 if (bundle.containsKey(str2)) {
                                 }
                                 int i142 = i3;
-                                if (bundle.getBoolean(v43.I, false)) {
+                                if (bundle.getBoolean(x43.I, false)) {
                                 }
-                                str3 = v43.J;
+                                str3 = x43.J;
                                 if (bundle.containsKey(str3)) {
                                 }
                                 int i152 = i11;
-                                String str122 = v43.K;
+                                String str122 = x43.K;
                                 if (!bundle.containsKey(str122)) {
                                 }
-                                String str132 = v43.L;
-                                return new v43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f62, r30, i142, i152, f7, bundle.containsKey(str132) ? bundle.getInt(str132) : 0);
+                                String str132 = x43.L;
+                                return new x43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f62, r30, i142, i152, f7, bundle.containsKey(str132) ? bundle.getInt(str132) : 0);
                             }
                         }
                         f = -3.4028235E38f;
                         i = Integer.MIN_VALUE;
-                        String str62 = v43.A;
+                        String str62 = x43.A;
                         if (bundle.containsKey(str62)) {
                         }
-                        String str72 = v43.B;
+                        String str72 = x43.B;
                         if (bundle.containsKey(str72)) {
                         }
-                        String str82 = v43.C;
+                        String str82 = x43.C;
                         if (bundle.containsKey(str82)) {
                         }
-                        str = v43.E;
+                        str = x43.E;
                         if (bundle.containsKey(str)) {
                         }
                         f2 = -3.4028235E38f;
                         i2 = Integer.MIN_VALUE;
-                        String str1022 = v43.F;
+                        String str1022 = x43.F;
                         if (!bundle.containsKey(str1022)) {
                         }
-                        String str1122 = v43.G;
+                        String str1122 = x43.G;
                         float f622 = bundle.containsKey(str1122) ? bundle.getFloat(str1122) : -3.4028235E38f;
-                        str2 = v43.H;
+                        str2 = x43.H;
                         if (bundle.containsKey(str2)) {
                         }
                         int i1422 = i3;
-                        if (bundle.getBoolean(v43.I, false)) {
+                        if (bundle.getBoolean(x43.I, false)) {
                         }
-                        str3 = v43.J;
+                        str3 = x43.J;
                         if (bundle.containsKey(str3)) {
                         }
                         int i1522 = i11;
-                        String str1222 = v43.K;
+                        String str1222 = x43.K;
                         if (!bundle.containsKey(str1222)) {
                         }
-                        String str1322 = v43.L;
-                        return new v43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f622, r30, i1422, i1522, f7, bundle.containsKey(str1322) ? bundle.getInt(str1322) : 0);
+                        String str1322 = x43.L;
+                        return new x43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f622, r30, i1422, i1522, f7, bundle.containsKey(str1322) ? bundle.getInt(str1322) : 0);
                     }
                     bitmap2 = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.length);
                 }
                 bitmap = bitmap2;
                 charSequence = null;
-                String str42 = v43.y;
+                String str42 = x43.y;
                 containsKey = bundle.containsKey(str42);
                 int i112 = TLObject.FLAG_31;
                 if (containsKey) {
                 }
                 f = -3.4028235E38f;
                 i = Integer.MIN_VALUE;
-                String str622 = v43.A;
+                String str622 = x43.A;
                 if (bundle.containsKey(str622)) {
                 }
-                String str722 = v43.B;
+                String str722 = x43.B;
                 if (bundle.containsKey(str722)) {
                 }
-                String str822 = v43.C;
+                String str822 = x43.C;
                 if (bundle.containsKey(str822)) {
                 }
-                str = v43.E;
+                str = x43.E;
                 if (bundle.containsKey(str)) {
                 }
                 f2 = -3.4028235E38f;
                 i2 = Integer.MIN_VALUE;
-                String str10222 = v43.F;
+                String str10222 = x43.F;
                 if (!bundle.containsKey(str10222)) {
                 }
-                String str11222 = v43.G;
+                String str11222 = x43.G;
                 float f6222 = bundle.containsKey(str11222) ? bundle.getFloat(str11222) : -3.4028235E38f;
-                str2 = v43.H;
+                str2 = x43.H;
                 if (bundle.containsKey(str2)) {
                 }
                 int i14222 = i3;
-                if (bundle.getBoolean(v43.I, false)) {
+                if (bundle.getBoolean(x43.I, false)) {
                 }
-                str3 = v43.J;
+                str3 = x43.J;
                 if (bundle.containsKey(str3)) {
                 }
                 int i15222 = i112;
-                String str12222 = v43.K;
+                String str12222 = x43.K;
                 if (!bundle.containsKey(str12222)) {
                 }
-                String str13222 = v43.L;
-                return new v43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f6222, r30, i14222, i15222, f7, bundle.containsKey(str13222) ? bundle.getInt(str13222) : 0);
+                String str13222 = x43.L;
+                return new x43(charSequence, alignment2, alignment4, bitmap, f, i, i12, f4, i13, i2, f2, f5, f6222, r30, i14222, i15222, f7, bundle.containsKey(str13222) ? bundle.getInt(str13222) : 0);
             case 2:
-                return Integer.valueOf(((v43) obj).r);
+                return Integer.valueOf(((x43) obj).r);
             case 3:
-                long j = ((y43) obj).b;
+                long j = ((a53) obj).b;
                 if (j == -9223372036854775807L) {
                     j = 0;
                 }
                 return Long.valueOf(j);
             case 4:
-                return op5.u(Integer.valueOf(((ei2) obj).a));
+                return sq5.u(Integer.valueOf(((fi2) obj).a));
             case 5:
-                l4c l4cVar = (l4c) obj;
-                l4cVar.getClass();
+                s5c s5cVar = (s5c) obj;
+                s5cVar.getClass();
                 Bundle bundle4 = new Bundle();
-                String str14 = l4c.e;
-                rb9 rb9Var = l4cVar.b;
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>(rb9Var.d);
-                mp5 listIterator = rb9Var.listIterator(0);
+                String str14 = s5c.e;
+                yc9 yc9Var = s5cVar.b;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>(yc9Var.d);
+                qq5 listIterator = yc9Var.listIterator(0);
                 while (listIterator.hasNext()) {
-                    arrayList.add(((k4c) listIterator.next()).c());
+                    arrayList.add(((r5c) listIterator.next()).c());
                 }
                 bundle4.putParcelableArrayList(str14, arrayList);
                 return bundle4;
             case 6:
-                return new na3((ljb) obj);
+                return new qa3((skb) obj);
             case 7:
-                zz5 zz5Var = (zz5) obj;
-                return zz5Var.a + ": " + zz5Var.b;
+                c16 c16Var = (c16) obj;
+                return c16Var.a + ": " + c16Var.b;
             case 8:
-                ui5 ui5Var = (ui5) obj;
-                ui5Var.g();
-                return op5.q(lve.b(ui5Var.Z.b, new q31(b2)));
+                yj5 yj5Var = (yj5) obj;
+                yj5Var.g();
+                return sq5.q(gxe.b(yj5Var.Z.b, new q31(b2)));
             case 9:
-                jfb jfbVar = (jfb) obj;
-                jfbVar.getClass();
+                qgb qgbVar = (qgb) obj;
+                qgbVar.getClass();
                 Bundle bundle5 = new Bundle();
-                int i16 = jfbVar.a;
+                int i16 = qgbVar.a;
                 if (i16 != 0) {
-                    bundle5.putInt(jfb.d, i16);
+                    bundle5.putInt(qgb.d, i16);
                 }
-                int i17 = jfbVar.b;
+                int i17 = qgbVar.b;
                 if (i17 != 0) {
-                    bundle5.putInt(jfb.e, i17);
+                    bundle5.putInt(qgb.e, i17);
                 }
-                int i18 = jfbVar.c;
+                int i18 = qgbVar.c;
                 if (i18 != 0) {
-                    bundle5.putInt(jfb.f, i18);
+                    bundle5.putInt(qgb.f, i18);
                 }
                 return bundle5;
             case 10:
-                iu6 iu6Var = (iu6) obj;
-                iu6Var.getClass();
+                kv6 kv6Var = (kv6) obj;
+                kv6Var.getClass();
                 Bundle bundle6 = new Bundle();
-                bundle6.putParcelable(iu6.h, iu6Var.a);
-                String str15 = iu6Var.b;
+                bundle6.putParcelable(kv6.h, kv6Var.a);
+                String str15 = kv6Var.b;
                 if (str15 != null) {
-                    bundle6.putString(iu6.i, str15);
+                    bundle6.putString(kv6.i, str15);
                 }
-                String str16 = iu6Var.c;
+                String str16 = kv6Var.c;
                 if (str16 != null) {
-                    bundle6.putString(iu6.j, str16);
+                    bundle6.putString(kv6.j, str16);
                 }
-                int i19 = iu6Var.d;
+                int i19 = kv6Var.d;
                 if (i19 != 0) {
-                    bundle6.putInt(iu6.k, i19);
+                    bundle6.putInt(kv6.k, i19);
                 }
-                int i20 = iu6Var.e;
+                int i20 = kv6Var.e;
                 if (i20 != 0) {
-                    bundle6.putInt(iu6.l, i20);
+                    bundle6.putInt(kv6.l, i20);
                 }
-                String str17 = iu6Var.f;
+                String str17 = kv6Var.f;
                 if (str17 != null) {
-                    bundle6.putString(iu6.m, str17);
+                    bundle6.putString(kv6.m, str17);
                 }
-                String str18 = iu6Var.g;
+                String str18 = kv6Var.g;
                 if (str18 != null) {
-                    bundle6.putString(iu6.n, str18);
+                    bundle6.putString(kv6.n, str18);
                 }
                 return bundle6;
             case 11:
                 Bundle bundle7 = (Bundle) obj;
-                Uri uri = (Uri) bundle7.getParcelable(iu6.h);
+                Uri uri = (Uri) bundle7.getParcelable(kv6.h);
                 uri.getClass();
-                String string3 = bundle7.getString(iu6.i);
-                String string4 = bundle7.getString(iu6.j);
-                int i21 = bundle7.getInt(iu6.k, 0);
-                int i22 = bundle7.getInt(iu6.l, 0);
-                String string5 = bundle7.getString(iu6.m);
-                String string6 = bundle7.getString(iu6.n);
-                hu6 hu6Var = new hu6();
-                hu6Var.a = uri;
-                hu6Var.b = lh7.n(string3);
-                hu6Var.c = string4;
-                hu6Var.d = i21;
-                hu6Var.e = i22;
-                hu6Var.f = string5;
-                hu6Var.g = string6;
-                return new iu6(hu6Var);
+                String string3 = bundle7.getString(kv6.i);
+                String string4 = bundle7.getString(kv6.j);
+                int i21 = bundle7.getInt(kv6.k, 0);
+                int i22 = bundle7.getInt(kv6.l, 0);
+                String string5 = bundle7.getString(kv6.m);
+                String string6 = bundle7.getString(kv6.n);
+                jv6 jv6Var = new jv6();
+                jv6Var.a = uri;
+                jv6Var.b = oi7.n(string3);
+                jv6Var.c = string4;
+                jv6Var.d = i21;
+                jv6Var.e = i22;
+                jv6Var.f = string5;
+                jv6Var.g = string6;
+                return new kv6(jv6Var);
             case 12:
                 String str19 = (String) obj;
-                ak1 ak1Var = s17.g;
+                ak1 ak1Var = u27.g;
                 ak1Var.getClass();
                 int length = str19.length() - 1;
                 while (true) {
@@ -402,213 +402,213 @@ public final /* synthetic */ class q31 implements bt4 {
                 return sb.toString();
             case 13:
                 Collection collection = (Collection) obj;
-                int i23 = yp5.d;
-                if (collection instanceof yp5) {
-                    return (yp5) collection;
+                int i23 = cr5.d;
+                if (collection instanceof cr5) {
+                    return (cr5) collection;
                 }
-                boolean z = collection instanceof yp5;
+                boolean z = collection instanceof cr5;
                 if (z) {
-                    xb9 xb9Var = (xb9) ((yp5) collection);
-                    xp5 xp5Var = xb9Var.h;
-                    if (xp5Var == null) {
-                        xp5Var = new xp5(xb9Var, b3);
-                        xb9Var.h = xp5Var;
+                    ed9 ed9Var = (ed9) ((cr5) collection);
+                    br5 br5Var = ed9Var.h;
+                    if (br5Var == null) {
+                        br5Var = new br5(ed9Var, b3);
+                        ed9Var.h = br5Var;
                     }
-                    i4 = xp5Var.size();
+                    i4 = br5Var.size();
                 } else {
                     i4 = 11;
                 }
-                wp5 wp5Var = new wp5();
-                wp5Var.b = false;
-                rs7 rs7Var = new rs7();
-                rs7Var.d(i4);
-                wp5Var.a = rs7Var;
+                ar5 ar5Var = new ar5();
+                ar5Var.b = false;
+                zt7 zt7Var = new zt7();
+                zt7Var.d(i4);
+                ar5Var.a = zt7Var;
                 if (z) {
-                    yp5 yp5Var = (yp5) collection;
-                    rs7 rs7Var2 = yp5Var instanceof xb9 ? ((xb9) yp5Var).e : null;
-                    if (rs7Var2 != null) {
-                        rs7Var.a(Math.max(rs7Var.c, rs7Var2.c));
-                        if (rs7Var2.c != 0) {
+                    cr5 cr5Var = (cr5) collection;
+                    zt7 zt7Var2 = cr5Var instanceof ed9 ? ((ed9) cr5Var).e : null;
+                    if (zt7Var2 != null) {
+                        zt7Var.a(Math.max(zt7Var.c, zt7Var2.c));
+                        if (zt7Var2.c != 0) {
                             i5 = -1;
                             while (i5 >= 0) {
-                                yye.j(i5, rs7Var2.c);
-                                Object obj3 = rs7Var2.a[i5];
-                                yye.j(i5, rs7Var2.c);
-                                wp5Var.c(rs7Var2.b[i5], obj3);
+                                u0f.j(i5, zt7Var2.c);
+                                Object obj3 = zt7Var2.a[i5];
+                                u0f.j(i5, zt7Var2.c);
+                                ar5Var.c(zt7Var2.b[i5], obj3);
                                 i5++;
-                                if (i5 >= rs7Var2.c) {
+                                if (i5 >= zt7Var2.c) {
                                 }
                             }
                         }
                         i5 = -1;
                     } else {
-                        aq5 o = yp5Var.o();
-                        rs7 rs7Var3 = wp5Var.a;
-                        rs7Var3.a(Math.max(rs7Var3.c, o.size()));
-                        for (qs7 qs7Var : yp5Var.o()) {
-                            wp5Var.c(qs7Var.a(), qs7Var.a);
+                        er5 o = cr5Var.o();
+                        zt7 zt7Var3 = ar5Var.a;
+                        zt7Var3.a(Math.max(zt7Var3.c, o.size()));
+                        for (yt7 yt7Var : cr5Var.o()) {
+                            ar5Var.c(yt7Var.a(), yt7Var.a);
                         }
                     }
                 } else {
                     Iterator it = collection.iterator();
                     while (it.hasNext()) {
-                        wp5Var.a(it.next());
+                        ar5Var.a(it.next());
                     }
                 }
-                Objects.requireNonNull(wp5Var.a);
-                if (wp5Var.a.c == 0) {
-                    return xb9.n;
+                Objects.requireNonNull(ar5Var.a);
+                if (ar5Var.a.c == 0) {
+                    return ed9.n;
                 }
-                wp5Var.b = true;
-                return new xb9(wp5Var.a);
+                ar5Var.b = true;
+                return new ed9(ar5Var.a);
             case 14:
-                return Long.valueOf(((y43) obj).b);
+                return Long.valueOf(((a53) obj).b);
             case 15:
-                return Long.valueOf(((y43) obj).c);
+                return Long.valueOf(((a53) obj).c);
             case 16:
-                return op5.q(lve.b(((bv6) obj).r().b, new q31(b2)));
+                return sq5.q(gxe.b(((ew6) obj).q().b, new q31(b2)));
             case 17:
                 Bundle bundle8 = (Bundle) obj;
-                ip4 ip4Var = ip4.Z;
-                hp4 hp4Var = new hp4();
+                np4 np4Var = np4.Z;
+                mp4 mp4Var = new mp4();
                 if (bundle8 != null) {
                     ClassLoader classLoader = f31.class.getClassLoader();
-                    String str20 = xec.a;
+                    String str20 = egc.a;
                     bundle8.setClassLoader(classLoader);
                 }
-                String string7 = bundle8.getString(ip4.a0);
-                String str21 = ip4Var.a;
+                String string7 = bundle8.getString(np4.a0);
+                String str21 = np4Var.a;
                 if (string7 == null) {
                     string7 = str21;
                 }
-                hp4Var.a = string7;
-                String string8 = bundle8.getString(ip4.b0);
-                String str22 = ip4Var.b;
+                mp4Var.a = string7;
+                String string8 = bundle8.getString(np4.b0);
+                String str22 = np4Var.b;
                 if (string8 == null) {
                     string8 = str22;
                 }
-                hp4Var.b = string8;
-                ArrayList parcelableArrayList2 = bundle8.getParcelableArrayList(ip4.F0);
+                mp4Var.b = string8;
+                ArrayList parcelableArrayList2 = bundle8.getParcelableArrayList(np4.F0);
                 if (parcelableArrayList2 == null) {
-                    mp5 mp5Var = op5.b;
-                    f3 = rb9.e;
+                    qq5 qq5Var = sq5.b;
+                    f3 = yc9.e;
                 } else {
-                    lp5 p = op5.p();
+                    pq5 p = sq5.p();
                     for (int i24 = 0; i24 < parcelableArrayList2.size(); i24++) {
                         Bundle bundle9 = (Bundle) parcelableArrayList2.get(i24);
                         bundle9.getClass();
-                        String string9 = bundle9.getString(zz5.c);
-                        String string10 = bundle9.getString(zz5.d);
+                        String string9 = bundle9.getString(c16.c);
+                        String string10 = bundle9.getString(c16.d);
                         string10.getClass();
-                        p.c(new zz5(string9, string10));
+                        p.c(new c16(string9, string10));
                     }
                     f3 = p.f();
                 }
-                hp4Var.c = op5.q(f3);
-                String string11 = bundle8.getString(ip4.c0);
-                String str23 = ip4Var.d;
+                mp4Var.c = sq5.q(f3);
+                String string11 = bundle8.getString(np4.c0);
+                String str23 = np4Var.d;
                 if (string11 == null) {
                     string11 = str23;
                 }
-                hp4Var.d = string11;
-                hp4Var.e = bundle8.getInt(ip4.d0, ip4Var.e);
-                hp4Var.f = bundle8.getInt(ip4.e0, ip4Var.f);
-                hp4Var.g = bundle8.getFloat(ip4.O0, ip4Var.g);
-                hp4Var.h = bundle8.getInt(ip4.G0, ip4Var.h);
-                hp4Var.i = bundle8.getInt(ip4.f0, ip4Var.i);
-                hp4Var.j = bundle8.getInt(ip4.g0, ip4Var.j);
-                String string12 = bundle8.getString(ip4.h0);
-                String str24 = ip4Var.l;
+                mp4Var.d = string11;
+                mp4Var.e = bundle8.getInt(np4.d0, np4Var.e);
+                mp4Var.f = bundle8.getInt(np4.e0, np4Var.f);
+                mp4Var.g = bundle8.getFloat(np4.O0, np4Var.g);
+                mp4Var.h = bundle8.getInt(np4.G0, np4Var.h);
+                mp4Var.i = bundle8.getInt(np4.f0, np4Var.i);
+                mp4Var.j = bundle8.getInt(np4.g0, np4Var.j);
+                String string12 = bundle8.getString(np4.h0);
+                String str24 = np4Var.l;
                 if (string12 == null) {
                     string12 = str24;
                 }
-                hp4Var.k = string12;
-                String string13 = bundle8.getString(ip4.K0);
-                String str25 = ip4Var.n;
+                mp4Var.k = string12;
+                String string13 = bundle8.getString(np4.K0);
+                String str25 = np4Var.n;
                 if (string13 == null) {
                     string13 = str25;
                 }
-                hp4Var.m = string13;
-                String string14 = bundle8.getString(ip4.i0);
-                String str26 = ip4Var.s;
+                mp4Var.m = string13;
+                String string14 = bundle8.getString(np4.i0);
+                String str26 = np4Var.s;
                 if (string14 == null) {
                     string14 = str26;
                 }
-                hp4Var.r = lh7.n(string14);
-                String string15 = bundle8.getString(ip4.j0);
-                String str27 = ip4Var.t;
+                mp4Var.r = oi7.n(string14);
+                String string15 = bundle8.getString(np4.j0);
+                String str27 = np4Var.t;
                 if (string15 == null) {
                     string15 = str27;
                 }
-                hp4Var.s = lh7.n(string15);
-                hp4Var.t = bundle8.getInt(ip4.k0, ip4Var.u);
+                mp4Var.s = oi7.n(string15);
+                mp4Var.t = bundle8.getInt(np4.k0, np4Var.u);
                 ArrayList arrayList2 = new ArrayList();
                 while (true) {
-                    byte[] byteArray2 = bundle8.getByteArray(ip4.l0 + "_" + Integer.toString(r6, 36));
+                    byte[] byteArray2 = bundle8.getByteArray(np4.l0 + "_" + Integer.toString(r6, 36));
                     if (byteArray2 == null) {
-                        float f8 = bundle8.getFloat(ip4.q0, ip4Var.F);
+                        float f8 = bundle8.getFloat(np4.q0, np4Var.F);
                         if (f8 <= 0.0f) {
                             f8 = -1.0f;
                         }
-                        hp4Var.v = arrayList2;
-                        hp4Var.w = (rr3) bundle8.getParcelable(ip4.m0);
-                        hp4Var.x = bundle8.getLong(ip4.n0, ip4Var.y);
-                        hp4Var.z = bundle8.getInt(ip4.o0, ip4Var.A);
-                        hp4Var.A = bundle8.getInt(ip4.p0, ip4Var.B);
-                        hp4Var.B = bundle8.getInt(ip4.N0, ip4Var.C);
-                        hp4Var.C = bundle8.getInt(ip4.I0, ip4Var.D);
-                        hp4Var.D = bundle8.getInt(ip4.J0, ip4Var.E);
-                        hp4Var.a(f8);
-                        hp4Var.F = bundle8.getInt(ip4.r0, ip4Var.G);
-                        hp4Var.G = bundle8.getBoolean(ip4.M0, ip4Var.H);
-                        hp4Var.H = bundle8.getFloat(ip4.s0, ip4Var.I);
-                        hp4Var.I = bundle8.getByteArray(ip4.t0);
-                        hp4Var.J = bundle8.getInt(ip4.u0, ip4Var.K);
-                        hp4Var.L = bundle8.getInt(ip4.H0, ip4Var.M);
-                        Bundle bundle10 = bundle8.getBundle(ip4.v0);
+                        mp4Var.v = arrayList2;
+                        mp4Var.w = (ur3) bundle8.getParcelable(np4.m0);
+                        mp4Var.x = bundle8.getLong(np4.n0, np4Var.y);
+                        mp4Var.z = bundle8.getInt(np4.o0, np4Var.A);
+                        mp4Var.A = bundle8.getInt(np4.p0, np4Var.B);
+                        mp4Var.B = bundle8.getInt(np4.N0, np4Var.C);
+                        mp4Var.C = bundle8.getInt(np4.I0, np4Var.D);
+                        mp4Var.D = bundle8.getInt(np4.J0, np4Var.E);
+                        mp4Var.a(f8);
+                        mp4Var.F = bundle8.getInt(np4.r0, np4Var.G);
+                        mp4Var.G = bundle8.getBoolean(np4.M0, np4Var.H);
+                        mp4Var.H = bundle8.getFloat(np4.s0, np4Var.I);
+                        mp4Var.I = bundle8.getByteArray(np4.t0);
+                        mp4Var.J = bundle8.getInt(np4.u0, np4Var.K);
+                        mp4Var.L = bundle8.getInt(np4.H0, np4Var.M);
+                        Bundle bundle10 = bundle8.getBundle(np4.v0);
                         if (bundle10 != null) {
-                            hp4Var.K = new km2(bundle10.getInt(km2.i, -1), bundle10.getInt(km2.j, -1), bundle10.getInt(km2.k, -1), bundle10.getByteArray(km2.l), bundle10.getInt(km2.m, -1), bundle10.getInt(km2.n, -1));
+                            mp4Var.K = new lm2(bundle10.getInt(lm2.i, -1), bundle10.getInt(lm2.j, -1), bundle10.getInt(lm2.k, -1), bundle10.getByteArray(lm2.l), bundle10.getInt(lm2.m, -1), bundle10.getInt(lm2.n, -1));
                         }
-                        hp4Var.M = bundle8.getInt(ip4.w0, ip4Var.N);
-                        hp4Var.N = bundle8.getInt(ip4.L0, ip4Var.O);
-                        hp4Var.O = bundle8.getInt(ip4.x0, ip4Var.P);
-                        hp4Var.P = bundle8.getInt(ip4.y0, ip4Var.Q);
-                        hp4Var.Q = bundle8.getInt(ip4.z0, ip4Var.R);
-                        hp4Var.R = bundle8.getInt(ip4.A0, ip4Var.S);
-                        hp4Var.S = bundle8.getInt(ip4.B0, ip4Var.T);
-                        hp4Var.U = bundle8.getInt(ip4.D0, ip4Var.V);
-                        hp4Var.V = bundle8.getInt(ip4.E0, ip4Var.W);
-                        hp4Var.W = bundle8.getInt(ip4.C0, ip4Var.X);
-                        return new ip4(hp4Var);
+                        mp4Var.M = bundle8.getInt(np4.w0, np4Var.N);
+                        mp4Var.N = bundle8.getInt(np4.L0, np4Var.O);
+                        mp4Var.O = bundle8.getInt(np4.x0, np4Var.P);
+                        mp4Var.P = bundle8.getInt(np4.y0, np4Var.Q);
+                        mp4Var.Q = bundle8.getInt(np4.z0, np4Var.R);
+                        mp4Var.R = bundle8.getInt(np4.A0, np4Var.S);
+                        mp4Var.S = bundle8.getInt(np4.B0, np4Var.T);
+                        mp4Var.U = bundle8.getInt(np4.D0, np4Var.V);
+                        mp4Var.V = bundle8.getInt(np4.E0, np4Var.W);
+                        mp4Var.W = bundle8.getInt(np4.C0, np4Var.X);
+                        return new np4(mp4Var);
                     }
                     arrayList2.add(byteArray2);
                     r6++;
                 }
             case 18:
-                return Integer.valueOf(((k4c) obj).c);
+                return Integer.valueOf(((r5c) obj).c);
             case 19:
                 Bundle bundle11 = (Bundle) obj;
-                Bundle bundle12 = bundle11.getBundle(q4c.c);
+                Bundle bundle12 = bundle11.getBundle(x5c.c);
                 bundle12.getClass();
-                ArrayList parcelableArrayList3 = bundle12.getParcelableArrayList(k4c.f);
+                ArrayList parcelableArrayList3 = bundle12.getParcelableArrayList(r5c.f);
                 if (parcelableArrayList3 == null) {
-                    mp5 mp5Var2 = op5.b;
-                    b = rb9.e;
+                    qq5 qq5Var2 = sq5.b;
+                    b = yc9.e;
                 } else {
                     b = f31.b(new q31((byte) 17), parcelableArrayList3);
                 }
-                k4c k4cVar = new k4c(bundle12.getString(k4c.g, ""), (ip4[]) b.toArray(new ip4[0]));
-                int[] intArray = bundle11.getIntArray(q4c.d);
+                r5c r5cVar = new r5c(bundle12.getString(r5c.g, ""), (np4[]) b.toArray(new np4[0]));
+                int[] intArray = bundle11.getIntArray(x5c.d);
                 intArray.getClass();
-                return new q4c(k4cVar, vse.a(intArray));
+                return new x5c(r5cVar, que.a(intArray));
             default:
-                v4c v4cVar = (v4c) obj;
-                v4cVar.getClass();
+                c6c c6cVar = (c6c) obj;
+                c6cVar.getClass();
                 Bundle bundle13 = new Bundle();
-                bundle13.putBundle(v4c.f, v4cVar.b.c());
-                bundle13.putIntArray(v4c.g, v4cVar.d);
-                bundle13.putBooleanArray(v4c.h, v4cVar.e);
-                bundle13.putBoolean(v4c.i, v4cVar.c);
+                bundle13.putBundle(c6c.f, c6cVar.b.c());
+                bundle13.putIntArray(c6c.g, c6cVar.d);
+                bundle13.putBooleanArray(c6c.h, c6cVar.e);
+                bundle13.putBoolean(c6c.i, c6cVar.c);
                 return bundle13;
         }
     }

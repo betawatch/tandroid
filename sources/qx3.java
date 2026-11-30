@@ -1,13 +1,36 @@
 // default package
 
-import androidx.emoji2.text.EmojiCompatInitializer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qx3 implements j46 {
-    public final /* synthetic */ c46 a;
+public final class qx3 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public qx3(EmojiCompatInitializer emojiCompatInitializer, c46 c46Var) {
-        this.a = c46Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qx3(List list, int i, Throwable th) {
+        w0f.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((px3) arrayList.get(i)).getClass();
+                i++;
+            }
+        } else {
+            while (i < size) {
+                ((px3) arrayList.get(i)).a();
+                i++;
+            }
+        }
     }
 }

@@ -1,35 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class r1e extends m2e {
-    public final int d;
+public final class r1e implements cu7 {
+    public static final r1e a = new r1e();
+    public static final ub4 b = new ub4("durationMs", b00.n(irb.p(qhd.class, new jgd(1))));
+    public static final ub4 c = new ub4("errorCode", b00.n(irb.p(qhd.class, new jgd(2))));
+    public static final ub4 d = new ub4("isColdCall", b00.n(irb.p(qhd.class, new jgd(3))));
+    public static final ub4 e = new ub4("autoManageModelOnBackground", b00.n(irb.p(qhd.class, new jgd(4))));
+    public static final ub4 f = new ub4("autoManageModelOnLowMemory", b00.n(irb.p(qhd.class, new jgd(5))));
+    public static final ub4 g = new ub4("isNnApiEnabled", b00.n(irb.p(qhd.class, new jgd(6))));
+    public static final ub4 h = new ub4("eventsCount", b00.n(irb.p(qhd.class, new jgd(7))));
+    public static final ub4 i = new ub4("otherErrors", b00.n(irb.p(qhd.class, new jgd(8))));
+    public static final ub4 j = new ub4("remoteConfigValueForAcceleration", b00.n(irb.p(qhd.class, new jgd(9))));
+    public static final ub4 k = new ub4("isAccelerated", b00.n(irb.p(qhd.class, new jgd(10))));
 
-    public r1e(int i, byte[] bArr) {
-        super(bArr);
-        m2e.k(0, i, bArr.length);
-        this.d = i;
-    }
-
-    @Override // m2e
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
-        }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(ck9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(b00.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // m2e
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // m2e
-    public final int j() {
-        return this.d;
+    @Override // x34
+    public final void a(Object obj, Object obj2) {
+        poe poeVar = (poe) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, poeVar.a);
+        du7Var.a(c, poeVar.b);
+        du7Var.a(d, poeVar.c);
+        du7Var.a(e, null);
+        du7Var.a(f, null);
+        du7Var.a(g, null);
+        du7Var.a(h, null);
+        du7Var.a(i, null);
+        du7Var.a(j, null);
+        du7Var.a(k, null);
     }
 }

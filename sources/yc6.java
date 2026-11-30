@@ -1,34 +1,24 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class yc6 {
-    public SparseArray a;
-
-    public final void a(HashMap hashMap) {
-        if (this.a != null) {
-            for (Map.Entry entry : hashMap.entrySet()) {
-                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
+public final class yc6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public yc6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
+        } else {
+            str = "";
         }
-        this.a = new SparseArray(hashMap.size());
-        ArrayList arrayList = new ArrayList(hashMap.entrySet());
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new mm((byte) 6)));
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Map.Entry entry2 = (Map.Entry) obj;
-            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
-        }
+        sb.append(str);
     }
 }

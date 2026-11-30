@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xr extends s2f {
+public final class xr extends m4f {
     public static volatile xr b;
-    public final gd3 a = new gd3();
+    public final jd3 a = new jd3();
 
     public static xr a() {
         if (b != null) {
@@ -21,14 +21,14 @@ public final class xr extends s2f {
     }
 
     public final void b(Runnable runnable) {
-        gd3 gd3Var = this.a;
-        if (gd3Var.c == null) {
-            synchronized (gd3Var.a) {
-                if (gd3Var.c == null) {
-                    gd3Var.c = gd3.a(Looper.getMainLooper());
+        jd3 jd3Var = this.a;
+        if (jd3Var.c == null) {
+            synchronized (jd3Var.a) {
+                if (jd3Var.c == null) {
+                    jd3Var.c = jd3.a(Looper.getMainLooper());
                 }
             }
         }
-        gd3Var.c.post(runnable);
+        jd3Var.c.post(runnable);
     }
 }

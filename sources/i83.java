@@ -1,87 +1,138 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class i83 implements kn4 {
+public final class i83 extends vjb implements kt4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ i83(Object obj, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i83(Object obj, kx2 kx2Var, byte b) {
+        super(2, kx2Var);
         this.a = b;
-        this.b = obj;
+        this.c = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
-    @Override // kn4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(Object obj, ix2 ix2Var) {
-        h83 h83Var;
-        int i;
-        Object g;
+    @Override // qf0
+    public final kx2 create(Object obj, kx2 kx2Var) {
         byte b = this.a;
-        xbc xbcVar = xbc.a;
-        ey2 ey2Var = ey2.a;
-        Object obj2 = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                if (ix2Var instanceof h83) {
-                    h83Var = (h83) ix2Var;
-                    int i2 = h83Var.b;
-                    if ((i2 & TLObject.FLAG_31) != 0) {
-                        h83Var.b = i2 - TLObject.FLAG_31;
-                        Object obj3 = h83Var.a;
-                        i = h83Var.b;
-                        if (i != 0) {
-                            k0f.b(obj3);
-                            kn4 kn4Var = (kn4) obj2;
-                            w2b w2bVar = (w2b) obj;
-                            if (w2bVar instanceof i79) {
-                                throw ((i79) w2bVar).b;
-                            }
-                            if (w2bVar instanceof t63) {
-                                Object obj4 = ((t63) w2bVar).b;
-                                h83Var.b = 1;
-                                return kn4Var.c(obj4, h83Var) == ey2Var ? ey2Var : xbcVar;
-                            }
-                            if (!(w2bVar instanceof pi4 ? true : w2bVar instanceof fbc)) {
-                                throw new iq2();
-                            }
-                            wtb.i("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
-                        } else {
-                            if (i == 1) {
-                                k0f.b(obj3);
-                                return xbcVar;
-                            }
-                            wtb.i("call to 'resume' before 'invoke' with coroutine");
-                        }
-                        return null;
-                    }
-                }
-                h83Var = new h83(this, ix2Var);
-                Object obj32 = h83Var.a;
-                i = h83Var.b;
-                if (i != 0) {
-                }
-                return null;
+                i83 i83Var = new i83((c4b) obj2, kx2Var, (byte) 0);
+                i83Var.b = obj;
+                return i83Var;
             case 1:
-                x83 x83Var = (x83) obj2;
-                return ((x83Var.h.r() instanceof pi4) || (g = x83Var.g(true, ix2Var)) != ey2Var) ? xbcVar : g;
+                i83 i83Var2 = new i83((qq2) obj2, kx2Var, (byte) 1);
+                i83Var2.b = obj;
+                return i83Var2;
+            case 2:
+                i83 i83Var3 = new i83((ws4) obj2, kx2Var, (byte) 2);
+                i83Var3.b = obj;
+                return i83Var3;
             default:
-                bca bcaVar = (bca) obj;
-                kma kmaVar = (kma) obj2;
-                bcaVar.getClass();
-                kmaVar.h = bcaVar;
-                if (kmaVar.j) {
-                    kmaVar.j = false;
-                    kmaVar.b();
+                i83 i83Var4 = new i83((Set) obj2, kx2Var, (byte) 3);
+                i83Var4.b = obj;
+                return i83Var4;
+        }
+    }
+
+    @Override // kt4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        edc edcVar = edc.a;
+        switch (b) {
+            case 0:
+                return ((i83) create((c4b) obj, (kx2) obj2)).invokeSuspend(edcVar);
+            case 1:
+                ((i83) create((fy2) obj, (kx2) obj2)).invokeSuspend(edcVar);
+                return edcVar;
+            case 2:
+                ((i83) create((dm7) obj, (kx2) obj2)).invokeSuspend(edcVar);
+                return edcVar;
+            default:
+                return ((i83) create((dm7) obj, (kx2) obj2)).invokeSuspend(edcVar);
+        }
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        Unsafe unsafe;
+        long j;
+        int intVolatile;
+        byte b = this.a;
+        edc edcVar = edc.a;
+        boolean z = false;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                e2f.b(obj);
+                c4b c4bVar = (c4b) this.b;
+                if ((c4bVar instanceof w63) && c4bVar.a <= ((c4b) obj2).a) {
+                    z = true;
                 }
-                Object e = kmaVar.e(bcaVar.a.a, hma.a, ix2Var);
-                return e == ey2Var ? e : xbcVar;
+                return Boolean.valueOf(z);
+            case 1:
+                e2f.b(obj);
+                xx2 c = ((fy2) this.b).c();
+                qq2 qq2Var = (qq2) obj2;
+                try {
+                    dvb dvbVar = new dvb();
+                    dvbVar.f = yue.c(yue.b(c), true, dvbVar);
+                    try {
+                        do {
+                            unsafe = ex.a;
+                            j = dvb.h;
+                            intVolatile = unsafe.getIntVolatile(dvbVar, j);
+                            if (intVolatile != 0) {
+                                if (intVolatile != 2 && intVolatile != 3) {
+                                    dvb.n(intVolatile);
+                                    throw null;
+                                }
+                            }
+                            qq2Var.invoke();
+                            return edcVar;
+                        } while (!unsafe.compareAndSwapInt(dvbVar, j, intVolatile, 0));
+                        qq2Var.invoke();
+                        return edcVar;
+                    } finally {
+                        dvbVar.m();
+                    }
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                }
+            case 2:
+                e2f.b(obj);
+                ((ws4) obj2).invoke((dm7) this.b);
+                return edcVar;
+            default:
+                e2f.b(obj);
+                Set keySet = ((dm7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(em2.c(keySet, 10));
+                Iterator it = keySet.iterator();
+                while (it.hasNext()) {
+                    arrayList.add(((kn8) it.next()).a);
+                }
+                Set set = (Set) obj2;
+                if (set != jna.a) {
+                    if (!set.isEmpty()) {
+                        Iterator it2 = set.iterator();
+                        while (it2.hasNext()) {
+                            if (!arrayList.contains((String) it2.next())) {
+                            }
+                        }
+                    }
+                    return Boolean.valueOf(z);
+                }
+                z = true;
+                return Boolean.valueOf(z);
         }
     }
 }

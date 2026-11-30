@@ -17,46 +17,46 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class fu extends l99 {
+public final class fu extends ra9 {
     public final /* synthetic */ byte f3;
     public final /* synthetic */ Object g3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fu(x24 x24Var, Context context, v24 v24Var) {
+    public fu(a34 a34Var, Context context, y24 y24Var) {
         super(context, null);
         this.f3 = (byte) 16;
-        this.g3 = x24Var;
+        this.g3 = a34Var;
         setNestedScrollingEnabled(true);
-        setSelectorRadius(gl.M(4.0f));
-        nrb.l(this, 20, pqb.i6, this.o2);
+        setSelectorRadius(hl.M(4.0f));
+        vsb.l(this, 20, xrb.i6, this.o2);
         setTag(9);
         setItemAnimator(null);
         setLayoutAnimation(null);
         zr zrVar = new zr((byte) 6);
         zrVar.i1(0);
         setLayoutManager(zrVar);
-        setAdapter(v24Var);
+        setAdapter(y24Var);
     }
 
-    @Override // l99
+    @Override // ra9
     public final boolean H0(float f) {
         byte b = this.f3;
         Object obj = this.g3;
         switch (b) {
             case 8:
                 s12 s12Var = ((g32) obj).b;
-                return f >= ((float) ((gl.M(30.0f) + s12Var.Y3[0]) + (!s12Var.a2 ? gl.m : 0)));
+                return f >= ((float) ((hl.M(30.0f) + s12Var.Y3[0]) + (!s12Var.a2 ? hl.m : 0)));
             case 11:
-                s12 s12Var2 = ((l72) obj).b;
-                return f >= ((float) ((gl.M(30.0f) + s12Var2.Y3[0]) + (!s12Var2.a2 ? gl.m : 0)));
+                s12 s12Var2 = ((m72) obj).b;
+                return f >= ((float) ((hl.M(30.0f) + s12Var2.Y3[0]) + (!s12Var2.a2 ? hl.m : 0)));
             default:
                 return super.H0(f);
         }
     }
 
-    @Override // l99
+    @Override // ra9
     public final boolean I0(View view) {
         byte b = this.f3;
         Object obj = this.g3;
@@ -64,14 +64,14 @@ public final class fu extends l99 {
             case 3:
                 return view != ((a71) obj).X;
             case 18:
-                ch4 ch4Var = (ch4) obj;
-                return ch4Var.isEnabled() && ch4Var.K.b();
+                ih4 ih4Var = (ih4) obj;
+                return ih4Var.isEnabled() && ih4Var.K.b();
             default:
                 return super.I0(view);
         }
     }
 
-    @Override // l99
+    @Override // ra9
     public final boolean K0(View view, float f, float f2) {
         byte b = this.f3;
         Object obj = this.g3;
@@ -79,9 +79,9 @@ public final class fu extends l99 {
             case 2:
                 return ((oy0) obj).F0(view, f, f2);
             case 18:
-                if (((ch4) obj).n) {
-                    int M = gl.M(6.0f);
-                    RectF rectF = ((ah4) view).f;
+                if (((ih4) obj).n) {
+                    int M = hl.M(6.0f);
+                    RectF rectF = ((gh4) view).f;
                     float f3 = M;
                     if (rectF.left - f3 < f && rectF.right + f3 > f) {
                         return false;
@@ -93,20 +93,20 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99
+    @Override // ra9
     public final Integer Z0(int i) {
         int i2;
         byte b = this.f3;
         Object obj = this.g3;
-        kqb kqbVar = this.o2;
+        trb trbVar = this.o2;
         switch (b) {
             case 14:
                 i2 = ((DataSettingsActivity) obj).resetDownloadRow;
-                return i == i2 ? Integer.valueOf(pqb.p1(0.1f, pqb.v0(pqb.p7, kqbVar))) : Integer.valueOf(pqb.v0(pqb.i6, kqbVar));
+                return i == i2 ? Integer.valueOf(xrb.p1(0.1f, xrb.v0(xrb.p7, trbVar))) : Integer.valueOf(xrb.v0(xrb.i6, trbVar));
             case 17:
-                ArrayList arrayList = ((kg4) obj).Q;
-                bg4 bg4Var = (i < 0 || i >= arrayList.size()) ? null : (bg4) arrayList.get(i);
-                return (bg4Var == null || !bg4Var.l) ? Integer.valueOf(pqb.v0(pqb.i6, kqbVar)) : Integer.valueOf(pqb.p1(0.12f, pqb.v0(pqb.p7, kqbVar)));
+                ArrayList arrayList = ((qg4) obj).Q;
+                hg4 hg4Var = (i < 0 || i >= arrayList.size()) ? null : (hg4) arrayList.get(i);
+                return (hg4Var == null || !hg4Var.l) ? Integer.valueOf(xrb.v0(xrb.i6, trbVar)) : Integer.valueOf(xrb.p1(0.12f, xrb.v0(xrb.p7, trbVar)));
             case 24:
                 return 0;
             default:
@@ -121,14 +121,14 @@ public final class fu extends l99 {
     /* JADX WARN: Type inference failed for: r15v11 */
     /* JADX WARN: Type inference failed for: r15v17 */
     /* JADX WARN: Type inference failed for: r15v8, types: [boolean, int] */
-    @Override // l99, android.view.ViewGroup, android.view.View
+    @Override // ra9, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void dispatchDraw(Canvas canvas) {
         a aVar;
-        qa6 qa6Var;
-        t67 t67Var;
+        vb6 vb6Var;
+        v77 v77Var;
         int i;
         int i2;
         ArrayList arrayList;
@@ -136,7 +136,7 @@ public final class fu extends l99 {
         float f;
         int i4;
         fu fuVar;
-        t57 currentMessagesGroup;
+        v67 currentMessagesGroup;
         int i5;
         int backgroundDrawableLeft;
         int backgroundDrawableRight;
@@ -146,7 +146,7 @@ public final class fu extends l99 {
         int i8;
         int i9;
         int i10;
-        t57 currentMessagesGroup2;
+        v67 currentMessagesGroup2;
         View view;
         byte b = this.f3;
         float f2 = 0.0f;
@@ -158,15 +158,15 @@ public final class fu extends l99 {
                 tx1 tx1Var = (tx1) obj;
                 fu fuVar2 = tx1Var.c;
                 if (fuVar2.getLayoutManager() != null && fuVar2.getAdapter() != null && fuVar2.getAdapter().b() != 0) {
-                    float M = tx1Var.h - gl.M(8.0f);
-                    tx1Var.e = M - gl.M(16.0f);
+                    float M = tx1Var.h - hl.M(8.0f);
+                    tx1Var.e = M - hl.M(16.0f);
                     jl0 jl0Var = tx1Var.r;
                     if (jl0Var != null) {
                         jl0Var.draw(canvas);
                     }
-                    RectF rectF = gl.P;
-                    rectF.set((getMeasuredWidth() / 2.0f) - gl.M(12.0f), M - gl.M(4.0f), (getMeasuredWidth() / 2.0f) + gl.M(12.0f), M);
-                    canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), tx1Var.d);
+                    RectF rectF = hl.P;
+                    rectF.set((getMeasuredWidth() / 2.0f) - hl.M(12.0f), M - hl.M(4.0f), (getMeasuredWidth() / 2.0f) + hl.M(12.0f), M);
+                    canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), tx1Var.d);
                     super.dispatchDraw(canvas);
                     break;
                 } else {
@@ -179,11 +179,11 @@ public final class fu extends l99 {
                 ((l81) obj).G = false;
                 break;
             case 19:
-                if (getAdapter() == ((vh4) obj).V) {
+                if (getAdapter() == ((ci4) obj).V) {
                     for (int i11 = 0; i11 < getChildCount(); i11++) {
                         if (U(getChildAt(i11)).f == 1) {
                             canvas.save();
-                            canvas.translate(getChildAt(i11).getX(), (getChildAt(i11).getY() - getChildAt(i11).getMeasuredHeight()) + gl.M(2.0f));
+                            canvas.translate(getChildAt(i11).getX(), (getChildAt(i11).getY() - getChildAt(i11).getMeasuredHeight()) + hl.M(2.0f));
                             getChildAt(i11).draw(canvas);
                             canvas.restore();
                             invalidate();
@@ -194,93 +194,93 @@ public final class fu extends l99 {
                 break;
             case 23:
                 super.dispatchDraw(canvas);
-                bd5 bd5Var = (bd5) obj;
-                if (bd5Var.A0 != null && bd5Var.B0 >= 1.0f) {
+                fe5 fe5Var = (fe5) obj;
+                if (fe5Var.A0 != null && fe5Var.B0 >= 1.0f) {
                     canvas.save();
-                    int measuredHeight = bd5Var.A0.getMeasuredHeight();
-                    aVar = ((e) bd5Var).actionBar;
+                    int measuredHeight = fe5Var.A0.getMeasuredHeight();
+                    aVar = ((e) fe5Var).actionBar;
                     canvas.translate(0.0f, -(measuredHeight - aVar.getMeasuredHeight()));
-                    bd5Var.A0.draw(canvas);
+                    fe5Var.A0.draw(canvas);
                     canvas.restore();
                     break;
                 }
                 break;
             case 24:
-                a78 a78Var = (a78) obj;
+                h88 h88Var = (h88) obj;
                 int i12 = -1;
-                if (!a78Var.g0) {
+                if (!h88Var.g0) {
                     int i13 = 0;
                     while (true) {
                         if (i13 < getChildCount()) {
                             View childAt = getChildAt(i13);
-                            if (!(childAt instanceof la6) || (qa6Var = ((la6) childAt).L) == null) {
+                            if (!(childAt instanceof qb6) || (vb6Var = ((qb6) childAt).L) == null) {
                                 i13++;
                             } else {
-                                i12 = qa6Var.a;
+                                i12 = vb6Var.a;
                             }
                         }
                     }
                 }
-                if (i12 > a78Var.G) {
-                    a78Var.G = i12;
-                    mn2 mn2Var = a78Var.j0.H1;
-                    if (mn2Var != null) {
-                        mn2Var.setCount(a78Var.getUnreadMessagesCount());
+                if (i12 > h88Var.G) {
+                    h88Var.G = i12;
+                    nn2 nn2Var = h88Var.j0.N1;
+                    if (nn2Var != null) {
+                        nn2Var.setCount(h88Var.getUnreadMessagesCount());
                     }
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 25:
-                yd6 yd6Var = (yd6) obj;
-                RectF rectF2 = yd6Var.a0;
-                if (yd6Var.Z != null) {
-                    int M2 = gl.M(12.0f);
-                    yd6Var.Z.setBounds(-M2, yd6Var.b0 - M2, getWidth() + M2, getHeight() + M2);
-                    yd6Var.Z.draw(canvas);
-                    byte b2 = yd6Var.N0;
+                df6 df6Var = (df6) obj;
+                RectF rectF2 = df6Var.a0;
+                if (df6Var.Z != null) {
+                    int M2 = hl.M(12.0f);
+                    df6Var.Z.setBounds(-M2, df6Var.b0 - M2, getWidth() + M2, getHeight() + M2);
+                    df6Var.Z.draw(canvas);
+                    byte b2 = df6Var.N0;
                     if (b2 == 0 || b2 == 1) {
-                        int M3 = gl.M(36.0f);
-                        rectF2.set((getWidth() - M3) / 2.0f, gl.M(10.0f) + yd6Var.b0, (getWidth() + M3) / 2.0f, gl.M(4.0f) + r7);
-                        pqb.s0.setColor(yd6Var.getThemedColor(pqb.zj));
-                        canvas.drawRoundRect(rectF2, gl.M(2.0f), gl.M(2.0f), pqb.s0);
+                        int M3 = hl.M(36.0f);
+                        rectF2.set((getWidth() - M3) / 2.0f, hl.M(10.0f) + df6Var.b0, (getWidth() + M3) / 2.0f, hl.M(4.0f) + r7);
+                        xrb.s0.setColor(df6Var.getThemedColor(xrb.zj));
+                        canvas.drawRoundRect(rectF2, hl.M(2.0f), hl.M(2.0f), xrb.s0);
                     }
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 26:
                 int i14 = 1;
-                t67 t67Var2 = (t67) obj;
-                y81 y81Var = t67Var2.b;
+                v77 v77Var2 = (v77) obj;
+                y81 y81Var = v77Var2.b;
                 for (int i15 = 0; i15 < getChildCount(); i15++) {
                     View childAt2 = getChildAt(i15);
-                    if (childAt2 instanceof ec2) {
-                        ((ec2) childAt2).B3(y81Var.getMeasuredWidth(), y81Var.getBackgroundSizeY());
+                    if (childAt2 instanceof fc2) {
+                        ((fc2) childAt2).B3(y81Var.getMeasuredWidth(), y81Var.getBackgroundSizeY());
                     }
                 }
                 int childCount = getChildCount();
-                t57 t57Var = null;
+                v67 v67Var = null;
                 for (int i16 = 0; i16 < childCount; i16++) {
                     View childAt3 = getChildAt(i16);
-                    if ((childAt3 instanceof ec2) && ((currentMessagesGroup2 = ((ec2) childAt3).getCurrentMessagesGroup()) == null || currentMessagesGroup2 != t57Var)) {
-                        t57Var = currentMessagesGroup2;
+                    if ((childAt3 instanceof fc2) && ((currentMessagesGroup2 = ((fc2) childAt3).getCurrentMessagesGroup()) == null || currentMessagesGroup2 != v67Var)) {
+                        v67Var = currentMessagesGroup2;
                     }
                 }
                 int i17 = 0;
                 while (i17 < 3) {
-                    z67 z67Var = t67Var2.d0;
-                    ArrayList arrayList2 = z67Var.F;
-                    fu fuVar3 = t67Var2.f;
-                    z67Var.F.clear();
+                    b87 b87Var = v77Var2.d0;
+                    ArrayList arrayList2 = b87Var.F;
+                    fu fuVar3 = v77Var2.f;
+                    b87Var.F.clear();
                     int i18 = 2;
                     if (i17 != 2 || fuVar3.W1) {
                         int i19 = z ? 1 : 0;
                         ?? r15 = z;
                         while (i19 < childCount) {
                             View childAt4 = fuVar3.getChildAt(i19);
-                            if (childAt4 instanceof ec2) {
-                                ec2 ec2Var = (ec2) childAt4;
-                                if (childAt4.getY() <= fuVar3.getHeight() && childAt4.getY() + childAt4.getHeight() >= f2 && (currentMessagesGroup = ec2Var.getCurrentMessagesGroup()) != null) {
-                                    s57 s57Var = currentMessagesGroup.m;
+                            if (childAt4 instanceof fc2) {
+                                fc2 fc2Var = (fc2) childAt4;
+                                if (childAt4.getY() <= fuVar3.getHeight() && childAt4.getY() + childAt4.getHeight() >= f2 && (currentMessagesGroup = fc2Var.getCurrentMessagesGroup()) != null) {
+                                    u67 u67Var = currentMessagesGroup.m;
                                     if (i17 == 0) {
                                         i5 = i14;
                                         if (currentMessagesGroup.d.size() == i5) {
@@ -288,87 +288,87 @@ public final class fu extends l99 {
                                     } else {
                                         i5 = i14;
                                     }
-                                    if ((i17 != i5 || s57Var.i) && ((i17 != 0 || !ec2Var.getMessageObject().Z) && (i17 != 1 || ec2Var.getMessageObject().Z))) {
-                                        boolean z2 = ec2Var.Ma;
+                                    if ((i17 != i5 || u67Var.i) && ((i17 != 0 || !fc2Var.getMessageObject().Z) && (i17 != 1 || fc2Var.getMessageObject().Z))) {
+                                        boolean z2 = fc2Var.Ma;
                                         if (i17 == i18) {
                                             if (!z2) {
                                             }
                                             if (!arrayList2.contains(currentMessagesGroup)) {
-                                                s57Var.a = r15;
-                                                s57Var.b = r15;
-                                                s57Var.c = r15;
-                                                s57Var.d = r15;
-                                                s57Var.l = r15;
-                                                s57Var.k = r15;
-                                                s57Var.m = ec2Var;
+                                                u67Var.a = r15;
+                                                u67Var.b = r15;
+                                                u67Var.c = r15;
+                                                u67Var.d = r15;
+                                                u67Var.l = r15;
+                                                u67Var.k = r15;
+                                                u67Var.m = fc2Var;
                                                 arrayList2.add(currentMessagesGroup);
                                             }
-                                            s57Var.k = ec2Var.L2();
-                                            s57Var.l = ec2Var.K2();
-                                            backgroundDrawableLeft = ec2Var.getBackgroundDrawableLeft() + ec2Var.getLeft();
-                                            backgroundDrawableRight = ec2Var.getBackgroundDrawableRight() + ec2Var.getLeft();
-                                            backgroundDrawableTop = ec2Var.getBackgroundDrawableTop() + ec2Var.getPaddingTop() + ec2Var.getTop();
-                                            int backgroundDrawableBottom = ec2Var.getBackgroundDrawableBottom() + ec2Var.getPaddingTop() + ec2Var.getTop();
-                                            if ((ec2Var.getCurrentPosition().l & 4) == 0) {
-                                                backgroundDrawableTop -= gl.M(10.0f);
+                                            u67Var.k = fc2Var.L2();
+                                            u67Var.l = fc2Var.K2();
+                                            backgroundDrawableLeft = fc2Var.getBackgroundDrawableLeft() + fc2Var.getLeft();
+                                            backgroundDrawableRight = fc2Var.getBackgroundDrawableRight() + fc2Var.getLeft();
+                                            backgroundDrawableTop = fc2Var.getBackgroundDrawableTop() + fc2Var.getPaddingTop() + fc2Var.getTop();
+                                            int backgroundDrawableBottom = fc2Var.getBackgroundDrawableBottom() + fc2Var.getPaddingTop() + fc2Var.getTop();
+                                            if ((fc2Var.getCurrentPosition().l & 4) == 0) {
+                                                backgroundDrawableTop -= hl.M(10.0f);
                                             }
-                                            if ((ec2Var.getCurrentPosition().l & 8) == 0) {
-                                                backgroundDrawableBottom = gl.M(10.0f) + backgroundDrawableBottom;
+                                            if ((fc2Var.getCurrentPosition().l & 8) == 0) {
+                                                backgroundDrawableBottom = hl.M(10.0f) + backgroundDrawableBottom;
                                             }
                                             i6 = backgroundDrawableBottom;
-                                            if (ec2Var.Ma) {
-                                                s57Var.m = ec2Var;
+                                            if (fc2Var.Ma) {
+                                                u67Var.m = fc2Var;
                                             }
-                                            i7 = s57Var.b;
+                                            i7 = u67Var.b;
                                             if (i7 != 0 || backgroundDrawableTop < i7) {
-                                                s57Var.b = backgroundDrawableTop;
+                                                u67Var.b = backgroundDrawableTop;
                                             }
-                                            i8 = s57Var.d;
+                                            i8 = u67Var.d;
                                             if (i8 != 0 || i6 > i8) {
-                                                s57Var.d = i6;
+                                                u67Var.d = i6;
                                             }
-                                            i9 = s57Var.a;
+                                            i9 = u67Var.a;
                                             if (i9 != 0 || backgroundDrawableLeft < i9) {
-                                                s57Var.a = backgroundDrawableLeft;
+                                                u67Var.a = backgroundDrawableLeft;
                                             }
-                                            i10 = s57Var.c;
+                                            i10 = u67Var.c;
                                             if (i10 != 0 || backgroundDrawableRight > i10) {
-                                                s57Var.c = backgroundDrawableRight;
+                                                u67Var.c = backgroundDrawableRight;
                                             }
                                         } else {
                                             if (z2) {
                                             }
                                             if (!arrayList2.contains(currentMessagesGroup)) {
                                             }
-                                            s57Var.k = ec2Var.L2();
-                                            s57Var.l = ec2Var.K2();
-                                            backgroundDrawableLeft = ec2Var.getBackgroundDrawableLeft() + ec2Var.getLeft();
-                                            backgroundDrawableRight = ec2Var.getBackgroundDrawableRight() + ec2Var.getLeft();
-                                            backgroundDrawableTop = ec2Var.getBackgroundDrawableTop() + ec2Var.getPaddingTop() + ec2Var.getTop();
-                                            int backgroundDrawableBottom2 = ec2Var.getBackgroundDrawableBottom() + ec2Var.getPaddingTop() + ec2Var.getTop();
-                                            if ((ec2Var.getCurrentPosition().l & 4) == 0) {
+                                            u67Var.k = fc2Var.L2();
+                                            u67Var.l = fc2Var.K2();
+                                            backgroundDrawableLeft = fc2Var.getBackgroundDrawableLeft() + fc2Var.getLeft();
+                                            backgroundDrawableRight = fc2Var.getBackgroundDrawableRight() + fc2Var.getLeft();
+                                            backgroundDrawableTop = fc2Var.getBackgroundDrawableTop() + fc2Var.getPaddingTop() + fc2Var.getTop();
+                                            int backgroundDrawableBottom2 = fc2Var.getBackgroundDrawableBottom() + fc2Var.getPaddingTop() + fc2Var.getTop();
+                                            if ((fc2Var.getCurrentPosition().l & 4) == 0) {
                                             }
-                                            if ((ec2Var.getCurrentPosition().l & 8) == 0) {
+                                            if ((fc2Var.getCurrentPosition().l & 8) == 0) {
                                             }
                                             i6 = backgroundDrawableBottom2;
-                                            if (ec2Var.Ma) {
+                                            if (fc2Var.Ma) {
                                             }
-                                            i7 = s57Var.b;
+                                            i7 = u67Var.b;
                                             if (i7 != 0) {
                                             }
-                                            s57Var.b = backgroundDrawableTop;
-                                            i8 = s57Var.d;
+                                            u67Var.b = backgroundDrawableTop;
+                                            i8 = u67Var.d;
                                             if (i8 != 0) {
                                             }
-                                            s57Var.d = i6;
-                                            i9 = s57Var.a;
+                                            u67Var.d = i6;
+                                            i9 = u67Var.a;
                                             if (i9 != 0) {
                                             }
-                                            s57Var.a = backgroundDrawableLeft;
-                                            i10 = s57Var.c;
+                                            u67Var.a = backgroundDrawableLeft;
+                                            i10 = u67Var.c;
                                             if (i10 != 0) {
                                             }
-                                            s57Var.c = backgroundDrawableRight;
+                                            u67Var.c = backgroundDrawableRight;
                                         }
                                     }
                                 }
@@ -382,9 +382,9 @@ public final class fu extends l99 {
                         int i20 = 0;
                         ArrayList arrayList3 = arrayList2;
                         while (i20 < arrayList3.size()) {
-                            t57 t57Var2 = (t57) arrayList3.get(i20);
-                            if (t57Var2 == null) {
-                                t67Var = t67Var2;
+                            v67 v67Var2 = (v67) arrayList3.get(i20);
+                            if (v67Var2 == null) {
+                                v77Var = v77Var2;
                                 i2 = i17;
                                 arrayList = arrayList3;
                                 i3 = i20;
@@ -392,33 +392,33 @@ public final class fu extends l99 {
                                 i4 = childCount;
                                 fuVar = fuVar3;
                             } else {
-                                s57 s57Var2 = t57Var2.m;
-                                float U1 = s57Var2.m.U1(true);
-                                float f4 = s57Var2.a + U1 + s57Var2.e;
-                                float f5 = s57Var2.b + s57Var2.f;
-                                float f6 = s57Var2.g + s57Var2.c + U1;
-                                float f7 = s57Var2.d + s57Var2.h;
-                                if (!s57Var2.j) {
-                                    f5 += s57Var2.m.getTranslationY();
-                                    f7 += s57Var2.m.getTranslationY();
+                                u67 u67Var2 = v67Var2.m;
+                                float U1 = u67Var2.m.U1(true);
+                                float f4 = u67Var2.a + U1 + u67Var2.e;
+                                float f5 = u67Var2.b + u67Var2.f;
+                                float f6 = u67Var2.g + u67Var2.c + U1;
+                                float f7 = u67Var2.d + u67Var2.h;
+                                if (!u67Var2.j) {
+                                    f5 += u67Var2.m.getTranslationY();
+                                    f7 += u67Var2.m.getTranslationY();
                                 }
-                                if (f5 < (-gl.M(20.0f))) {
-                                    f5 = -gl.M(20.0f);
+                                if (f5 < (-hl.M(20.0f))) {
+                                    f5 = -hl.M(20.0f);
                                 }
                                 float f8 = f5;
-                                if (f7 > gl.M(20.0f) + fuVar3.getMeasuredHeight()) {
-                                    f7 = gl.M(20.0f) + fuVar3.getMeasuredHeight();
+                                if (f7 > hl.M(20.0f) + fuVar3.getMeasuredHeight()) {
+                                    f7 = hl.M(20.0f) + fuVar3.getMeasuredHeight();
                                 }
                                 float f9 = f7;
-                                boolean z3 = (s57Var2.m.getScaleX() == 1.0f && s57Var2.m.getScaleY() == 1.0f) ? false : true;
+                                boolean z3 = (u67Var2.m.getScaleX() == 1.0f && u67Var2.m.getScaleY() == 1.0f) ? false : true;
                                 if (z3) {
                                     canvas.save();
-                                    t67Var = t67Var2;
+                                    v77Var = v77Var2;
                                     i = childCount;
                                     i2 = i17;
-                                    canvas.scale(s57Var2.m.getScaleX(), s57Var2.m.getScaleY(), dp1.z(f6, f4, f3, f4), dp1.z(f9, f8, f3, f8));
+                                    canvas.scale(u67Var2.m.getScaleX(), u67Var2.m.getScaleY(), dp1.z(f6, f4, f3, f4), dp1.z(f9, f8, f3, f8));
                                 } else {
-                                    t67Var = t67Var2;
+                                    v77Var = v77Var2;
                                     i = childCount;
                                     i2 = i17;
                                 }
@@ -427,18 +427,18 @@ public final class fu extends l99 {
                                 f = f3;
                                 i4 = i;
                                 fuVar = fuVar3;
-                                s57Var2.m.K0(canvas, (int) f4, (int) f8, (int) f6, (int) f9, s57Var2.k, s57Var2.l, false, 0);
-                                s57Var2.m = null;
-                                s57Var2.o = t57Var2.c;
+                                u67Var2.m.K0(canvas, (int) f4, (int) f8, (int) f6, (int) f9, u67Var2.k, u67Var2.l, false, 0);
+                                u67Var2.m = null;
+                                u67Var2.o = v67Var2.c;
                                 if (z3) {
                                     canvas.restore();
                                     for (int i21 = 0; i21 < i4; i21++) {
                                         View childAt5 = fuVar.getChildAt(i21);
-                                        if (childAt5 instanceof ec2) {
-                                            ec2 ec2Var2 = (ec2) childAt5;
-                                            if (ec2Var2.getCurrentMessagesGroup() == t57Var2) {
-                                                int left = ec2Var2.getLeft();
-                                                int top = ec2Var2.getTop();
+                                        if (childAt5 instanceof fc2) {
+                                            fc2 fc2Var2 = (fc2) childAt5;
+                                            if (fc2Var2.getCurrentMessagesGroup() == v67Var2) {
+                                                int left = fc2Var2.getLeft();
+                                                int top = fc2Var2.getTop();
                                                 childAt5.setPivotX(((f6 - f4) / f) + (f4 - left));
                                                 childAt5.setPivotY(((f9 - f8) / f) + (f8 - top));
                                             }
@@ -452,13 +452,13 @@ public final class fu extends l99 {
                             i17 = i2;
                             arrayList3 = arrayList;
                             i20 = i3 + 1;
-                            t67Var2 = t67Var;
+                            v77Var2 = v77Var;
                         }
                     }
                     i17++;
                     childCount = childCount;
                     f3 = f3;
-                    t67Var2 = t67Var2;
+                    v77Var2 = v77Var2;
                     f2 = 0.0f;
                     z = false;
                     i14 = 1;
@@ -466,19 +466,19 @@ public final class fu extends l99 {
                 super.dispatchDraw(canvas);
                 break;
             case 27:
-                f68 f68Var = (f68) obj;
-                Paint paint = f68Var.x;
-                RectF rectF3 = f68Var.s;
-                RectF rectF4 = f68Var.r;
-                RectF rectF5 = f68Var.n;
-                a66 a66Var = f68Var.b;
-                if (!f68Var.f.isEmpty()) {
-                    float e = f68Var.e.e(false, f68Var.d);
+                m78 m78Var = (m78) obj;
+                Paint paint = m78Var.x;
+                RectF rectF3 = m78Var.s;
+                RectF rectF4 = m78Var.r;
+                RectF rectF5 = m78Var.n;
+                e76 e76Var = m78Var.b;
+                if (!m78Var.f.isEmpty()) {
+                    float e = m78Var.e.e(false, m78Var.d);
                     double d = e;
                     int j = Utilities.j((int) Math.floor(d), r9.size() - 1, 0);
                     int j2 = Utilities.j((int) Math.ceil(d), r9.size() - 1, 0);
-                    View m = a66Var.m(j);
-                    View m2 = a66Var.m(j2);
+                    View m = e76Var.m(j);
+                    View m2 = e76Var.m(j2);
                     if (m != null) {
                         view = m;
                     } else if (m2 != null) {
@@ -489,8 +489,8 @@ public final class fu extends l99 {
                         m = m2;
                     }
                     rectF4.set(m.getLeft(), m.getTop(), m.getRight(), m.getBottom());
-                    gl.W1(e - j, rectF5, rectF4, rectF3);
-                    paint.setColor(f68Var.y);
+                    hl.W1(e - j, rectF5, rectF4, rectF3);
+                    paint.setColor(m78Var.y);
                     float height = rectF3.height() / 2.0f;
                     canvas.drawRoundRect(rectF3, height, height, paint);
                     super.dispatchDraw(canvas);
@@ -504,50 +504,50 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99, android.view.ViewGroup, android.view.View
+    @Override // ra9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        yc ycVar;
-        na9 L;
+        zc zcVar;
+        ub9 L;
         byte b = this.f3;
         Object obj = this.g3;
         switch (b) {
             case 9:
                 if (motionEvent.getActionMasked() == 0) {
                     x42 x42Var = (x42) obj;
-                    if (motionEvent.getY() < x42Var.t0 && (ycVar = x42Var.K) != null && ycVar.getVisibility() == 0 && (L = L(0)) != null && motionEvent.getY() >= gl.M(32.0f) + Math.max(0, L.a.getTop())) {
+                    if (motionEvent.getY() < x42Var.t0 && (zcVar = x42Var.K) != null && zcVar.getVisibility() == 0 && (L = L(0)) != null && motionEvent.getY() >= hl.M(32.0f) + Math.max(0, L.a.getTop())) {
                     }
                 }
                 break;
             case 22:
-                if (!((tu4) obj).L) {
+                if (!((cv4) obj).L) {
                     break;
                 }
                 break;
             case 24:
-                if (!((a78) obj).g0) {
+                if (!((h88) obj).g0) {
                     break;
                 }
                 break;
             case 25:
-                if (motionEvent.getActionMasked() != 0 || motionEvent.getY() >= ((yd6) obj).b0) {
+                if (motionEvent.getActionMasked() != 0 || motionEvent.getY() >= ((df6) obj).b0) {
                     break;
                 }
                 break;
             case 28:
-                q69 q69Var = (q69) obj;
+                w79 w79Var = (w79) obj;
                 if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    if (motionEvent.getAction() == 1 && q69Var.getPullingLeftProgress() > 0.95f) {
-                        q69Var.o();
-                    } else if (q69Var.C0 != 0.0f) {
-                        ValueAnimator valueAnimator = q69Var.z0;
+                    if (motionEvent.getAction() == 1 && w79Var.getPullingLeftProgress() > 0.95f) {
+                        w79Var.o();
+                    } else if (w79Var.C0 != 0.0f) {
+                        ValueAnimator valueAnimator = w79Var.z0;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
                         }
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(q69Var.C0, 0.0f);
-                        q69Var.z0 = ofFloat;
-                        ofFloat.addUpdateListener(new i08(q69Var, (byte) 27));
-                        q69Var.z0.setDuration(150L);
-                        q69Var.z0.start();
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(w79Var.C0, 0.0f);
+                        w79Var.z0 = ofFloat;
+                        ofFloat.addUpdateListener(new p18(w79Var, (byte) 27));
+                        w79Var.z0.setDuration(150L);
+                        w79Var.z0.start();
                     }
                 }
                 break;
@@ -557,12 +557,12 @@ public final class fu extends l99 {
 
     /* JADX WARN: Removed duplicated region for block: B:69:0x015d  */
     /* JADX WARN: Removed duplicated region for block: B:70:0x0162  */
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        ec2 ec2Var;
+        fc2 fc2Var;
         ImageReceiver avatarImage;
         boolean z;
         int y;
@@ -572,47 +572,47 @@ public final class fu extends l99 {
         switch (b2) {
             case 5:
                 yf1 yf1Var = (yf1) obj;
-                if (view instanceof mc2) {
+                if (view instanceof nc2) {
                     canvas.save();
                     canvas.translate(view.getX(), view.getY());
-                    ((mc2) view).a(canvas);
+                    ((nc2) view).a(canvas);
                     canvas.restore();
                 }
                 boolean drawChild = super.drawChild(canvas, view, j);
-                if ((view instanceof ec2) && (avatarImage = (ec2Var = (ec2) view).getAvatarImage()) != null) {
-                    if (!ec2Var.getMessageObject().Z) {
+                if ((view instanceof fc2) && (avatarImage = (fc2Var = (fc2) view).getAvatarImage()) != null) {
+                    if (!fc2Var.getMessageObject().Z) {
                         yf1Var.w.getClass();
-                        if (RecyclerView.S(ec2Var) != -1) {
+                        if (RecyclerView.S(fc2Var) != -1) {
                             z = true;
-                            if (!ec2Var.getMessageObject().Z) {
+                            if (!fc2Var.getMessageObject().Z) {
                                 avatarImage.v0(false, false);
                                 break;
                             } else {
                                 int y2 = (int) view.getY();
-                                if (ec2Var.n() && (b = yf1Var.w.U(view).b()) >= 0) {
+                                if (fc2Var.n() && (b = yf1Var.w.U(view).b()) >= 0) {
                                     if (yf1Var.w.L(b + 1) != null) {
                                         avatarImage.v0(false, false);
                                         break;
                                     }
                                 }
-                                float checkBoxTranslation = ec2Var.getCheckBoxTranslation() + ec2Var.getSlidingOffsetX();
-                                int layoutHeight = ec2Var.getLayoutHeight() + ((int) view.getY());
+                                float checkBoxTranslation = fc2Var.getCheckBoxTranslation() + fc2Var.getSlidingOffsetX();
+                                int layoutHeight = fc2Var.getLayoutHeight() + ((int) view.getY());
                                 int measuredHeight = yf1Var.w.getMeasuredHeight() - yf1Var.w.getPaddingBottom();
                                 if (layoutHeight > measuredHeight) {
                                     layoutHeight = measuredHeight;
                                 }
-                                if (ec2Var.j() && (r13 = yf1Var.w.U(view).b()) >= 0) {
+                                if (fc2Var.j() && (r13 = yf1Var.w.U(view).b()) >= 0) {
                                     int i = 0;
                                     while (i < 20) {
                                         i++;
                                         int b3 = b3 - 1;
-                                        na9 L = yf1Var.w.L(b3);
+                                        ub9 L = yf1Var.w.L(b3);
                                         if (L != null) {
                                             View view2 = L.a;
                                             int top = view2.getTop();
-                                            if (view2 instanceof ec2) {
-                                                ec2Var = (ec2) view2;
-                                                if (ec2Var.j()) {
+                                            if (view2 instanceof fc2) {
+                                                fc2Var = (fc2) view2;
+                                                if (fc2Var.j()) {
                                                     y2 = top;
                                                 }
                                             }
@@ -620,25 +620,25 @@ public final class fu extends l99 {
                                         }
                                     }
                                 }
-                                if (layoutHeight - gl.M(48.0f) < y2) {
-                                    layoutHeight = gl.M(48.0f) + y2;
+                                if (layoutHeight - hl.M(48.0f) < y2) {
+                                    layoutHeight = hl.M(48.0f) + y2;
                                 }
-                                if (!ec2Var.n() && layoutHeight > (y = (int) (ec2Var.getY() + ec2Var.getMeasuredHeight()))) {
+                                if (!fc2Var.n() && layoutHeight > (y = (int) (fc2Var.getY() + fc2Var.getMeasuredHeight()))) {
                                     layoutHeight = y;
                                 }
                                 canvas.save();
                                 if (checkBoxTranslation != 0.0f) {
                                     canvas.translate(checkBoxTranslation, 0.0f);
                                 }
-                                if (ec2Var.getCurrentMessagesGroup() != null && ec2Var.getCurrentMessagesGroup().m.j) {
-                                    layoutHeight = (int) (layoutHeight - ec2Var.getTranslationY());
+                                if (fc2Var.getCurrentMessagesGroup() != null && fc2Var.getCurrentMessagesGroup().m.j) {
+                                    layoutHeight = (int) (layoutHeight - fc2Var.getTranslationY());
                                 }
                                 if (z) {
-                                    avatarImage.M0 = layoutHeight - gl.M(44.0f);
+                                    avatarImage.M0 = layoutHeight - hl.M(44.0f);
                                 }
-                                if (ec2Var.a()) {
-                                    avatarImage.setAlpha(ec2Var.getAlpha());
-                                    canvas.scale(ec2Var.getScaleX(), ec2Var.getScaleY(), ec2Var.getPivotX() + ec2Var.getX(), ec2Var.getY() + (ec2Var.getHeight() >> 1));
+                                if (fc2Var.a()) {
+                                    avatarImage.setAlpha(fc2Var.getAlpha());
+                                    canvas.scale(fc2Var.getScaleX(), fc2Var.getScaleY(), fc2Var.getPivotX() + fc2Var.getX(), fc2Var.getY() + (fc2Var.getHeight() >> 1));
                                 } else {
                                     avatarImage.setAlpha(1.0f);
                                 }
@@ -652,50 +652,50 @@ public final class fu extends l99 {
                         }
                     }
                     z = false;
-                    if (!ec2Var.getMessageObject().Z) {
+                    if (!fc2Var.getMessageObject().Z) {
                     }
                 }
                 break;
             case 19:
-                if (getAdapter() != ((vh4) obj).V || U(view).f != 1) {
+                if (getAdapter() != ((ci4) obj).V || U(view).f != 1) {
                     break;
                 }
                 break;
             case 26:
-                if (!(view instanceof ec2)) {
+                if (!(view instanceof fc2)) {
                     break;
                 } else {
-                    ec2 ec2Var2 = (ec2) view;
+                    fc2 fc2Var2 = (fc2) view;
                     boolean drawChild2 = super.drawChild(canvas, view, j);
-                    ec2Var2.S0(canvas);
+                    fc2Var2.S0(canvas);
                     canvas.save();
-                    canvas.translate(ec2Var2.getX(), ec2Var2.getY());
+                    canvas.translate(fc2Var2.getX(), fc2Var2.getY());
                     canvas.save();
-                    canvas.scale(ec2Var2.getScaleX(), ec2Var2.getScaleY(), ec2Var2.getPivotX(), ec2Var2.getPivotY());
-                    ec2Var2.c1(canvas, true);
-                    ec2Var2.V2(true);
-                    ec2Var2.g1(canvas);
-                    if (ec2Var2.getCurrentMessagesGroup() == null || ((ec2Var2.getCurrentPosition() != null && (((ec2Var2.getCurrentPosition().l & ec2Var2.G()) != 0 && (ec2Var2.getCurrentPosition().l & 1) != 0) || (ec2Var2.getCurrentMessagesGroup() != null && ec2Var2.getCurrentMessagesGroup().i))) || ec2Var2.getTransitionParams().x0)) {
-                        ec2Var2.Q0(ec2Var2.getAlpha(), canvas, false);
-                        ec2Var2.q1(canvas, ec2Var2.getAlpha(), null);
-                        ec2Var2.V0(canvas, ec2Var2.getAlpha());
+                    canvas.scale(fc2Var2.getScaleX(), fc2Var2.getScaleY(), fc2Var2.getPivotX(), fc2Var2.getPivotY());
+                    fc2Var2.c1(canvas, true);
+                    fc2Var2.V2(true);
+                    fc2Var2.g1(canvas);
+                    if (fc2Var2.getCurrentMessagesGroup() == null || ((fc2Var2.getCurrentPosition() != null && (((fc2Var2.getCurrentPosition().l & fc2Var2.F()) != 0 && (fc2Var2.getCurrentPosition().l & 1) != 0) || (fc2Var2.getCurrentMessagesGroup() != null && fc2Var2.getCurrentMessagesGroup().i))) || fc2Var2.getTransitionParams().x0)) {
+                        fc2Var2.Q0(fc2Var2.getAlpha(), canvas, false);
+                        fc2Var2.q1(canvas, fc2Var2.getAlpha(), null);
+                        fc2Var2.V0(canvas, fc2Var2.getAlpha());
                     }
-                    if (ec2Var2.getCurrentMessagesGroup() != null || ec2Var2.getTransitionParams().x0) {
-                        ec2Var2.h1(canvas, ec2Var2.getAlpha());
+                    if (fc2Var2.getCurrentMessagesGroup() != null || fc2Var2.getTransitionParams().x0) {
+                        fc2Var2.h1(canvas, fc2Var2.getAlpha());
                     }
-                    if ((ec2Var2.getCurrentPosition() != null && ec2Var2.getCurrentPosition().h) || ec2Var2.getTransitionParams().x0) {
-                        ec2Var2.A1(ec2Var2.getAlpha(), canvas, true);
+                    if ((fc2Var2.getCurrentPosition() != null && fc2Var2.getCurrentPosition().h) || fc2Var2.getTransitionParams().x0) {
+                        fc2Var2.A1(fc2Var2.getAlpha(), canvas, true);
                     }
-                    ec2Var2.j1(canvas);
+                    fc2Var2.j1(canvas);
                     canvas.restore();
-                    ec2Var2.getTransitionParams().d();
+                    fc2Var2.getTransitionParams().d();
                     canvas.restore();
                     break;
                 }
                 break;
             case 28:
-                e79 e79Var = ((q69) obj).m0;
-                if (e79Var == null || !(view instanceof o69) || !((o69) view).e.equals(e79Var)) {
+                k89 k89Var = ((w79) obj).m0;
+                if (k89Var == null || !(view instanceof u79) || !((u79) view).e.equals(k89Var)) {
                     break;
                 }
                 break;
@@ -710,7 +710,7 @@ public final class fu extends l99 {
         switch (b) {
             case 13:
                 super.invalidate();
-                View view = ((kg2) obj).fragmentView;
+                View view = ((lg2) obj).fragmentView;
                 if (view != null) {
                     view.invalidate();
                     break;
@@ -718,13 +718,13 @@ public final class fu extends l99 {
                 break;
             case 24:
                 super.invalidate();
-                ((a78) obj).invalidate();
+                ((h88) obj).invalidate();
                 break;
             case 27:
                 super.invalidate();
-                o58 o58Var = ((f68) obj).G;
-                if (o58Var != null) {
-                    o58Var.run();
+                v68 v68Var = ((m78) obj).G;
+                if (v68Var != null) {
+                    v68Var.run();
                     break;
                 }
                 break;
@@ -739,7 +739,7 @@ public final class fu extends l99 {
         switch (this.f3) {
             case 26:
                 if (i == 0) {
-                    ((t67) this.g3).e.U();
+                    ((v77) this.g3).e.U();
                     break;
                 }
                 break;
@@ -752,22 +752,22 @@ public final class fu extends l99 {
         Object obj = this.g3;
         switch (b) {
             case 10:
-                i62 i62Var = (i62) obj;
-                i62Var.invalidate();
-                i62Var.b.I1(i62Var, i);
-                h62 h62Var = i62Var.w;
+                j62 j62Var = (j62) obj;
+                j62Var.invalidate();
+                j62Var.b.I1(j62Var, i);
+                i62 i62Var = j62Var.w;
                 boolean z = true;
                 int i2 = 0;
-                boolean z2 = h62Var.y == null;
+                boolean z2 = i62Var.y == null;
                 if (z2) {
-                    h62Var.y = h62Var.d();
+                    i62Var.y = i62Var.d();
                 } else {
-                    boolean[] d = h62Var.d();
-                    if (d.length == h62Var.y.length) {
+                    boolean[] d = i62Var.d();
+                    if (d.length == i62Var.y.length) {
                         while (true) {
                             if (i2 >= d.length) {
                                 z = z2;
-                            } else if (d[i2] == h62Var.y[i2]) {
+                            } else if (d[i2] == i62Var.y[i2]) {
                                 i2++;
                             }
                         }
@@ -775,26 +775,26 @@ public final class fu extends l99 {
                     z2 = z;
                 }
                 if (z2) {
-                    h62Var.invalidate();
+                    i62Var.invalidate();
                     break;
                 }
                 break;
             case 11:
                 break;
             case 26:
-                ((t67) obj).e.F();
+                ((v77) obj).e.F();
                 break;
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         switch (this.f3) {
             case 6:
                 super.onAttachedToWindow();
-                ge7 ge7Var = ((cv1) this.g3).b4;
-                if (ge7Var != null) {
-                    ep7.f(ge7Var.r).b(ge7Var, ep7.A5);
+                if7 if7Var = ((cv1) this.g3).b4;
+                if (if7Var != null) {
+                    lq7.f(if7Var.r).b(if7Var, lq7.A5);
                     break;
                 }
                 break;
@@ -804,15 +804,15 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.f3) {
             case 6:
                 super.onDetachedFromWindow();
-                ge7 ge7Var = ((cv1) this.g3).b4;
-                if (ge7Var != null) {
-                    gl.r(ge7Var.F);
-                    ep7.f(ge7Var.r).n(ge7Var, ep7.A5);
+                if7 if7Var = ((cv1) this.g3).b4;
+                if (if7Var != null) {
+                    hl.r(if7Var.F);
+                    lq7.f(if7Var.r).n(if7Var, lq7.A5);
                     break;
                 }
                 break;
@@ -822,29 +822,29 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         byte b = this.f3;
         Object obj = this.g3;
         switch (b) {
             case 7:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= ((r22) obj).b.Y3[0] - gl.M(80.0f)) {
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= ((r22) obj).b.Y3[0] - hl.M(80.0f)) {
                     break;
                 }
                 break;
             case 10:
-                if (((i62) obj).K == null) {
+                if (((j62) obj).K == null) {
                     break;
                 }
                 break;
             case 12:
-                if (!((yd2) obj).I) {
+                if (!((zd2) obj).I) {
                     break;
                 }
                 break;
             case 15:
-                qw3 qw3Var = (qw3) obj;
-                boolean h = ax2.e().h(motionEvent, qw3Var.b, qw3Var.f, this.o2);
+                tw3 tw3Var = (tw3) obj;
+                boolean h = cx2.e().h(motionEvent, tw3Var.b, tw3Var.f, this.o2);
                 if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                     break;
                 }
@@ -852,11 +852,11 @@ public final class fu extends l99 {
             case 16:
                 if (getParent() != null && getParent().getParent() != null) {
                     getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1) || canScrollHorizontally(1));
-                    ((x24) obj).h.requestDisallowInterceptTouchEvent(true);
+                    ((a34) obj).h.requestDisallowInterceptTouchEvent(true);
                 }
                 break;
             case 22:
-                if (!((tu4) obj).L) {
+                if (!((cv4) obj).L) {
                     break;
                 }
                 break;
@@ -865,10 +865,10 @@ public final class fu extends l99 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        y57 y57Var;
+        a77 a77Var;
         byte b = this.f3;
         int i6 = 0;
         Object[] objArr = 0;
@@ -886,12 +886,12 @@ public final class fu extends l99 {
                             vf1 vf1Var = yf1Var.F;
                             if (i6 < vf1Var.d) {
                                 if (i6 < vf1Var.f || i6 >= vf1Var.h) {
-                                    y57Var = null;
+                                    a77Var = null;
                                 } else {
                                     ArrayList arrayList = vf1Var.n.q0;
-                                    y57Var = (y57) arrayList.get((arrayList.size() - (i6 - vf1Var.f)) - 1);
+                                    a77Var = (a77) arrayList.get((arrayList.size() - (i6 - vf1Var.f)) - 1);
                                 }
-                                if (y57Var == null || y57Var.T != yf1Var.N0) {
+                                if (a77Var == null || a77Var.T != yf1Var.N0) {
                                     i6++;
                                 } else {
                                     i5 = i6;
@@ -907,43 +907,43 @@ public final class fu extends l99 {
                 break;
             case 7:
                 super.onLayout(z, i, i2, i3, i4);
-                PhotoViewer.q0().r();
+                PhotoViewer.r0().r();
                 break;
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
                 x42 x42Var = (x42) obj;
-                x42Var.i0();
-                x42Var.g0();
+                x42Var.j0();
+                x42Var.h0();
                 break;
             case 26:
-                t67 t67Var = (t67) obj;
-                int i7 = t67Var.a;
-                if (t67Var.L) {
+                v77 v77Var = (v77) obj;
+                int i7 = v77Var.a;
+                if (v77Var.L) {
                     if (i7 != 0) {
                         y0(0);
                     }
-                    t67Var.L = false;
+                    v77Var.L = false;
                 }
                 super.onLayout(z, i, i2, i3, i4);
-                t67Var.j();
-                fu fuVar = t67Var.f;
-                if (t67Var.V) {
+                v77Var.j();
+                fu fuVar = v77Var.f;
+                if (v77Var.V) {
                     if (fuVar.computeVerticalScrollRange() > fuVar.computeVerticalScrollExtent()) {
-                        t67Var.postDelayed(new k67(t67Var, objArr == true ? 1 : 0), 0L);
+                        v77Var.postDelayed(new m77(v77Var, objArr == true ? 1 : 0), 0L);
                     }
-                    t67Var.V = false;
+                    v77Var.V = false;
                 }
-                if (t67Var.O && i7 == 0) {
-                    int i8 = t67Var.M;
-                    int i9 = t67Var.N;
-                    t67Var.O = false;
+                if (v77Var.O && i7 == 0) {
+                    int i8 = v77Var.M;
+                    int i9 = v77Var.N;
+                    v77Var.O = false;
                     post(new at((Object) this, i8, i9, (byte) 12));
                     break;
                 }
                 break;
             case 29:
                 super.onLayout(z, i, i2, i3, i4);
-                ((ky9) obj).a();
+                ((rz9) obj).a();
                 break;
             default:
                 super.onLayout(z, i, i2, i3, i4);
@@ -951,7 +951,7 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.f3) {
             case 24:
@@ -965,29 +965,29 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         byte b = this.f3;
         Object obj = this.g3;
         switch (b) {
             case 7:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= ((r22) obj).b.Y3[0] - gl.M(80.0f)) {
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= ((r22) obj).b.Y3[0] - hl.M(80.0f)) {
                     break;
                 }
                 break;
             case 10:
-                if (((i62) obj).K == null) {
+                if (((j62) obj).K == null) {
                     break;
                 }
                 break;
             case 12:
-                if (!((yd2) obj).I) {
+                if (!((zd2) obj).I) {
                     break;
                 }
                 break;
             case 21:
                 if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    gl.e3(new uw3((Object) this, (byte) 25), 250L);
+                    hl.e3(new xw3((Object) this, (byte) 25), 250L);
                 }
                 break;
         }
@@ -1004,7 +1004,7 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         byte b = this.f3;
         Object obj = this.g3;
@@ -1016,7 +1016,7 @@ public final class fu extends l99 {
                 }
                 break;
             case 20:
-                if (!((xh4) obj).s1) {
+                if (!((ei4) obj).s1) {
                     super.requestLayout();
                     break;
                 }
@@ -1032,7 +1032,7 @@ public final class fu extends l99 {
         switch (this.f3) {
             case 18:
                 super.setAlpha(f);
-                ((ch4) this.g3).invalidate();
+                ((ih4) this.g3).invalidate();
                 break;
             default:
                 super.setAlpha(f);
@@ -1040,11 +1040,11 @@ public final class fu extends l99 {
         }
     }
 
-    @Override // l99
+    @Override // ra9
     public final boolean x1(View view) {
         switch (this.f3) {
             case 21:
-                return !(view instanceof bi4) || ((bi4) view).getDraggingProgress() <= 0.0f;
+                return !(view instanceof ii4) || ((ii4) view).getDraggingProgress() <= 0.0f;
             default:
                 return super.x1(view);
         }
@@ -1054,8 +1054,8 @@ public final class fu extends l99 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fu(Object obj, Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
+    public /* synthetic */ fu(Object obj, Context context, trb trbVar, byte b) {
+        super(context, trbVar);
         this.f3 = b;
         this.g3 = obj;
     }

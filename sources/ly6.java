@@ -1,29 +1,19 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class ly6 extends ky6 {
-    @Override // ky6
-    public final vz6 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        vz6 vz6Var = new vz6();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            m6d.h("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            kr5.i("packageName should be nonempty");
-            return null;
-        }
-        vz6Var.a = new xz6(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return vz6Var;
+public final /* synthetic */ class ly6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ my6 b;
+
+    public /* synthetic */ ly6(my6 my6Var, byte b) {
+        this.a = b;
+        this.b = my6Var;
     }
 
-    @Override // ky6
-    public final void d(vz6 vz6Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.j();
     }
 }

@@ -1,68 +1,26 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class y5b {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public c m;
-    public ux1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public y57 r;
-    public fhc s;
-    public float t;
-    public float u;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class y5b extends BasePendingResult {
+    public final /* synthetic */ byte o;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                yc4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                yc4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ y5b(dbd dbdVar, byte b) {
+        super(dbdVar);
+        this.o = b;
     }
 
-    public final float b() {
-        float f = this.m == null ? 0.9f : 1.0f;
-        if (this.s == null) {
-            return f * this.u;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ zh9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new dmd(status, (byte) 0);
         }
-        return mqb.z(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

@@ -1,15 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class sk4 extends iq {
-    public static final sk4 e;
+import java.io.Serializable;
 
-    static {
-        int[] iArr = new int[32];
-        for (int i = 0; i < 32; i++) {
-            iArr[i] = 5;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class sk4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
+
+    public final void a(wz5 wz5Var, boolean z) {
+        ub5 ub5Var = (ub5) this.d;
+        if (((wz5) this.c) != wz5Var) {
+            hl.r(ub5Var);
+            this.c = wz5Var;
+            if (z) {
+                ((i7d) this.b).a(wz5Var);
+            }
+            if (wz5Var == wz5.b || wz5Var == wz5.c) {
+                hl.e3(ub5Var, this.a);
+            }
         }
-        e = new sk4(iArr);
     }
 }

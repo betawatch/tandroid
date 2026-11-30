@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class le0 extends pf0 {
     @Override // pf0
@@ -60,14 +60,14 @@ public final class le0 extends pf0 {
         if (b == 2) {
             this.g0 = true;
             this.w0 = 0.0f;
-            q5c q5cVar = this.A0;
-            float f15 = q5cVar.f;
+            x6c x6cVar = this.A0;
+            float f15 = x6cVar.f;
             f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, q5cVar.d, q5cVar.e);
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, x6cVar.d, x6cVar.e);
         } else if (b == 1) {
-            q5c q5cVar2 = this.A0;
-            f2 = q5cVar2.f;
-            canvas2.scale(f2, 1.0f, q5cVar2.d, q5cVar2.e);
+            x6c x6cVar2 = this.A0;
+            f2 = x6cVar2.f;
+            canvas2.scale(f2, 1.0f, x6cVar2.d, x6cVar2.e);
         } else {
             f = 1.0f;
             i = 0;
@@ -126,11 +126,11 @@ public final class le0 extends pf0 {
                     Paint paint3 = (i12 != 0 || this.g0) ? paint : paint2;
                     paint3.setStrokeWidth(f17);
                     if (i12 != 0) {
-                        paint.setColor(en2.f(f16 - this.w0, me0Var.m, me0Var.s));
+                        paint.setColor(fn2.f(f16 - this.w0, me0Var.m, me0Var.s));
                     }
                     if (this.g0) {
                         f6 = 0.0f;
-                        paint.setColor(en2.f(0.0f, me0Var.m, me0Var.s));
+                        paint.setColor(fn2.f(0.0f, me0Var.m, me0Var.s));
                     } else {
                         f6 = 0.0f;
                     }
@@ -142,7 +142,7 @@ public final class le0 extends pf0 {
                         paint2.setStrokeWidth(f17);
                         paint2.setAlpha(i16);
                         canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(ep7.d4);
+                        paint2.setAlpha(lq7.d4);
                     }
                 } else {
                     i2 = i;

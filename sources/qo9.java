@@ -1,31 +1,102 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class qo9 extends sac {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class qo9 extends sn9 implements Drawable.Callback {
+    public final dec Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public hof e0;
+    public Bitmap f0;
 
-    static {
-        sac.h(new qo9());
+    public qo9(wo9 wo9Var, Rect rect, int i, int i2, int i3) {
+        super(wo9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        dec decVar = new dec();
+        this.Z = decVar;
+        decVar.setCallback(this);
+        decVar.n = xd6.M0(2131743478, null);
+        decVar.o = xd6.M0(2131743479, null);
+        decVar.p = xd6.M0(2131743473, null);
+        decVar.j = new j99(wo9Var, (byte) 13);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = decVar.a(i4);
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ((so9) view).d((mk0) tacVar.H, (po9) tacVar.I, tacVar.s);
+    @Override // sn9
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
     }
 
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        so9 so9Var = new so9(context, kqbVar);
-        so9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
-        return so9Var;
-    }
-
-    @Override // sac
-    public final boolean f() {
+    @Override // sn9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
+        }
         return false;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    public final float j0(mc2 mc2Var) {
+        int i;
+        if (mc2Var != null) {
+            wo9 wo9Var = this.a;
+            if (wo9Var.s || wo9Var.u) {
+                i = hl.V1(Math.max(0.0f, Math.min(1.0f, mc2Var.L1)), this.S, this.Q);
+                return i;
+            }
+        }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(mc2 mc2Var) {
+        if (mc2Var != null) {
+            wo9 wo9Var = this.a;
+            if (wo9Var.s || wo9Var.u) {
+                return hl.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, mc2Var.L1)));
+            }
+        }
+        return this.P;
+    }
+
+    @Override // sn9
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        int i3 = this.a0 + i;
+        int i4 = this.b0 + i2;
+        dec decVar = this.Z;
+        decVar.setBounds(i, i2, i3, i4);
+        decVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

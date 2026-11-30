@@ -1,29 +1,18 @@
 // default package
 
-import java.io.IOException;
+import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public class bt5 extends IOException {
-    public boolean a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public interface bt5 {
+    void F(uq6 uq6Var, nic nicVar, boolean z, int i, boolean z2, long j);
 
-    public static bt5 a() {
-        return new bt5("Protocol message had invalid UTF-8.");
-    }
+    int getClassGuid();
 
-    public static at5 b() {
-        return new at5("Protocol message tag had invalid wire type.");
-    }
+    View getFragmentView();
 
-    public static bt5 c() {
-        return new bt5("CodedInputStream encountered a malformed varint.");
-    }
+    Activity getParentActivity();
 
-    public static bt5 d() {
-        return new bt5("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static bt5 e() {
-        return new bt5("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
+    boolean x();
 }

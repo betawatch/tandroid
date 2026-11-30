@@ -1,48 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class uca extends c4 {
-    public static final Parcelable.Creator<uca> CREATOR = new exd((byte) 4);
-    public final ou6 a;
-    public String b;
-    public final JSONObject c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class uca implements View.OnLongClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ yca b;
 
-    public uca(ou6 ou6Var, JSONObject jSONObject) {
-        this.a = ou6Var;
-        this.c = jSONObject;
+    public uca(yca ycaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = ycaVar;
+        this.a = tL_authorization;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof uca)) {
-            return false;
-        }
-        uca ucaVar = (uca) obj;
-        if (by5.a(this.c, ucaVar.c)) {
-            return txe.a(this.a, ucaVar.a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.c;
-        this.b = jSONObject == null ? null : jSONObject.toString();
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 2, this.a, i);
-        a1f.l(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        this.b.E0(this.a.country);
+        return true;
     }
 }

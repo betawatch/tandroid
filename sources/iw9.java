@@ -1,43 +1,37 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class iw9 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mw9 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class iw9 implements m46, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(iw9.class, Object.class, "b");
+    public volatile us4 a;
+    public volatile Object b;
 
-    public /* synthetic */ iw9(mw9 mw9Var, byte b) {
-        this.a = b;
-        this.b = mw9Var;
+    @Override // m46
+    public final Object getValue() {
+        Object obj = this.b;
+        sh5 sh5Var = sh5.d;
+        if (obj != sh5Var) {
+            return obj;
+        }
+        us4 us4Var = this.a;
+        if (us4Var != null) {
+            Object invoke = us4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, sh5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != sh5Var) {
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        mw9 mw9Var = this.b;
-        switch (b) {
-            case 0:
-                lw9 lw9Var = (lw9) obj;
-                mw9Var.I = null;
-                mw9Var.F = lw9Var;
-                mw9Var.E = lw9Var != null;
-                mw9Var.a();
-                mw9Var.invalidate();
-                tcb tcbVar = mw9Var.b;
-                if (tcbVar != null) {
-                    tcbVar.run();
-                    break;
-                }
-                break;
-            default:
-                e eVar = (e) obj;
-                lw9 lw9Var2 = mw9Var.F;
-                if (lw9Var2 != null || eVar == null) {
-                    lw9Var2.c(eVar);
-                    break;
-                }
-        }
+    public final String toString() {
+        return this.b != sh5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

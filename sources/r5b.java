@@ -1,45 +1,39 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r5b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a6b b;
+public final class r5b extends de0 {
+    public final /* synthetic */ trb H;
+    public final /* synthetic */ t5b I;
 
-    public /* synthetic */ r5b(a6b a6bVar, byte b) {
-        this.a = b;
-        this.b = a6bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r5b(t5b t5bVar, Context context, trb trbVar) {
+        super(context);
+        this.I = t5bVar;
+        this.H = trbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a6b a6bVar = this.b;
-        switch (b) {
-            case 0:
-                xpb xpbVar = a6bVar.T;
-                if (xpbVar != null) {
-                    a6bVar.T = null;
-                    a6bVar.removeView(xpbVar);
-                    break;
-                }
-                break;
-            default:
-                y5b y5bVar = a6bVar.a0;
-                if (y5bVar != null) {
-                    if (y5bVar.r != null) {
-                        MediaController.z().d(a6bVar.a0.r);
-                        tc4.H(a6bVar.a).b(a6bVar.a0.b, false);
-                        a6bVar.a0.getClass();
-                    }
-                    a6bVar.a0.a();
-                    a6bVar.a0 = null;
-                }
-                a6bVar.e0.a();
-                a6bVar.e0 = null;
-                break;
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        t5b t5bVar = this.I;
+        mab mabVar = t5bVar.r;
+        n5b n5bVar = t5bVar.w;
+        if (n5bVar == null || !(n5bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            super.onDraw(canvas);
+            return;
         }
+        float M = hl.M(1.0f);
+        mabVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
+        mabVar.a = false;
+        mabVar.b = false;
+        mabVar.v = true;
+        mabVar.o = false;
+        mabVar.z = 1;
+        mabVar.J = this.H;
+        pab.h(0L, canvas, this.a, mabVar);
     }
 }

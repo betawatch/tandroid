@@ -3,9 +3,9 @@
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z81 extends da9 {
+public final class z81 extends kb9 {
     public boolean a;
     public final /* synthetic */ k91 b;
 
@@ -13,7 +13,7 @@ public final class z81 extends da9 {
         this.b = k91Var;
     }
 
-    @Override // da9
+    @Override // kb9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         k91 k91Var = this.b;
         ArrayList arrayList = k91Var.x;
@@ -22,7 +22,7 @@ public final class z81 extends da9 {
         if (abs > 0) {
             int size = k91Var.c.g3.E.size();
             if (!k91Var.F && !k91Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                gl.d3(new a31(this, (h91) b00.g(1, arrayList), (byte) 6));
+                hl.d3(new a31(this, (h91) b00.g(1, arrayList), (byte) 6));
             }
         }
         if (i2 != 0 && this.a) {

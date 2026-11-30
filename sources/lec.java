@@ -1,46 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum lec implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("required"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("preferred"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("discouraged");
+public final class lec implements vx2 {
+    public final lec a;
+    public final a93 b;
 
-    public static final Parcelable.Creator<lec> CREATOR = new zgd((byte) 21);
-    public final String a;
-
-    lec(String str) {
-        this.a = str;
+    public lec(lec lecVar, a93 a93Var) {
+        this.a = lecVar;
+        this.b = a93Var;
     }
 
-    public static lec a(String str) {
-        for (lec lecVar : values()) {
-            if (str.equals(lecVar.a)) {
-                return lecVar;
-            }
+    public final void a(a93 a93Var) {
+        if (this.b == a93Var) {
+            llb.g("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
+            return;
         }
-        throw new ujd(me4.y("User verification requirement ", str, " not supported"));
+        lec lecVar = this.a;
+        if (lecVar != null) {
+            lecVar.a(a93Var);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    @Override // xx2
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return kt4Var.invoke(obj, this);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
+    @Override // xx2
+    public final vx2 get(wx2 wx2Var) {
+        return cie.a(this, wx2Var);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    @Override // vx2
+    public final wx2 getKey() {
+        return cj7.d;
+    }
+
+    @Override // xx2
+    public final xx2 minusKey(wx2 wx2Var) {
+        return cie.b(this, wx2Var);
+    }
+
+    @Override // xx2
+    public final xx2 plus(xx2 xx2Var) {
+        return cie.c(this, xx2Var);
     }
 }

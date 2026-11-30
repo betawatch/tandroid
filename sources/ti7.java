@@ -1,185 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Color;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ti7 {
-    public static final float[] k = new float[4];
-    public static final Matrix l = new Matrix();
-    public final vy6 a = new vy6(new l07((byte) 16));
-    public final kp b = new kp((byte) 10);
-    public final aq4 c;
-    public final ri7 d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final Matrix i;
-    public final RectF j;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ti7 extends kca {
+    public final ArrayList a;
 
-    public ti7() {
-        aq4 aq4Var = new aq4();
-        Paint paint = new Paint();
-        aq4Var.c = paint;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        aq4Var.d = new si7(tileMode);
-        aq4Var.e = new si7(tileMode);
-        aq4Var.f = new si7(Shader.TileMode.REPEAT);
-        byte b = 11;
-        boolean z = false;
-        aq4Var.g = new dd(b, z);
-        aq4Var.h = new dd(b, z);
-        aq4Var.a = new float[4];
-        paint.setFilterBitmap(true);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        this.c = aq4Var;
-        this.i = new Matrix();
-        this.j = new RectF();
-        if (Build.VERSION.SDK_INT >= 33) {
-            this.d = new ri7();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ti7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
         } else {
-            this.d = null;
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
         }
+        this.a = arrayList;
     }
 
-    public static boolean d(float f) {
-        return Math.abs(f - 1.0f) <= 1.0E-4f;
-    }
-
-    public static void e(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = l;
-        matrix.invert(matrix2);
-        float[] fArr2 = k;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void a(RectF rectF) {
-        float f = this.e;
-        float f2 = this.f;
-        RectF rectF2 = this.j;
-        rectF2.set(0.0f, 0.0f, f, f2);
-        Matrix.ScaleToFit scaleToFit = Matrix.ScaleToFit.FILL;
-        Matrix matrix = this.i;
-        matrix.setRectToRect(rectF2, rectF, scaleToFit);
-        aq4 aq4Var = this.c;
-        si7 si7Var = (si7) aq4Var.d;
-        si7Var.b.set(matrix);
-        BitmapShader bitmapShader = si7Var.d;
-        if (bitmapShader != null) {
-            bitmapShader.setLocalMatrix(matrix);
-        }
-        si7 si7Var2 = (si7) aq4Var.e;
-        si7Var2.b.set(matrix);
-        BitmapShader bitmapShader2 = si7Var2.d;
-        if (bitmapShader2 != null) {
-            bitmapShader2.setLocalMatrix(matrix);
-        }
-        ri7 ri7Var = this.d;
-        if (ri7Var == null || Build.VERSION.SDK_INT < 33) {
-            return;
-        }
-        float[] fArr = ri7Var.g;
-        e(matrix, fArr);
-        ri7Var.e.a(fArr);
-        ri7Var.f.a(fArr);
-    }
-
-    public final void b(Matrix matrix) {
-        aq4 aq4Var = this.c;
-        float[] fArr = aq4Var.a;
-        e(matrix, fArr);
-        si7 si7Var = (si7) aq4Var.f;
-        si7Var.b.set(matrix);
-        BitmapShader bitmapShader = si7Var.d;
-        if (bitmapShader != null) {
-            bitmapShader.setLocalMatrix(matrix);
-        }
-        boolean z = false;
-        si7Var.a(d(fArr[0]) && d(fArr[1]));
-        ri7 ri7Var = this.d;
-        if (ri7Var == null || Build.VERSION.SDK_INT < 33) {
-            return;
-        }
-        float[] fArr2 = ri7Var.g;
-        e(matrix, fArr2);
-        si7 si7Var2 = ri7Var.d;
-        if (d(fArr2[0]) && d(fArr2[1])) {
-            z = true;
-        }
-        si7Var2.a(z);
-        ri7Var.e.b(fArr2);
-        ri7Var.f.b(fArr2);
-    }
-
-    public final Paint c(Bitmap bitmap, Bitmap bitmap2, int i, int i2, int i3, boolean z) {
-        Bitmap bitmap3;
-        Bitmap bitmap4 = (Bitmap) this.a.H(bitmap2);
-        if (i3 >= 0) {
-            int o = en2.o(i, ((Color.alpha(i) * i2) * i3) / 25500);
-            kp kpVar = this.b;
-            tj0 tj0Var = (tj0) kpVar.c;
-            if (tj0Var.a(bitmap) || o != kpVar.b || ((Bitmap) kpVar.d) == null) {
-                Bitmap bitmap5 = (Bitmap) kpVar.d;
-                if (bitmap5 == null || bitmap5.getWidth() != bitmap.getWidth() || ((Bitmap) kpVar.d).getHeight() != bitmap.getHeight()) {
-                    kpVar.d = Bitmap.createBitmap(bitmap);
-                }
-                Utilities.applySoftLight(bitmap, (Bitmap) kpVar.d, o);
-                tj0Var.b(bitmap);
-                kpVar.b = o;
-            }
-            bitmap3 = (Bitmap) kpVar.d;
-        } else {
-            bitmap3 = null;
-        }
-        Bitmap bitmap6 = bitmap3;
-        this.e = bitmap.getWidth();
-        this.f = bitmap.getHeight();
-        this.g = bitmap4.getWidth();
-        this.h = bitmap4.getHeight();
-        ri7 ri7Var = this.d;
-        if (ri7Var != null && z && Build.VERSION.SDK_INT >= 33) {
-            return ri7Var.a(bitmap, bitmap4, bitmap6, i2, i3);
-        }
-        aq4 aq4Var = this.c;
-        dd ddVar = (dd) aq4Var.g;
-        dd ddVar2 = (dd) aq4Var.h;
-        si7 si7Var = (si7) aq4Var.e;
-        Paint paint = (Paint) aq4Var.c;
-        si7 si7Var2 = (si7) aq4Var.d;
-        boolean b = si7Var2.b(bitmap);
-        si7 si7Var3 = (si7) aq4Var.f;
-        boolean b2 = b | si7Var3.b(bitmap4);
-        if (i3 >= 0) {
-            if ((b2 | si7Var.b(bitmap6)) || aq4Var.b != 1) {
-                aq4Var.b = (byte) 1;
-                paint.setShader(new ComposeShader(si7Var2.d, new ComposeShader(si7Var.d, si7Var3.d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
-                return paint;
-            }
-        } else if ((b2 | ddVar2.s0(en2.o(-1, ((-i3) * i2) / 100)) | ddVar.s0(-16777216)) || aq4Var.b != 2) {
-            aq4Var.b = (byte) 2;
-            paint.setShader(new ComposeShader((cn2) ddVar.c, new ComposeShader(new ComposeShader(si7Var2.d, si7Var3.d, PorterDuff.Mode.DST_IN), (cn2) ddVar2.c, PorterDuff.Mode.MULTIPLY), PorterDuff.Mode.SRC_OVER));
-            return paint;
-        }
-        return paint;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ti7(ArrayList arrayList, String str, ti7 ti7Var) {
+        super(str, ti7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

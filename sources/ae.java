@@ -1,214 +1,390 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
-import android.text.TextUtils;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
 import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ae implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ ae(int i, nx0 nx0Var, kqb kqbVar, LinearLayout linearLayout, long[] jArr, s87 s87Var) {
-        this.a = (byte) 1;
+    public /* synthetic */ ae(int i, View view, AtomicReference atomicReference) {
+        this.a = (byte) 23;
         this.b = i;
-        this.c = nx0Var;
-        this.d = kqbVar;
-        this.e = linearLayout;
-        this.f = jArr;
-        this.h = s87Var;
+        this.c = view;
+        this.d = atomicReference;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        long j;
+        gl glVar;
+        int i;
+        int i2;
+        Integer num;
+        View view2;
+        int S;
         byte b = this.a;
         byte b2 = 2;
-        int i = this.b;
+        boolean z = false;
         byte b3 = 1;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        int i3 = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                cs7 cs7Var = (cs7) obj3;
-                wbd wbdVar = (wbd) obj2;
-                gfc gfcVar = (gfc) obj;
-                TL_account.TL_birthday tL_birthday = new TL_account.TL_birthday();
-                tL_birthday.day = ((cs7) obj5).getValue();
-                tL_birthday.month = ((cs7) obj4).getValue() + 1;
-                if (cs7Var.getValue() != i) {
-                    tL_birthday.flags |= 1;
-                    tL_birthday.year = cs7Var.getValue();
-                }
-                ((nx0) wbdVar.b).y0.run();
-                gfcVar.a(tL_birthday);
+                ((kt7) obj2).setValue(i3);
+                ((xd) obj).run();
                 break;
             case 1:
-                nx0 nx0Var = (nx0) obj5;
-                kqb kqbVar = (kqb) obj4;
-                LinearLayout linearLayout = (LinearLayout) obj3;
-                long[] jArr = (long[]) obj2;
-                s87 s87Var = (s87) obj;
-                kt0 g = kt0.g(i);
-                g.n();
-                g.o();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = g.j;
-                if (arrayList2 != null) {
-                    arrayList.addAll(arrayList2);
-                }
-                ArrayList arrayList3 = g.l;
-                if (arrayList3 != null) {
-                    arrayList.addAll(arrayList3);
-                }
-                arrayList.add(0, pdc.h(i).f());
-                gv5 gv5Var = new gv5(nx0Var.b, kqbVar, linearLayout, false, false, true);
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj6 = arrayList.get(i2);
-                    i2++;
-                    TLObject tLObject = (TLObject) obj6;
-                    if (tLObject instanceof TLRPC.User) {
-                        j = ((TLRPC.User) tLObject).id;
-                    } else if (tLObject instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                        if (fd2.V(chat)) {
-                            j = -chat.id;
+                kj1 kj1Var = (kj1) obj2;
+                q5b q5bVar = (q5b) obj;
+                zi1 zi1Var = kj1Var.G0;
+                if (view.isEnabled() && !zi1Var.R && !kj1Var.A0.R) {
+                    int currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
+                    if (kj1Var.B0 <= currentTime) {
+                        if (kj1Var.N0 >= ef7.s1(i3).l4.z2.f()) {
+                            TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                            ri1 ri1Var = new ri1(kj1Var, twoStepVerificationActivity, b2);
+                            twoStepVerificationActivity.a0 = (byte) 1;
+                            twoStepVerificationActivity.c0 = ri1Var;
+                            zi1Var.setLoading(true);
+                            twoStepVerificationActivity.w0(new si1(kj1Var, q5bVar, twoStepVerificationActivity, b2));
+                            break;
+                        } else {
+                            e31.b0(q5bVar).M(kj1Var.getContext().getResources().getDrawable(R.drawable.star_small_inner).mutate(), hl.O2(xd6.G((int) ef7.s1(i3).l4.z2.f(), "BotStarsWithdrawMinLimit", new Object[0]), -1, 0, new qi1(kj1Var, i3, b3), null)).j();
+                            break;
                         }
+                    } else {
+                        kj1Var.P0 = e31.b0(q5bVar).Q(R.raw.timer_3, 36, hl.T2(xd6.a0(null, null, 2131752925, at0.w0(kj1Var.B0 - currentTime)))).j();
+                        break;
                     }
-                    long j2 = j;
-                    gv5Var.f(tLObject, j2 == jArr[0], new df2((Object) jArr, j2, (Object) s87Var, (byte) 13));
                 }
-                gv5Var.t = false;
-                gv5Var.s = (short) 0;
-                gv5Var.Y(5);
-                gv5Var.d0(gl.M(24.0f), 0.0f);
-                gv5Var.c0();
                 break;
             case 2:
-                wkc wkcVar = (wkc) obj5;
-                LinearLayout linearLayout2 = (LinearLayout) obj4;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) obj3;
-                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj2;
-                y59 y59Var = (y59) obj;
-                int currentItem = wkcVar.getCurrentItem();
-                if (i != currentItem) {
-                    y59 y59Var2 = (y59) linearLayout2.getChildAt(currentItem);
-                    atomicBoolean.set(true);
-                    wkcVar.x(i, true);
-                    float scrollX = horizontalScrollView.getScrollX();
-                    float x = y59Var.getX() - ((horizontalScrollView.getWidth() - y59Var.getWidth()) / 2.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                    duration.setInterpolator(t43.f);
-                    duration.addUpdateListener(new l1(horizontalScrollView, scrollX, x, y59Var2, y59Var));
-                    duration.start();
+                cv1 cv1Var = (cv1) obj2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
+                if (cv1Var.m1 != null && cv1Var.getParentActivity() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i3);
                     break;
                 }
                 break;
             case 3:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (g63) obj3, (Context) obj4);
-                String M0 = sc6.M0(2131748544, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                hdVar.U = sc6.M0(2131748545, null);
-                alertDialog$Builder.j(sc6.M0(2131745743, null), new zm(obj5, obj2, obj, this.b, (byte) 3));
-                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-                break;
-            case 4:
-                d51 d51Var = (d51) obj5;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj4;
-                nx0[] nx0VarArr = (nx0[]) obj3;
-                TLObject tLObject2 = (TLObject) obj2;
-                String str = (String) obj;
-                if (!d51Var.R) {
-                    d51Var.setLoading(true);
-                    TL_stars.TL_changeStarsSubscription tL_changeStarsSubscription = new TL_stars.TL_changeStarsSubscription();
-                    tL_changeStarsSubscription.canceled = Boolean.FALSE;
-                    tL_changeStarsSubscription.peer = new TLRPC.TL_inputPeerSelf();
-                    tL_changeStarsSubscription.subscription_id = starsSubscription.id;
-                    int i3 = this.b;
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_changeStarsSubscription, new eu0(d51Var, nx0VarArr, i3, tLObject2, str));
+                cv1 cv1Var2 = (cv1) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                if (cv1Var2.v5 != null && i3 < arrayList.size()) {
+                    cv1Var2.Sa(((Integer) arrayList.get(i3)).intValue());
                     break;
                 }
                 break;
-            default:
-                kqb kqbVar2 = (kqb) obj4;
-                TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) obj2;
-                Context context = (Context) obj;
-                gv5 I = gv5.I(((um7[]) obj5)[0].c, kqbVar2, (ImageView) obj3);
-                if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(R.drawable.msg_search, sc6.M0(2131742586, null), new gsc(context, i, wallettransactionArr, b3), false);
-                }
-                I.b(R.drawable.wallet_help, sc6.M0(2131742584, null), new he0(context, kqbVar2, b2), false);
-                I.d0(0.0f, -gl.M(48.0f));
+            case 4:
+                ((rx4) obj2).c(new zd(obj, i3, (byte) 23));
+                break;
+            case 5:
+                m42 m42Var = (m42) obj2;
+                trb trbVar = (trb) obj;
+                jw5 I = jw5.I(m42Var, trbVar, m42Var.y);
+                I.b0 = true;
+                I.b(R.drawable.msg_addbot, xd6.M0(2131742780, null), new lh7((Object) m42Var, i3, (Object) trbVar, (byte) 15), false);
+                I.b(R.drawable.menu_comments, xd6.M0(2131742848, null), new f42(m42Var, r5), false);
+                I.s = (short) 0;
+                I.d0(0.0f, -hl.M(48.0f));
                 I.c0();
+                break;
+            case 6:
+                ye3 ye3Var = (ye3) obj2;
+                jdc jdcVar = (jdc) obj;
+                if (!ye3Var.Z0()) {
+                    r5 = i3 <= 0 ? (byte) 1 : (byte) 0;
+                    TLRPC.TL_chatBannedRights tL_chatBannedRights = ye3Var.r2;
+                    boolean z2 = r5 ^ 1;
+                    tL_chatBannedRights.send_media = z2;
+                    tL_chatBannedRights.send_photos = z2;
+                    tL_chatBannedRights.send_videos = z2;
+                    tL_chatBannedRights.send_stickers = z2;
+                    tL_chatBannedRights.send_gifs = z2;
+                    tL_chatBannedRights.send_inline = z2;
+                    tL_chatBannedRights.send_games = z2;
+                    tL_chatBannedRights.send_audios = z2;
+                    tL_chatBannedRights.send_docs = z2;
+                    tL_chatBannedRights.send_voices = z2;
+                    tL_chatBannedRights.send_roundvideos = z2;
+                    tL_chatBannedRights.embed_links = z2;
+                    tL_chatBannedRights.send_polls = z2;
+                    tL_chatBannedRights.send_reactions = z2;
+                    ye3Var.d1();
+                    jdcVar.O(true);
+                    break;
+                } else {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ye3Var.getContext());
+                    String M0 = xd6.M0(2131743366, null);
+                    id idVar = alertDialog$Builder.a;
+                    idVar.S = M0;
+                    idVar.U = xd6.M0(2131743365, null);
+                    alertDialog$Builder.j(xd6.M0(2131747550, null), null);
+                    idVar.show();
+                    break;
+                }
+            case 7:
+                ((gk3) obj2).U3(i3, (jw5) obj);
+                break;
+            case 8:
+                ck5 ck5Var = (ck5) obj2;
+                ck5Var.n = i3;
+                ck5Var.b.e(false, view.getLeft());
+                ck5Var.c.e(false, view.getRight());
+                ((oh7) obj).a(i3);
+                ck5Var.invalidate();
+                break;
+            case 9:
+                ((ol6) obj2).n0(i3, (jw5) obj);
+                break;
+            case 10:
+                boolean[] zArr = (boolean[]) obj2;
+                x59[] x59VarArr = (x59[]) obj;
+                zArr[0] = i3 == 1;
+                int i4 = 0;
+                while (i4 < 2) {
+                    x59VarArr[i4].c.a(zArr[0] == (i4 == 1), true);
+                    i4++;
+                }
+                break;
+            case 11:
+                ty7 ty7Var = (ty7) obj2;
+                ty7Var.a(i3);
+                ty7Var.b.w().i(i3 - 1, true);
+                ty7Var.b.s((w01) obj);
+                break;
+            case 12:
+                wa8 wa8Var = (wa8) obj2;
+                ViewGroup viewGroup = (ViewGroup) obj;
+                ArrayList arrayList2 = wa8Var.G1;
+                e eVar = wa8Var.s1;
+                int i5 = wa8Var.z1;
+                if (i3 < i5 || i3 >= wa8Var.A1) {
+                    int i6 = wa8Var.B1;
+                    glVar = (i3 < i6 || i3 >= wa8Var.C1) ? null : (gl) wa8Var.F1.get(i3 - i6);
+                } else {
+                    glVar = (gl) arrayList2.get(i3 - i5);
+                }
+                if (glVar != null) {
+                    if (!wa8Var.D1) {
+                        glVar.d = !glVar.d;
+                        if (i3 >= wa8Var.z1 && i3 < wa8Var.A1) {
+                            int i7 = 0;
+                            while (true) {
+                                if (i7 < arrayList2.size()) {
+                                    if (((gl) arrayList2.get(i7)).d) {
+                                        z = true;
+                                    } else {
+                                        i7++;
+                                    }
+                                }
+                            }
+                            wa8Var.r1.setEnabled(z);
+                            wa8Var.E0();
+                        }
+                        ((ua8) viewGroup).setChecked(glVar.d);
+                        break;
+                    } else {
+                        int i8 = glVar.c;
+                        if (i8 != 0) {
+                            if (i8 != 1) {
+                                if (i8 != 3) {
+                                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(eVar.getParentActivity());
+                                    alertDialog$Builder2.e(new CharSequence[]{xd6.M0(2131751724, null)}, new oh((Object) wa8Var, (Object) glVar, (byte) 8));
+                                    alertDialog$Builder2.o();
+                                    break;
+                                } else {
+                                    String c = glVar.c(false);
+                                    if (!c.startsWith("http")) {
+                                        c = "http://".concat(c);
+                                    }
+                                    n01.u(eVar.getParentActivity(), c);
+                                    break;
+                                }
+                            } else {
+                                n01.u(eVar.getParentActivity(), "mailto:" + glVar.c(false));
+                                break;
+                            }
+                        } else {
+                            try {
+                                Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:" + glVar.c(false)));
+                                intent.addFlags(TLObject.FLAG_28);
+                                eVar.getParentActivity().startActivityForResult(intent, 500);
+                                break;
+                            } catch (Exception e) {
+                                ed4.g(e, true);
+                                return;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 13:
+                wja wjaVar = (wja) obj2;
+                e eVar2 = (e) obj;
+                yg2 yg2Var = wjaVar.G;
+                yg2Var.a(!yg2Var.a.q, true);
+                boolean z3 = yg2Var.a.q;
+                e31 b0 = e31.b0(eVar2);
+                if (z3) {
+                    i = R.raw.silent_unmute;
+                    i2 = 2131750207;
+                } else {
+                    i = R.raw.silent_mute;
+                    i2 = 2131750206;
+                }
+                b0.P(i, xd6.M0(i2, null)).j();
+                wjaVar.d.h = Boolean.valueOf(z3);
+                if (wjaVar.I >= 0) {
+                    ConnectionsManager.getInstance(i3).cancelRequest(wjaVar.I, true);
+                    wjaVar.I = -1;
+                }
+                TL_stars.toggleChatStarGiftNotifications togglechatstargiftnotifications = new TL_stars.toggleChatStarGiftNotifications();
+                togglechatstargiftnotifications.peer = ef7.s1(i3).j1(wjaVar.c);
+                togglechatstargiftnotifications.enabled = z3;
+                ConnectionsManager.getInstance(i3).sendRequest(togglechatstargiftnotifications, new bo7(wjaVar, eVar2, (byte) 16));
+                break;
+            case 14:
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj2;
+                ((m8) obj).d(true);
+                Bundle bundle = new Bundle();
+                bundle.putLong("dialog_id", ((xw9) saveToGallerySettingsActivity.s.get(i3)).c.d);
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
+                break;
+            case 15:
+                o14 o14Var = (o14) obj;
+                f5a f5aVar = ((e4a) obj2).c;
+                if (!o14Var.e && !wec.h(f5aVar.W).p()) {
+                    e Q = LaunchActivity.Q();
+                    if (Q != null) {
+                        Q.showDialog(new io8(f5aVar.d1, f5aVar.getContext(), f5aVar.W, 11, false));
+                        break;
+                    }
+                } else {
+                    int i9 = 0;
+                    while (true) {
+                        c4a c4aVar = f5aVar.i0;
+                        if (i9 >= c4aVar.getChildCount()) {
+                            num = null;
+                            view2 = null;
+                        } else if ((c4aVar.getChildAt(i9) instanceof j4a) && (S = RecyclerView.S((view2 = c4aVar.getChildAt(i9)))) >= 0 && f5aVar.z0.get(S) == i3) {
+                            num = Integer.valueOf(S);
+                        } else {
+                            i9++;
+                        }
+                    }
+                    if (num != null) {
+                        f5aVar.h(num.intValue(), view2);
+                    }
+                    xy3.F0(null, o14Var.b, false, null, null);
+                    f5aVar.C0.add(Long.valueOf(o14Var.b.id));
+                    f5aVar.B(true, true, true);
+                    break;
+                }
+                break;
+            case 16:
+                kla klaVar = (kla) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                yma ymaVar = klaVar.f;
+                e eVar3 = ymaVar.y1;
+                eVar3.finishPreviewFragment();
+                chat.left = false;
+                klaVar.E(false);
+                klaVar.s(i3);
+                if (klaVar.d.isEmpty()) {
+                    ymaVar.N1(true);
+                    ymaVar.y();
+                }
+                eVar3.getNotificationCenter().k(203, Long.valueOf(-ymaVar.m1));
+                eVar3.getMessagesController().k(chat.id, eVar3.getUserConfig().f(), null, eVar3, false, new yaa((Object) klaVar, (Object) chat, (byte) 10), null);
+                break;
+            case 17:
+                n01.u((Context) obj2, "https://" + ef7.s1(i3).N2 + "/nft/" + ((TL_stars.TL_starGiftUnique) obj).slug);
+                break;
+            case 18:
+                ((x55) obj2).run();
+                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) obj).getSwipeBack().e(i3);
+                break;
+            case 19:
+                vcc vccVar = (vcc) obj2;
+                vccVar.e.a(true, true);
+                ef7.s1(i3).R1().f(false, (ArrayList) obj, new jq0(vccVar, i3, (byte) 5));
+                break;
+            case 20:
+                ((hl9) obj).a(Integer.valueOf(i3));
+                ((uuc) obj2).setSelected(i3);
+                break;
+            case 21:
+                ((rzc) obj2).a(i3, ((qzc) obj).h);
+                break;
+            case 22:
+                d51 d51Var = (d51) obj2;
+                nx0 nx0Var = (nx0) obj;
+                if (!d51Var.R) {
+                    km2 km2Var = y0d.d;
+                    if (km2Var != null && ((byte[]) km2Var.f) != null) {
+                        d51Var.setLoading(true);
+                        TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = new TLRPC.TL_messages_requestUrlAuth();
+                        tL_messages_requestUrlAuth.flags |= 4;
+                        tL_messages_requestUrlAuth.url = "https://web.telegram.org/";
+                        int i10 = this.b;
+                        ConnectionsManager.getInstance(i10).sendRequestTyped(tL_messages_requestUrlAuth, new ic(r5), new g65(d51Var, nx0Var, i10, view, km2Var));
+                        break;
+                    } else {
+                        ed4.b("wear-auth: login pressed with no session/key");
+                        break;
+                    }
+                }
+                break;
+            default:
+                qia.m0 = i3;
+                SharedPreferences.Editor edit = ef7.e1().edit();
+                edit.putInt("searchEngineType", qia.m0);
+                edit.apply();
+                ((pob) ((View) obj2)).w(sz9.a().a, true);
+                ((Dialog) ((AtomicReference) obj).get()).dismiss();
                 break;
         }
     }
 
-    public /* synthetic */ ae(d51 d51Var, TL_stars.StarsSubscription starsSubscription, int i, nx0[] nx0VarArr, TLObject tLObject, String str) {
-        this.a = (byte) 4;
-        this.c = d51Var;
-        this.d = starsSubscription;
+    public /* synthetic */ ae(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
         this.b = i;
-        this.e = nx0VarArr;
-        this.f = tLObject;
-        this.h = str;
+        this.d = obj2;
     }
 
-    public /* synthetic */ ae(cs7 cs7Var, cs7 cs7Var2, cs7 cs7Var3, int i, wbd wbdVar, gfc gfcVar) {
-        this.a = (byte) 0;
-        this.c = cs7Var;
-        this.d = cs7Var2;
-        this.e = cs7Var3;
-        this.b = i;
-        this.f = wbdVar;
-        this.h = gfcVar;
-    }
-
-    public /* synthetic */ ae(wkc wkcVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, y59 y59Var) {
-        this.a = (byte) 2;
-        this.c = wkcVar;
-        this.b = i;
-        this.d = linearLayout;
-        this.e = atomicBoolean;
-        this.f = horizontalScrollView;
-        this.h = y59Var;
-    }
-
-    public /* synthetic */ ae(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {
+    public /* synthetic */ ae(Object obj, Object obj2, int i, byte b) {
         this.a = b;
         this.c = obj;
         this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
         this.b = i;
     }
 }

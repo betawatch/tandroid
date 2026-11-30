@@ -3,7 +3,7 @@
 import android.content.SharedPreferences;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qm1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,11 +23,11 @@ public final /* synthetic */ class qm1 implements Runnable {
                 zArr[0] = true;
                 break;
             case 1:
-                xm3[] xm3VarArr = DictationAsr.a;
+                an3[] an3VarArr = DictationAsr.a;
                 zArr[0] = true;
                 break;
             case 2:
-                xm3[] xm3VarArr2 = DictationAsr.a;
+                an3[] an3VarArr2 = DictationAsr.a;
                 zArr[0] = true;
                 break;
             case 3:
@@ -47,7 +47,7 @@ public final /* synthetic */ class qm1 implements Runnable {
                 break;
             case 8:
                 if (!zArr[0]) {
-                    SharedPreferences e1 = ce7.e1();
+                    SharedPreferences e1 = ef7.e1();
                     e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
                     zArr[0] = true;
                     break;

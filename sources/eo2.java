@@ -1,66 +1,38 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class eo2 extends ye8 {
-    public final /* synthetic */ go2 a;
+public final /* synthetic */ class eo2 implements lgc, mgc, qu7, mh7 {
+    public final /* synthetic */ ho2 a;
 
-    public eo2(go2 go2Var) {
-        this.a = go2Var;
+    public /* synthetic */ eo2(ho2 ho2Var) {
+        this.a = ho2Var;
     }
 
-    @Override // ye8, ef8
-    public final void F() {
-        this.a.x.getImageReceiver().v0(true, true);
+    @Override // mh7
+    public final void A(boolean z) {
+        ho2 ho2Var = this.a;
+        ho2Var.finishFragment();
+        ho2Var.getNotificationCenter().k(lq7.J2, Long.valueOf(-ho2Var.c), null, ho2Var.J, Boolean.valueOf(z));
     }
 
-    @Override // ye8, ef8
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            go2 go2Var = this.a;
-            TLRPC.Chat M0 = go2Var.getMessagesController().M0(Long.valueOf(go2Var.c));
-            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                go2Var.x.getLocationInWindow(iArr);
-                ff8 ff8Var = new ff8();
-                ff8Var.b = iArr[0];
-                ff8Var.c = iArr[1];
-                de0 de0Var = go2Var.x;
-                ff8Var.d = de0Var;
-                ImageReceiver imageReceiver = de0Var.getImageReceiver();
-                ff8Var.a = imageReceiver;
-                ff8Var.f = -go2Var.c;
-                ff8Var.e = imageReceiver.p();
-                ff8Var.g = -1L;
-                ff8Var.h = go2Var.x.getImageReceiver().z();
-                ff8Var.k = 1.0f;
-                ff8Var.p = true;
-                return ff8Var;
-            }
-        }
-        return null;
+    @Override // qu7
+    public final a7d O(View view, a7d a7dVar) {
+        os5 f = a7dVar.a.f(519);
+        this.a.e.setPadding(0, f.b, 0, f.d);
+        return a7d.b;
     }
 
-    @Override // ye8, ef8
-    public final void g(String str, String str2, boolean z) {
-        this.a.G.p(str, str2, z);
+    @Override // mgc
+    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(accVar, view));
     }
 
-    @Override // ye8, ef8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // ye8, ef8
-    public final int x() {
-        return 1;
+    @Override // lgc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.b0((acc) obj);
     }
 }

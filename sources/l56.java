@@ -1,24 +1,16 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import android.app.Activity;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class l56 extends LimitPreviewView {
-    public final /* synthetic */ m56 q0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface l56 {
+    void a(String str, h56 h56Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l56(m56 m56Var, Context context, int i, int i2, int i3, float f, kqb kqbVar) {
-        super(context, i, i2, i3, f, kqbVar);
-        this.q0 = m56Var;
-    }
+    h56 b(Class cls, String str);
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.q0.e.a2) {
-            return;
-        }
-        super.invalidate();
-    }
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

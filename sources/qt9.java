@@ -1,90 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import java.nio.ByteBuffer;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.VideoFrame;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class qt9 {
-    public final ImageReceiver a;
-    public VideoFrame b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qt9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final /* synthetic */ ut9 a;
 
-    public qt9() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.a = imageReceiver;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        TLRPC.Chat chat = sharedInstance != null ? sharedInstance.getChat() : null;
-        rb0 rb0Var = new rb0((kqb) null);
-        if (chat != null) {
-            sharedInstance.getAccount();
-            rb0Var.p(chat);
-            imageReceiver.d = sharedInstance.getAccount();
-        }
-        imageReceiver.q0(60);
-        imageReceiver.h1 = new ud9(this, (byte) 14);
-        imageReceiver.I();
-        imageReceiver.d0(chat != null ? io5.a(1, chat) : null, "100_100", rb0Var, null, chat, 0);
-        a();
+    public /* synthetic */ qt9(ut9 ut9Var) {
+        this.a = ut9Var;
     }
 
-    public final void a() {
-        ByteBuffer byteBuffer;
-        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-14999773);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
-        imageReceiver.h(canvas, null);
-        int width = createBitmap.getWidth();
-        int height = createBitmap.getHeight();
-        int[] iArr = new int[width * height];
-        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
-        ByteBuffer dataY = allocate.getDataY();
-        ByteBuffer dataU = allocate.getDataU();
-        ByteBuffer dataV = allocate.getDataV();
-        int strideY = allocate.getStrideY();
-        int strideU = allocate.getStrideU();
-        int strideV = allocate.getStrideV();
-        for (int i = 0; i < height; i++) {
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = iArr[(i * width) + i2];
-                Bitmap bitmap = createBitmap;
-                int i4 = (i3 >> 16) & ep7.d4;
-                int i5 = (i3 >> 8) & ep7.d4;
-                int i6 = i3 & ep7.d4;
-                int[] iArr2 = iArr;
-                int i7 = width;
-                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * ep7.M1) + (i4 * 66))) + 128) >> 8) + 16));
-                if ((i & 1) == 0 && (i2 & 1) == 0) {
-                    int i8 = i >> 1;
-                    int i9 = i2 >> 1;
-                    byteBuffer = dataY;
-                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * ep7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
-                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * ep7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
-                } else {
-                    byteBuffer = dataY;
-                }
-                i2++;
-                createBitmap = bitmap;
-                iArr = iArr2;
-                width = i7;
-                dataY = byteBuffer;
-            }
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        ut9 ut9Var = this.a;
+        if (ut9Var.P == null) {
+            return;
         }
-        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
-        createBitmap.recycle();
-        VideoFrame videoFrame2 = this.b;
-        if (videoFrame2 != null) {
-            videoFrame2.release();
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = ut9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = se4.g(iArr[i], i, 1, getgroupparticipants.sources);
         }
-        this.b = videoFrame;
+        ConnectionsManager.getInstance(ut9Var.e).sendRequest(getgroupparticipants, new za7((Object) ut9Var, (Object) iArr, j, (byte) 15));
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

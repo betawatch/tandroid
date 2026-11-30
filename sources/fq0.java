@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class fq0 {
     public final ArrayList a = new ArrayList();
@@ -12,9 +12,9 @@ public final class fq0 {
         this.a.add(new gq0[]{new iq0(4, 2131753050, 0)});
     }
 
-    public final void b(dd ddVar) {
-        if (ddVar != null) {
-            gq0[][] gq0VarArr = (gq0[][]) ddVar.c;
+    public final void b(ed edVar) {
+        if (edVar != null) {
+            gq0[][] gq0VarArr = (gq0[][]) edVar.c;
             int length = gq0VarArr.length;
             for (int i = 0; i < length; i++) {
                 int length2 = gq0VarArr[i].length;
@@ -24,15 +24,15 @@ public final class fq0 {
                 }
                 ArrayList arrayList = this.a;
                 arrayList.add(gq0VarArr2);
-                if ((ddVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                if ((edVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
                     this.b |= 1 << (arrayList.size() - 1);
                 }
             }
         }
     }
 
-    public final dd c() {
+    public final ed c() {
         ArrayList arrayList = this.a;
-        return new dd((gq0[][]) arrayList.toArray(new gq0[arrayList.size()][]), this.b, (byte) 2);
+        return new ed((gq0[][]) arrayList.toArray(new gq0[arrayList.size()][]), this.b, (byte) 2);
     }
 }

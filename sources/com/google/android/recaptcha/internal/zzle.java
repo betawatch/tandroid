@@ -8,7 +8,7 @@ import java.io.ByteArrayInputStream;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class zzle extends WebViewClient {
     final /* synthetic */ zzly zza;
@@ -45,7 +45,7 @@ public final class zzle extends WebViewClient {
         zzcg zzcgVar = new zzcg(zzceVar, zzcdVar, null, null, 12, null);
         zzlyVar.zzz().hashCode();
         zzcgVar.getMessage();
-        ((eq2) zzlyVar.zzz()).P(zzcgVar);
+        ((fq2) zzlyVar.zzz()).P(zzcgVar);
     }
 
     @Override // android.webkit.WebViewClient
@@ -60,7 +60,7 @@ public final class zzle extends WebViewClient {
         zzcg zzcgVar = new zzcg(zzce.zzb, zzcd.zzQ, null, null, 12, null);
         zzlyVar.zzz().hashCode();
         parse.toString();
-        ((eq2) zzlyVar.zzz()).P(zzcgVar);
+        ((fq2) zzlyVar.zzz()).P(zzcgVar);
         return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
     }
 }

@@ -12,7 +12,7 @@ import android.view.Surface;
 import org.webrtc.EglBase14;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public class EglBase14Impl implements EglBase14 {
     private static final EglConnection EGL_NO_CONNECTION = new EglConnection(0);
@@ -21,7 +21,7 @@ public class EglBase14Impl implements EglBase14 {
     private EGLSurface eglSurface = EGL14.EGL_NO_SURFACE;
     private boolean detachSurfaceOnRelease = false;
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     public static class Context implements EglBase14.Context {
         private final EGLContext egl14Context;
 
@@ -48,14 +48,14 @@ public class EglBase14Impl implements EglBase14 {
         if (this.eglConnection != EGL_NO_CONNECTION) {
             return;
         }
-        uj4.l("This object has been released");
+        oj4.i("This object has been released");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static EGLContext createEglContext(EGLContext eGLContext, EGLDisplay eGLDisplay, EGLConfig eGLConfig, int i) {
         EGLContext eglCreateContext;
         if (eGLContext != null && eGLContext == EGL14.EGL_NO_CONTEXT) {
-            uj4.l("Invalid sharedContext");
+            oj4.i("Invalid sharedContext");
             return null;
         }
         int[] iArr = {12440, i, 12344};
@@ -73,12 +73,12 @@ public class EglBase14Impl implements EglBase14 {
 
     private void createSurfaceInternal(Object obj) {
         if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            wtb.i("Input must be either a Surface or SurfaceTexture");
+            llb.g("Input must be either a Surface or SurfaceTexture");
             return;
         }
         checkIsNotReleased();
         if (this.eglSurface != EGL14.EGL_NO_SURFACE) {
-            uj4.l("Already has an EGLSurface");
+            oj4.i("Already has an EGLSurface");
             return;
         }
         EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.eglConnection.getDisplay(), this.eglConnection.getConfig(), obj, new int[]{12344}, 0);
@@ -97,14 +97,14 @@ public class EglBase14Impl implements EglBase14 {
             throw new GLException(EGL14.eglGetError(), "eglChooseConfig failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
         }
         if (iArr2[0] <= 0) {
-            uj4.l("Unable to find any matching EGL config");
+            oj4.i("Unable to find any matching EGL config");
             return null;
         }
         EGLConfig eGLConfig = eGLConfigArr[0];
         if (eGLConfig != null) {
             return eGLConfig;
         }
-        uj4.l("eglChooseConfig returned null");
+        oj4.i("eglChooseConfig returned null");
         return null;
     }
 
@@ -130,7 +130,7 @@ public class EglBase14Impl implements EglBase14 {
     public void createPbufferSurface(int i, int i2) {
         checkIsNotReleased();
         if (this.eglSurface != EGL14.EGL_NO_SURFACE) {
-            uj4.l("Already has an EGLSurface");
+            oj4.i("Already has an EGLSurface");
             return;
         }
         EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.eglConnection.getDisplay(), this.eglConnection.getConfig(), new int[]{12375, i, 12374, i2, 12344}, 0);
@@ -138,9 +138,9 @@ public class EglBase14Impl implements EglBase14 {
         if (eglCreatePbufferSurface == null || eglCreatePbufferSurface == EGL14.EGL_NO_SURFACE) {
             this.eglSurface = EGL14.EGL_NO_SURFACE;
             int eglGetError = EGL14.eglGetError();
-            StringBuilder p = ks2.p("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
-            p.append(Integer.toHexString(EGL14.eglGetError()));
-            throw new GLException(eglGetError, p.toString());
+            StringBuilder o = ls2.o("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
+            o.append(Integer.toHexString(EGL14.eglGetError()));
+            throw new GLException(eglGetError, o.toString());
         }
     }
 
@@ -171,7 +171,7 @@ public class EglBase14Impl implements EglBase14 {
         if (eGLSurface != EGL14.EGL_NO_SURFACE) {
             this.eglConnection.makeCurrent(eGLSurface);
         } else {
-            uj4.l("No EGLSurface - can't make current");
+            oj4.i("No EGLSurface - can't make current");
         }
     }
 
@@ -218,7 +218,7 @@ public class EglBase14Impl implements EglBase14 {
     public void swapBuffers(long j) {
         checkIsNotReleased();
         if (this.eglSurface == EGL14.EGL_NO_SURFACE) {
-            uj4.l("No EGLSurface - can't swap buffers");
+            oj4.i("No EGLSurface - can't swap buffers");
             return;
         }
         synchronized (EglBase.lock) {
@@ -246,10 +246,10 @@ public class EglBase14Impl implements EglBase14 {
             }
             return;
         }
-        uj4.l("No EGLSurface - can't swap buffers");
+        oj4.i("No EGLSurface - can't swap buffers");
     }
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     public static class EglConnection implements EglBase14.EglConnection {
         private EGLSurface currentSurface;
         private final EGLConfig eglConfig;
@@ -266,7 +266,7 @@ public class EglBase14Impl implements EglBase14 {
             int b = c.b(iArr);
             Logging.d(EglBase14Impl.TAG, "Using OpenGL ES version " + b);
             this.eglContext = EglBase14Impl.createEglContext(eGLContext, eglDisplay, eglConfig, b);
-            this.refCountDelegate = new RefCountDelegate(new ih3(this, (byte) 22));
+            this.refCountDelegate = new RefCountDelegate(new lh3(this, (byte) 22));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -339,7 +339,7 @@ public class EglBase14Impl implements EglBase14 {
             this.eglContext = EGL14.EGL_NO_CONTEXT;
             this.eglDisplay = EGL14.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new tm3((byte) 5));
+            this.refCountDelegate = new RefCountDelegate(new wm3((byte) 5));
         }
 
         /* JADX INFO: Access modifiers changed from: private */

@@ -1,46 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ux8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yx8 b;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ ux8(yx8 yx8Var, byte b) {
-        this.a = b;
-        this.b = yx8Var;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ux8 {
+    public final long a;
+    public final TLRPC.Document b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public s3b f;
+    public RadialGradient h;
+    public Paint i;
+    public wl j;
+    public mm k;
+    public final w41 m;
+    public int g = -1;
+    public final RectF l = new RectF();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yx8 yx8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!yx8Var.T && !yx8Var.S) {
-                    yx8Var.a(1.0f);
-                    break;
-                }
-                break;
-            default:
-                if (!yx8Var.T && !yx8Var.S) {
-                    uk0.c(yx8Var.F, yx8Var.h);
-                    yx8Var.G.d();
-                    auc aucVar = yx8Var.r;
-                    ux8 ux8Var = new ux8(yx8Var, (byte) 0);
-                    utc utcVar = aucVar.E;
-                    if (utcVar == null) {
-                        ux8Var.run();
-                        break;
-                    } else if (utcVar.b == null) {
-                        utcVar.d = ux8Var;
-                        break;
-                    } else {
-                        ux8Var.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    public ux8(vx8 vx8Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.m = new w41(vx8Var);
+        this.a = tL_starGiftUnique.id;
+        TLRPC.Document document = tL_starGiftUnique.getDocument();
+        this.b = document;
+        this.c = document == null ? 0L : document.id;
+        this.d = ((TL_stars.starGiftAttributeBackdrop) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
+        this.e = tL_starGiftUnique.slug;
+        this.f = new s3b(1, 6);
+        float M = hl.M(36.0f);
+        float f = (-M) / 2.0f;
+        float f2 = M / 2.0f;
+        this.f.c.set(f, f, f2, f2);
     }
 }

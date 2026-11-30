@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ax0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final /* synthetic */ class ax0 implements Runnable {
         switch (b) {
             case 0:
                 ex0 ex0Var = nx0Var.c;
-                gl.C2(ex0Var);
+                hl.C2(ex0Var);
                 nx0Var.i1.getLayoutContainer().addView(ex0Var);
                 break;
             case 1:
@@ -33,7 +33,7 @@ public final /* synthetic */ class ax0 implements Runnable {
                     nx0Var.H();
                     break;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             case 3:
@@ -46,8 +46,8 @@ public final /* synthetic */ class ax0 implements Runnable {
                 break;
             case 4:
                 nx0Var.dismiss();
-                ep7.f(pdc.t0).k(ep7.V2, new Object[0]);
-                gl.e3(new uh6((byte) 18), 220L);
+                lq7.f(wec.t0).k(lq7.U2, new Object[0]);
+                hl.e3(new zi6((byte) 18), 220L);
                 break;
             default:
                 nx0Var.c0 = true;

@@ -1,41 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rhd extends c4 {
-    public static final Parcelable.Creator<rhd> CREATOR = new zgd(6);
-    public final chd a;
-    public final chd b;
+public final class rhd extends tp2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ vp2 h;
 
-    public rhd(chd chdVar, chd chdVar2) {
-        this.a = chdVar;
-        this.b = chdVar2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rhd(vp2 vp2Var, byte b) {
+        super(vp2Var, (char) 0);
+        this.f = b;
+        this.h = vp2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // tp2
+    public final Object b(int i) {
+        byte b = this.f;
+        vp2 vp2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = vp2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new qid(vp2Var, i);
+            default:
+                Object[] objArr2 = vp2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (!(obj instanceof rhd)) {
-            return false;
-        }
-        rhd rhdVar = (rhd) obj;
-        return sd1.d(this.a, rhdVar.a) && sd1.d(this.b, rhdVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 2, this.a, i);
-        a1f.k(parcel, 3, this.b, i);
-        a1f.s(parcel, r);
     }
 }

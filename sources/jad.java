@@ -1,97 +1,80 @@
 // default package
 
+import android.os.Bundle;
 import android.os.DeadObjectException;
 import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class jad extends q9d {
-    public final mmb b;
-    public final TaskCompletionSource c;
-    public final rlf d;
+public final class jad implements vad {
+    public final xad a;
 
-    public jad(int i, mmb mmbVar, TaskCompletionSource taskCompletionSource, rlf rlfVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = mmbVar;
-        this.d = rlfVar;
-        if (i == 2 && mmbVar.b) {
-            kr5.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    public jad(xad xadVar) {
+        this.a = xadVar;
     }
 
-    @Override // lad
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = ptd.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i != 8) {
-                    if (str == null) {
-                        str = nzd.a(i2);
-                    }
-                    a = new cj4(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = nzd.a(i2);
-                    }
-                    a = new v30(str);
-                    break;
-                }
-        }
-        this.c.trySetException(a);
+    @Override // vad
+    public final void F0(int i) {
+        xad xadVar = this.a;
+        xadVar.h();
+        xadVar.p.z0(i);
     }
 
-    @Override // lad
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override // lad
-    public final void c(qkc qkcVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) qkcVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new z9b(qkcVar, taskCompletionSource));
-    }
-
-    @Override // lad
-    public final void d(i9d i9dVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
+    @Override // vad
+    public final jg0 c(jg0 jg0Var) {
+        xad xadVar = this.a;
         try {
-            this.b.c(i9dVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(lad.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+            sad sadVar = xadVar.o;
+            vz6 vz6Var = sadVar.N;
+            ((Set) vz6Var.b).add(jg0Var);
+            jg0Var.g.set((qbd) vz6Var.c);
+            xn xnVar = jg0Var.o;
+            v15 v15Var = (v15) sadVar.F.get(xnVar);
+            r0f.i(v15Var, "Appropriate Api was not requested.");
+            if (!v15Var.q() && xadVar.i.containsKey(xnVar)) {
+                jg0Var.o(new Status(17, null, null, null));
+                return jg0Var;
+            }
+            try {
+                jg0Var.n(v15Var);
+            } catch (DeadObjectException e) {
+                jg0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                jg0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return jg0Var;
+        } catch (DeadObjectException unused) {
+            iad iadVar = new iad(this, this);
+            qad qadVar = xadVar.e;
+            qadVar.sendMessage(qadVar.obtainMessage(1, iadVar));
+            return jg0Var;
         }
     }
 
-    @Override // q9d
-    public final j94[] f(i9d i9dVar) {
-        return this.b.a;
+    @Override // vad
+    public final boolean m1() {
+        xad xadVar = this.a;
+        xadVar.o.getClass();
+        xadVar.h();
+        return true;
     }
 
-    @Override // q9d
-    public final boolean g(i9d i9dVar) {
-        return this.b.b;
+    @Override // vad
+    public final void H1() {
     }
 
-    @Override // q9d
-    public final int h(i9d i9dVar) {
-        return this.b.c;
+    @Override // vad
+    public final void a() {
+    }
+
+    @Override // vad
+    public final void J(Bundle bundle) {
+    }
+
+    @Override // vad
+    public final void x1(gt2 gt2Var, zn znVar, boolean z) {
     }
 }

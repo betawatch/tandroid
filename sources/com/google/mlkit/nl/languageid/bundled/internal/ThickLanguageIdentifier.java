@@ -10,7 +10,7 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class ThickLanguageIdentifier {
     public static boolean c;
@@ -28,7 +28,7 @@ public class ThickLanguageIdentifier {
     private native long nativeInitFromBuffer(MappedByteBuffer mappedByteBuffer, long j);
 
     public final ArrayList a(String str) {
-        vye.k(this.b != 0);
+        r0f.k(this.b != 0);
         IdentifiedLanguage[] nativeIdentifyPossibleLanguages = nativeIdentifyPossibleLanguages(this.b, str.getBytes(StandardCharsets.UTF_8), 0.5f);
         ArrayList arrayList = new ArrayList();
         for (IdentifiedLanguage identifiedLanguage : nativeIdentifyPossibleLanguages) {
@@ -38,14 +38,14 @@ public class ThickLanguageIdentifier {
     }
 
     public final void b() {
-        vye.k(this.b == 0);
+        r0f.k(this.b == 0);
         synchronized (ThickLanguageIdentifier.class) {
             if (!c) {
                 try {
                     System.loadLibrary("language_id_l2c_jni");
                     c = true;
                 } catch (UnsatisfiedLinkError e) {
-                    throw new sh7("Couldn't load language identification library.", e);
+                    throw new vi7("Couldn't load language identification library.", e);
                 }
             }
         }
@@ -57,7 +57,7 @@ public class ThickLanguageIdentifier {
                     long nativeInitFromBuffer = nativeInitFromBuffer(channel.map(FileChannel.MapMode.READ_ONLY, openFd.getStartOffset(), openFd.getDeclaredLength()), openFd.getDeclaredLength());
                     this.b = nativeInitFromBuffer;
                     if (nativeInitFromBuffer == 0) {
-                        throw new sh7("Couldn't load language identification model", 13);
+                        throw new vi7("Couldn't load language identification model", 13);
                     }
                     channel.close();
                     openFd.close();
@@ -66,7 +66,7 @@ public class ThickLanguageIdentifier {
             } finally {
             }
         } catch (IOException e2) {
-            throw new sh7("Couldn't open language identification model file", e2);
+            throw new vi7("Couldn't open language identification model file", e2);
         }
     }
 

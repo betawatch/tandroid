@@ -1,80 +1,101 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m97 implements zec {
+public final /* synthetic */ class m97 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ce7 b;
+    public final /* synthetic */ ef7 b;
+    public final /* synthetic */ ik6 c;
+    public final /* synthetic */ ik6 d;
 
-    public /* synthetic */ m97(ce7 ce7Var, byte b) {
+    public /* synthetic */ m97(ef7 ef7Var, ik6 ik6Var, ik6 ik6Var2, byte b) {
         this.a = b;
-        this.b = ce7Var;
+        this.b = ef7Var;
+        this.c = ik6Var;
+        this.d = ik6Var2;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        byte b2 = 1;
-        int i = 0;
-        Object[] objArr = 0;
-        ce7 ce7Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        ArrayList arrayList;
+        boolean z2 = false;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                gl.d3(new v97(ce7Var, (TL_account.TL_webBrowserSettings) obj2, b2));
+                ef7 ef7Var = this.b;
+                ik6 ik6Var = this.c;
+                ik6 ik6Var2 = this.d;
+                if (ik6Var != null) {
+                    int i = 0;
+                    for (int m = ik6Var.m(); i < m; m = m) {
+                        ArrayList arrayList2 = (ArrayList) ik6Var.n(i);
+                        ef7Var.Y(arrayList2, null, null, ik6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
+                        i++;
+                    }
+                }
+                if (ik6Var2 != null) {
+                    Object[] objArr = SecretMediaViewer.e() && SecretMediaViewer.d().s;
+                    a77 a77Var = objArr == true ? SecretMediaViewer.d().g0 : null;
+                    int m2 = ik6Var2.m();
+                    int i2 = 0;
+                    while (i2 < m2) {
+                        long j = ik6Var2.j(i2);
+                        ArrayList arrayList3 = (ArrayList) ik6Var2.n(i2);
+                        if (objArr == true && a77Var != null && a77Var.K1 == ef7Var.currentAccount && a77.B0(a77Var.k) == j && arrayList3.contains(Integer.valueOf(a77Var.e1()))) {
+                            int e1 = a77Var.e1();
+                            arrayList3.remove(Integer.valueOf(e1));
+                            a77Var.I0 = true;
+                            long T = ef7Var.T(e1, j);
+                            arrayList = arrayList3;
+                            ef7 ef7Var2 = ef7Var;
+                            z = z2;
+                            ef7Var = ef7Var2;
+                            SecretMediaViewer.d().o1 = new l30((rf0) ef7Var2, T, j, e1, (byte) 4);
+                            lq7 notificationCenter = ef7Var.getNotificationCenter();
+                            Object[] objArr2 = new Object[1];
+                            objArr2[z ? 1 : 0] = a77Var.k;
+                            notificationCenter.k(49, objArr2);
+                        } else {
+                            z = z2;
+                            arrayList = arrayList3;
+                        }
+                        if (!arrayList.isEmpty()) {
+                            uh7 messagesStorage = ef7Var.getMessagesStorage();
+                            messagesStorage.a.c(new dh7(messagesStorage, arrayList, j, (byte) 2));
+                        }
+                        i2++;
+                        z2 = z;
+                    }
+                }
+                Utilities.d.c(new m97(ef7Var, ik6Var, ik6Var2, (byte) 3));
                 break;
             case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    ce7Var.e5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    break;
-                }
+                ef7 ef7Var3 = this.b;
+                ik6 ik6Var3 = this.c;
+                ik6 ik6Var4 = this.d;
+                ef7Var3.X = ik6Var3;
+                ef7Var3.Y = ik6Var4;
                 break;
             case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                if (updates != null) {
-                    ce7Var.Y3(updates, false);
-                }
-                gl.d3(new xb7(ce7Var, b2));
-                break;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                if (updates2 != null) {
-                    ce7Var.Y3(updates2, false);
-                }
-                gl.d3(new xb7(ce7Var, objArr == true ? 1 : 0));
-                break;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    ce7Var.e5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    break;
-                }
-                break;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                if (emojiGameInfo != null) {
-                    ce7Var.m5 = emojiGameInfo;
-                }
-                ArrayList arrayList = ce7Var.l5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((gfc) obj3).a(Boolean.valueOf(ce7Var.m5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                ce7Var.l5 = null;
+                ef7 ef7Var4 = this.b;
+                ik6 ik6Var5 = this.c;
+                ik6 ik6Var6 = this.d;
+                ef7Var4.M1 = true;
+                uh7 messagesStorage2 = ef7Var4.getMessagesStorage();
+                messagesStorage2.a.c(new qf7(messagesStorage2, ik6Var5, ik6Var6, b));
                 break;
             default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                if (updates3 != null) {
-                    ce7Var.Y3(updates3, false);
-                    break;
-                }
+                ef7 ef7Var5 = this.b;
+                Utilities.d.c(new m97(ef7Var5, this.c, this.d, (byte) 2));
+                ef7Var5.N1 = 0;
+                ef7Var5.O1 = null;
+                ef7Var5.P1 = null;
                 break;
         }
     }

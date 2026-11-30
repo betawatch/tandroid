@@ -1,44 +1,215 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ub9 extends aq5 {
-    public final transient sp5 d;
-    public final transient vb9 e;
+public abstract class ub9 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public ub9 j = null;
+    public ub9 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public xh2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    public ub9(sp5 sp5Var, vb9 vb9Var) {
-        this.d = sp5Var;
-        this.e = vb9Var;
+    public ub9(View view) {
+        if (view != null) {
+            this.a = view;
+        } else {
+            wd6.i("itemView may not be null");
+            throw null;
+        }
     }
 
-    @Override // ip5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
+    public final void a(int i) {
+        this.l |= i;
     }
 
-    @Override // aq5, ip5
-    public final op5 h() {
-        return this.e;
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
+        }
+        return recyclerView.O(this);
     }
 
-    @Override // ip5
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+    public final int c() {
+        int i = this.g;
+        return i == -1 ? this.c : i;
     }
 
-    @Override // ip5
+    public final List d() {
+        ArrayList arrayList;
+        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    }
+
+    public final boolean e(int i) {
+        return (this.l & i) != 0;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
+    }
+
+    public final boolean g() {
+        return (this.l & 1) != 0;
+    }
+
+    public final boolean h() {
+        return (this.l & 4) != 0;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) != 0) {
+            return false;
+        }
+        WeakHashMap weakHashMap = hlc.a;
+        return !this.a.hasTransientState();
+    }
+
+    public final boolean j() {
+        return (this.l & 8) != 0;
+    }
+
+    public final boolean k() {
+        return this.p != null;
+    }
+
+    public final boolean l() {
+        return (this.l & 256) != 0;
+    }
+
     public final boolean m() {
-        return true;
+        return (this.l & 2) != 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final mcc iterator() {
-        return this.e.listIterator(0);
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((gb9) view.getLayoutParams()).c = true;
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.d.size();
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
+        }
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.n(this);
+    }
+
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
+        int i = this.o;
+        int i2 = z ? i - 1 : i + 1;
+        this.o = i2;
+        if (i2 < 0) {
+            this.o = 0;
+            boolean z2 = g11.a;
+            llb.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        } else if (z) {
+            if (i2 == 0) {
+                this.l &= -17;
+            }
+        } else if (i2 == 1) {
+            this.l |= 16;
+        }
+    }
+
+    public final boolean r() {
+        return (this.l & 128) != 0;
+    }
+
+    public final boolean s() {
+        return (this.l & 32) != 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
+        }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

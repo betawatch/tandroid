@@ -1,111 +1,116 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.TLRPC;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dr6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ot6 b;
-    public final /* synthetic */ String c;
+public final class dr6 extends Binder implements nm5 {
+    public final WeakReference a;
 
-    public /* synthetic */ dr6(ot6 ot6Var, String str, byte b) {
-        this.a = b;
-        this.b = ot6Var;
-        this.c = str;
+    public dr6(ex6 ex6Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(ex6Var);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
-        byte b = this.a;
-        String str = this.c;
-        ot6 ot6Var = this.b;
-        switch (b) {
-            case 0:
-                ot6 ot6Var2 = this.b;
-                String str2 = this.c;
-                String str3 = null;
-                try {
-                    SQLiteCursor queryFinalized = ot6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
-                    if (queryFinalized.next()) {
-                        str3 = queryFinalized.stringValue(0);
-                        i = queryFinalized.intValue(1);
-                        try {
-                            queryFinalized.longValue(2);
-                        } catch (Exception e) {
-                            e = e;
-                            yc4.g(e, true);
-                            String str4 = str3;
-                            i2 = i;
-                            boolean z = g11.a;
-                            if (i2 != -1) {
-                            }
-                            ot6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new kh((Object) ot6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
-                            return;
-                        }
-                    } else {
-                        i = -1;
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    i = -1;
-                }
-                String str42 = str3;
-                i2 = i;
-                boolean z2 = g11.a;
-                if (i2 != -1) {
-                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
-                    tL_messages_getEmojiKeywords.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
-                } else {
-                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
-                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
-                }
-                ot6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new kh((Object) ot6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
-            case 1:
-                try {
-                    SQLitePreparedStatement executeFast = ot6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    executeFast.dispose();
-                    gl.d3(new dr6(ot6Var, str, (byte) 3));
-                    break;
-                } catch (Exception e3) {
-                    yc4.g(e3, true);
-                    return;
-                }
-            case 2:
-                ot6Var.C1.remove(str);
-                ot6Var.D1.add(str);
-                ot6Var.getNotificationCenter().k(ep7.n3, new Object[0]);
-                break;
-            case 3:
-                ot6Var.C1.remove(str);
-                ot6Var.D1.add(str);
-                ot6Var.O(new String[]{str}, false);
-                ot6Var.getNotificationCenter().k(ep7.n3, new Object[0]);
-                break;
-            case 4:
-                ot6Var.C1.remove(str);
-                ot6Var.getNotificationCenter().k(ep7.L2, str);
-                break;
-            default:
-                ot6Var.T.remove(str);
-                break;
+    @Override // nm5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        ex6 ex6Var = (ex6) this.a.get();
+        if (ex6Var != null) {
+            ex6Var.e(2, playbackStateCompat, null);
         }
+    }
+
+    @Override // nm5
+    public final void g(int i) {
+        ex6 ex6Var = (ex6) this.a.get();
+        if (ex6Var != null) {
+            ex6Var.e(9, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override // nm5
+    public final void i(int i) {
+        ex6 ex6Var = (ex6) this.a.get();
+        if (ex6Var != null) {
+            ex6Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) mte.a(parcel, Bundle.CREATOR);
+                ex6 ex6Var = (ex6) this.a.get();
+                if (ex6Var != null) {
+                    ex6Var.e(1, readString, bundle);
+                }
+                return true;
+            case 2:
+                d85.g();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) mte.a(parcel, PlaybackStateCompat.CREATOR));
+                return true;
+            case 4:
+                d85.g();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                d85.g();
+                return false;
+            case 6:
+                d85.g();
+                return false;
+            case 7:
+                d85.g();
+                return false;
+            case 8:
+                d85.g();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                return true;
+            case 10:
+                parcel.readInt();
+                return true;
+            case 11:
+                boolean z = parcel.readInt() != 0;
+                ex6 ex6Var2 = (ex6) this.a.get();
+                if (ex6Var2 != null) {
+                    ex6Var2.e(11, Boolean.valueOf(z), null);
+                }
+                return true;
+            case 12:
+                i(parcel.readInt());
+                return true;
+            case 13:
+                ex6 ex6Var3 = (ex6) this.a.get();
+                if (ex6Var3 != null) {
+                    ex6Var3.e(13, null, null);
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

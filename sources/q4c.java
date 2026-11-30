@@ -1,48 +1,136 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class q4c {
-    public static final String c;
-    public static final String d;
-    public final k4c a;
-    public final op5 b;
+public final class q4c implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final ei7 b;
+    public final PowerManager.WakeLock c;
+    public final o4c d;
+    public final long e;
 
-    static {
-        String str = xec.a;
-        c = "0";
-        d = "1";
+    public q4c(o4c o4cVar, Context context, ei7 ei7Var, long j) {
+        this.d = o4cVar;
+        this.a = context;
+        this.e = j;
+        this.b = ei7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
     }
 
-    public q4c(k4c k4cVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= k4cVar.a)) {
-            throw new IndexOutOfBoundsException();
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = n;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
+            n = valueOf;
+            booleanValue = valueOf.booleanValue();
         }
-        this.a = k4cVar;
-        this.b = op5.q(list);
+        return booleanValue;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static boolean b(Context context, String str, Boolean bool) {
+        if (bool != null) {
+            return bool.booleanValue();
         }
-        if (obj != null && q4c.class == obj.getClass()) {
-            q4c q4cVar = (q4c) obj;
-            if (this.a.equals(q4cVar.a) && this.b.equals(q4cVar.b)) {
-                return true;
+        boolean z = context.checkCallingOrSelfPermission(str) == 0;
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
+    }
+
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = h;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
+            h = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
+    }
+
+    public final synchronized boolean d() {
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
+        if (activeNetworkInfo != null) {
+            z = activeNetworkInfo.isConnected();
+        }
+        return z;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        o4c o4cVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
+        }
+        try {
+            try {
+                try {
+                    o4cVar.c(true);
+                    if (!this.b.e()) {
+                        o4cVar.c(false);
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (!a(context) || d()) {
+                            if (o4cVar.d()) {
+                                o4cVar.c(false);
+                            } else {
+                                o4cVar.e(this.e);
+                            }
+                            if (c(context)) {
+                                wakeLock.release();
+                                return;
+                            }
+                            return;
+                        }
+                        new p4c(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    o4cVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
+                }
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                }
+                throw th;
             }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public q4c(k4c k4cVar, int i) {
-        this(k4cVar, op5.u(Integer.valueOf(i)));
     }
 }

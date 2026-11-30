@@ -1,54 +1,13 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zv9 implements dw9 {
-    public final oo a;
-    public boolean b;
-    public Bundle c;
-    public final jjb d;
+public abstract class zv9 {
+    public static final mt4 a;
 
-    public zv9(oo ooVar, jkc jkcVar) {
-        ooVar.getClass();
-        this.a = ooVar;
-        this.d = new jjb(new wd4(jkcVar, (byte) 3));
-    }
-
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
-    }
-
-    @Override // dw9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((aw9) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((xv9) entry.getValue()).e.c();
-            if (!us5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
+    static {
+        yv9 yv9Var = yv9.a;
+        pbc.a(3, yv9Var);
+        a = yv9Var;
     }
 }

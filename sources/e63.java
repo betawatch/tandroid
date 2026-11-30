@@ -1,16 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class e63 extends hd {
-    @Override // hd
-    public final int e(int i) {
-        if (i == pqb.h5) {
-            return -14277082;
-        }
-        if (i == pqb.j5 || i == pqb.H5 || i == pqb.A5) {
-            return -1;
-        }
-        return pqb.v0(i, this.S0);
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class e63 implements mk4 {
+    public h44 a;
+    public h44 b;
+    public i09 c;
+    public i09 d;
+    public h44 e;
+    public i09 f;
+    public h44 g;
+    public i09 h;
+    public h44 i;
+    public i09 j;
+    public i09 k;
+    public i09 l;
+    public i09 m;
+    public i09 n;
+    public i09 o;
+    public i09 p;
 }

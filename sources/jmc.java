@@ -1,193 +1,110 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class jmc implements VideoSink {
-    public VideoFrame E;
-    public final Object F;
-    public float G;
-    public boolean H;
-    public int I;
-    public final GlTextureFrameBuffer J;
-    public final imc K;
-    public final imc L;
-    public boolean a;
-    public final String b;
-    public final Object c;
-    public d1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public emc r;
-    public final gpc s;
-    public fnc w;
-    public final Matrix x;
-    public final Object y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class jmc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ umc b;
 
-    public jmc(String str) {
-        gpc gpcVar = new gpc();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.F = new Object();
-        this.J = new GlTextureFrameBuffer(6408);
-        this.K = new imc(this, false);
-        this.L = new imc(this, true);
-        this.b = str;
-        this.s = gpcVar;
+    public /* synthetic */ jmc(umc umcVar, byte b) {
+        this.a = b;
+        this.b = umcVar;
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
-        if (!z) {
-            this.K.a(surfaceTexture);
-            e(this.K);
-            return;
-        }
-        this.L.a(surfaceTexture);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(this.L);
-            } else {
-                yc4.b("can't create background surface. render thread is null");
-            }
-        }
-    }
-
-    public final void b(EglBase.Context context, int[] iArr, fnc fncVar) {
-        synchronized (this.c) {
-            if (this.d != null) {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
-            c("Initializing VoIPEglRenderer");
-            this.w = fncVar;
-            this.a = false;
-            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-            handlerThread.start();
-            d1 d1Var = new d1(handlerThread.getLooper(), (Object) new hmc((qpb) this), (byte) 14);
-            this.d = d1Var;
-            d1Var.post(new nvb(this, (Object) context, (Object) iArr, (byte) 20));
-            this.d.post(this.K);
-        }
-    }
-
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        ArrayList arrayList = this.e;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        Matrix matrix = this.x;
-        matrix.reset();
-        matrix.preTranslate(0.5f, 0.5f);
-        matrix.preRotate(this.I);
-        matrix.preScale(this.H ? -1.0f : 1.0f, 1.0f);
-        matrix.preScale(1.0f, -1.0f);
-        matrix.preTranslate(-0.5f, -0.5f);
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            if (it.next() != null) {
-                wtb.o();
-            } else {
-                if (!z) {
-                    throw null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        umc umcVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = umcVar.e;
+                View[] viewArr2 = umcVar.e;
+                if (viewArr[1] != null) {
+                    umcVar.H();
+                    umcVar.h.put(umcVar.f[1], viewArr2[1]);
+                    umcVar.removeView(viewArr2[1]);
+                    umcVar.G(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
                 }
-                it.remove();
-                throw null;
-            }
-        }
-    }
-
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(xn3 xn3Var, boolean z) {
-        this.K.a(null);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.removeCallbacks(this.K);
-                this.d.postAtFrontOfQueue(new zs6((Object) this, z, (Object) xn3Var, (byte) 28));
-            } else if (xn3Var != null) {
-                xn3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
-            } else {
-                j = (long) (1.0E9f / f);
-                this.n = j;
-            }
-            if (j != j2) {
-                this.h = System.nanoTime();
-            }
-        }
-    }
-
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.F) {
-            this.H = z;
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.F) {
-            this.I = i;
-        }
-    }
-
-    @Override // org.webrtc.VideoSink
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
-                return;
-            }
-            synchronized (this.y) {
-                try {
-                    VideoFrame videoFrame2 = this.E;
-                    if (videoFrame2 != null) {
-                        videoFrame2.release();
+                umcVar.T = null;
+                umcVar.y(true);
+                kmc kmcVar = umcVar.N;
+                if (kmcVar != null) {
+                    kmcVar.w.invalidate();
+                    umcVar.N.w.k1();
+                    umcVar.N.invalidate();
+                }
+                umcVar.v();
+                umcVar.K.e();
+                break;
+            case 1:
+                umcVar.x = null;
+                View[] viewArr3 = umcVar.e;
+                if (viewArr3[1] != null) {
+                    if (!umcVar.G) {
+                        umcVar.H();
                     }
-                    this.E = videoFrame;
-                    videoFrame.retain();
-                    this.d.post(new gmc(this, (byte) 0));
-                } catch (Throwable th) {
-                    throw th;
+                    umcVar.h.put(umcVar.f[1], viewArr3[1]);
+                    umcVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
                 }
-            }
+                umcVar.y = false;
+                umcVar.J = false;
+                kmc kmcVar2 = umcVar.N;
+                if (kmcVar2 != null) {
+                    kmcVar2.setEnabled(true);
+                }
+                umcVar.y(false);
+                umcVar.v();
+                umcVar.K.e();
+                break;
+            case 2:
+                umcVar.x = null;
+                View[] viewArr4 = umcVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    umcVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                umcVar.y = false;
+                kmc kmcVar3 = umcVar.N;
+                if (kmcVar3 != null) {
+                    kmcVar3.setEnabled(true);
+                    kmc kmcVar4 = umcVar.N;
+                    kmcVar4.K = false;
+                    kmcVar4.a = 1.0f;
+                    kmcVar4.w.k1();
+                    umcVar.N.invalidate();
+                    break;
+                }
+                break;
+            default:
+                umcVar.x = null;
+                View[] viewArr5 = umcVar.e;
+                if (viewArr5[1] != null) {
+                    if (!umcVar.G) {
+                        umcVar.H();
+                    }
+                    umcVar.h.put(umcVar.f[1], viewArr5[1]);
+                    umcVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                umcVar.y = false;
+                umcVar.J = false;
+                kmc kmcVar5 = umcVar.N;
+                if (kmcVar5 != null) {
+                    kmcVar5.setEnabled(true);
+                }
+                umcVar.y(false);
+                umcVar.v();
+                umcVar.K.e();
+                break;
         }
     }
 }

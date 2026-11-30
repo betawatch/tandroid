@@ -1,43 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class und extends ved {
-    public final transient Object[] e;
+public final class und extends c4 implements Parcelable {
+    public static final Parcelable.Creator<und> CREATOR = new rid(25);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public und(Object[] objArr) {
-        super((byte) 2);
-        this.e = objArr;
+    public und(String str, String str2, String str3) {
+        r0f.h(str);
+        this.a = str;
+        r0f.h(str2);
+        this.b = str2;
+        r0f.h(str3);
+        this.c = str3;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ved, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        obj2 = null;
-        if (obj2 != null) {
+        if (!(obj instanceof und)) {
+            return false;
         }
+        und undVar = (und) obj;
+        return this.a.equals(undVar.a) && nze.a(undVar.b, this.b) && nze.a(undVar.c, this.c);
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
+        }
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return b00.k(irb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.l(parcel, 4, this.c);
+        u2f.s(parcel, r);
     }
 }

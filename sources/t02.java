@@ -7,11 +7,11 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class t02 extends FrameLayout {
     private final Path a;
-    public final zm3 b;
+    public final cn3 b;
     public int c;
     public final /* synthetic */ s12 d;
 
@@ -20,7 +20,7 @@ public final class t02 extends FrameLayout {
         super(context);
         this.d = s12Var;
         this.a = new Path();
-        this.b = new zm3((byte) 7);
+        this.b = new cn3((byte) 8);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -31,23 +31,23 @@ public final class t02 extends FrameLayout {
             jl0Var.setBounds(0, (int) s12Var.S3, getMeasuredWidth(), getMeasuredHeight());
             jl0Var.draw(canvas);
         }
-        float M = gl.M(20.0f);
-        int M2 = gl.M(7.0f);
-        int M3 = gl.M(7.0f);
-        RectF rectF = gl.P;
+        float M = hl.M(20.0f);
+        int M2 = hl.M(7.0f);
+        int M3 = hl.M(7.0f);
+        RectF rectF = hl.P;
         float f = M2;
         rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
         this.a.rewind();
         this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
         canvas.save();
         canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, ep7.d4, 31);
+        canvas.saveLayerAlpha(rectF, lq7.d4, 31);
         super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), gl.M(6.0f) + M2);
-        zm3 zm3Var = this.b;
-        zm3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - gl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        zm3Var.r(canvas, rectF, 3, 1.0f);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), hl.M(6.0f) + M2);
+        cn3 cn3Var = this.b;
+        cn3Var.r(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - hl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        cn3Var.r(canvas, rectF, 3, 1.0f);
         canvas.restore();
         canvas.restore();
     }
@@ -63,6 +63,6 @@ public final class t02 extends FrameLayout {
             return;
         }
         imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(t43.h).start();
+        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(v43.h).start();
     }
 }

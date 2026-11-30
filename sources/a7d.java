@@ -1,51 +1,119 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class a7d extends b7d {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ b7d w;
+public final class a7d {
+    public static final a7d b;
+    public final x6d a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a7d(b7d b7dVar, int i, int i2) {
-        super((byte) 0);
-        this.w = b7dVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            b = w6d.s;
+        } else if (i >= 30) {
+            b = v6d.r;
+        } else {
+            b = x6d.b;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        i6f.a(i, this.s);
-        return this.w.get(i + this.r);
+    public a7d(WindowInsets windowInsets) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            this.a = new w6d(this, windowInsets);
+            return;
+        }
+        if (i >= 30) {
+            this.a = new v6d(this, windowInsets);
+            return;
+        }
+        if (i >= 29) {
+            this.a = new u6d(this, windowInsets);
+        } else if (i >= 28) {
+            this.a = new t6d(this, windowInsets);
+        } else {
+            this.a = new s6d(this, windowInsets);
+        }
     }
 
-    @Override // y6d
-    public final int i() {
-        return this.w.j() + this.r + this.s;
+    public static os5 e(os5 os5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, os5Var.a - i);
+        int max2 = Math.max(0, os5Var.b - i2);
+        int max3 = Math.max(0, os5Var.c - i3);
+        int max4 = Math.max(0, os5Var.d - i4);
+        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? os5Var : os5.b(max, max2, max3, max4);
     }
 
-    @Override // y6d
-    public final int j() {
-        return this.w.j() + this.r;
+    public static a7d h(View view, WindowInsets windowInsets) {
+        windowInsets.getClass();
+        a7d a7dVar = new a7d(windowInsets);
+        if (view != null && view.isAttachedToWindow()) {
+            WeakHashMap weakHashMap = hlc.a;
+            a7d a = alc.a(view);
+            x6d x6dVar = a7dVar.a;
+            x6dVar.r(a);
+            x6dVar.d(view.getRootView());
+            x6dVar.t(view.getWindowSystemUiVisibility());
+        }
+        return a7dVar;
     }
 
-    @Override // y6d
-    public final Object[] k() {
-        return this.w.k();
+    public final int a() {
+        return this.a.k().d;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    public final int b() {
+        return this.a.k().a;
     }
 
-    @Override // b7d, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final b7d subList(int i, int i2) {
-        i6f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final int c() {
+        return this.a.k().c;
+    }
+
+    public final int d() {
+        return this.a.k().b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof a7d) {
+            return Objects.equals(this.a, ((a7d) obj).a);
+        }
+        return false;
+    }
+
+    public final a7d f(int i, int i2, int i3, int i4) {
+        int i5 = Build.VERSION.SDK_INT;
+        q6d p6dVar = i5 >= 34 ? new p6d(this) : i5 >= 30 ? new o6d(this) : i5 >= 29 ? new n6d(this) : new m6d(this);
+        p6dVar.g(os5.b(i, i2, i3, i4));
+        return p6dVar.b();
+    }
+
+    public final WindowInsets g() {
+        x6d x6dVar = this.a;
+        if (x6dVar instanceof r6d) {
+            return ((r6d) x6dVar).c;
+        }
+        return null;
+    }
+
+    public final int hashCode() {
+        x6d x6dVar = this.a;
+        if (x6dVar == null) {
+            return 0;
+        }
+        return x6dVar.hashCode();
+    }
+
+    public a7d() {
+        this.a = new x6d(this);
     }
 }

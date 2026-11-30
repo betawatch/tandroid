@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gt implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class gt implements ValueAnimator.AnimatorUpdateLis
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * gl.M(51.0f)) + oVar.q0);
+                oVar.r0.setTranslationY(((1.0f - floatValue) * hl.M(51.0f)) + oVar.q0);
                 break;
         }
     }

@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class tr extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -27,33 +27,33 @@ public final class tr extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    tc4.K.c(new odc((byte) 17, tc4.H(i), p));
+                    zc4.K.c(new vec((byte) 17, zc4.H(i), p));
                 }
                 break;
             case 1:
-                l96.h(intent);
+                oa6.h(intent);
                 break;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.z().V(MediaController.z().v0, true);
+                    MediaController.z().U(MediaController.z().v0, true);
                     break;
                 }
                 break;
             default:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (g11.a) {
-                        yc4.b("screen off");
+                        ed4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(pdc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(wec.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (g11.a) {
-                        yc4.b("screen on");
+                        ed4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(pdc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(wec.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                ep7.e().k(ep7.N4, new Object[0]);
+                lq7.e().k(lq7.N4, new Object[0]);
                 break;
         }
     }

@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements hqb {
+public class RadialProgressView extends View implements qrb {
     public float E;
     public float F;
     public int G;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements hqb {
     public boolean I;
     public float J;
     public boolean K;
-    public final kqb L;
+    public final trb L;
     public int M;
     public int N;
     public long a;
@@ -37,22 +37,22 @@ public class RadialProgressView extends View implements hqb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, kqb kqbVar) {
+    public RadialProgressView(Context context, trb trbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = pqb.h6;
+        int i = xrb.h6;
         this.M = i;
-        this.L = kqbVar;
-        this.y = gl.M(40.0f);
-        this.r = pqb.v0(i, kqbVar);
+        this.L = trbVar;
+        this.y = hl.M(40.0f);
+        this.r = xrb.v0(i, trbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(3.0f));
+        paint.setStrokeWidth(hl.M(3.0f));
         paint.setColor(this.r);
         this.N = this.r;
     }
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements hqb {
         b(j);
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.M));
     }
@@ -158,7 +158,7 @@ public class RadialProgressView extends View implements hqb {
                     this.H = f8;
                     this.G = 0;
                 } else {
-                    this.H = (gl.F.getInterpolation(f11 / 200.0f) * f10) + f9;
+                    this.H = (hl.F.getInterpolation(f11 / 200.0f) * f10) + f9;
                 }
             }
             this.c = Math.max(4.0f, this.H * 360.0f);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements hqb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(pqb.v0(i, this.L));
+        setProgressColor(xrb.v0(i, this.L));
         this.N = this.r;
     }
 
@@ -231,20 +231,20 @@ public class RadialProgressView extends View implements hqb {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(gl.M(f));
+        this.x.setStrokeWidth(hl.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
         this.h = z;
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int v0 = pqb.v0(this.M, this.L);
+                    int v0 = xrb.v0(this.M, this.L);
                     this.N = v0;
                     if (v0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements hqb {
                     }
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }

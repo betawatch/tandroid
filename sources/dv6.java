@@ -1,63 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class dv6 {
-    public final z07 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final wq5 c;
+    public final boolean d;
+    public final boolean e;
     public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
+    public final sq5 g;
+    public final byte[] h;
 
-    public dv6(z07 z07Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
-        boolean z5 = true;
-        yye.f(!z4 || z2);
-        yye.f(!z3 || z2);
-        if (z && (z2 || z3 || z4)) {
-            z5 = false;
-        }
-        yye.f(z5);
-        this.a = z07Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
+    static {
+        String str = egc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    public final dv6 a(long j) {
-        if (j == this.d) {
-            return this;
-        }
-        return new dv6(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
-    }
-
-    public final dv6 b(long j, long j2) {
-        if (j == this.b && j2 == this.c) {
-            return this;
-        }
-        return new dv6(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
+    public dv6(cv6 cv6Var) {
+        u0f.p((cv6Var.f && cv6Var.b == null) ? false : true);
+        UUID uuid = cv6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = cv6Var.b;
+        this.c = cv6Var.c;
+        this.d = cv6Var.d;
+        this.f = cv6Var.f;
+        this.e = cv6Var.e;
+        this.g = cv6Var.g;
+        byte[] bArr = cv6Var.h;
+        this.h = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || dv6.class != obj.getClass()) {
+        if (!(obj instanceof dv6)) {
             return false;
         }
         dv6 dv6Var = (dv6) obj;
-        return this.b == dv6Var.b && this.d == dv6Var.d && this.e == dv6Var.e && this.f == dv6Var.f && this.g == dv6Var.g && this.h == dv6Var.h && this.i == dv6Var.i && this.a.equals(dv6Var.a);
+        return this.a.equals(dv6Var.a) && Objects.equals(this.b, dv6Var.b) && Objects.equals(this.c, dv6Var.c) && this.d == dv6Var.d && this.f == dv6Var.f && this.e == dv6Var.e && this.g.equals(dv6Var.g) && Arrays.equals(this.h, dv6Var.h);
     }
 
     public final int hashCode() {
-        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        return Arrays.hashCode(this.h) + ((this.g.hashCode() + ((((((((this.c.hashCode() + ((hashCode + (uri != null ? uri.hashCode() : 0)) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

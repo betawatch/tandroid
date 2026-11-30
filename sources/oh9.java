@@ -1,37 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.content.res.Resources;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class oh9 extends sac {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class oh9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    static {
-        sac.h(new oh9());
+    public oh9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ph9 ph9Var = (ph9) view;
-        mk0 mk0Var = (mk0) tacVar.H;
-        nh9 nh9Var = (nh9) tacVar.I;
-        ph9Var.a = mk0Var;
-        ph9Var.F = nh9Var;
-        ph9Var.c(mk0Var);
-        ph9Var.h();
-    }
-
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        ph9 ph9Var = new ph9(i, kqbVar, context);
-        ph9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
-        return ph9Var;
-    }
-
-    @Override // sac
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && oh9.class == obj.getClass()) {
+            oh9 oh9Var = (oh9) obj;
+            if (this.a.equals(oh9Var.a) && Objects.equals(this.b, oh9Var.b)) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

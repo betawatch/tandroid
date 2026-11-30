@@ -1,30 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gcb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hcb b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class gcb extends n86 {
+    public final /* synthetic */ icb u0;
 
-    public /* synthetic */ gcb(hcb hcbVar, byte b) {
-        this.a = b;
-        this.b = hcbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gcb(icb icbVar, Context context, float f) {
+        super(context, f);
+        this.u0 = icbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hcb hcbVar = this.b;
-        switch (b) {
-            case 0:
-                hcbVar.b(valueAnimator);
-                break;
-            default:
-                hcbVar.getClass();
-                hcbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

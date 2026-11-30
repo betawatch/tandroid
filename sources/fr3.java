@@ -1,98 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class fr3 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public final StaticLayout c;
-    public final float d;
-    public final float e;
-    private final Path f;
-    public ih3 h;
-    public boolean n;
-    public final lm r;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class fr3 {
+    public final er3 b;
+    public final er3 c;
+    public long e;
+    public final RenderNode a = xk1.k();
+    public final Rect d = new Rect();
 
-    public fr3(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.f = new Path();
-        lm lmVar = new lm(this);
-        this.r = lmVar;
-        paint.setColor(-869783512);
-        paint.setPathEffect(new CornerPathEffect(gl.M(6.0f)));
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint.setColor(-1);
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(sc6.N0("StoryDraftSaved"), textPaint, r1.x, TextUtils.TruncateAt.END), textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.c = staticLayout;
-        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
-        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
-        lmVar.e(true, 0.0f);
-    }
-
-    public final void a(boolean z) {
-        ih3 ih3Var;
-        if (!z && (ih3Var = this.h) != null) {
-            gl.r(ih3Var);
-            this.h = null;
-        }
-        this.n = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float d = this.r.d(this.n);
-        if (d <= 0.0f) {
+    public fr3(gr3 gr3Var) {
+        boolean z = gr3Var.a;
+        boolean z2 = gr3Var.c;
+        if (!z) {
+            if (z2) {
+                er3 er3Var = new er3(gr3Var, "blur", 0, false);
+                this.b = er3Var;
+                byte b = gr3Var.b ? (byte) 16 : (byte) 8;
+                er3Var.e = b;
+                er3Var.f = b;
+                er3Var.d(hl.O(40.0f), yz.m());
+                this.c = null;
+                return;
+            }
+            er3 er3Var2 = new er3(gr3Var, "blur", 1, false);
+            this.b = er3Var2;
+            er3Var2.e = (byte) 8;
+            er3Var2.f = (byte) 8;
+            er3Var2.c(hl.O(40.0f));
+            er3Var2.e(yz.m());
+            this.c = null;
             return;
         }
-        canvas.save();
-        canvas.translate(0.0f, (this.n ? t43.k.getInterpolation(d) : 1.0f) * gl.M(12.0f));
-        float interpolation = t43.h.getInterpolation(d);
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        float M = gl.M(22.0f) + this.d;
-        float min = (measuredWidth / 2.0f) - Math.min(gl.M(135.0f), 0.35f * measuredWidth);
-        float x = dp1.x(M, 2.0f, min, gl.M(8.0f));
-        this.f.rewind();
-        this.f.moveTo(x, 0.0f);
-        float f = M + x;
-        this.f.lineTo(f, 0.0f);
-        this.f.lineTo(f, measuredHeight - gl.M(18.0f));
-        this.f.lineTo(gl.M(7.0f) + min, measuredHeight - gl.M(18.0f));
-        this.f.lineTo(gl.M(1.0f) + min, measuredHeight - gl.M(12.0f));
-        this.f.lineTo(min - gl.M(1.0f), measuredHeight - gl.M(12.0f));
-        this.f.lineTo(min - gl.M(7.0f), measuredHeight - gl.M(18.0f));
-        this.f.lineTo(x, measuredHeight - gl.M(18.0f));
-        this.f.close();
-        Paint paint = this.a;
-        paint.setAlpha((int) (204.0f * interpolation));
-        canvas.drawPath(this.f, paint);
-        canvas.save();
-        StaticLayout staticLayout = this.c;
-        canvas.translate((x + gl.M(11.0f)) - this.e, ((measuredHeight - gl.M(18.0f)) - staticLayout.getHeight()) / 2.0f);
-        this.b.setAlpha((int) (interpolation * 255.0f));
-        staticLayout.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        if (z2) {
+            er3 er3Var3 = new er3(gr3Var, "glass", 0, true);
+            this.c = er3Var3;
+            er3Var3.e = (byte) 4;
+            er3Var3.f = (byte) 4;
+            er3Var3.d(hl.O(6.0f), yz.m());
+        } else {
+            er3 er3Var4 = new er3(gr3Var, "glass", 1, true);
+            this.c = er3Var4;
+            er3Var4.e = (byte) 4;
+            er3Var4.f = (byte) 4;
+            er3Var4.c(hl.O(6.0f));
+            er3Var4.e(yz.m());
+        }
+        er3 er3Var5 = new er3(gr3Var, "blur", 0, false);
+        this.b = er3Var5;
+        er3Var5.e = (byte) 8;
+        er3Var5.f = (byte) 8;
+        er3Var5.c(hl.O(38.34f));
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f));
+    public final void a(RectF rectF) {
+        float f = rectF.left;
+        int round = Math.round(f - (f % 16.0f));
+        Rect rect = this.d;
+        rect.left = round;
+        float f2 = rectF.top;
+        rect.top = Math.round(f2 - (f2 % 16.0f));
+        float f3 = rectF.right;
+        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
+        float f4 = rectF.bottom;
+        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
     }
 }

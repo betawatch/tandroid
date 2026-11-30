@@ -1,127 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.AdapterView;
-import androidx.appcompat.view.menu.ExpandedMenuView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class p86 implements d47, AdapterView.OnItemClickListener {
-    public Context a;
-    public LayoutInflater b;
-    public j37 c;
-    public ExpandedMenuView d;
-    public c47 e;
-    public o86 f;
+public final class p86 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public p86(ContextWrapper contextWrapper) {
-        this.a = contextWrapper;
-        this.b = LayoutInflater.from(contextWrapper);
-    }
-
-    @Override // d47
-    public final boolean b(qgb qgbVar) {
-        boolean hasVisibleItems = qgbVar.hasVisibleItems();
-        Context context = qgbVar.a;
-        if (!hasVisibleItems) {
-            return false;
+    public final void a() {
+        if (this.i) {
+            String a = g54.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? g54.a(sb.toString()) : null;
+            String str = this.e;
+            o86 o86Var = new o86();
+            o86Var.g = str;
+            o86Var.h = a;
+            o86Var.i = a2;
+            this.c.add(o86Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
-        k37 k37Var = new k37();
-        k37Var.a = qgbVar;
-        dd ddVar = new dd(context, (byte) 0);
-        pc pcVar = (pc) ddVar.c;
-        p86 p86Var = new p86(pcVar.a);
-        k37Var.c = p86Var;
-        p86Var.e = k37Var;
-        qgbVar.b(p86Var, context);
-        p86 p86Var2 = k37Var.c;
-        o86 o86Var = p86Var2.f;
-        if (o86Var == null) {
-            o86Var = new o86(p86Var2);
-            p86Var2.f = o86Var;
-        }
-        pcVar.i = o86Var;
-        pcVar.j = k37Var;
-        View view = qgbVar.o;
-        if (view != null) {
-            pcVar.e = view;
-        } else {
-            pcVar.c = qgbVar.n;
-            pcVar.d = qgbVar.m;
-        }
-        pcVar.h = k37Var;
-        id a0 = ddVar.a0();
-        k37Var.b = a0;
-        a0.setOnDismissListener(k37Var);
-        WindowManager.LayoutParams attributes = k37Var.b.getWindow().getAttributes();
-        attributes.type = 1003;
-        attributes.flags |= 131072;
-        k37Var.b.show();
-        c47 c47Var = this.e;
-        if (c47Var == null) {
-            return true;
-        }
-        c47Var.z0(qgbVar);
-        return true;
-    }
-
-    @Override // d47
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // d47
-    public final boolean e(n37 n37Var) {
-        return false;
-    }
-
-    @Override // d47
-    public final void f(j37 j37Var, boolean z) {
-        c47 c47Var = this.e;
-        if (c47Var != null) {
-            c47Var.f(j37Var, z);
-        }
-    }
-
-    @Override // d47
-    public final void h(c47 c47Var) {
-        throw null;
-    }
-
-    @Override // d47
-    public final boolean i(n37 n37Var) {
-        return false;
-    }
-
-    @Override // d47
-    public final void j() {
-        o86 o86Var = this.f;
-        if (o86Var != null) {
-            o86Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override // d47
-    public final void k(Context context, j37 j37Var) {
-        if (this.a != null) {
-            this.a = context;
-            if (this.b == null) {
-                this.b = LayoutInflater.from(context);
-            }
-        }
-        this.c = j37Var;
-        o86 o86Var = this.f;
-        if (o86Var != null) {
-            o86Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        this.c.q(this.f.getItem(i), this, 0);
     }
 }

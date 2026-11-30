@@ -1,10 +1,56 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class zr5 extends FrameLayout {
-    public abstract void setImageReceiver(ImageReceiver imageReceiver);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class zr5 {
+    public on6 a;
+    public hl6 b;
+    public String c;
+    public int d;
+
+    public final String a(Pattern pattern) {
+        on6 on6Var = this.a;
+        on6Var.g = this.d;
+        String c = on6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
+    }
+
+    public hl6 b() {
+        String a = a(ua0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String m = ls2.m(1, 1, a);
+            ho5 ho5Var = new ho5("mailto:".concat(m), str, b);
+            ho5Var.b(new nob(m));
+            return ho5Var;
+        }
+        String a2 = a(ua0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String m2 = ls2.m(1, 1, a2);
+        ho5 ho5Var2 = new ho5(m2, str, b);
+        ho5Var2.b(new nob(m2));
+        return ho5Var2;
+    }
+
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        on6 on6Var = this.a;
+        on6Var.g = this.d;
+        on6Var.c(on6.k);
+        this.d = this.a.g;
+    }
+
+    public final nob e(String str) {
+        this.a.getClass();
+        return new nob(str);
+    }
 }

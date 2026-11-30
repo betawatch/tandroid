@@ -1,38 +1,36 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ju7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
+public final class ju7 extends c4 {
+    public static final Parcelable.Creator<ju7> CREATOR = new cpf((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    public /* synthetic */ ju7(int i, String str) {
-        this.c = i;
-        this.b = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                w21 t = qu7.h().t(sc6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
-                break;
-            default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
-                break;
+    public ju7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i >= 3) {
+            this.c = commonWalletObject;
+            return;
         }
+        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+        commonWalletObject2.a = str;
+        this.c = commonWalletObject2;
     }
 
-    public /* synthetic */ ju7(String str, int i) {
-        this.b = str;
-        this.c = i;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.k(parcel, 4, this.c, i);
+        u2f.s(parcel, r);
     }
 }

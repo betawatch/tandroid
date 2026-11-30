@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hz0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -41,14 +41,14 @@ public final /* synthetic */ class hz0 implements Runnable {
                 break;
             case 4:
                 yz0 yz0Var2 = this.b;
-                u54[] u54VarArr = yz0Var2.z;
+                w54[] w54VarArr = yz0Var2.z;
                 yz0Var2.n = null;
                 byte b2 = yz0Var2.c;
                 if (b2 != 4) {
                     TreeMap treeMap = yz0Var2.d;
                     if (b2 == 2 && yz0Var2.t) {
-                        u54 u54Var = u54VarArr[yz0Var2.y ? 1 : 0];
-                        if (yz0Var2.o(u54Var)) {
+                        w54 w54Var = w54VarArr[yz0Var2.y ? 1 : 0];
+                        if (yz0Var2.o(w54Var)) {
                             long h = yz0Var2.a.h();
                             if (yz0Var2.F) {
                                 ArrayList arrayList = new ArrayList(treeMap.values());
@@ -71,12 +71,12 @@ public final /* synthetic */ class hz0 implements Runnable {
                                         int i4 = i3 + 1;
                                         wz0 wz0Var2 = (wz0) arrayList2.get(i3);
                                         vz0 l2 = yz0Var2.l(wz0Var2.a);
-                                        u54 u54Var2 = u54VarArr[yz0Var2.y ? 1 : 0];
+                                        w54 w54Var2 = w54VarArr[yz0Var2.y ? 1 : 0];
                                         long j = wz0Var2.g;
                                         int i5 = size2;
                                         int i6 = wz0Var2.c;
                                         l2.getClass();
-                                        int a = yz0Var2.a(u54Var2, h, j, i6, 0, oz0Var.a);
+                                        int a = yz0Var2.a(w54Var2, h, j, i6, 0, oz0Var.a);
                                         if (a >= 0) {
                                             yz0Var2.g(wz0Var2);
                                             wz0Var2.c = a;
@@ -99,7 +99,7 @@ public final /* synthetic */ class hz0 implements Runnable {
                                     Object obj2 = arrayList3.get(i);
                                     i++;
                                     oz0 oz0Var3 = (oz0) obj2;
-                                    int a2 = yz0Var2.a(u54Var, h, oz0Var3.f, oz0Var3.b, 1, oz0Var3.a);
+                                    int a2 = yz0Var2.a(w54Var, h, oz0Var3.f, oz0Var3.b, 1, oz0Var3.a);
                                     if (a2 >= 0) {
                                         oz0Var3.c.cancel();
                                         oz0Var3.c = null;

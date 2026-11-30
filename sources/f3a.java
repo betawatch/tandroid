@@ -1,39 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class f3a {
+    public final b69 a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class f3a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3a b;
-
-    public /* synthetic */ f3a(h3a h3aVar, byte b) {
-        this.a = b;
-        this.b = h3aVar;
+    public f3a(b69 b69Var, long j, long j2) {
+        this.a = b69Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                h3aVar.J = null;
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                h3aVar.J = null;
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                h3aVar.O = 0.0f;
-                h3aVar.J = null;
-                h3aVar.N = false;
-                h3aVar.d(true, false);
-                break;
-        }
+    public abstract f3a a();
+
+    public b69 b(lf9 lf9Var) {
+        return this.a;
     }
 }

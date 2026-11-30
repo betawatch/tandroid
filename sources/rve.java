@@ -1,26 +1,19 @@
 // default package
 
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class rve {
-    public static int a(int i) {
-        if (i >= 3) {
-            return i < 1073741824 ? (int) Math.ceil(i / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        xyd.b(i, "expectedSize");
-        return i + 1;
+public final class rve implements cu7 {
+    public static final rve a = new rve();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        throw null;
     }
 }

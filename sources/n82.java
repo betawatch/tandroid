@@ -1,199 +1,257 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Point;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class n82 extends LinearLayout {
-    public final kqb a;
-    public final TextView b;
-    public final ArrayList c;
-    public final ArrayList d;
+public final class n82 extends Drawable {
+    public final boolean a;
+    public View b;
+    public int c = lq7.d4;
+    public final float d;
+    public final nl e;
+    public final sj7 f;
+    public final TLRPC.WallPaper g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j;
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0120  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x013a  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0123  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x011a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public n82(Activity activity, View view, int i, kqb kqbVar) {
-        super(activity);
-        int i2;
-        int i3;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.a = kqbVar;
-        int M = gl.M(18.0f);
-        Paint d = kqbVar != null ? kqbVar.d("paintChatActionBackground") : null;
-        d = d == null ? pqb.T0("paintChatActionBackground") : d;
-        int i4 = pqb.a;
-        setBackground(new uw9(this, view, M, d));
-        setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
-        setOrientation(1);
-        if (i == 0) {
-            TextView textView = new TextView(activity);
-            this.b = textView;
-            textView.setTextSize(1, 15.0f);
-            nrb.X(textView, pqb.Zc, kqbVar);
-            textView.setGravity(1);
-            textView.setMaxWidth(gl.M(210.0f));
-            arrayList.add(textView);
-            addView(textView, que.r(-2, -2, 49));
-        } else if (i == 1) {
-            TextView textView2 = new TextView(activity);
-            this.b = textView2;
-            textView2.setTextSize(1, 15.0f);
-            nrb.X(textView2, pqb.Zc, kqbVar);
-            textView2.setGravity(1);
-            textView2.setMaxWidth(gl.M(210.0f));
-            arrayList.add(textView2);
-            addView(textView2, que.r(-2, -2, 49));
-        } else {
-            m49 m49Var = new m49(activity);
-            m49Var.setAutoRepeat(true);
-            m49Var.f(R.raw.utyan_saved_messages, ep7.E1, ep7.E1, null);
-            m49Var.d();
-            addView(m49Var, que.t(-2, -2, 49, 0, 2, 0, 0));
+    public n82(TLRPC.WallPaper wallPaper, boolean z, boolean z2) {
+        TLRPC.WallPaperSettings wallPaperSettings;
+        String k;
+        TLRPC.WallPaperSettings wallPaperSettings2;
+        nl nlVar = new nl(this, (byte) 2);
+        this.e = nlVar;
+        this.j = new ArrayList();
+        nlVar.K0 = true;
+        boolean z3 = wallPaper.pattern;
+        this.g = wallPaper;
+        this.a = z;
+        if (z && ((wallPaper.document != null || wallPaper.uploadingImage != null) && !z3 && (wallPaperSettings2 = wallPaper.settings) != null)) {
+            this.d = wallPaperSettings2.intensity / 100.0f;
         }
-        TextView textView3 = new TextView(activity);
-        if (i == 0) {
-            i2 = 2131751092;
-        } else {
-            if (i != 1) {
-                textView3.setText(sc6.M0(2131752140, null));
-                textView3.setTextSize(1, 16.0f);
-                textView3.setTypeface(gl.o());
-                textView3.setGravity(1);
-                nrb.X(textView3, pqb.Zc, kqbVar);
-                arrayList.add(textView3);
-                float f = 260.0f;
-                textView3.setMaxWidth(gl.M(260.0f));
-                addView(textView3, que.t(-2, -2, (i == 2 ? sc6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
-                i3 = 0;
-                while (i3 < 4) {
-                    LinearLayout m = ks2.m(activity, 0);
-                    addView(m, que.t(-2, -2, sc6.a0 ? 5 : 3, 0, 8, 0, 0));
-                    ImageView imageView = new ImageView(activity);
-                    float f2 = f;
-                    int i5 = pqb.Zc;
-                    nrb.s(imageView, i5, kqbVar, PorterDuff.Mode.MULTIPLY);
-                    if (i == 0) {
-                        imageView.setImageResource(R.drawable.ic_lock_white);
-                    } else if (i == 2) {
-                        imageView.setImageResource(R.drawable.list_circle);
-                    } else {
-                        imageView.setImageResource(R.drawable.groups_overview_check);
-                    }
-                    this.d.add(imageView);
-                    TextView textView4 = new TextView(activity);
-                    textView4.setTextSize(1, 15.0f);
-                    nrb.X(textView4, i5, kqbVar);
-                    this.c.add(textView4);
-                    textView4.setGravity((sc6.a0 ? 5 : 3) | 16);
-                    textView4.setMaxWidth(gl.M(f2));
-                    if (i3 != 0) {
-                        if (i3 != 1) {
-                            if (i3 != 2) {
-                                if (i3 == 3) {
-                                    if (i == 0) {
-                                        textView4.setText(sc6.M0(2131751093, null));
-                                    } else if (i == 2) {
-                                        textView4.setText(sc6.M0(2131752142, null));
-                                    } else {
-                                        textView4.setText(sc6.M0(2131749191, null));
-                                    }
-                                }
-                            } else if (i == 0) {
-                                textView4.setText(sc6.M0(2131751094, null));
-                            } else if (i == 2) {
-                                textView4.setText(sc6.M0(2131752143, null));
-                            } else {
-                                textView4.setText(sc6.M0(2131749192, null));
-                            }
-                        } else if (i == 0) {
-                            textView4.setText(sc6.M0(2131751095, null));
-                        } else if (i == 2) {
-                            textView4.setText(sc6.M0(2131752144, null));
-                        } else {
-                            textView4.setText(sc6.M0(2131749193, null));
-                        }
-                    } else if (i == 0) {
-                        textView4.setText(sc6.M0(2131751096, null));
-                    } else if (i == 2) {
-                        textView4.setText(sc6.M0(2131752145, null));
-                    } else {
-                        textView4.setText(sc6.M0(2131749194, null));
-                    }
-                    if (sc6.a0) {
-                        m.addView(textView4, que.o(-2, -2));
-                        if (i == 0) {
-                            m.addView(imageView, que.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
-                        } else if (i == 2) {
-                            m.addView(imageView, que.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
-                        } else {
-                            m.addView(imageView, que.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
-                        }
-                    } else {
-                        if (i == 0) {
-                            m.addView(imageView, que.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
-                        } else if (i == 2) {
-                            m.addView(imageView, que.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                        } else {
-                            m.addView(imageView, que.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
-                        }
-                        m.addView(textView4, que.o(-2, -2));
-                    }
-                    i3++;
-                    f = f2;
-                }
-            }
-            i2 = 2131749183;
-        }
-        me4.u(15.0f, i2, 1, textView3, null);
-        nrb.X(textView3, pqb.Zc, kqbVar);
-        arrayList.add(textView3);
-        float f3 = 260.0f;
-        textView3.setMaxWidth(gl.M(260.0f));
-        addView(textView3, que.t(-2, -2, (i == 2 ? sc6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
-        i3 = 0;
-        while (i3 < 4) {
-        }
-    }
-
-    public void setStatusText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            ((TextView) arrayList.get(i3)).setTextColor(i);
-            i3++;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.d;
-            if (i2 >= arrayList2.size()) {
+        if ((z3 || wallPaper.document == null) && (wallPaperSettings = wallPaper.settings) != null && wallPaperSettings.background_color != 0) {
+            sj7 sj7Var = new sj7();
+            this.f = sj7Var;
+            TLRPC.WallPaperSettings wallPaperSettings3 = wallPaper.settings;
+            sj7Var.n(true, wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
+            if (wallPaper.document != null) {
+                qz3.o(wec.t0, wallPaper.id, new ux1((Object) this, (Object) wallPaper, (byte) 7), wallPaper);
                 return;
             }
-            ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(pqb.v0(pqb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
-            i2++;
+            return;
         }
+        Point point = hl.q;
+        int min = Math.min(point.x, point.y);
+        int max = Math.max(point.x, point.y);
+        if (z2) {
+            k = "150_150_wallpaper";
+        } else {
+            StringBuilder sb = new StringBuilder();
+            sb.append((int) (min / hl.p));
+            sb.append("_");
+            k = jl9.k(sb, (int) (max / hl.p), "_wallpaper");
+        }
+        StringBuilder sb2 = new StringBuilder(k + wallPaper.id);
+        sb2.append(e(wallPaper.settings));
+        String sb3 = sb2.toString();
+        Drawable b = b(wallPaper);
+        String str = wallPaper.uploadingImage;
+        if (str != null) {
+            nlVar.d0(mp5.g(str), sb3, b, null, wallPaper, 1);
+            return;
+        }
+        TLRPC.Document document = wallPaper.document;
+        if (document != null) {
+            nlVar.d0(mp5.b(document), sb3, b, null, wallPaper, 1);
+        } else {
+            nlVar.g0(b);
+        }
+    }
+
+    public static BitmapDrawable a(Drawable drawable) {
+        Bitmap createBitmap = Bitmap.createBitmap(20, 20, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, 20, 20);
+        drawable.draw(canvas);
+        return new BitmapDrawable(createBitmap);
+    }
+
+    public static Drawable b(TLRPC.WallPaper wallPaper) {
+        BitmapDrawable a;
+        Drawable drawable = wallPaper.thumbDrawable;
+        if (drawable != null) {
+            return drawable;
+        }
+        if (wallPaper.stripedThumb != null) {
+            return new BitmapDrawable(wallPaper.stripedThumb);
+        }
+        if (wallPaper.pattern && wallPaper.settings == null) {
+            return new ColorDrawable(-16777216);
+        }
+        if (wallPaper.document != null) {
+            a = null;
+            while (r2 < wallPaper.document.thumbs.size()) {
+                if (wallPaper.document.thumbs.get(r2) instanceof TLRPC.TL_photoStrippedSize) {
+                    a = new BitmapDrawable(lp5.B("b", wallPaper.document.thumbs.get(r2).bytes));
+                }
+                r2++;
+            }
+        } else {
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            if (wallPaperSettings == null || wallPaperSettings.intensity < 0) {
+                a = a(new ColorDrawable(-16777216));
+            } else if (wallPaperSettings.second_background_color == 0) {
+                a = a(new ColorDrawable(fn2.o(wallPaper.settings.background_color, lq7.d4)));
+            } else {
+                int i = wallPaperSettings.third_background_color;
+                int i2 = wallPaperSettings.background_color;
+                if (i == 0) {
+                    a = a(new GradientDrawable(yd0.c(wallPaper.settings.rotation), new int[]{fn2.o(i2, lq7.d4), fn2.o(wallPaper.settings.second_background_color, lq7.d4)}));
+                } else {
+                    int o = fn2.o(i2, lq7.d4);
+                    int o2 = fn2.o(wallPaper.settings.second_background_color, lq7.d4);
+                    int o3 = fn2.o(wallPaper.settings.third_background_color, lq7.d4);
+                    int i3 = wallPaper.settings.fourth_background_color;
+                    int o4 = i3 != 0 ? fn2.o(i3, lq7.d4) : 0;
+                    sj7 sj7Var = new sj7();
+                    sj7Var.n(true, o, o2, o3, o4);
+                    a = new BitmapDrawable(sj7Var.k);
+                }
+            }
+        }
+        wallPaper.thumbDrawable = a;
+        return a;
+    }
+
+    public static n82 d(Drawable drawable, TLRPC.WallPaper wallPaper, boolean z) {
+        TLRPC.WallPaperSettings wallPaperSettings;
+        TLRPC.WallPaperSettings wallPaperSettings2;
+        if (drawable instanceof n82) {
+            n82 n82Var = (n82) drawable;
+            boolean z2 = n82Var.a;
+            TLRPC.WallPaper wallPaper2 = n82Var.g;
+            String str = wallPaper.uploadingImage;
+            if (str == null ? !(wallPaper.id != wallPaper2.id || !TextUtils.equals(e(wallPaper.settings), e(wallPaper2.settings)) || (wallPaper.document != null && !wallPaper.pattern && (wallPaperSettings = wallPaper.settings) != null && wallPaperSettings.intensity > 0 && z2 != z)) : !(!str.equals(wallPaper2.uploadingImage) || ((wallPaperSettings2 = wallPaper.settings) != null && wallPaper2.settings != null && wallPaperSettings2.intensity > 0 && z2 != z))) {
+                return n82Var;
+            }
+        }
+        return new n82(wallPaper, z, false);
+    }
+
+    public static String e(TLRPC.WallPaperSettings wallPaperSettings) {
+        return wallPaperSettings == null ? "" : String.valueOf(Objects.hash(Boolean.valueOf(wallPaperSettings.blur), Boolean.valueOf(wallPaperSettings.motion), Integer.valueOf(wallPaperSettings.intensity), Integer.valueOf(wallPaperSettings.background_color), Integer.valueOf(wallPaperSettings.second_background_color), Integer.valueOf(wallPaperSettings.third_background_color), Integer.valueOf(wallPaperSettings.fourth_background_color)));
+    }
+
+    public final Drawable c(boolean z) {
+        Drawable drawable;
+        sj7 sj7Var = this.f;
+        if (sj7Var != null) {
+            return sj7Var;
+        }
+        nl nlVar = this.e;
+        if (z && (drawable = nlVar.n0) != null) {
+            return drawable;
+        }
+        Drawable drawable2 = nlVar.b0;
+        return drawable2 != null ? drawable2 : nlVar.t() != null ? nlVar.t() : nlVar.n0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        sj7 sj7Var = this.f;
+        if (sj7Var != null) {
+            sj7Var.setBounds(getBounds());
+            sj7Var.setAlpha(this.c);
+            sj7Var.draw(canvas);
+            return;
+        }
+        nl nlVar = this.e;
+        boolean C = nlVar.C();
+        float f = this.d;
+        boolean z = true;
+        if (C && nlVar.i1 == 1.0f) {
+            if (!this.h) {
+                this.h = true;
+                nlVar.p1 = new PorterDuffColorFilter(fn2.o(-16777216, (int) (f * 255.0f)), PorterDuff.Mode.DARKEN);
+            }
+            z = false;
+        }
+        nlVar.j0(getBounds());
+        nlVar.setAlpha(this.c / 255.0f);
+        nlVar.h(canvas, null);
+        if (!z || f == 0.0f) {
+            return;
+        }
+        canvas.drawColor(fn2.o(-16777216, (int) (f * 255.0f)));
+    }
+
+    public final void f(View view) {
+        ArrayList arrayList = this.j;
+        if (!arrayList.contains(view)) {
+            arrayList.add(view);
+        }
+        int size = arrayList.size();
+        nl nlVar = this.e;
+        if (size > 0 && !this.i) {
+            this.i = true;
+            nlVar.I();
+        } else if (arrayList.size() <= 0 && this.i) {
+            this.i = false;
+            nlVar.K();
+        }
+        sj7 sj7Var = this.f;
+        if (sj7Var != null) {
+            sj7Var.k();
+        }
+    }
+
+    public final void g(View view) {
+        ArrayList arrayList = this.j;
+        arrayList.remove(view);
+        int size = arrayList.size();
+        nl nlVar = this.e;
+        if (size > 0 && !this.i) {
+            this.i = true;
+            nlVar.I();
+        } else if (arrayList.size() <= 0 && this.i) {
+            this.i = false;
+            nlVar.K();
+        }
+        sj7 sj7Var = this.f;
+        if (sj7Var != null) {
+            sj7Var.l();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

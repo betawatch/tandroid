@@ -1,18 +1,15 @@
 // default package
 
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$ControllerCallback;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class jv6 extends MediaRouter2$ControllerCallback {
-    public final /* synthetic */ ov6 a;
-
-    public jv6(ov6 ov6Var) {
-        this.a = ov6Var;
-    }
-
-    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
-        this.a.r(routingController);
-    }
+public final class jv6 {
+    public Uri a;
+    public String b;
+    public String c;
+    public int d;
+    public int e;
+    public String f;
+    public String g;
 }

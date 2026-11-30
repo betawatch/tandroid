@@ -1,26 +1,27 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class u4a extends i21 {
-    public int c;
+public final /* synthetic */ class u4a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v4a b;
 
-    @Override // a21, hqb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(pqb.yj);
-            de0 de0Var = this.a;
-            if (de0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                de0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public /* synthetic */ u4a(v4a v4aVar, byte b) {
+        this.a = b;
+        this.b = v4aVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        v4a v4aVar = this.b;
+        switch (b) {
+            case 0:
+                v4aVar.dismiss();
+                break;
+            default:
+                v4aVar.b();
+                break;
         }
     }
 }

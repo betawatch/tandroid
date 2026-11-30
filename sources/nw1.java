@@ -3,9 +3,9 @@
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw1 implements dfc {
+public final /* synthetic */ class nw1 implements kgc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
     public final /* synthetic */ long c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class nw1 implements dfc {
         this.c = j;
     }
 
-    @Override // dfc
+    @Override // kgc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
         long j = this.c;
@@ -32,7 +32,7 @@ public final /* synthetic */ class nw1 implements dfc {
                     chatActivityEnterView.F1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     break;
                 } else {
-                    ij.J(chatActivityEnterView.D3, j, new kx1(chatActivityEnterView), chatActivityEnterView.K4);
+                    jj.J(chatActivityEnterView.D3, j, new kx1(chatActivityEnterView), chatActivityEnterView.K4);
                     break;
                 }
                 break;
@@ -48,7 +48,7 @@ public final /* synthetic */ class nw1 implements dfc {
                         chatActivityEnterView2.F1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
                         break;
                     } else {
-                        ij.J(chatActivityEnterView2.D3, j, new hx1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                        jj.J(chatActivityEnterView2.D3, j, new hx1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
                         break;
                     }
                 } else {

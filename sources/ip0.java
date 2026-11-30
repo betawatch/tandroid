@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class ip0 extends Drawable {
     public final Paint a = new Paint(1);
@@ -17,20 +17,20 @@ public final class ip0 extends Drawable {
     private final Path d;
     public boolean e;
     public int f;
-    public final lm g;
-    public final lm h;
+    public final mm g;
+    public final mm h;
 
     public ip0(int i) {
         Path path = new Path();
         this.d = path;
         oz ozVar = new oz(this, (byte) 18);
-        t43 t43Var = t43.h;
-        this.g = new lm(ozVar, 320L, t43Var, 0);
-        this.h = new lm(new oz(this, (byte) 18), 320L, t43Var, 0);
+        v43 v43Var = v43.h;
+        this.g = new mm(ozVar, 320L, v43Var, 0);
+        this.h = new mm(new oz(this, (byte) 18), 320L, v43Var, 0);
         this.c = i;
-        path.moveTo(-gl.M(6.5f), 0.0f);
-        path.lineTo(gl.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -gl.M(6.16f));
+        path.moveTo(-hl.M(6.5f), 0.0f);
+        path.lineTo(hl.M(6.5f), 0.0f);
+        path.lineTo(0.0f, -hl.M(6.16f));
         path.close();
     }
 
@@ -39,15 +39,15 @@ public final class ip0 extends Drawable {
         Rect bounds = getBounds();
         RectF rectF = this.b;
         rectF.set(bounds);
-        rectF.inset(gl.M(8.0f), gl.M(8.0f));
+        rectF.inset(hl.M(8.0f), hl.M(8.0f));
         float f = this.c;
         Paint paint = this.a;
         canvas.drawRoundRect(rectF, f, f, paint);
         float d = this.g.d(this.e);
-        float M = (rectF.right + gl.M(8.0f)) - this.h.e(false, this.f);
+        float M = (rectF.right + hl.M(8.0f)) - this.h.e(false, this.f);
         if (d > 0.0f) {
             canvas.save();
-            canvas.translate(M, me4.A(1.0f, d, gl.M(6.16f), gl.M(8.0f)));
+            canvas.translate(M, se4.A(1.0f, d, hl.M(6.16f), hl.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

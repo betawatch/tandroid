@@ -1,38 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x9c implements ed {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gac b;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ x9c(gac gacVar, byte b) {
-        this.a = b;
-        this.b = gacVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class x9c {
+    public String[] a = new String[0];
+
+    public boolean a() {
+        return false;
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        gac gacVar = this.b;
-        switch (b) {
-            case 0:
-                gacVar.finishFragment();
-                break;
-            case 1:
-                gacVar.F0();
-                gacVar.finishFragment();
-                break;
-            case 2:
-                gacVar.S = "";
-                gacVar.I0(false);
-                break;
-            case 3:
-                gacVar.m0();
-                break;
-            default:
-                gacVar.s0();
-                break;
-        }
+    public String[] b() {
+        return this.a;
+    }
+
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(q9c q9cVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(q9c q9cVar, h79 h79Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

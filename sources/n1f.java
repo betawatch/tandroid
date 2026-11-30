@@ -1,25 +1,11 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class n1f {
-    public static void a(fl5 fl5Var) {
-        if (fl5Var != null) {
-            try {
-                el5 el5Var = (el5) fl5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    el5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
-                }
-            } catch (RemoteException unused) {
-            }
-        }
-    }
+public interface n1f extends IInterface {
+    void t(dfe dfeVar);
+
+    void zze();
 }

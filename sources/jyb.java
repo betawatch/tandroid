@@ -1,49 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum jyb extends izb {
+public enum jyb extends p0c {
     public jyb() {
-        super("CommentEnd", 48);
+        super("ScriptDataEndTagName", 18);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        iwb iwbVar = swbVar.n;
-        char d = kk1Var.d();
-        hyb hybVar = izb.k0;
-        if (d == 0) {
-            swbVar.m(this);
-            StringBuilder sb = iwbVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            swbVar.c = hybVar;
-            return;
-        }
-        if (d == '!') {
-            swbVar.m(this);
-            swbVar.c = izb.n0;
-            return;
-        }
-        if (d == '-') {
-            swbVar.m(this);
-            iwbVar.e.append('-');
-            return;
-        }
-        dxb dxbVar = izb.a;
-        if (d == '>') {
-            swbVar.i();
-            swbVar.c = dxbVar;
-        } else if (d == 65535) {
-            swbVar.l(this);
-            swbVar.i();
-            swbVar.c = dxbVar;
-        } else {
-            swbVar.m(this);
-            StringBuilder sb2 = iwbVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            swbVar.c = hybVar;
-        }
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        p0c.b(zxbVar, kk1Var, p0c.f);
     }
 }

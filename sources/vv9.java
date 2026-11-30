@@ -1,69 +1,99 @@
 // default package
 
-import java.util.ArrayList;
+import java.math.BigInteger;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vv9 {
-    public long a;
-    public boolean b;
-    public int c;
-    public y57 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
-
-    public static vv9 a(int i, TLRPC.Message message) {
-        vv9 vv9Var = new vv9();
-        vv9Var.a = y57.Q1(pdc.h(i).e(), message);
-        vv9Var.b = false;
-        vv9Var.c = message.id;
-        vv9Var.d = new y57(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return vv9Var;
-    }
-
-    public static vv9 b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        vv9 vv9Var = new vv9();
-        vv9Var.a = fg3.n(saveddialog.peer);
-        vv9Var.b = saveddialog.pinned;
-        vv9Var.c = saveddialog.top_message;
-        vv9Var.f = saveddialog.unread_count;
-        vv9Var.g = saveddialog.read_inbox_max_id;
-        vv9Var.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
-                break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (vv9Var.c == message.id) {
-                break;
-            }
-            i2++;
+public abstract class vv9 {
+    public static byte[] a(BigInteger bigInteger) {
+        byte[] byteArray = bigInteger.toByteArray();
+        if (byteArray.length > 256) {
+            byte[] bArr = new byte[256];
+            System.arraycopy(byteArray, 1, bArr, 0, 256);
+            return bArr;
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            vv9Var.d = new y57(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        if (byteArray.length >= 256) {
+            return byteArray;
         }
-        return vv9Var;
+        byte[] bArr2 = new byte[256];
+        System.arraycopy(byteArray, 0, bArr2, 256 - byteArray.length, byteArray.length);
+        for (int i = 0; i < 256 - byteArray.length; i++) {
+            bArr2[i] = 0;
+        }
+        return bArr2;
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        y57 y57Var = this.d;
-        return (y57Var == null || (message = y57Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
+    public static byte[] b(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
+        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
+        Pattern pattern = Utilities.a;
+        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
+            return null;
+        }
+        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
+        a(valueOf);
+        return a(valueOf.modPow(new BigInteger(1, c(bArr, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)), new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p)));
     }
 
-    public final boolean d() {
-        TLRPC.Message message;
-        y57 y57Var = this.d;
-        return (y57Var == null || (message = y57Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
+    public static byte[] c(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1;
+        byte[] q = Utilities.q(bArr2, bArr, bArr2);
+        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
+        byte[] m = Utilities.m(Utilities.q(bArr3, q, bArr3), tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1);
+        byte[] bArr4 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
+        return Utilities.q(bArr4, m, bArr4);
+    }
+
+    public static TLRPC.TL_inputCheckPasswordSRP d(byte[] bArr, long j, byte[] bArr2, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+        if (bArr == null || bArr2 == null || bArr2.length == 0) {
+            return null;
+        }
+        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
+        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
+        Pattern pattern = Utilities.a;
+        if (!ConnectionsManager.native_isGoodPrime(bArr3, i)) {
+            return null;
+        }
+        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
+        byte[] a = a(valueOf);
+        BigInteger bigInteger = new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
+        BigInteger bigInteger2 = new BigInteger(1, Utilities.q(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p, a));
+        BigInteger bigInteger3 = new BigInteger(1, bArr);
+        byte[] bArr4 = new byte[256];
+        Utilities.b.nextBytes(bArr4);
+        BigInteger bigInteger4 = new BigInteger(1, bArr4);
+        byte[] a2 = a(valueOf.modPow(bigInteger4, bigInteger));
+        BigInteger bigInteger5 = new BigInteger(1, bArr2);
+        BigInteger bigInteger6 = BigInteger.ZERO;
+        if (bigInteger5.compareTo(bigInteger6) <= 0 || bigInteger5.compareTo(bigInteger) >= 0) {
+            return null;
+        }
+        byte[] a3 = a(bigInteger5);
+        BigInteger bigInteger7 = new BigInteger(1, Utilities.q(a2, a3));
+        if (bigInteger7.compareTo(bigInteger6) == 0) {
+            return null;
+        }
+        BigInteger subtract = bigInteger5.subtract(bigInteger2.multiply(valueOf.modPow(bigInteger3, bigInteger)).mod(bigInteger));
+        if (subtract.compareTo(bigInteger6) < 0) {
+            subtract = subtract.add(bigInteger);
+        }
+        if (!Utilities.w(subtract, bigInteger)) {
+            return null;
+        }
+        byte[] o = Utilities.o(r1.length, a(subtract.modPow(bigInteger4.add(bigInteger7.multiply(bigInteger3)), bigInteger)));
+        byte[] o2 = Utilities.o(r3.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
+        byte[] o3 = Utilities.o(a.length, a);
+        for (int i2 = 0; i2 < o2.length; i2++) {
+            o2[i2] = (byte) (o3[i2] ^ o2[i2]);
+        }
+        TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = new TLRPC.TL_inputCheckPasswordSRP();
+        tL_inputCheckPasswordSRP.M1 = Utilities.q(o2, Utilities.o(r5.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1), Utilities.o(r2.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2), a2, a3, o);
+        tL_inputCheckPasswordSRP.A = a2;
+        tL_inputCheckPasswordSRP.srp_id = j;
+        return tL_inputCheckPasswordSRP;
     }
 }

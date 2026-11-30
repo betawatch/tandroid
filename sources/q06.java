@@ -1,91 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class q06 extends c4 {
-    public static final Parcelable.Creator<q06> CREATOR = new knf((byte) 2);
-    public final long a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final pud e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class q06 extends cv1 {
+    public final /* synthetic */ b16 Nd;
 
-    public q06(long j, int i, boolean z, String str, pud pudVar) {
-        this.a = j;
-        this.b = i;
-        this.c = z;
-        this.d = str;
-        this.e = pudVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q06(b16 b16Var) {
+        super(null);
+        this.Nd = b16Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof q06)) {
-            return false;
-        }
-        q06 q06Var = (q06) obj;
-        return this.a == q06Var.a && this.b == q06Var.b && this.c == q06Var.c && txe.a(this.d, q06Var.d) && txe.a(this.e, q06Var.e);
+    @Override // cv1
+    public final boolean W7() {
+        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
+    @Override // cv1, nz1
+    public final long a() {
+        return 0L;
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder r = me4.r("LastLocationRequest[");
-        long j = this.a;
-        if (j != Long.MAX_VALUE) {
-            r.append("maxAge=");
-            fxd.a(j, r);
-        }
-        int i = this.b;
-        if (i != 0) {
-            r.append(", ");
-            if (i == 0) {
-                str = "GRANULARITY_PERMISSION_LEVEL";
-            } else if (i == 1) {
-                str = "GRANULARITY_COARSE";
-            } else {
-                if (i != 2) {
-                    q09.c();
-                    return null;
-                }
-                str = "GRANULARITY_FINE";
-            }
-            r.append(str);
-        }
-        if (this.c) {
-            r.append(", bypass");
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            r.append(", moduleId=");
-            r.append(str2);
-        }
-        pud pudVar = this.e;
-        if (pudVar != null) {
-            r.append(", impersonation=");
-            r.append(pudVar);
-        }
-        r.append(']');
-        return r.toString();
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        return hl.X(this.Nd.getContext());
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        a1f.l(parcel, 4, this.d);
-        a1f.k(parcel, 5, this.e, i);
-        a1f.s(parcel, r);
+    @Override // cv1, org.telegram.ui.ActionBar.e
+    public final trb getResourceProvider() {
+        return this.Nd.G1;
+    }
+
+    @Override // cv1, nz1
+    public final TLRPC.User i() {
+        return wec.h(this.currentAccount).f();
+    }
+
+    @Override // cv1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

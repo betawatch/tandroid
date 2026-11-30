@@ -1,13 +1,13 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class zzgr {
     private final zzhk zza;
     private final Integer zzb;
     private final String zzc;
     private final long zzd;
-    private final j36 zze;
+    private final m46 zze;
     private final int zzf;
 
     public zzgr(zzhk zzhkVar, int i, Integer num) {
@@ -15,7 +15,7 @@ public final class zzgr {
         this.zzf = i;
         this.zzb = num;
         int i2 = zzby.zza;
-        this.zze = rue.b(zzgq.zza);
+        this.zze = swe.b(zzgq.zza);
         zzd();
         this.zzc = zzvl.zzc(zzvl.zzb(System.currentTimeMillis()));
         zzd();

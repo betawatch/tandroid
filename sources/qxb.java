@@ -1,38 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum qxb extends izb {
+public final class qxb extends mw5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
     public qxb() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        nxb nxbVar = izb.S;
-        if (d == 0) {
-            swbVar.m(this);
-            swbVar.f((char) 65533);
-            swbVar.c = nxbVar;
-            return;
-        }
-        if (d == '-') {
-            swbVar.f(d);
-            return;
-        }
-        if (d == '<') {
-            swbVar.f(d);
-            swbVar.c = izb.V;
-        } else if (d == '>') {
-            swbVar.f(d);
-            swbVar.c = izb.f;
-        } else if (d != 65535) {
-            swbVar.f(d);
-            swbVar.c = nxbVar;
-        } else {
-            swbVar.l(this);
-            swbVar.c = izb.a;
-        }
+    @Override // mw5
+    public final mw5 s() {
+        mw5.t(this.e);
+        mw5.t(this.f);
+        mw5.t(this.g);
+        return this;
     }
 }

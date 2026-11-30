@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class epd extends lpd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ lpd w;
+public final class epd implements cu7 {
+    public static final epd a = new epd();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public epd(lpd lpdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = lpdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        a8f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // y6d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // y6d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // y6d
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // lpd, java.util.List
-    /* renamed from: z */
-    public final lpd subList(int i, int i2) {
-        a8f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

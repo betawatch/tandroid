@@ -1,33 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nnf implements qnf {
-    public final qnf[] a;
+public final class nnf implements ewd {
+    public final WeakReference a;
+    public final zlf b = new zlf(this);
 
-    public nnf(qnf... qnfVarArr) {
-        this.a = qnfVarArr;
+    public nnf(ngf ngfVar) {
+        this.a = new WeakReference(ngfVar);
     }
 
-    @Override // qnf
-    public final fof zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            qnf qnfVar = this.a[i];
-            if (qnfVar.zzc(cls)) {
-                return qnfVar.zzb(cls);
-            }
-        }
-        n1d.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+    @Override // ewd
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
-    @Override // qnf
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        ngf ngfVar = (ngf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (!cancel || ngfVar == null) {
+            return cancel;
         }
-        return false;
+        ngfVar.a = null;
+        ngfVar.b = null;
+        ngfVar.c.i(null);
+        return true;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof n2e;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

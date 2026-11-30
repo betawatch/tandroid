@@ -9,14 +9,14 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class d0 extends k99 {
+public final class d0 extends qa9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public i59 h;
+    public o69 h;
     public String n;
     public final /* synthetic */ ThemeEditorView.EditorAlert r;
 
@@ -62,12 +62,12 @@ public final class d0 extends k99 {
         return spannableStringBuilder;
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
         return true;
     }
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         if (this.e.isEmpty()) {
             return 0;
@@ -75,36 +75,36 @@ public final class d0 extends k99 {
         return this.e.size() + 1;
     }
 
-    @Override // r99
+    @Override // xa9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        if (na9Var.f == 0) {
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        if (ub9Var.f == 0) {
             int i2 = i - 1;
-            prb prbVar = (prb) ((ArrayList) this.e.get(i2)).get(0);
-            int c = prbVar.e == pqb.Ee ? 0 : prbVar.c();
-            onb onbVar = (onb) na9Var.a;
-            onbVar.a.setText((CharSequence) this.f.get(i2));
-            onbVar.b = c;
-            onbVar.setWillNotDraw(c == 0);
-            onbVar.invalidate();
+            xsb xsbVar = (xsb) ((ArrayList) this.e.get(i2)).get(0);
+            int c = xsbVar.e == xrb.Ee ? 0 : xsbVar.c();
+            wob wobVar = (wob) ub9Var.a;
+            wobVar.a.setText((CharSequence) this.f.get(i2));
+            wobVar.b = c;
+            wobVar.setWillNotDraw(c == 0);
+            wobVar.invalidate();
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View onbVar;
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        View wobVar;
         Context context = this.c;
         if (i != 0) {
-            onbVar = new View(context);
-            onbVar.setLayoutParams(new z99(-1, gl.M(56.0f)));
+            wobVar = new View(context);
+            wobVar.setLayoutParams(new gb9(-1, hl.M(56.0f)));
         } else {
-            onbVar = new onb(context);
-            onbVar.setLayoutParams(new z99(-1, -2));
+            wobVar = new wob(context);
+            wobVar.setLayoutParams(new gb9(-1, -2));
         }
-        return new v89(onbVar);
+        return new ba9(wobVar);
     }
 }

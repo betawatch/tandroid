@@ -1,70 +1,64 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class q18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z28 b;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public /* synthetic */ q18(z28 z28Var, byte b) {
+    public /* synthetic */ q18(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = z28Var;
+        this.b = passcodeActivity;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ViewGroup viewGroup;
         byte b = this.a;
-        int i = 0;
-        z28 z28Var = this.b;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                ViewGroup[] viewGroupArr = z28Var.a0;
-                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
-                    return;
-                }
-                z28Var.Z[0].requestFocus();
-                gl.F3(z28Var.Z[0]);
-                return;
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
+                break;
             case 1:
-                z28Var.presentFragment(z28Var.i1, true);
-                z28Var.i1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = z28Var.b0;
-                if (editTextBoldCursorArr != null) {
-                    z28Var.K1(editTextBoldCursorArr[0]);
-                    return;
+                vf4 vf4Var = passcodeActivity.W;
+                if (vf4Var != null) {
+                    hl.d3(vf4Var);
+                    passcodeActivity.W = null;
                 }
-                return;
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                d86 d86Var = passcodeActivity.V;
+                if (d86Var != null) {
+                    hl.d3(d86Var);
+                    passcodeActivity.V = null;
+                    break;
+                }
+                break;
             case 3:
-                gl.F3(z28Var.Z[2]);
-                return;
+                hl.e3(new q18(passcodeActivity, (byte) 4), passcodeActivity.p0() ? 150L : 1000L);
+                break;
             case 4:
-                z28Var.z1();
-                return;
+                if (passcodeActivity.p0()) {
+                    for (yk2 yk2Var : passcodeActivity.n.f) {
+                        yk2Var.A(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
             case 5:
+                passcodeActivity.S = false;
+                hl.S3(passcodeActivity.r, false);
                 break;
             default:
-                z28Var.finishFragment();
-                return;
+                passcodeActivity.w0();
+                break;
         }
-        while (i < z28Var.d0.getChildCount()) {
-            View childAt = z28Var.d0.getChildAt(i);
-            if (childAt instanceof y28) {
-                z28Var.d0.removeView(childAt);
-                i--;
-            }
-            i++;
-        }
-        z28Var.z1();
-        z28Var.r1.clear();
-        z28Var.q1.clear();
-        z28Var.E.values.clear();
-        z28Var.T1();
     }
 }

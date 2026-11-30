@@ -1,29 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import org.telegram.messenger.beta.R;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class jwe {
-    public static int a(Context context) {
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
-        TypedValue typedValue = new TypedValue();
-        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
-        int i = typedValue.type;
-        if (i == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else {
-            if (i != 6) {
-                return -2;
-            }
-            int i2 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i2, i2);
-        }
-        return (int) fraction;
+    public static n16 a() {
+        m16 m16Var = (m16) ui7.c().a(m16.class);
+        kfe kfeVar = m16Var.b;
+        kfeVar.getClass();
+        z6f z6fVar = m16Var.a;
+        n16 n16Var = new n16(kfeVar, z6fVar, (Executor) m16Var.c.a.get());
+        nca ncaVar = new nca();
+        ncaVar.c = n16Var.f;
+        jwd jwdVar = new jwd((byte) 7);
+        jwdVar.c = n16.e();
+        ncaVar.d = new oxe(jwdVar);
+        qx qxVar = new qx(ncaVar, 1);
+        Task task = z6fVar.e;
+        irb.c(1, new fd1(z6fVar, qxVar, pqe.c, task.isSuccessful() ? (String) task.getResult() : a56.c.a(z6fVar.g), (byte) 2));
+        ((kfe) n16Var.d.get()).b.incrementAndGet();
+        return n16Var;
     }
 }

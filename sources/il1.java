@@ -4,9 +4,9 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class il1 implements gfc {
+public final /* synthetic */ class il1 implements ngc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cv1 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class il1 implements gfc {
         this.b = cv1Var;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
         cv1 cv1Var = this.b;
@@ -28,7 +28,7 @@ public final /* synthetic */ class il1 implements gfc {
                 }
                 break;
             case 1:
-                cv1Var.sa((String) obj, false);
+                cv1Var.ra((String) obj, false);
                 break;
             case 2:
                 TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
@@ -43,9 +43,9 @@ public final /* synthetic */ class il1 implements gfc {
                 break;
             case 4:
                 View view = (View) obj;
-                if (!(view instanceof ec2)) {
+                if (!(view instanceof fc2)) {
                     if (!(view instanceof fl1)) {
-                        if (!(view instanceof kf2)) {
+                        if (!(view instanceof lf2)) {
                             if (!(view instanceof oo0)) {
                                 if (view instanceof eq0) {
                                     view.invalidate();
@@ -56,52 +56,52 @@ public final /* synthetic */ class il1 implements gfc {
                                 break;
                             }
                         } else {
-                            ((kf2) view).getTextView().setTranslationX(cv1Var.n7() / 2.0f);
+                            ((lf2) view).getTextView().setTranslationX(cv1Var.m7() / 2.0f);
                             break;
                         }
                     } else {
                         fl1 fl1Var = (fl1) view;
-                        fl1Var.f0 = cv1Var.R7();
-                        fl1Var.j0 = cv1Var.e8();
-                        cv1Var.d8();
-                        cv1Var.m7();
-                        int n7 = cv1Var.n7();
-                        if (fl1Var.k0 != n7) {
-                            fl1Var.k0 = n7;
+                        fl1Var.f0 = cv1Var.Q7();
+                        fl1Var.j0 = cv1Var.d8();
+                        cv1Var.c8();
+                        cv1Var.l7();
+                        int m7 = cv1Var.m7();
+                        if (fl1Var.k0 != m7) {
+                            fl1Var.k0 = m7;
                             fl1Var.invalidate();
                             break;
                         }
                     }
                 } else {
-                    ec2 ec2Var = (ec2) view;
-                    ec2Var.W6 = cv1Var.R7();
-                    ec2Var.X6 = cv1Var.e8();
-                    boolean d8 = cv1Var.d8();
-                    if (ec2Var.Y6 != d8) {
-                        ec2Var.Y6 = d8;
+                    fc2 fc2Var = (fc2) view;
+                    fc2Var.W6 = cv1Var.Q7();
+                    fc2Var.X6 = cv1Var.d8();
+                    boolean c8 = cv1Var.c8();
+                    if (fc2Var.Y6 != c8) {
+                        fc2Var.Y6 = c8;
                         cv1Var.A0.getClass();
                         int S = RecyclerView.S(view);
-                        ec2Var.F6 = true;
-                        ec2Var.forceLayout();
+                        fc2Var.F6 = true;
+                        fc2Var.forceLayout();
                         if (S >= 0) {
                             cv1Var.D0.g(S);
                         }
                     }
-                    ec2Var.Z6 = cv1Var.m7();
-                    int n72 = cv1Var.n7();
-                    if (ec2Var.a7 != n72) {
-                        ec2Var.a7 = n72;
-                        ec2Var.d4();
-                        ec2Var.invalidate();
+                    fc2Var.Z6 = cv1Var.l7();
+                    int m72 = cv1Var.m7();
+                    if (fc2Var.a7 != m72) {
+                        fc2Var.a7 = m72;
+                        fc2Var.d4();
+                        fc2Var.invalidate();
                         break;
                     }
                 }
                 break;
             case 5:
                 Long l = (Long) obj;
-                c4c c4cVar = cv1Var.g2;
-                if (c4cVar != null) {
-                    c4cVar.k(l.longValue(), true);
+                j5c j5cVar = cv1Var.g2;
+                if (j5cVar != null) {
+                    j5cVar.k(l.longValue(), true);
                     break;
                 }
                 break;
@@ -109,20 +109,20 @@ public final /* synthetic */ class il1 implements gfc {
                 cv1Var.f0.c.add(((r7) obj).getIconView());
                 break;
             case 7:
-                i87 i87Var = (i87) obj;
+                k97 k97Var = (k97) obj;
                 cv1 cv1Var2 = this.b;
-                cv1Var2.y5 = i87Var;
-                cv1Var2.H5.k.suggested_post = i87Var.c();
+                cv1Var2.y5 = k97Var;
+                cv1Var2.H5.k.suggested_post = k97Var.c();
                 cv1Var2.Zb(true, null, cv1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
                 break;
             case 8:
             case 9:
-                cv1Var.ec((i87) obj);
+                cv1Var.ec((k97) obj);
                 break;
             default:
                 int intValue = ((Integer) obj).intValue();
-                int i = cv1.Bd;
-                cv1Var.Ta(intValue);
+                int i = cv1.Ed;
+                cv1Var.Sa(intValue);
                 break;
         }
     }

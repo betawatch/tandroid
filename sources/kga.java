@@ -1,51 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kga extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final /* synthetic */ xga c;
+public final class kga extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public kga(xga xgaVar) {
-        this.c = xgaVar;
+    public kga(Context context, jl9 jl9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = gl.M(25.0f);
-        float f = bounds.top;
-        xga xgaVar = this.c;
-        float min = Math.min(f, xgaVar.r1 - xgaVar.l1.getY());
-        int v0 = pqb.v0(pqb.h5, xgaVar.J0);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(this.a), TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public void setSize(int i) {
+        this.a = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public kga(Context context, Object obj) {
+        this(context, (jl9) null);
+    }
+
+    public kga(Context context) {
+        this(context, (jl9) null);
+    }
+
+    public kga(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 }

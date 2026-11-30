@@ -1,27 +1,31 @@
 // default package
 
-import java.util.List;
+import android.graphics.Bitmap;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class w43 {
-    public static final e51 c = new e51(new q31(2), am7.b);
-    public static final w43 d;
-    public static final String e;
-    public static final String f;
-    public final rb9 a;
-    public final long b;
+    public CharSequence a = null;
+    public Bitmap b = null;
+    public Layout.Alignment c = null;
+    public Layout.Alignment d = null;
+    public float e = -3.4028235E38f;
+    public int f = TLObject.FLAG_31;
+    public int g = TLObject.FLAG_31;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public int j = TLObject.FLAG_31;
+    public float k = -3.4028235E38f;
+    public float l = -3.4028235E38f;
+    public final float m = -3.4028235E38f;
+    public final boolean n = false;
+    public final int o = -16777216;
+    public int p = TLObject.FLAG_31;
+    public float q;
 
-    static {
-        mp5 mp5Var = op5.b;
-        d = new w43(0L, rb9.e);
-        String str = xec.a;
-        e = "0";
-        f = "1";
-    }
-
-    public w43(long j, List list) {
-        this.a = op5.w(c, list);
-        this.b = j;
+    public final x43 a() {
+        return new x43(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
     }
 }

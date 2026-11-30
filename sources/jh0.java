@@ -4,21 +4,21 @@ import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class jh0 extends c4 {
-    public static final Parcelable.Creator<jh0> CREATOR = new p8d((byte) 18);
+    public static final Parcelable.Creator<jh0> CREATOR = new had((byte) 18);
     public final PendingIntent a;
 
     public jh0(PendingIntent pendingIntent) {
-        vye.h(pendingIntent);
+        r0f.h(pendingIntent);
         this.a = pendingIntent;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 1, this.a, i);
-        a1f.s(parcel, r);
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 1, this.a, i);
+        u2f.s(parcel, r);
     }
 }

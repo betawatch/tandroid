@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum uee {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class uee implements cu7 {
+    public static final uee a = new uee();
 
-    public final byte a;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    uee(int i) {
-        this.a = i;
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

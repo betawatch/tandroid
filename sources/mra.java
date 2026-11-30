@@ -1,37 +1,60 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class mra {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final /* synthetic */ nra g;
+public class mra extends f76 {
+    public final v43 r;
+    public int s;
+    public float t;
 
-    public mra(nra nraVar) {
-        this.g = nraVar;
+    public mra(Context context) {
+        super(context);
+        this.r = v43.f;
+        this.t = 1.0f;
     }
 
-    public final void a(long j, boolean z) {
-        nra nraVar = this.g;
-        RectF rectF = nraVar.a;
-        l6d l6dVar = Utilities.c;
-        this.e = j + 2000 + l6dVar.nextInt(1000);
-        RectF rectF2 = z ? nraVar.b : rectF;
-        float abs = Math.abs(((int) l6dVar.nextLong()) % rectF2.width()) + rectF2.left;
-        float abs2 = Math.abs(((int) l6dVar.nextLong()) % rectF2.height()) + rectF2.top;
-        this.a = abs;
-        this.b = abs2;
-        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        l6dVar.nextInt(50);
-        this.f = 0.0f;
+    @Override // f76, qb9
+    public final void g(View view, pb9 pb9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            pb9Var.b(-j, -k, m, this.r);
+        }
+        hl.e3(new zi6((Object) this, (byte) 28), Math.max(0, m));
+    }
+
+    @Override // f76
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
+    }
+
+    @Override // f76
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override // f76
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), lq7.f2) * this.t);
+    }
+
+    @Override // f76
+    public final void q(pb9 pb9Var) {
+        PointF a = a(this.a);
+        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+            pb9Var.d = this.a;
+            h();
+            return;
+        }
+        qb9.b(a);
+        this.k = a;
+        this.o = (int) (a.x * 10000.0f);
+        this.p = (int) (a.y * 10000.0f);
+        pb9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

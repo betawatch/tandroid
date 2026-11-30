@@ -1,185 +1,147 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import j$.time.Instant;
-import j$.time.ZoneId;
-import j$.time.format.TextStyle;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ovb implements ew6, dw6 {
+    public final ew6 a;
+    public final long b;
+    public dw6 c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ovb {
-    public static volatile ovb[] e = new ovb[4];
-    public static final Object[] f = new Object[4];
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
-
-    static {
-        for (int i = 0; i < 4; i++) {
-            f[i] = new Object();
-        }
+    public ovb(ew6 ew6Var, long j) {
+        this.a = ew6Var;
+        this.b = j;
     }
 
-    public ovb(int i) {
-        this.a = i;
+    @Override // dw6
+    public final void a(ew6 ew6Var) {
+        dw6 dw6Var = this.c;
+        dw6Var.getClass();
+        dw6Var.a(this);
     }
 
-    public static ovb b(int i) {
-        ovb ovbVar;
-        ovb ovbVar2 = e[i];
-        if (ovbVar2 != null) {
-            return ovbVar2;
-        }
-        synchronized (f[i]) {
-            ovbVar = e[i];
-            if (ovbVar == null) {
-                ovb[] ovbVarArr = e;
-                ovb ovbVar3 = new ovb(i);
-                ovbVarArr[i] = ovbVar3;
-                ovbVar = ovbVar3;
-            }
-        }
-        return ovbVar;
-    }
-
-    public static String e(TLRPC.TL_timezone tL_timezone, boolean z) {
-        if (tL_timezone == null) {
-            return null;
-        }
-        String str = tL_timezone.name;
-        if (!z) {
-            return str;
-        }
-        return str + ", " + f(tL_timezone);
-    }
-
-    public static String f(TLRPC.TL_timezone tL_timezone) {
-        int i = tL_timezone.utc_offset;
-        if (i == 0) {
-            return "GMT";
-        }
-        String concat = "GMT".concat(i < 0 ? "-" : "+");
-        int abs = Math.abs(tL_timezone.utc_offset) / 60;
-        int i2 = abs / 60;
-        int i3 = abs % 60;
-        StringBuilder sb = new StringBuilder(concat);
-        sb.append(i2 < 10 ? "0" : "");
-        sb.append(i2);
-        StringBuilder sb2 = new StringBuilder(sb.toString().concat(":"));
-        sb2.append(i3 < 10 ? "0" : "");
-        sb2.append(i3);
-        return sb2.toString();
-    }
-
-    public final TLRPC.TL_timezone a(String str) {
-        if (str == null) {
-            return null;
-        }
-        g();
+    @Override // ew6
+    public final long c(p74[] p74VarArr, boolean[] zArr, rw9[] rw9VarArr, boolean[] zArr2, long j) {
+        rw9[] rw9VarArr2 = new rw9[rw9VarArr.length];
         int i = 0;
         while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return null;
+            rw9 rw9Var = null;
+            if (i >= rw9VarArr.length) {
+                break;
             }
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(i);
-            if (TextUtils.equals(tL_timezone.id, str)) {
-                return tL_timezone;
+            nvb nvbVar = (nvb) rw9VarArr[i];
+            if (nvbVar != null) {
+                rw9Var = nvbVar.a;
             }
+            rw9VarArr2[i] = rw9Var;
             i++;
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0069, code lost:
-    
-        return r1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String c() {
-        ZoneId systemDefault = ZoneId.systemDefault();
-        String id = systemDefault != null ? systemDefault.getId() : null;
-        if (this.b || !this.c) {
-            g();
-            return id;
-        }
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                int totalSeconds = systemDefault != null ? systemDefault.getRules().getOffset(Instant.now()).getTotalSeconds() : 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(i2);
-                    if (totalSeconds == tL_timezone.utc_offset) {
-                        return tL_timezone.id;
-                    }
-                }
-                if (!arrayList.isEmpty()) {
-                    return ((TLRPC.TL_timezone) arrayList.get(0)).id;
-                }
+        ew6 ew6Var = this.a;
+        long j2 = this.b;
+        long c = ew6Var.c(p74VarArr, zArr, rw9VarArr2, zArr2, j - j2);
+        for (int i2 = 0; i2 < rw9VarArr.length; i2++) {
+            rw9 rw9Var2 = rw9VarArr2[i2];
+            if (rw9Var2 == null) {
+                rw9VarArr[i2] = null;
             } else {
-                if (TextUtils.equals(((TLRPC.TL_timezone) arrayList.get(i)).id, id)) {
-                    break;
+                rw9 rw9Var3 = rw9VarArr[i2];
+                if (rw9Var3 == null || ((nvb) rw9Var3).a != rw9Var2) {
+                    rw9VarArr[i2] = new nvb(rw9Var2, j2);
                 }
-                i++;
             }
         }
+        return c + j2;
     }
 
-    public final String d(String str, boolean z) {
-        String str2;
-        TLRPC.TL_timezone a = a(str);
-        if (a != null) {
-            return e(a, z);
-        }
-        ZoneId of = ZoneId.of(str);
-        if (of == null) {
-            return "";
-        }
-        if (z) {
-            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, sc6.D0().y);
-            str2 = "GMT";
-            if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
-                str2 = "GMT".concat(displayName);
-            }
-        } else {
-            str2 = null;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(of.getId().replace("/", ", ").replace("_", " "));
-        sb.append(str2 != null ? ", ".concat(str2) : "");
-        return sb.toString();
+    @Override // ew6
+    public final void d() {
+        String str = egc.a;
+        this.a.d();
     }
 
-    public final void g() {
-        if (this.b || this.c) {
-            return;
+    @Override // bca
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override // bca
+    public final long f() {
+        long f = this.a.f();
+        if (f == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
         }
-        this.b = true;
-        int i = this.a;
-        SharedPreferences sharedPreferences = ce7.s1(i).Y3;
-        TLRPC.help_timezonesList help_timezoneslist = null;
-        String string = sharedPreferences.getString("timezones", null);
-        if (string != null) {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            help_timezoneslist = TLRPC.help_timezonesList.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+        return f + this.b;
+    }
+
+    @Override // aca
+    public final void h(bca bcaVar) {
+        dw6 dw6Var = this.c;
+        dw6Var.getClass();
+        dw6Var.h(this);
+    }
+
+    @Override // ew6
+    public final long i(long j, s2a s2aVar) {
+        long j2 = this.b;
+        return this.a.i(j - j2, s2aVar) + j2;
+    }
+
+    @Override // ew6
+    public final void k() {
+        this.a.k();
+    }
+
+    @Override // ew6
+    public final long l(long j) {
+        long j2 = this.b;
+        return this.a.l(j - j2) + j2;
+    }
+
+    @Override // ew6
+    public final void m(long j) {
+        this.a.m(j - this.b);
+    }
+
+    @Override // ew6
+    public final long o() {
+        long o = this.a.o();
+        if (o == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        if (help_timezoneslist != null) {
-            arrayList.addAll(help_timezoneslist.timezones);
+        return o + this.b;
+    }
+
+    @Override // ew6
+    public final void p(dw6 dw6Var, long j) {
+        this.c = dw6Var;
+        this.a.p(this, j - this.b);
+    }
+
+    @Override // ew6
+    public final s5c q() {
+        return this.a.q();
+    }
+
+    @Override // bca
+    public final boolean r(fd6 fd6Var) {
+        ed6 ed6Var = new ed6();
+        long j = fd6Var.a;
+        ed6Var.b = fd6Var.b;
+        ed6Var.c = fd6Var.c;
+        ed6Var.a = j - this.b;
+        return this.a.r(new fd6(ed6Var));
+    }
+
+    @Override // bca
+    public final long s() {
+        long s = this.a.s();
+        if (s == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
         }
-        ep7.f(i).k(ep7.t3, new Object[0]);
-        TLRPC.TL_help_getTimezonesList tL_help_getTimezonesList = new TLRPC.TL_help_getTimezonesList();
-        tL_help_getTimezonesList.hash = help_timezoneslist != null ? help_timezoneslist.hash : 0;
-        ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new tua(this, sharedPreferences, (byte) 16));
+        return s + this.b;
+    }
+
+    @Override // bca
+    public final void t(long j) {
+        this.a.t(j - this.b);
     }
 }

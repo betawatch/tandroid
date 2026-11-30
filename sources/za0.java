@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class za0 implements ed, qm2 {
+public final /* synthetic */ class za0 implements fd, rm2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ob0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class za0 implements ed, qm2 {
         this.b = ob0Var;
     }
 
-    @Override // qm2
+    @Override // rm2
     public final void c(int i, int i2, boolean z) {
         ob0 ob0Var = this.b;
         if (i2 == 0) {
@@ -21,7 +21,7 @@ public final /* synthetic */ class za0 implements ed, qm2 {
                 jb0 a = jb0Var.a();
                 ob0Var.Z = a;
                 ob0Var.a.b(a, true);
-                ob0Var.q0();
+                ob0Var.r0();
             }
             ob0Var.Z.c = i;
         } else if (i2 == 1) {
@@ -31,7 +31,7 @@ public final /* synthetic */ class za0 implements ed, qm2 {
                 jb0 a2 = jb0Var2.a();
                 ob0Var.Z = a2;
                 ob0Var.a.b(a2, true);
-                ob0Var.q0();
+                ob0Var.r0();
             }
             ob0Var.Z.d = i;
         } else if (i2 == 2) {
@@ -41,7 +41,7 @@ public final /* synthetic */ class za0 implements ed, qm2 {
                 jb0 a3 = jb0Var3.a();
                 ob0Var.Z = a3;
                 ob0Var.a.b(a3, true);
-                ob0Var.q0();
+                ob0Var.r0();
             }
             ob0Var.Z.e = i;
         } else if (i2 == 3) {
@@ -51,21 +51,21 @@ public final /* synthetic */ class za0 implements ed, qm2 {
                 jb0 a4 = jb0Var4.a();
                 ob0Var.Z = a4;
                 ob0Var.a.b(a4, true);
-                ob0Var.q0();
+                ob0Var.r0();
             }
             ob0Var.Z.f = i;
         }
-        ep7.e().k(ep7.u4, new Object[0]);
+        lq7.e().k(lq7.u4, new Object[0]);
         ob0Var.a.invalidate();
     }
 
-    @Override // qm2
+    @Override // rm2
     public final int d(int i) {
         return 0;
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // fd
+    public final void u(id idVar, int i) {
         byte b = this.a;
         ob0 ob0Var = this.b;
         switch (b) {
@@ -78,11 +78,11 @@ public final /* synthetic */ class za0 implements ed, qm2 {
         }
     }
 
-    @Override // qm2
-    public final void b() {
+    @Override // rm2
+    public final void a(boolean z) {
     }
 
-    @Override // qm2
-    public final void a(boolean z) {
+    @Override // rm2
+    public final void b() {
     }
 }

@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zt1 implements lg7 {
+public final /* synthetic */ class zt1 implements oh7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class zt1 implements lg7 {
         this.c = obj2;
     }
 
-    @Override // lg7
+    @Override // oh7
     public final void a(int i) {
         byte b = this.a;
         Object obj = this.c;
@@ -25,13 +25,13 @@ public final /* synthetic */ class zt1 implements lg7 {
                 TLRPC.Document document = (TLRPC.Document) obj;
                 cv1 cv1Var = ((mu1) obj2).a;
                 if (i > 0 && cv1Var.getParentActivity() != null && cv1Var.fragmentView != null) {
-                    e31.b0(cv1Var).m(y57.J3(document) ? d31.H : d31.J, i, 0, 0, cv1Var.Ca).j();
+                    e31.b0(cv1Var).m(a77.J3(document) ? d31.H : d31.J, i, 0, 0, cv1Var.Da).j();
                     break;
                 }
                 break;
             default:
                 ((int[]) obj2)[0] = i;
-                ((qc2) obj).run();
+                ((rc2) obj).run();
                 break;
         }
     }

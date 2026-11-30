@@ -1,46 +1,23 @@
 // default package
 
+import android.view.ContentInfo;
 import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class flc implements a99, b99 {
-    public final /* synthetic */ llc a;
-
-    public /* synthetic */ flc(llc llcVar) {
-        this.a = llcVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class flc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
     }
 
-    @Override // a99
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override // a99
-    public final void d(float f, float f2, int i, View view) {
-        llc llcVar = this.a;
-        klc klcVar = llcVar.E;
-        if (klcVar == null || klcVar.b()) {
-            jlc jlcVar = (jlc) view;
-            if (i != llcVar.G || llcVar.E == null) {
-                afc afcVar = llcVar.m0;
-                if (afcVar == null || !((Boolean) afcVar.h(Integer.valueOf(jlcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    llcVar.e(jlcVar.a.a, i);
-                }
-            }
+    public static mw2 b(View view, mw2 mw2Var) {
+        ContentInfo e = mw2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
-    }
-
-    @Override // b99
-    public final boolean e(int i, View view) {
-        afc afcVar = this.a.b;
-        if (afcVar == null) {
-            return false;
-        }
-        return ((Boolean) afcVar.h(Integer.valueOf(((jlc) view).a.a), view)).booleanValue();
-    }
-
-    @Override // a99
-    public final void u(View view, float f, float f2) {
+        return performReceiveContent == e ? mw2Var : new mw2(new kw2(performReceiveContent));
     }
 }

@@ -1,284 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class u33 extends FrameLayout {
-    public boolean E;
-    public final ydb a;
-    public final lm b;
-    public final lm c;
-    public final t33 d;
-    public final FrameLayout e;
-    public final r33 f;
-    public final c43 h;
-    public final FrameLayout n;
-    public float r;
-    public final int[] s;
-    public final int[] w;
-    public final d43 x;
-    public rab y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class u33 implements d43 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    public u33(Context context, ydb ydbVar) {
-        super(context);
-        this.r = 0.0f;
-        final byte b = 2;
-        this.s = new int[2];
-        this.w = new int[2];
-        this.x = new d43();
-        this.a = ydbVar;
-        t33 t33Var = new t33(this, context);
-        this.d = t33Var;
-        t43 t43Var = t43.h;
-        this.b = new lm(t33Var, 0L, 320L, t43Var);
-        this.c = new lm(this, 0L, 360L, t43Var);
-        final byte b2 = 0;
-        r33 r33Var = new r33(this, context, b2);
-        this.f = r33Var;
-        r33Var.setListener(new wbd((Object) this, (byte) 23));
-        addView(r33Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        addView(frameLayout, que.e(-1, -1, ep7.D1));
-        c43 c43Var = new c43(context);
-        this.h = c43Var;
-        c43Var.setListener(new s33(this, b2));
-        frameLayout.addView(c43Var, que.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.n = frameLayout2;
-        frameLayout.addView(frameLayout2, que.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        final byte b3 = 1;
-        ks2.t(textView, 1, 14.0f);
-        textView.setBackground(pqb.f0(-12763843, 0, -1));
-        textView.setTextColor(-1);
-        textView.setText(sc6.M0(2131752562, null));
-        textView.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        frameLayout2.addView(textView, que.e(-2, -1, ep7.z1));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: q33
-            public final /* synthetic */ u33 b;
+    public /* synthetic */ u33(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b2;
-                u33 u33Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((udb) u33Var).F.l0(-1, false, true);
-                        break;
-                    case 1:
-                        u33Var.f.l(true);
-                        c43 c43Var2 = u33Var.h;
-                        c43Var2.setRotated(false);
-                        c43Var2.setMirrored(false);
-                        c43Var2.b(0.0f);
-                        u33Var.d.invalidate();
-                        break;
-                    default:
-                        rab rabVar = u33Var.y;
-                        if (rabVar != null) {
-                            rabVar.m0 = new jp6();
-                            u33Var.f.a(u33Var.y.m0);
-                            rab rabVar2 = u33Var.y;
-                            rabVar2.m0.z = rabVar2.Q;
-                        }
-                        ((udb) u33Var).F.l0(-1, false, true);
-                        break;
+    @Override // d43
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                w33 w33Var = (w33) frameLayout;
+                w33Var.d.invalidate();
+                return w33Var.f.j();
+            case 1:
+                b43 b43Var = (b43) frameLayout;
+                b43Var.e.invalidate();
+                return b43Var.h.j();
+            default:
+                ob8 ob8Var = ((pb8) frameLayout).a;
+                if (ob8Var == null) {
+                    return false;
                 }
-            }
-        });
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setBackground(pqb.f0(-12763843, 0, -1));
-        textView2.setTextColor(-1);
-        textView2.setText(sc6.M0(2131751653, null));
-        textView2.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        frameLayout2.addView(textView2, que.e(-2, -1, ep7.x1));
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: q33
-            public final /* synthetic */ u33 b;
+                PhotoViewer photoViewer = ((be8) ob8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.J();
+        }
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // d43
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((w33) frameLayout).f.o();
+                break;
+            case 1:
+                ((b43) frameLayout).h.o();
+                break;
+            default:
+                ((pb8) frameLayout).b.o();
+                break;
+        }
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b3;
-                u33 u33Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((udb) u33Var).F.l0(-1, false, true);
-                        break;
-                    case 1:
-                        u33Var.f.l(true);
-                        c43 c43Var2 = u33Var.h;
-                        c43Var2.setRotated(false);
-                        c43Var2.setMirrored(false);
-                        c43Var2.b(0.0f);
-                        u33Var.d.invalidate();
-                        break;
-                    default:
-                        rab rabVar = u33Var.y;
-                        if (rabVar != null) {
-                            rabVar.m0 = new jp6();
-                            u33Var.f.a(u33Var.y.m0);
-                            rab rabVar2 = u33Var.y;
-                            rabVar2.m0.z = rabVar2.Q;
-                        }
-                        ((udb) u33Var).F.l0(-1, false, true);
-                        break;
+    @Override // d43
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((w33) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((b43) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((pb8) frameLayout).b.a.g(1, true);
+                break;
+        }
+    }
+
+    @Override // d43
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                w33 w33Var = (w33) frameLayout;
+                t33 t33Var = w33Var.f;
+                boolean m = t33Var.m(-90.0f);
+                t33Var.i();
+                w33Var.d.invalidate();
+                return m;
+            case 1:
+                b43 b43Var = (b43) frameLayout;
+                t33 t33Var2 = b43Var.h;
+                boolean m2 = t33Var2.m(-90.0f);
+                t33Var2.i();
+                b43Var.e.invalidate();
+                return m2;
+            default:
+                ob8 ob8Var = ((pb8) frameLayout).a;
+                if (ob8Var == null) {
+                    return false;
                 }
-            }
-        });
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(gl.o());
-        textView3.setBackground(pqb.f0(-12763843, 0, -1));
-        textView3.setTextColor(-15098625);
-        textView3.setText(sc6.M0(2131744334, null));
-        textView3.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        frameLayout2.addView(textView3, que.e(-2, -1, ep7.B1));
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: q33
-            public final /* synthetic */ u33 b;
+                PhotoViewer photoViewer = ((be8) ob8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.K(-90.0f, false, null);
+        }
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // d43
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((w33) frameLayout).f.k();
+                break;
+            case 1:
+                ((b43) frameLayout).h.k();
+                break;
+            default:
+                ((pb8) frameLayout).b.k();
+                break;
+        }
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b;
-                u33 u33Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((udb) u33Var).F.l0(-1, false, true);
-                        break;
-                    case 1:
-                        u33Var.f.l(true);
-                        c43 c43Var2 = u33Var.h;
-                        c43Var2.setRotated(false);
-                        c43Var2.setMirrored(false);
-                        c43Var2.b(0.0f);
-                        u33Var.d.invalidate();
-                        break;
-                    default:
-                        rab rabVar = u33Var.y;
-                        if (rabVar != null) {
-                            rabVar.m0 = new jp6();
-                            u33Var.f.a(u33Var.y.m0);
-                            rab rabVar2 = u33Var.y;
-                            rabVar2.m0.z = rabVar2.Q;
-                        }
-                        ((udb) u33Var).F.l0(-1, false, true);
-                        break;
+    @Override // d43
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((w33) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((b43) frameLayout).h.setRotation(f);
+                break;
+            default:
+                pb8 pb8Var = (pb8) frameLayout;
+                pb8Var.b.setRotation(f);
+                ob8 ob8Var = pb8Var.a;
+                if (ob8Var != null) {
+                    ((be8) ob8Var).b(false);
+                    break;
                 }
-            }
-        });
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentHeight() {
-        rab rabVar = this.y;
-        if (rabVar == null) {
-            return 1;
+                break;
         }
-        int i = rabVar.Q;
-        ydb ydbVar = this.a;
-        return (i == 90 || i == 270) ? ydbVar.getContentWidth() : ydbVar.getContentHeight();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentWidth() {
-        rab rabVar = this.y;
-        if (rabVar == null) {
-            return 1;
-        }
-        int i = rabVar.Q;
-        ydb ydbVar = this.a;
-        return (i == 90 || i == 270) ? ydbVar.getContentHeight() : ydbVar.getContentWidth();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    public float getAppearProgress() {
-        return this.r;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.f.setBottomPadding(gl.M(116.0f) + this.e.getPaddingBottom());
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    public void setAppearProgress(float f) {
-        if (Math.abs(this.r - f) < 0.001f) {
-            return;
-        }
-        this.r = f;
-        t33 t33Var = this.d;
-        t33Var.setAlpha(f);
-        t33Var.invalidate();
-        r33 r33Var = this.f;
-        CropAreaView cropAreaView = r33Var.a;
-        CropAreaView cropAreaView2 = r33Var.a;
-        cropAreaView.setDimAlpha(0.5f * f);
-        cropAreaView2.setFrameAlpha(f);
-        cropAreaView2.invalidate();
-        this.a.invalidate();
-    }
-
-    public void setEntry(rab rabVar) {
-        if (rabVar == null) {
-            return;
-        }
-        this.y = rabVar;
-        this.E = false;
-        r33 r33Var = this.f;
-        r33Var.K = true;
-        getLocationOnScreen(this.s);
-        int[] iArr = this.w;
-        ydb ydbVar = this.a;
-        ydbVar.getLocationOnScreen(iArr);
-        jp6 jp6Var = rabVar.m0;
-        if (jp6Var == null) {
-            jp6Var = null;
-        }
-        r33Var.p(rabVar.Q, this.x, jp6Var);
-        float rotation = r33Var.getRotation();
-        c43 c43Var = this.h;
-        c43Var.setRotation(rotation);
-        lm lmVar = this.b;
-        if (jp6Var != null) {
-            c43Var.b(jp6Var.d);
-            c43Var.setRotated(jp6Var.k != 0);
-            c43Var.setMirrored(jp6Var.l);
-            lmVar.f(jp6Var.l, false);
-        } else {
-            c43Var.b(0.0f);
-            c43Var.setRotated(false);
-            c43Var.setMirrored(false);
-            lmVar.getClass();
-            lmVar.e(false, 0.0f);
-        }
-        r33Var.r(false);
-        this.c.e(true, r5.i);
-        t33 t33Var = this.d;
-        t33Var.setVisibility(0);
-        t33Var.invalidate();
-        ydbVar.setCropEditorDrawing(this);
     }
 }

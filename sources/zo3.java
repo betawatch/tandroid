@@ -1,50 +1,36 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zo3 implements o4c {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final class zo3 implements Executor {
+    public static final zo3 a;
+    public static final /* synthetic */ zo3[] b;
 
-    @Override // o4c
-    public final void b(b08 b08Var, int i, int i2) {
-        b08Var.O(i);
+    static {
+        zo3 zo3Var = new zo3("INSTANCE", 0);
+        a = zo3Var;
+        b = new zo3[]{zo3Var};
     }
 
-    @Override // o4c
-    public final int c(i73 i73Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = i73Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
-        }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
+    public static zo3 valueOf(String str) {
+        return (zo3) Enum.valueOf(zo3.class, str);
     }
 
-    @Override // o4c
-    public final /* synthetic */ void e(int i, b08 b08Var) {
-        mqb.b(this, b08Var, i);
+    public static zo3[] values() {
+        return (zo3[]) b.clone();
     }
 
-    @Override // o4c
-    public final int f(i73 i73Var, int i, boolean z) {
-        return c(i73Var, i, z);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
-    @Override // o4c
-    public final void d(long j) {
-    }
-
-    @Override // o4c
-    public final void g(ip4 ip4Var) {
-    }
-
-    @Override // o4c
-    public final void a(long j, int i, int i2, int i3, n4c n4cVar) {
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

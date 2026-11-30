@@ -1,151 +1,133 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class uwe {
-    public static ni7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
-        int[][] iArr2;
-        float f4;
-        float f5;
-        int[][] iArr3;
-        int length = fArr.length;
-        ni7 ni7Var = new ni7();
-        float f6 = 0.0f;
-        if (length == 0) {
-            ni7Var.a = Math.max(f, Math.min(f2, f3 > 0.0f ? f3 : 1.0f));
-            ni7Var.b = new float[0];
-            ni7Var.c = new int[0];
-            ni7Var.e = new int[0];
-            return ni7Var;
-        }
-        ni7Var.f = Float.MAX_VALUE;
-        Integer[] numArr = new Integer[length];
-        for (int i = 0; i < length; i++) {
-            numArr[i] = Integer.valueOf(i);
-        }
-        if (iArr != null) {
-            Arrays.sort(numArr, new kz0(iArr, (byte) 5));
-        }
-        int[] iArr4 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr4[i2] = numArr[i2].intValue();
-        }
-        int i3 = 1;
-        if (length <= 1) {
-            iArr2 = new int[][]{iArr4};
-        } else {
-            Integer[] numArr2 = new Integer[length];
-            for (int i4 = 0; i4 < length; i4++) {
-                numArr2[i4] = Integer.valueOf(iArr4[i4]);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class uwe extends wme {
+    private static Map<Object, uwe> zzd = new ConcurrentHashMap();
+    protected w8f zzb;
+    private int zzc;
+
+    public uwe() {
+        this.zza = 0;
+        this.zzb = w8f.f;
+        this.zzc = -1;
+    }
+
+    public static Object e(Method method, uwe uweVar, Object... objArr) {
+        try {
+            return method.invoke(uweVar, objArr);
+        } catch (IllegalAccessException e) {
+            fhc.g("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
             }
-            Arrays.sort(numArr2, new qm3(fArr, (byte) 3));
-            int[] iArr5 = new int[length];
-            int[] iArr6 = new int[length];
-            for (int i5 = 0; i5 < length; i5++) {
-                iArr5[i5] = numArr2[i5].intValue();
-                iArr6[(length - 1) - i5] = numArr2[i5].intValue();
+            if (cause instanceof Error) {
+                throw ((Error) cause);
             }
-            iArr2 = Arrays.equals(iArr5, iArr4) ? new int[][]{iArr4, iArr6} : Arrays.equals(iArr6, iArr4) ? new int[][]{iArr4, iArr5} : new int[][]{iArr4, iArr5, iArr6};
+            fhc.g("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
         }
-        int[][] iArr7 = iArr2;
-        if (length <= 8) {
-            int i6 = length - 1;
-            int i7 = 1 << i6;
-            iArr3 = new int[i7][];
-            int i8 = 0;
-            while (i8 < i7) {
-                int[] iArr8 = new int[Integer.bitCount(i8) + 1];
-                float f7 = f6;
-                int i9 = 0;
-                int i10 = 1;
-                for (int i11 = 0; i11 < i6; i11++) {
-                    if ((i8 & (1 << i11)) != 0) {
-                        iArr8[i9] = i10;
-                        i10 = 1;
-                        i9++;
-                    } else {
-                        i10++;
-                    }
-                }
-                iArr8[i9] = i10;
-                iArr3[i8] = iArr8;
-                i8++;
-                f6 = f7;
+    }
+
+    public static uwe f(Class cls) {
+        uwe uweVar = zzd.get(cls);
+        if (uweVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                uweVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                js3.f("Class initialization cannot fail.", e);
+                return null;
             }
-            f4 = f6;
-            f5 = 1.0f;
-        } else {
-            f4 = 0.0f;
-            ArrayList arrayList = new ArrayList();
-            int i12 = 1;
-            while (i12 <= length) {
-                int i13 = length / i12;
-                int i14 = length % i12;
-                int[] iArr9 = new int[i12];
-                int[] iArr10 = new int[i12];
-                int i15 = 0;
-                while (i15 < i12) {
-                    iArr9[i15] = i13 + (i15 < i14 ? i3 : 0);
-                    iArr10[i15] = (i15 >= i12 - i14 ? 1 : 0) + i13;
-                    i15++;
-                    i3 = 1;
-                }
-                arrayList.add(iArr9);
-                if (i14 != 0) {
-                    arrayList.add(iArr10);
-                }
-                i12++;
-                i3 = 1;
+        }
+        if (uweVar != null) {
+            return uweVar;
+        }
+        try {
+            uwe uweVar2 = (uwe) ((uwe) p9f.a.allocateInstance(cls)).d(6);
+            if (uweVar2 != null) {
+                zzd.put(cls, uweVar2);
+                return uweVar2;
             }
-            f5 = 1.0f;
-            iArr3 = (int[][]) arrayList.toArray(new int[0][]);
+            llb.c();
+            return null;
+        } catch (InstantiationException e2) {
+            qja.k(e2);
+            return null;
         }
-        float[] fArr3 = new float[length];
-        for (int i16 = 0; i16 < length; i16++) {
-            float f8 = fArr[i16];
-            fArr3[i16] = f8 > f4 ? f5 / f8 : f4;
+    }
+
+    public static void g(Class cls, uwe uweVar) {
+        zzd.put(cls, uweVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [dxe, gye] */
+    public static gye i() {
+        return dxe.d;
+    }
+
+    @Override // wme
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override // wme
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float[] fArr4 = new float[length];
-        for (int i17 = 0; i17 < length; i17++) {
-            fArr4[i17] = fArr2[i17];
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
         }
-        mi7 mi7Var = new mi7(fArr, fArr4, f, f2, f3);
-        mi7 mi7Var2 = new mi7(fArr3, fArr4, f5 / f2, f5 / f, f3 > f4 ? f5 / f3 : f4);
-        int length2 = iArr7.length;
-        int i18 = 0;
-        while (i18 < length2) {
-            int[] iArr11 = iArr7[i18];
-            int i19 = 0;
-            for (int i20 = 0; i20 < iArr11.length; i20++) {
-                if (iArr11[i20] != iArr4[i20]) {
-                    i19++;
-                }
-            }
-            float f9 = i19 * 0.05f;
-            int length3 = iArr3.length;
-            int i21 = 0;
-            while (i21 < length3) {
-                int[] iArr12 = iArr3[i21];
-                mi7 mi7Var3 = mi7Var;
-                int[] iArr13 = iArr11;
-                float f10 = f9;
-                ni7 ni7Var2 = ni7Var;
-                mi7Var3.a(iArr13, iArr12, f10, ni7Var2, false);
-                if (iArr12.length > 1) {
-                    mi7Var2.a(iArr13, iArr12, f10, ni7Var2, true);
-                }
-                i21++;
-                ni7Var = ni7Var2;
-                mi7Var = mi7Var3;
-                iArr11 = iArr13;
-                f9 = f10;
-            }
-            i18++;
-            mi7Var = mi7Var;
+        l5f l5fVar = l5f.c;
+        l5fVar.getClass();
+        return l5fVar.a(getClass()).f(this, (uwe) obj);
+    }
+
+    public final int h() {
+        int i = this.zzc;
+        if (i != -1) {
+            return i;
         }
-        return ni7Var;
+        l5f l5fVar = l5f.c;
+        l5fVar.getClass();
+        int zzb = l5fVar.a(getClass()).zzb(this);
+        this.zzc = zzb;
+        return zzb;
+    }
+
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        l5f l5fVar = l5f.c;
+        l5fVar.getClass();
+        int g = l5fVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        wtd.c(this, sb, 0);
+        return sb.toString();
     }
 }

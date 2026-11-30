@@ -1,26 +1,35 @@
 // default package
 
-import java.io.Serializable;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public final class nk4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+    public final CountDownLatch a;
+    public ez2 b = null;
 
-    public final void a(ty5 ty5Var, boolean z) {
-        ib5 ib5Var = (ib5) this.d;
-        if (((ty5) this.c) != ty5Var) {
-            gl.r(ib5Var);
-            this.c = ty5Var;
-            if (z) {
-                ((q5d) this.b).a(ty5Var);
-            }
-            if (ty5Var == ty5.b || ty5Var == ty5.c) {
-                gl.e3(ib5Var, this.a);
-            }
+    public nk4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof nk4)) {
+            return false;
+        }
+        nk4 nk4Var = (nk4) obj;
+        return this.a.equals(nk4Var.a) && xt5.a(this.b, nk4Var.b);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        ez2 ez2Var = this.b;
+        return hashCode + (ez2Var == null ? 0 : ez2Var.hashCode());
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

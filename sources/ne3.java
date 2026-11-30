@@ -1,70 +1,112 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ne3 extends koa implements zgb {
-    public final String r;
-    public final ihb s;
+public final class ne3 implements ScheduledExecutorService, AutoCloseable {
+    public final ExecutorService a;
+    public final ScheduledExecutorService b;
 
-    public ne3(String str, ihb ihbVar) {
-        super(new ehb[2], new fhb[2]);
-        this.r = str;
-        q(1024);
-        this.s = ihbVar;
+    public ne3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
+        this.a = executorService;
+        this.b = scheduledExecutorService;
     }
 
-    @Override // koa
-    public final ba3 f() {
-        return new ehb();
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    @Override // koa
-    public final da3 g() {
-        return new poa(this);
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.c(this);
     }
 
-    @Override // w93
-    public final String getName() {
-        return this.r;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
-    @Override // koa
-    public final z93 h(Throwable th) {
-        return new ahb("Unexpected decode error", th);
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
     }
 
-    @Override // koa
-    public final z93 i(ba3 ba3Var, da3 da3Var, boolean z) {
-        ehb ehbVar = (ehb) ba3Var;
-        fhb fhbVar = (fhb) da3Var;
-        try {
-            ByteBuffer byteBuffer = ehbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            ihb ihbVar = this.s;
-            if (z) {
-                ihbVar.reset();
-            }
-            ygb j = ihbVar.j(0, limit, array);
-            long j2 = ehbVar.e;
-            long j3 = ehbVar.r;
-            fhbVar.timeUs = j2;
-            fhbVar.a = j;
-            if (j3 != Long.MAX_VALUE) {
-                j2 = j3;
-            }
-            fhbVar.b = j2;
-            fhbVar.shouldBeSkipped = false;
-            return null;
-        } catch (ahb e) {
-            return e;
-        }
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
     }
 
-    @Override // zgb
-    public final void b(long j) {
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        return new pe3(new ln1((Object) this, (Object) runnable, j, (Object) timeUnit, (byte) 1));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new pe3(new ke3(this, runnable, j, j2, timeUnit, (byte) 0));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new pe3(new ke3(this, runnable, j, j2, timeUnit, (byte) 1));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        return new pe3(new ln1((Object) this, (Object) callable, j, (Object) timeUnit, (byte) 2));
     }
 }

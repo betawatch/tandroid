@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class lhe {
-    public static uee a(int i) {
-        if (i == 0) {
-            return uee.b;
+public final class lhe implements cu7 {
+    public static final lhe a = new lhe();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return uee.c;
-        }
-        if (i == 2) {
-            return uee.d;
-        }
-        if (i == 3) {
-            return uee.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return uee.f;
+        throw null;
     }
 }

@@ -1,26 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class s47 extends gm {
-    public final /* synthetic */ u47 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class s47 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final /* synthetic */ t47 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s47(u47 u47Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = u47Var;
+    public s47(t47 t47Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = t47Var;
+        this.a = onActionExpandListener;
     }
 
-    @Override // gm, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        u47 u47Var = this.a;
-        int i6 = u47Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        u47Var.c.set((int) f, km8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
+
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

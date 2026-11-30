@@ -1,86 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ea5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+public final class ea5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mc5 b;
+    public final /* synthetic */ lb5 c;
 
-    public ea5(View view) {
-        this.e = view;
+    public /* synthetic */ ea5(lb5 lb5Var, mc5 mc5Var, byte b) {
+        this.a = b;
+        this.c = lb5Var;
+        this.b = mc5Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof qoa) {
-            M = gl.M(1.0f) + centerY;
-            centerX -= gl.M(3.0f);
-        } else {
-            M = gl.M(2.0f) + centerY;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lb5 lb5Var = this.c;
+        mc5 mc5Var = this.b;
+        switch (b) {
+            case 0:
+                if (mc5Var.getParent() != null) {
+                    lb5Var.b.removeView(mc5Var);
+                    break;
+                }
+                break;
+            default:
+                if (mc5Var.getParent() != null) {
+                    lb5Var.b.removeView(mc5Var);
+                    break;
+                }
+                break;
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, gl.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (j / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
-            }
-        } else if (z) {
-            float f2 = this.c - (j / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
-        }
-        view.invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

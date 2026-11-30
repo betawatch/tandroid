@@ -1,50 +1,29 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c69 implements gfc {
+public final /* synthetic */ class c69 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q69 b;
+    public final /* synthetic */ jo0 b;
+    public final /* synthetic */ s59 c;
 
-    public /* synthetic */ c69(q69 q69Var, byte b) {
+    public /* synthetic */ c69(jo0 jo0Var, s59 s59Var, byte b) {
         this.a = b;
-        this.b = q69Var;
+        this.b = jo0Var;
+        this.c = s59Var;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        q69 q69Var = this.b;
-        View view = (View) obj;
+        s59 s59Var = this.c;
+        jo0 jo0Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = q69Var.d;
-                q69Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof o69)) {
-                    ((o69) view).f(((g69) arrayList.get(S)).c, true);
-                    break;
-                }
+                hl.d3(new c69(jo0Var, s59Var, (byte) 1));
                 break;
             default:
-                if (view instanceof o69) {
-                    o69 o69Var = (o69) view;
-                    n69 n69Var = o69Var.b;
-                    o69Var.O = false;
-                    n69Var.setAlpha(1.0f);
-                    if (!q69Var.O0) {
-                        o69Var.c();
-                        break;
-                    } else {
-                        n69Var.setScaleX(o69Var.J * (o69Var.x ? 0.76f : 1.0f));
-                        n69Var.setScaleY(o69Var.J * (o69Var.x ? 0.76f : 1.0f));
-                        break;
-                    }
-                }
+                jo0Var.removeView(s59Var);
                 break;
         }
     }

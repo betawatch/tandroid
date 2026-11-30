@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class n50 implements us7 {
+public final class n50 implements cu7 {
     public static final n50 a = new n50();
-    public static final ob4 b = ob4.c("eventTimeMs");
-    public static final ob4 c = ob4.c("eventCode");
-    public static final ob4 d = ob4.c("complianceData");
-    public static final ob4 e = ob4.c("eventUptimeMs");
-    public static final ob4 f = ob4.c("sourceExtension");
-    public static final ob4 g = ob4.c("sourceExtensionJsonProto3");
-    public static final ob4 h = ob4.c("timezoneOffsetSeconds");
-    public static final ob4 i = ob4.c("networkConnectionInfo");
-    public static final ob4 j = ob4.c("experimentIds");
+    public static final ub4 b = ub4.c("eventTimeMs");
+    public static final ub4 c = ub4.c("eventCode");
+    public static final ub4 d = ub4.c("complianceData");
+    public static final ub4 e = ub4.c("eventUptimeMs");
+    public static final ub4 f = ub4.c("sourceExtension");
+    public static final ub4 g = ub4.c("sourceExtensionJsonProto3");
+    public static final ub4 h = ub4.c("timezoneOffsetSeconds");
+    public static final ub4 i = ub4.c("networkConnectionInfo");
+    public static final ub4 j = ub4.c("experimentIds");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        ff6 ff6Var = (ff6) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.g(b, ((ca0) ff6Var).a);
-        ca0 ca0Var = (ca0) ff6Var;
-        vs7Var.a(c, ca0Var.b);
-        vs7Var.a(d, ca0Var.c);
-        vs7Var.g(e, ca0Var.d);
-        vs7Var.a(f, ca0Var.e);
-        vs7Var.a(g, ca0Var.f);
-        vs7Var.g(h, ca0Var.g);
-        vs7Var.a(i, ca0Var.h);
-        vs7Var.a(j, ca0Var.i);
+        kg6 kg6Var = (kg6) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.g(b, ((ca0) kg6Var).a);
+        ca0 ca0Var = (ca0) kg6Var;
+        du7Var.a(c, ca0Var.b);
+        du7Var.a(d, ca0Var.c);
+        du7Var.g(e, ca0Var.d);
+        du7Var.a(f, ca0Var.e);
+        du7Var.a(g, ca0Var.f);
+        du7Var.g(h, ca0Var.g);
+        du7Var.a(i, ca0Var.h);
+        du7Var.a(j, ca0Var.i);
     }
 }

@@ -2,9 +2,8 @@
 
 import android.database.ContentObserver;
 import android.os.Handler;
-import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class rd1 extends ContentObserver {
     public final /* synthetic */ byte a;
@@ -19,30 +18,10 @@ public final class rd1 extends ContentObserver {
     public final void onChange(boolean z) {
         switch (this.a) {
             case 0:
-                fo.C(fo.g());
-                break;
-            case 1:
-                super.onChange(z);
-                Runnable runnable = MediaController.Z1;
-                if (runnable != null) {
-                    gl.r(runnable);
-                }
-                uh6 uh6Var = new uh6((byte) 2);
-                MediaController.Z1 = uh6Var;
-                gl.e3(uh6Var, 2000L);
-                break;
-            case 2:
-                super.onChange(z);
-                Runnable runnable2 = MediaController.Z1;
-                if (runnable2 != null) {
-                    gl.r(runnable2);
-                }
-                gb6 gb6Var = new gb6(this, (byte) 13);
-                MediaController.Z1 = gb6Var;
-                gl.e3(gb6Var, 2000L);
+                go.C(go.g());
                 break;
             default:
-                dpf.e.set(true);
+                vqf.e.set(true);
                 break;
         }
     }

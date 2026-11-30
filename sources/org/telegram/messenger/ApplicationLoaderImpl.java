@@ -8,16 +8,16 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class ApplicationLoaderImpl extends a {
     @Override // org.telegram.messenger.a
     public final boolean u(Activity activity, TLRPC.Document document) {
         boolean z = false;
         try {
-            tc4.s(null, document);
-            tc4.H(pdc.t0);
-            File K = tc4.K(document, null, true, true);
+            zc4.s(null, document);
+            zc4.H(wec.t0);
+            File K = zc4.K(document, null, true, true);
             z = K.exists();
             if (z) {
                 Intent intent = new Intent("android.intent.action.VIEW");
@@ -31,11 +31,11 @@ public class ApplicationLoaderImpl extends a {
                 try {
                     activity.startActivityForResult(intent, 500);
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             }
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
         return z;
     }

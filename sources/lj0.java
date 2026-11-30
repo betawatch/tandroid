@@ -3,10 +3,10 @@
 import android.content.DialogInterface;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class lj0 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final Object b;
 
     public lj0(mj0 mj0Var) {
@@ -26,12 +26,12 @@ public final class lj0 implements DialogInterface.OnClickListener {
                 }
                 break;
             default:
-                ((xi4) obj).D0.e(true);
+                ((ej4) obj).D0.e(true);
                 break;
         }
     }
 
-    public lj0(xi4 xi4Var) {
-        this.b = xi4Var;
+    public lj0(ej4 ej4Var) {
+        this.b = ej4Var;
     }
 }

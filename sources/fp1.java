@@ -8,25 +8,25 @@ import android.util.Property;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class fp1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ de0 c;
     public final /* synthetic */ bv1 d;
-    public final /* synthetic */ qoa e;
+    public final /* synthetic */ xpa e;
     public final /* synthetic */ boolean f;
     public final /* synthetic */ qu1 h;
     public final /* synthetic */ cv1 n;
 
-    public fp1(cv1 cv1Var, boolean z, boolean z2, de0 de0Var, bv1 bv1Var, qoa qoaVar, boolean z3, qu1 qu1Var) {
+    public fp1(cv1 cv1Var, boolean z, boolean z2, de0 de0Var, bv1 bv1Var, xpa xpaVar, boolean z3, qu1 qu1Var) {
         this.n = cv1Var;
         this.a = z;
         this.b = z2;
         this.c = de0Var;
         this.d = bv1Var;
-        this.e = qoaVar;
+        this.e = xpaVar;
         this.f = z3;
         this.h = qu1Var;
     }
@@ -50,14 +50,14 @@ public final class fp1 extends AnimatorListenerAdapter {
                 return;
             }
             animatorSetArr[1] = new AnimatorSet();
-            animatorSetArr[1].setInterpolator(t43.h);
+            animatorSetArr[1].setInterpolator(v43.h);
             animatorSetArr[1].setDuration(360L);
             ArrayList arrayList = new ArrayList();
             if (z2) {
                 arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<bv1, Float>) View.TRANSLATION_Y, 0.0f));
             }
             if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<qoa, Float>) View.TRANSLATION_Y, 0.0f));
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<xpa, Float>) View.TRANSLATION_Y, 0.0f));
             }
             if (this.f) {
                 arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<qu1, Float>) View.TRANSLATION_Y, 0.0f));

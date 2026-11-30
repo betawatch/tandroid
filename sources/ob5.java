@@ -1,31 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ob5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ nb5 a;
-    public final /* synthetic */ yc b;
-    public final /* synthetic */ WindowManager c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ a81 e;
-    public final /* synthetic */ pb5 f;
+public final class ob5 extends lne {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ rb5 c;
 
-    public ob5(pb5 pb5Var, nb5 nb5Var, yc ycVar, WindowManager windowManager, FrameLayout frameLayout, a81 a81Var) {
-        this.f = pb5Var;
-        this.a = nb5Var;
-        this.b = ycVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = a81Var;
+    public ob5(rb5 rb5Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = rb5Var;
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ep7.f(this.f.h).d(new qx4((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (Object) this.e, (byte) 7));
+    @Override // lne
+    public final boolean a(int i, int i2) {
+        return true;
+    }
+
+    @Override // lne
+    public final boolean b(int i, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        rb5 rb5Var = this.c;
+        if (i < size && i2 < rb5Var.e.size()) {
+            return ((fd2) arrayList.get(i)).equals(rb5Var.e.get(i2));
+        }
+        int size2 = i - arrayList.size();
+        ArrayList arrayList2 = rb5Var.e;
+        ArrayList arrayList3 = rb5Var.e;
+        ArrayList arrayList4 = rb5Var.f;
+        int size3 = i2 - arrayList2.size();
+        ArrayList arrayList5 = this.b;
+        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
+            return a77.B1((i < arrayList.size() ? ((fd2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a77.B1((i2 < arrayList3.size() ? ((fd2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        }
+        return a77.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a77.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+    }
+
+    @Override // lne
+    public final int c() {
+        rb5 rb5Var = this.c;
+        return rb5Var.f.size() + rb5Var.e.size();
+    }
+
+    @Override // lne
+    public final int d() {
+        return this.b.size() + this.a.size();
     }
 }

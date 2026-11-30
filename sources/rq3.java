@@ -1,76 +1,291 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vq3 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class rq3 extends View {
+    public float E;
+    public boolean F;
+    public final mm G;
+    public boolean H;
+    public float I;
+    public final mm J;
+    public final mm K;
+    public final RectF L;
+    public final RectF M;
+    public final RectF N;
+    public final RectF O;
+    public boolean P;
+    public qq3 Q;
+    public Runnable R;
+    public final Paint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    public final w41 h;
+    public p59 n;
+    public final StaticLayout r;
+    public final float s;
+    public final float w;
+    public StaticLayout x;
+    public float y;
 
-    public /* synthetic */ rq3(vq3 vq3Var, byte b) {
-        this.a = b;
-        this.b = vq3Var;
+    public rq3(Context context, String str) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        Paint paint4 = new Paint(1);
+        this.f = paint4;
+        this.h = new w41(this);
+        this.F = false;
+        this.G = new mm(0.0f, this, 0L, 350L, v43.h);
+        this.H = true;
+        this.I = 0.0f;
+        this.J = new mm(this);
+        this.K = new mm(this);
+        this.L = new RectF();
+        this.M = new RectF();
+        this.N = new RectF();
+        this.O = new RectF();
+        paint.setColor(1509949440);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        paint2.setColor(-869783512);
+        paint3.setColor(-1);
+        paint4.setColor(872415231);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint3.setStrokeCap(cap);
+        paint3.setStrokeWidth(hl.M(4.0f));
+        paint4.setStyle(style);
+        paint4.setStrokeCap(cap);
+        paint4.setStrokeWidth(hl.M(4.0f));
+        textPaint.setTextSize(hl.M(14.0f));
+        textPaint2.setTextSize(hl.O(14.66f));
+        StaticLayout staticLayout = new StaticLayout(str, textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.r = staticLayout;
+        this.s = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.w = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.F = true;
+        invalidate();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vq3 vq3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    vq3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = vq3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, pdc.h(vq3Var.currentAccount).n);
-                                y57 y57Var = new y57(vq3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(y57Var);
-                                if (intValue == 0) {
-                                    arrayList.add(y57Var);
-                                } else {
-                                    arrayList2.add(y57Var);
-                                }
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e) {
-                    yc4.g(e, true);
-                }
-                vq3Var.getFileLoader().m(arrayList);
-                vq3Var.getFileLoader().m(arrayList2);
-                gl.d3(new lv2(vq3Var, arrayList, arrayList2, (byte) 14));
-                break;
-            case 1:
-                vq3Var.getNotificationCenter().a(vq3Var, ep7.Z1);
-                vq3Var.getNotificationCenter().a(vq3Var, ep7.Y1);
-                vq3Var.getNotificationCenter().a(vq3Var, ep7.X1);
-                vq3Var.getNotificationCenter().a(vq3Var, ep7.W1);
-                vq3Var.getNotificationCenter().a(vq3Var, ep7.R1);
-                vq3Var.getNotificationCenter().a(vq3Var, ep7.S1);
-                vq3Var.s(false);
-                break;
-            default:
-                try {
-                    vq3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    yc4.g(e2, true);
-                    return;
-                }
+    public final void a() {
+        qq3 qq3Var = this.Q;
+        if (qq3Var != null) {
+            hl.r(qq3Var);
+            this.Q = null;
         }
+        this.F = false;
+        invalidate();
+    }
+
+    public final void b(int i, int i2, String str) {
+        p59 p59Var = this.n;
+        if (p59Var != null) {
+            p59Var.setCallback(null);
+            this.n.x(true);
+        }
+        p59 p59Var2 = new p59(i, hl.M(36.0f), hl.M(36.0f));
+        this.n = p59Var2;
+        p59Var2.setCallback(this);
+        this.n.start();
+        StaticLayout staticLayout = new StaticLayout(str, this.c, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.x = staticLayout;
+        this.y = staticLayout.getLineCount() > 0 ? this.x.getLineWidth(0) : 0.0f;
+        this.E = this.x.getLineCount() > 0 ? this.x.getLineLeft(0) : 0.0f;
+        this.H = false;
+        invalidate();
+        qq3 qq3Var = this.Q;
+        if (qq3Var != null) {
+            hl.r(qq3Var);
+        }
+        qq3 qq3Var2 = new qq3(this, (byte) 1);
+        this.Q = qq3Var2;
+        hl.e3(qq3Var2, i2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        RectF rectF;
+        float f4;
+        int saveCount = canvas.getSaveCount();
+        float e = this.G.e(false, this.F ? 1.0f : 0.0f);
+        float e2 = this.J.e(false, this.H ? 0.0f : 1.0f);
+        float f5 = 1.0f - e2;
+        Paint paint = this.a;
+        paint.setAlpha((int) (90.0f * f5 * e));
+        Canvas canvas2 = canvas;
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        float max = Math.max(this.s, hl.M(54.0f)) + hl.M(42.0f);
+        int M = hl.M(111.0f);
+        StaticLayout staticLayout = this.r;
+        float height = staticLayout.getHeight() + M;
+        float width = (getWidth() - max) / 2.0f;
+        float height2 = (getHeight() - height) / 2.0f;
+        float width2 = (getWidth() + max) / 2.0f;
+        float height3 = (getHeight() + height) / 2.0f;
+        RectF rectF2 = this.L;
+        rectF2.set(width, height2, width2, height3);
+        float M2 = hl.M(74.0f) + this.y;
+        float M3 = hl.M(48.0f);
+        float width3 = (getWidth() - M2) / 2.0f;
+        float height4 = (getHeight() - M3) / 2.0f;
+        float width4 = (getWidth() + M2) / 2.0f;
+        float height5 = (getHeight() + M3) / 2.0f;
+        RectF rectF3 = this.M;
+        rectF3.set(width3, height4, width4, height5);
+        RectF rectF4 = this.N;
+        hl.W1(e2, rectF2, rectF3, rectF4);
+        if (e >= 1.0f || !this.H) {
+            f = 42.0f;
+        } else {
+            f = 42.0f;
+            RectF rectF5 = this.O;
+            rectF5.set(getWidth() / 2.0f, getHeight() / 2.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+            hl.W1(e, rectF5, rectF4, rectF4);
+        }
+        if (e < 1.0f && !this.H) {
+            canvas2.scale(hl.S1(0.8f, 1.0f, e), hl.S1(0.8f, 1.0f, e), rectF4.centerX(), rectF4.centerY());
+        }
+        Paint paint2 = this.d;
+        paint2.setAlpha((int) (204.0f * e));
+        canvas2.drawRoundRect(rectF4, hl.M(10.0f), hl.M(10.0f), paint2);
+        canvas2.save();
+        canvas2.clipRect(rectF4);
+        if (e2 < 1.0f) {
+            float f6 = f5 * e;
+            float e3 = this.K.e(false, this.I);
+            float centerX = rectF2.centerX();
+            float M4 = rectF2.top + hl.M(48.0f);
+            float M5 = hl.M(25.0f);
+            Paint paint3 = this.f;
+            paint3.setAlpha((int) (51.0f * f6));
+            canvas2.drawCircle(centerX, M4, M5, paint3);
+            RectF rectF6 = hl.P;
+            f4 = 255.0f;
+            rectF6.set(centerX - M5, M4 - M5, centerX + M5, M5 + M4);
+            int i = (int) (f6 * 255.0f);
+            Paint paint4 = this.e;
+            paint4.setAlpha(i);
+            paint4.setStrokeWidth(hl.M(4.0f));
+            f2 = e;
+            f3 = 2.0f;
+            rectF = rectF3;
+            canvas.drawArc(rectF6, -90.0f, 360.0f * e3, false, paint4);
+            float a = this.h.a(0.15f);
+            canvas.save();
+            canvas.scale(a, a, centerX, M4);
+            paint4.setStrokeWidth(hl.M(3.4f));
+            canvas.drawLine(centerX - hl.M(7.0f), M4 - hl.M(7.0f), hl.M(7.0f) + centerX, hl.M(7.0f) + M4, paint4);
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - hl.M(7.0f), M4 + hl.M(7.0f), centerX + hl.M(7.0f), M4 - hl.M(7.0f), paint4);
+            canvas2.restore();
+            canvas2.save();
+            canvas2.translate((rectF2.left + hl.M(21.0f)) - this.w, (rectF2.bottom - hl.M(18.0f)) - staticLayout.getHeight());
+            this.b.setAlpha(i);
+            staticLayout.draw(canvas2);
+            canvas2.restore();
+        } else {
+            f2 = e;
+            f3 = 2.0f;
+            rectF = rectF3;
+            f4 = 255.0f;
+        }
+        if (e2 > 0.0f) {
+            float f7 = f2 * e2;
+            p59 p59Var = this.n;
+            if (p59Var != null) {
+                p59Var.setAlpha((int) (f7 * f4));
+                this.n.setBounds((int) (rectF.left + hl.M(9.0f)), (int) (rectF.top + hl.M(6.0f)), (int) (rectF.left + hl.M(45.0f)), (int) (rectF.top + hl.M(f)));
+                this.n.draw(canvas2);
+            }
+            if (this.x != null) {
+                canvas2.save();
+                jl9.m(this.x.getHeight(), f3, rectF.centerY(), (rectF.left + hl.M(52.0f)) - this.E, canvas2);
+                this.c.setAlpha((int) (f7 * f4));
+                this.x.draw(canvas2);
+                canvas2.restore();
+            }
+        }
+        canvas2.restoreToCount(saveCount);
+        if (f2 > 0.0f || this.F || this.P) {
+            return;
+        }
+        this.P = true;
+        post(new qq3(this, (byte) 0));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = this.N.contains(motionEvent.getX(), motionEvent.getY());
+        int action = motionEvent.getAction();
+        w41 w41Var = this.h;
+        if (action == 0 && (this.H || contains)) {
+            w41Var.c(contains);
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (w41Var.i) {
+                if (contains) {
+                    if (this.H) {
+                        Runnable runnable = this.R;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    } else {
+                        a();
+                    }
+                }
+                w41Var.c(false);
+                return true;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            w41Var.c(false);
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setOnCancelListener(Runnable runnable) {
+        this.R = runnable;
+    }
+
+    public void setProgress(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.n || super.verifyDrawable(drawable);
+    }
+
+    public rq3(Context context) {
+        this(context, xd6.M0(2131746639, null));
     }
 }

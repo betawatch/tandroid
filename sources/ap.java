@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ap {
     public int a;
@@ -13,9 +13,9 @@ public final class ap {
     public zo e;
     public View f;
     public View g;
-    public j37 h;
-    public p86 i;
-    public hx2 j;
+    public l47 h;
+    public s96 i;
+    public jx2 j;
     public boolean k;
     public boolean l;
     public boolean m;

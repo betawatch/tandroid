@@ -5,16 +5,16 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mt implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ ap7 d;
+    public final /* synthetic */ hq7 d;
 
-    public /* synthetic */ mt(ce7 ce7Var, long j, int i) {
-        this.d = ce7Var;
+    public /* synthetic */ mt(ef7 ef7Var, long j, int i) {
+        this.d = ef7Var;
         this.b = j;
         this.c = i;
     }
@@ -22,16 +22,16 @@ public final /* synthetic */ class mt implements RequestDelegate {
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ap7 ap7Var = this.d;
+        hq7 hq7Var = this.d;
         switch (b) {
             case 0:
-                gl.d3(new y87((o) ap7Var, tLObject, this.c, this.b, (byte) 2));
+                hl.d3(new aa7((o) hq7Var, tLObject, this.c, this.b, (byte) 2));
                 break;
             default:
-                ce7 ce7Var = (ce7) ap7Var;
-                ce7Var.i5.remove(this.b + "_" + this.c);
+                ef7 ef7Var = (ef7) hq7Var;
+                ef7Var.i5.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
+                    ef7Var.Y3((TLRPC.Updates) tLObject, false);
                     break;
                 }
                 break;

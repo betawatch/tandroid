@@ -8,7 +8,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class jv0 extends WebViewClient {
     public final /* synthetic */ WebView a;
@@ -33,21 +33,21 @@ public final class jv0 extends WebViewClient {
             nv0Var.b("newWebView.onRenderProcessGone");
         }
         try {
-            if (!gl.L1(nv0Var.getContext())) {
+            if (!hl.L1(nv0Var.getContext())) {
                 return true;
             }
             Context context = nv0Var.getContext();
             rv0 rv0Var = nv0Var.R;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rv0Var == null ? null : rv0Var.e, context);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = sc6.M0(2131752061, null);
-            hdVar.U = gl.O2(sc6.M0(2131752062, null), -1, 0, new fv0(this, (byte) 1), null);
-            alertDialog$Builder.j(sc6.M0(2131747550, null), null);
-            hdVar.setOnDismissListener(new o1(this, (byte) 8));
+            id idVar = alertDialog$Builder.a;
+            idVar.S = xd6.M0(2131752061, null);
+            idVar.U = hl.O2(xd6.M0(2131752062, null), -1, 0, new fv0(this, (byte) 1), null);
+            alertDialog$Builder.j(xd6.M0(2131747550, null), null);
+            idVar.setOnDismissListener(new o1(this, (byte) 8));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return false;
         }
     }

@@ -1,60 +1,62 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class yka extends ye8 {
-    public final /* synthetic */ zka a;
+public final class yka extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yma b;
 
-    public yka(zka zkaVar) {
-        this.a = zkaVar;
+    public /* synthetic */ yka(yma ymaVar, byte b) {
+        this.a = b;
+        this.b = ymaVar;
     }
 
-    @Override // ye8, ef8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // ye8, ef8
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        ec2 ec2Var;
-        y57 messageObject;
-        bla blaVar = this.a.c;
-        xia xiaVar = blaVar.r;
-        if (xiaVar != null) {
-            int childCount = xiaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = blaVar.r.getChildAt(i2);
-                if (!(childAt instanceof ec2) || y57Var == null || (messageObject = (ec2Var = (ec2) childAt).getMessageObject()) == null || messageObject.e1() != y57Var.e1()) {
-                    imageReceiver = null;
-                } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? ec2Var.V1(i) : ec2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    ff8 ff8Var = new ff8();
-                    ff8Var.b = iArr[0];
-                    ff8Var.c = childAt.getPaddingTop() + iArr[1];
-                    ff8Var.d = blaVar.r;
-                    ff8Var.m = null;
-                    ff8Var.a = imageReceiver;
-                    if (z) {
-                        ff8Var.e = imageReceiver.p();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yma ymaVar = this.b;
+        switch (b) {
+            case 0:
+                ymaVar.O0 = null;
+                break;
+            default:
+                r7 r7Var = ymaVar.q0;
+                ymaVar.i1 = null;
+                boolean z = ymaVar.l1;
+                tla[] tlaVarArr = ymaVar.n0;
+                if (z) {
+                    tlaVarArr[1].setVisibility(8);
+                    if (r7Var == null || ymaVar.q()) {
+                        ymaVar.r0 = ymaVar.V(0.0f);
+                        ymaVar.K1(0.0f);
+                    } else {
+                        ymaVar.setSearchItemVisibility(ymaVar.s0() ? 8 : 4);
+                        ymaVar.r0 = 0.0f;
                     }
-                    ff8Var.h = imageReceiver.z();
-                    ff8Var.j = 0;
-                    ff8Var.i = 0;
-                    return ff8Var;
+                    ymaVar.G1(false);
+                    ymaVar.A0 = (byte) 0;
+                } else {
+                    tla tlaVar = tlaVarArr[0];
+                    tlaVarArr[0] = tlaVarArr[1];
+                    tlaVarArr[1] = tlaVar;
+                    tlaVar.setVisibility(8);
+                    if (r7Var != null && ymaVar.A0 == 2) {
+                        ymaVar.setSearchItemVisibility(ymaVar.s0() ? 8 : 4);
+                    }
+                    ymaVar.A0 = (byte) 0;
+                    ymaVar.g1(1.0f, tlaVarArr[0].F);
+                    ymaVar.S0();
+                    ymaVar.q1();
                 }
-            }
+                ymaVar.j1 = false;
+                ymaVar.B1 = false;
+                ymaVar.A1 = false;
+                ymaVar.setHeaderEnabled(true);
+                ymaVar.L0.setEnabled(true);
+                break;
         }
-        return null;
     }
 }

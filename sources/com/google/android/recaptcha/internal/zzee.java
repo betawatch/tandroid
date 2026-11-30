@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzee extends oib implements ft4 {
+final class zzee extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ long zzc;
@@ -12,8 +12,8 @@ final class zzee extends oib implements ft4 {
     private /* synthetic */ Object zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzee(zzeh zzehVar, long j, zzdw zzdwVar, String str, zzhh zzhhVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzee(zzeh zzehVar, long j, zzdw zzdwVar, String str, zzhh zzhhVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzehVar;
         this.zzc = j;
         this.zzd = zzdwVar;
@@ -22,15 +22,15 @@ final class zzee extends oib implements ft4 {
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzee zzeeVar = new zzee(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzee zzeeVar = new zzee(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, kx2Var);
         zzeeVar.zzg = obj;
         return zzeeVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzee) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzee) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x003c, code lost:
@@ -52,10 +52,10 @@ final class zzee extends oib implements ft4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
             if (i == 0) {
-                k0f.b(obj);
+                e2f.b(obj);
                 zzhkVar = (zzhk) this.zzg;
                 zzeh zzehVar = this.zzb;
                 long j = this.zzc;
@@ -66,13 +66,13 @@ final class zzee extends oib implements ft4 {
                 obj = zzdwVar.zzb(j, this);
             } else {
                 if (i != 1) {
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzeq zzeqVar = new zzeq(this.zzd, this.zze, this.zzf);
                     this.zzb.zzc = zzeqVar;
                     return zzeqVar;
                 }
                 zzhkVar = (zzhk) this.zzg;
-                k0f.b(obj);
+                e2f.b(obj);
             }
             this.zzg = null;
             this.zza = 2;

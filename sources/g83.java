@@ -1,75 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class g83 extends oib implements ht4 {
-    public final /* synthetic */ byte a = 1;
+public final class g83 extends vjb implements kt4 {
+    public final /* synthetic */ byte a;
     public boolean b;
-    public /* synthetic */ Object c;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g83(x83 x83Var, ix2 ix2Var) {
-        super(3, ix2Var);
-        this.c = x83Var;
+    public /* synthetic */ g83(Object obj, kx2 kx2Var, byte b) {
+        super(2, kx2Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    @Override // ht4
-    public final Object a(Object obj, Object obj2, Object obj3) {
+    @Override // qf0
+    public final kx2 create(Object obj, kx2 kx2Var) {
         byte b = this.a;
-        xbc xbcVar = xbc.a;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                return new g83((x83) this.c, (ix2) obj3).invokeSuspend(xbcVar);
+                return new g83((a93) obj2, kx2Var, (byte) 0);
             default:
-                ((Boolean) obj2).getClass();
-                g83 g83Var = new g83(3, (ix2) obj3);
-                g83Var.c = (hd4) obj;
-                return g83Var.invokeSuspend(xbcVar);
+                return new g83((ex5) obj2, kx2Var, (byte) 1);
+        }
+    }
+
+    @Override // kt4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        edc edcVar = edc.a;
+        switch (b) {
+            case 0:
+                return ((g83) create((pn4) obj, (kx2) obj2)).invokeSuspend(edcVar);
+            default:
+                return ((g83) create((fy2) obj, (kx2) obj2)).invokeSuspend(edcVar);
         }
     }
 
     @Override // qf0
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
-        ey2 ey2Var = ey2.a;
+        Object obj2 = this.c;
+        gy2 gy2Var = gy2.a;
         switch (b) {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    k0f.b(obj);
-                    x83 x83Var = (x83) this.c;
+                    e2f.b(obj);
                     this.b = true;
-                    if (x83Var.b(this) == ey2Var) {
-                        return ey2Var;
+                    if (((a93) obj2).e(this) == gy2Var) {
+                        return gy2Var;
                     }
                 } else {
                     if (!z) {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
+                        llb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    k0f.b(obj);
+                    e2f.b(obj);
                 }
-                return xbc.a;
+                return edc.a;
             default:
                 boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        k0f.b(obj);
-                        return obj;
+                if (!z2) {
+                    e2f.b(obj);
+                    on4 data = ((ex5) obj2).c.a.getData();
+                    this.b = true;
+                    obj = ore.b(data, this);
+                    if (obj == gy2Var) {
+                        return gy2Var;
                     }
-                    wtb.i("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                } else {
+                    if (!z2) {
+                        llb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    e2f.b(obj);
                 }
-                k0f.b(obj);
-                hd4 hd4Var = (hd4) this.c;
-                this.b = true;
-                hd4Var.getClass();
-                Object a = hd4.a(hd4Var, this);
-                return a == ey2Var ? ey2Var : a;
+                dm7 dm7Var = (dm7) obj;
+                return dm7Var != null ? dm7Var.a() : k34.a;
         }
-    }
-
-    public /* synthetic */ g83(int i, ix2 ix2Var) {
-        super(i, ix2Var);
     }
 }

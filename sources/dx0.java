@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -28,16 +28,16 @@ public final /* synthetic */ class dx0 implements ValueAnimator.AnimatorUpdateLi
                 ((nx0) obj).x0(i2, intValue, intValue);
                 break;
             case 1:
-                su3 su3Var = (su3) obj;
+                vu3 vu3Var = (vu3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                su3Var.d.setTranslationY(floatValue);
+                vu3Var.d.setTranslationY(floatValue);
                 float f = i2;
                 float f2 = 1.0f - (floatValue / f);
-                su3Var.S = f2;
-                if (i2 > 0 && ((i = su3Var.M) == 2 || i == 3)) {
-                    su3Var.d.setAlpha(f2);
+                vu3Var.S = f2;
+                if (i2 > 0 && ((i = vu3Var.M) == 2 || i == 3)) {
+                    vu3Var.d.setAlpha(f2);
                 }
-                su3Var.c(floatValue - f);
+                vu3Var.c(floatValue - f);
                 break;
             case 2:
                 r rVar = (r) obj;
@@ -52,24 +52,24 @@ public final /* synthetic */ class dx0 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 3:
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
-                q89 q89Var = (q89) ((w32) obj).d;
-                q89Var.b.put(i2, f3);
-                q89Var.d = true;
-                q89Var.a.invalidate();
+                w99 w99Var = (w99) ((w32) obj).d;
+                w99Var.b.put(i2, f3);
+                w99Var.d = true;
+                w99Var.a.invalidate();
                 break;
             case 4:
-                zra zraVar = (zra) obj;
+                hta htaVar = (hta) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zraVar.n = floatValue3;
-                zraVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                zraVar.p = true;
-                zraVar.invalidateSelf();
+                htaVar.n = floatValue3;
+                htaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                htaVar.p = true;
+                htaVar.invalidateSelf();
                 break;
             default:
-                ec2 ec2Var = (ec2) obj;
+                fc2 fc2Var = (fc2) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (ec2Var.getMessageObject() != null && ec2Var.getMessageObject().e1() == i2) {
-                    ec2Var.setSelectedBackgroundProgress(floatValue4);
+                if (fc2Var.getMessageObject() != null && fc2Var.getMessageObject().e1() == i2) {
+                    fc2Var.setSelectedBackgroundProgress(floatValue4);
                     break;
                 }
                 break;

@@ -1,32 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.List;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class hca {
-    public final nca a;
-    public final sr b;
+public interface hca {
+    String a();
 
-    public hca(nca ncaVar, sr srVar) {
-        this.a = ncaVar;
-        this.b = srVar;
-    }
+    boolean c();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hca)) {
-            return false;
-        }
-        hca hcaVar = (hca) obj;
-        return this.a.equals(hcaVar.a) && this.b.equals(hcaVar.b);
-    }
+    int d(String str);
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (s54.b.hashCode() * 31)) * 31);
-    }
+    g3f e();
 
-    public final String toString() {
-        return "SessionEvent(eventType=" + s54.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
-    }
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    hca i(int i);
+
+    boolean isInline();
 }

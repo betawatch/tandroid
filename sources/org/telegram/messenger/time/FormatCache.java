@@ -9,14 +9,14 @@ import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.ConcurrentMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 abstract class FormatCache<F extends Format> {
     static final int NONE = -1;
     private static final ConcurrentMap<MultipartKey, String> cDateTimeInstanceCache = new ConcurrentHashMap(7);
     private final ConcurrentMap<MultipartKey, F> cInstanceCache = new ConcurrentHashMap(7);
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     private static class MultipartKey {
         private int hashCode;
         private final Object[] keys;
@@ -64,7 +64,7 @@ abstract class FormatCache<F extends Format> {
             String putIfAbsent = concurrentMap.putIfAbsent(multipartKey, pattern);
             return putIfAbsent != null ? putIfAbsent : pattern;
         } catch (ClassCastException unused) {
-            kr5.q(locale, "No date time pattern for locale: ");
+            wd6.h(locale, "No date time pattern for locale: ");
             return null;
         }
     }
@@ -77,7 +77,7 @@ abstract class FormatCache<F extends Format> {
 
     public F getInstance(String str, TimeZone timeZone, Locale locale) {
         if (str == null) {
-            m6d.h("pattern must not be null");
+            p4d.j("pattern must not be null");
             return null;
         }
         if (timeZone == null) {

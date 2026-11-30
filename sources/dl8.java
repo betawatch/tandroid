@@ -1,50 +1,38 @@
 // default package
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dl8 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PopupNotificationActivity b;
+public final class dl8 extends kl8 {
+    public final /* synthetic */ fl8 G;
 
-    public /* synthetic */ dl8(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dl8(fl8 fl8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = fl8Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int D = km8.D(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), D, popupNotificationActivity.f.getPaddingRight(), D);
-                break;
-            default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.Y) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = gl.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                    break;
-                }
-                break;
+    @Override // kl8
+    public final void h(py pyVar, ActionMode actionMode) {
+        if (pyVar.isFocused() && pyVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                cv1.D6(menu, this.G.d.f.h, false, true, true, true);
+            }
         }
-        return true;
+    }
+
+    @Override // kl8
+    public final void j(boolean z) {
+        this.G.d.n0(this, z);
+    }
+
+    @Override // kl8
+    public final void k(kl8 kl8Var) {
+        this.G.d.o0(kl8Var);
     }
 }

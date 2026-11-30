@@ -1,147 +1,116 @@
 // default package
 
-import android.net.Uri;
-import java.io.InterruptedIOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class fy8 implements sb6 {
-    public final /* synthetic */ iy8 E;
-    public final Uri b;
-    public final p4b c;
-    public final vy6 d;
-    public final iy8 e;
-    public final xr2 f;
-    public volatile boolean n;
-    public long s;
-    public o4c x;
-    public boolean y;
-    public final w11 h = new w11();
-    public boolean r = true;
-    public final long a = nb6.h.getAndIncrement();
-    public w73 w = b(0, null);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class fy8 extends LinearLayout implements qrb {
+    public final trb a;
+    public final dd6 b;
+    public final ImageReceiver c;
+    public final TextView d;
+    public boolean e;
 
-    public fy8(iy8 iy8Var, Uri uri, q73 q73Var, vy6 vy6Var, iy8 iy8Var2, xr2 xr2Var) {
-        this.E = iy8Var;
-        this.b = uri;
-        this.c = new p4b(q73Var);
-        this.d = vy6Var;
-        this.e = iy8Var2;
-        this.f = xr2Var;
+    public fy8(Context context, trb trbVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        this.a = trbVar;
+        setOrientation(1);
+        dd6 dd6Var = new dd6();
+        this.b = dd6Var;
+        int i = xrb.G6;
+        int v0 = xrb.v0(i, trbVar);
+        dd6Var.g(xrb.p1(0.05f, v0), xrb.p1(0.15f, v0), xrb.p1(0.1f, v0), xrb.p1(0.3f, v0));
+        dd6Var.j(4.0f);
+        dd6Var.x.setStrokeWidth(hl.M(1.0f));
+        imageReceiver.q0(hl.M(4.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setGravity(xd6.a0 ? 5 : 3);
+        vsb.X(textView, i, trbVar);
+        textView.setTextSize(1, 16.0f);
+        boolean z = xd6.a0;
+        addView(textView, rwe.t(-1, -2, 55, z ? 70 : 18, 10, z ? 18 : 70, 4));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(xd6.a0 ? 5 : 3);
+        tn8.x(textView2, xrb.z6, trbVar, null, 2131752662);
+        textView2.setTextSize(1, 13.0f);
+        boolean z2 = xd6.a0;
+        addView(textView2, rwe.t(-1, -2, 55, z2 ? 70 : 18, 0, z2 ? 18 : 70, 8));
+        setWillNotDraw(false);
     }
 
-    @Override // sb6
-    public final void a() {
-        i73 i73Var;
-        n84 n84Var;
-        int i;
-        int i2 = 0;
-        String str = null;
-        while (i2 == 0 && !this.n) {
+    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
+        if (tL_businessLocation != null) {
+            this.d.setText(tL_businessLocation.address);
+            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
+            ImageReceiver imageReceiver = this.c;
+            if (geoPoint != null) {
+                imageReceiver.c0(mp5.p(y1d.b(tL_businessLocation.geo_point, hl.M(44.0f), hl.M(44.0f), 15, Math.min(2, (int) Math.ceil(hl.p)))), "44_44", this.b, 0L, null, null, 0);
+            } else {
+                imageReceiver.g0(null);
+            }
+        }
+        this.e = z;
+        setPadding(0, 0, 0, z ? 1 : 0);
+        invalidate();
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M = xd6.a0 ? hl.M(16.0f) : getWidth() - hl.M(60.0f);
+        float M2 = hl.M(8.0f);
+        float M3 = hl.M(44.0f);
+        float M4 = hl.M(44.0f);
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.i0(M, M2, M3, M4);
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint U0 = xrb.U0("paintDivider", this.a);
+            if (U0 == null) {
+                U0 = xrb.j0;
+            }
+            canvas.drawRect(hl.M(xd6.a0 ? 0.0f : 21.33f), getMeasuredHeight() - 1, getWidth() - hl.M(xd6.a0 ? 21.33f : 0.0f), getMeasuredHeight(), U0);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // qrb
+    public final void updateColors() {
+        dd6 dd6Var = this.b;
+        if (dd6Var != null) {
             try {
-                long j = this.h.a;
-                w73 b = b(j, str);
-                this.w = b;
-                long open = this.c.open(b);
-                if (this.n) {
-                    return;
-                }
-                List list = (List) this.c.a.getResponseHeaders().get("ETag");
-                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
-                if (open != -1) {
-                    open += j;
-                    iy8 iy8Var = this.E;
-                    iy8Var.I.post(new cy8(iy8Var, (byte) 0));
-                }
-                long j2 = open;
-                this.E.K = qm5.d(this.c.a.getResponseHeaders());
-                p4b p4bVar = this.c;
-                qm5 qm5Var = this.E.K;
-                if (qm5Var == null || (i = qm5Var.f) == -1) {
-                    i73Var = p4bVar;
-                } else {
-                    i73Var = new om5(p4bVar, i, this);
-                    o4c y = this.E.y(new hy8(0, true));
-                    this.x = y;
-                    y.g(iy8.m0);
-                }
-                this.d.X(i73Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
-                if (this.E.K != null && (n84Var = (n84) this.d.c) != null) {
-                    n84 a = n84Var.a();
-                    if (a instanceof aj7) {
-                        ((aj7) a).t = true;
-                    }
-                }
-                if (this.r) {
-                    vy6 vy6Var = this.d;
-                    long j3 = this.s;
-                    n84 n84Var2 = (n84) vy6Var.c;
-                    n84Var2.getClass();
-                    n84Var2.d(j, j3);
-                    this.r = false;
-                }
-                while (i2 == 0 && !this.n) {
-                    try {
-                        xr2 xr2Var = this.f;
-                        synchronized (xr2Var) {
-                            while (!xr2Var.b) {
-                                xr2Var.a.getClass();
-                                xr2Var.wait();
-                            }
-                        }
-                        vy6 vy6Var2 = this.d;
-                        w11 w11Var = this.h;
-                        n84 n84Var3 = (n84) vy6Var2.c;
-                        n84Var3.getClass();
-                        lb3 lb3Var = (lb3) vy6Var2.d;
-                        lb3Var.getClass();
-                        i2 = n84Var3.b(lb3Var, w11Var);
-                        long N = this.d.N();
-                        if (N > this.E.s + j) {
-                            this.f.d();
-                            iy8 iy8Var2 = this.E;
-                            iy8Var2.I.post(iy8Var2.H);
-                            j = N;
-                        }
-                    } catch (InterruptedException unused) {
-                        throw new InterruptedIOException();
-                    }
-                }
-                if (i2 == 1) {
-                    i2 = 0;
-                } else if (this.d.N() != -1) {
-                    this.h.a = this.d.N();
-                }
-                ije.a(this.c);
-            } finally {
-                if (i2 != 1 && this.d.N() != -1) {
-                    this.h.a = this.d.N();
-                }
-                ije.a(this.c);
+                int v0 = xrb.v0(xrb.G6, this.a);
+                dd6Var.g(xrb.p1(0.05f, v0), xrb.p1(0.15f, v0), xrb.p1(0.1f, v0), xrb.p1(0.3f, v0));
+                invalidate();
+            } catch (Exception e) {
+                ed4.g(e, true);
             }
         }
     }
 
-    public final w73 b(long j, String str) {
-        Map map = iy8.l0;
-        if (str != null && !str.startsWith("W/")) {
-            kp kpVar = new kp(4);
-            kpVar.y(map.entrySet());
-            kpVar.x("If-Range", str);
-            map = kpVar.e();
-        }
-        Map map2 = Collections.EMPTY_MAP;
-        String str2 = this.E.r;
-        Uri uri = this.b;
-        yye.l(uri, "The uri must be set.");
-        return new w73(uri, 1, null, map, j, -1L, str2, 6);
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 
-    @Override // sb6
-    public final void c() {
-        this.n = true;
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

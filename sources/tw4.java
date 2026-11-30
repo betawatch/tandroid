@@ -1,27 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tw4 implements at3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ww4 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class tw4 {
+    public final o23 a;
 
-    public /* synthetic */ tw4(ww4 ww4Var, byte b) {
-        this.a = b;
-        this.b = ww4Var;
-    }
-
-    @Override // at3
-    public final void a(hsa hsaVar, float f, float f2) {
-        byte b = this.a;
-        ww4 ww4Var = this.b;
-        switch (b) {
-            case 0:
-                ww4Var.b(f / 1000.0f);
-                break;
-            default:
-                ww4Var.b(Math.max(0.0f, f / 1000.0f));
-                break;
-        }
+    public tw4(o23 o23Var) {
+        this.a = o23Var;
     }
 }

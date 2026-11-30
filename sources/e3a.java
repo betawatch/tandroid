@@ -1,35 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class e3a extends f3a {
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e3a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3a b;
-
-    public /* synthetic */ e3a(h3a h3aVar, byte b) {
-        this.a = b;
-        this.b = h3aVar;
+    public e3a(b69 b69Var, long j, long j2, long j3, long j4) {
+        super(b69Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                h3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h3aVar.W.i0.invalidate();
-                break;
-            case 1:
-                h3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h3aVar.W.i0.invalidate();
-                break;
-            default:
-                h3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h3aVar.W.i0.invalidate();
-                break;
-        }
+    @Override // f3a
+    public final f3a a() {
+        return new e3a(this.a, this.b, 0L, this.d, this.e);
     }
 }

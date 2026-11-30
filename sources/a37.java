@@ -1,46 +1,49 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.util.LongSparseArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class a37 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ f37 b;
+public final class a37 extends rf0 {
+    public static final a37[] b = new a37[4];
+    public final LongSparseArray a;
 
-    public a37(f37 f37Var, e eVar) {
-        this.b = f37Var;
-        this.a = eVar;
+    public a37(int i) {
+        super(i);
+        this.a = new LongSparseArray();
     }
 
-    public final void a(boolean z) {
-        f37 f37Var = this.b;
-        v27 v27Var = f37Var.f;
-        if (f37Var.getNeededLayoutManager() != f37Var.getCurrentLayoutManager() && f37Var.a()) {
-            if (v27Var.N0 > 0) {
-                f37Var.P = true;
-                f37Var.o(false);
-                return;
+    public static a37 a(int i) {
+        a37 a37Var;
+        a37[] a37VarArr = b;
+        a37 a37Var2 = a37VarArr[i];
+        if (a37Var2 != null) {
+            return a37Var2;
+        }
+        synchronized (a37.class) {
+            a37Var = a37VarArr[i];
+            if (a37Var == null) {
+                a37Var = new a37(i);
+                a37VarArr[i] = a37Var;
             }
-            f37Var.b.setLayoutManager(f37Var.getNeededLayoutManager());
         }
-        if (z && !f37Var.a()) {
-            z = false;
-        }
-        f37Var.o((!z || v27Var.K() > 0) ? z : false);
+        return a37Var;
     }
 
-    public final void b(boolean z) {
-        this.b.l(z);
-    }
-
-    public final void c() {
-        f37 f37Var = this.b;
-        gb6 gb6Var = f37Var.L;
-        if (f37Var.b.getLayoutManager() == f37Var.d || !f37Var.K) {
-            return;
+    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
+        long j = -a77.B1(tL_updatePendingJoinRequests.peer);
+        this.a.put(j, null);
+        TLRPC.ChatFull N0 = getMessagesController().N0(j);
+        if (N0 != null) {
+            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
+            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
+            N0.flags |= 131072;
+            getMessagesStorage().P1(N0, false);
+            lq7 notificationCenter = getNotificationCenter();
+            Boolean bool = Boolean.FALSE;
+            notificationCenter.k(lq7.T, N0, 0, bool, bool);
         }
-        gl.r(gb6Var);
-        gl.e3(gb6Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
     }
 }

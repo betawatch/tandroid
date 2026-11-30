@@ -1,32 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ij8 extends bj8 {
-    public final TLRPC.MessageMedia b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ij8 {
+    public static final ml4 b;
+    public static final ml4 c;
+    public final o31 a;
 
-    public ij8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.q0(gl.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
+    static {
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            u0f.p(!false);
+            sparseBooleanArray.append(i, true);
         }
-        int min = Math.min(2, (int) Math.ceil(gl.p));
-        int i = g0d.i;
-        imageReceiver.a0(io5.p(g0d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+        u0f.p(!false);
+        b = new ml4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            u0f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        u0f.p(!false);
+        c = new ml4(sparseBooleanArray2);
     }
 
-    @Override // bj8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public ij8(jj8 jj8Var) {
+        o31 o31Var = new o31();
+        this.a = o31Var;
+        o31Var.c(jj8Var.a);
+    }
+
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
+        }
+    }
+
+    public final jj8 b() {
+        return new jj8(this.a.g());
+    }
+
+    public ij8() {
+        this.a = new o31();
     }
 }

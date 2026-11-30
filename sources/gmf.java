@@ -1,41 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class gmf implements qnf {
-    public static final gmf b = new gmf(0);
-    public final /* synthetic */ byte a;
+public final class gmf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final and e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public /* synthetic */ gmf(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // qnf
-    public final fof zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!imf.class.isAssignableFrom(cls)) {
-                    kr5.i("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (fof) imf.k(cls.asSubclass(imf.class)).h(3, null);
-                } catch (Exception e) {
-                    wtb.j("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
-    }
-
-    @Override // qnf
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return imf.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    public /* synthetic */ gmf(w1f w1fVar) {
+        this.a = w1fVar.a;
+        this.b = w1fVar.b;
+        this.c = w1fVar.c;
+        this.d = w1fVar.d;
+        this.e = (and) w1fVar.k;
+        this.f = w1fVar.e;
+        this.g = w1fVar.f;
+        this.h = w1fVar.g;
+        this.i = w1fVar.h;
+        this.j = w1fVar.i;
+        this.k = w1fVar.j;
     }
 }

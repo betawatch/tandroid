@@ -1,71 +1,233 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class xvb implements View.OnClickListener {
-    public final /* synthetic */ h77 a;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ l99 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ gv5 e;
-    public final /* synthetic */ gv5 f;
-    public final /* synthetic */ bwb h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class xvb {
+    public static final tvb a = new tvb();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public xvb(bwb bwbVar, h77 h77Var, cv1 cv1Var, l99 l99Var, LinearLayout linearLayout, gv5 gv5Var, gv5 gv5Var2) {
-        this.h = bwbVar;
-        this.a = h77Var;
-        this.b = cv1Var;
-        this.c = l99Var;
-        this.d = linearLayout;
-        this.e = gv5Var;
-        this.f = gv5Var2;
+    static {
+        String str = egc.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        h77 h77Var = this.a;
-        ArrayList arrayList = h77Var.b;
-        ArrayList arrayList2 = h77Var.c;
-        if (arrayList2.isEmpty()) {
-            return;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == sn6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        int size = arrayList2.size();
-        bwb bwbVar = this.h;
-        cv1 cv1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
+        return o() - 1;
+    }
+
+    public final int d(int i, uvb uvbVar, wvb wvbVar, int i2, boolean z) {
+        int i3 = f(i, uvbVar, false).c;
+        if (m(i3, wvbVar, 0L).n != i) {
+            return i + 1;
+        }
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
+        }
+        return m(e, wvbVar, 0L).m;
+    }
+
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
             }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+            if (i2 != 2) {
+                llb.c();
+                return 0;
             }
-            cv1Var.presentFragment(new ProfileActivity(bundle, null));
-            bwbVar.b(false);
-            return;
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
-        if (kha.Y0 > 0 && cv1Var.m1.getKeyboardHeight() < gl.M(20.0f)) {
-            w21 t = new e31(p11.a(bwbVar.getContext()), bwbVar.a).t(gl.T2(sc6.M0(2131748234, null)), null);
-            cv1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            kha.P(kha.Y0 - 1);
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof xvb) {
+                xvb xvbVar = (xvb) obj;
+                if (xvbVar.o() == o() && xvbVar.h() == h()) {
+                    wvb wvbVar = new wvb();
+                    uvb uvbVar = new uvb();
+                    wvb wvbVar2 = new wvb();
+                    uvb uvbVar2 = new uvb();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == xvbVar.a(true) && (c2 = c(true)) == xvbVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == xvbVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, uvbVar, true).equals(xvbVar.f(i2, uvbVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, wvbVar, 0L).equals(xvbVar.m(i, wvbVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            return false;
         }
-        l99 l99Var = this.c;
-        l99Var.requestLayout();
-        this.d.requestLayout();
-        l99Var.getAdapter().f();
-        this.e.N(this.f);
+        return true;
+    }
+
+    public uvb f(int i, uvb uvbVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = sn6.h;
+        } else {
+            num = null;
+            obj = null;
+        }
+        ea eaVar = ea.c;
+        uvbVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return uvbVar;
+    }
+
+    public uvb g(Object obj, uvb uvbVar) {
+        return f(b(obj), uvbVar, true);
+    }
+
+    public int h() {
+        return 1;
+    }
+
+    public final int hashCode() {
+        int i;
+        wvb wvbVar = new wvb();
+        uvb uvbVar = new uvb();
+        int o = o() + lq7.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, wvbVar, 0L).hashCode();
+            i2++;
+        }
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, uvbVar, true).hashCode();
+        }
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
+    }
+
+    public final Pair i(wvb wvbVar, uvb uvbVar, int i, long j) {
+        Pair j2 = j(wvbVar, uvbVar, i, j, 0L);
+        j2.getClass();
+        return j2;
+    }
+
+    public final Pair j(wvb wvbVar, uvb uvbVar, int i, long j, long j2) {
+        u0f.j(i, o());
+        m(i, wvbVar, j2);
+        if (j == -9223372036854775807L) {
+            j = wvbVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
+        }
+        int i2 = wvbVar.m;
+        f(i2, uvbVar, false);
+        while (i2 < wvbVar.n && uvbVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, uvbVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, uvbVar, true);
+        long j3 = j - uvbVar.e;
+        long j4 = uvbVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = uvbVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                llb.c();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return sn6.h;
+    }
+
+    public wvb m(int i, wvb wvbVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, wvb wvbVar) {
+        m(i, wvbVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

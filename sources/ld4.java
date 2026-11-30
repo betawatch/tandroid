@@ -1,35 +1,45 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ld4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ td4 b;
-    public final /* synthetic */ TLRPC.TL_messages_sendMultiMedia c;
-    public final /* synthetic */ Object[] d;
+public final class ld4 {
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    public /* synthetic */ ld4(td4 td4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = td4Var;
-        this.c = tL_messages_sendMultiMedia;
-        this.d = objArr;
+    public ld4(String str) {
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        td4 td4Var = this.b;
-        switch (b) {
-            case 0:
-                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-            default:
-                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf == -1) {
+            wd6.h(uri, "Unable to find path from root: ");
+            return null;
+        }
+        String decode = Uri.decode(encodedPath.substring(1, indexOf));
+        String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+        File file = (File) this.b.get(decode);
+        if (file == null) {
+            wd6.h(uri, "Unable to find configured root for ");
+            return null;
+        }
+        File file2 = new File(file, decode2);
+        try {
+            File canonicalFile = file2.getCanonicalFile();
+            if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                return canonicalFile;
+            }
+            throw new SecurityException("Resolved path jumped beyond configured root");
+        } catch (IOException unused) {
+            wd6.h(file2, "Failed to resolve canonical path for ");
+            return null;
         }
     }
 }

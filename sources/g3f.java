@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class g3f implements us7 {
-    public static final g3f a = new g3f();
+public abstract class g3f {
+    public final /* synthetic */ byte a = 1;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
+        }
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = hc9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
         }
-        throw null;
     }
 }

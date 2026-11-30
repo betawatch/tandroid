@@ -1,16 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class sld {
-    public static final j94 a;
-    public static final j94[] b;
+public final class sld extends vld {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ vld r;
 
-    static {
-        j94 j94Var = new j94("sms_code_autofill", 2L);
-        j94 j94Var2 = new j94("sms_code_browser", 2L);
-        j94 j94Var3 = new j94("sms_retrieve", 1L);
-        a = j94Var3;
-        b = new j94[]{j94Var, j94Var2, j94Var3, new j94("user_consent", 3L)};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sld(vld vldVar, int i, int i2) {
+        super((byte) 1);
+        this.r = vldVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        udf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // fid
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // fid
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // fid
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // vld, java.util.List
+    /* renamed from: l */
+    public final vld subList(int i, int i2) {
+        udf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

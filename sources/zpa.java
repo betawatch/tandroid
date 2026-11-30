@@ -1,46 +1,103 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zpa {
-    public final long a;
-    public final long b;
-    public final int c;
+public final class zpa extends xvb {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final obf o;
+    public final lv6 p;
+    public final fv6 q;
 
-    public zpa(long j, int i, long j2) {
-        yye.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    static {
+        yu6 yu6Var = new yu6();
+        yu6Var.a = "SinglePeriodTimeline";
+        yu6Var.b = Uri.EMPTY;
+        yu6Var.a();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zpa.class == obj.getClass()) {
-            zpa zpaVar = (zpa) obj;
-            if (this.a == zpaVar.a && this.b == zpaVar.b && this.c == zpaVar.c) {
-                return true;
+    public zpa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, obf obfVar, lv6 lv6Var, fv6 fv6Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = obfVar;
+        lv6Var.getClass();
+        this.p = lv6Var;
+        this.q = fv6Var;
+    }
+
+    @Override // xvb
+    public final int b(Object obj) {
+        return r != obj ? -1 : 0;
+    }
+
+    @Override // xvb
+    public final uvb f(int i, uvb uvbVar, boolean z) {
+        u0f.j(i, 1);
+        Object obj = z ? r : null;
+        long j = -this.j;
+        ea eaVar = ea.c;
+        uvbVar.h(null, obj, 0, this.h, j, false);
+        return uvbVar;
+    }
+
+    @Override // xvb
+    public final int h() {
+        return 1;
+    }
+
+    @Override // xvb
+    public final Object l(int i) {
+        u0f.j(i, 1);
+        return r;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r1 > r3) goto L12;
+     */
+    @Override // xvb
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final wvb m(int i, wvb wvbVar, long j) {
+        long j2;
+        u0f.j(i, 1);
+        long j3 = this.k;
+        boolean z = this.m;
+        if (z && !this.n && j != 0) {
+            long j4 = this.i;
+            if (j4 != -9223372036854775807L) {
+                j3 += j;
             }
+            j2 = -9223372036854775807L;
+            wvbVar.b(wvb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
+            return wvbVar;
         }
-        return false;
+        j2 = j3;
+        wvbVar.b(wvb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
+        return wvbVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = xec.a;
-        Locale locale = Locale.US;
-        StringBuilder o = km8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    @Override // xvb
+    public final int o() {
+        return 1;
     }
 }

@@ -8,29 +8,29 @@ import android.view.Surface;
 import androidx.media3.decoder.VideoDecoderOutputBuffer;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
-    public static final int y0 = ((xec.g(720, 64) * xec.g(1280, 64)) * 6144) / 2;
+public final class ExperimentalFfmpegVideoRenderer extends vg0 implements y93 {
+    public static final int y0 = ((egc.g(720, 64) * egc.g(1280, 64)) * 6144) / 2;
     public final long K;
     public final int L;
-    public final z9b M;
+    public final gbb M;
     public final iq N;
     public final ArrayDeque O;
-    public final ba3 P;
-    public ip4 Q;
-    public ip4 R;
-    public ha3 S;
-    public w93 T;
-    public ba3 U;
+    public final ea3 P;
+    public np4 Q;
+    public np4 R;
+    public ka3 S;
+    public z93 T;
+    public ea3 U;
     public long V;
     public VideoDecoderOutputBuffer W;
     public int X;
     public Object Y;
     public Surface Z;
-    public jhc a0;
-    public tr3 b0;
-    public tr3 c0;
+    public ric a0;
+    public wr3 b0;
+    public wr3 c0;
     public byte d0;
     public boolean e0;
     public int f0;
@@ -39,14 +39,14 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
     public boolean i0;
     public boolean j0;
     public boolean k0;
-    public xic l0;
+    public fkc l0;
     public long m0;
     public int n0;
     public int o0;
     public int p0;
     public long q0;
-    public y93 r0;
-    public f74 s0;
+    public ba3 r0;
+    public h74 s0;
     public h40 t0;
     public final byte u0;
     public final byte v0;
@@ -54,7 +54,7 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
     public ExperimentalFfmpegVideoDecoder x0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ExperimentalFfmpegVideoRenderer(long j, Handler handler, mic micVar, int i) {
+    public ExperimentalFfmpegVideoRenderer(long j, Handler handler, ujc ujcVar, int i) {
         super(2);
         int availableProcessors = Runtime.getRuntime().availableProcessors();
         this.K = j;
@@ -62,13 +62,13 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         this.h0 = -9223372036854775807L;
         this.N = new iq();
         this.O = new ArrayDeque();
-        this.P = new ba3(0, 0);
-        this.M = new z9b(handler, micVar);
+        this.P = new ea3(0, 0);
+        this.M = new gbb(handler, ujcVar);
         this.d0 = (byte) 0;
         this.V = -9223372036854775807L;
         this.X = -1;
         this.f0 = 0;
-        this.r0 = new y93();
+        this.r0 = new ba3();
         this.w0 = availableProcessors;
         this.u0 = (byte) 4;
         this.v0 = (byte) 4;
@@ -80,20 +80,20 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
             return;
         }
         if (this.Q == null) {
-            vn4 vn4Var = this.c;
-            vn4Var.t();
+            ao4 ao4Var = this.c;
+            ao4Var.s();
             this.P.clear();
-            int A = A(vn4Var, this.P, 2);
+            int A = A(ao4Var, this.P, 2);
             if (A != -5) {
                 if (A == -4) {
-                    yye.p(this.P.isEndOfStream());
+                    u0f.p(this.P.isEndOfStream());
                     this.j0 = true;
                     this.k0 = true;
                     return;
                 }
                 return;
             }
-            P(vn4Var);
+            P(ao4Var);
         }
         O();
         if (this.T != null) {
@@ -106,12 +106,12 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                 Trace.endSection();
                 synchronized (this.r0) {
                 }
-            } catch (z93 e) {
-                bid.d("DecoderVideoRenderer", "Video codec error", e);
-                z9b z9bVar = this.M;
-                Handler handler = (Handler) z9bVar.b;
+            } catch (ca3 e) {
+                xjd.d("DecoderVideoRenderer", "Video codec error", e);
+                gbb gbbVar = this.M;
+                Handler handler = (Handler) gbbVar.b;
                 if (handler != null) {
-                    handler.post(new n9c(z9bVar, e, (byte) 23));
+                    handler.post(new sac(gbbVar, e, (byte) 24));
                 }
                 throw e(e, this.Q, false, 4003);
             }
@@ -119,20 +119,20 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
     }
 
     @Override // vg0
-    public final int G(ip4 ip4Var) {
-        String str = ip4Var.t;
+    public final int G(np4 np4Var) {
+        String str = np4Var.t;
         String str2 = FfmpegLibrary.a;
-        return !lh7.m(str) ? uv6.a(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? uv6.a(1, 0, 0, 0) : ip4Var.X != 0 ? uv6.a(2, 0, 0, 0) : ep7.V1;
+        return !oi7.m(str) ? uv6.a(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? uv6.a(1, 0, 0, 0) : np4Var.X != 0 ? uv6.a(2, 0, 0, 0) : lq7.V1;
     }
 
-    public final w93 K(ip4 ip4Var) {
+    public final z93 K(np4 np4Var) {
         Trace.beginSection("createFfmpegVideoDecoder");
-        int i = ip4Var.u;
+        int i = np4Var.u;
         if (i == -1) {
             i = y0;
         }
         int i2 = i;
-        ExperimentalFfmpegVideoDecoder experimentalFfmpegVideoDecoder = new ExperimentalFfmpegVideoDecoder(this.u0, this.v0, i2, Math.max(this.w0, 1), ip4Var);
+        ExperimentalFfmpegVideoDecoder experimentalFfmpegVideoDecoder = new ExperimentalFfmpegVideoDecoder(this.u0, this.v0, i2, Math.max(this.w0, 1), np4Var);
         this.x0 = experimentalFfmpegVideoDecoder;
         Trace.endSection();
         return experimentalFfmpegVideoDecoder;
@@ -148,17 +148,17 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         int F;
         VideoDecoderOutputBuffer videoDecoderOutputBuffer = this.W;
         if (videoDecoderOutputBuffer == null) {
-            w93 w93Var = this.T;
-            w93Var.getClass();
-            videoDecoderOutputBuffer = (VideoDecoderOutputBuffer) ((koa) w93Var).c();
+            z93 z93Var = this.T;
+            z93Var.getClass();
+            videoDecoderOutputBuffer = (VideoDecoderOutputBuffer) ((rpa) z93Var).c();
             this.W = videoDecoderOutputBuffer;
             if (videoDecoderOutputBuffer == null) {
                 return false;
             }
-            y93 y93Var = this.r0;
-            int i2 = y93Var.f;
+            ba3 ba3Var = this.r0;
+            int i2 = ba3Var.f;
             int i3 = videoDecoderOutputBuffer.skippedOutputBufferCount;
-            y93Var.f = i2 + i3;
+            ba3Var.f = i2 + i3;
             this.p0 -= i3;
         }
         if (videoDecoderOutputBuffer.isEndOfStream()) {
@@ -184,10 +184,10 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         long j5 = j4 - j;
         if (this.X != -1) {
             this.S.getClass();
-            ha3 ha3Var = this.S;
-            long j6 = j4 - ha3Var.b;
-            if ((ha3Var.d & 1) != 0) {
-                long j7 = ha3Var.c;
+            ka3 ka3Var = this.S;
+            long j6 = j4 - ka3Var.b;
+            if ((ka3Var.d & 1) != 0) {
+                long j7 = ka3Var.c;
                 if (j7 != -9223372036854775807L && j6 >= j7) {
                     this.r0.f++;
                     videoDecoderOutputBuffer3.release();
@@ -197,11 +197,11 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                 }
             }
             iq iqVar = this.N;
-            ip4 ip4Var = (ip4) iqVar.j(j4);
-            if (ip4Var != null) {
-                this.R = ip4Var;
+            np4 np4Var = (np4) iqVar.j(j4);
+            if (np4Var != null) {
+                this.R = np4Var;
             } else if (this.R == null) {
-                this.R = (ip4) iqVar.i();
+                this.R = (np4) iqVar.i();
             }
             int i4 = this.n == 2 ? 1 : 0;
             int i5 = this.f0;
@@ -211,12 +211,12 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                     j2 = j3;
                 } else {
                     if (i5 != 3) {
-                        wtb.g();
+                        llb.c();
                         return false;
                     }
                     i = 1;
                     j2 = j3;
-                    long T = xec.T(SystemClock.elapsedRealtime()) - this.q0;
+                    long T = egc.T(SystemClock.elapsedRealtime()) - this.q0;
                     if (i4 == 0 || j5 >= -30000 || T <= 100000) {
                         i4 = 0;
                     }
@@ -227,9 +227,9 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                 j2 = j3;
             }
             if (i4 != 0) {
-                ip4 ip4Var2 = this.R;
-                ip4Var2.getClass();
-                R(videoDecoderOutputBuffer3, j6, ip4Var2);
+                np4 np4Var2 = this.R;
+                np4Var2.getClass();
+                R(videoDecoderOutputBuffer3, j6, np4Var2);
                 z = i;
             } else {
                 if (this.n != 2 || j == this.g0) {
@@ -241,9 +241,9 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                     } else {
                         z2 = false;
                         if (j5 < 30000) {
-                            ip4 ip4Var3 = this.R;
-                            ip4Var3.getClass();
-                            R(videoDecoderOutputBuffer3, j6, ip4Var3);
+                            np4 np4Var3 = this.R;
+                            np4Var3.getClass();
+                            R(videoDecoderOutputBuffer3, j6, np4Var3);
                         }
                     }
                     z3 = true;
@@ -275,12 +275,12 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
             this.p0 -= i;
             while (true) {
                 ArrayDeque arrayDeque = this.O;
-                if (arrayDeque.isEmpty() || j2 < ((ha3) arrayDeque.peek()).a) {
+                if (arrayDeque.isEmpty() || j2 < ((ka3) arrayDeque.peek()).a) {
                     break;
                 }
-                ha3 ha3Var2 = (ha3) arrayDeque.poll();
-                ha3Var2.getClass();
-                this.S = ha3Var2;
+                ka3 ka3Var2 = (ka3) arrayDeque.poll();
+                ka3Var2.getClass();
+                this.S = ka3Var2;
             }
             this.W = null;
         }
@@ -296,64 +296,64 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
     */
     public final boolean M() {
         ArrayDeque arrayDeque = this.O;
-        ha3 ha3Var = !arrayDeque.isEmpty() ? (ha3) arrayDeque.getLast() : this.S;
-        ha3Var.getClass();
-        jv9 jv9Var = this.r;
-        jv9Var.getClass();
-        ha3Var.d = jv9Var.a();
-        w93 w93Var = this.T;
-        if (w93Var != null && this.d0 != 2 && !this.j0) {
-            ba3 ba3Var = this.U;
-            if (ba3Var == null) {
-                ba3Var = (ba3) ((koa) w93Var).d();
-                this.U = ba3Var;
+        ka3 ka3Var = !arrayDeque.isEmpty() ? (ka3) arrayDeque.getLast() : this.S;
+        ka3Var.getClass();
+        rw9 rw9Var = this.r;
+        rw9Var.getClass();
+        ka3Var.d = rw9Var.a();
+        z93 z93Var = this.T;
+        if (z93Var != null && this.d0 != 2 && !this.j0) {
+            ea3 ea3Var = this.U;
+            if (ea3Var == null) {
+                ea3Var = (ea3) ((rpa) z93Var).d();
+                this.U = ea3Var;
             }
             if (this.d0 == 1) {
-                ba3Var.setFlags(4);
-                w93 w93Var2 = this.T;
-                w93Var2.getClass();
-                ((koa) w93Var2).e(ba3Var);
+                ea3Var.setFlags(4);
+                z93 z93Var2 = this.T;
+                z93Var2.getClass();
+                ((rpa) z93Var2).e(ea3Var);
                 this.U = null;
                 this.d0 = (byte) 2;
                 return false;
             }
-            vn4 vn4Var = this.c;
-            vn4Var.t();
-            int A = A(vn4Var, ba3Var, 0);
+            ao4 ao4Var = this.c;
+            ao4Var.s();
+            int A = A(ao4Var, ea3Var, 0);
             if (A == -5) {
-                P(vn4Var);
+                P(ao4Var);
                 return true;
             }
             if (A == -4) {
-                if (ba3Var.isEndOfStream()) {
+                if (ea3Var.isEndOfStream()) {
                     this.j0 = true;
-                    w93 w93Var3 = this.T;
-                    w93Var3.getClass();
-                    ((koa) w93Var3).e(ba3Var);
+                    z93 z93Var3 = this.T;
+                    z93Var3.getClass();
+                    ((rpa) z93Var3).e(ea3Var);
                     this.U = null;
                     return false;
                 }
                 if (this.i0) {
-                    long j = ba3Var.e;
-                    ip4 ip4Var = this.Q;
-                    ip4Var.getClass();
-                    this.N.a(j, ip4Var);
+                    long j = ea3Var.e;
+                    np4 np4Var = this.Q;
+                    np4Var.getClass();
+                    this.N.a(j, np4Var);
                     this.i0 = false;
                 }
-                ba3Var.d();
-                ba3Var.a = this.Q;
-                w93 w93Var4 = this.T;
-                w93Var4.getClass();
-                ((koa) w93Var4).e(ba3Var);
+                ea3Var.d();
+                ea3Var.a = this.Q;
+                z93 z93Var4 = this.T;
+                z93Var4.getClass();
+                ((rpa) z93Var4).e(ea3Var);
                 this.p0++;
                 this.e0 = true;
                 this.r0.c++;
-                this.V = Math.max(this.V, ba3Var.e);
+                this.V = Math.max(this.V, ea3Var.e);
                 this.U = null;
                 return true;
             }
             if (A != -3) {
-                wtb.g();
+                llb.c();
                 return false;
             }
         }
@@ -373,21 +373,21 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
             videoDecoderOutputBuffer.release();
             this.W = null;
         }
-        w93 w93Var = this.T;
-        w93Var.getClass();
-        koa koaVar = (koa) w93Var;
-        koaVar.flush();
-        koaVar.a(this.x);
+        z93 z93Var = this.T;
+        z93Var.getClass();
+        rpa rpaVar = (rpa) z93Var;
+        rpaVar.flush();
+        rpaVar.a(this.x);
         this.e0 = false;
     }
 
     public final void O() {
-        z9b z9bVar = this.M;
+        gbb gbbVar = this.M;
         if (this.T == null) {
-            tr3 tr3Var = this.c0;
-            ks2.C(this.b0, tr3Var);
-            this.b0 = tr3Var;
-            if (tr3Var != null && tr3Var.h() == null && this.b0.g() == null) {
+            wr3 wr3Var = this.c0;
+            ls2.C(this.b0, wr3Var);
+            this.b0 = wr3Var;
+            if (wr3Var != null && wr3Var.h() == null && this.b0.g() == null) {
                 return;
             }
             try {
@@ -397,70 +397,70 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                     myLooper.getClass();
                     this.t0 = new h40(new Handler(myLooper), (byte) 0);
                 }
-                ip4 ip4Var = this.Q;
-                ip4Var.getClass();
-                w93 K = K(ip4Var);
+                np4 np4Var = this.Q;
+                np4Var.getClass();
+                z93 K = K(np4Var);
                 this.T = K;
-                ((koa) K).a(this.x);
-                ((koa) this.T).p(this, this.t0);
+                ((rpa) K).a(this.x);
+                ((rpa) this.T).p(this, this.t0);
                 S(this.X);
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                w93 w93Var = this.T;
-                w93Var.getClass();
-                String name = w93Var.getName();
+                z93 z93Var = this.T;
+                z93Var.getClass();
+                String name = z93Var.getName();
                 long j = elapsedRealtime2 - elapsedRealtime;
-                Handler handler = (Handler) z9bVar.b;
+                Handler handler = (Handler) gbbVar.b;
                 if (handler != null) {
-                    handler.post(new n30((Object) z9bVar, (Object) name, elapsedRealtime2, j, (byte) 17));
+                    handler.post(new n30((Object) gbbVar, (Object) name, elapsedRealtime2, j, (byte) 17));
                 }
                 this.r0.a++;
-            } catch (OutOfMemoryError e) {
-                throw e(e, this.Q, false, 4001);
-            } catch (z93 e2) {
-                bid.d("DecoderVideoRenderer", "Video codec error", e2);
-                Handler handler2 = (Handler) z9bVar.b;
+            } catch (ca3 e) {
+                xjd.d("DecoderVideoRenderer", "Video codec error", e);
+                Handler handler2 = (Handler) gbbVar.b;
                 if (handler2 != null) {
-                    handler2.post(new n9c(z9bVar, e2, (byte) 23));
+                    handler2.post(new sac(gbbVar, e, (byte) 24));
                 }
+                throw e(e, this.Q, false, 4001);
+            } catch (OutOfMemoryError e2) {
                 throw e(e2, this.Q, false, 4001);
             }
         }
     }
 
-    public final void P(vn4 vn4Var) {
-        fa3 fa3Var;
-        z9b z9bVar = this.M;
-        Handler handler = (Handler) z9bVar.b;
+    public final void P(ao4 ao4Var) {
+        ia3 ia3Var;
+        gbb gbbVar = this.M;
+        Handler handler = (Handler) gbbVar.b;
         this.i0 = true;
-        ip4 ip4Var = (ip4) vn4Var.c;
-        ip4Var.getClass();
-        tr3 tr3Var = (tr3) vn4Var.b;
-        ks2.C(this.c0, tr3Var);
-        this.c0 = tr3Var;
-        ip4 ip4Var2 = this.Q;
-        this.Q = ip4Var;
-        w93 w93Var = this.T;
+        np4 np4Var = (np4) ao4Var.c;
+        np4Var.getClass();
+        wr3 wr3Var = (wr3) ao4Var.b;
+        ls2.C(this.c0, wr3Var);
+        this.c0 = wr3Var;
+        np4 np4Var2 = this.Q;
+        this.Q = np4Var;
+        z93 z93Var = this.T;
         byte b = 15;
-        if (w93Var == null) {
+        if (z93Var == null) {
             O();
-            ip4 ip4Var3 = this.Q;
-            ip4Var3.getClass();
+            np4 np4Var3 = this.Q;
+            np4Var3.getClass();
             if (handler != null) {
-                handler.post(new nvb(z9bVar, ip4Var3, (Object) null, b));
+                handler.post(new twb(gbbVar, np4Var3, (Object) null, b));
                 return;
             }
             return;
         }
-        if (tr3Var != this.b0) {
-            String name = w93Var.getName();
-            ip4Var2.getClass();
-            fa3Var = new fa3(name, ip4Var2, ip4Var, 0, 128);
+        if (wr3Var != this.b0) {
+            String name = z93Var.getName();
+            np4Var2.getClass();
+            ia3Var = new ia3(name, np4Var2, np4Var, 0, 128);
         } else {
-            String name2 = w93Var.getName();
-            ip4Var2.getClass();
-            fa3Var = new fa3(name2, ip4Var2, ip4Var, 0, 8);
+            String name2 = z93Var.getName();
+            np4Var2.getClass();
+            ia3Var = new ia3(name2, np4Var2, np4Var, 0, 8);
         }
-        if (fa3Var.d == 0) {
+        if (ia3Var.d == 0) {
             if (this.e0) {
                 this.d0 = (byte) 1;
             } else {
@@ -468,10 +468,10 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                 O();
             }
         }
-        ip4 ip4Var4 = this.Q;
-        ip4Var4.getClass();
+        np4 np4Var4 = this.Q;
+        np4Var4.getClass();
         if (handler != null) {
-            handler.post(new nvb(z9bVar, ip4Var4, fa3Var, b));
+            handler.post(new twb(gbbVar, np4Var4, ia3Var, b));
         }
     }
 
@@ -481,41 +481,41 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         this.d0 = (byte) 0;
         this.e0 = false;
         this.p0 = 0;
-        w93 w93Var = this.T;
-        if (w93Var != null) {
+        z93 z93Var = this.T;
+        if (z93Var != null) {
             this.r0.b++;
-            w93Var.release();
+            z93Var.release();
             String name = this.T.getName();
-            z9b z9bVar = this.M;
-            Handler handler = (Handler) z9bVar.b;
+            gbb gbbVar = this.M;
+            Handler handler = (Handler) gbbVar.b;
             if (handler != null) {
-                handler.post(new n9c(z9bVar, name, (byte) 24));
+                handler.post(new sac(gbbVar, name, (byte) 25));
             }
             this.T = null;
         }
-        ks2.C(this.b0, null);
+        ls2.C(this.b0, null);
         this.b0 = null;
     }
 
-    public final void R(VideoDecoderOutputBuffer videoDecoderOutputBuffer, long j, ip4 ip4Var) {
-        jhc jhcVar = this.a0;
-        if (jhcVar != null) {
+    public final void R(VideoDecoderOutputBuffer videoDecoderOutputBuffer, long j, np4 np4Var) {
+        ric ricVar = this.a0;
+        if (ricVar != null) {
             this.h.getClass();
-            jhcVar.b(j, System.nanoTime(), ip4Var, null);
+            ricVar.b(j, System.nanoTime(), np4Var, null);
         }
-        this.q0 = xec.T(SystemClock.elapsedRealtime());
+        this.q0 = egc.T(SystemClock.elapsedRealtime());
         if (videoDecoderOutputBuffer.mode != 1 || this.Z == null) {
             T(0, 1);
             return;
         }
         int i = videoDecoderOutputBuffer.width;
         int i2 = videoDecoderOutputBuffer.height;
-        xic xicVar = this.l0;
-        z9b z9bVar = this.M;
-        if (xicVar == null || xicVar.a != i || xicVar.b != i2) {
-            xic xicVar2 = new xic(i, i2);
-            this.l0 = xicVar2;
-            z9bVar.t(xicVar2);
+        fkc fkcVar = this.l0;
+        gbb gbbVar = this.M;
+        if (fkcVar == null || fkcVar.a != i || fkcVar.b != i2) {
+            fkc fkcVar2 = new fkc(i, i2);
+            this.l0 = fkcVar2;
+            gbbVar.t(fkcVar2);
         }
         Surface surface = this.Z;
         surface.getClass();
@@ -532,7 +532,7 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
                 this.f0 = 3;
                 Object obj = this.Y;
                 if (obj != null) {
-                    z9bVar.s(obj);
+                    gbbVar.s(obj);
                 }
             }
         } finally {
@@ -549,14 +549,14 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
 
     public final void T(int i, int i2) {
         int i3;
-        y93 y93Var = this.r0;
-        y93Var.h += i;
+        ba3 ba3Var = this.r0;
+        ba3Var.h += i;
         int i4 = i + i2;
-        y93Var.g += i4;
+        ba3Var.g += i4;
         this.n0 += i4;
         int i5 = this.o0 + i4;
         this.o0 = i5;
-        y93Var.i = Math.max(i5, y93Var.i);
+        ba3Var.i = Math.max(i5, ba3Var.i);
         int i6 = this.L;
         if (i6 <= 0 || (i3 = this.n0) < i6 || i3 <= 0) {
             return;
@@ -564,42 +564,42 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j = elapsedRealtime - this.m0;
         int i7 = this.n0;
-        z9b z9bVar = this.M;
-        Handler handler = (Handler) z9bVar.b;
+        gbb gbbVar = this.M;
+        Handler handler = (Handler) gbbVar.b;
         if (handler != null) {
-            handler.post(new kic(z9bVar, i7, j));
+            handler.post(new sjc(gbbVar, i7, j));
         }
         this.n0 = 0;
         this.m0 = elapsedRealtime;
     }
 
-    @Override // v93
+    @Override // y93
     public final void a() {
-        f74 f74Var = this.s0;
-        if (f74Var != null) {
-            f74Var.a();
+        h74 h74Var = this.s0;
+        if (h74Var != null) {
+            h74Var.a();
         }
     }
 
-    @Override // v93
+    @Override // y93
     public final void b() {
-        f74 f74Var = this.s0;
-        if (f74Var != null) {
-            f74Var.a();
+        h74 h74Var = this.s0;
+        if (h74Var != null) {
+            h74Var.a();
         }
     }
 
-    @Override // vg0, ni8
+    @Override // vg0, vj8
     public final void d(int i, Object obj) {
         int i2;
         Object obj2;
         if (i != 1) {
             if (i == 7) {
-                this.a0 = (jhc) obj;
+                this.a0 = (ric) obj;
                 return;
             } else {
                 if (i == 11) {
-                    this.s0 = (f74) obj;
+                    this.s0 = (h74) obj;
                     return;
                 }
                 return;
@@ -616,17 +616,17 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
             obj = null;
         }
         Object obj3 = this.Y;
-        z9b z9bVar = this.M;
+        gbb gbbVar = this.M;
         if (obj3 == obj) {
             if (obj != null) {
-                xic xicVar = this.l0;
-                if (xicVar != null) {
-                    z9bVar.t(xicVar);
+                fkc fkcVar = this.l0;
+                if (fkcVar != null) {
+                    gbbVar.t(fkcVar);
                 }
                 if (this.f0 != 3 || (obj2 = this.Y) == null) {
                     return;
                 }
-                z9bVar.s(obj2);
+                gbbVar.s(obj2);
                 return;
             }
             return;
@@ -640,9 +640,9 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         if (this.T != null) {
             S(i2);
         }
-        xic xicVar2 = this.l0;
-        if (xicVar2 != null) {
-            z9bVar.t(xicVar2);
+        fkc fkcVar2 = this.l0;
+        if (fkcVar2 != null) {
+            gbbVar.t(fkcVar2);
         }
         this.f0 = Math.min(this.f0, 1);
         if (this.n == 2) {
@@ -686,7 +686,7 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
 
     @Override // vg0
     public final void q() {
-        z9b z9bVar = this.M;
+        gbb gbbVar = this.M;
         this.Q = null;
         this.S = null;
         this.O.clear();
@@ -694,22 +694,22 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         this.l0 = null;
         this.f0 = Math.min(this.f0, 0);
         try {
-            ks2.C(this.c0, null);
+            ls2.C(this.c0, null);
             this.c0 = null;
             Q();
         } finally {
-            z9bVar.l(this.r0);
+            gbbVar.k(this.r0);
         }
     }
 
     @Override // vg0
     public final void r(boolean z, boolean z2) {
-        y93 y93Var = new y93();
-        this.r0 = y93Var;
-        z9b z9bVar = this.M;
-        Handler handler = (Handler) z9bVar.b;
+        ba3 ba3Var = new ba3();
+        this.r0 = ba3Var;
+        gbb gbbVar = this.M;
+        Handler handler = (Handler) gbbVar.b;
         if (handler != null) {
-            handler.post(new lic(z9bVar, y93Var, (byte) 0));
+            handler.post(new tjc(gbbVar, ba3Var, (byte) 0));
         }
         this.f0 = z2 ? 1 : 0;
     }
@@ -720,7 +720,7 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
         this.k0 = false;
         ArrayDeque arrayDeque = this.O;
         if (!arrayDeque.isEmpty()) {
-            this.S = (ha3) arrayDeque.getLast();
+            this.S = (ka3) arrayDeque.getLast();
         }
         arrayDeque.clear();
         this.V = -9223372036854775807L;
@@ -747,7 +747,7 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
     public final void w() {
         this.n0 = 0;
         this.m0 = SystemClock.elapsedRealtime();
-        this.q0 = xec.T(SystemClock.elapsedRealtime());
+        this.q0 = egc.T(SystemClock.elapsedRealtime());
     }
 
     @Override // vg0
@@ -757,10 +757,10 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             long j = elapsedRealtime - this.m0;
             int i = this.n0;
-            z9b z9bVar = this.M;
-            Handler handler = (Handler) z9bVar.b;
+            gbb gbbVar = this.M;
+            Handler handler = (Handler) gbbVar.b;
             if (handler != null) {
-                handler.post(new kic(z9bVar, i, j));
+                handler.post(new sjc(gbbVar, i, j));
             }
             this.n0 = 0;
             this.m0 = elapsedRealtime;
@@ -768,26 +768,26 @@ public final class ExperimentalFfmpegVideoRenderer extends vg0 implements v93 {
     }
 
     @Override // vg0
-    public final void y(ip4[] ip4VarArr, long j, long j2, z07 z07Var) {
-        jv9 jv9Var = this.r;
-        jv9Var.getClass();
-        int a = jv9Var.a();
+    public final void y(np4[] np4VarArr, long j, long j2, a27 a27Var) {
+        rw9 rw9Var = this.r;
+        rw9Var.getClass();
+        int a = rw9Var.a();
         if (this.S != null) {
             ArrayDeque arrayDeque = this.O;
             if (!arrayDeque.isEmpty() || this.p0 != 0) {
-                arrayDeque.add(new ha3(a, this.V, j2, this.I));
+                arrayDeque.add(new ka3(a, this.V, j2, this.I));
                 return;
             }
         }
-        this.S = new ha3(a, -9223372036854775807L, j2, this.I);
+        this.S = new ka3(a, -9223372036854775807L, j2, this.I);
     }
 
     @Override // vg0
     public final void z() {
         ArrayDeque arrayDeque = this.O;
-        ha3 ha3Var = !arrayDeque.isEmpty() ? (ha3) arrayDeque.getLast() : this.S;
-        if (ha3Var != null) {
-            ha3Var.c = this.I;
+        ka3 ka3Var = !arrayDeque.isEmpty() ? (ka3) arrayDeque.getLast() : this.S;
+        if (ka3Var != null) {
+            ka3Var.c = this.I;
         }
     }
 }

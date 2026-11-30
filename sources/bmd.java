@@ -1,142 +1,71 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class bmd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class bmd extends c4 {
+    public static final Parcelable.Creator<bmd> CREATOR = new rid((byte) 24);
+    public final und a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public bmd(und undVar, int i, int i2, int i3) {
+        this.a = undVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract smd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
-            }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
+    public final void b(qg1 qg1Var) {
+        und undVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            qg1Var.a(undVar);
+            return;
         }
-        h(objArr);
-        return objArr;
+        if (i == 2) {
+            qg1Var.b(undVar);
+            return;
+        }
+        if (i == 3) {
+            qg1Var.c(undVar);
+        } else {
+            if (i == 4) {
+                qg1Var.d(undVar);
+                return;
+            }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+        }
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder m = irb.m("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        m.append(num2);
+        m.append(", appErrorCode=");
+        m.append(this.d);
+        m.append("]");
+        return m.toString();
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 2, this.a, i);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        u2f.s(parcel, r);
     }
 }

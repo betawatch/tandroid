@@ -3,19 +3,19 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w12 implements efc, ffc {
+public final /* synthetic */ class w12 implements lgc, mgc {
     public final /* synthetic */ c22 a;
 
-    @Override // ffc
-    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
-        this.a.P(tacVar, view);
+    @Override // mgc
+    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
+        this.a.P(accVar, view);
         return Boolean.TRUE;
     }
 
-    @Override // efc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.P((tac) obj, (View) obj2);
+    @Override // lgc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.P((acc) obj, (View) obj2);
     }
 }

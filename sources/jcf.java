@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum jcf implements hpd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class jcf {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    jcf(int i) {
-        this.a = i;
-    }
-
-    @Override // hpd
-    public final int zza() {
-        return this.a;
+    public /* synthetic */ jcf(oye oyeVar) {
+        this.a = oyeVar.a;
+        this.b = oyeVar.b;
+        this.c = oyeVar.c;
+        this.d = oyeVar.d;
+        this.e = oyeVar.e;
+        this.f = oyeVar.f;
     }
 }

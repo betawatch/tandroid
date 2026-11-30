@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface l4f {
-    boolean a(Object obj);
+public final class l4f implements cu7 {
+    public static final l4f a = new l4f();
 
-    void b(Object obj);
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, iid iidVar);
-
-    void d(bve bveVar, bve bveVar2);
-
-    void e(Object obj, dcd dcdVar);
-
-    boolean f(bve bveVar, bve bveVar2);
-
-    int g(bve bveVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

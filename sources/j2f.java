@@ -1,41 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
 public abstract class j2f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
+    public static void a(qe9 qe9Var, trb trbVar) {
+        qe9Var.p(xrb.v0(xrb.Fi, trbVar), trbVar != null ? trbVar.a() : xrb.I.o());
     }
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
+    public static int b(mk0 mk0Var) {
+        if (mk0Var == null) {
+            return 0;
         }
-        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
+        return c(mk0Var) + (Math.max(0, mk0Var.c) > 0 ? hl.M(dp1.h(r4, 1, 24, 28)) : 0);
     }
 
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
+    public static int c(mk0 mk0Var) {
+        if ((mk0Var == null ? 0 : mk0Var.k.size()) <= 0) {
+            return 0;
         }
-        return false;
+        return hl.M(((r1 - 1) << 4) + 12);
     }
 
-    public static boolean d(String str) {
-        return str == null || str.trim().length() == 0;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
+    public static int d(mk0 mk0Var) {
+        if ((mk0Var == null ? 0 : mk0Var.k.size()) <= 0) {
+            return 0;
         }
-        return str;
+        return hl.M(((r1 - 1) << 4) + 8);
     }
 }

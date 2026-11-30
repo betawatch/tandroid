@@ -1,14 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.media.MediaRoute2Info;
+import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class py6 extends ny6 {
-    @Override // ny6, ky6
-    public final MediaSession a(Context context, String str, Bundle bundle) {
-        return xk1.f(context, str, bundle);
+public abstract class py6 {
+    public static void a(MediaRoute2Info.Builder builder, kx6 kx6Var) {
+        if (kx6Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(kx6Var.a());
+        }
+    }
+
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

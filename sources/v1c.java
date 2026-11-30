@@ -1,28 +1,51 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v1c extends i2c {
-    public final /* synthetic */ k2c p3;
+public final class v1c extends FrameLayout implements qrb {
+    public boolean a;
+    public de0 b;
+    public TextView c;
+    public TextView d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v1c(k2c k2cVar, Context context) {
-        super(k2cVar, context);
-        this.p3 = k2cVar;
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.c9));
     }
 
-    @Override // l99
-    public final boolean V0() {
-        ArrayList arrayList = this.p3.b;
-        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((b2c) arrayList.get(0)).c == null || ((b2c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(hl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, xrb.j0);
+        }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.p3.y0();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // qrb
+    public final void updateColors() {
+        de0 de0Var = this.b;
+        if (de0Var != null) {
+            try {
+                if (de0Var.getImageReceiver() == null || !(de0Var.getImageReceiver().t() instanceof tp4)) {
+                    return;
+                }
+                ((tp4) de0Var.getImageReceiver().t()).a(xrb.w0(null, xrb.c9, false));
+                de0Var.invalidate();
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+        }
     }
 }

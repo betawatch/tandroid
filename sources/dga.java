@@ -1,79 +1,27 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dga implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xga b;
-
-    public /* synthetic */ dga(xga xgaVar, byte b) {
-        this.a = b;
-        this.b = xgaVar;
+public final class dga extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return hl.X(LaunchActivity.H1);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                gl.d3(new jz9(this, (byte) 19));
-                break;
-            default:
-                xga xgaVar = this.b;
-                qga qgaVar = xgaVar.F1;
-                o5b o5bVar = xgaVar.L1;
-                or4 or4Var = xgaVar.t2;
-                if (!TextUtils.isEmpty(or4Var.r.getText())) {
-                    xgaVar.E0(false);
-                }
-                if (xgaVar.v2) {
-                    String obj = or4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (o5bVar != null) {
-                            o5bVar.d.setText(sc6.M0(2131747890, null));
-                        }
-                    } else if (xgaVar.A1.getAdapter() != qgaVar) {
-                        int I0 = xgaVar.I0();
-                        o5bVar.d.setText(sc6.M0(2131747890, null));
-                        o5bVar.e(false, true);
-                        xgaVar.E0(false);
-                        qgaVar.f();
-                        if (I0 > 0) {
-                            xgaVar.C1.g1(0, -I0);
-                        }
-                    }
-                    uga ugaVar = xgaVar.H1;
-                    if (ugaVar != null) {
-                        ugaVar.E(obj);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        Activity X = hl.X(a.b);
+        return X == null ? LaunchActivity.H1 : X;
     }
 }

@@ -1,41 +1,19 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tya implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
-    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
+public final class tya {
+    public final float a;
+    public final mob b;
+    public final mob c;
 
-    public /* synthetic */ tya(wza wzaVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = wzaVar;
-        this.c = tL_payments_paymentResult;
+    public tya(float f, String str, CharSequence charSequence) {
+        this.b = new mob(str, 12.0f, null);
+        this.c = new mob(charSequence, 12.0f, hl.o());
+        this.a = (a() / 2.0f) + f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        wza wzaVar = this.b;
-        switch (b) {
-            case 0:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            case 1:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            case 2:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            case 3:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            default:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-        }
+    public final float a() {
+        return Math.max(this.b.h(), this.c.h());
     }
 }

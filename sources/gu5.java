@@ -2,64 +2,40 @@
 
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gu5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hu5 b;
+    public final /* synthetic */ ty2 b;
     public final /* synthetic */ String c;
 
-    public /* synthetic */ gu5(hu5 hu5Var, String str, byte b) {
+    public /* synthetic */ gu5(ty2 ty2Var, String str, byte b) {
         this.a = b;
-        this.b = hu5Var;
+        this.b = ty2Var;
         this.c = str;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [sc6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v5 */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v7 */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v2 */
     @Override // java.lang.Runnable
     public final void run() {
-        String K;
-        String str;
-        ?? r3 = 0;
         byte b = 1;
         switch (this.a) {
             case 0:
-                hu5 hu5Var = this.b;
-                String str2 = this.c;
-                hu5Var.getClass();
-                gl.d3(new gu5(hu5Var, str2, b));
-                break;
-            case 1:
-                hu5 hu5Var2 = this.b;
-                String str3 = this.c;
-                cy9 cy9Var = hu5Var2.e;
-                ou3 ou3Var = hu5Var2.n.g2;
-                cy9Var.g(str3, true, ou3Var != null, true, ou3Var != null, 0L, false, 0, 0);
-                dp3 dp3Var = Utilities.g;
-                gu5 gu5Var = new gu5(hu5Var2, str3, (byte) 2);
-                hu5Var2.h = gu5Var;
-                dp3Var.c(gu5Var);
+                Utilities.g.c(new gu5(this.b, this.c, b));
                 break;
             default:
-                hu5 hu5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = hu5Var3.n.Y1;
-                String lowerCase = str4.trim().toLowerCase();
-                byte b2 = 3;
-                if (lowerCase.length() != 0) {
-                    String S0 = sc6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                ty2 ty2Var = this.b;
+                String str = this.c;
+                hu5 hu5Var = (hu5) ty2Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    ?? r5 = 0;
+                    String S0 = xd6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
                         S0 = null;
                     }
                     int i = (S0 != null ? 1 : 0) + 1;
@@ -68,57 +44,45 @@ public final /* synthetic */ class gu5 implements Runnable {
                     if (S0 != null) {
                         strArr[1] = S0;
                     }
+                    ArrayList arrayList = new ArrayList();
                     ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
                     int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof TLRPC.User;
-                        if (z) {
-                            TLRPC.User user = (TLRPC.User) tLObject;
-                            str = uv2.m(r3, user.first_name, user.last_name).toLowerCase();
-                            K = cec.p(user);
-                        } else {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            String str5 = chat.title;
-                            K = fd2.K(chat, r3);
-                            str = str5;
-                        }
-                        String S02 = sc6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
+                    while (i2 < hu5Var.n.w.size()) {
+                        tv2 tv2Var = (tv2) hu5Var.n.w.get(i2);
+                        String lowerCase2 = wv2.m(r5, tv2Var.i, tv2Var.j).toLowerCase();
+                        String S02 = xd6.D0().S0(lowerCase2, true, r5);
+                        if (lowerCase2.equals(S02)) {
                             S02 = null;
                         }
-                        boolean z2 = r3;
-                        int i3 = r3;
+                        int i3 = r5;
+                        int i4 = i3;
                         while (true) {
                             if (i3 < i) {
-                                String str6 = strArr[i3];
-                                ?? r9 = (str.startsWith(str6) || ck9.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || ck9.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
-                                if (r9 != 0) {
-                                    if (r9 != 1) {
-                                        arrayList3.add(gl.s0(b00.i("@", K), null, "@" + str6));
-                                    } else if (z) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(gl.s0(user2.first_name, user2.last_name, str6));
-                                    } else {
-                                        arrayList3.add(gl.s0(((TLRPC.Chat) tLObject).title, null, str6));
-                                    }
-                                    arrayList2.add(tLObject);
+                                String str2 = strArr[i3];
+                                if (lowerCase2.startsWith(str2) || jl9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || jl9.s(" ", str2, S02)))) {
+                                    i4 = 1;
+                                }
+                                if (i4 != 0) {
+                                    arrayList2.add(hl.s0(tv2Var.i, tv2Var.j, str2));
+                                    arrayList.add(tv2Var);
                                 } else {
-                                    z2 = r9;
                                     i3++;
                                 }
                             }
                         }
                         i2++;
-                        r3 = 0;
+                        r5 = 0;
                     }
-                    gl.d3(new lt5((Object) hu5Var3, (Object) arrayList2, (Object) arrayList3, (byte) 3));
+                    hl.d3(new uf4(hu5Var, arrayList, arrayList2, (byte) 29));
                     break;
                 } else {
-                    gl.d3(new lt5(hu5Var3, new ArrayList(), new ArrayList(), b2));
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    hu5Var.getClass();
+                    hl.d3(new uf4(hu5Var, arrayList3, arrayList4, (byte) 29));
                     break;
                 }
+                break;
         }
     }
 }

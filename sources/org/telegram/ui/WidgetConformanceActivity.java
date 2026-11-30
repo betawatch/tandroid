@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class WidgetConformanceActivity extends Activity {
     @Override // android.app.Activity
@@ -26,9 +26,9 @@ public final class WidgetConformanceActivity extends Activity {
         super.onNewIntent(intent);
         if (intent.getBooleanExtra("clearHeights", false)) {
             for (int i = 0; i < 4; i++) {
-                if (pdc.h(i).o()) {
-                    rg7 a0 = rg7.a0(i);
-                    a0.a.c(new pe7(a0, (byte) 4));
+                if (wec.h(i).o()) {
+                    uh7 a0 = uh7.a0(i);
+                    a0.a.c(new rf7(a0, (byte) 4));
                 }
             }
             Log.i("WidgetConformance", "widget heights cleared");
@@ -40,7 +40,7 @@ public final class WidgetConformanceActivity extends Activity {
         long longExtra = intent.getLongExtra("bot", 0L);
         String stringExtra = intent.getStringExtra("botUsername");
         if (longExtra == 0 && stringExtra != null) {
-            ce7.s1(pdc.t0).c2(stringExtra);
+            ef7.s1(wec.t0).c2(stringExtra);
         }
         boolean z = g11.a;
     }

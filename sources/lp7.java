@@ -1,50 +1,42 @@
 // default package
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class lp7 extends aq7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lp7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ np7 b;
+    public final /* synthetic */ long c;
 
-    @Override // aq7
-    public final void b(r31 r31Var) {
-        Notification.Builder builder = (Notification.Builder) r31Var.c;
-        Context context = (Context) r31Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                kp7.a(bigContentTitle, gse.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                jp7.a(bigContentTitle, gse.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            kp7.c(bigContentTitle, false);
-            kp7.b(bigContentTitle, null);
-        }
+    public /* synthetic */ lp7(np7 np7Var, long j, byte b) {
+        this.a = b;
+        this.b = np7Var;
+        this.c = j;
     }
 
-    @Override // aq7
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        np7 np7Var = this.b;
+        switch (b) {
+            case 0:
+                np7Var.a.presentFragment(cv1.fa(j));
+                break;
+            case 1:
+                np7Var.a.presentFragment(ProfileActivity.P2(j));
+                break;
+            default:
+                ep7 ep7Var = np7Var.a;
+                Activity parentActivity = ep7Var.getParentActivity();
+                int i = xrb.wj;
+                trb trbVar = np7Var.b;
+                w21 v = e31.v(parentActivity, ep7Var, null, 1, this.c, 1, xrb.v0(i, trbVar), xrb.v0(xrb.yj, trbVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                break;
+        }
     }
 }

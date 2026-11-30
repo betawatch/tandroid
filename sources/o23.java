@@ -1,72 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class o23 extends FrameLayout {
-    public final qoa a;
-    public final ImageView b;
-    public boolean c;
-    public byte d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class o23 {
+    public Object a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public o23(int i, kqb kqbVar, Context context) {
-        super(context);
-        this.d = i;
-        qoa qoaVar = new qoa(context);
-        this.a = qoaVar;
-        qoaVar.setTextSize(16);
-        qoaVar.setGravity(sc6.a0 ? 5 : 3);
-        int i2 = pqb.o6;
-        nrb.W(qoaVar, i2, kqbVar);
-        qoaVar.setTag(Integer.valueOf(i2));
-        addView(qoaVar);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        setWillNotDraw(false);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawLine(gl.M(this.d), getMeasuredHeight() - 1, gl.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), pqb.j0);
+    public o23(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new Object();
+                break;
+            case 3:
+            default:
+                this.a = new LinkedHashMap();
+                break;
+            case 4:
+                this.a = new HashMap();
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        int i5 = i3 - i;
-        qoa qoaVar = this.a;
-        int textHeight = ((i4 - i2) - qoaVar.getTextHeight()) / 2;
-        boolean z2 = sc6.a0;
-        ImageView imageView = this.b;
-        if (z2) {
-            M = (getMeasuredWidth() - qoaVar.getMeasuredWidth()) - gl.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
-        } else {
-            M = gl.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
-        }
-        qoaVar.layout(M, textHeight, qoaVar.getMeasuredWidth() + M, qoaVar.getMeasuredHeight() + textHeight);
-        int M2 = !sc6.a0 ? (gl.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - gl.M(25.0f);
-        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    public abstract Object a(Object obj);
+
+    public Object b(n23 n23Var) {
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        Typeface typeface = gl.a;
-        this.a.measure(km8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
-        setMeasuredDimension(size, gl.M(50.0f));
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
+        }
+    }
+
+    public void d() {
+        synchronized (this.a) {
+        }
+    }
+
+    public final void e() {
+        synchronized (this) {
+        }
+    }
+
+    public final void f() {
+        synchronized (this) {
+        }
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public /* synthetic */ o23(Object obj) {
+        this.a = obj;
+    }
+
+    public o23(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public o23(f3d f3dVar, String str, sh5 sh5Var) {
+        this.a = f3dVar;
     }
 }

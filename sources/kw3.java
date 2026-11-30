@@ -1,220 +1,288 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.Window;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kw3 extends pr3 {
-    public int N;
-    public int O;
-    public ArrayList P;
-    public final ArrayList Q = new ArrayList();
-    public final boolean R = l96.e(8200);
-    public final /* synthetic */ mw3 S;
+public final class kw3 extends FrameLayout {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object h;
+    public final Object n;
+    public final Object r;
+    public Object s;
+    public final /* synthetic */ Object w;
 
-    public kw3(mw3 mw3Var) {
-        this.S = mw3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kw3(lia liaVar, Activity activity, trb trbVar) {
+        super(activity);
+        this.w = liaVar;
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        linearLayout.setBackground(xrb.a0(xrb.v0(xrb.i6, trbVar), 20, 20, 6, 6));
+        c3f.b(linearLayout, 0.02f, 1.2f);
+        addView(linearLayout, rwe.d(-1, -1.0f, lq7.D1, 4.0f, 4.0f, 4.0f, 4.0f));
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        vsb.s(imageView, xrb.lf, trbVar, PorterDuff.Mode.MULTIPLY);
+        linearLayout.addView(imageView, rwe.r(40, 38, 51));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.h = frameLayout;
+        linearLayout.addView(frameLayout, rwe.t(-2, -1, lq7.z1, 6, 0, 0, 0));
+        this.n = new de0[3];
+        for (int i = 2; i >= 0; i--) {
+            ((de0[]) this.n)[i] = new de0(activity);
+            ((de0[]) this.n)[i].setRoundRadius(hl.M(6.0f));
+            ((de0[]) this.n)[i].setVisibility(8);
+            int i2 = 32 - (i << 2);
+            ((FrameLayout) this.h).addView(((de0[]) this.n)[i], rwe.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
+        }
+        de0 de0Var = new de0(activity);
+        this.r = de0Var;
+        de0Var.setRoundRadius(hl.M(4.0f));
+        de0Var.setVisibility(8);
+        ((LinearLayout) this.b).addView(de0Var, rwe.t(34, 34, 19, 6, 0, 0, 0));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        ((LinearLayout) this.b).addView(frameLayout2, rwe.p(0, -1, 1.0f, lq7.D1));
+        xpa xpaVar = new xpa(activity);
+        this.d = xpaVar;
+        xpaVar.setTextSize(14);
+        xpaVar.setTypeface(hl.o());
+        vsb.W(xpaVar, xrb.nf, trbVar);
+        frameLayout2.addView(xpaVar, rwe.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
+        xpa xpaVar2 = new xpa(activity);
+        this.e = xpaVar2;
+        xpaVar2.setTextSize(14);
+        int i3 = xrb.Ol;
+        vsb.W(xpaVar2, i3, trbVar);
+        frameLayout2.addView(xpaVar2, rwe.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
+        xpa xpaVar3 = new xpa(activity);
+        this.f = xpaVar3;
+        xpaVar3.setTextSize(14);
+        vsb.W(xpaVar3, i3, trbVar);
+        xpaVar3.setAlpha(0.0f);
+        frameLayout2.addView(xpaVar3, rwe.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
+        ImageView imageView2 = new ImageView(activity);
+        this.s = imageView2;
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(R.drawable.input_clear);
+        vsb.s(imageView2, xrb.Nl, trbVar, PorterDuff.Mode.MULTIPLY);
+        imageView2.setBackground(xrb.f0(xrb.v0(xrb.i6, trbVar), 1, hl.M(18.0f)));
+        imageView2.setVisibility(8);
+        imageView2.setOnClickListener(new cr8(this, (byte) 24));
+        ((LinearLayout) this.b).addView(imageView2, rwe.t(36, 36, 21, 0, 0, 4, 0));
     }
 
-    public static void m(Canvas canvas, vl vlVar, lw3 lw3Var, float f) {
-        if (vlVar != null) {
-            vlVar.setAlpha((int) (f * 255.0f));
-            vlVar.draw(canvas);
-        } else if (lw3Var.f != null) {
-            canvas.save();
-            ImageReceiver imageReceiver = lw3Var.f;
-            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), lw3Var.f.x());
-            lw3Var.f.setAlpha(f);
-            lw3Var.f.h(canvas, null);
-            canvas.restore();
-        }
-    }
-
-    @Override // pr3
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        if (this.P == null) {
-            return;
-        }
-        boolean z = true;
-        boolean z2 = this.S.d0() || this.P.size() <= 4 || !this.R;
-        if (!z2) {
-            for (int i3 = 0; i3 < this.P.size(); i3++) {
-                if (((lw3) this.P.get(i3)).getScale() != 1.0f) {
-                    break;
-                }
-            }
-        }
-        z = z2;
-        if (!z) {
-            super.a(canvas, j, i, i2, f);
-            return;
-        }
-        i(System.currentTimeMillis());
-        d(canvas, f);
-        k();
-    }
-
-    @Override // pr3
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            lw3 lw3Var = (lw3) arrayList.get(i);
-            lw3Var.getClass();
-            vl vlVar = lw3Var.d;
-            if (vlVar != null) {
-                vlVar.setColorFilter(this.S.p3);
-            }
-            lw3Var.r.h(canvas, lw3Var.n[this.L]);
-            i++;
-        }
-    }
-
-    @Override // pr3
-    public final void d(Canvas canvas, float f) {
-        vl vlVar;
-        if (this.P != null) {
-            canvas.save();
-            canvas.translate(-this.O, 0.0f);
-            for (int i = 0; i < this.P.size(); i++) {
-                lw3 lw3Var = (lw3) this.P.get(i);
-                lw3Var.getClass();
-                float scale = lw3Var.getScale();
-                float alpha = lw3Var.getAlpha() * f;
-                Rect rect = gl.Q;
-                rect.set(lw3Var.getPaddingLeft() + ((int) lw3Var.getX()), lw3Var.getPaddingTop(), (lw3Var.getWidth() + ((int) lw3Var.getX())) - lw3Var.getPaddingRight(), lw3Var.getHeight() - lw3Var.getPaddingBottom());
-                vl vlVar2 = lw3Var.d;
-                if (vlVar2 != null) {
-                    vlVar2.setBounds(rect);
-                }
-                ImageReceiver imageReceiver = lw3Var.f;
-                if (imageReceiver != null) {
-                    imageReceiver.j0(rect);
-                }
-                PorterDuffColorFilter porterDuffColorFilter = this.S.p3;
-                if (porterDuffColorFilter != null && (vlVar = lw3Var.d) != null) {
-                    vlVar.setColorFilter(porterDuffColorFilter);
-                }
-                if (scale != 1.0f) {
-                    canvas.save();
-                    canvas.scale(scale, scale, rect.centerX(), rect.centerY());
-                    m(canvas, vlVar2, lw3Var, alpha);
-                    canvas.restore();
-                } else {
-                    m(canvas, vlVar2, lw3Var, alpha);
-                }
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override // pr3
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i >= arrayList.size()) {
-                this.S.invalidate();
-                return;
-            }
-            ko5 ko5Var = ((lw3) arrayList.get(i)).n[this.L];
-            if (ko5Var != null) {
-                ko5Var.c();
-            }
-            i++;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00f7  */
-    @Override // pr3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void i(long j) {
-        float intrinsicWidth;
-        float width;
-        int height;
-        float f;
-        int i;
-        ArrayList arrayList = this.Q;
-        arrayList.clear();
-        for (int i2 = 0; i2 < this.P.size(); i2++) {
-            lw3 lw3Var = (lw3) this.P.get(i2);
-            lw3Var.getClass();
-            ko5[] ko5VarArr = lw3Var.n;
-            vl vlVar = lw3Var.d;
-            ImageReceiver imageReceiver = vlVar != null ? vlVar.k : lw3Var.f;
-            if (imageReceiver != null) {
-                imageReceiver.setAlpha(lw3Var.getAlpha());
-                vl vlVar2 = lw3Var.d;
-                if (vlVar2 != null) {
-                    vlVar2.setColorFilter(this.S.p3);
-                }
-                int i3 = this.L;
-                ko5 Q = imageReceiver.Q(ko5VarArr[i3], i3);
-                ko5VarArr[i3] = Q;
-                Q.c = j;
-                lw3Var.r = imageReceiver;
-                if (imageReceiver.y() != null) {
-                    lw3Var.r.y().Q(j);
-                }
-                if (lw3Var.r.m() != null) {
-                    lw3Var.r.m().D(j);
-                }
-                Rect rect = gl.Q;
-                rect.set(lw3Var.getPaddingLeft(), lw3Var.getPaddingTop(), lw3Var.getWidth() - lw3Var.getPaddingRight(), lw3Var.getHeight() - lw3Var.getPaddingBottom());
-                j49 y = imageReceiver.y();
-                if (y == null || (i = y.c) == 0) {
-                    km m = imageReceiver.m();
-                    if (m == null || m.getIntrinsicHeight() == 0) {
-                        Bitmap n = imageReceiver.n();
-                        if (n != null) {
-                            width = n.getWidth();
-                            height = n.getHeight();
-                        } else {
-                            Drawable drawable = imageReceiver.n0;
-                            intrinsicWidth = (drawable == null || drawable.getIntrinsicHeight() == 0) ? 1.0f : drawable.getIntrinsicWidth() / drawable.getIntrinsicHeight();
-                            if (intrinsicWidth >= 1.0f) {
-                                float height2 = (rect.height() * intrinsicWidth) / 2.0f;
-                                int centerX = (int) (rect.centerX() - height2);
-                                rect.left = centerX;
-                                rect.right = (int) (rect.centerX() + height2);
-                            } else if (intrinsicWidth > 1.0f) {
-                                float width2 = (rect.width() / intrinsicWidth) / 2.0f;
-                                int centerY = (int) (rect.centerY() - width2);
-                                rect.top = centerY;
-                                rect.bottom = (int) (rect.centerY() + width2);
-                            }
-                            rect.offset((lw3Var.getLeft() + ((int) lw3Var.getTranslationX())) - this.O, 0);
-                            ko5VarArr[i3].d(rect);
-                            arrayList.add(lw3Var);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = (RectF) this.r;
+                Paint paint = (Paint) this.d;
+                Paint paint2 = (Paint) this.b;
+                int i = xrb.h5;
+                lx3 lx3Var = (lx3) this.w;
+                kr1 kr1Var = lx3Var.p1;
+                paint2.setColor(xrb.v0(i, lx3Var.J0));
+                paint2.setAlpha((int) ((((Bitmap) this.e) == null ? 1.0f : 0.85f) * 255.0f));
+                View[] viewPages = kr1Var.getViewPages();
+                lx3Var.x1 = 0.0f;
+                for (View view : viewPages) {
+                    if (view instanceof uw3) {
+                        uw3 uw3Var = (uw3) view;
+                        lx3Var.x1 = (Utilities.i(1.0f - Math.abs(uw3Var.getTranslationX() / uw3Var.getMeasuredWidth()), 1.0f, 0.0f) * uw3Var.b()) + lx3Var.x1;
+                        if (uw3Var.getVisibility() == 0) {
+                            uw3Var.c();
                         }
-                    } else {
-                        width = m.getIntrinsicWidth();
-                        height = m.getIntrinsicHeight();
                     }
-                    f = height;
-                } else {
-                    width = y.b;
-                    f = i;
                 }
-                intrinsicWidth = width / f;
-                if (intrinsicWidth >= 1.0f) {
+                boolean z = false;
+                float e = ((mm) this.n).e(false, lx3Var.x1 <= 0.0f ? 1.0f : 0.0f);
+                float paddingTop = (lx3Var.x1 + kr1Var.getPaddingTop()) - hl.V1(e, hl.M(8.0f), kr1Var.getPaddingTop());
+                RectF rectF2 = hl.P;
+                rectF2.set(lx3Var.u0, paddingTop, getWidth() - lx3Var.u0, hl.M(8.0f) + getHeight());
+                if (((Bitmap) this.e) != null) {
+                    ((Matrix) this.h).reset();
+                    ((Matrix) this.h).postScale(16.0f, 16.0f);
+                    ((Matrix) this.h).postTranslate(0.0f, -getY());
+                    ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
+                    canvas.drawRoundRect(rectF2, hl.M(14.0f), hl.M(14.0f), (Paint) this.c);
                 }
-                rect.offset((lw3Var.getLeft() + ((int) lw3Var.getTranslationX())) - this.O, 0);
-                ko5VarArr[i3].d(rect);
-                arrayList.add(lw3Var);
-            }
+                boolean z2 = rectF2.top < ((float) hl.m);
+                Boolean bool = (Boolean) this.s;
+                if (bool == null || bool.booleanValue() != z2) {
+                    this.s = Boolean.valueOf(z2);
+                    Window window = lx3Var.getWindow();
+                    if (z2 && hl.B(paint2.getColor()) >= 0.721f) {
+                        z = true;
+                    }
+                    hl.o3(window, z);
+                }
+                float f = 1.0f - e;
+                canvas.drawRoundRect(rectF2, hl.M(14.0f) * f, hl.M(14.0f) * f, paint2);
+                rectF.set((getWidth() - hl.M(36.0f)) / 2.0f, hl.M(9.66f) + paddingTop, (hl.M(36.0f) + getWidth()) / 2.0f, paddingTop + hl.M(13.66f));
+                paint.setColor(1367573379);
+                paint.setAlpha((int) (f * 81.0f));
+                canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), paint);
+                canvas.save();
+                canvas.clipRect(rectF2);
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    float y = motionEvent.getY();
+                    lx3 lx3Var = (lx3) this.w;
+                    if (y < lx3Var.x1) {
+                        lx3Var.dismiss();
+                        return true;
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                super.onDetachedFromWindow();
+                Bitmap bitmap = (Bitmap) this.e;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                }
+                ((Paint) this.c).setShader(null);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                lx3 lx3Var = (lx3) this.w;
+                if (((Bitmap) this.e) == null) {
+                    trb trbVar = lx3Var.J0;
+                    if (trbVar == null) {
+                        if (!xrb.I.o()) {
+                        }
+                    } else if (!trbVar.a()) {
+                    }
+                    if (lx3Var.w1 != null && qia.o() > 0 && !oa6.f()) {
+                        Point point = hl.q;
+                        Bitmap createBitmap = Bitmap.createBitmap(point.x / 16, point.y / 16, Bitmap.Config.ARGB_8888);
+                        ((pfb) lx3Var.w1.b).X(16.0f, createBitmap);
+                        Utilities.stackBlurBitmap(createBitmap, 8);
+                        this.e = createBitmap;
+                        Paint paint = (Paint) this.c;
+                        Bitmap bitmap = (Bitmap) this.e;
+                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                        this.f = bitmapShader;
+                        paint.setShader(bitmapShader);
+                        Matrix matrix = (Matrix) this.h;
+                        if (matrix == null) {
+                            matrix = new Matrix();
+                            this.h = matrix;
+                        }
+                        matrix.postScale(16.0f, 16.0f);
+                        ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
+                        invalidate();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                float min = Math.min(size2 * 0.45f, (hl.M(350.0f) / 0.55f) * 0.45f);
+                lx3 lx3Var = (lx3) this.w;
+                lx3Var.r1 = min;
+                kr1 kr1Var = lx3Var.p1;
+                kr1Var.setPadding(0, hl.m, 0, 0);
+                kr1Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                kx3 kx3Var = lx3Var.q1;
+                if (kx3Var != null) {
+                    kx3Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0);
+                }
+                setMeasuredDimension(size, size2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 0:
+                super.setTranslationY(f);
+                invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kw3(lx3 lx3Var, Context context) {
+        super(context);
+        this.w = lx3Var;
+        this.b = new Paint(1);
+        this.c = new Paint(3);
+        this.d = new Paint(1);
+        this.n = new mm(this, 0L, 250L, v43.h);
+        this.r = new RectF();
     }
 }

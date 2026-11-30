@@ -1,83 +1,71 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class ik9 implements zl9 {
-    public final /* synthetic */ t17 a;
-    public final /* synthetic */ mk0 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ xk9 d;
+public final class ik9 extends HorizontalScrollView {
+    public final cn3 a;
+    public final mm b;
+    public final mm c;
+    public final /* synthetic */ nk9 d;
 
-    public ik9(xk9 xk9Var, t17 t17Var, mk0 mk0Var, String str) {
-        this.d = xk9Var;
-        this.a = t17Var;
-        this.b = mk0Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ik9(nk9 nk9Var, Context context) {
+        super(context);
+        this.d = nk9Var;
+        this.a = new cn3((byte) 8);
+        v43 v43Var = v43.h;
+        this.b = new mm(300L, this, v43Var);
+        this.c = new mm(300L, this, v43Var);
     }
 
-    @Override // zl9
-    public final void a() {
-        t17 t17Var = this.a;
-        t17Var.a = (byte) 3;
-        xk9 xk9Var = this.d;
-        xk9Var.h4.remove(t17Var);
-        xk9Var.t3.remove(this.b);
-        xk9Var.g3.O(true);
-        xk9Var.p3.onContentChanged();
-    }
-
-    @Override // zl9
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        xk9 xk9Var = this.d;
-        tc4.H(xk9Var.n3).f0(str, document);
-        t17 t17Var = this.a;
-        t17Var.h = document;
-        t17Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), lq7.d4, 31);
+        } else {
+            canvas2 = canvas;
         }
-        xk9Var.h4.remove(t17Var);
-        xk9Var.g3.O(false);
-        xk9Var.p3.onContentChanged();
-    }
-
-    @Override // zl9
-    public final void g(float f) {
-        this.a.f = f;
-        mk0 mk0Var = this.b;
-        xk9 xk9Var = this.d;
-        View F1 = xk9Var.F1(mk0Var);
-        if (F1 instanceof gi9) {
-            gi9 gi9Var = (gi9) F1;
-            gi9Var.g(gi9Var.h());
-            gi9Var.m();
-            gi9Var.n(false);
-            gi9Var.requestLayout();
-            gi9Var.invalidate();
+        super.dispatchDraw(canvas2);
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2.save();
+            cn3 cn3Var = this.a;
+            if (d > 0.0f) {
+                RectF rectF = hl.P;
+                rectF.set(getScrollX(), 0.0f, hl.M(48.0f) + getScrollX(), getHeight());
+                cn3Var.r(canvas2, rectF, 0, d);
+            }
+            if (d2 > 0.0f) {
+                RectF rectF2 = hl.P;
+                rectF2.set((getWidth() + getScrollX()) - hl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                cn3Var.r(canvas2, rectF2, 2, d2);
+            }
+            canvas2.restore();
         }
-        xk9Var.p3.onContentChanged();
     }
 
-    @Override // zl9
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override // zl9
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // zl9
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override // zl9
-    public final void b(int i, int i2) {
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

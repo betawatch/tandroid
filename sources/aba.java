@@ -1,60 +1,22 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class aba implements Executor {
-    public static final Logger f = Logger.getLogger(aba.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final ut4 e = new ut4(this);
+public final class aba implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_messages_startHistoryImport a;
+    public final /* synthetic */ bba b;
 
-    public aba(Executor executor) {
-        vye.h(executor);
-        this.a = executor;
+    public aba(bba bbaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
+        this.b = bbaVar;
+        this.a = tL_messages_startHistoryImport;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        vye.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i == 4 || i == 3) {
-                this.b.add(runnable);
-                return;
-            }
-            long j = this.d;
-            yu9 yu9Var = new yu9(runnable, (byte) 1);
-            this.b.add(yu9Var);
-            this.c = 2;
-            try {
-                this.a.execute(this.e);
-                if (this.c == 2) {
-                    synchronized (this.b) {
-                        if (this.d == j && this.c == 2) {
-                            this.c = 3;
-                        }
-                    }
-                }
-            } catch (Error | RuntimeException e) {
-                synchronized (this.b) {
-                    int i2 = this.c;
-                    boolean z = (i2 == 1 || i2 == 2) && this.b.removeLastOccurrence(yu9Var);
-                    if (!(e instanceof RejectedExecutionException) || z) {
-                        throw e;
-                    }
-                }
-            }
-        }
-    }
-
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hl.d3(new oq9((Object) this, tL_error, (TLObject) this.a, (byte) 14));
     }
 }

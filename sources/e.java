@@ -3,16 +3,16 @@
 import java.util.Calendar;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e implements f06, yr7, ed {
+public final /* synthetic */ class e implements i16, gt7, fd {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ e(byte b) {
         this.a = b;
     }
 
-    @Override // yr7
+    @Override // gt7
     public final String c(int i) {
         switch (this.a) {
             case 16:
@@ -20,45 +20,45 @@ public final /* synthetic */ class e implements f06, yr7, ed {
             case 17:
                 switch (i) {
                     case 0:
-                        return sc6.M0(2131748832, null);
+                        return xd6.M0(2131748832, null);
                     case 1:
-                        return sc6.M0(2131750786, null);
+                        return xd6.M0(2131750786, null);
                     case 2:
-                        return sc6.M0(2131748429, null);
+                        return xd6.M0(2131748429, null);
                     case 3:
-                        return sc6.M0(2131754158, null);
+                        return xd6.M0(2131754158, null);
                     case 4:
-                        return sc6.M0(2131748408, null);
+                        return xd6.M0(2131748408, null);
                     case 5:
-                        return sc6.M0(2131748810, null);
+                        return xd6.M0(2131748810, null);
                     case 6:
-                        return sc6.M0(2131748812, null);
+                        return xd6.M0(2131748812, null);
                     case 7:
-                        return sc6.M0(2131753880, null);
+                        return xd6.M0(2131753880, null);
                     case 8:
-                        return sc6.M0(2131745285, null);
+                        return xd6.M0(2131745285, null);
                     case 9:
-                        return sc6.M0(2131747549, null);
+                        return xd6.M0(2131747549, null);
                     case 10:
-                        return sc6.M0(2131747554, null);
+                        return xd6.M0(2131747554, null);
                     default:
-                        return sc6.M0(2131751562, null);
+                        return xd6.M0(2131751562, null);
                 }
             case 18:
                 if (i == 0) {
-                    return sc6.M0(2131748277, null);
+                    return xd6.M0(2131748277, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i2 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) != i2) {
-                    return sc6.D0().x0().format(timeInMillis);
+                    return xd6.D0().x0().format(timeInMillis);
                 }
-                return sc6.D0().z0().format(timeInMillis) + ", " + sc6.D0().v0().format(timeInMillis);
+                return xd6.D0().z0().format(timeInMillis) + ", " + xd6.D0().v0().format(timeInMillis);
             case 19:
             default:
-                return sc6.G(i + 1, "Minutes", new Object[0]);
+                return xd6.G(i + 1, "Minutes", new Object[0]);
             case 20:
                 return String.format("%02d", Integer.valueOf(i));
             case 21:
@@ -74,36 +74,36 @@ public final /* synthetic */ class e implements f06, yr7, ed {
                 return String.format("%02d", Integer.valueOf(i));
             case 25:
                 if (i == 0) {
-                    return sc6.M0(2131748277, null);
+                    return xd6.M0(2131748277, null);
                 }
                 Calendar calendar3 = Calendar.getInstance();
                 int i3 = calendar3.get(1);
                 calendar3.add(6, i);
                 long timeInMillis2 = calendar3.getTimeInMillis();
-                return calendar3.get(1) == i3 ? sc6.D0().v0().format(timeInMillis2) : sc6.D0().x0().format(timeInMillis2);
+                return calendar3.get(1) == i3 ? xd6.D0().v0().format(timeInMillis2) : xd6.D0().x0().format(timeInMillis2);
             case 26:
                 return String.format("%02d", Integer.valueOf(i));
             case 27:
                 return String.format("%02d", Integer.valueOf(i));
             case 28:
-                return sc6.G(i + 1, "Times", new Object[0]);
+                return xd6.G(i + 1, "Times", new Object[0]);
         }
     }
 
-    @Override // f06
-    public final void l(Exception exc) {
+    @Override // i16
+    public final void n(Exception exc) {
         switch (this.a) {
             case 0:
-                yc4.g(exc, true);
+                ed4.g(exc, true);
                 break;
             default:
-                yc4.g(exc, true);
+                ed4.g(exc, true);
                 break;
         }
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        hdVar.dismiss();
+    @Override // fd
+    public final void u(id idVar, int i) {
+        idVar.dismiss();
     }
 }

@@ -1,20 +1,46 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+
 /* loaded from: classes.dex */
-public final class oed {
-    public static final oed a;
-    public static final /* synthetic */ oed[] b;
+public abstract class oed {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
     static {
-        oed oedVar = new oed("DEFAULT", 0);
-        a = oedVar;
-        b = new oed[]{oedVar, new oed("SIGNED", 1), new oed("FIXED", 2)};
+        b = !(Build.VERSION.SDK_INT >= 24);
     }
 
-    public static oed[] values() {
-        return (oed[]) b.clone();
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 24) {
+            return false;
+        }
+        boolean z = b;
+        if (!z) {
+            UserManager userManager = a;
+            if (userManager == null) {
+                synchronized (oed.class) {
+                    userManager = a;
+                    if (userManager == null) {
+                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                        a = userManager2;
+                        if (userManager2 == null) {
+                            b = true;
+                            z = true;
+                        } else {
+                            userManager = userManager2;
+                        }
+                    }
+                }
+            }
+            z = userManager.isUserUnlocked();
+            b = z;
+            if (z) {
+                a = null;
+            }
+        }
+        return !z;
     }
 }

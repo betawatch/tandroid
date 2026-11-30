@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
@@ -14,8 +14,8 @@ public class AudioBufferConverter {
 
     public AudioBufferConverter() {
         byte b = 17;
-        this.mRemixer = new zj2(b);
-        this.mResampler = new og5(b);
+        this.mRemixer = new ak2(b);
+        this.mResampler = new sh5(b);
     }
 
     private void checkChannels(int i, int i2) {
@@ -23,12 +23,12 @@ public class AudioBufferConverter {
             return;
         }
         if (i != 1 && i != 2) {
-            n1d.c(me4.n(i, "Input channel count (", ") not supported."));
+            fhc.f(se4.o(i, "Input channel count (", ") not supported."));
         } else {
             if (i2 == 1 || i2 == 2) {
                 return;
             }
-            n1d.c(me4.n(i2, "Output channel count (", ") not supported."));
+            fhc.f(se4.o(i2, "Output channel count (", ") not supported."));
         }
     }
 
@@ -48,7 +48,7 @@ public class AudioBufferConverter {
         checkChannels(i2, i4);
         int s1 = this.mRemixer.s1(shortBuffer.remaining(), i2, i4);
         ShortBuffer createBuffer = createBuffer(s1);
-        this.mRemixer.p0(shortBuffer, i2, createBuffer, i4);
+        this.mRemixer.t0(shortBuffer, i2, createBuffer, i4);
         createBuffer.rewind();
         ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((s1 * i3) / i)) + 10);
         this.mResampler.s(createBuffer, i, createBuffer2, i3, i4);

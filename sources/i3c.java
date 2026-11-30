@@ -1,45 +1,28 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class i3c extends BroadcastReceiver {
-    public j3c a;
-    public final /* synthetic */ j3c b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class i3c extends ka {
+    public final TLRPC.TL_forumTopic c;
 
-    public i3c(j3c j3cVar, j3c j3cVar2) {
-        this.b = j3cVar;
-        this.a = j3cVar2;
+    public i3c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final synchronized void onReceive(Context context, Intent intent) {
-        j3c j3cVar = this.a;
-        if (j3cVar == null) {
-            return;
-        }
-        if (j3cVar.d()) {
-            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+        if (obj != null && i3c.class == obj.getClass()) {
+            i3c i3cVar = (i3c) obj;
+            int i = this.a;
+            if (i == i3cVar.a && i == 0 && this.c.id == i3cVar.c.id) {
+                return true;
             }
-            j3c j3cVar2 = this.a;
-            j3cVar2.d.e.schedule(j3cVar2, 0L, TimeUnit.SECONDS);
-            context.unregisterReceiver(this);
-            this.a = null;
         }
+        return false;
     }
 }

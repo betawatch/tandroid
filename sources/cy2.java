@@ -1,427 +1,440 @@
 // default package
 
-import java.io.Closeable;
-import java.lang.Thread;
-import java.util.ArrayList;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.locks.LockSupport;
+import org.telegram.tgnet.ConnectionsManager;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class cy2 implements Executor, Closeable {
-    public static final /* synthetic */ AtomicLongFieldUpdater n = AtomicLongFieldUpdater.newUpdater(cy2.class, "parkedWorkersStack$volatile");
-    public static final /* synthetic */ AtomicLongFieldUpdater r = AtomicLongFieldUpdater.newUpdater(cy2.class, "controlState$volatile");
-    public static final /* synthetic */ AtomicIntegerFieldUpdater s = AtomicIntegerFieldUpdater.newUpdater(cy2.class, "_isTerminated$volatile");
-    public static final px5 w = new px5("NOT_IN_STACK", (byte) 1);
-    private volatile /* synthetic */ int _isTerminated$volatile;
-    public final int a;
-    public final int b;
-    public final long c;
-    private volatile /* synthetic */ long controlState$volatile;
-    public final String d;
-    public final z05 e;
-    public final z05 f;
-    public final ag9 h;
-    private volatile /* synthetic */ long parkedWorkersStack$volatile;
+public final class cy2 extends Thread {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater r = AtomicIntegerFieldUpdater.newUpdater(cy2.class, "workerCtl$volatile");
+    public static final /* synthetic */ long s = ex.a.objectFieldOffset(cy2.class.getDeclaredField("workerCtl$volatile"));
+    public final v7d a;
+    public final ec9 b;
+    public dy2 c;
+    public long d;
+    public long e;
+    public int f;
+    public boolean h;
+    private volatile int indexInArray;
+    public final /* synthetic */ ey2 n;
+    private volatile Object nextParkedWorker;
+    private volatile /* synthetic */ int workerCtl$volatile;
 
-    public cy2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = str;
-        if (i < 1) {
-            p0b.a(me4.n(i, "Core pool size ", " should be at least 1"));
-            throw null;
-        }
-        if (i2 < i) {
-            p0b.a(b00.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
-            throw null;
-        }
-        if (i2 > 2097150) {
-            p0b.a(me4.n(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
-            throw null;
-        }
-        if (j <= 0) {
-            p0b.a(km8.n(j, "Idle worker keep alive time ", " must be positive"));
-            throw null;
-        }
-        this.e = new z05();
-        this.f = new z05();
-        this.h = new ag9((i + 1) << 1);
-        this.controlState$volatile = i << 42;
-        this._isTerminated$volatile = 0;
+    public cy2(ey2 ey2Var, int i) {
+        this.n = ey2Var;
+        setDaemon(true);
+        setContextClassLoader(ey2.class.getClassLoader());
+        this.a = new v7d();
+        this.b = new ec9();
+        this.c = dy2.d;
+        this.nextParkedWorker = ey2.w;
+        int nanoTime = (int) System.nanoTime();
+        this.f = nanoTime == 0 ? 42 : nanoTime;
+        f(i);
     }
 
-    public final int a() {
-        synchronized (this.h) {
-            if (s.get(this) != 0) {
-                return -1;
-            }
-            AtomicLongFieldUpdater atomicLongFieldUpdater = r;
-            long j = atomicLongFieldUpdater.get(this);
-            int i = (int) (j & 2097151);
-            int i2 = i - ((int) ((j & 4398044413952L) >> 21));
-            if (i2 < 0) {
-                i2 = 0;
-            }
-            if (i2 >= this.a) {
-                return 0;
-            }
-            if (i >= this.b) {
-                return 0;
-            }
-            int i3 = ((int) (atomicLongFieldUpdater.get(this) & 2097151)) + 1;
-            if (i3 <= 0 || this.h.b(i3) != null) {
-                throw new IllegalArgumentException("Failed requirement.");
-            }
-            ay2 ay2Var = new ay2(this, i3);
-            this.h.c(i3, ay2Var);
-            if (i3 != ((int) (atomicLongFieldUpdater.incrementAndGet(this) & 2097151))) {
-                throw new IllegalArgumentException("Failed requirement.");
-            }
-            int i4 = i2 + 1;
-            ay2Var.start();
-            return i4;
-        }
-    }
-
-    public final void b(Runnable runnable, boolean z) {
-        kmb nmbVar;
-        by2 by2Var;
-        omb.f.getClass();
-        long nanoTime = System.nanoTime();
-        if (runnable instanceof kmb) {
-            nmbVar = (kmb) runnable;
-            nmbVar.a = nanoTime;
-            nmbVar.b = z;
-        } else {
-            nmbVar = new nmb(nanoTime, z, runnable);
-        }
-        boolean z2 = nmbVar.b;
-        AtomicLongFieldUpdater atomicLongFieldUpdater = r;
-        long addAndGet = z2 ? atomicLongFieldUpdater.addAndGet(this, 2097152L) : 0L;
-        Thread currentThread = Thread.currentThread();
-        ay2 ay2Var = currentThread instanceof ay2 ? (ay2) currentThread : null;
-        if (ay2Var == null || ay2Var.n != this) {
-            ay2Var = null;
-        }
-        if (ay2Var != null && (by2Var = ay2Var.c) != by2.e && (nmbVar.b || by2Var != by2.b)) {
-            ay2Var.h = true;
-            c6d c6dVar = ay2Var.a;
-            c6dVar.getClass();
-            nmbVar = (kmb) ex.a(c6d.f, c6dVar, nmbVar);
-            if (nmbVar != null) {
-                AtomicReferenceArray atomicReferenceArray = c6dVar.a;
-                if (c6dVar.a() != 127) {
-                    if (nmbVar.b) {
-                        c6d.c.incrementAndGet(c6dVar);
+    public final snb a(boolean z) {
+        snb e;
+        snb e2;
+        long j;
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        dy2 dy2Var = this.c;
+        ey2 ey2Var = this.n;
+        snb snbVar = null;
+        v7d v7dVar = this.a;
+        dy2 dy2Var2 = dy2.a;
+        if (dy2Var != dy2Var2) {
+            AtomicLongFieldUpdater atomicLongFieldUpdater = ey2.r;
+            do {
+                j = atomicLongFieldUpdater.get(ey2Var);
+                if (((int) ((9223367638808264704L & j) >> 42)) == 0) {
+                    v7dVar.getClass();
+                    long j2 = v7d.f;
+                    loop1: while (true) {
+                        unsafe = ex.a;
+                        snb snbVar2 = (snb) unsafe.getObjectVolatile(v7dVar, j2);
+                        if (snbVar2 == null || !snbVar2.b) {
+                            break;
+                        }
+                        do {
+                            unsafe2 = ex.a;
+                            if (unsafe2.compareAndSwapObject(v7dVar, v7d.f, snbVar2, (Object) null)) {
+                                snbVar = snbVar2;
+                                break loop1;
+                            }
+                        } while (unsafe2.getObjectVolatile(v7dVar, j2) == snbVar2);
                     }
-                    int intVolatile = ex.a.getIntVolatile(c6dVar, c6d.g) & ep7.K1;
-                    while (atomicReferenceArray.get(intVolatile) != null) {
-                        Thread.yield();
-                    }
-                    atomicReferenceArray.lazySet(intVolatile, nmbVar);
-                    c6d.b.incrementAndGet(c6dVar);
-                }
-            }
-            nmbVar = null;
-        }
-        if (nmbVar != null) {
-            if (!(nmbVar.b ? this.f.a(nmbVar) : this.e.a(nmbVar))) {
-                throw new RejectedExecutionException(b00.k(new StringBuilder(), this.d, " was terminated"));
-            }
-        }
-        if (z2) {
-            if (e() || d(addAndGet)) {
-                return;
-            }
-            e();
-            return;
-        }
-        if (e() || d(atomicLongFieldUpdater.get(this))) {
-            return;
-        }
-        e();
-    }
-
-    public final void c(ay2 ay2Var, int i, int i2) {
-        while (true) {
-            AtomicLongFieldUpdater atomicLongFieldUpdater = n;
-            long j = atomicLongFieldUpdater.get(this);
-            int i3 = (int) (2097151 & j);
-            long j2 = (2097152 + j) & (-2097152);
-            if (i3 == i) {
-                if (i2 == 0) {
-                    Object c = ay2Var.c();
+                    int intVolatile = unsafe.getIntVolatile(v7dVar, v7d.e);
+                    int intVolatile2 = unsafe.getIntVolatile(v7dVar, v7d.g);
                     while (true) {
-                        if (c == w) {
-                            i3 = -1;
+                        if (intVolatile == intVolatile2 || ex.a.getIntVolatile(v7dVar, v7d.d) == 0) {
                             break;
                         }
-                        if (c == null) {
-                            i3 = 0;
+                        intVolatile2--;
+                        snb c = v7dVar.c(intVolatile2, true);
+                        if (c != null) {
+                            snbVar = c;
                             break;
                         }
-                        ay2 ay2Var2 = (ay2) c;
-                        int b = ay2Var2.b();
-                        if (b != 0) {
-                            i3 = b;
-                            break;
-                        }
-                        c = ay2Var2.c();
                     }
-                } else {
-                    i3 = i2;
+                    if (snbVar != null) {
+                        return snbVar;
+                    }
+                    snb snbVar3 = (snb) ey2Var.f.d();
+                    return snbVar3 == null ? i(1) : snbVar3;
                 }
+            } while (!ey2.r.compareAndSet(ey2Var, j, j - 4398046511104L));
+            this.c = dy2Var2;
+        }
+        if (z) {
+            boolean z2 = d(ey2Var.a << 1) == 0;
+            if (z2 && (e2 = e()) != null) {
+                return e2;
             }
-            if (i3 >= 0) {
-                long j3 = j2 | i3;
-                cy2 cy2Var = this;
-                if (atomicLongFieldUpdater.compareAndSet(cy2Var, j, j3)) {
-                    return;
-                } else {
-                    this = cy2Var;
-                }
+            v7dVar.getClass();
+            snb snbVar4 = (snb) ex.a(v7d.f, v7dVar, null);
+            if (snbVar4 == null) {
+                snbVar4 = v7dVar.b();
+            }
+            if (snbVar4 != null) {
+                return snbVar4;
+            }
+            if (!z2 && (e = e()) != null) {
+                return e;
+            }
+        } else {
+            snb e3 = e();
+            if (e3 != null) {
+                return e3;
             }
         }
+        return i(3);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0082, code lost:
+    public final int b() {
+        return this.indexInArray;
+    }
+
+    public final Object c() {
+        return this.nextParkedWorker;
+    }
+
+    public final int d(int i) {
+        int i2 = this.f;
+        int i3 = i2 ^ (i2 << 13);
+        int i4 = i3 ^ (i3 >> 17);
+        int i5 = i4 ^ (i4 << 5);
+        this.f = i5;
+        int i6 = i - 1;
+        return (i6 & i) == 0 ? i5 & i6 : (i5 & ConnectionsManager.DEFAULT_DATACENTER_ID) % i;
+    }
+
+    public final snb e() {
+        int d = d(2);
+        ey2 ey2Var = this.n;
+        u15 u15Var = ey2Var.f;
+        u15 u15Var2 = ey2Var.e;
+        if (d == 0) {
+            snb snbVar = (snb) u15Var2.d();
+            return snbVar != null ? snbVar : (snb) u15Var.d();
+        }
+        snb snbVar2 = (snb) u15Var.d();
+        return snbVar2 != null ? snbVar2 : (snb) u15Var2.d();
+    }
+
+    public final void f(int i) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.n.d);
+        sb.append("-worker-");
+        sb.append(i == 0 ? "TERMINATED" : String.valueOf(i));
+        setName(sb.toString());
+        this.indexInArray = i;
+    }
+
+    public final void g(Object obj) {
+        this.nextParkedWorker = obj;
+    }
+
+    public final boolean h(dy2 dy2Var) {
+        dy2 dy2Var2 = this.c;
+        boolean z = dy2Var2 == dy2.a;
+        if (z) {
+            ey2.r.addAndGet(this.n, 4398046511104L);
+        }
+        if (dy2Var2 != dy2Var) {
+            this.c = dy2Var;
+        }
+        return z;
+    }
+
+    public final snb i(int i) {
+        int i2;
+        long j;
+        snb snbVar;
+        long j2;
+        long j3;
+        Unsafe unsafe;
+        int i3 = i;
+        AtomicLongFieldUpdater atomicLongFieldUpdater = ey2.r;
+        ey2 ey2Var = this.n;
+        int i4 = (int) (atomicLongFieldUpdater.get(ey2Var) & 2097151);
+        snb snbVar2 = null;
+        if (i4 < 2) {
+            return null;
+        }
+        int d = d(i4);
+        int i5 = 0;
+        long j4 = Long.MAX_VALUE;
+        while (i5 < i4) {
+            d++;
+            if (d > i4) {
+                d = 1;
+            }
+            cy2 cy2Var = (cy2) ey2Var.h.b(d);
+            if (cy2Var == null || cy2Var == this) {
+                i2 = i4;
+            } else {
+                v7d v7dVar = cy2Var.a;
+                if (i3 == 3) {
+                    snbVar = v7dVar.b();
+                    i2 = i4;
+                    j = 0;
+                } else {
+                    v7dVar.getClass();
+                    Unsafe unsafe2 = ex.a;
+                    int intVolatile = unsafe2.getIntVolatile(v7dVar, v7d.e);
+                    j = 0;
+                    int intVolatile2 = unsafe2.getIntVolatile(v7dVar, v7d.g);
+                    boolean z = i3 == 1;
+                    while (true) {
+                        if (intVolatile == intVolatile2) {
+                            i2 = i4;
+                            break;
+                        }
+                        if (z) {
+                            i2 = i4;
+                            if (ex.a.getIntVolatile(v7dVar, v7d.d) == 0) {
+                                break;
+                            }
+                        } else {
+                            i2 = i4;
+                        }
+                        int i6 = intVolatile + 1;
+                        snb c = v7dVar.c(intVolatile, z);
+                        if (c != null) {
+                            snbVar = c;
+                            break;
+                        }
+                        intVolatile = i6;
+                        i4 = i2;
+                    }
+                    snbVar = snbVar2;
+                }
+                ec9 ec9Var = this.b;
+                if (snbVar != null) {
+                    ec9Var.a = snbVar;
+                    j3 = -1;
+                    j2 = -1;
+                } else {
+                    j2 = -1;
+                    long j5 = v7d.f;
+                    while (true) {
+                        snb snbVar3 = (snb) ex.a.getObjectVolatile(v7dVar, j5);
+                        if (snbVar3 == null) {
+                            break;
+                        }
+                        if (((snbVar3.b ? 1 : 2) & i) == 0) {
+                            break;
+                        }
+                        wnb.f.getClass();
+                        v7d v7dVar2 = v7dVar;
+                        long nanoTime = System.nanoTime() - snbVar3.a;
+                        long j6 = wnb.b;
+                        if (nanoTime < j6) {
+                            j3 = j6 - nanoTime;
+                            break;
+                        }
+                        do {
+                            unsafe = ex.a;
+                            if (unsafe.compareAndSwapObject(v7dVar2, v7d.f, snbVar3, (Object) null)) {
+                                ec9Var.a = snbVar3;
+                                j3 = -1;
+                                break;
+                            }
+                        } while (unsafe.getObjectVolatile(v7dVar2, j5) == snbVar3);
+                        v7dVar = v7dVar2;
+                    }
+                    j3 = -2;
+                }
+                if (j3 == j2) {
+                    snb snbVar4 = (snb) ec9Var.a;
+                    ec9Var.a = null;
+                    return snbVar4;
+                }
+                if (j3 > j) {
+                    j4 = Math.min(j4, j3);
+                }
+            }
+            i5++;
+            i3 = i;
+            i4 = i2;
+            snbVar2 = null;
+        }
+        if (j4 == Long.MAX_VALUE) {
+            j4 = 0;
+        }
+        this.e = j4;
+        return null;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:72:0x0004, code lost:
     
-        if (r1 == null) goto L37;
+        continue;
      */
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    /* JADX WARN: Code restructure failed: missing block: B:73:0x0004, code lost:
+    
+        continue;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:74:0x0004, code lost:
+    
+        continue;
+     */
+    @Override // java.lang.Thread, java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void close() {
-        int i;
-        kmb kmbVar;
-        if (s.compareAndSet(this, 0, 1)) {
-            Thread currentThread = Thread.currentThread();
-            ay2 ay2Var = currentThread instanceof ay2 ? (ay2) currentThread : null;
-            if (ay2Var == null || ay2Var.n != this) {
-                ay2Var = null;
-            }
-            synchronized (this.h) {
-                i = (int) (r.get(this) & 2097151);
-            }
-            if (1 <= i) {
-                int i2 = 1;
-                while (true) {
-                    Object b = this.h.b(i2);
-                    b.getClass();
-                    ay2 ay2Var2 = (ay2) b;
-                    if (ay2Var2 != ay2Var) {
-                        while (ay2Var2.getState() != Thread.State.TERMINATED) {
-                            LockSupport.unpark(ay2Var2);
-                            ay2Var2.join(10000L);
+    public final void run() {
+        dy2 dy2Var;
+        loop0: while (true) {
+            boolean z = false;
+            while (ey2.s.get(this.n) == 0) {
+                dy2 dy2Var2 = this.c;
+                dy2 dy2Var3 = dy2.e;
+                if (dy2Var2 == dy2Var3) {
+                    break loop0;
+                }
+                snb a = a(this.h);
+                if (a != null) {
+                    this.e = 0L;
+                    ey2 ey2Var = this.n;
+                    this.d = 0L;
+                    if (this.c == dy2.c) {
+                        this.c = dy2.b;
+                    }
+                    if (a.b) {
+                        if (h(dy2.b) && !ey2Var.e() && !ey2Var.d(ey2.r.get(ey2Var))) {
+                            ey2Var.e();
                         }
-                        c6d c6dVar = ay2Var2.a;
-                        z05 z05Var = this.f;
-                        c6dVar.getClass();
-                        kmb kmbVar2 = (kmb) ex.a(c6d.f, c6dVar, null);
-                        if (kmbVar2 != null) {
-                            z05Var.a(kmbVar2);
+                        try {
+                            a.run();
+                        } catch (Throwable th) {
+                            Thread currentThread = Thread.currentThread();
+                            currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, th);
                         }
-                        while (true) {
-                            kmb b2 = c6dVar.b();
-                            if (b2 == null) {
-                                break;
-                            } else {
-                                z05Var.a(b2);
+                        ey2.r.addAndGet(ey2Var, -2097152L);
+                        if (this.c != dy2Var3) {
+                            this.c = dy2.d;
+                        }
+                    } else {
+                        try {
+                            a.run();
+                        } catch (Throwable th2) {
+                            Thread currentThread2 = Thread.currentThread();
+                            currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th2);
+                        }
+                    }
+                } else {
+                    this.h = false;
+                    if (this.e == 0) {
+                        Object obj = this.nextParkedWorker;
+                        sy5 sy5Var = ey2.w;
+                        if (obj != sy5Var) {
+                            int i = -1;
+                            ex.a.putIntVolatile(this, s, -1);
+                            while (this.nextParkedWorker != ey2.w) {
+                                Unsafe unsafe = ex.a;
+                                long j = s;
+                                if (unsafe.getIntVolatile(this, j) == i) {
+                                    ey2 ey2Var2 = this.n;
+                                    AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = ey2.s;
+                                    if (atomicIntegerFieldUpdater.get(ey2Var2) == 0) {
+                                        dy2 dy2Var4 = this.c;
+                                        dy2 dy2Var5 = dy2.e;
+                                        if (dy2Var4 != dy2Var5) {
+                                            h(dy2.c);
+                                            Thread.interrupted();
+                                            if (this.d == 0) {
+                                                dy2Var = dy2Var5;
+                                                this.d = System.nanoTime() + this.n.c;
+                                            } else {
+                                                dy2Var = dy2Var5;
+                                            }
+                                            LockSupport.parkNanos(this.n.c);
+                                            if (System.nanoTime() - this.d >= 0) {
+                                                this.d = 0L;
+                                                ey2 ey2Var3 = this.n;
+                                                synchronized (ey2Var3.h) {
+                                                    if (!(atomicIntegerFieldUpdater.get(ey2Var3) != 0)) {
+                                                        AtomicLongFieldUpdater atomicLongFieldUpdater = ey2.r;
+                                                        if (((int) (atomicLongFieldUpdater.get(ey2Var3) & 2097151)) > ey2Var3.a) {
+                                                            if (unsafe.compareAndSwapInt(this, j, -1, 1)) {
+                                                                int i2 = this.indexInArray;
+                                                                f(0);
+                                                                ey2Var3.c(this, i2, 0);
+                                                                int andDecrement = (int) (atomicLongFieldUpdater.getAndDecrement(ey2Var3) & 2097151);
+                                                                if (andDecrement != i2) {
+                                                                    Object b = ey2Var3.h.b(andDecrement);
+                                                                    b.getClass();
+                                                                    cy2 cy2Var = (cy2) b;
+                                                                    ey2Var3.h.c(i2, cy2Var);
+                                                                    cy2Var.f(i2);
+                                                                    ey2Var3.c(cy2Var, andDecrement, i2);
+                                                                }
+                                                                ey2Var3.h.c(andDecrement, null);
+                                                                this.c = dy2Var;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            i = -1;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            ey2 ey2Var4 = this.n;
+                            AtomicLongFieldUpdater atomicLongFieldUpdater2 = ey2.n;
+                            if (this.nextParkedWorker == sy5Var) {
+                                while (true) {
+                                    long j2 = atomicLongFieldUpdater2.get(ey2Var4);
+                                    int i3 = this.indexInArray;
+                                    this.nextParkedWorker = ey2Var4.h.b((int) (j2 & 2097151));
+                                    ey2 ey2Var5 = ey2Var4;
+                                    AtomicLongFieldUpdater atomicLongFieldUpdater3 = atomicLongFieldUpdater2;
+                                    if (!atomicLongFieldUpdater3.compareAndSet(ey2Var5, j2, ((j2 + 2097152) & (-2097152)) | i3)) {
+                                        atomicLongFieldUpdater2 = atomicLongFieldUpdater3;
+                                        ey2Var4 = ey2Var5;
+                                    }
+                                }
                             }
                         }
-                    }
-                    if (i2 == i) {
-                        break;
+                    } else if (z) {
+                        h(dy2.c);
+                        Thread.interrupted();
+                        LockSupport.parkNanos(this.e);
+                        this.e = 0L;
                     } else {
-                        i2++;
+                        z = true;
                     }
                 }
             }
-            this.f.b();
-            this.e.b();
-            while (true) {
-                if (ay2Var != null) {
-                    kmbVar = ay2Var.a(true);
-                }
-                kmbVar = (kmb) this.e.d();
-                if (kmbVar == null && (kmbVar = (kmb) this.f.d()) == null) {
-                    break;
-                }
-                try {
-                    kmbVar.run();
-                } catch (Throwable th) {
-                    Thread currentThread2 = Thread.currentThread();
-                    currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
-                }
-            }
-            if (ay2Var != null) {
-                ay2Var.h(by2.e);
-            }
-            n.set(this, 0L);
-            r.set(this, 0L);
+            break loop0;
         }
-    }
-
-    public final boolean d(long j) {
-        int i = ((int) (2097151 & j)) - ((int) ((j & 4398044413952L) >> 21));
-        if (i < 0) {
-            i = 0;
-        }
-        int i2 = this.a;
-        if (i < i2) {
-            int a = a();
-            if (a == 1 && i2 > 1) {
-                a();
-            }
-            if (a > 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        cy2 cy2Var;
-        px5 px5Var;
-        int i;
-        while (true) {
-            AtomicLongFieldUpdater atomicLongFieldUpdater = n;
-            long j = atomicLongFieldUpdater.get(this);
-            ay2 ay2Var = (ay2) this.h.b((int) (2097151 & j));
-            if (ay2Var == null) {
-                ay2Var = null;
-                cy2Var = this;
-            } else {
-                long j2 = (2097152 + j) & (-2097152);
-                Object c = ay2Var.c();
-                while (true) {
-                    px5Var = w;
-                    if (c == px5Var) {
-                        i = -1;
-                        break;
-                    }
-                    if (c == null) {
-                        i = 0;
-                        break;
-                    }
-                    ay2 ay2Var2 = (ay2) c;
-                    i = ay2Var2.b();
-                    if (i != 0) {
-                        break;
-                    }
-                    c = ay2Var2.c();
-                    atomicLongFieldUpdater = atomicLongFieldUpdater;
-                    this = this;
-                }
-                if (i >= 0) {
-                    cy2 cy2Var2 = this;
-                    boolean compareAndSet = atomicLongFieldUpdater.compareAndSet(cy2Var2, j, j2 | i);
-                    cy2Var = cy2Var2;
-                    if (compareAndSet) {
-                        ay2Var.g(px5Var);
-                    }
-                    this = cy2Var;
-                } else {
-                    continue;
-                }
-            }
-            if (ay2Var == null) {
-                return false;
-            }
-            if (ay2.r.compareAndSet(ay2Var, -1, 0)) {
-                LockSupport.unpark(ay2Var);
-                return true;
-            }
-            this = cy2Var;
-        }
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b(runnable, false);
-    }
-
-    public final String toString() {
-        ArrayList arrayList = new ArrayList();
-        ag9 ag9Var = this.h;
-        int a = ag9Var.a();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        for (int i6 = 1; i6 < a; i6++) {
-            ay2 ay2Var = (ay2) ag9Var.b(i6);
-            if (ay2Var != null) {
-                c6d c6dVar = ay2Var.a;
-                c6dVar.getClass();
-                Object objectVolatile = ex.a.getObjectVolatile(c6dVar, c6d.f);
-                int a2 = c6dVar.a();
-                if (objectVolatile != null) {
-                    a2++;
-                }
-                int ordinal = ay2Var.c.ordinal();
-                if (ordinal == 0) {
-                    i++;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(a2);
-                    sb.append('c');
-                    arrayList.add(sb.toString());
-                } else if (ordinal == 1) {
-                    i2++;
-                    StringBuilder sb2 = new StringBuilder();
-                    sb2.append(a2);
-                    sb2.append('b');
-                    arrayList.add(sb2.toString());
-                } else if (ordinal == 2) {
-                    i3++;
-                } else if (ordinal == 3) {
-                    i4++;
-                    if (a2 > 0) {
-                        StringBuilder sb3 = new StringBuilder();
-                        sb3.append(a2);
-                        sb3.append('d');
-                        arrayList.add(sb3.toString());
-                    }
-                } else {
-                    if (ordinal != 4) {
-                        throw new iq2();
-                    }
-                    i5++;
-                }
-            }
-        }
-        long j = r.get(this);
-        StringBuilder sb4 = new StringBuilder();
-        sb4.append(this.d);
-        sb4.append('@');
-        sb4.append(u93.a(this));
-        sb4.append("[Pool Size {core = ");
-        int i7 = this.a;
-        sb4.append(i7);
-        sb4.append(", max = ");
-        ks2.w(sb4, this.b, "}, Worker States {CPU = ", i, ", blocking = ");
-        ks2.w(sb4, i2, ", parked = ", i3, ", dormant = ");
-        ks2.w(sb4, i4, ", terminated = ", i5, "}, running workers queues = ");
-        sb4.append(arrayList);
-        sb4.append(", global CPU queue size = ");
-        sb4.append(this.e.c());
-        sb4.append(", global blocking queue size = ");
-        sb4.append(this.f.c());
-        sb4.append(", Control State {created workers= ");
-        sb4.append((int) (2097151 & j));
-        sb4.append(", blocking tasks = ");
-        sb4.append((int) ((4398044413952L & j) >> 21));
-        sb4.append(", CPUs acquired = ");
-        sb4.append(i7 - ((int) ((j & 9223367638808264704L) >> 42)));
-        sb4.append("}]");
-        return sb4.toString();
+        h(dy2.e);
     }
 }

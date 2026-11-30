@@ -1,21 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class fu9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
+import java.util.function.IntSupplier;
 
-    static {
-        String str = xec.a;
-        c = "0";
-        d = "1";
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fu9 implements IntSupplier {
+    public final /* synthetic */ int a;
 
-    public fu9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override // java.util.function.IntSupplier
+    public final int getAsInt() {
+        return this.a;
     }
 }

@@ -1,66 +1,186 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class kpa extends jpa {
-    public Activity g0;
-    public final Rect h0;
-    public int i0;
-    public boolean j0;
+public final class kpa extends r7 {
+    public final jpa A0;
+    public boolean B0;
+    public n7 C0;
+    public boolean D0;
+    public boolean E0;
 
-    public kpa(Context context, Activity activity) {
-        super(context, null);
-        this.h0 = new Rect();
-        setActivity(activity);
+    public kpa(Context context, jpa jpaVar, int i, int i2, boolean z, trb trbVar) {
+        super(context, null, i, i2, z, trbVar);
+        this.D0 = true;
+        this.E0 = true;
+        this.A0 = jpaVar;
+        setDelegate(new gpa(jpaVar));
     }
 
-    @Override // jpa
-    public int Q() {
-        View rootView = getRootView();
-        Rect rect = this.h0;
-        getWindowVisibleDisplayFrame(rect);
-        if (this.j0) {
-            return ((rootView.getHeight() - (rect.top != 0 ? gl.m : 0)) - gl.p1(rootView)) - (rect.bottom - rect.top);
+    @Override // r7
+    public final void F() {
+        n7 n7Var = this.C0;
+        if (n7Var != null) {
+            n7Var.k(getSearchField());
         }
-        int height = (this.g0.getWindow().getDecorView().getHeight() - gl.p1(rootView)) - rootView.getBottom();
-        if (height <= Math.max(gl.M(10.0f), gl.m)) {
-            return 0;
-        }
-        return height;
     }
 
-    @Override // jpa
-    public void R() {
-        if (this.n == null && this.r.isEmpty()) {
+    @Override // r7
+    public final void G(boolean z) {
+        this.A0.a.F(z, true);
+    }
+
+    @Override // r7
+    public final r7 K(n7 n7Var) {
+        this.C0 = n7Var;
+        return this;
+    }
+
+    @Override // r7
+    public final r7 M() {
+        N();
+        return this;
+    }
+
+    @Override // r7
+    public final r7 N() {
+        this.B0 = true;
+        this.A0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override // r7
+    public final void P(CharSequence charSequence, boolean z) {
+        this.A0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override // r7
+    public final boolean T(boolean z) {
+        cpa cpaVar = this.A0.a;
+        if (!cpaVar.L) {
+            return cpaVar.F(z, true);
+        }
+        cpaVar.o(z);
+        return false;
+    }
+
+    public final void X() {
+        if (this.D0) {
             return;
         }
-        this.i0 = Q();
-        Point point = gl.q;
-        post(new q58((byte) 16, (Object) this, point.x > point.y));
+        super.setVisibility(8);
     }
 
-    @Override // jpa
-    public int getKeyboardHeight() {
-        return this.i0;
+    public final void Y(boolean z, boolean z2) {
+        boolean z3 = this.D0;
+        jpa jpaVar = this.A0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                jpaVar.f = true;
+                jpaVar.requestLayout();
+                return;
+            } else {
+                if (!z || getVisibility() == 0) {
+                    return;
+                }
+                super.setVisibility(0);
+                return;
+            }
+        }
+        this.D0 = z;
+        if (z) {
+            setEnabled(this.E0);
+            super.setVisibility(0);
+        } else {
+            this.E0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !jpaVar.isLaidOut()) {
+                super.setVisibility(8);
+            }
+        }
+        if (!z2 || !jpaVar.a.z()) {
+            jpaVar.f = true;
+        }
+        jpaVar.requestLayout();
     }
 
-    @Override // jpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        R();
+    public jpa getParentMenu() {
+        return this.A0;
     }
 
-    public void setActivity(Activity activity) {
-        this.g0 = activity;
+    @Override // r7
+    public EditTextBoldCursor getSearchField() {
+        return this.A0.a.getSearchField();
     }
 
-    public void setWithoutWindow(boolean z) {
-        this.j0 = z;
+    public n7 getSearchListener() {
+        return this.C0;
+    }
+
+    @Override // r7
+    public mpa getSubMenuOverlay() {
+        return this.A0.a.getMenuOverlay();
+    }
+
+    @Override // r7
+    public u47 getSubMenuOverlayHost() {
+        return this.A0.a;
+    }
+
+    @Override // r7
+    public final boolean j() {
+        jpa jpaVar = this.A0;
+        return !jpaVar.b || jpaVar.a.y();
+    }
+
+    @Override // r7
+    public final void o() {
+        this.A0.a.setSearchFieldText("");
+    }
+
+    @Override // r7
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.A0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override // r7
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.A0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        jpa jpaVar = this.A0;
+        if (jpaVar == null || i == 4) {
+            super.setVisibility(i);
+            return;
+        }
+        boolean z = false;
+        boolean z2 = i == 0;
+        cpa cpaVar = jpaVar.a;
+        if (jpaVar.isLaidOut() && cpaVar.z() && (!jpaVar.b || (cpaVar.y() && cpaVar.getActionModeFactor() > 0.0f))) {
+            z = true;
+        }
+        Y(z2, z);
+    }
+
+    @Override // r7
+    public final boolean v() {
+        return this.B0;
+    }
+
+    @Override // r7
+    public final boolean w() {
+        return this.A0.a.L;
+    }
+
+    @Override // r7
+    public final boolean x() {
+        return this.A0.a.L;
     }
 }

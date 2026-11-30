@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class q2e implements us7 {
-    public static final q2e a = new q2e();
+import android.content.Context;
 
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class q2e extends o23 {
+    public final ui7 b;
+
+    public q2e(ui7 ui7Var) {
+        super((byte) 4);
+        this.b = ui7Var;
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // o23
+    public final Object a(Object obj) {
+        oo5 oo5Var = (oo5) obj;
+        Context b = this.b.b();
+        a25.b.getClass();
+        return new qle(oo5Var, u25.a(b) >= 204700000 ? new usc(b, oo5Var) : new r31(b, oo5Var), ref.c());
     }
 }

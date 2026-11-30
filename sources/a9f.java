@@ -1,63 +1,62 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class a9f {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = km8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
-        }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+public final class a9f extends AbstractList implements l0f, RandomAccess {
+    public final wze a;
+
+    public a9f(wze wzeVar) {
+        this.a = wzeVar;
+    }
+
+    @Override // l0f
+    public final Object d(int i) {
+        return this.a.b.get(i);
+    }
+
+    @Override // l0f
+    public final void e(yre yreVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        lld lldVar = new lld((byte) 3);
+        lldVar.b = this.a.iterator();
+        return lldVar;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        m8e m8eVar = new m8e((byte) 1);
+        m8eVar.b = this.a.listIterator(i);
+        return m8eVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // l0f
+    public final List zzd() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // l0f
+    public final l0f zze() {
+        return this;
     }
 }

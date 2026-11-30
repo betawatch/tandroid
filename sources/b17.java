@@ -1,34 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b17 implements xt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kp b;
-    public final /* synthetic */ nb6 c;
-    public final /* synthetic */ nu6 d;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-    public /* synthetic */ b17(kp kpVar, nb6 nb6Var, nu6 nu6Var, byte b) {
-        this.a = b;
-        this.b = kpVar;
-        this.c = nb6Var;
-        this.d = nu6Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public class b17 {
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public b17(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // xt2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        nu6 nu6Var = this.d;
-        nb6 nb6Var = this.c;
-        kp kpVar = this.b;
-        d17 d17Var = (d17) obj;
-        switch (b) {
-            case 0:
-                d17Var.u(kpVar.b, (z07) kpVar.c, nb6Var, nu6Var);
-                break;
-            default:
-                d17Var.s(kpVar.b, (z07) kpVar.c, nb6Var, nu6Var);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof b17)) {
+            return false;
+        }
+        b17 b17Var = (b17) obj;
+        int i = b17Var.c;
+        String str = b17Var.a;
+        int i2 = b17Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

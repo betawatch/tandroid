@@ -1,6 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xz6 extends yz6 {
+public final /* synthetic */ class xz6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d07 b;
+
+    public /* synthetic */ xz6(d07 d07Var, byte b) {
+        this.a = b;
+        this.b = d07Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d07 d07Var = this.b;
+        switch (b) {
+            case 0:
+                d07Var.getClass();
+                return;
+            case 1:
+                synchronized (d07Var.a) {
+                    if (d07Var.v) {
+                        return;
+                    }
+                    final wda R0 = d07Var.t.R0();
+                    if (!d07Var.c.hasMessages(1)) {
+                        wda wdaVar = d07Var.s.c;
+                        mj8 mj8Var = R0.a;
+                        int i = mj8Var.b;
+                        mj8 mj8Var2 = wdaVar.a;
+                        if (i == mj8Var2.b && mj8Var.e == mj8Var2.e && mj8Var.h == mj8Var2.h && mj8Var.i == mj8Var2.i) {
+                            wz6 wz6Var = d07Var.g.b;
+                            sq5 L = wz6Var.L();
+                            for (int i2 = 0; i2 < L.size(); i2++) {
+                                final cz6 cz6Var = (cz6) L.get(i2);
+                                wz6Var.B0();
+                                final boolean Y = wz6Var.Y(cz6Var, 16);
+                                final boolean Y2 = wz6Var.Y(cz6Var, 17);
+                                d07Var.c(cz6Var, new c07() { // from class: yz6
+                                    @Override // c07
+                                    public final void b(bz6 bz6Var, int i3) {
+                                        bz6Var.i(i3, wda.this, Y, Y2, cz6Var.c);
+                                    }
+                                });
+                            }
+                            try {
+                                d07Var.h.l.i(0, R0, true, true, 0);
+                            } catch (RemoteException e) {
+                                xjd.d("MediaSessionImpl", "Exception in using media1 API", e);
+                            }
+                        }
+                    }
+                    d07Var.r();
+                    return;
+                }
+            default:
+                d07Var.r();
+                return;
+        }
+    }
 }

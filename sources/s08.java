@@ -1,42 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s08 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e18 b;
+public final class s08 extends wu3 {
+    public final /* synthetic */ byte i2;
 
-    public /* synthetic */ s08(e18 e18Var, byte b) {
-        this.a = b;
-        this.b = e18Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ s08(Context context, byte b) {
+        super(context);
+        this.i2 = b;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        e18 e18Var = this.b;
-        switch (b) {
+    @Override // pu3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.i2;
+        return false;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i2) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e18Var.b0 = floatValue;
-                e18Var.h(floatValue);
-                e18Var.setAlpha(e18Var.b0);
-                break;
+                return false;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = e18Var.e;
-                b6Var.setScaleX(gl.S1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(gl.S1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(gl.S1(0.0f, 1.0f, floatValue2));
-                TextView textView = e18Var.x;
-                textView.setScaleX(gl.S1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(gl.S1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(gl.S1(1.0f, 0.0f, floatValue2));
-                e18Var.s.setAlpha(gl.S1(0.0f, 1.0f, floatValue2));
-                break;
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

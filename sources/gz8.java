@@ -1,76 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class gz8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hz8 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class gz8 extends View {
+    public final /* synthetic */ hz8 a;
 
-    public /* synthetic */ gz8(hz8 hz8Var, byte b) {
-        this.a = b;
-        this.b = hz8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gz8(hz8 hz8Var, Context context) {
+        super(context);
+        this.a = hz8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        hz8 hz8Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = hz8Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    hz8Var.s = null;
-                    hz8Var.getClass();
-                    break;
-                }
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = hz8Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    hz8Var.s = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hz8 hz8Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = hz8Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    hz8Var.h = null;
-                }
-                ep7.e().k(100, 512);
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = hz8Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    hz8Var.s = null;
-                    if (hz8Var.x) {
-                        hz8Var.setLayerType(0, null);
-                    }
-                }
-                ep7.e().k(100, 512);
-                break;
-            default:
-                AnimatorSet animatorSet3 = hz8Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    hz8Var.s = null;
-                    gl.d3(new om8(this, (byte) 19));
-                }
-                ep7.e().k(100, 512);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        hz8 hz8Var = this.a;
+        RectF rectF = hz8Var.E;
+        Bitmap bitmap = hz8Var.H;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
         }
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawBitmap(hz8Var.H, (Rect) null, rectF, hz8Var.y);
     }
 }

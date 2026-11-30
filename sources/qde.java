@@ -1,71 +1,19 @@
 // default package
 
-import android.content.Context;
-import com.google.mlkit.nl.languageid.IdentifiedLanguage;
-import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qde extends ai7 {
-    public ThickLanguageIdentifier d;
-    public final Context e;
-    public final ibd f;
+public final class qde implements cu7 {
+    public static final qde a = new qde();
 
-    public qde(Context context, ibd ibdVar) {
-        this.e = context;
-        this.f = ibdVar;
-        ibdVar.getClass();
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    @Override // ai7
-    public final void b() {
-        vye.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
-        if (this.d == null) {
-            this.f.getClass();
-            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
-            this.d = thickLanguageIdentifier;
-            thickLanguageIdentifier.b();
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // ai7
-    public final void c() {
-        vye.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
-        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-        if (thickLanguageIdentifier != null) {
-            thickLanguageIdentifier.c();
-            this.d = null;
-        }
-    }
-
-    public final String e(String str) {
-        String str2;
-        if (this.d == null) {
-            b();
-        }
-        if (str.isEmpty()) {
-            return "und";
-        }
-        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-        vye.h(thickLanguageIdentifier);
-        ArrayList a = thickLanguageIdentifier.a(str);
-        int size = a.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                str2 = "";
-                break;
-            }
-            Object obj = a.get(i);
-            i++;
-            IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
-            if (!"unknown".equals(identifiedLanguage.a)) {
-                str2 = identifiedLanguage.a;
-                break;
-            }
-        }
-        return str2.isEmpty() ? "und" : "iw".equals(str2) ? "he" : str2;
+        throw null;
     }
 }

@@ -1,71 +1,69 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
-import java.util.Map;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xwd extends c4 {
-    public static final Parcelable.Creator<xwd> CREATOR = new exd(0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
+public final class xwd extends v15 {
+    public final npa F;
+    public final npa G;
+    public final npa H;
 
-    public xwd(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        vye.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            vye.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
-        }
-        this.b = hashMap;
-        this.c = bArr;
+    public xwd(ie4 ie4Var, b25 b25Var, c25 c25Var, Context context, Looper looper) {
+        super(23, ie4Var, b25Var, c25Var, context, looper);
+        this.F = new npa(0);
+        this.G = new npa(0);
+        this.H = new npa(0);
     }
 
-    public final String toString() {
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
-        HashMap hashMap = this.b;
-        sb.append(", numAssets=" + hashMap.size());
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
+    @Override // hg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
-        }
-        sb.append("\n  ]");
-        return sb.toString();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        return queryLocalInterface instanceof fcf ? (fcf) queryLocalInterface : new fcf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        vye.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+    @Override // hg0
+    public final l94[] f() {
+        return aud.a;
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override // hg0
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
         }
-        a1f.b(parcel, 4, bundle);
-        a1f.c(parcel, 5, this.c);
-        a1f.s(parcel, r);
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override // hg0
+    public final boolean x() {
+        return true;
     }
 }

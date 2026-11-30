@@ -1,60 +1,31 @@
 // default package
 
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class cs4 implements k1a {
-    public final SparseArray a;
-    public final SparseArray b;
-    public final long c;
-    public final long d;
-    public final int e;
+public final class cs4 {
+    public int a;
+    public jq4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public e56 h;
+    public e56 i;
 
-    public cs4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
-        this.a = sparseArray;
-        this.b = sparseArray2;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
+    public cs4(int i, jq4 jq4Var) {
+        this.a = i;
+        this.b = jq4Var;
+        e56 e56Var = e56.e;
+        this.h = e56Var;
+        this.i = e56Var;
     }
 
-    @Override // k1a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // k1a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // k1a
-    public final j1a e(long j) {
-        SparseArray sparseArray = this.a;
-        int i = this.e;
-        long[] jArr = (long[]) sparseArray.get(i);
-        SparseArray sparseArray2 = this.b;
-        long[] jArr2 = (long[]) sparseArray2.get(i);
-        if (jArr == null || jArr2 == null) {
-            jArr = (long[]) sparseArray.get(i);
-            jArr2 = (long[]) sparseArray2.get(i);
-            if (jArr == null || jArr2 == null) {
-                jArr = (long[]) sparseArray.valueAt(0);
-                jArr2 = (long[]) sparseArray2.valueAt(0);
-            }
-        }
-        if (jArr.length == 0 || j < jArr[0]) {
-            m1a m1aVar = new m1a(0L, this.d);
-            return new j1a(m1aVar, m1aVar);
-        }
-        int f = xec.f(jArr, j, true);
-        m1a m1aVar2 = new m1a(jArr[f], jArr2[f]);
-        return new j1a(m1aVar2, m1aVar2);
-    }
-
-    @Override // k1a
-    public final long h() {
-        return this.c;
+    public cs4(int i, jq4 jq4Var, int i2) {
+        this.a = i;
+        this.b = jq4Var;
+        e56 e56Var = e56.e;
+        this.h = e56Var;
+        this.i = e56Var;
     }
 }

@@ -1,42 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nof extends a15 {
-    @Override // hg0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class nof extends c4 {
+    public static final Parcelable.Creator<nof> CREATOR = new cpf((byte) 5);
+    public final boolean a;
+
+    public nof(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof zje ? (zje) queryLocalInterface : new zje(iBinder);
+        return (obj instanceof nof) && this.a == ((nof) obj).a;
     }
 
-    @Override // hg0
-    public final j94[] f() {
-        return sld.b;
+    public final int hashCode() {
+        return this.a ? 1 : 0;
     }
 
-    @Override // hg0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

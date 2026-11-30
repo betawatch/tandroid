@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzaf extends oib implements ft4 {
+final class zzaf extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -14,23 +14,23 @@ final class zzaf extends oib implements ft4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzajVar;
         this.zzc = str;
         this.zzd = zzhkVar;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, kx2Var);
         zzafVar.zze = obj;
         return zzafVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzaf) create((fy2) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     @Override // qf0
@@ -38,9 +38,9 @@ final class zzaf extends oib implements ft4 {
         zzxx zzp;
         List list;
         int i = this.zza;
-        k0f.b(obj);
+        e2f.b(obj);
         if (i == 0) {
-            dy2 dy2Var = (dy2) this.zze;
+            fy2 fy2Var = (fy2) this.zze;
             ArrayList arrayList = new ArrayList();
             zzaj zzajVar = this.zzb;
             String str = this.zzc;
@@ -55,18 +55,18 @@ final class zzaf extends oib implements ft4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(cxd.b(dy2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(czd.b(fy2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            fw5[] fw5VarArr = (fw5[]) arrayList2.toArray(new fw5[0]);
-            fw5[] fw5VarArr2 = (fw5[]) Arrays.copyOf(fw5VarArr, fw5VarArr.length);
+            ix5[] ix5VarArr = (ix5[]) arrayList2.toArray(new ix5[0]);
+            ix5[] ix5VarArr2 = (ix5[]) Arrays.copyOf(ix5VarArr, ix5VarArr.length);
             this.zza = 1;
-            Object c = lud.c(fw5VarArr2, this);
-            ey2 ey2Var = ey2.a;
-            if (c == ey2Var) {
-                return ey2Var;
+            Object c = bxd.c(ix5VarArr2, this);
+            gy2 gy2Var = gy2.a;
+            if (c == gy2Var) {
+                return gy2Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new rg9(zzp);
+        return new yh9(zzp);
     }
 }

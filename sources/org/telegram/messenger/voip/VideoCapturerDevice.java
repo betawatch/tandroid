@@ -19,10 +19,9 @@ import org.webrtc.Logging;
 import org.webrtc.ScreenCapturerAndroid;
 import org.webrtc.SurfaceTextureHelper;
 import org.webrtc.VideoCapturer;
-import org.webrtc.voiceengine.WebRtcAudioRecord;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public class VideoCapturerDevice {
     private static final int CAPTURE_FPS = 30;
     private static final int CAPTURE_HEIGHT = 720;
@@ -40,7 +39,7 @@ public class VideoCapturerDevice {
     private VideoCapturer videoCapturer;
     private SurfaceTextureHelper videoCapturerSurfaceTextureHelper;
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     class 1 extends MediaProjection.Callback {
         public 1() {
         }
@@ -54,11 +53,11 @@ public class VideoCapturerDevice {
 
         @Override // android.media.projection.MediaProjection.Callback
         public void onStop() {
-            gl.d3(new a((byte) 0));
+            hl.d3(new a((byte) 0));
         }
     }
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     class 3 implements CameraVideoCapturer.CameraSwitchHandler {
         final /* synthetic */ boolean val$frontFacing;
 
@@ -75,7 +74,7 @@ public class VideoCapturerDevice {
 
         @Override // org.webrtc.CameraVideoCapturer.CameraSwitchHandler
         public void onCameraSwitchDone(final boolean z) {
-            gl.d3(new Runnable() { // from class: org.telegram.messenger.voip.b
+            hl.d3(new Runnable() { // from class: org.telegram.messenger.voip.b
                 @Override // java.lang.Runnable
                 public final void run() {
                     VideoCapturerDevice.3.lambda$onCameraSwitchDone$0(z);
@@ -94,7 +93,7 @@ public class VideoCapturerDevice {
     public VideoCapturerDevice(boolean z) {
         Logging.enableLogToDebugOutput(Logging.Severity.LS_VERBOSE);
         Logging.d("VideoCapturerDevice", "device model = " + Build.MANUFACTURER + Build.MODEL);
-        gl.d3(new q58((byte) 25, (Object) this, z));
+        hl.d3(new x68((byte) 25, (Object) this, z));
     }
 
     public static void checkScreenCapturerSize() {
@@ -108,7 +107,7 @@ public class VideoCapturerDevice {
             }
             videoCapturerDevice.currentWidth = i2;
             videoCapturerDevice.currentHeight = screenCaptureSize.y;
-            videoCapturerDevice.handler.post(new n9c(videoCapturerDevice, screenCaptureSize, (byte) 14));
+            videoCapturerDevice.handler.post(new sac(videoCapturerDevice, screenCaptureSize, (byte) 15));
         }
     }
 
@@ -191,7 +190,7 @@ public class VideoCapturerDevice {
     }
 
     private void init(long j, String str) {
-        gl.d3(new z7b((Object) this, j, (Object) str, (byte) 11));
+        hl.d3(new g9b((Object) this, j, (Object) str, (byte) 11));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -209,12 +208,8 @@ public class VideoCapturerDevice {
             if (j2 != 0) {
                 this.nativeCapturerObserver = nativeGetJavaVideoCapturerObserver(j2);
                 this.videoCapturer.initialize(this.videoCapturerSurfaceTextureHelper, org.telegram.messenger.a.b, this.nativeCapturerObserver);
-                yc4.b("VideoCapturerDevice init(" + j + "): videoCapturer.startCapture SCREEN");
+                ed4.b("VideoCapturerDevice init(" + j + "): videoCapturer.startCapture SCREEN");
                 this.videoCapturer.startCapture(point.x, point.y, 30);
-                WebRtcAudioRecord webRtcAudioRecord = WebRtcAudioRecord.Instance;
-                if (webRtcAudioRecord != null) {
-                    webRtcAudioRecord.initDeviceAudioRecord(((ScreenCapturerAndroid) this.videoCapturer).getMediaProjection());
-                }
             }
         }
     }
@@ -228,7 +223,7 @@ public class VideoCapturerDevice {
         this.nativeCapturerObserver = nativeGetJavaVideoCapturerObserver;
         this.cameraRotationObserver = new CameraRotationObserver(nativeGetJavaVideoCapturerObserver, cameraEnumerator.isFrontFacing(str));
         this.videoCapturer.initialize(this.videoCapturerSurfaceTextureHelper, org.telegram.messenger.a.b, this.cameraRotationObserver);
-        yc4.b("VideoCapturerDevice init(" + j + "): videoCapturer.startCapture CAMERA");
+        ed4.b("VideoCapturerDevice init(" + j + "): videoCapturer.startCapture CAMERA");
         this.videoCapturer.startCapture(CAPTURE_WIDTH, CAPTURE_HEIGHT, 30);
     }
 
@@ -252,7 +247,7 @@ public class VideoCapturerDevice {
                     this.currentWidth = screenCaptureSize.x;
                     this.currentHeight = screenCaptureSize.y;
                     this.videoCapturerSurfaceTextureHelper = SurfaceTextureHelper.create("ScreenCapturerThread", eglBase.getEglBaseContext());
-                    this.handler.post(new z7b((Object) this, j, (Object) screenCaptureSize, (byte) 12));
+                    this.handler.post(new g9b((Object) this, j, (Object) screenCaptureSize, (byte) 12));
                     return;
                 }
                 return;
@@ -277,10 +272,10 @@ public class VideoCapturerDevice {
             if (this.videoCapturer == null) {
                 this.videoCapturer = camera2Enumerator.createCapturer(str2, new 2());
                 this.videoCapturerSurfaceTextureHelper = SurfaceTextureHelper.create("VideoCapturerThread", eglBase.getEglBaseContext());
-                this.handler.post(new h39((Object) this, (Object) camera2Enumerator, (Object) str2, j, (byte) 18));
+                this.handler.post(new n49((Object) this, (Object) camera2Enumerator, (Object) str2, j, (byte) 18));
             } else {
-                yc4.b("VideoCapturerDevice init(" + j + "): videoCapturer.switchCamera CAMERA");
-                this.handler.post(new zs6((Object) this, camera2Enumerator.isFrontFacing(str2), (Object) str2, (byte) 27));
+                ed4.b("VideoCapturerDevice init(" + j + "): videoCapturer.switchCamera CAMERA");
+                this.handler.post(new bu6((Object) this, camera2Enumerator.isFrontFacing(str2), (Object) str2, (byte) 27));
             }
         }
     }
@@ -299,18 +294,14 @@ public class VideoCapturerDevice {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onDestroy$8() {
-        WebRtcAudioRecord webRtcAudioRecord;
-        if ((this.videoCapturer instanceof ScreenCapturerAndroid) && (webRtcAudioRecord = WebRtcAudioRecord.Instance) != null) {
-            webRtcAudioRecord.stopDeviceAudioRecord();
-        }
         if (this.videoCapturer != null) {
-            yc4.b("VideoCapturerDevice onDestroy: videoCapturer.stopCapture");
+            ed4.b("VideoCapturerDevice onDestroy: videoCapturer.stopCapture");
             try {
                 this.videoCapturer.stopCapture();
                 this.videoCapturer.dispose();
                 this.videoCapturer = null;
             } catch (InterruptedException e) {
-                wtb.m(e);
+                llb.h(e);
                 return;
             }
         }
@@ -336,11 +327,11 @@ public class VideoCapturerDevice {
             }
             i++;
         }
-        this.handler.post(new ygc(this, b));
+        this.handler.post(new gic(this, b));
         try {
             this.thread.quitSafely();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -354,15 +345,15 @@ public class VideoCapturerDevice {
             sb.append(j);
             sb.append(", ");
             sb.append(i);
-            ck9.s("): videoCapturer.startCapture", sb);
+            jl9.r("): videoCapturer.startCapture", sb);
             this.videoCapturer.startCapture(CAPTURE_WIDTH, CAPTURE_HEIGHT, 30);
             return;
         }
         try {
-            yc4.b("VideoCapturerDevice onStateChanged(" + j + ", " + i + "): videoCapturer.stopCapture");
+            ed4.b("VideoCapturerDevice onStateChanged(" + j + ", " + i + "): videoCapturer.stopCapture");
             this.videoCapturer.stopCapture();
         } catch (InterruptedException e) {
-            wtb.m(e);
+            llb.h(e);
         }
     }
 
@@ -371,23 +362,23 @@ public class VideoCapturerDevice {
         if (this.nativePtr != j) {
             return;
         }
-        this.handler.post(new xgc(this, i, j));
+        this.handler.post(new fic(this, i, j));
     }
 
     private static native CapturerObserver nativeGetJavaVideoCapturerObserver(long j);
 
     private void onDestroy() {
-        km8.q(this.nativePtr, new StringBuilder("VideoCapturerDevice onDestroy ptr="));
+        tn8.q(this.nativePtr, new StringBuilder("VideoCapturerDevice onDestroy ptr="));
         this.nativePtr = 0L;
-        gl.d3(new ygc(this, (byte) 1));
+        hl.d3(new gic(this, (byte) 1));
     }
 
     private void onStateChanged(long j, int i) {
-        yc4.b("VideoCapturerDevice onStateChanged(" + j + ", " + i + ")");
-        gl.d3(new xgc(this, j, i));
+        ed4.b("VideoCapturerDevice onStateChanged(" + j + ", " + i + ")");
+        hl.d3(new fic(this, j, i));
     }
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     class 2 implements CameraVideoCapturer.CameraEventsHandler {
         public 2() {
         }
@@ -401,7 +392,7 @@ public class VideoCapturerDevice {
 
         @Override // org.webrtc.CameraVideoCapturer.CameraEventsHandler
         public void onFirstFrameAvailable() {
-            gl.d3(new a((byte) 1));
+            hl.d3(new a((byte) 1));
         }
 
         @Override // org.webrtc.CameraVideoCapturer.CameraEventsHandler

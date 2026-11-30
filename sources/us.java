@@ -5,9 +5,9 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class us implements gfc {
+public final /* synthetic */ class us implements ngc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class us implements gfc {
         this.b = oVar;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
         o oVar = this.b;
@@ -25,7 +25,7 @@ public final /* synthetic */ class us implements gfc {
                 b6 b6Var = oVar.r0;
                 float f = -((Integer) obj).intValue();
                 oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * gl.M(51.0f)) + f);
+                b6Var.setTranslationY(((1.0f - oVar.a1) * hl.M(51.0f)) + f);
                 break;
             case 1:
                 String str = (String) obj;
@@ -33,7 +33,7 @@ public final /* synthetic */ class us implements gfc {
                     oVar.i0.c0.setText(str);
                     xs0 xs0Var = oVar.i0.c0;
                     xs0Var.setSelection(xs0Var.getText().length());
-                    gl.F3(oVar.i0.c0);
+                    hl.F3(oVar.i0.c0);
                     break;
                 }
                 break;

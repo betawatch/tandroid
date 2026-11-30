@@ -12,11 +12,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class tu extends View implements pob {
+public final class tu extends View implements xpb {
     public TL_iv.pageBlockEmbedPost E;
-    public final wj5 a;
+    public final al5 a;
     public final dx b;
     public final ImageReceiver c;
     public final rb0 d;
@@ -30,18 +30,18 @@ public final class tu extends View implements pob {
     public int x;
     public int y;
 
-    public tu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public tu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
-        imageReceiver.q0(gl.M(20.0f));
-        imageReceiver.i0(gl.M(32.0f), gl.M(8.0f), gl.M(40.0f), gl.M(40.0f));
-        this.d = new rb0((kqb) null);
+        imageReceiver.q0(hl.M(20.0f));
+        imageReceiver.i0(hl.M(32.0f), hl.M(8.0f), hl.M(40.0f), hl.M(40.0f));
+        this.d = new rb0((trb) null);
     }
 
-    @Override // pob
+    @Override // xpb
     public final void k(ArrayList arrayList) {
         bw bwVar = this.f;
         if (bwVar != null) {
@@ -66,19 +66,19 @@ public final class tu extends View implements pob {
         super.onAttachedToWindow();
         bw bwVar = this.f;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.e;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
         bw bwVar3 = this.h;
         if (bwVar3 != null) {
-            bwVar3.i(this);
+            bwVar3.k(this);
         }
         bw bwVar4 = this.n;
         if (bwVar4 != null) {
-            bwVar4.i(this);
+            bwVar4.k(this);
         }
     }
 
@@ -87,19 +87,19 @@ public final class tu extends View implements pob {
         super.onDetachedFromWindow();
         bw bwVar = this.f;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.e;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
         bw bwVar3 = this.h;
         if (bwVar3 != null) {
-            bwVar3.f(this);
+            bwVar3.h(this);
         }
         bw bwVar4 = this.n;
         if (bwVar4 != null) {
-            bwVar4.f(this);
+            bwVar4.h(this);
         }
     }
 
@@ -110,7 +110,7 @@ public final class tu extends View implements pob {
         TL_iv.pageBlockEmbedPost pageblockembedpost = this.E;
         if (pageblockembedpost != null) {
             boolean z = pageblockembedpost instanceof uw;
-            wj5 wj5Var = this.a;
+            al5 al5Var = this.a;
             if (z) {
                 canvas2 = canvas;
             } else {
@@ -119,8 +119,8 @@ public final class tu extends View implements pob {
                 }
                 if (this.f != null) {
                     canvas.save();
-                    canvas.translate(gl.M((this.r ? 54 : 0) + 32), gl.M(this.e != null ? 10.0f : 19.0f));
-                    o.s(wj5Var, canvas, this, 0);
+                    canvas.translate(hl.M((this.r ? 54 : 0) + 32), hl.M(this.e != null ? 10.0f : 19.0f));
+                    o.s(al5Var, canvas, this, 0);
                     this.f.d(canvas, this);
                     canvas.restore();
                     i = 1;
@@ -129,20 +129,20 @@ public final class tu extends View implements pob {
                 }
                 if (this.e != null) {
                     canvas.save();
-                    canvas.translate(gl.M((this.r ? 54 : 0) + 32), gl.M(29.0f));
-                    o.s(wj5Var, canvas, this, i);
+                    canvas.translate(hl.M((this.r ? 54 : 0) + 32), hl.M(29.0f));
+                    o.s(al5Var, canvas, this, i);
                     this.e.d(canvas, this);
                     canvas.restore();
                     i++;
                 }
                 canvas2 = canvas;
-                canvas2.drawRect(gl.M(18.0f), gl.M(6.0f), gl.M(20.0f), this.y - (this.E.level == 0 ? gl.M(6.0f) : 0), o.s1);
+                canvas2.drawRect(hl.M(18.0f), hl.M(6.0f), hl.M(20.0f), this.y - (this.E.level == 0 ? hl.M(6.0f) : 0), o.s1);
                 r2 = i;
             }
             if (this.h != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w);
-                o.s(wj5Var, canvas2, this, r2);
+                o.s(al5Var, canvas2, this, r2);
                 this.h.d(canvas2, this);
                 canvas2.restore();
                 r2++;
@@ -150,7 +150,7 @@ public final class tu extends View implements pob {
             if (this.n != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w + this.x);
-                o.s(wj5Var, canvas2, this, r2);
+                o.s(al5Var, canvas2, this, r2);
                 this.n.d(canvas2, this);
                 canvas2.restore();
             }
@@ -161,7 +161,7 @@ public final class tu extends View implements pob {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(sc6.M0(2131754862, null));
+        StringBuilder sb = new StringBuilder(xd6.M0(2131754862, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -208,22 +208,22 @@ public final class tu extends View implements pob {
             boolean z = pageblockembedpost instanceof uw;
             dx dxVar = this.b;
             if (z) {
-                this.s = gl.M(18.0f);
-                this.w = gl.M(4.0f);
-                int M = size - gl.M(50.0f);
+                this.s = hl.M(18.0f);
+                this.w = hl.M(4.0f);
+                int M = size - hl.M(50.0f);
                 TL_iv.pageBlockEmbedPost pageblockembedpost2 = this.E;
                 bw m = o.m(this.a, this, null, pageblockembedpost2.caption.text, M, this.w, pageblockembedpost2, this.b);
                 this.h = m;
                 if (m != null) {
-                    int height = this.h.d.getHeight() + gl.M(4.0f);
+                    int height = this.h.d.getHeight() + hl.M(4.0f);
                     this.x = height;
-                    r14 = gl.M(4.0f) + height;
+                    r14 = hl.M(4.0f) + height;
                 }
                 TL_iv.pageBlockEmbedPost pageblockembedpost3 = this.E;
-                bw n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, dxVar.H ? c3b.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
+                bw n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, dxVar.H ? i4b.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
                 this.n = n2;
                 if (n2 != null) {
-                    r14 += this.n.d.getHeight() + gl.M(4.0f);
+                    r14 += this.n.d.getHeight() + hl.M(4.0f);
                 }
                 i3 = r14;
             } else {
@@ -239,49 +239,49 @@ public final class tu extends View implements pob {
                         rb0 rb0Var = this.d;
                         rb0Var.j(0L, str, null, null);
                         bwVar = null;
-                        this.c.c0(io5.i(tc4.x(e.sizes, gl.M(40.0f), true, null, false), e), "40_40", rb0Var, 0L, null, dxVar.F, 1);
+                        this.c.c0(mp5.i(zc4.x(e.sizes, hl.M(40.0f), true, null, false), e), "40_40", rb0Var, 0L, null, dxVar.F, 1);
                         String str2 = this.E.author;
-                        int M2 = size - gl.M((!this.r ? 54 : 0) + 50);
+                        int M2 = size - hl.M((!this.r ? 54 : 0) + 50);
                         TL_iv.pageBlockEmbedPost pageblockembedpost4 = this.E;
                         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                         bw bwVar5 = bwVar;
                         n = o.n(this.a, this, str2, null, M2, 0, pageblockembedpost4, alignment, 1, this.b);
                         this.f = n;
                         if (n != null) {
-                            n.s = gl.M((this.r ? 54 : 0) + 32);
-                            this.f.w = gl.M(this.e != null ? 10.0f : 19.0f);
+                            n.s = hl.M((this.r ? 54 : 0) + 32);
+                            this.f.w = hl.M(this.e != null ? 10.0f : 19.0f);
                         }
                         if (this.E.date == 0) {
-                            this.e = o.m(this.a, this, sc6.D0().h0().format(this.E.date * 1000), null, size - gl.M((this.r ? 54 : 0) + 50), gl.M(29.0f), this.E, this.b);
+                            this.e = o.m(this.a, this, xd6.D0().h0().format(this.E.date * 1000), null, size - hl.M((this.r ? 54 : 0) + 50), hl.M(29.0f), this.E, this.b);
                         } else {
                             this.e = bwVar5;
                         }
-                        int M3 = gl.M(56.0f);
+                        int M3 = hl.M(56.0f);
                         if (this.E.blocks.isEmpty()) {
                             this.h = bwVar5;
                             this.n = bwVar5;
                         } else {
-                            this.s = gl.M(32.0f);
-                            this.w = gl.M(56.0f);
-                            int M4 = size - gl.M(50.0f);
+                            this.s = hl.M(32.0f);
+                            this.w = hl.M(56.0f);
+                            int M4 = size - hl.M(50.0f);
                             TL_iv.pageBlockEmbedPost pageblockembedpost5 = this.E;
                             bw m2 = o.m(this.a, this, null, pageblockembedpost5.caption.text, M4, this.w, pageblockembedpost5, this.b);
                             this.h = m2;
                             if (m2 != null) {
-                                int height2 = this.h.d.getHeight() + gl.M(4.0f);
+                                int height2 = this.h.d.getHeight() + hl.M(4.0f);
                                 this.x = height2;
-                                M3 = ck9.w(4.0f, height2, M3);
+                                M3 = jl9.v(4.0f, height2, M3);
                             }
                             int i4 = M3;
                             TL_iv.pageBlockEmbedPost pageblockembedpost6 = this.E;
-                            bw n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, dxVar.H ? c3b.a() : alignment, 0, this.b);
+                            bw n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, dxVar.H ? i4b.a() : alignment, 0, this.b);
                             this.n = n3;
-                            M3 = n3 != null ? this.n.d.getHeight() + gl.M(4.0f) + i4 : i4;
+                            M3 = n3 != null ? this.n.d.getHeight() + hl.M(4.0f) + i4 : i4;
                         }
                         bwVar2 = this.e;
                         if (bwVar2 != null) {
-                            bwVar2.s = gl.M((this.r ? 54 : 0) + 32);
-                            this.e.w = gl.M(29.0f);
+                            bwVar2.s = hl.M((this.r ? 54 : 0) + 32);
+                            this.e.w = hl.M(29.0f);
                         }
                         bwVar3 = this.h;
                         if (bwVar3 != null) {
@@ -298,7 +298,7 @@ public final class tu extends View implements pob {
                 }
                 bwVar = null;
                 String str22 = this.E.author;
-                int M22 = size - gl.M((!this.r ? 54 : 0) + 50);
+                int M22 = size - hl.M((!this.r ? 54 : 0) + 50);
                 TL_iv.pageBlockEmbedPost pageblockembedpost42 = this.E;
                 Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
                 bw bwVar52 = bwVar;
@@ -308,7 +308,7 @@ public final class tu extends View implements pob {
                 }
                 if (this.E.date == 0) {
                 }
-                int M32 = gl.M(56.0f);
+                int M32 = hl.M(56.0f);
                 if (this.E.blocks.isEmpty()) {
                 }
                 bwVar2 = this.e;

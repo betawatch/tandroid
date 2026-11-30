@@ -1,31 +1,45 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ph3 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ph3 implements ngc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dk3 b;
-    public final /* synthetic */ float c;
+    public final /* synthetic */ Activity b;
 
-    public /* synthetic */ ph3(dk3 dk3Var, float f, byte b) {
+    public /* synthetic */ ph3(Activity activity, byte b) {
         this.a = b;
-        this.b = dk3Var;
-        this.c = f;
+        this.b = activity;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // ngc
+    public final void a(Object obj) {
         byte b = this.a;
-        float f = this.c;
-        dk3 dk3Var = this.b;
+        Activity activity = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                dk3Var.e4(f, valueAnimator);
+                if (bool.booleanValue()) {
+                    if (!e0f.a()) {
+                        e0f.f();
+                        break;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        break;
+                    }
+                }
                 break;
             default:
-                dk3Var.S3(f, valueAnimator);
+                if (bool.booleanValue()) {
+                    if (!e0f.a()) {
+                        e0f.f();
+                        break;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        break;
+                    }
+                }
                 break;
         }
     }

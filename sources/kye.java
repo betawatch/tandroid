@@ -1,130 +1,61 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public abstract class kye {
-    public static int a = 1500;
-
-    public static boolean a() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
+    public static ji7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i > 100) {
+            js3.e("Cannot read metadata.");
+            return null;
         }
-        if (activity == null) {
-            return false;
+        duplicate.position(duplicate.position() + 6);
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                j = -1;
+                break;
+            }
+            int i3 = duplicate.getInt();
+            duplicate.position(duplicate.position() + 4);
+            j = duplicate.getInt() & 4294967295L;
+            duplicate.position(duplicate.position() + 4);
+            if (1835365473 == i3) {
+                break;
+            }
+            i2++;
         }
-        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
-    }
-
-    public static void b(String[] strArr, String[] strArr2, gfc gfcVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) != 0) {
-                for (String str2 : strArr) {
-                    if (activity.shouldShowRequestPermissionRationale(str2)) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                        int i = pqb.L5;
-                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, pqb.w0(null, i, false), null);
-                        alertDialog$Builder.m(i, null);
-                        alertDialog$Builder.a.U = gl.T2(sc6.M0(2131747028, null));
-                        alertDialog$Builder.j(sc6.M0(2131747019, null), new ne(activity, (byte) 3));
-                        alertDialog$Builder.g(sc6.M0(2131751729, null), null);
-                        alertDialog$Builder.a.show();
-                        gfcVar.a(Boolean.FALSE);
-                        return;
-                    }
+        if (j != -1) {
+            duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+            duplicate.position(duplicate.position() + 12);
+            long j2 = duplicate.getInt() & 4294967295L;
+            for (int i4 = 0; i4 < j2; i4++) {
+                int i5 = duplicate.getInt();
+                long j3 = duplicate.getInt() & 4294967295L;
+                duplicate.getInt();
+                if (1164798569 == i5 || 1701669481 == i5) {
+                    duplicate.position((int) (j3 + j));
+                    ji7 ji7Var = new ji7();
+                    duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                    int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                    ji7Var.b = duplicate;
+                    ji7Var.a = position;
+                    int i6 = position - duplicate.getInt(position);
+                    ji7Var.c = i6;
+                    ji7Var.d = ji7Var.b.getShort(i6);
+                    return ji7Var;
                 }
-                e(strArr2, new w88(strArr2, activity, gfcVar, (byte) 1));
-                return;
             }
         }
-        gfcVar.a(Boolean.TRUE);
-    }
-
-    public static void c(int i, int i2, String[] strArr, String[] strArr2, gfc gfcVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) == 0) {
-                gfcVar.a(Boolean.TRUE);
-                return;
-            }
-        }
-        for (String str2 : strArr) {
-            if (!activity.shouldShowRequestPermissionRationale(str2)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                int i3 = pqb.L5;
-                alertDialog$Builder.l(i, 72, pqb.w0(null, i3, false), null);
-                alertDialog$Builder.m(i3, null);
-                alertDialog$Builder.a.U = gl.T2(sc6.M0(i2, null));
-                alertDialog$Builder.j(sc6.M0(2131747019, null), new ne(activity, (byte) 2));
-                alertDialog$Builder.g(sc6.M0(2131751729, null), null);
-                alertDialog$Builder.a.show();
-                gfcVar.a(Boolean.FALSE);
-                return;
-            }
-        }
-        e(strArr2, new w88(strArr2, activity, gfcVar, (byte) 0));
-    }
-
-    public static boolean d(String str) {
-        Context context = LaunchActivity.H1;
-        if (context == null) {
-            context = gl.X(a.b);
-        }
-        return context != null && context.checkSelfPermission(str) == 0;
-    }
-
-    public static void e(String[] strArr, gfc gfcVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        int i = a;
-        a = i + 1;
-        ap7[] ap7VarArr = new ap7[1];
-        ap7VarArr[0] = new x88(i, gfcVar, ap7VarArr);
-        ep7.e().a(ap7VarArr[0], ep7.s5);
-        activity.requestPermissions(strArr, i);
-    }
-
-    public static void f() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-        try {
-            activity.startActivity(intent);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+        js3.e("Cannot read metadata.");
+        return null;
     }
 }

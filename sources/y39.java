@@ -1,43 +1,44 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class y39 {
+    public final Class a;
+    public final Class b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class y39 extends MetricAffectingSpan implements LineHeightSpan {
-    public z39 a;
-
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        z39 z39Var = this.a;
-        if (z39Var.b) {
-            int i5 = z39Var.f ? 7 : 2;
-            if (i <= z39Var.c) {
-                fontMetricsInt.ascent -= gl.M((z39Var.n ? 2 : 0) + i5);
-                fontMetricsInt.top -= gl.M((this.a.n ? 2 : 0) + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = gl.M(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = gl.M(f) + fontMetricsInt.bottom;
-            }
-        }
+    public y39(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        if (textPaint == null) {
-            return;
-        }
-        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : kha.S0 - 2));
+    public static y39 a(Class cls) {
+        return new y39(x39.class, cls);
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : kha.S0 - 2));
-        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || y39.class != obj.getClass()) {
+            return false;
+        }
+        y39 y39Var = (y39) obj;
+        if (this.b.equals(y39Var.b)) {
+            return this.a.equals(y39Var.a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
+    }
+
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == x39.class) {
+            return cls.getName();
+        }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

@@ -1,21 +1,35 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class oq7 extends Switch {
-    public final /* synthetic */ pq7 b0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oq7(pq7 pq7Var, Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.b0 = pq7Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class oq7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    @Override // org.telegram.ui.Components.Switch
-    public final int a(int i) {
-        return this.b0.a(i);
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
+        }
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        }
+        return mediaStyle;
+    }
+
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
+    }
+
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
+    }
+
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

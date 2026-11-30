@@ -1,49 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bya implements zec {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ zec c;
-    public final /* synthetic */ gfc d;
+public final class bya extends zxa {
+    public final Paint c;
+    public final Matrix d;
+    public final RadialGradient e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public /* synthetic */ bya(gfc gfcVar, boolean[] zArr, zec zecVar) {
-        this.d = gfcVar;
-        this.b = zArr;
-        this.c = zecVar;
-    }
-
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        gfc gfcVar = this.d;
-        zec zecVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                if (gfcVar != null) {
-                    gfcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                zecVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                break;
-            default:
-                zArr[0] = true;
-                zecVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (gfcVar != null) {
-                    gfcVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ bya(boolean[] zArr, zec zecVar, gfc gfcVar) {
-        this.b = zArr;
-        this.c = zecVar;
-        this.d = gfcVar;
+    public bya(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.a = stargiftattributebackdrop.name;
+        this.b = stargiftattributebackdrop.getRarityPermille();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Matrix();
+        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, hl.M(200.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.e = radialGradient;
+        paint.setShader(radialGradient);
+        this.g = stargiftattributebackdrop.text_color | (-16777216);
+        int i = stargiftattributebackdrop.pattern_color;
+        this.h = i | (-16777216);
+        this.f = fn2.f(0.25f, stargiftattributebackdrop.edge_color | (-16777216), i | (-16777216));
     }
 }

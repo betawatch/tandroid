@@ -2,20 +2,20 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class jv1 extends cv1 {
-    public final /* synthetic */ kv1 Kd;
+    public final /* synthetic */ kv1 Nd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public jv1(kv1 kv1Var, Bundle bundle) {
         super(bundle);
-        this.Kd = kv1Var;
+        this.Nd = kv1Var;
     }
 
     @Override // cv1
-    public final void ka(boolean z) {
-        this.Kd.b(z);
+    public final void ja(boolean z) {
+        this.Nd.b(z);
     }
 
     @Override // org.telegram.ui.ActionBar.e

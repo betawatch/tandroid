@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.graphics.Rect;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class wk1 {
     public pf0 a;
@@ -214,7 +214,7 @@ public final class wk1 {
         float x = this.d - motionEvent.getX();
         float y = this.e - motionEvent.getY();
         if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-            if (Math.sqrt((y * y) + (x * x)) < gl.M(10.0f)) {
+            if (Math.sqrt((y * y) + (x * x)) < hl.M(10.0f)) {
                 float f3 = (this.d - pf0.l1) / this.b;
                 float f4 = this.l;
                 float f5 = this.k;
@@ -236,7 +236,7 @@ public final class wk1 {
                 }
                 this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
                 this.a.a(f2, f, true);
-                this.g.addUpdateListener(new zl(this, f5, f2, f4, f, (byte) 1));
+                this.g.addUpdateListener(new am(this, f5, f2, f4, f, (byte) 1));
                 this.g.setInterpolator(pf0.D1);
                 this.g.start();
             }

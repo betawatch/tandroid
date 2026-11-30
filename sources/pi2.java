@@ -1,32 +1,17 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class pi2 extends wkc {
-    public oi2 x0;
+public abstract class pi2 extends yx7 {
+    public abstract int j();
 
-    public pi2(Context context) {
-        super(context);
-        b(new ni2((kv8) this, (byte) 0));
-    }
-
-    public void setAdapter(oi2 oi2Var) {
-        this.x0 = oi2Var;
-        super.setAdapter((rw7) oi2Var);
-        if (oi2Var != null) {
-            x(oi2Var.j(), false);
+    public final int k(int i) {
+        int size = ((sw8) this).c.size();
+        int j = j();
+        if (i < j) {
+            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
         }
-    }
-
-    @Override // wkc
-    @Deprecated
-    public void setAdapter(rw7 rw7Var) {
-        if (rw7Var instanceof oi2) {
-            setAdapter((oi2) rw7Var);
-        } else {
-            q09.c();
-        }
+        int i2 = size - j;
+        return i >= i2 ? i - i2 : i - j;
     }
 }

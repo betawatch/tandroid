@@ -1,41 +1,42 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class l92 extends ClickableSpan {
-    public final /* synthetic */ byte a;
+public final class l92 extends pob {
+    public final /* synthetic */ byte a0 = 0;
 
-    public /* synthetic */ l92(byte b) {
-        this.a = b;
+    public l92(lv8 lv8Var, Context context, trb trbVar) {
+        super(18, trbVar, context, false, false);
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                n01.u(view.getContext(), "https://t.me/BotFather");
+    @Override // pob
+    public final int e(int i) {
+        switch (this.a0) {
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
                 break;
         }
+        return i;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    @Override // pob, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a0) {
             case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
+                canvas.drawLine(xd6.a0 ? 0.0f : hl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(20.0f) : 0), getMeasuredHeight() - 1, xrb.j0);
                 break;
             default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
+                super.onDraw(canvas);
                 break;
         }
     }
 
-    private final void a(View view) {
+    public /* synthetic */ l92(Context context) {
+        super(context);
     }
 }

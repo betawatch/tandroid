@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class b63 {
-    public final q29 a;
-    public final boolean b;
+public final class b63 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
 
-    public b63(q29 q29Var, boolean z) {
-        this.a = q29Var;
-        this.b = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public b63(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
+        this.c = i;
+        this.d = threadPolicy;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof b63) {
-            b63 b63Var = (b63) obj;
-            if (b63Var.a.equals(this.a) && b63Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new mv2((Object) this, (Object) runnable, (byte) 24));
+        Locale locale = Locale.ROOT;
+        newThread.setName(this.b + " Thread #" + this.a.getAndIncrement());
+        return newThread;
     }
 }

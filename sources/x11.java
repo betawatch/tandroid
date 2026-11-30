@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x11 implements at3 {
+public final /* synthetic */ class x11 implements et3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ a21 b;
     public final /* synthetic */ yt2 c;
@@ -13,8 +13,8 @@ public final /* synthetic */ class x11 implements at3 {
         this.b = a21Var;
     }
 
-    @Override // at3
-    public final void a(hsa hsaVar, float f, float f2) {
+    @Override // et3
+    public final void a(pta ptaVar, float f, float f2) {
         byte b = this.a;
         a21 a21Var = this.b;
         yt2 yt2Var = this.c;

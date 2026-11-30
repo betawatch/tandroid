@@ -1,122 +1,47 @@
 // default package
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class zn9 implements li9 {
-    public final /* synthetic */ io9 a;
-    public final /* synthetic */ fo9 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class zn9 extends sn9 {
+    public final Paint Z;
 
-    public zn9(fo9 fo9Var, io9 io9Var) {
-        this.b = fo9Var;
-        this.a = io9Var;
+    public zn9(wo9 wo9Var, Rect rect, int i) {
+        super(wo9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
-    @Override // li9
-    public final boolean F(mi9 mi9Var) {
-        return false;
+    @Override // sn9
+    public final int J() {
+        Rect rect = this.b;
+        return jl9.v(6.0f, rect.top, 1) + rect.bottom;
     }
 
-    @Override // li9
-    public final void M(CharSequence charSequence) {
-        fk9 fk9Var = this.b.F;
-        if (fk9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
+    @Override // sn9
+    public final int L() {
+        Rect rect = this.b;
+        return hl.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override // sn9
+    public final void X(Canvas canvas) {
+        wo9 wo9Var = this.a;
+        int v0 = xrb.v0(wo9Var.D() ? xrb.xl : xrb.wl, wo9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(v0);
+        float f = -wo9Var.S;
+        int i = wo9Var.C + wo9Var.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (wo9Var.s) {
+            r2 = hl.S1(this.U ? 1.0f : 0.0f, this.T ? 1.0f : 0.0f, wo9Var.t);
+        } else if (this.T) {
+            r2 = 1.0f;
         }
-        fk9Var.a.x4(charSequence.toString());
-    }
-
-    @Override // li9
-    public final void Q(Editable editable) {
-        TL_iv.pageTableCell pagetablecell = this.a.b;
-        if (pagetablecell != null) {
-            plb.d(pagetablecell, editable);
-        }
-        fo9 fo9Var = this.b;
-        fo9Var.w.requestLayout();
-        fk9 fk9Var = fo9Var.F;
-        if (fk9Var == null || fo9Var.a == null) {
-            return;
-        }
-        fk9Var.a();
-    }
-
-    @Override // li9
-    public final boolean W(boolean z) {
-        return this.b.u(this.a, z);
-    }
-
-    @Override // li9
-    public final void e(mi9 mi9Var) {
-        fk9 fk9Var = this.b.F;
-        if (fk9Var != null) {
-            xk9 xk9Var = fk9Var.a;
-            xk9Var.l4(mi9Var);
-            xk9Var.p3.j(mi9Var, true);
-        }
-    }
-
-    @Override // li9
-    public final boolean i() {
-        fo9 fo9Var = this.b;
-        fk9 fk9Var = fo9Var.F;
-        if (fk9Var == null || fo9Var.a == null) {
-            return false;
-        }
-        return fk9Var.a.Y4();
-    }
-
-    @Override // li9
-    public final void l(int i, int i2) {
-        kj9 kj9Var;
-        fo9 fo9Var = this.b;
-        fk9 fk9Var = fo9Var.F;
-        if (fk9Var == null || fo9Var.a == null || (kj9Var = fk9Var.a.R3) == null) {
-            return;
-        }
-        kj9Var.f(i, i2);
-    }
-
-    @Override // li9
-    public final void s(final mi9 mi9Var, final int i, final int i2) {
-        fk9 fk9Var;
-        final qob textSelectionHelper;
-        final int m;
-        fo9 fo9Var = this.b;
-        if (fo9Var.H || i == i2 || (fk9Var = fo9Var.F) == null || (textSelectionHelper = fk9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (!(textSelectionHelper.w() && textSelectionHelper.W == fo9Var) && (m = fo9Var.m(this.a.b)) >= 0) {
-            fo9Var.post(new Runnable() { // from class: yn9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    fo9 fo9Var2 = zn9.this.b;
-                    mi9 mi9Var2 = mi9Var;
-                    int length = mi9Var2.length();
-                    int i3 = i2;
-                    if (length < i3 || mi9Var2.getSelectionStart() == mi9Var2.getSelectionEnd() || !textSelectionHelper.i0(fo9Var2, m, i, i3)) {
-                        return;
-                    }
-                    fo9Var2.H = true;
-                    mi9Var2.setSelection(i3);
-                    fo9Var2.H = false;
-                }
-            });
-        }
-    }
-
-    @Override // li9
-    public final boolean w(mi9 mi9Var) {
-        return false;
-    }
-
-    @Override // li9
-    public final void G() {
-    }
-
-    @Override // li9
-    public final void U(mi9 mi9Var) {
+        float S1 = hl.S1((-1.0f) - (this.O != null ? r8.b.bottom : 0), hl.M(6.0f), r2);
+        canvas.drawRect(f, S1, f2, S1 + 1.0f, paint);
     }
 }

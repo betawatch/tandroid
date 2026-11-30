@@ -1,164 +1,182 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.media.RingtoneManager;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rr7 {
-    public final int a;
+public final class rr7 extends c4 {
+    public static final Parcelable.Creator<rr7> CREATOR;
+    public static final pee Z;
+    public static final int[] a0;
+    public final int E;
+    public final int F;
+    public final int G;
+    public final int H;
+    public final int I;
+    public final int J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final k2e W;
+    public final boolean X;
+    public final boolean Y;
+    public final ArrayList a;
+    public final int[] b;
+    public final long c;
+    public final String d;
+    public final int e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public rr7(int i) {
-        this.a = i;
+    static {
+        pce pceVar = bde.n;
+        Object[] objArr = {MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK, MediaIntentReceiver.ACTION_STOP_CASTING};
+        for (int i = 0; i < 2; i++) {
+            if (objArr[i] == null) {
+                p4d.j(jl9.j(i, "at index "));
+                return;
+            }
+        }
+        Z = bde.z(2, objArr);
+        a0 = new int[]{0, 1};
+        CREATOR = new bed((byte) 5);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00e0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(TLRPC.NotificationSound notificationSound, SharedPreferences.Editor editor, long j, long j2, int i) {
-        String str;
-        String str2;
-        String str3;
-        TLRPC.NotificationSound notificationSound2;
-        String str4;
-        if (notificationSound == null) {
-            return;
-        }
-        if (j != 0) {
-            String p = dr7.p(j, j2, true);
-            str = b00.i("sound_", p);
-            str3 = b00.i("sound_path_", p);
-            str2 = b00.i("sound_document_id_", p);
-        } else if (i == 0) {
-            str = "GroupSound";
-            str2 = "GroupSoundDocId";
-            str3 = "GroupSoundPath";
-        } else if (i == 3) {
-            str = "StoriesSound";
-            str2 = "StoriesSoundDocId";
-            str3 = "StoriesSoundPath";
-        } else if (i == 1) {
-            str = "GlobalSound";
-            str2 = "GlobalSoundDocId";
-            str3 = "GlobalSoundPath";
-        } else if (i == 4 || i == 5) {
-            str = "ReactionSound";
-            str2 = "ReactionSoundDocId";
-            str3 = "ReactionSoundPath";
+    public rr7(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
+        k2e k2eVar;
+        this.a = new ArrayList(list);
+        this.b = Arrays.copyOf(iArr, iArr.length);
+        this.c = j;
+        this.d = str;
+        this.e = i;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.E = i10;
+        this.F = i11;
+        this.G = i12;
+        this.H = i13;
+        this.I = i14;
+        this.J = i15;
+        this.K = i16;
+        this.L = i17;
+        this.M = i18;
+        this.N = i19;
+        this.O = i20;
+        this.P = i21;
+        this.Q = i22;
+        this.R = i23;
+        this.S = i24;
+        this.T = i25;
+        this.U = i26;
+        this.V = i27;
+        this.X = z;
+        this.Y = z2;
+        if (iBinder == null) {
+            k2eVar = null;
         } else {
-            str = "ChannelSound";
-            str2 = "ChannelSoundDocId";
-            str3 = "ChannelSoundPath";
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
+            k2eVar = queryLocalInterface instanceof k2e ? (k2e) queryLocalInterface : new k2e(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
         }
-        String str5 = str3;
-        String str6 = str;
-        String str7 = str2;
-        if (notificationSound instanceof TLRPC.TL_notificationSoundLocal) {
-            TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal = (TLRPC.TL_notificationSoundLocal) notificationSound;
-            if ("Default".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundDefault();
-            } else if ("NoSound".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundNone();
-            } else {
-                String str8 = tL_notificationSoundLocal.title;
-                if (str8 != null) {
-                    try {
-                        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
-                        ringtoneManager.setType(2);
-                        Cursor cursor = ringtoneManager.getCursor();
-                        while (cursor.moveToNext()) {
-                            String string = cursor.getString(1);
-                            str4 = cursor.getString(2) + "/" + cursor.getString(0);
-                            if (str8.equalsIgnoreCase(string)) {
-                                break;
-                            }
-                        }
-                    } catch (Throwable th) {
-                        yc4.g(th, true);
-                    }
-                }
-                str4 = null;
-                if (str4 == null) {
-                    return;
-                } else {
-                    tL_notificationSoundLocal.data = str4;
-                }
-            }
-            if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-                editor.putString(str6, "Default");
-                editor.putString(str5, "Default");
-                editor.remove(str7);
-                return;
-            }
-            if (notificationSound2 instanceof TLRPC.TL_notificationSoundNone) {
-                editor.putString(str6, "NoSound");
-                editor.putString(str5, "NoSound");
-                editor.remove(str7);
-                return;
-            } else {
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundLocal) {
-                    TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal2 = (TLRPC.TL_notificationSoundLocal) notificationSound2;
-                    editor.putString(str6, tL_notificationSoundLocal2.title);
-                    editor.putString(str5, tL_notificationSoundLocal2.data);
-                    editor.remove(str7);
-                    return;
-                }
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundRingtone) {
-                    TLRPC.TL_notificationSoundRingtone tL_notificationSoundRingtone = (TLRPC.TL_notificationSoundRingtone) notificationSound2;
-                    editor.putLong(str7, tL_notificationSoundRingtone.id);
-                    ot6.d0(this.a).A0.g(true);
-                    ot6.d0(this.a).A0.c(tL_notificationSoundRingtone.id);
-                    return;
-                }
-                return;
-            }
-        }
-        notificationSound2 = notificationSound;
-        if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-        }
+        this.W = k2eVar;
     }
 
-    public final SharedPreferences b() {
-        return ce7.s1(this.a).X3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = dr7.p(j, j2, true);
-        SharedPreferences b = b();
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(p);
-        return b.contains(sb.toString()) ? uv6.g(str, p, b(), i) : uv6.g(str, dr7.p(j, 0L, true), b(), i);
-    }
-
-    public final long d(long j, long j2) {
-        String p = dr7.p(j, j2, true);
-        if (b().contains("sound_document_id_" + p)) {
-            return b().getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = dr7.p(j, 0L, true);
-        return b().getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = dr7.p(j, j2, false);
-        if (b().contains("custom_" + p)) {
-            return b().getBoolean("custom_" + p, false);
-        }
-        String p2 = dr7.p(j, 0L, false);
-        return b().getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = dr7.p(j, j2, false);
-        if (b().contains("sound_path_" + p)) {
-            return b().getString("sound_path_" + p, null);
-        }
-        String p2 = dr7.p(j, 0L, false);
-        return b().getString("sound_path_" + p2, null);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.n(parcel, 2, this.a);
+        int[] iArr = this.b;
+        u2f.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
+        u2f.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        u2f.l(parcel, 5, this.d);
+        u2f.q(parcel, 6, 4);
+        parcel.writeInt(this.e);
+        u2f.q(parcel, 7, 4);
+        parcel.writeInt(this.f);
+        u2f.q(parcel, 8, 4);
+        parcel.writeInt(this.h);
+        u2f.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        u2f.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        u2f.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        u2f.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        u2f.q(parcel, 13, 4);
+        parcel.writeInt(this.x);
+        u2f.q(parcel, 14, 4);
+        parcel.writeInt(this.y);
+        u2f.q(parcel, 15, 4);
+        parcel.writeInt(this.E);
+        u2f.q(parcel, 16, 4);
+        parcel.writeInt(this.F);
+        u2f.q(parcel, 17, 4);
+        parcel.writeInt(this.G);
+        u2f.q(parcel, 18, 4);
+        parcel.writeInt(this.H);
+        u2f.q(parcel, 19, 4);
+        parcel.writeInt(this.I);
+        u2f.q(parcel, 20, 4);
+        parcel.writeInt(this.J);
+        u2f.q(parcel, 21, 4);
+        parcel.writeInt(this.K);
+        u2f.q(parcel, 22, 4);
+        parcel.writeInt(this.L);
+        u2f.q(parcel, 23, 4);
+        parcel.writeInt(this.M);
+        u2f.q(parcel, 24, 4);
+        parcel.writeInt(this.N);
+        u2f.q(parcel, 25, 4);
+        parcel.writeInt(this.O);
+        u2f.q(parcel, 26, 4);
+        parcel.writeInt(this.P);
+        u2f.q(parcel, 27, 4);
+        parcel.writeInt(this.Q);
+        u2f.q(parcel, 28, 4);
+        parcel.writeInt(this.R);
+        u2f.q(parcel, 29, 4);
+        parcel.writeInt(this.S);
+        u2f.q(parcel, 30, 4);
+        parcel.writeInt(this.T);
+        u2f.q(parcel, 31, 4);
+        parcel.writeInt(this.U);
+        u2f.q(parcel, 32, 4);
+        parcel.writeInt(this.V);
+        k2e k2eVar = this.W;
+        u2f.f(parcel, 33, k2eVar == null ? null : k2eVar.b);
+        u2f.q(parcel, 34, 4);
+        parcel.writeInt(this.X ? 1 : 0);
+        u2f.q(parcel, 35, 4);
+        parcel.writeInt(this.Y ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

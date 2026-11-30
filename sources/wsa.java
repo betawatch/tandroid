@@ -1,15 +1,23 @@
 // default package
 
-import android.graphics.Paint;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class wsa implements di7 {
+    @Override // di7
+    public final np4 a() {
+        return null;
+    }
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public class wsa extends r56 {
-    public wsa(pk1 pk1Var) {
-        super(pk1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (pf0.B1) {
-            this.c.setAntiAlias(false);
-        }
+    @Override // di7
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override // di7
+    public final void b(rv6 rv6Var) {
     }
 }

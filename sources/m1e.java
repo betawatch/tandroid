@@ -1,65 +1,19 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class m1e extends thd {
-    public static final m1e c;
-    public final ArrayList b;
+public final class m1e implements cu7 {
+    public static final m1e a = new m1e();
 
     static {
-        m1e m1eVar = new m1e(new ArrayList(10));
-        c = m1eVar;
-        m1eVar.a = false;
+        irb.z(irb.o(ogd.class, new lfd(1)));
     }
 
-    public m1e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // asd
-    public final asd f(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            q09.c();
-            return null;
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new m1e(arrayList2);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
+        throw null;
     }
 }

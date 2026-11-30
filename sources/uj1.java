@@ -2,47 +2,47 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class uj1 extends vm5 implements tj1 {
+public final class uj1 extends zn5 implements tj1 {
     public final String b;
     public final int c;
     public final int d;
     public final long e;
     public final long f;
-    public final vm5[] g;
+    public final zn5[] g;
 
-    public uj1(String str, int i, int i2, long j, long j2, vm5[] vm5VarArr) {
+    public uj1(String str, int i, int i2, long j, long j2, zn5[] zn5VarArr) {
         super("CHAP");
         String str2;
-        yye.f(i <= i2);
+        u0f.f(i <= i2);
         this.b = str;
         this.c = i;
         this.d = i2;
-        int length = vm5VarArr.length;
+        int length = zn5VarArr.length;
         int i3 = 0;
         while (true) {
             if (i3 >= length) {
                 str2 = null;
                 break;
             }
-            vm5 vm5Var = vm5VarArr[i3];
-            if (vm5Var instanceof ynb) {
-                ynb ynbVar = (ynb) vm5Var;
-                op5 op5Var = ynbVar.c;
-                if (ynbVar.a.equals("TIT2") && !op5Var.isEmpty()) {
-                    str2 = (String) op5Var.get(0);
+            zn5 zn5Var = zn5VarArr[i3];
+            if (zn5Var instanceof gpb) {
+                gpb gpbVar = (gpb) zn5Var;
+                sq5 sq5Var = gpbVar.c;
+                if (gpbVar.a.equals("TIT2") && !sq5Var.isEmpty()) {
+                    str2 = (String) sq5Var.get(0);
                     break;
                 }
             }
             i3++;
         }
         if (str2 != null) {
-            new zz5(null, str2);
+            new c16(null, str2);
         }
         this.e = j;
         this.f = j2;
-        this.g = vm5VarArr;
+        this.g = zn5VarArr;
     }
 
     public final boolean equals(Object obj) {

@@ -1,40 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class z36 {
-    public static final /* synthetic */ int[] a;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        int[] iArr = new int[a46.values().length];
-        try {
-            iArr[a46.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class z36 implements te7 {
+    public final /* synthetic */ qi5 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ Bundle f;
+    public final /* synthetic */ LaunchActivity h;
+
+    public z36(LaunchActivity launchActivity, qi5 qi5Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = qi5Var;
+        this.b = str;
+        this.c = eVar;
+        this.d = j;
+        this.e = num;
+        this.f = bundle;
+    }
+
+    @Override // te7
+    public final void a() {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            jj.r0((e) b00.g(1, launchActivity.e0), null, xd6.M0(2131748821, null), null);
         }
         try {
-            iArr[a46.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+            this.a.run();
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
+    }
+
+    @Override // te7
+    public final void l(boolean z) {
         try {
-            iArr[a46.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+            this.a.run();
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        try {
-            iArr[a46.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        LaunchActivity launchActivity = this.h;
+        if (launchActivity.isFinishing()) {
+            return;
         }
-        try {
-            iArr[a46.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
+        String str = this.b;
+        long j = this.d;
+        e eVar = this.c;
+        if (str == null || !(eVar instanceof cv1) || ((cv1) eVar).a() != j) {
+            if (eVar instanceof cv1) {
+                cv1 cv1Var = (cv1) eVar;
+                if (cv1Var.a() == j && this.e == null) {
+                    hl.B3(5.0f, cv1Var.A0, null);
+                    yw0.E.a();
+                    pr1 pr1Var = cv1Var.a0;
+                    for (int i = 0; i < pr1Var.getChildCount(); i++) {
+                        hl.B3(5.0f, pr1Var.getChildAt(i), null);
+                    }
+                    a actionBar = cv1Var.getActionBar();
+                    for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                        hl.B3(5.0f, actionBar.getChildAt(i2), null);
+                    }
+                }
+            }
+            eVar = new cv1(this.f);
+            ((ActionBarLayout) launchActivity.N()).S(eVar);
         }
-        try {
-            iArr[a46.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[a46.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        hl.e3(new lc7(this, this.b, this.d, eVar, (byte) 13), 150L);
     }
 }

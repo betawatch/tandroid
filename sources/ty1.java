@@ -15,21 +15,21 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ty1 implements y14 {
+public final class ty1 implements b24 {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public ty1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean A() {
         return this.a.o4;
     }
 
-    public final void B(View view, Object obj, String str, Object obj2, boolean z, int i, int i2, rp6 rp6Var, boolean z2) {
+    public final void B(View view, Object obj, String str, Object obj2, boolean z, int i, int i2, uq6 uq6Var, boolean z2) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         fz1 fz1Var = chatActivityEnterView.G0;
         cv1 cv1Var = chatActivityEnterView.E3;
@@ -39,37 +39,37 @@ public final class ty1 implements y14 {
             return;
         }
         if (c() && i == 0) {
-            ij.J(chatActivityEnterView.D3, cv1Var.a(), new qy1(this, view, obj, str, obj2, rp6Var, z2), chatActivityEnterView.K4);
+            jj.J(chatActivityEnterView.D3, cv1Var.a(), new qy1(this, view, obj, str, obj2, uq6Var, z2), chatActivityEnterView.K4);
             return;
         }
         if (chatActivityEnterView.H0 <= 0 || c()) {
-            ij.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new qw1(this, obj, rp6Var, z, i, i2, z2, str, obj2));
+            jj.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new qw1(this, obj, uq6Var, z, i, i2, z2, str, obj2));
             return;
         }
         az1 az1Var = chatActivityEnterView.O3;
         if (az1Var != null) {
-            az1Var.b1(view != null ? view : fz1Var, ((qoa) fz1Var.c).getText(), true);
+            az1Var.b1(view != null ? view : fz1Var, ((xpa) fz1Var.c).getText(), true);
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final long a() {
         return this.a.F3;
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean b() {
         cv1 cv1Var = this.a.E3;
         return cv1Var != null && cv1Var.L4();
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean c() {
         cv1 cv1Var = this.a.E3;
-        return cv1Var != null && cv1Var.W7();
+        return cv1Var != null && cv1Var.V7();
     }
 
-    @Override // y14
+    @Override // b24
     public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         sy1 sy1Var = chatActivityEnterView.P3;
@@ -90,28 +90,28 @@ public final class ty1 implements y14 {
             inputStickerSet.access_hash = stickerSet.access_hash;
             inputStickerSet.id = stickerSet.id;
         }
-        i7b i7bVar = new i7b(chatActivityEnterView.D3, eVar2, inputStickerSet, null, chatActivityEnterView, chatActivityEnterView.K4);
-        eVar2.showDialog(i7bVar);
+        p8b p8bVar = new p8b(chatActivityEnterView.D3, eVar2, inputStickerSet, null, chatActivityEnterView, chatActivityEnterView.K4);
+        eVar2.showDialog(p8bVar);
         if (z) {
-            i7bVar.I0();
+            p8bVar.I0();
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final void e(Object obj, Object obj2) {
         File file;
         ChatActivityEnterView chatActivityEnterView = this.a;
         cv1 cv1Var = chatActivityEnterView.E3;
         if (cv1Var != null) {
-            PhotoViewer.q0().T1(null, cv1Var, cv1Var.Ca);
+            PhotoViewer.r0().T1(null, cv1Var, cv1Var.Da);
             if (obj instanceof TLRPC.Document) {
-                tc4.H(chatActivityEnterView.R);
-                file = tc4.J((TLRPC.Document) obj);
+                zc4.H(chatActivityEnterView.R);
+                file = zc4.J((TLRPC.Document) obj);
             } else {
                 file = null;
             }
             if (file != null) {
-                File file2 = new File(tc4.A(4), file.getName());
+                File file2 = new File(zc4.A(4), file.getName());
                 if (!file.exists()) {
                     if (!file2.exists()) {
                         return;
@@ -120,24 +120,24 @@ public final class ty1 implements y14 {
                     }
                 }
                 ArrayList arrayList = new ArrayList();
-                rp6 rp6Var = new rp6(0, file.getAbsolutePath(), 0, false, 0, 0);
-                rp6Var.a = null;
-                rp6Var.b = true;
-                arrayList.add(rp6Var);
-                PhotoViewer.q0().o1(arrayList, 0, 12, false, new ry1(this, obj, obj2, rp6Var), chatActivityEnterView.E3);
+                uq6 uq6Var = new uq6(0, file.getAbsolutePath(), 0, false, 0, 0);
+                uq6Var.a = null;
+                uq6Var.b = true;
+                arrayList.add(uq6Var);
+                PhotoViewer.r0().o1(arrayList, 0, 12, false, new ry1(this, obj, obj2, uq6Var), chatActivityEnterView.E3);
             }
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final int f() {
         int threadMessageId;
         threadMessageId = this.a.getThreadMessageId();
         return threadMessageId;
     }
 
-    @Override // y14
-    public final void g(t8c t8cVar) {
+    @Override // b24
+    public final void g(aac aacVar) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         e eVar = chatActivityEnterView.E3;
         if (eVar == null) {
@@ -145,7 +145,7 @@ public final class ty1 implements y14 {
         }
         e eVar2 = eVar;
         if (eVar2 != null) {
-            chatActivityEnterView.P3 = new sy1(this, chatActivityEnterView.getContext(), eVar2, t8cVar, chatActivityEnterView.K4);
+            chatActivityEnterView.P3 = new sy1(this, chatActivityEnterView.getContext(), eVar2, aacVar, chatActivityEnterView.K4);
             az1 az1Var = chatActivityEnterView.O3;
             if (az1Var != null) {
                 az1Var.p(true);
@@ -154,19 +154,19 @@ public final class ty1 implements y14 {
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean h() {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        return chatActivityEnterView.F3 == pdc.h(chatActivityEnterView.R).e();
+        return chatActivityEnterView.F3 == wec.h(chatActivityEnterView.R).e();
     }
 
-    @Override // y14
+    @Override // b24
     public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        ot6.d0(chatActivityEnterView.R).i2(chatActivityEnterView.D3, stickerSetCovered, 0, chatActivityEnterView.E3, false, false);
+        qu6.d0(chatActivityEnterView.R).i2(chatActivityEnterView.D3, stickerSetCovered, 0, chatActivityEnterView.E3, false, false);
     }
 
-    @Override // y14
+    @Override // b24
     public final void j(int i) {
         int i2 = ChatActivityEnterView.X7;
         ChatActivityEnterView chatActivityEnterView = this.a;
@@ -179,12 +179,12 @@ public final class ty1 implements y14 {
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean k() {
         return true;
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean l() {
         ChatActivityEnterView chatActivityEnterView = this.a;
         TextView textView = chatActivityEnterView.w7;
@@ -198,7 +198,7 @@ public final class ty1 implements y14 {
         return true;
     }
 
-    @Override // y14
+    @Override // b24
     public final void m(String str) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         EditText editText = chatActivityEnterView.w7;
@@ -215,19 +215,19 @@ public final class ty1 implements y14 {
         try {
             try {
                 chatActivityEnterView.H3 = (byte) 2;
-                CharSequence m = yv3.m(str, editText.getPaint().getFontMetricsInt(), false, null, 0);
+                CharSequence m = bw3.m(str, editText.getPaint().getFontMetricsInt(), false, null, 0);
                 editText.setText(editText.getText().insert(selectionEnd, m));
                 int length = selectionEnd + m.length();
                 editText.setSelection(length, length);
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         } finally {
             chatActivityEnterView.H3 = (byte) 0;
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final void n() {
         Activity activity;
         ChatActivityEnterView chatActivityEnterView = this.a;
@@ -236,36 +236,36 @@ public final class ty1 implements y14 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.K4, activity);
-        String M0 = sc6.M0(2131752025, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = sc6.M0(2131752026, null);
-        alertDialog$Builder.j(sc6.M0(2131752056, null), new td1(this, (byte) 13));
-        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-        cv1Var.showDialog(hdVar);
+        String M0 = xd6.M0(2131752025, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        idVar.U = xd6.M0(2131752026, null);
+        alertDialog$Builder.j(xd6.M0(2131752056, null), new ce1(this, (byte) 12));
+        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+        cv1Var.showDialog(idVar);
     }
 
-    @Override // y14
+    @Override // b24
     public final float o() {
         return this.a.x0;
     }
 
-    @Override // y14
+    @Override // b24
     public final void p() {
         e eVar = this.a.E3;
         if (eVar == null) {
             eVar = LaunchActivity.Q();
         }
-        eVar.showDialog(new an8(eVar, 11, false));
+        eVar.showDialog(new io8(eVar, 11, false));
     }
 
-    @Override // y14
+    @Override // b24
     public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        ot6.d0(chatActivityEnterView.R).i2(chatActivityEnterView.D3, stickerSetCovered, 2, chatActivityEnterView.E3, false, false);
+        qu6.d0(chatActivityEnterView.R).i2(chatActivityEnterView.D3, stickerSetCovered, 2, chatActivityEnterView.E3, false, false);
     }
 
-    @Override // y14
+    @Override // b24
     public final void r(int i) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.O3.C();
@@ -273,7 +273,7 @@ public final class ty1 implements y14 {
         chatActivityEnterView.post(chatActivityEnterView.h4);
     }
 
-    @Override // y14
+    @Override // b24
     public final void s(ArrayList arrayList) {
         cv1 cv1Var = this.a.E3;
         if (cv1Var != null) {
@@ -281,17 +281,17 @@ public final class ty1 implements y14 {
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final void t() {
         this.a.invalidate();
     }
 
-    @Override // y14
+    @Override // b24
     public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
         B(view, obj, str, obj2, z, i, i2, null, false);
     }
 
-    @Override // y14
+    @Override // b24
     public final void v() {
         cv1 cv1Var = this.a.E3;
         if (cv1Var != null) {
@@ -299,18 +299,18 @@ public final class ty1 implements y14 {
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        hu3 hu3Var = chatActivityEnterView.w7;
-        if (hu3Var == null) {
-            hu3Var = chatActivityEnterView.F0;
+        lu3 lu3Var = chatActivityEnterView.w7;
+        if (lu3Var == null) {
+            lu3Var = chatActivityEnterView.F0;
         }
-        gl.d3(new us0(this, hu3Var, str, document, j, z));
+        hl.d3(new us0(this, lu3Var, str, document, j, z));
     }
 
-    @Override // y14
-    public final void x(View view, TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, int i) {
+    @Override // b24
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         fz1 fz1Var = chatActivityEnterView.G0;
         if (chatActivityEnterView.T7) {
@@ -327,7 +327,7 @@ public final class ty1 implements y14 {
                 if (view == null) {
                     view = fz1Var;
                 }
-                az1Var.b1(view, ((qoa) fz1Var.c).getText(), true);
+                az1Var.b1(view, ((xpa) fz1Var.c).getText(), true);
                 return;
             }
             return;
@@ -355,31 +355,31 @@ public final class ty1 implements y14 {
                     }
                 }
                 py1Var.q(j, true);
-                chatActivityEnterView.V0.z();
+                chatActivityEnterView.V0.y();
             }
             chatActivityEnterView.a2(false, true, false, true);
         }
-        chatActivityEnterView.e(document, str, obj, u57Var, false, z, i, 0);
-        if (fg3.B(chatActivityEnterView.F3) && y57.s3(document, false)) {
-            ce7.s1(chatActivityEnterView.S.a).E4(obj, document);
+        chatActivityEnterView.e(document, str, obj, w67Var, false, z, i, 0);
+        if (ig3.B(chatActivityEnterView.F3) && a77.s3(document, false)) {
+            ef7.s1(chatActivityEnterView.S.a).E4(obj, document);
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final void y(long j) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         cv1 cv1Var = chatActivityEnterView.E3;
         if (cv1Var != null) {
-            if (gl.P1()) {
+            if (hl.P1()) {
                 chatActivityEnterView.N0(false);
             }
-            le5 le5Var = new le5(j);
-            le5Var.h0(chatActivityEnterView.S2);
-            cv1Var.presentFragment(le5Var);
+            pf5 pf5Var = new pf5(j);
+            pf5Var.i0(chatActivityEnterView.S2);
+            cv1Var.presentFragment(pf5Var);
         }
     }
 
-    @Override // y14
+    @Override // b24
     public final boolean z() {
         return this.a.G2 != 0;
     }

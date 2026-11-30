@@ -1,27 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class yd4 extends jx2 {
-    public ae4 a;
-    public hd4 b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ ae4 e;
-    public int f;
+public final class yd4 {
+    public final String a;
+    public final String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yd4(ae4 ae4Var, jx2 jx2Var) {
-        super(jx2Var);
-        this.e = ae4Var;
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.a(null, this);
+    public yd4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

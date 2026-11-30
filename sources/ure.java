@@ -1,17 +1,18 @@
 // default package
 
-import java.io.Closeable;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class ure {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    public final /* synthetic */ byte a = 1;
+
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
     }
 }

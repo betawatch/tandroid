@@ -1,45 +1,76 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ColorPicker$RadioButton;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class om2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class om2 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1;
+    public final /* synthetic */ int O1;
+    public final /* synthetic */ p P1;
 
-    public /* synthetic */ om2(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ om2(p pVar, Context context, int i, byte b) {
+        super(context);
+        this.N1 = b;
+        this.P1 = pVar;
+        this.O1 = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.L == pVar.M) {
-                    pVar.H.setVisibility(4);
-                }
-                pVar.E = null;
+    @Override // android.view.View
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.N1) {
+            case 1:
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = hl.M(40.0f) + rect.bottom;
+                return globalVisibleRect;
+            default:
+                return super.getGlobalVisibleRect(rect, point);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.N1) {
+            case 1:
+                super.invalidate();
+                this.P1.F[this.O1 - 1].invalidate();
                 break;
             default:
-                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
-                if (pVar.L == 1) {
-                    pVar.G.setVisibility(4);
-                }
-                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
-                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
-                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.O1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        hl.F3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
                     }
                 }
-                pVar.E = null;
-                break;
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (isFocused()) {
+                    hl.F3(this);
+                    return super.onTouchEvent(motionEvent);
+                }
+                requestFocus();
+                return false;
         }
     }
 }

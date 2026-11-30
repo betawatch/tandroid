@@ -1,44 +1,51 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class sgc implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ uq9 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class sgc {
+    public static final ExecutorService a;
 
-    public sgc(uq9 uq9Var, View view) {
-        this.c = uq9Var;
-        hsa hsaVar = new hsa((Object) view, (rl4) hsa.p, 0.0f);
-        uq9Var.c = hsaVar;
-        hsaVar.m.a(1.0f);
-        ((hsa) uq9Var.c).m.b(350.0f);
+    static {
+        id3 id3Var = new id3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), id3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new c64(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Point point = gl.q;
-        boolean z = point.x > point.y;
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new dxb(countDownLatch, (byte) 8));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
         }
-        if (i6 == 0 || i6 == i2 || this.b) {
-            this.b = false;
-            return;
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else {
+            if (task.isCanceled()) {
+                throw new CancellationException("Task is already canceled");
+            }
+            if (!task.isComplete()) {
+                throw new TimeoutException();
+            }
+            qja.k(task.getException());
         }
-        uq9 uq9Var = this.c;
-        ((hsa) uq9Var.c).d();
-        if (view.getVisibility() != 0) {
-            view.setTranslationY(0.0f);
-            return;
-        }
-        ((hsa) uq9Var.c).m.i = 0.0d;
-        view.setTranslationY((i6 - i2) + 0.0f);
-        ((hsa) uq9Var.c).h();
     }
 }

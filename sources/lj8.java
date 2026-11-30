@@ -1,29 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface lj8 {
+    void A(int i, mj8 mj8Var, mj8 mj8Var2);
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class lj8 extends bj8 {
-    public final TLRPC.Document b;
-    public final Object c;
+    void B(tv6 tv6Var);
 
-    public lj8(Object obj, TLRPC.Document document) {
-        this.b = document;
-        this.c = obj;
-        y57.H2(document);
-        ImageReceiver imageReceiver = this.a;
-        boolean z = y57.t4(document) || y57.M4(document);
-        y57.K2(document, true);
-        imageReceiver.c0(io5.b(document), "38_38", vp3.f(document, pqb.cd, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
-    }
+    void C(tv6 tv6Var);
 
-    @Override // bj8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
-    }
+    void D(xvb xvbVar, int i);
+
+    void E(p64 p64Var);
+
+    void F(p64 p64Var);
+
+    void G(yc9 yc9Var);
+
+    void H(int i, boolean z);
+
+    void J(yi8 yi8Var);
+
+    void K(jj8 jj8Var);
+
+    void L(fi7 fi7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void a(fkc fkcVar);
+
+    void b(int i);
+
+    void c(kj8 kj8Var);
+
+    void d(int i);
+
+    void e(boolean z);
+
+    void f(int i);
+
+    void g(int i);
+
+    void h(boolean z);
+
+    void l(nz nzVar);
+
+    void m(a6c a6cVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, lv6 lv6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(y43 y43Var);
+
+    void z(d6c d6cVar);
 }

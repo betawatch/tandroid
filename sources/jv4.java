@@ -1,202 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class jv4 {
-    public final iv4 a;
-    public final int[] b;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-    public jv4(iv4 iv4Var, int[] iArr) {
-        if (iArr.length == 0) {
-            q09.c();
-            throw null;
-        }
-        this.a = iv4Var;
-        int length = iArr.length;
-        int i = 1;
-        if (length <= 1 || iArr[0] != 0) {
-            this.b = iArr;
-            return;
-        }
-        while (i < length && iArr[i] == 0) {
-            i++;
-        }
-        if (i == length) {
-            this.b = new int[]{0};
-            return;
-        }
-        int i2 = length - i;
-        int[] iArr2 = new int[i2];
-        this.b = iArr2;
-        System.arraycopy(iArr, i, iArr2, 0, i2);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class jv4 extends cv4 {
+    public final /* synthetic */ byte n0 = 0;
+    public final /* synthetic */ Object o0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jv4(int i, Context context, j63 j63Var, float f, String str) {
+        super(i, context, j63Var, null, true, f, false, false);
+        this.o0 = str;
     }
 
-    public final jv4 a(jv4 jv4Var) {
-        iv4 iv4Var = jv4Var.a;
-        iv4 iv4Var2 = this.a;
-        if (!iv4Var2.equals(iv4Var)) {
-            kr5.i("GenericGFPolys do not have same GenericGF field");
-            return null;
-        }
-        if (e()) {
-            return jv4Var;
-        }
-        if (jv4Var.e()) {
-            return this;
-        }
-        int[] iArr = jv4Var.b;
-        int[] iArr2 = this.b;
-        if (iArr2.length > iArr.length) {
-            iArr = iArr2;
-            iArr2 = iArr;
-        }
-        int[] iArr3 = new int[iArr.length];
-        int length = iArr.length - iArr2.length;
-        System.arraycopy(iArr, 0, iArr3, 0, length);
-        for (int i = length; i < iArr.length; i++) {
-            iArr3[i] = iArr2[i - length] ^ iArr[i];
-        }
-        return new jv4(iv4Var2, iArr3);
-    }
-
-    public final int b(int i) {
-        if (i == 0) {
-            return c(0);
-        }
-        int[] iArr = this.b;
-        if (i != 1) {
-            int i2 = iArr[0];
-            int length = iArr.length;
-            for (int i3 = 1; i3 < length; i3++) {
-                i2 = this.a.c(i, i2) ^ iArr[i3];
-            }
-            return i2;
-        }
-        int i4 = 0;
-        for (int i5 : iArr) {
-            iv4 iv4Var = iv4.h;
-            i4 ^= i5;
-        }
-        return i4;
-    }
-
-    public final int c(int i) {
-        return this.b[(r1.length - 1) - i];
-    }
-
-    public final int d() {
-        return this.b.length - 1;
-    }
-
-    public final boolean e() {
-        return this.b[0] == 0;
-    }
-
-    public final jv4 f(int i) {
-        iv4 iv4Var = this.a;
-        if (i == 0) {
-            return iv4Var.c;
-        }
-        if (i == 1) {
-            return this;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = iv4Var.c(iArr[i2], i);
-        }
-        return new jv4(iv4Var, iArr2);
-    }
-
-    public final jv4 g(jv4 jv4Var) {
-        iv4 iv4Var = jv4Var.a;
-        iv4 iv4Var2 = this.a;
-        if (!iv4Var2.equals(iv4Var)) {
-            kr5.i("GenericGFPolys do not have same GenericGF field");
-            return null;
-        }
-        if (e() || jv4Var.e()) {
-            return iv4Var2.c;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = jv4Var.b;
-        int length2 = iArr2.length;
-        int[] iArr3 = new int[(length + length2) - 1];
-        for (int i = 0; i < length; i++) {
-            int i2 = iArr[i];
-            for (int i3 = 0; i3 < length2; i3++) {
-                int i4 = i + i3;
-                iArr3[i4] = iArr3[i4] ^ iv4Var2.c(i2, iArr2[i3]);
-            }
-        }
-        return new jv4(iv4Var2, iArr3);
-    }
-
-    public final jv4 h(int i, int i2) {
-        if (i < 0) {
-            q09.c();
-            return null;
-        }
-        iv4 iv4Var = this.a;
-        if (i2 == 0) {
-            return iv4Var.c;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[i + length];
-        for (int i3 = 0; i3 < length; i3++) {
-            iArr2[i3] = iv4Var.c(iArr[i3], i2);
-        }
-        return new jv4(iv4Var, iArr2);
-    }
-
-    public final String toString() {
-        if (e()) {
-            return "0";
-        }
-        StringBuilder sb = new StringBuilder(d() << 3);
-        for (int d = d(); d >= 0; d--) {
-            int c = c(d);
-            if (c != 0) {
-                if (c < 0) {
-                    if (d == d()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    c = -c;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
+    @Override // cv4
+    public final void a() {
+        switch (this.n0) {
+            case 1:
+                qfb qfbVar = (qfb) this.o0;
+                qfbVar.N0.setTranslationY(qfbVar.n.getMeasuredHeight() - qfbVar.N0.h());
+                beb bebVar = qfbVar.r2;
+                if (bebVar != null) {
+                    bebVar.run();
+                    qfbVar.r2 = null;
+                    break;
                 }
-                if (d == 0 || c != 1) {
-                    iv4 iv4Var = this.a;
-                    if (c == 0) {
-                        iv4Var.getClass();
-                        q09.c();
-                        return null;
-                    }
-                    int i = iv4Var.b[c];
-                    if (i == 0) {
-                        sb.append('1');
-                    } else if (i == 1) {
-                        sb.append('a');
-                    } else {
-                        sb.append("a^");
-                        sb.append(i);
-                    }
-                }
-                if (d != 0) {
-                    if (d == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(d);
-                    }
-                }
-            }
+                break;
         }
-        return sb.toString();
+    }
+
+    @Override // cv4
+    public final void c(boolean z) {
+        switch (this.n0) {
+            case 1:
+                if (((qfb) this.o0).g0 == 0 && z) {
+                    hl.d3(new qbb(this, (byte) 6));
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                qfb qfbVar = (qfb) this.o0;
+                qfbVar.M0 = true;
+                qfbVar.d(false);
+                return true;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // cv4
+    public final String getTitle() {
+        switch (this.n0) {
+            case 0:
+                return (String) this.o0;
+            default:
+                return super.getTitle();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.n0) {
+            case 1:
+                super.setTranslationY(f);
+                qfb qfbVar = (qfb) this.o0;
+                if (qfbVar.l2) {
+                    float i = Utilities.i(1.0f - (f / (qfbVar.n.getMeasuredHeight() - qfbVar.N0.h())), 1.0f, 0.0f);
+                    qfbVar.r.b(hl.M(-32.0f) * i);
+                    qfbVar.r.setAlpha(1.0f - (0.6f * i));
+                    qfbVar.j0.setAlpha(1.0f - i);
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jv4(qfb qfbVar, int i, Context context, j63 j63Var, kq6 kq6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, j63Var, kq6Var, z, 1.39f, z2, z3);
+        this.o0 = qfbVar;
     }
 }

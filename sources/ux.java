@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ux extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -18,10 +18,10 @@ public final class ux extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public jj3 o;
+    public h44 o;
     public final Object a = new Object();
-    public final on d = new on();
-    public final on e = new on();
+    public final pn d = new pn((byte) 1);
+    public final pn e = new pn((byte) 1);
     public final ArrayDeque f = new ArrayDeque();
     public final ArrayDeque g = new ArrayDeque();
 
@@ -34,10 +34,10 @@ public final class ux extends MediaCodec.Callback {
         if (!arrayDeque.isEmpty()) {
             this.i = (MediaFormat) arrayDeque.getLast();
         }
-        on onVar = this.d;
-        onVar.c = onVar.b;
-        on onVar2 = this.e;
-        onVar2.c = onVar2.b;
+        pn pnVar = this.d;
+        pnVar.d = pnVar.c;
+        pn pnVar2 = this.e;
+        pnVar2.d = pnVar2.c;
         this.f.clear();
         arrayDeque.clear();
     }
@@ -83,19 +83,19 @@ public final class ux extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        f74 f74Var;
+        h74 h74Var;
         synchronized (this.a) {
             this.d.a(i);
-            jj3 jj3Var = this.o;
-            if (jj3Var != null && (f74Var = ((vn6) jj3Var.b).Y) != null) {
-                f74Var.a();
+            h44 h44Var = this.o;
+            if (h44Var != null && (h74Var = ((xo6) h44Var.b).Y) != null) {
+                h74Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        f74 f74Var;
+        h74 h74Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -105,9 +105,9 @@ public final class ux extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            jj3 jj3Var = this.o;
-            if (jj3Var != null && (f74Var = ((vn6) jj3Var.b).Y) != null) {
-                f74Var.a();
+            h44 h44Var = this.o;
+            if (h44Var != null && (h74Var = ((xo6) h44Var.b).Y) != null) {
+                h74Var.a();
             }
         }
     }

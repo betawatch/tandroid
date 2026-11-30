@@ -1,13 +1,40 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface xj3 {
-    boolean E();
+public final /* synthetic */ class xj3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zj3 b;
 
-    boolean q(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, k2c k2cVar);
+    public /* synthetic */ xj3(zj3 zj3Var, byte b) {
+        this.a = b;
+        this.b = zj3Var;
+    }
 
-    boolean s(dk3 dk3Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        zj3 zj3Var = this.b;
+        switch (b) {
+            case 0:
+                gk3 gk3Var = zj3Var.u0;
+                Context context = zj3Var.getContext();
+                i = ((e) gk3Var).currentAccount;
+                gk3Var.showDialog(new s66(3, i, null, context, gk3Var));
+                break;
+            default:
+                gk3 gk3Var2 = zj3Var.u0;
+                zi3 zi3Var = gk3Var2.N0;
+                if (zi3Var != null) {
+                    zi3Var.dismiss();
+                    gk3Var2.N0 = null;
+                    break;
+                }
+                break;
+        }
+    }
 }

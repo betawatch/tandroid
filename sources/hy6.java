@@ -1,339 +1,170 @@
 // default package
 
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
-import android.media.session.MediaSession;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.ResultReceiver;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.view.KeyEvent;
-import android.view.ViewConfiguration;
-import java.lang.ref.WeakReference;
+import android.os.RemoteException;
+import android.util.Log;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class hy6 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+    public final Context a;
+    public boolean b;
     public boolean c;
-    public WeakReference d;
-    public final MediaSession.Callback e;
-    public Handler f;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
+    public Object n;
 
-    public hy6(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Object();
-                this.e = new gy6(this, (byte) 1);
-                this.d = new WeakReference(null);
-                break;
-            default:
-                this.b = new Object();
-                this.e = new gy6(this, (byte) 0);
-                this.d = new WeakReference(null);
-                break;
+    public hy6(Context context, yj3 yj3Var) {
+        this.e = new d1(this, (byte) 10);
+        if (context == null) {
+            wd6.i("context must not be null");
+            throw null;
+        }
+        this.a = context;
+        if (yj3Var == null) {
+            this.d = new yj3((Object) new ComponentName(context, getClass()), (byte) 20);
+        } else {
+            this.d = yj3Var;
         }
     }
 
-    private boolean j(Intent intent) {
-        ky6 ky6Var;
-        d1 d1Var;
-        KeyEvent keyEvent;
-        if (Build.VERSION.SDK_INT < 27) {
-            synchronized (this.b) {
-                ky6Var = (ky6) this.d.get();
-                d1Var = (d1) this.f;
-            }
-            if (ky6Var != null && d1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
-                vz6 c = ky6Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    b(ky6Var, d1Var);
-                    return false;
-                }
-                if (keyEvent.getRepeatCount() != 0) {
-                    b(ky6Var, d1Var);
-                    return true;
-                }
-                if (!this.c) {
-                    this.c = true;
-                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
-                    return true;
-                }
-                d1Var.removeMessages(1);
-                this.c = false;
-                uh8 uh8Var = ky6Var.g;
-                if (((uh8Var == null ? 0L : uh8Var.e) & 32) != 0) {
-                    S();
-                }
-                return true;
-            }
+    public fy6 c(String str) {
+        if (str != null) {
+            return null;
         }
-        return false;
+        wd6.i("initialMemberRouteId cannot be null.");
+        return null;
     }
 
-    public void A(String str, Bundle bundle) {
-        byte b = this.a;
+    public abstract gy6 d(String str);
+
+    public gy6 e(String str, String str2) {
+        if (str == null) {
+            wd6.i("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return d(str);
+        }
+        wd6.i("routeGroupId cannot be null");
+        return null;
     }
 
-    public void G(long j) {
-        byte b = this.a;
+    public abstract void f(mx6 mx6Var);
+
+    public final void g(ip4 ip4Var) {
+        qy6.b();
+        if (((ip4) this.n) != ip4Var) {
+            this.n = ip4Var;
+            if (this.c) {
+                return;
+            }
+            this.c = true;
+            ((d1) this.e).sendEmptyMessage(1);
+        }
     }
 
-    public void M(int i) {
-        byte b = this.a;
+    public final void h(mx6 mx6Var) {
+        qy6.b();
+        if (Objects.equals((mx6) this.h, mx6Var)) {
+            return;
+        }
+        this.h = mx6Var;
+        if (this.b) {
+            return;
+        }
+        this.b = true;
+        ((d1) this.e).sendEmptyMessage(2);
     }
 
-    public void P(int i) {
-        byte b = this.a;
+    public abstract Object i(jt3 jt3Var, Context context);
+
+    public abstract void j();
+
+    public final boolean k() {
+        return m() != null;
     }
 
-    public void S() {
-        byte b = this.a;
-    }
-
-    public void V() {
-        byte b = this.a;
-    }
-
-    public void Y(long j) {
-        byte b = this.a;
-    }
-
-    public final void a(iy6 iy6Var, Handler handler) {
-        if (this.c) {
-            this.c = false;
-            handler.removeMessages(1);
-            PlaybackStateCompat playbackStateCompat = iy6Var.f;
-            long j = playbackStateCompat == null ? 0L : playbackStateCompat.e;
-            boolean z = playbackStateCompat != null && playbackStateCompat.a == 3;
-            boolean z2 = (516 & j) != 0;
-            boolean z3 = (j & 514) != 0;
-            if (z) {
-                if (z3) {
-                    k();
-                }
-            } else if (z2) {
-                n();
+    public final void l() {
+        synchronized (this.d) {
+            if (this.n == null) {
+                return;
+            }
+            try {
+                j();
+            } catch (RemoteException e) {
+                Log.e((String) this.e, "Could not finalize native handle", e);
             }
         }
     }
 
-    public final void b(ky6 ky6Var, Handler handler) {
-        if (this.c) {
-            this.c = false;
-            handler.removeMessages(1);
-            uh8 uh8Var = ky6Var.g;
-            long j = uh8Var == null ? 0L : uh8Var.e;
-            boolean z = uh8Var != null && uh8Var.a == 3;
-            boolean z2 = (516 & j) != 0;
-            boolean z3 = (j & 514) != 0;
-            if (z) {
-                if (z3) {
-                    k();
-                }
-            } else if (z2) {
-                n();
+    public final Object m() {
+        jt3 jt3Var;
+        synchronized (this.d) {
+            Object obj = this.n;
+            if (obj != null) {
+                return obj;
             }
-        }
-    }
-
-    public final void c0(iy6 iy6Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(iy6Var);
-            d1 d1Var = (d1) this.f;
-            if (d1Var != null) {
-                d1Var.removeCallbacksAndMessages(null);
-            }
-            this.f = handler != null ? new d1((Object) this, handler.getLooper(), (byte) 12) : null;
-        }
-    }
-
-    public final void d0(ky6 ky6Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(ky6Var);
-            d1 d1Var = (d1) this.f;
-            if (d1Var != null) {
-                d1Var.removeCallbacksAndMessages(null);
-            }
-            this.f = new d1((Object) this, handler.getLooper(), (byte) 11);
-        }
-    }
-
-    public boolean i(Intent intent) {
-        iy6 iy6Var;
-        d1 d1Var;
-        KeyEvent keyEvent;
-        switch (this.a) {
-            case 0:
-                return j(intent);
-            default:
-                if (Build.VERSION.SDK_INT >= 27) {
-                    return false;
+            try {
+                jt3Var = jt3.c(this.a, jt3.c, (String) this.f);
+            } catch (gt3 unused) {
+                String concat = "com.google.android.gms.vision.".concat((String) this.h);
+                if (Log.isLoggable("Vision", 3)) {
+                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
                 }
-                synchronized (this.b) {
-                    iy6Var = (iy6) this.d.get();
-                    d1Var = (d1) this.f;
-                }
-                if (iy6Var == null || d1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
-                    return false;
-                }
-                wz6 c = iy6Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    a(iy6Var, d1Var);
-                    return false;
-                }
-                if (keyEvent.getRepeatCount() != 0) {
-                    a(iy6Var, d1Var);
-                } else if (this.c) {
-                    d1Var.removeMessages(1);
-                    this.c = false;
-                    PlaybackStateCompat playbackStateCompat = iy6Var.f;
-                    if (((playbackStateCompat == null ? 0L : playbackStateCompat.e) & 32) != 0) {
-                        S();
+                try {
+                    jt3Var = jt3.c(this.a, jt3.b, concat);
+                } catch (gt3 e) {
+                    qve.a(e, "Error loading optional module %s", concat);
+                    if (!this.b) {
+                        String str = (String) this.h;
+                        if (Log.isLoggable("Vision", 3)) {
+                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                        }
+                        String str2 = (String) this.h;
+                        Intent intent = new Intent();
+                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
+                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+                        this.a.sendBroadcast(intent);
+                        this.b = true;
                     }
-                } else {
-                    this.c = true;
-                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                    jt3Var = null;
                 }
-                return true;
+            }
+            if (jt3Var != null) {
+                try {
+                    this.n = i(jt3Var, this.a);
+                } catch (RemoteException | gt3 e2) {
+                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                }
+            }
+            boolean z = this.c;
+            Object obj2 = this.n;
+            if (z) {
+                if (obj2 != null) {
+                    Log.w((String) this.e, "Native handle is now available.");
+                }
+            } else if (obj2 == null) {
+                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
+                this.c = true;
+            }
+            return this.n;
         }
     }
 
-    public void k() {
-        byte b = this.a;
-    }
-
-    public void n() {
-        byte b = this.a;
-    }
-
-    public void q(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void x(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private void T() {
-    }
-
-    private void U() {
-    }
-
-    private void W() {
-    }
-
-    private void X() {
-    }
-
-    private void l() {
-    }
-
-    private void m() {
-    }
-
-    private void o() {
-    }
-
-    private void p() {
-    }
-
-    public void F() {
-    }
-
-    public void b0() {
-    }
-
-    public void h() {
-    }
-
-    public void w() {
-    }
-
-    private void H(long j) {
-    }
-
-    private void I(long j) {
-    }
-
-    private void N(int i) {
-    }
-
-    private void O(int i) {
-    }
-
-    private void Q(int i) {
-    }
-
-    private void R(int i) {
-    }
-
-    private void Z(long j) {
-    }
-
-    private void a0(long j) {
-    }
-
-    public void E(rt6 rt6Var) {
-    }
-
-    public void J(float f) {
-    }
-
-    public void K(c59 c59Var) {
-    }
-
-    public void L(c59 c59Var) {
-    }
-
-    public void c(rt6 rt6Var) {
-    }
-
-    public void f(String str) {
-    }
-
-    public void t(String str) {
-    }
-
-    private void B(String str, Bundle bundle) {
-    }
-
-    private void C(String str, Bundle bundle) {
-    }
-
-    private void r(String str, Bundle bundle) {
-    }
-
-    private void s(String str, Bundle bundle) {
-    }
-
-    private void y(String str, Bundle bundle) {
-    }
-
-    private void z(String str, Bundle bundle) {
-    }
-
-    public void D(Uri uri, Bundle bundle) {
-    }
-
-    public void d(rt6 rt6Var, int i) {
-    }
-
-    public void g(String str, Bundle bundle) {
-    }
-
-    public void u(String str, Bundle bundle) {
-    }
-
-    public void v(Uri uri, Bundle bundle) {
-    }
-
-    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
+    public hy6(Context context, String str, String str2) {
+        this.d = new Object();
+        this.b = false;
+        this.c = false;
+        this.a = context;
+        this.e = str;
+        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
+        this.h = str2;
     }
 }

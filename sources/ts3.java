@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ts3 {
-    public final int a;
-    public final int b;
+import java.util.concurrent.TimeUnit;
 
-    public ts3(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public enum ts3 {
+    b(TimeUnit.NANOSECONDS),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(TimeUnit.MICROSECONDS),
+    c(TimeUnit.MILLISECONDS),
+    d(TimeUnit.SECONDS),
+    e(TimeUnit.MINUTES),
+    f(TimeUnit.HOURS),
+    h(TimeUnit.DAYS);
+
+    public final TimeUnit a;
+
+    ts3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

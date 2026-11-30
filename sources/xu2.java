@@ -1,98 +1,259 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.Comparator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xu2 implements RequestDelegate {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xu2 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uv2 b;
+    public final /* synthetic */ ef7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ xu2(uv2 uv2Var, byte b) {
+    public /* synthetic */ xu2(ef7 ef7Var, int i, byte b) {
         this.a = b;
-        this.b = uv2Var;
+        this.b = ef7Var;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x011b, code lost:
+    
+        if (r5 <= 0) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0069, code lost:
+    
+        if (r5 <= 0) goto L38;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x00c2, code lost:
+    
+        if (r5 <= 0) goto L73;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:103:0x0114  */
+    /* JADX WARN: Removed duplicated region for block: B:109:0x011f A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x0125 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0059 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x006d A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0073 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x00b2 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x00bb  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x00c6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x00cc A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x010b A[ADDED_TO_REGION] */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
         byte b = this.a;
-        final byte b2 = 1;
-        final uv2 uv2Var = this.b;
+        int i7 = this.c;
+        ef7 ef7Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new Runnable() { // from class: av2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        uv2 uv2Var2 = uv2Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    uv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    uv2Var2.H = (byte) 2;
-                                } else {
-                                    uv2Var2.H = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    uv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    uv2Var2.G = (byte) 2;
-                                } else {
-                                    uv2Var2.G = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
+                TLRPC.User X1 = ef7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
+                TLRPC.User X12 = ef7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
+                if (X1 != null) {
+                    if (X1.self) {
+                        i = i7 + 50000;
+                    } else {
+                        TLRPC.UserStatus userStatus = X1.status;
+                        if (userStatus != null) {
+                            i = userStatus.expires;
                         }
                     }
-                });
+                    if (X12 != null) {
+                        if (X12.self) {
+                            i2 = i7 + 50000;
+                        } else {
+                            TLRPC.UserStatus userStatus2 = X12.status;
+                            if (userStatus2 != null) {
+                                i2 = userStatus2.expires;
+                            }
+                        }
+                        if (i > 0 || i2 <= 0) {
+                            if (i < 0) {
+                                if (i2 < 0) {
+                                    if (i <= i2) {
+                                        if (i >= i2) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            }
+                            if (i == 0 || i2 == 0) {
+                                if ((i2 < 0 || i <= 0) && (i2 != 0 || i == 0)) {
+                                }
+                            }
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    i2 = 0;
+                    if (i > 0) {
+                    }
+                    if (i < 0) {
+                    }
+                    if (i == 0) {
+                    }
+                    if (i2 < 0) {
+                    }
+                }
+                i = 0;
+                if (X12 != null) {
+                }
+                i2 = 0;
+                if (i > 0) {
+                }
+                if (i < 0) {
+                }
+                if (i == 0) {
+                }
+                if (i2 < 0) {
+                }
                 break;
             case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        gl.d3(new ef2(uv2Var, tL_help_inviteText, b2));
-                        break;
+                TLRPC.User X13 = ef7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
+                TLRPC.User X14 = ef7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
+                if (X13 != null) {
+                    if (X13.self) {
+                        i3 = i7 + 50000;
+                    } else {
+                        TLRPC.UserStatus userStatus3 = X13.status;
+                        if (userStatus3 != null) {
+                            i3 = userStatus3.expires;
+                        }
                     }
+                    if (X14 != null) {
+                        if (X14.self) {
+                            i4 = i7 + 50000;
+                        } else {
+                            TLRPC.UserStatus userStatus4 = X14.status;
+                            if (userStatus4 != null) {
+                                i4 = userStatus4.expires;
+                            }
+                        }
+                        if (i3 > 0 || i4 <= 0) {
+                            if (i3 < 0) {
+                                if (i4 < 0) {
+                                    if (i3 <= i4) {
+                                        if (i3 >= i4) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            }
+                            if (i3 == 0 || i4 == 0) {
+                                if (i4 >= 0 && i3 == 0) {
+                                }
+                            }
+                        } else if (i3 <= i4) {
+                            if (i3 >= i4) {
+                            }
+                        }
+                    }
+                    i4 = 0;
+                    if (i3 > 0) {
+                    }
+                    if (i3 < 0) {
+                    }
+                    if (i3 == 0) {
+                    }
+                    if (i4 >= 0) {
+                    }
+                }
+                i3 = 0;
+                if (X14 != null) {
+                }
+                i4 = 0;
+                if (i3 > 0) {
+                }
+                if (i3 < 0) {
+                }
+                if (i3 == 0) {
+                }
+                if (i4 >= 0) {
                 }
                 break;
             default:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: av2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        uv2 uv2Var2 = uv2Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    uv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    uv2Var2.H = (byte) 2;
-                                } else {
-                                    uv2Var2.H = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    uv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    uv2Var2.G = (byte) 2;
-                                } else {
-                                    uv2Var2.G = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
+                TLObject tLObject = (TLObject) obj;
+                TLObject tLObject2 = (TLObject) obj2;
+                TLRPC.User X15 = tLObject2 instanceof TLRPC.TL_contact ? ef7Var.X1(Long.valueOf(((TLRPC.TL_contact) tLObject2).user_id)) : null;
+                TLRPC.User X16 = tLObject instanceof TLRPC.TL_contact ? ef7Var.X1(Long.valueOf(((TLRPC.TL_contact) tLObject).user_id)) : null;
+                if (X15 != null) {
+                    if (X15.self) {
+                        i5 = i7 + 50000;
+                    } else {
+                        TLRPC.UserStatus userStatus5 = X15.status;
+                        if (userStatus5 != null) {
+                            i5 = userStatus5.expires;
                         }
                     }
-                });
+                    if (X16 != null) {
+                        if (X16.self) {
+                            i6 = i7 + 50000;
+                        } else {
+                            TLRPC.UserStatus userStatus6 = X16.status;
+                            if (userStatus6 != null) {
+                                i6 = userStatus6.expires;
+                            }
+                        }
+                        if (i5 > 0 || i6 <= 0) {
+                            if (i5 < 0) {
+                                if (i6 < 0) {
+                                    if (i5 <= i6) {
+                                        if (i5 >= i6) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            }
+                            if (i5 == 0 || i6 == 0) {
+                                if (i6 >= 0 && i5 == 0) {
+                                }
+                            }
+                        } else if (i5 <= i6) {
+                            if (i5 >= i6) {
+                            }
+                        }
+                    }
+                    i6 = 0;
+                    if (i5 > 0) {
+                    }
+                    if (i5 < 0) {
+                    }
+                    if (i5 == 0) {
+                    }
+                    if (i6 >= 0) {
+                    }
+                }
+                i5 = 0;
+                if (X16 != null) {
+                }
+                i6 = 0;
+                if (i5 > 0) {
+                }
+                if (i5 < 0) {
+                }
+                if (i5 == 0) {
+                }
+                if (i6 >= 0) {
+                }
                 break;
         }
+        return 1;
     }
 }

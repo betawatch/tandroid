@@ -1,13 +1,22 @@
 // default package
 
-import android.os.Build;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class tif {
-    public static final int a;
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
     static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
+            }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
+        }
     }
 }

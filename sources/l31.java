@@ -4,17 +4,17 @@ import android.os.Bundle;
 import android.os.IBinder;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class l31 {
     public static final int b = p51.a;
     public final g31 a;
 
     public l31(byte[] bArr) {
-        lp5 p = op5.p();
+        pq5 p = sq5.p();
         int length = bArr.length;
         int i = b;
-        int g = xec.g(length, i);
+        int g = egc.g(length, i);
         for (int i2 = 0; i2 < g; i2++) {
             Bundle bundle = new Bundle();
             int i3 = i2 * i;
@@ -28,11 +28,11 @@ public final class l31 {
         IBinder binder = bundle.getBinder(m31.g);
         if (binder != null) {
             try {
-                op5 a = g31.a(binder);
+                sq5 a = g31.a(binder);
                 if (a.isEmpty()) {
-                    return xec.b;
+                    return egc.b;
                 }
-                byte[] byteArray = ((Bundle) ate.b(a)).getByteArray("bytes");
+                byte[] byteArray = ((Bundle) wue.b(a)).getByteArray("bytes");
                 if (byteArray != null) {
                     int size = a.size() - 1;
                     int i = b;
@@ -48,7 +48,7 @@ public final class l31 {
                     return bArr;
                 }
             } catch (RuntimeException e) {
-                bid.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                xjd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
                 return null;
             }
         }

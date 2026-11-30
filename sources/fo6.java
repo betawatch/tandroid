@@ -1,66 +1,118 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fo6 implements Handler.Callback {
-    public final Handler a;
-    public final /* synthetic */ go6 b;
+public final class fo6 implements di7 {
+    public final String a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public fo6(go6 go6Var, on6 on6Var) {
-        this.b = go6Var;
-        Handler q = xec.q(this);
-        this.a = q;
-        on6Var.m(this, q);
+    public fo6(String str, byte[] bArr, int i, int i2) {
+        boolean z;
+        byte b;
+        str.getClass();
+        switch (str) {
+            case "com.android.capture.fps":
+                if (i2 == 23 && bArr.length == 4) {
+                    z = true;
+                }
+                u0f.f(z);
+                break;
+            case "auxiliary.tracks.interleaved":
+                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
+                    z = true;
+                }
+                u0f.f(z);
+                break;
+            case "auxiliary.tracks.length":
+            case "auxiliary.tracks.offset":
+                if (i2 == 78 && bArr.length == 8) {
+                    z = true;
+                }
+                u0f.f(z);
+                break;
+            case "auxiliary.tracks.map":
+                u0f.f(i2 == 0);
+                break;
+        }
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final void a(long j) {
-        Surface surface;
-        go6 go6Var = this.b;
-        z9b z9bVar = go6Var.c1;
-        if (this != go6Var.Q1 || go6Var.c0 == null) {
-            return;
-        }
-        if (j == Long.MAX_VALUE) {
-            go6Var.M0 = true;
-            return;
-        }
-        try {
-            go6Var.I0(j);
-            xic xicVar = go6Var.L1;
-            if (!xicVar.equals(xic.d) && !xicVar.equals(go6Var.M1)) {
-                go6Var.M1 = xicVar;
-                z9bVar.t(xicVar);
-            }
-            go6Var.O0.e++;
-            lhc lhcVar = go6Var.f1;
-            boolean z = lhcVar.e != 3;
-            lhcVar.e = 3;
-            lhcVar.k.getClass();
-            lhcVar.g = xec.T(SystemClock.elapsedRealtime());
-            if (z && (surface = go6Var.v1) != null) {
-                z9bVar.s(surface);
-                go6Var.y1 = true;
-            }
-            go6Var.n0(j);
-        } catch (n64 e) {
-            go6Var.N0 = e;
-        }
+    @Override // di7
+    public final np4 a() {
+        return null;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
+    @Override // di7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final ArrayList d() {
+        u0f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        byte[] bArr = this.b;
+        byte b = bArr[1];
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < b; i = se4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+        }
+        return arrayList;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || fo6.class != obj.getClass()) {
             return false;
         }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = xec.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
+        fo6 fo6Var = (fo6) obj;
+        return this.a.equals(fo6Var.a) && Arrays.equals(this.b, fo6Var.b) && this.c == fo6Var.c && this.d == fo6Var.d;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + ls2.j(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String sb;
+        String str = this.a;
+        byte[] bArr = this.b;
+        int i = this.d;
+        if (i == 0) {
+            if (str.equals("auxiliary.tracks.map")) {
+                ArrayList d = d();
+                StringBuilder s = se4.s("track types = ");
+                new sy5(String.valueOf(','), (byte) 0).a(s, d.iterator());
+                sb = s.toString();
+            }
+            sb = egc.g0(bArr);
+        } else if (i == 1) {
+            sb = egc.r(bArr);
+        } else if (i == 23) {
+            u0f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(Float.intBitsToFloat(que.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+        } else if (i == 67) {
+            u0f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(que.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+        } else if (i != 75) {
+            if (i == 78) {
+                sb = String.valueOf(new i18(bArr).G());
+            }
+            sb = egc.g0(bArr);
+        } else {
+            sb = String.valueOf(bArr[0] & 255);
+        }
+        return se4.r("mdta: key=", str, ", value=", sb);
+    }
+
+    @Override // di7
+    public final void b(rv6 rv6Var) {
     }
 }

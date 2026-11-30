@@ -1,52 +1,28 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fe4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ je4 b;
+public final class fe4 extends lx2 {
+    public ge4 a;
+    public Object b;
+    public Object c;
+    public re4 d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ ge4 f;
+    public int h;
 
-    public /* synthetic */ fe4(je4 je4Var, byte b) {
-        this.a = b;
-        this.b = je4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fe4(ge4 ge4Var, lx2 lx2Var) {
+        super(lx2Var);
+        this.f = ge4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        je4 je4Var = this.b;
-        switch (b) {
-            case 0:
-                je4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
-                je4Var.i = a.p();
-                if (g11.a) {
-                    yc4.b("start upload on slow network = " + je4Var.i);
-                }
-                int i2 = je4Var.i ? 1 : 8;
-                while (i < i2) {
-                    je4Var.d();
-                    i++;
-                }
-                je4Var.e();
-                break;
-            case 1:
-                SparseIntArray sparseIntArray = je4Var.p;
-                while (i < sparseIntArray.size()) {
-                    ConnectionsManager.getInstance(je4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
-                    i++;
-                }
-                break;
-            case 2:
-                je4Var.q.clear();
-                break;
-            default:
-                je4Var.e();
-                break;
-        }
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.b(null, this);
     }
 }

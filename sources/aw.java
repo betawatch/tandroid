@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ArticleViewer$WindowView;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class aw implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final class aw implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         ArticleViewer$WindowView articleViewer$WindowView;
-        qob qobVar;
+        ypb ypbVar;
         byte b = this.a;
         byte b2 = 0;
         o oVar = this.b;
@@ -37,7 +37,7 @@ public final class aw implements Runnable {
                             articleViewer$WindowView.performHapticFeedback(0, 2);
                         } catch (Exception unused) {
                         }
-                        oVar.X(((eob) oVar.b.i).b);
+                        oVar.X(((mpb) oVar.b.i).b);
                         oVar.b = null;
                         oVar.d = null;
                         View view = oVar.f;
@@ -48,10 +48,10 @@ public final class aw implements Runnable {
                     } else {
                         View view2 = oVar.f;
                         if (view2 != null && oVar.Q0.e0(view2)) {
-                            if (oVar.f.getTag() == null || oVar.f.getTag() != "bottomSheet" || (qobVar = oVar.R0) == null) {
+                            if (oVar.f.getTag() == null || oVar.f.getTag() != "bottomSheet" || (ypbVar = oVar.R0) == null) {
                                 oVar.Q0.k0();
                             } else {
-                                qobVar.k0();
+                                ypbVar.k0();
                             }
                             if (oVar.Q0.w()) {
                                 try {
@@ -69,7 +69,7 @@ public final class aw implements Runnable {
                             int[] iArr = new int[2];
                             oVar.f.getLocationInWindow(iArr);
                             byte b3 = 1;
-                            int M = (iArr[1] + oVar.e) - gl.M(54.0f);
+                            int M = (iArr[1] + oVar.e) - hl.M(54.0f);
                             if (M < 0) {
                                 M = 0;
                             }
@@ -82,7 +82,7 @@ public final class aw implements Runnable {
                                     oVar.E0 = new Rect();
                                     ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(oVar.M, null);
                                     oVar.C0 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                                    actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(gl.M(1.0f), gl.M(1.0f), gl.M(1.0f), gl.M(1.0f));
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(hl.M(1.0f), hl.M(1.0f), hl.M(1.0f), hl.M(1.0f));
                                     oVar.C0.setBackgroundDrawable(oVar.M.getResources().getDrawable(R.drawable.menu_copy));
                                     oVar.C0.setAnimationEnabled(false);
                                     oVar.C0.setOnTouchListener(new a7(oVar, (byte) 1));
@@ -90,18 +90,18 @@ public final class aw implements Runnable {
                                     oVar.C0.setShownFromBottom(false);
                                     TextView textView = new TextView(oVar.M);
                                     oVar.D0 = textView;
-                                    int i = pqb.i6;
-                                    hf0 f0 = pqb.f0(pqb.w0(null, i, false), 2, -1);
-                                    jrb M2 = nrb.M(i);
+                                    int i = xrb.i6;
+                                    hf0 f0 = xrb.f0(xrb.w0(null, i, false), 2, -1);
+                                    rsb M2 = vsb.M(i);
                                     textView.setBackground(f0);
-                                    nrb.j(textView, f0, null, M2, null);
+                                    vsb.j(textView, f0, null, M2, null);
                                     oVar.D0.setGravity(16);
-                                    oVar.D0.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
+                                    oVar.D0.setPadding(hl.M(20.0f), 0, hl.M(20.0f), 0);
                                     oVar.D0.setTextSize(1, 15.0f);
-                                    oVar.D0.setTypeface(gl.o());
-                                    oVar.D0.setText(sc6.M0(2131751724, null).toUpperCase());
+                                    oVar.D0.setTypeface(hl.o());
+                                    oVar.D0.setText(xd6.M0(2131751724, null).toUpperCase());
                                     oVar.D0.setOnClickListener(new vs(oVar, (byte) 5));
-                                    oVar.C0.addView(oVar.D0, que.c(48.0f, -2));
+                                    oVar.C0.addView(oVar.D0, rwe.c(48.0f, -2));
                                     m8 m8Var2 = new m8(oVar.C0, -2, -2);
                                     oVar.I = m8Var2;
                                     m8Var2.b = false;
@@ -113,12 +113,12 @@ public final class aw implements Runnable {
                                     oVar.I.getContentView().setFocusableInTouchMode(true);
                                     oVar.I.setOnDismissListener(new x6(oVar, b3));
                                 }
-                                nrb.X(oVar.D0, pqb.E8, null);
+                                vsb.X(oVar.D0, xrb.E8, null);
                                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = oVar.C0;
                                 if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null) {
-                                    nrb.h(pqb.G8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                                    vsb.h(xrb.G8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
                                 }
-                                oVar.C0.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
+                                oVar.C0.measure(View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31));
                                 oVar.I.setFocusable(true);
                                 oVar.I.showAtLocation(view3, 48, 0, M);
                                 oVar.I.h();

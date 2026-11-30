@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class i0e {
-    public static final b0e a;
-    public static final b0e b;
+public final class i0e implements cu7 {
+    public static final i0e a = new i0e();
 
     static {
-        b0e b0eVar = null;
-        try {
-            b0eVar = (b0e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = b0eVar;
-        b = new b0e();
+        throw null;
     }
 }

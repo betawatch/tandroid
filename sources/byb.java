@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum byb extends izb {
+public enum byb extends p0c {
     public byb() {
-        super("AfterAttributeValue_quoted", 40);
+        super("RcdataLessthanSign", 10);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        txb txbVar = izb.X;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            swbVar.c = txbVar;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.m('/')) {
+            zxbVar.e();
+            zxbVar.a(p0c.w);
             return;
         }
-        if (d == '/') {
-            swbVar.c = izb.f0;
-            return;
+        if (kk1Var.o() && zxbVar.o != null) {
+            String str = "</" + zxbVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (kk1Var.p(lowerCase) <= -1 && kk1Var.p(upperCase) <= -1) {
+                uxb d = zxbVar.d(false);
+                String str2 = zxbVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                zxbVar.i = d;
+                zxbVar.k();
+                kk1Var.q();
+                zxbVar.c = p0c.a;
+                return;
+            }
         }
-        dxb dxbVar = izb.a;
-        if (d == '>') {
-            swbVar.k();
-            swbVar.c = dxbVar;
-        } else if (d == 65535) {
-            swbVar.l(this);
-            swbVar.c = dxbVar;
-        } else {
-            swbVar.m(this);
-            kk1Var.q();
-            swbVar.c = txbVar;
-        }
+        zxbVar.h("<");
+        zxbVar.c = p0c.c;
     }
 }

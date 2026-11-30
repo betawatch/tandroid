@@ -1,70 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class k2b extends AnimatorListenerAdapter {
-    public final /* synthetic */ c79 a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ la6[] c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ RectF e;
-    public final /* synthetic */ sza f;
-    public final /* synthetic */ s2b h;
+public final class k2b extends ClickableSpan {
+    public final /* synthetic */ nx0[] a;
+    public final /* synthetic */ long b;
 
-    public k2b(s2b s2bVar, c79 c79Var, View view, la6[] la6VarArr, boolean[] zArr, RectF rectF, sza szaVar) {
-        this.h = s2bVar;
-        this.a = c79Var;
-        this.b = view;
-        this.c = la6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = szaVar;
+    public k2b(nx0[] nx0VarArr, long j) {
+        this.a = nx0VarArr;
+        this.b = j;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a36 a36Var;
-        s2b s2bVar = this.h;
-        r94 r94Var = s2bVar.E1;
-        r94Var.setVisibility(4);
-        r94Var.setPaused(true);
-        c79 c79Var = this.a;
-        if (c79Var != null) {
-            c79Var.k = true;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(cv1.fa(this.b));
         }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        la6 la6Var = this.c[0];
-        if (la6Var != null) {
-            la6Var.setDrawStar(true);
-        }
-        super/*nx0*/.H();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                s2bVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
-            }
-            sza szaVar = this.f;
-            if (szaVar != null) {
-                szaVar.run();
-            }
-        }
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null || (a36Var = launchActivity.w0) == null) {
-            return;
-        }
-        a36Var.c(true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

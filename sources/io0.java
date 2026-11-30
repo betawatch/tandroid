@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class io0 extends FrameLayout {
     public final /* synthetic */ lo0 a;
@@ -22,9 +22,9 @@ public final class io0 extends FrameLayout {
         jo0 jo0Var = new jo0(lo0Var, getContext());
         jo0 jo0Var2 = new jo0(lo0Var, getContext());
         jo0 jo0Var3 = new jo0(lo0Var, getContext());
-        jo0Var.b(R.drawable.filled_boost_plus, sc6.M0(2131753649, null));
-        jo0Var2.b(R.drawable.filled_gift_premium, sc6.M0(2131749316, null));
-        jo0Var3.b(R.drawable.filled_info, sc6.M0(2131750787, null));
+        jo0Var.b(R.drawable.filled_boost_plus, xd6.M0(2131753649, null));
+        jo0Var2.b(R.drawable.filled_gift_premium, xd6.M0(2131749316, null));
+        jo0Var3.b(R.drawable.filled_info, xd6.M0(2131750787, null));
         jo0Var.setOnClickListener(new View.OnClickListener(this) { // from class: ho0
             public final /* synthetic */ io0 b;
 
@@ -34,7 +34,7 @@ public final class io0 extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                kqb kqbVar;
+                trb trbVar;
                 byte b2 = b;
                 io0 io0Var = this.b;
                 switch (b2) {
@@ -43,14 +43,14 @@ public final class io0 extends FrameLayout {
                         long j = lo0Var2.S;
                         yg1 yg1Var = lo0Var2.V;
                         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lo0Var2.U;
-                        int i = o56.R2;
+                        int i = s66.R2;
                         if (yg1Var != null && tL_premium_boostsStatus != null && lo0Var2.getParentActivity() != null) {
-                            o56 o56Var = new o56(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
-                            o56Var.s1(yg1Var);
-                            o56Var.r1(tL_premium_boostsStatus, true);
-                            o56Var.t1(j);
-                            o56Var.b2 = null;
-                            lo0Var2.showDialog(o56Var);
+                            s66 s66Var = new s66(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
+                            s66Var.s1(yg1Var);
+                            s66Var.r1(tL_premium_boostsStatus, true);
+                            s66Var.t1(j);
+                            s66Var.b2 = null;
+                            lo0Var2.showDialog(s66Var);
                             break;
                         }
                         break;
@@ -58,16 +58,16 @@ public final class io0 extends FrameLayout {
                         lo0 lo0Var3 = io0Var.a;
                         lo0Var3.x0(true);
                         long j2 = lo0Var3.S;
-                        kqbVar = ((e) lo0Var3).resourceProvider;
-                        dn0.E0(lo0Var3, kqbVar, j2, null);
+                        trbVar = ((e) lo0Var3).resourceProvider;
+                        dn0.E0(lo0Var3, trbVar, j2, null);
                         dn0.o1.I0 = new o1(io0Var, (byte) 5);
                         break;
                     default:
                         lo0 lo0Var4 = io0Var.a;
-                        o56 o56Var2 = new o56(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
-                        o56Var2.r1(lo0Var4.U, true);
-                        o56Var2.t1(lo0Var4.S);
-                        lo0Var4.showDialog(o56Var2);
+                        s66 s66Var2 = new s66(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
+                        s66Var2.r1(lo0Var4.U, true);
+                        s66Var2.t1(lo0Var4.S);
+                        lo0Var4.showDialog(s66Var2);
                         break;
                 }
             }
@@ -82,7 +82,7 @@ public final class io0 extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                kqb kqbVar;
+                trb trbVar;
                 byte b22 = b2;
                 io0 io0Var = this.b;
                 switch (b22) {
@@ -91,14 +91,14 @@ public final class io0 extends FrameLayout {
                         long j = lo0Var2.S;
                         yg1 yg1Var = lo0Var2.V;
                         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lo0Var2.U;
-                        int i = o56.R2;
+                        int i = s66.R2;
                         if (yg1Var != null && tL_premium_boostsStatus != null && lo0Var2.getParentActivity() != null) {
-                            o56 o56Var = new o56(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
-                            o56Var.s1(yg1Var);
-                            o56Var.r1(tL_premium_boostsStatus, true);
-                            o56Var.t1(j);
-                            o56Var.b2 = null;
-                            lo0Var2.showDialog(o56Var);
+                            s66 s66Var = new s66(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
+                            s66Var.s1(yg1Var);
+                            s66Var.r1(tL_premium_boostsStatus, true);
+                            s66Var.t1(j);
+                            s66Var.b2 = null;
+                            lo0Var2.showDialog(s66Var);
                             break;
                         }
                         break;
@@ -106,16 +106,16 @@ public final class io0 extends FrameLayout {
                         lo0 lo0Var3 = io0Var.a;
                         lo0Var3.x0(true);
                         long j2 = lo0Var3.S;
-                        kqbVar = ((e) lo0Var3).resourceProvider;
-                        dn0.E0(lo0Var3, kqbVar, j2, null);
+                        trbVar = ((e) lo0Var3).resourceProvider;
+                        dn0.E0(lo0Var3, trbVar, j2, null);
                         dn0.o1.I0 = new o1(io0Var, (byte) 5);
                         break;
                     default:
                         lo0 lo0Var4 = io0Var.a;
-                        o56 o56Var2 = new o56(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
-                        o56Var2.r1(lo0Var4.U, true);
-                        o56Var2.t1(lo0Var4.S);
-                        lo0Var4.showDialog(o56Var2);
+                        s66 s66Var2 = new s66(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
+                        s66Var2.r1(lo0Var4.U, true);
+                        s66Var2.t1(lo0Var4.S);
+                        lo0Var4.showDialog(s66Var2);
                         break;
                 }
             }
@@ -130,7 +130,7 @@ public final class io0 extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                kqb kqbVar;
+                trb trbVar;
                 byte b22 = b3;
                 io0 io0Var = this.b;
                 switch (b22) {
@@ -139,14 +139,14 @@ public final class io0 extends FrameLayout {
                         long j = lo0Var2.S;
                         yg1 yg1Var = lo0Var2.V;
                         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lo0Var2.U;
-                        int i = o56.R2;
+                        int i = s66.R2;
                         if (yg1Var != null && tL_premium_boostsStatus != null && lo0Var2.getParentActivity() != null) {
-                            o56 o56Var = new o56(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
-                            o56Var.s1(yg1Var);
-                            o56Var.r1(tL_premium_boostsStatus, true);
-                            o56Var.t1(j);
-                            o56Var.b2 = null;
-                            lo0Var2.showDialog(o56Var);
+                            s66 s66Var = new s66(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
+                            s66Var.s1(yg1Var);
+                            s66Var.r1(tL_premium_boostsStatus, true);
+                            s66Var.t1(j);
+                            s66Var.b2 = null;
+                            lo0Var2.showDialog(s66Var);
                             break;
                         }
                         break;
@@ -154,27 +154,27 @@ public final class io0 extends FrameLayout {
                         lo0 lo0Var3 = io0Var.a;
                         lo0Var3.x0(true);
                         long j2 = lo0Var3.S;
-                        kqbVar = ((e) lo0Var3).resourceProvider;
-                        dn0.E0(lo0Var3, kqbVar, j2, null);
+                        trbVar = ((e) lo0Var3).resourceProvider;
+                        dn0.E0(lo0Var3, trbVar, j2, null);
                         dn0.o1.I0 = new o1(io0Var, (byte) 5);
                         break;
                     default:
                         lo0 lo0Var4 = io0Var.a;
-                        o56 o56Var2 = new o56(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
-                        o56Var2.r1(lo0Var4.U, true);
-                        o56Var2.t1(lo0Var4.S);
-                        lo0Var4.showDialog(o56Var2);
+                        s66 s66Var2 = new s66(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
+                        s66Var2.r1(lo0Var4.U, true);
+                        s66Var2.t1(lo0Var4.S);
+                        lo0Var4.showDialog(s66Var2);
                         break;
                 }
             }
         });
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(0);
-        linearLayout.addView(jo0Var, que.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        if (ce7.s1(lo0Var.T).l4.W1.f && fd2.N(lo0Var.j0)) {
-            linearLayout.addView(jo0Var2, que.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        linearLayout.addView(jo0Var, rwe.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        if (ef7.s1(lo0Var.T).l4.X1.f && gd2.N(lo0Var.j0)) {
+            linearLayout.addView(jo0Var2, rwe.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
         }
-        linearLayout.addView(jo0Var3, que.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        addView(linearLayout, que.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
+        linearLayout.addView(jo0Var3, rwe.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        addView(linearLayout, rwe.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
     }
 }

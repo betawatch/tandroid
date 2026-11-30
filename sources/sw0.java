@@ -17,18 +17,18 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class sw0 implements uu0 {
     public boolean a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ kqb c;
+    public final /* synthetic */ trb c;
     public final /* synthetic */ xw0 d;
 
-    public sw0(xw0 xw0Var, Context context, kqb kqbVar) {
+    public sw0(xw0 xw0Var, Context context, trb trbVar) {
         this.d = xw0Var;
         this.b = context;
-        this.c = kqbVar;
+        this.c = trbVar;
     }
 
     @Override // uu0
@@ -45,10 +45,10 @@ public final class sw0 implements uu0 {
     @Override // uu0
     public final void a() {
         xw0 xw0Var = this.d;
-        TLRPC.User X1 = ce7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J));
-        uy6 uy6Var = new uy6((byte) 10, false);
-        uy6Var.b = new qw0(this, (byte) 0);
-        w21 V = new e31(xw0Var.r0, xw0Var.G).V(Arrays.asList(X1), gl.T2(sc6.a0(null, null, 2131753072, cec.r(X1))), null, uy6Var);
+        TLRPC.User X1 = ef7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J));
+        vz6 vz6Var = new vz6((byte) 10, false);
+        vz6Var.b = new qw0(this, (byte) 0);
+        w21 V = new e31(xw0Var.r0, xw0Var.G).V(Arrays.asList(X1), hl.T2(xd6.a0(null, null, 2131753072, jfc.r(X1))), null, vz6Var);
         V.j = 5000;
         V.k(true);
     }
@@ -73,7 +73,7 @@ public final class sw0 implements uu0 {
     @Override // uu0
     public final void d(TLRPC.Document document) {
         xw0 xw0Var = this.d;
-        new e31(xw0Var.r0, xw0Var.G).q(document, sc6.M0(2131753060, null)).k(true);
+        new e31(xw0Var.r0, xw0Var.G).q(document, xd6.M0(2131753060, null)).k(true);
     }
 
     @Override // uu0
@@ -84,7 +84,7 @@ public final class sw0 implements uu0 {
         }
         this.a = true;
         TLRPC.TL_messages_sendWebViewData tL_messages_sendWebViewData = new TLRPC.TL_messages_sendWebViewData();
-        tL_messages_sendWebViewData.bot = ce7.s1(xw0Var.I).o1(xw0Var.J);
+        tL_messages_sendWebViewData.bot = ef7.s1(xw0Var.I).o1(xw0Var.J);
         tL_messages_sendWebViewData.random_id = Utilities.b.nextLong();
         tL_messages_sendWebViewData.button_text = xw0Var.O;
         tL_messages_sendWebViewData.data = str;
@@ -95,7 +95,7 @@ public final class sw0 implements uu0 {
     public final void f(ArrayList arrayList) {
         int size = arrayList.size();
         xw0 xw0Var = this.d;
-        new e31(xw0Var.r0, xw0Var.G).Q(R.raw.forward, 36, gl.T2(size == 1 ? sc6.a0(null, null, 2131752946, ce7.s1(xw0Var.I).A1(((Long) arrayList.get(0)).longValue(), false)) : sc6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
+        new e31(xw0Var.r0, xw0Var.G).Q(R.raw.forward, 36, hl.T2(size == 1 ? xd6.a0(null, null, 2131752946, ef7.s1(xw0Var.I).A1(((Long) arrayList.get(0)).longValue(), false)) : xd6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
     }
 
     @Override // uu0
@@ -118,7 +118,7 @@ public final class sw0 implements uu0 {
         if (xw0Var.o()) {
             return false;
         }
-        return ot6.d0(xw0Var.I).l(xw0Var.J) || ce7.s1(xw0Var.I).T3.contains(Long.valueOf(xw0Var.J));
+        return qu6.d0(xw0Var.I).l(xw0Var.J) || ef7.s1(xw0Var.I).T3.contains(Long.valueOf(xw0Var.J));
     }
 
     @Override // uu0
@@ -126,7 +126,7 @@ public final class sw0 implements uu0 {
         xw0 xw0Var = this.d;
         ImageView backButton = xw0Var.Y.getBackButton();
         xw0Var.y0 = z;
-        gl.M3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
+        hl.M3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
         yp0 yp0Var = xw0Var.o0;
         if (yp0Var != null) {
             yp0Var.L = z;
@@ -166,7 +166,7 @@ public final class sw0 implements uu0 {
             int totalHeight2 = tw0Var.getTotalHeight();
             Runnable runnable = tw0Var.r;
             if (totalHeight < totalHeight2) {
-                gl.e3(runnable, 200L);
+                hl.e3(runnable, 200L);
             } else {
                 runnable.run();
             }
@@ -191,27 +191,27 @@ public final class sw0 implements uu0 {
         byte b = 7;
         p pVar = null;
         if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
-            gl.u1(ww0Var);
-            hd hdVar = new hd(3, null, xw0Var.getContext());
-            hdVar.q(150L);
-            wza.v(xw0Var.I, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 3), new y0(this, str, (byte) 7));
+            hl.u1(ww0Var);
+            id idVar = new id(3, null, xw0Var.getContext());
+            idVar.q(150L);
+            e1b.v(xw0Var.I, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new uc(idVar, (byte) 3), new y0(this, str, (byte) 7));
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            ce7.s1(xw0Var.I).j4(paymentForm.users, false);
+            ef7.s1(xw0Var.I).j4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, lastFragment);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
         }
         if (pVar != null) {
             ow0Var.d(ow0Var.getTopActionBarOffsetY() + (-ow0Var.getOffsetY()));
-            gl.u1(ww0Var);
-            iw7 iw7Var = new iw7(this.b);
-            iw7Var.show();
-            pVar.a1 = new he(this, iw7Var, str, b);
+            hl.u1(ww0Var);
+            ox7 ox7Var = new ox7(this.b);
+            ox7Var.show();
+            pVar.a1 = new ie(this, ox7Var, str, b);
             pVar.Z0 = this.c;
-            iw7Var.c(pVar);
+            ox7Var.c(pVar);
         }
     }
 
@@ -242,7 +242,7 @@ public final class sw0 implements uu0 {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             spannableStringBuilder.append((CharSequence) "* ");
             spannableStringBuilder.append((CharSequence) yo0Var.e);
-            spannableStringBuilder.setSpan(new gm(yo0Var.f, 1.4f, xo0VarArr[0].l.a.getFontMetricsInt()), 0, 1, 33);
+            spannableStringBuilder.setSpan(new hm(yo0Var.f, 1.4f, xo0VarArr[0].l.a.getFontMetricsInt()), 0, 1, 33);
             xo0VarArr[0].l.t(spannableStringBuilder, true, true);
         } else {
             xo0VarArr[0].l.t(yo0Var.e, true, true);
@@ -252,7 +252,7 @@ public final class sw0 implements uu0 {
             int totalHeight2 = tw0Var.getTotalHeight();
             Runnable runnable = tw0Var.r;
             if (totalHeight < totalHeight2) {
-                gl.e3(runnable, 200L);
+                hl.e3(runnable, 200L);
             } else {
                 runnable.run();
             }
@@ -298,7 +298,7 @@ public final class sw0 implements uu0 {
             if (activity instanceof LaunchActivity) {
                 e lastFragment = ((LaunchActivity) activity).N().getLastFragment();
                 if (lastFragment instanceof cv1) {
-                    ((cv1) lastFragment).a0.setFieldText("@" + cec.p(user) + " " + str);
+                    ((cv1) lastFragment).a0.setFieldText("@" + jfc.p(user) + " " + str);
                     xw0Var.m(false);
                     return;
                 }
@@ -315,35 +315,35 @@ public final class sw0 implements uu0 {
         bundle.putBoolean("allowUsers", arrayList.contains("users"));
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        dk3 dk3Var = new dk3(bundle);
-        gl.u1(xw0Var.f);
-        iw7 iw7Var = new iw7(this.b);
-        dk3Var.E2 = new ot((Object) this, (Object) user, (Object) iw7Var, str, (byte) 2);
-        iw7Var.show();
-        iw7Var.c(dk3Var);
+        gk3 gk3Var = new gk3(bundle);
+        hl.u1(xw0Var.f);
+        ox7 ox7Var = new ox7(this.b);
+        gk3Var.E2 = new ot((Object) this, (Object) user, (Object) ox7Var, str, (byte) 2);
+        ox7Var.show();
+        ox7Var.c(gk3Var);
     }
 
     @Override // uu0
     public final void w(boolean z) {
         xw0 xw0Var = this.d;
-        kqb kqbVar = xw0Var.G;
+        trb trbVar = xw0Var.G;
         FrameLayout frameLayout = xw0Var.r0;
-        TLRPC.User X1 = ce7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J));
+        TLRPC.User X1 = ef7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J));
         byte b = 1;
         if (z) {
-            uy6 uy6Var = new uy6((byte) 10, false);
-            sc6.M0(2131743532, null);
-            uy6Var.b = new qw0(this, b);
-            w21 V = new e31(frameLayout, kqbVar).V(Arrays.asList(X1), gl.T2(sc6.a0(null, null, 2131753030, cec.r(X1))), null, uy6Var);
+            vz6 vz6Var = new vz6((byte) 10, false);
+            xd6.M0(2131743532, null);
+            vz6Var.b = new qw0(this, b);
+            w21 V = new e31(frameLayout, trbVar).V(Arrays.asList(X1), hl.T2(xd6.a0(null, null, 2131753030, jfc.r(X1))), null, vz6Var);
             V.j = 5000;
             V.k(true);
             return;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        uv6.s(null, null, 2131753032, new Object[]{cec.r(X1)}, spannableStringBuilder);
+        uv6.t(null, null, 2131753032, new Object[]{jfc.r(X1)}, spannableStringBuilder);
         spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) gl.E2(gl.j2(sc6.M0(2131753031, null), new qw0(this, (byte) 2)), true));
-        w21 P = new e31(frameLayout, kqbVar).P(R.raw.error, spannableStringBuilder);
+        spannableStringBuilder.append((CharSequence) hl.E2(hl.j2(xd6.M0(2131753031, null), new qw0(this, (byte) 2)), true));
+        w21 P = new e31(frameLayout, trbVar).P(R.raw.error, spannableStringBuilder);
         P.j = 5000;
         P.k(true);
     }

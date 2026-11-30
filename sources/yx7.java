@@ -1,47 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yx7 implements zs3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ az7 b;
-    public final /* synthetic */ boolean c;
+import android.database.DataSetObservable;
+import android.database.DataSetObserver;
+import android.view.View;
 
-    public /* synthetic */ yx7(az7 az7Var, boolean z, byte b) {
-        this.a = b;
-        this.b = az7Var;
-        this.c = z;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class yx7 {
+    public final DataSetObservable a = new DataSetObservable();
+    public DataSetObserver b;
+
+    public void a(emc emcVar, Object obj) {
+        emcVar.removeView(((mv) obj).b);
     }
 
-    @Override // zs3
-    public final void a(hsa hsaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        boolean z2 = this.c;
-        az7 az7Var = this.b;
-        switch (b) {
-            case 0:
-                ky7 ky7Var = az7Var.g1;
-                if (hsaVar == az7Var.m1) {
-                    az7Var.m1 = null;
-                    if (!z2) {
-                        ky7Var.setVisibility(8);
-                        y88.e(az7Var.p1).g();
-                        ky7Var.getAdapter().f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                ux7 ux7Var = az7Var.W0;
-                if (hsaVar == az7Var.f1) {
-                    az7Var.f1 = null;
-                    if (!z2) {
-                        ux7Var.setVisibility(8);
-                    }
-                    ux7Var.setMaskProvider(null);
-                    break;
-                }
-                break;
+    public abstract int b();
+
+    public int c(Object obj) {
+        return -1;
+    }
+
+    public CharSequence d(int i) {
+        return null;
+    }
+
+    public abstract Object e(emc emcVar, int i);
+
+    public boolean f(View view, Object obj) {
+        return ((mv) obj).b == view;
+    }
+
+    public void g() {
+        synchronized (this) {
+            DataSetObserver dataSetObserver = this.b;
+            if (dataSetObserver != null) {
+                dataSetObserver.onChanged();
+            }
         }
+        this.a.notifyChanged();
+    }
+
+    public final void i(DataSetObserver dataSetObserver) {
+        synchronized (this) {
+            this.b = dataSetObserver;
+        }
+    }
+
+    public void h(int i) {
     }
 }

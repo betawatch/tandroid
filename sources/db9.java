@@ -1,16 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class db9 extends c4 {
-    public static final Parcelable.Creator<db9> CREATOR = new qy6((byte) 14);
+public abstract class db9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
+        ((gb9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        a1f.s(parcel, a1f.r(parcel, 20293));
+    public void e(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

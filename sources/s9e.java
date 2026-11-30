@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class s9e implements us7 {
-    public static final s9e a = new s9e();
+public abstract class s9e {
+    public static final dae a;
 
     static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
+        a = (b9e.f && b9e.e) ? new dae((byte) 1) : new dae((byte) 0);
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
         }
-        throw null;
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                d85.g();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

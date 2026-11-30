@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class jte {
-    public static ekc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (ekc) newInstance;
-        } catch (IllegalAccessException e) {
-            eu9.k("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            eu9.k("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            eu9.k("Cannot create an instance of ", cls, e3);
-            return null;
+public final class jte implements cu7 {
+    public static final jte a = new jte();
+
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

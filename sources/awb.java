@@ -1,445 +1,96 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class awb implements yb2 {
-    public final /* synthetic */ bwb a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class awb {
+    public final mm a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final /* synthetic */ hwb l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
 
-    public awb(bwb bwbVar) {
-        this.a = bwbVar;
-    }
-
-    @Override // yb2
-    public final boolean A1(gm gmVar) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean E(ec2 ec2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean G0(ec2 ec2Var, TLRPC.TodoItem todoItem, boolean z) {
-        bwb bwbVar = this.a;
-        if (bwbVar.L.getDelegate() != null) {
-            return bwbVar.L.getDelegate().G0(bwbVar.L, todoItem, z);
+    public awb(hwb hwbVar, String str, int i) {
+        this.l = hwbVar;
+        this.a = new mm(hwbVar, 0L, 600L, v43.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        return false;
-    }
-
-    @Override // yb2
-    public final fg8 J1() {
-        return null;
-    }
-
-    @Override // yb2
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean L1(long j) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // yb2
-    public final String M0(ec2 ec2Var) {
-        return null;
-    }
-
-    @Override // yb2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // yb2
-    public final int P(ec2 ec2Var) {
-        return 0;
-    }
-
-    @Override // yb2
-    public final boolean P0(ec2 ec2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean R1(y57 y57Var) {
-        return true;
-    }
-
-    @Override // yb2
-    public final lv1 S() {
-        return null;
-    }
-
-    @Override // yb2
-    public final boolean V1(ec2 ec2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean W1(ec2 ec2Var) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override // yb2
-    public final CharacterStyle a0(ec2 ec2Var) {
-        return null;
-    }
-
-    @Override // yb2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // yb2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override // yb2
-    public final /* synthetic */ boolean j1(y57 y57Var) {
-        return dp1.a(y57Var);
-    }
-
-    @Override // yb2
-    public final boolean j2(ec2 ec2Var, y57 y57Var) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean k0(ec2 ec2Var, boolean z) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean k1(ec2 ec2Var, int i) {
-        return false;
-    }
-
-    @Override // yb2
-    public final rob l2() {
-        return null;
-    }
-
-    @Override // yb2
-    public final boolean o0(ec2 ec2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean s0(ec2 ec2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // yb2
-    public final String u(long j) {
-        return null;
-    }
-
-    @Override // yb2
-    public final void u1(ec2 ec2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        n01.u(ec2Var.getContext(), str);
-    }
-
-    @Override // yb2
-    public final boolean w0(ec2 ec2Var) {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override // yb2
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override // yb2
-    public final void Q0() {
-    }
-
-    @Override // yb2
-    public final void d() {
-    }
-
-    @Override // yb2
-    public final void d2() {
-    }
-
-    @Override // yb2
-    public final void i() {
-    }
-
-    @Override // yb2
-    public final void k2() {
-    }
-
-    @Override // yb2
-    public final void r() {
-    }
-
-    @Override // yb2
-    public final void r0() {
-    }
-
-    @Override // yb2
-    public final void z1() {
-    }
-
-    @Override // yb2
-    public final void A(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void C0(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void G(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void G1(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void I1(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void J0(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void N0(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void N1(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void O(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void Q(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void T(y57 y57Var) {
-    }
-
-    @Override // yb2
-    public final void U0(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void Y(int i) {
-    }
-
-    @Override // yb2
-    public final void Y0(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void a1(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void d0(y57 y57Var) {
-    }
-
-    @Override // yb2
-    public final void e2(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void g0(String str) {
-    }
-
-    @Override // yb2
-    public final void h1(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void j0(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void l(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void m2(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void n1(v57 v57Var) {
-    }
-
-    @Override // yb2
-    public final void v1(ec2 ec2Var) {
-    }
-
-    @Override // yb2
-    public final void A0(ec2 ec2Var, boolean z) {
-    }
-
-    @Override // yb2
-    public final void I0(ec2 ec2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // yb2
-    public final void K1(String str, String str2) {
-    }
-
-    @Override // yb2
-    public final void M1(ec2 ec2Var, q58 q58Var) {
-    }
-
-    @Override // yb2
-    public final void U(ec2 ec2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // yb2
-    public final void U1(ec2 ec2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // yb2
-    public final void h0(ec2 ec2Var, int i) {
-    }
-
-    @Override // yb2
-    public final void l0(ec2 ec2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // yb2
-    public final void l1(ec2 ec2Var, boolean z) {
-    }
-
-    @Override // yb2
-    public final void q1(ec2 ec2Var, int i) {
-    }
-
-    @Override // yb2
-    public final void u0(ec2 ec2Var, long j) {
-    }
-
-    @Override // yb2
-    public final void y1(ec2 ec2Var, iq0 iq0Var) {
-    }
-
-    @Override // yb2
-    public final void F(ec2 ec2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // yb2
-    public final void F1(ec2 ec2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // yb2
-    public final void K0(ec2 ec2Var, float f, float f2) {
-    }
-
-    @Override // yb2
-    public final void L(ec2 ec2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // yb2
-    public final void a2(ec2 ec2Var, float f, float f2) {
-    }
-
-    @Override // yb2
-    public final void f1(ec2 ec2Var, float f, float f2) {
-    }
-
-    @Override // yb2
-    public final void h2(ec2 ec2Var, boolean z, boolean z2) {
-    }
-
-    @Override // yb2
-    public final void n0(ec2 ec2Var, int i, int i2) {
-    }
-
-    @Override // yb2
-    public final void r1(ec2 ec2Var, boolean z, boolean z2) {
-    }
-
-    @Override // yb2
-    public final void v(ec2 ec2Var, float f, float f2) {
-    }
-
-    @Override // yb2
-    public final void W(ec2 ec2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // yb2
-    public final void m(ec2 ec2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // yb2
-    public final void q0(ec2 ec2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // yb2
-    public final void z(ec2 ec2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // yb2
-    public final void H(ec2 ec2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // yb2
-    public final void V0(ec2 ec2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // yb2
-    public final void c1(ec2 ec2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // yb2
-    public final void T1(ec2 ec2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // yb2
-    public final void t1(y57 y57Var, String str, String str2, String str3, String str4, int i, int i2) {
+        int min = Math.min(Math.round((((this.h * 1000) / Math.min(hwbVar.h != null ? r8.e : !hwbVar.s.isEmpty() ? hwbVar.getBaseDuration() : hwbVar.F ? hwbVar.I : this.h * 1000, hwbVar.getMaxScrollDuration())) * i) / Math.round(hl.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h <= 0 || this.g == null) {
+            return;
+        }
+        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
+            this.k = new FfmpegAudioWaveformLoader(str, min, new b8b(this, (byte) 6));
+        } else {
+            Utilities.h.c(new qbb(this, (byte) 26));
+        }
+    }
+
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
+        }
+        Utilities.h.a(new qbb(this, (byte) 26));
+        synchronized (this.i) {
+            this.j = true;
+        }
+    }
+
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
+        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

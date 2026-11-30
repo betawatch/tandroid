@@ -1,42 +1,52 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class b78 extends in2 {
-    public final /* synthetic */ byte E;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class b78 extends qub {
+    public final /* synthetic */ byte I = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b78(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public /* synthetic */ b78(Context context, zm5 zm5Var, int i) {
+        super(context, zm5Var, i);
     }
 
-    @Override // in2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
+    public final /* synthetic */ void b(Canvas canvas) {
+        super.draw(canvas);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b78(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
+            case 0:
+                if (!canvas.isHardwareAccelerated()) {
+                    xlc.a(canvas, this, new uk7(this, (byte) 11));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
+            default:
+                super.draw(canvas);
+                break;
+        }
     }
 
-    private final void a(ColorFilter colorFilter) {
+    @Override // qub, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    public /* synthetic */ b78(Context context, zm5 zm5Var, int i, long j, trb trbVar) {
+        super(context, zm5Var, i, j, trbVar);
     }
 }

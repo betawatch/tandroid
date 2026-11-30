@@ -1,130 +1,79 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jvb implements cw4 {
+    public static final jvb a;
+    private static final hca descriptor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class jvb {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public jvb(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new ivb());
-        }
+    static {
+        jvb jvbVar = new jvb();
+        a = jvbVar;
+        ek8 ek8Var = new ek8("com.google.firebase.sessions.Time", jvbVar, 3);
+        ek8Var.j("ms", false);
+        ek8Var.j("us", true);
+        ek8Var.j("seconds", true);
+        descriptor = ek8Var;
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        ivb ivbVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
+    @Override // cw4
+    public final lz5[] a() {
+        hk6 hk6Var = hk6.a;
+        return new lz5[]{hk6Var, hk6Var, hk6Var};
+    }
+
+    @Override // lz5
+    public final void b(c30 c30Var, Object obj) {
+        lvb lvbVar = (lvb) obj;
+        lvbVar.getClass();
+        hca hcaVar = descriptor;
+        c30 a2 = c30Var.a(hcaVar);
+        long j = lvbVar.a;
+        long j2 = lvbVar.c;
+        long j3 = lvbVar.b;
+        a2.f(hcaVar, 0, j);
+        if (a2.p(hcaVar) || j3 != j * 1000) {
+            a2.f(hcaVar, 1, j3);
+        }
+        if (a2.p(hcaVar) || j2 != j / 1000) {
+            a2.f(hcaVar, 2, j2);
+        }
+        a2.l(hcaVar);
+    }
+
+    @Override // lz5
+    public final Object c(npf npfVar) {
+        hca hcaVar = descriptor;
+        npf a2 = npfVar.a(hcaVar);
         int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            ivb ivbVar2 = (ivb) arrayList.get(i2);
-            paint.setAlpha((int) (ivbVar2.f * 255.0f * f2));
-            canvas.drawPoint(ivbVar2.a, ivbVar2.b, paint);
-        }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
+        long j = 0;
+        long j2 = 0;
+        long j3 = 0;
         boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (arrayList2.isEmpty()) {
-                ivbVar = new ivb();
+        while (z) {
+            int b = a2.b(hcaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                j = a2.h(hcaVar, 0);
+                i |= 1;
+            } else if (b == 1) {
+                j2 = a2.h(hcaVar, 1);
+                i |= 2;
             } else {
-                ivbVar = (ivb) arrayList2.get(i);
-                arrayList2.remove(i);
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                ivbVar.a = gl.S1(this.g, centerX, f3);
-                ivbVar.b = gl.S1(this.h, centerY, f3);
-            } else {
-                ivbVar.a = centerX;
-                ivbVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(ep7.V1) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            ivbVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double sin2 = Math.sin(nextInt) * d3;
-            double d4 = nextInt;
-            ivb ivbVar3 = ivbVar;
-            ivbVar3.d = (float) km8.d(d4, d2, sin2);
-            ivbVar3.f = 1.0f;
-            ivbVar3.h = 0.0f;
-            if (this.b) {
-                ivbVar3.g = secureRandom.nextInt(ep7.d3) + 600;
-                ivbVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                ivbVar3.g = secureRandom.nextInt(100) + 400;
-                ivbVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(ivbVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
-        }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            ivb ivbVar4 = (ivb) arrayList.get(i4);
-            float f4 = ivbVar4.h;
-            float f5 = ivbVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(ivbVar4);
+                if (b != 2) {
+                    throw new cz5(b);
                 }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                ivbVar4.f = 1.0f - gl.F.getInterpolation(f4 / f5);
-                float f6 = ivbVar4.a;
-                float f7 = ivbVar4.c;
-                float f8 = ivbVar4.e;
-                float f9 = min;
-                ivbVar4.a = uv6.d(f7 * f8, f9, 200.0f, f6);
-                ivbVar4.b = (((ivbVar4.d * f8) * f9) / 200.0f) + ivbVar4.b;
-                ivbVar4.h += f9;
+                j3 = a2.h(hcaVar, 2);
+                i |= 4;
             }
-            i4++;
         }
-        this.a = elapsedRealtime;
+        a2.o(hcaVar);
+        return new lvb(i, j, j2, j3);
     }
 
-    public jvb() {
-        this(40);
+    @Override // lz5
+    public final hca d() {
+        return descriptor;
     }
 }

@@ -1,38 +1,103 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ abb b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.media.AudioManager;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import org.webrtc.MediaStreamTrack;
 
-    public /* synthetic */ uab(abb abbVar, byte b) {
-        this.a = b;
-        this.b = abbVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class uab extends View {
+    public Paint a;
+    public boolean b;
+    public mqa c;
+    public mm d;
+    public mm e;
+    public float f;
+
+    public final void a(boolean z) {
+        mqa mqaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamVolume = audioManager.getStreamVolume(3);
+        float f = streamMaxVolume;
+        int max = (int) Math.max(1.0f, f / 15.0f);
+        if (z) {
+            int i = streamVolume + max;
+            if (i <= streamMaxVolume) {
+                streamMaxVolume = i;
+            }
+        } else {
+            streamMaxVolume = streamVolume - max;
+            if (streamMaxVolume < 0) {
+                streamMaxVolume = 0;
+            }
+        }
+        audioManager.setStreamVolume(3, streamMaxVolume, 0);
+        float f2 = streamMaxVolume / f;
+        this.f = f2;
+        if (!this.b) {
+            this.e.e(true, f2);
+        }
+        invalidate();
+        this.b = true;
+        hl.r(mqaVar);
+        hl.e3(mqaVar, 2000L);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        abb abbVar = this.b;
-        switch (b) {
-            case 0:
-                abbVar.b();
-                break;
-            case 1:
-                gl.d3(new uab(abbVar, (byte) 0));
-                break;
-            case 2:
-                abbVar.dismiss();
-                break;
-            default:
-                ak9 ak9Var = abbVar.I;
-                if (ak9Var != null) {
-                    ak9Var.a(null);
-                    abbVar.I = null;
-                }
-                abbVar.dismiss();
-                break;
+    public final void b() {
+        mqa mqaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamMinVolume = Build.VERSION.SDK_INT >= 28 ? audioManager.getStreamMinVolume(3) : 0;
+        int streamVolume = audioManager.getStreamVolume(3);
+        if (streamVolume <= streamMinVolume) {
+            a(true);
+            return;
         }
+        if (this.b) {
+            return;
+        }
+        float f = streamVolume / streamMaxVolume;
+        this.f = f;
+        this.e.e(true, f);
+        this.b = true;
+        invalidate();
+        hl.r(mqaVar);
+        hl.e3(mqaVar, 2000L);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.a;
+        super.onDraw(canvas);
+        mm mmVar = this.e;
+        mmVar.e(false, this.f);
+        mm mmVar2 = this.d;
+        mmVar2.e(false, this.b ? 1.0f : 0.0f);
+        if (mmVar2.c != 0.0f) {
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            paint.setAlpha((int) (mmVar2.c * 255.0f));
+            RectF rectF = hl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth() * mmVar.c, getMeasuredHeight());
+            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+        }
+    }
+
+    @Override // android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() == 0 && i == 24) {
+            a(true);
+            return true;
+        }
+        if (keyEvent.getAction() != 0 || i != 25) {
+            return super.onKeyDown(i, keyEvent);
+        }
+        a(false);
+        return true;
     }
 }

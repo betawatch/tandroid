@@ -1,65 +1,137 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class ae6 extends og0 {
-    public final Context x;
-    public final kqb y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ae6 implements be6 {
+    public static final Locale[] c = new Locale[0];
+    public final Locale[] a;
+    public final String b;
 
-    public ae6(kqb kqbVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = kqbVar;
-        new pl4(context, null).setIsSingleCell(true);
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
+        zd6 zd6Var = zd6.b;
+        String[] split = "en-Latn".split("-", -1);
+        if (split.length > 2) {
+            new Locale(split[0], split[1], split[2]);
+            return;
+        }
+        if (split.length > 1) {
+            new Locale(split[0], split[1]);
+        } else if (split.length == 1) {
+            new Locale(split[0]);
+        } else {
+            wd6.i("Can not parse language tag: [en-Latn]");
+        }
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
+    public ae6(Locale... localeArr) {
+        if (localeArr.length == 0) {
+            this.a = c;
+            this.b = "";
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < localeArr.length; i++) {
+            Locale locale = localeArr[i];
+            if (locale == null) {
+                p4d.j(se4.o(i, "list[", "] is null"));
+                throw null;
+            }
+            if (!hashSet.contains(locale)) {
+                Locale locale2 = (Locale) locale.clone();
+                arrayList.add(locale2);
+                sb.append(locale2.getLanguage());
+                String country = locale2.getCountry();
+                if (country != null && !country.isEmpty()) {
+                    sb.append('-');
+                    sb.append(locale2.getCountry());
+                }
+                if (i < localeArr.length - 1) {
+                    sb.append(',');
+                }
+                hashSet.add(locale2);
+            }
+        }
+        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
+        this.b = sb.toString();
+    }
+
+    @Override // be6
+    public final String a() {
+        return this.b;
+    }
+
+    @Override // be6
+    public final Object b() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ae6)) {
+            return false;
+        }
+        Locale[] localeArr = ((ae6) obj).a;
+        Locale[] localeArr2 = this.a;
+        if (localeArr2.length != localeArr.length) {
+            return false;
+        }
+        for (int i = 0; i < localeArr2.length; i++) {
+            if (!localeArr2[i].equals(localeArr[i])) {
+                return false;
+            }
+        }
         return true;
     }
 
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
+    @Override // be6
+    public final Locale get(int i) {
+        if (i < 0) {
             return null;
         }
-        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-    }
-
-    @Override // r99
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
-    }
-
-    @Override // r99
-    public final int d(int i) {
-        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
-    }
-
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        int i2 = na9Var.f;
-        View view = na9Var.a;
-        if (i2 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            ((ce6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
-        } else if (i2 == 1) {
-            ((m65) view).setText(sc6.M0(2131748498, null));
+        Locale[] localeArr = this.a;
+        if (i < localeArr.length) {
+            return localeArr[i];
         }
+        return null;
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        kqb kqbVar = this.y;
-        Context context = this.x;
-        return new v89(i == 0 ? new ce6(context, kqbVar) : new m65(context, kqbVar));
+    public final int hashCode() {
+        int i = 1;
+        for (Locale locale : this.a) {
+            i = (i * 31) + locale.hashCode();
+        }
+        return i;
+    }
+
+    @Override // be6
+    public final int size() {
+        return this.a.length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int i = 0;
+        while (true) {
+            Locale[] localeArr = this.a;
+            if (i >= localeArr.length) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(localeArr[i]);
+            if (i < localeArr.length - 1) {
+                sb.append(',');
+            }
+            i++;
+        }
     }
 }

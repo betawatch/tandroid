@@ -1,56 +1,67 @@
 // default package
 
-import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class eea extends sac {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class eea {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final x17 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
+
     static {
-        sac.h(new eea());
+        String str = egc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    public static tac i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        tac K = tac.K(eea.class);
-        K.m = str;
-        K.n = charSequence;
-        K.o = str2;
-        K.E = onClickListener;
-        K.p = charSequence2;
-        K.F = onClickListener2;
-        return K;
+    public eea(int i2, String str, x17 x17Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = x17Var;
+        this.d = bundle;
+        this.e = token;
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        fea feaVar = (fea) view;
-        CharSequence charSequence = tacVar.m;
-        CharSequence charSequence2 = tacVar.n;
-        CharSequence charSequence3 = tacVar.o;
-        View.OnClickListener onClickListener = tacVar.E;
-        CharSequence charSequence4 = tacVar.p;
-        View.OnClickListener onClickListener2 = tacVar.F;
-        d51 d51Var = feaVar.e;
-        s76 s76Var = feaVar.b;
-        s76Var.setText(yv3.m(charSequence, s76Var.getPaint().getFontMetricsInt(), false, null, 0));
-        s76 s76Var2 = feaVar.c;
-        s76Var2.setText(yv3.m(charSequence2, s76Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        d51 d51Var2 = feaVar.d;
-        d51Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        d51Var2.setText(charSequence3);
-        d51Var2.setOnClickListener(onClickListener);
-        d51Var.setText(charSequence4);
-        d51Var.setOnClickListener(onClickListener2);
-    }
-
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new fea(context, kqbVar);
-    }
-
-    @Override // sac
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof eea) {
+            eea eeaVar = (eea) obj;
+            if (this.a == eeaVar.a && TextUtils.equals(this.b, eeaVar.b) && this.c == eeaVar.c && Objects.equals(this.e, eeaVar.e)) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+    }
+
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

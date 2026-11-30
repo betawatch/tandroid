@@ -3,25 +3,25 @@
 import android.content.Context;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v42 extends ae6 {
-    public final /* synthetic */ byte E = 0;
-    public final /* synthetic */ ap7 F;
+public final class v42 extends ff6 {
+    public final /* synthetic */ byte E = 1;
+    public final /* synthetic */ hq7 F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v42(yd6 yd6Var, Context context, kqb kqbVar, boolean z) {
-        super(kqbVar, context, false, z);
-        this.F = yd6Var;
+    public v42(df6 df6Var, Context context, trb trbVar, boolean z) {
+        super(trbVar, context, false, z);
+        this.F = df6Var;
     }
 
-    @Override // r99
+    @Override // xa9
     public final void f() {
         byte b = this.E;
-        ap7 ap7Var = this.F;
+        hq7 hq7Var = this.F;
         switch (b) {
             case 0:
-                x42 x42Var = (x42) ap7Var;
+                x42 x42Var = (x42) hq7Var;
                 v42 v42Var = x42Var.O;
                 r7 r7Var = x42Var.x;
                 if (r7Var != null) {
@@ -29,19 +29,19 @@ public final class v42 extends ae6 {
                 }
                 TextView textView = x42Var.w;
                 if (textView != null) {
-                    textView.setText(sc6.a0(null, null, 2131747888, v42Var.h));
+                    textView.setText(xd6.a0(null, null, 2131747888, v42Var.h));
                 }
                 super.f();
                 break;
             default:
-                yd6 yd6Var = (yd6) ap7Var;
-                doa doaVar = yd6Var.r;
-                if (doaVar != null) {
-                    doaVar.setShowSearchProgress(yd6Var.T.w);
+                df6 df6Var = (df6) hq7Var;
+                kpa kpaVar = df6Var.r;
+                if (kpaVar != null) {
+                    kpaVar.setShowSearchProgress(df6Var.T.w);
                 }
-                TextView textView2 = yd6Var.n;
+                TextView textView2 = df6Var.n;
                 if (textView2 != null) {
-                    textView2.setText(sc6.a0(null, null, 2131747888, yd6Var.T.h));
+                    textView2.setText(xd6.a0(null, null, 2131747888, df6Var.T.h));
                 }
                 super.f();
                 break;
@@ -49,8 +49,8 @@ public final class v42 extends ae6 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v42(x42 x42Var, Context context, kqb kqbVar, boolean z) {
-        super(kqbVar, context, z, false);
+    public v42(x42 x42Var, Context context, trb trbVar, boolean z) {
+        super(trbVar, context, z, false);
         this.F = x42Var;
     }
 }

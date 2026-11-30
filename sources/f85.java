@@ -1,21 +1,41 @@
 // default package
 
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class f85 extends kv8 {
-    public final /* synthetic */ ha5 t1;
+public final /* synthetic */ class f85 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lb5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f85(ha5 ha5Var, LaunchActivity launchActivity, b95 b95Var, q95 q95Var, e85 e85Var) {
-        super(launchActivity, b95Var, q95Var, e85Var);
-        this.t1 = ha5Var;
+    public /* synthetic */ f85(lb5 lb5Var, byte b) {
+        this.a = b;
+        this.b = lb5Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.t1.b.invalidate();
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        lb5 lb5Var = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (lb5Var.r2 && (S instanceof cv1)) {
+                    ((cv1) S).ha(true, true);
+                    break;
+                }
+                break;
+            case 1:
+                lb5Var.dismiss();
+                break;
+            case 2:
+                lb5Var.k2 = null;
+                break;
+            default:
+                lb5Var.y3 = null;
+                break;
+        }
     }
 }

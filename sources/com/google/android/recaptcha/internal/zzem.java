@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzem extends oib implements ft4 {
+final class zzem extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,29 +12,29 @@ final class zzem extends oib implements ft4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzem(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzem(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzem zzemVar = new zzem(this.zzb, this.zzc, this.zzd, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzem zzemVar = new zzem(this.zzb, this.zzc, this.zzd, kx2Var);
         zzemVar.zze = obj;
         return zzemVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzem) create((zzhh) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzem) create((zzhh) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     @Override // qf0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        k0f.b(obj);
+        e2f.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -42,7 +42,7 @@ final class zzem extends oib implements ft4 {
         zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, null);
         this.zza = 1;
         Object zza = zzhj.zza(zzhhVar, zzelVar, this);
-        ey2 ey2Var = ey2.a;
-        return zza == ey2Var ? ey2Var : zza;
+        gy2 gy2Var = gy2.a;
+        return zza == gy2Var ? gy2Var : zza;
     }
 }

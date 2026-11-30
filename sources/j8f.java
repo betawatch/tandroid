@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class j8f {
-    public static boolean a(sda sdaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof mmd) {
-            collection = ((mmd) collection).zza();
+public final class j8f implements cu7 {
+    public static final j8f a = new j8f();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= sdaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= sdaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = sdaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+        throw null;
     }
 }

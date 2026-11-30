@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class rb1 extends Drawable {
     public final Paint a;
@@ -20,7 +20,7 @@ public final class rb1 extends Drawable {
     public final qb1 c;
     public final qb1 d;
     public boolean e;
-    public final lm f;
+    public final mm f;
     private final Path g;
     public final byte h;
     public float i;
@@ -50,8 +50,8 @@ public final class rb1 extends Drawable {
         this.d = qb1Var2;
         this.e = false;
         fv0 fv0Var = new fv0(this, (byte) 19);
-        t43 t43Var = t43.h;
-        this.f = new lm(fv0Var, 350L, t43Var, 0);
+        v43 v43Var = v43.h;
+        this.f = new mm(fv0Var, 350L, v43Var, 0);
         this.g = new Path();
         this.i = 21.0f;
         this.s = new float[12];
@@ -61,15 +61,15 @@ public final class rb1 extends Drawable {
         this.w = 1831565813;
         this.h = i;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.O(1.66f));
+        paint.setStrokeWidth(hl.O(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        qb1Var.n(0.3f, 250L, t43Var);
-        qb1Var.x(gl.o1("fonts/num.otf"));
-        qb1Var.w(gl.O(12.0f));
+        qb1Var.n(0.3f, 250L, v43Var);
+        qb1Var.x(hl.o1("fonts/num.otf"));
+        qb1Var.w(hl.O(12.0f));
         qb1Var.b = 17;
-        qb1Var2.n(0.3f, 250L, t43Var);
-        qb1Var2.x(gl.o1("fonts/num.otf"));
-        qb1Var2.w(gl.O(12.0f));
+        qb1Var2.n(0.3f, 250L, v43Var);
+        qb1Var2.x(hl.o1("fonts/num.otf"));
+        qb1Var2.w(hl.O(12.0f));
         qb1Var2.b = 17;
         g(-1, -15033089, -1);
     }
@@ -128,14 +128,14 @@ public final class rb1 extends Drawable {
                     qb1Var = qb1Var5;
                     f7 = 0.0f;
                     this.q = 0L;
-                    float O = gl.O(this.i) / 2.0f;
+                    float O = hl.O(this.i) / 2.0f;
                     d = this.f.d(this.e);
                     if (d > f7) {
                         paint.setAlpha((int) (f * f6 * d));
-                        canvas2.drawCircle(this.n, this.o, gl.O(f5) * d, paint);
+                        canvas2.drawCircle(this.n, this.o, hl.O(f5) * d, paint);
                     }
                     paint2.setAlpha((int) ((1.0f - d) * Color.alpha(this.l) * f));
-                    RectF rectF = gl.P;
+                    RectF rectF = hl.P;
                     float f13 = this.n;
                     float f14 = this.o;
                     rectF.set(f13 - O, f14 - O, f13 + O, f14 + O);
@@ -145,19 +145,19 @@ public final class rb1 extends Drawable {
                     float f17 = (f4 / f15) * f3;
                     float f18 = f17;
                     for (i = 0; i < b; i++) {
-                        canvas.drawArc(gl.P, f18 + f2, f16, false, paint2);
+                        canvas.drawArc(hl.P, f18 + f2, f16, false, paint2);
                         f18 += f16 + f17;
                     }
                     canvas.save();
                     canvas.translate(this.j + f7, this.k);
-                    Rect rect = gl.Q;
-                    rect.set((int) (this.n - gl.M(20.0f)), (int) (this.o - gl.M(20.0f)), (int) (this.n + gl.M(20.0f)), (int) (this.o + gl.M(20.0f)));
+                    Rect rect = hl.Q;
+                    rect.set((int) (this.n - hl.M(20.0f)), (int) (this.o - hl.M(20.0f)), (int) (this.n + hl.M(20.0f)), (int) (this.o + hl.M(20.0f)));
                     qb1Var.setBounds(rect);
                     qb1Var.C = (int) (Color.alpha(this.l) * f);
                     qb1Var.draw(canvas);
                     if (d > f7) {
                         this.g.rewind();
-                        this.g.addCircle(this.n, this.o + gl.M(1.0f), gl.O(f5) * d, Path.Direction.CW);
+                        this.g.addCircle(this.n, this.o + hl.M(1.0f), hl.O(f5) * d, Path.Direction.CW);
                         canvas.clipPath(this.g);
                         qb1Var4.setBounds(rect);
                         qb1Var4.C = (int) (f * f6);
@@ -165,11 +165,11 @@ public final class rb1 extends Drawable {
                     }
                     canvas.restore();
                 }
-                float O2 = gl.O(this.i) / 2.0f;
-                float O3 = gl.O(11.33f);
+                float O2 = hl.O(this.i) / 2.0f;
+                float O3 = hl.O(11.33f);
                 float f19 = uptimeMillis;
                 float a3 = a(f19 / 320.0f);
-                float interpolation = t43.h.getInterpolation(a3);
+                float interpolation = v43.h.getInterpolation(a3);
                 if (this.r) {
                     float f20 = a3 - 1.0f;
                     f8 = (((1.9f * f20 * f20) + (2.9f * f20 * f20 * f20) + 1.0f) * 0.45f) + 0.55f;
@@ -204,7 +204,7 @@ public final class rb1 extends Drawable {
                     float f25 = f19 / 380.0f;
                     float exp = (1.0f - ((float) Math.exp((-5.0f) * f25))) / 0.99326205f;
                     int color = paint.getColor();
-                    int f26 = en2.f(0.35f, (-16777216) | color, -1);
+                    int f26 = fn2.f(0.35f, (-16777216) | color, -1);
                     int i2 = 0;
                     while (i2 < 12) {
                         float f27 = (this.t[i2] * exp) + f11;
@@ -229,7 +229,7 @@ public final class rb1 extends Drawable {
                     canvas2.rotate(f23, this.n, this.o);
                     canvas2.scale(f24, f24, this.n, this.o);
                     paint2.setAlpha((int) (Color.alpha(this.l) * a2 * f));
-                    RectF rectF2 = gl.P;
+                    RectF rectF2 = hl.P;
                     float f31 = this.n;
                     float f32 = this.o;
                     rectF2.set(f31 - f10, f32 - f10, f31 + f10, f32 + f10);
@@ -240,7 +240,7 @@ public final class rb1 extends Drawable {
                     float f35 = (1.5f / f33) * 180.0f;
                     float f36 = f35;
                     for (int i4 = 0; i4 < b; i4++) {
-                        canvas.drawArc(gl.P, f36 + 270.0f, f34, false, paint2);
+                        canvas.drawArc(hl.P, f36 + 270.0f, f34, false, paint2);
                         f36 += f34 + f35;
                     }
                     canvas2 = canvas;
@@ -252,8 +252,8 @@ public final class rb1 extends Drawable {
                 canvas2.save();
                 canvas2.translate(this.j, this.k);
                 canvas2.scale(sin, sin, this.n, this.o);
-                Rect rect2 = gl.Q;
-                rect2.set((int) (this.n - gl.M(20.0f)), (int) (this.o - gl.M(20.0f)), (int) (this.n + gl.M(20.0f)), (int) (this.o + gl.M(20.0f)));
+                Rect rect2 = hl.Q;
+                rect2.set((int) (this.n - hl.M(20.0f)), (int) (this.o - hl.M(20.0f)), (int) (this.n + hl.M(20.0f)), (int) (this.o + hl.M(20.0f)));
                 qb1Var3.setBounds(rect2);
                 qb1Var3.C = (int) (Color.alpha(this.l) * f * (1.0f - a));
                 qb1Var3.draw(canvas2);
@@ -274,12 +274,12 @@ public final class rb1 extends Drawable {
         f5 = 11.33f;
         f6 = 255.0f;
         f7 = 0.0f;
-        float O4 = gl.O(this.i) / 2.0f;
+        float O4 = hl.O(this.i) / 2.0f;
         d = this.f.d(this.e);
         if (d > f7) {
         }
         paint2.setAlpha((int) ((1.0f - d) * Color.alpha(this.l) * f));
-        RectF rectF3 = gl.P;
+        RectF rectF3 = hl.P;
         float f132 = this.n;
         float f142 = this.o;
         rectF3.set(f132 - O4, f142 - O4, f132 + O4, f142 + O4);
@@ -292,8 +292,8 @@ public final class rb1 extends Drawable {
         }
         canvas.save();
         canvas.translate(this.j + f7, this.k);
-        Rect rect3 = gl.Q;
-        rect3.set((int) (this.n - gl.M(20.0f)), (int) (this.o - gl.M(20.0f)), (int) (this.n + gl.M(20.0f)), (int) (this.o + gl.M(20.0f)));
+        Rect rect3 = hl.Q;
+        rect3.set((int) (this.n - hl.M(20.0f)), (int) (this.o - hl.M(20.0f)), (int) (this.n + hl.M(20.0f)), (int) (this.o + hl.M(20.0f)));
         qb1Var.setBounds(rect3);
         qb1Var.C = (int) (Color.alpha(this.l) * f);
         qb1Var.draw(canvas);
@@ -324,22 +324,22 @@ public final class rb1 extends Drawable {
     }
 
     public final void e(float f) {
-        this.d.w(gl.O(f));
-        this.c.w(gl.O(f));
+        this.d.w(hl.O(f));
+        this.c.w(hl.O(f));
     }
 
     public final void f(int i, boolean z, boolean z2) {
         this.c.t(String.valueOf(i), z2, true);
         this.d.t(String.valueOf(i), z2, true);
         boolean z3 = this.p;
-        lm lmVar = this.f;
+        mm mmVar = this.f;
         if (!z3 || !z2 || z == this.e) {
             if (z3 && !z2) {
                 this.q = 0L;
             }
             this.e = z;
             if (!z2) {
-                lmVar.f(z, true);
+                mmVar.f(z, true);
             }
             invalidateSelf();
             return;
@@ -349,13 +349,13 @@ public final class rb1 extends Drawable {
         if (z) {
             for (int i2 = 0; i2 < 12; i2++) {
                 this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
-                this.t[i2] = gl.O((c() * 5.0f) + 7.0f);
-                this.u[i2] = gl.O((c() * 0.8f) + 1.0f) / 2.0f;
+                this.t[i2] = hl.O((c() * 5.0f) + 7.0f);
+                this.u[i2] = hl.O((c() * 0.8f) + 1.0f) / 2.0f;
                 this.v[i2] = (i2 & 1) == 1;
             }
         }
         this.e = z;
-        lmVar.f(z, true);
+        mmVar.f(z, true);
         invalidateSelf();
     }
 
@@ -369,12 +369,12 @@ public final class rb1 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -390,14 +390,14 @@ public final class rb1 extends Drawable {
     }
 
     @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
     public final void setBounds(int i, int i2, int i3, int i4) {
         super.setBounds(i, i2, i3, i4);
         this.n = getBounds().centerX();
         this.o = getBounds().centerY();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
     }
 
     @Override // android.graphics.drawable.Drawable

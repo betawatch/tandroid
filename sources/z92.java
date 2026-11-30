@@ -1,80 +1,42 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.ScrollView;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z92 extends k99 {
-    public final /* synthetic */ aa2 c;
+public final class z92 implements fa9 {
+    public final /* synthetic */ ba2 a;
 
-    public z92(aa2 aa2Var) {
-        this.c = aa2Var;
+    public z92(ba2 ba2Var) {
+        this.a = ba2Var;
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        return na9Var.f == 1;
-    }
-
-    @Override // r99
-    public final int b() {
-        return this.c.i3.O.size() + 2;
-    }
-
-    @Override // r99
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return i <= this.c.i3.O.size() ? 1 : 2;
-    }
-
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        aa2 aa2Var = this.c;
-        ba2 ba2Var = aa2Var.i3;
-        int i2 = na9Var.f;
-        View view = na9Var.a;
-        if (i2 == 0) {
-            kg5 kg5Var = (kg5) view;
-            nrb.h(pqb.d6, aa2Var.o2, kg5Var);
-            kg5Var.setText(sc6.M0(2131743291, null));
+    @Override // fa9
+    public final void d(int i, View view) {
+        TLRPC.TL_username tL_username;
+        ba2 ba2Var = this.a;
+        ca2 ca2Var = ba2Var.i3;
+        if (!(view instanceof te1) || (tL_username = ((te1) view).w) == null) {
             return;
         }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                ((xnb) view).setText(sc6.M0(2131743290, null));
-                return;
+        if (tL_username.editable) {
+            if (ca2Var.fragmentView instanceof ScrollView) {
+                ca2Var.a.smoothScrollTo(0, ca2Var.E.getTop() - hl.M(128.0f));
             }
+            ca2Var.b.requestFocus();
+            hl.F3(ca2Var.b);
             return;
         }
-        TLRPC.TL_username tL_username = (TLRPC.TL_username) ba2Var.O.get(i - 1);
-        te1 te1Var = (te1) view;
-        if (te1Var.I) {
-            ba2Var.P = null;
-        }
-        te1Var.a(tL_username, i < ba2Var.O.size(), false, 0L);
-        if (tL_username == null || !tL_username.editable) {
-            return;
-        }
-        ba2Var.P = te1Var;
-    }
-
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        aa2 aa2Var = this.c;
-        kqb kqbVar = aa2Var.o2;
-        if (i == 0) {
-            return new v89(new kg5(aa2Var.getContext(), kqbVar));
-        }
-        if (i == 1) {
-            return new v89(new pe1(this, aa2Var.getContext(), kqbVar));
-        }
-        if (i != 2) {
-            return null;
-        }
-        return new v89(new xnb(12, kqbVar, aa2Var.getContext()));
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ca2Var.getResourceProvider(), ba2Var.getContext());
+        String M0 = xd6.M0(tL_username.active ? 2131743311 : 2131743318, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        idVar.U = xd6.M0(tL_username.active ? 2131743310 : 2131743317, null);
+        alertDialog$Builder.j(xd6.M0(tL_username.active ? 2131749071 : 2131745073, null), new ie((Object) this, (Object) tL_username, (Object) view, (byte) 27));
+        alertDialog$Builder.g(xd6.M0(2131752562, null), new h22((byte) 9));
+        alertDialog$Builder.o();
     }
 }

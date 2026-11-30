@@ -6,7 +6,7 @@ import android.media.audiofx.NoiseSuppressor;
 import java.util.UUID;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 class WebRtcAudioEffects {
     private static final UUID AOSP_ACOUSTIC_ECHO_CANCELER = UUID.fromString("bb392ec0-8d4d-11e0-a896-0002a5d5c51b");
@@ -27,7 +27,7 @@ class WebRtcAudioEffects {
         if (z) {
             return;
         }
-        l07.e("Expected condition to be true");
+        j17.c("Expected condition to be true");
     }
 
     private boolean effectTypeIsVoIP(UUID uuid) {

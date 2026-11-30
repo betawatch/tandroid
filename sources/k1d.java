@@ -1,24 +1,44 @@
 // default package
 
-import j$.util.function.IntUnaryOperator$-CC;
-import java.util.function.IntUnaryOperator;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wt b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k1d implements IntUnaryOperator {
-    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
+    public /* synthetic */ k1d(wt wtVar, byte b) {
+        this.a = b;
+        this.b = wtVar;
     }
 
-    @Override // java.util.function.IntUnaryOperator
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wt wtVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = wtVar.a0;
+                xs0 xs0Var = wtVar.c0;
+                if (!z) {
+                    xs0Var.clearFocus();
+                    hl.u1(xs0Var);
+                    break;
+                } else {
+                    xs0Var.requestFocus();
+                    hl.F3(xs0Var);
+                    break;
+                }
+            default:
+                wtVar.B0 = true;
+                if (wtVar.getParent() != null) {
+                    wtVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    wtVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-        return i + 1;
-    }
-
-    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

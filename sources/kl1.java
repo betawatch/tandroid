@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,18 +20,18 @@ public final /* synthetic */ class kl1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        ec2 ec2Var;
-        y57 messageObject;
+        fc2 fc2Var;
+        a77 messageObject;
         byte b = this.a;
         boolean z = this.c;
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
                 cv1Var.e = cv1Var.getMessagesController().M0(Long.valueOf(cv1Var.e.id));
-                if (cv1Var.Y7()) {
+                if (cv1Var.X7()) {
                     TLRPC.Chat chat = cv1Var.e;
-                    if (chat.in_news || !fd2.r0(chat)) {
-                        cv1Var.tb = false;
+                    if (chat.in_news || !gd2.r0(chat)) {
+                        cv1Var.ub = false;
                         if (z && !cv1Var.e.in_news) {
                             cv1Var.O4(true, false, true);
                             break;
@@ -60,8 +60,8 @@ public final /* synthetic */ class kl1 implements Runnable {
                     int childCount = yq1Var.getChildCount();
                     for (int i = 0; i < childCount; i++) {
                         View childAt = cv1Var.A0.getChildAt(i);
-                        if ((childAt instanceof ec2) && (messageObject = (ec2Var = (ec2) childAt).getMessageObject()) != null && messageObject.T(cv1Var.V3)) {
-                            ec2Var.J3(z ? 1 : 0, true, true);
+                        if ((childAt instanceof fc2) && (messageObject = (fc2Var = (fc2) childAt).getMessageObject()) != null && messageObject.T(cv1Var.V3)) {
+                            fc2Var.J3(z ? 1 : 0, true, true);
                         }
                     }
                 }

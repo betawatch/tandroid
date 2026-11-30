@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uz6 b;
+import java.util.List;
 
-    public /* synthetic */ dz6(uz6 uz6Var, byte b) {
-        this.a = b;
-        this.b = uz6Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class dz6 {
+    public final sq5 a;
+    public final int b;
+    public final long c;
+
+    public dz6(List list, int i, long j) {
+        this.a = sq5.q(list);
+        this.b = i;
+        this.c = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uz6 uz6Var = this.b;
-        switch (b) {
-            case 0:
-                uz6Var.m0(new dz6(uz6Var, (byte) 1));
-                break;
-            default:
-                uz6Var.p0();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dz6)) {
+            return false;
+        }
+        dz6 dz6Var = (dz6) obj;
+        return this.a.equals(dz6Var.a) && this.b == dz6Var.b && this.c == dz6Var.c;
+    }
+
+    public final int hashCode() {
+        return pxe.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

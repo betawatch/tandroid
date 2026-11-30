@@ -1,34 +1,55 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class u1a extends t1a {
-    public final ArrayList j;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class u1a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    public u1a(v49 v49Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(v49Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public /* synthetic */ u1a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    @Override // y1a
-    public final y1a a() {
-        return new u1a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // t1a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // t1a
-    public final v49 i(ce9 ce9Var, long j) {
-        return (v49) this.j.get((int) (j - this.d));
-    }
-
-    @Override // t1a
-    public final boolean j() {
-        return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            default:
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
+                break;
+        }
     }
 }

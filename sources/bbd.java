@@ -1,47 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bbd extends a15 {
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class bbd {
+    public final ho a;
+    public final l94 b;
+
+    public /* synthetic */ bbd(ho hoVar, l94 l94Var) {
+        this.a = hoVar;
+        this.b = l94Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof bbd)) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        return queryLocalInterface instanceof ead ? (ead) queryLocalInterface : new ead(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+        bbd bbdVar = (bbd) obj;
+        return nze.a(this.a, bbdVar.a) && nze.a(this.b, bbdVar.b);
     }
 
-    @Override // hg0
-    public final j94[] f() {
-        return kld.b;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // hg0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override // hg0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    public final String toString() {
+        wn4 wn4Var = new wn4(this);
+        wn4Var.a(this.a, "key");
+        wn4Var.a(this.b, "feature");
+        return wn4Var.toString();
     }
 }

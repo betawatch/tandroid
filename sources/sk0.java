@@ -14,17 +14,17 @@ import java.util.HashSet;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class sk0 extends FrameLayout implements ap7, hqb {
+public final class sk0 extends FrameLayout implements hq7, qrb {
     public boolean E;
     public int F;
     public int G;
     public TextView a;
     public TextView b;
-    public yc c;
-    public yc d;
-    public o49 e;
+    public zc c;
+    public zc d;
+    public u59 e;
     public ScrollView f;
     public AnimatorSet h;
     public TLRPC.TL_help_appUpdate n;
@@ -35,9 +35,9 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
     public GradientDrawable y;
 
     public final void a(boolean z) {
-        yc ycVar = this.d;
+        zc zcVar = this.d;
         TextView textView = this.b;
-        yc ycVar2 = this.c;
+        zc zcVar2 = this.c;
         AnimatorSet animatorSet = this.h;
         if (animatorSet != null) {
             animatorSet.cancel();
@@ -48,22 +48,22 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
         Property property2 = View.SCALE_Y;
         Property property3 = View.SCALE_X;
         if (z) {
-            ycVar2.setVisibility(0);
-            ycVar.setEnabled(false);
-            this.h.playTogether(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property3, 1.0f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property2, 1.0f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property, 1.0f));
+            zcVar2.setVisibility(0);
+            zcVar.setEnabled(false);
+            this.h.playTogether(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(zcVar2, (Property<zc, Float>) property3, 1.0f), ObjectAnimator.ofFloat(zcVar2, (Property<zc, Float>) property2, 1.0f), ObjectAnimator.ofFloat(zcVar2, (Property<zc, Float>) property, 1.0f));
         } else {
             textView.setVisibility(0);
-            ycVar.setEnabled(true);
-            this.h.playTogether(ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property3, 0.1f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property2, 0.1f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 1.0f));
+            zcVar.setEnabled(true);
+            this.h.playTogether(ObjectAnimator.ofFloat(zcVar2, (Property<zc, Float>) property3, 0.1f), ObjectAnimator.ofFloat(zcVar2, (Property<zc, Float>) property2, 0.1f), ObjectAnimator.ofFloat(zcVar2, (Property<zc, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 1.0f));
         }
         this.h.addListener(new y7(b, this, z));
         this.h.setDuration(150L);
         this.h.start();
     }
 
-    @Override // ap7
+    @Override // hq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.Y1) {
+        if (i == lq7.Y1) {
             String str = (String) objArr[0];
             String str2 = this.r;
             if (str2 == null || !str2.equals(str)) {
@@ -73,7 +73,7 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
             a.a.u((Activity) getContext(), this.n.document);
             return;
         }
-        if (i == ep7.Z1) {
+        if (i == lq7.Z1) {
             String str3 = (String) objArr[0];
             String str4 = this.r;
             if (str4 == null || !str4.equals(str3)) {
@@ -82,7 +82,7 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
             a(false);
             return;
         }
-        if (i == ep7.X1) {
+        if (i == lq7.X1) {
             String str5 = (String) objArr[0];
             String str6 = this.r;
             if (str6 == null || !str6.equals(str5)) {
@@ -97,10 +97,10 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
         super.dispatchDraw(canvas);
         GradientDrawable gradientDrawable = this.x;
         ScrollView scrollView = this.f;
-        gradientDrawable.setBounds(scrollView.getLeft(), scrollView.getTop(), scrollView.getRight(), gl.M(16.0f) + scrollView.getTop());
+        gradientDrawable.setBounds(scrollView.getLeft(), scrollView.getTop(), scrollView.getRight(), hl.M(16.0f) + scrollView.getTop());
         gradientDrawable.draw(canvas);
         GradientDrawable gradientDrawable2 = this.y;
-        gradientDrawable2.setBounds(scrollView.getLeft(), scrollView.getBottom() - gl.M(18.0f), scrollView.getRight(), scrollView.getBottom());
+        gradientDrawable2.setBounds(scrollView.getLeft(), scrollView.getBottom() - hl.M(18.0f), scrollView.getRight(), scrollView.getBottom());
         gradientDrawable2.draw(canvas);
     }
 
@@ -108,18 +108,18 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (i == 8) {
-            ep7.f(this.s).n(this, ep7.Y1);
-            ep7.f(this.s).n(this, ep7.Z1);
-            ep7.f(this.s).n(this, ep7.X1);
+            lq7.f(this.s).n(this, lq7.Y1);
+            lq7.f(this.s).n(this, lq7.Z1);
+            lq7.f(this.s).n(this, lq7.X1);
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         GradientDrawable gradientDrawable = this.y;
         GradientDrawable gradientDrawable2 = this.x;
         try {
-            int w0 = pqb.w0(null, pqb.d6, false);
+            int w0 = xrb.w0(null, xrb.d6, false);
             if (!this.E || w0 != this.F) {
                 this.F = w0;
                 if (gradientDrawable2 != null) {
@@ -129,20 +129,20 @@ public final class sk0 extends FrameLayout implements ap7, hqb {
                     gradientDrawable.setColors(new int[]{w0, 0});
                 }
             }
-            int w02 = pqb.w0(null, pqb.s8, false);
+            int w02 = xrb.w0(null, xrb.s8, false);
             ScrollView scrollView = this.f;
             if (scrollView != null && (!this.E || w02 != this.G)) {
                 this.G = w02;
-                gl.v3(scrollView, w02);
+                hl.v3(scrollView, w02);
             }
             this.E = true;
             invalidate();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

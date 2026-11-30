@@ -1,177 +1,330 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Handler;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class y96 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class y96 implements hoa {
+    public static final Method Q;
+    public static final Method R;
+    public static final Method S;
+    public f53 E;
+    public View F;
+    public AdapterView.OnItemClickListener G;
+    public final Handler L;
+    public Rect N;
+    public boolean O;
+    public final np P;
+    public final Context a;
+    public ListAdapter b;
+    public is3 c;
+    public int f;
+    public int h;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public final int d = -2;
+    public int e = -2;
+    public final short n = 1002;
+    public int x = 0;
+    public final int y = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public final w96 H = new w96(this, 1);
+    public final w14 I = new w14(this, 3);
+    public final x96 J = new x96(this);
+    public final w96 K = new w96(this, 0);
+    public final Rect M = new Rect();
 
-    public y96(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = ep7.d4;
-        this.e = z;
-        this.d = z ? 1.0f : 0.0f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    static {
+        int i = Build.VERSION.SDK_INT;
+        Class cls = Boolean.TYPE;
+        if (i <= 28) {
+            try {
+                Q = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
+            } catch (NoSuchMethodException unused) {
+                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
+            }
+            try {
+                S = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
+            } catch (NoSuchMethodException unused2) {
+                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
+            }
+        }
+        if (Build.VERSION.SDK_INT <= 23) {
+            try {
+                R = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
+            } catch (NoSuchMethodException unused3) {
+                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
+            }
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            if (this.f != null) {
-                return;
-            }
-            if (this.d == (z ? 1.0f : 0.0f)) {
-                return;
-            }
+    public y96(Context context, AttributeSet attributeSet, int i) {
+        int resourceId;
+        this.a = context;
+        this.L = new Handler(context.getMainLooper());
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, k59.o, i, 0);
+        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
+        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
+        this.h = dimensionPixelOffset;
+        if (dimensionPixelOffset != 0) {
+            this.r = true;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
+        obtainStyledAttributes.recycle();
+        np npVar = new np(context, attributeSet, i, 0);
+        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, k59.s, i, 0);
+        if (obtainStyledAttributes2.hasValue(2)) {
+            npVar.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
         }
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            invalidateSelf();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.setDuration(z ? 420L : 340L);
-        this.f.setInterpolator(t43.h);
-        this.f.addUpdateListener(new zh4(this, (byte) 19));
-        this.f.start();
+        npVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : svd.a(context, resourceId));
+        obtainStyledAttributes2.recycle();
+        this.P = npVar;
+        npVar.setInputMethodMode(1);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00c6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        Paint paint;
-        Rect bounds = getBounds();
-        float min = Math.min(bounds.width(), bounds.height()) / 24.0f;
-        float M = gl.M(1.33f);
-        Paint paint2 = this.a;
-        paint2.setStrokeWidth(M);
-        paint2.setAlpha(this.g);
-        Paint paint3 = this.b;
-        paint3.setStrokeWidth(1.5f * M);
-        Canvas canvas3 = canvas;
-        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ep7.d4);
-        float f2 = 12.0f * min;
-        canvas3.translate(bounds.centerX() - f2, bounds.centerY() - f2);
-        boolean z = this.e;
-        float f3 = this.d;
-        if (!z) {
-            f3 = 1.0f - f3;
+    @Override // hoa
+    public final boolean a() {
+        return this.P.isShowing();
+    }
+
+    public final int b() {
+        return this.f;
+    }
+
+    public final void c(int i) {
+        this.f = i;
+    }
+
+    @Override // hoa
+    public final is3 d() {
+        return this.c;
+    }
+
+    @Override // hoa
+    public final void dismiss() {
+        np npVar = this.P;
+        npVar.dismiss();
+        npVar.setContentView(null);
+        this.c = null;
+        this.L.removeCallbacks(this.H);
+    }
+
+    public final Drawable f() {
+        return this.P.getBackground();
+    }
+
+    @Override // hoa
+    public final void g() {
+        int i;
+        int a;
+        int paddingBottom;
+        is3 is3Var;
+        is3 is3Var2 = this.c;
+        Context context = this.a;
+        np npVar = this.P;
+        if (is3Var2 == null) {
+            is3 o = o(context, !this.O);
+            this.c = o;
+            o.setAdapter(this.b);
+            this.c.setOnItemClickListener(this.G);
+            this.c.setFocusable(true);
+            this.c.setFocusableInTouchMode(true);
+            this.c.setOnItemSelectedListener(new t96(this, (byte) 0));
+            this.c.setOnScrollListener(this.J);
+            npVar.setContentView(this.c);
         }
-        float sin = 1.0f - ((((float) Math.sin(f3 * 3.141592653589793d)) * 0.1f) * ((f3 >= 1.0f || f3 <= 0.0f) ? 0.0f : 1.0f));
-        canvas3.save();
-        canvas3.scale(sin, sin, f2, f2);
-        float f4 = 3.5f * min;
-        RectF rectF = this.c;
-        rectF.set(f4, 5.5f * min, 20.5f * min, 18.5f * min);
-        canvas3.drawRoundRect(rectF, f4, f4, paint2);
-        int i = 0;
-        while (i < 4) {
-            float[] fArr = h[i];
-            if (this.e) {
-                float f5 = this.d;
-                if (f5 < 1.0f) {
-                    f = Math.max(0.0f, Math.min(1.0f, (f5 - (i * 0.12f)) / 0.5f));
-                    if (f > 0.0f) {
-                        paint = paint2;
-                    } else {
-                        float f6 = fArr[0];
-                        float A = me4.A(fArr[1], f6, f, f6);
-                        float f7 = fArr[2] * min;
-                        paint = paint2;
-                        canvas3.drawLine(f6 * min, f7, A * min, f7, paint);
-                    }
-                    i++;
-                    canvas3 = canvas;
-                    paint2 = paint;
+        Drawable background = npVar.getBackground();
+        Rect rect = this.M;
+        if (background != null) {
+            background.getPadding(rect);
+            int i2 = rect.top;
+            i = rect.bottom + i2;
+            if (!this.r) {
+                this.h = -i2;
+            }
+        } else {
+            rect.setEmpty();
+            i = 0;
+        }
+        boolean z = npVar.getInputMethodMode() == 2;
+        View view = this.F;
+        int i3 = this.h;
+        if (Build.VERSION.SDK_INT <= 23) {
+            Method method = R;
+            if (method != null) {
+                try {
+                    a = ((Integer) method.invoke(npVar, view, Integer.valueOf(i3), Boolean.valueOf(z))).intValue();
+                } catch (Exception unused) {
+                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
                 }
             }
-            f = 1.0f;
-            if (f > 0.0f) {
-            }
-            i++;
-            canvas3 = canvas;
-            paint2 = paint;
-        }
-        Paint paint4 = paint2;
-        canvas.restore();
-        float f8 = 1.0f - this.d;
-        if (f8 > 0.0f) {
-            float f9 = min * 3.75f;
-            float x = b00.x(min, 16.5f, f8, f9);
-            float f10 = M * 0.8f;
-            canvas.drawLine(f9 + f10, f9 - f10, x + f10, x - f10, paint3);
-            canvas.drawLine(f9, f9, x, x, paint4);
-            canvas2 = canvas;
+            a = npVar.getMaxAvailableHeight(view, i3);
         } else {
-            canvas2 = canvas;
+            a = u96.a(npVar, view, i3, z);
         }
-        canvas2.restoreToCount(saveLayerAlpha);
+        int i4 = this.d;
+        if (i4 == -1) {
+            paddingBottom = a + i;
+        } else {
+            int i5 = this.e;
+            int a2 = this.c.a(i5 != -2 ? i5 != -1 ? View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_31), a);
+            paddingBottom = a2 + (a2 > 0 ? this.c.getPaddingBottom() + this.c.getPaddingTop() + i : 0);
+        }
+        boolean z2 = npVar.getInputMethodMode() == 2;
+        npVar.setWindowLayoutType(this.n);
+        if (npVar.isShowing()) {
+            View view2 = this.F;
+            WeakHashMap weakHashMap = hlc.a;
+            if (view2.isAttachedToWindow()) {
+                int i6 = this.e;
+                if (i6 == -1) {
+                    i6 = -1;
+                } else if (i6 == -2) {
+                    i6 = this.F.getWidth();
+                }
+                if (i4 == -1) {
+                    i4 = z2 ? paddingBottom : -1;
+                    int i7 = this.e;
+                    if (z2) {
+                        npVar.setWidth(i7 == -1 ? -1 : 0);
+                        npVar.setHeight(0);
+                    } else {
+                        npVar.setWidth(i7 == -1 ? -1 : 0);
+                        npVar.setHeight(-1);
+                    }
+                } else if (i4 == -2) {
+                    i4 = paddingBottom;
+                }
+                npVar.setOutsideTouchable(true);
+                View view3 = this.F;
+                int i8 = i6;
+                int i9 = this.f;
+                int i10 = this.h;
+                int i11 = i8 < 0 ? -1 : i8;
+                if (i4 < 0) {
+                    i4 = -1;
+                }
+                npVar.update(view3, i9, i10, i11, i4);
+                return;
+            }
+            return;
+        }
+        int i12 = this.e;
+        if (i12 == -1) {
+            i12 = -1;
+        } else if (i12 == -2) {
+            i12 = this.F.getWidth();
+        }
+        if (i4 == -1) {
+            i4 = -1;
+        } else if (i4 == -2) {
+            i4 = paddingBottom;
+        }
+        npVar.setWidth(i12);
+        npVar.setHeight(i4);
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method2 = Q;
+            if (method2 != null) {
+                try {
+                    method2.invoke(npVar, Boolean.TRUE);
+                } catch (Exception unused2) {
+                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
+                }
+            }
+        } else {
+            v96.b(npVar, true);
+        }
+        npVar.setOutsideTouchable(true);
+        npVar.setTouchInterceptor(this.I);
+        if (this.w) {
+            npVar.setOverlapAnchor(this.s);
+        }
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method3 = S;
+            if (method3 != null) {
+                try {
+                    method3.invoke(npVar, this.N);
+                } catch (Exception e) {
+                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
+                }
+            }
+        } else {
+            v96.a(npVar, this.N);
+        }
+        npVar.showAsDropDown(this.F, this.f, this.h, this.x);
+        this.c.setSelection(-1);
+        if ((!this.O || this.c.isInTouchMode()) && (is3Var = this.c) != null) {
+            is3Var.setListSelectionHidden(true);
+            is3Var.requestLayout();
+        }
+        if (this.O) {
+            return;
+        }
+        this.L.post(this.K);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+    public final void i(Drawable drawable) {
+        this.P.setBackgroundDrawable(drawable);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+    public final void j(int i) {
+        this.h = i;
+        this.r = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final int m() {
+        if (this.r) {
+            return this.h;
+        }
+        return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
+    public void n(ListAdapter listAdapter) {
+        f53 f53Var = this.E;
+        if (f53Var == null) {
+            this.E = new f53(this, (byte) 1);
+        } else {
+            ListAdapter listAdapter2 = this.b;
+            if (listAdapter2 != null) {
+                listAdapter2.unregisterDataSetObserver(f53Var);
+            }
+        }
+        this.b = listAdapter;
+        if (listAdapter != null) {
+            listAdapter.registerDataSetObserver(this.E);
+        }
+        is3 is3Var = this.c;
+        if (is3Var != null) {
+            is3Var.setAdapter(this.b);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public is3 o(Context context, boolean z) {
+        return new is3(context, z);
+    }
+
+    public final void p(int i) {
+        Drawable background = this.P.getBackground();
+        if (background == null) {
+            this.e = i;
+            return;
+        }
+        Rect rect = this.M;
+        background.getPadding(rect);
+        this.e = rect.left + rect.right + i;
     }
 }

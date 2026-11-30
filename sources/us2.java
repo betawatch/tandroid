@@ -1,52 +1,40 @@
 // default package
 
 import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class us2 extends hs2 {
-    public final Set d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class us2 extends is2 {
+    public final String d;
     public final int e;
-    public volatile Set f;
+    public volatile String f;
 
-    public us2(String str, Set set, int i) {
+    public us2(int i, String str, String str2) {
         super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
+        this.d = str2;
         this.e = i;
-        this.f = unmodifiableSet;
+        this.f = str2;
     }
 
-    @Override // hs2
+    @Override // is2
     public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        String str;
-        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
             return false;
         }
-        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-        HashSet hashSet = new HashSet();
-        int size = tL_jsonArray.value.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
-                hashSet.add(str);
-            }
-        }
-        if (hashSet.equals(this.f)) {
+        String str = ((TLRPC.TL_jsonString) jSONValue).value;
+        if (TextUtils.equals(str, this.f)) {
             return false;
         }
-        this.f = DesugarCollections.unmodifiableSet(hashSet);
-        editor.putStringSet(e(), new HashSet(hashSet));
+        this.f = str;
+        editor.putString(e(), str);
         return true;
     }
 
-    @Override // hs2
+    @Override // is2
     public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || this.f.equals(this.d)) {
+        if (this.e != 2 || TextUtils.equals(this.f, this.d)) {
             return false;
         }
         this.f = this.d;
@@ -54,13 +42,12 @@ public final class us2 extends hs2 {
         return true;
     }
 
-    @Override // hs2
+    @Override // is2
     public final void d(SharedPreferences sharedPreferences) {
         try {
-            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
-            this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
+            this.f = sharedPreferences.getString(e(), this.d);
         } catch (ClassCastException e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             this.f = this.d;
         }
     }

@@ -1,36 +1,21 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class m76 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class m76 extends z19 {
+    public final /* synthetic */ p76 t1;
 
-    public final void a() {
-        if (this.i) {
-            String a = d54.a(this.f);
-            StringBuilder sb = this.h;
-            String a2 = sb != null ? d54.a(sb.toString()) : null;
-            String str = this.e;
-            l76 l76Var = new l76();
-            l76Var.g = str;
-            l76Var.h = a;
-            l76Var.i = a2;
-            this.c.add(l76Var);
-            this.d = null;
-            this.i = false;
-            this.e = null;
-            this.f = null;
-            this.h = null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m76(p76 p76Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.t1 = p76Var;
+    }
+
+    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
+    public final void dismiss() {
+        super.dismiss();
+        this.t1.F = null;
     }
 }

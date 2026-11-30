@@ -1,43 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
 import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class qu4 extends View {
-    public int a;
-    public final /* synthetic */ tu4 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qu4 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qu4(tu4 tu4Var, Context context) {
-        super(context);
-        this.b = tu4Var;
+    public /* synthetic */ qu4(ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = arrayList;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        tu4 tu4Var = this.b;
-        ar0 ar0Var = tu4Var.e;
-        ArrayList arrayList = tu4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
+    
+        if (r8.a != 0) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
+    
+        if (r8.a != 0) goto L31;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                kq6 kq6Var = (kq6) obj;
+                kq6 kq6Var2 = (kq6) obj2;
+                if (kq6Var.a != 0) {
+                    break;
+                } else {
+                    break;
+                }
+                int indexOf = arrayList.indexOf(kq6Var);
+                int indexOf2 = arrayList.indexOf(kq6Var2);
+                if (indexOf <= indexOf2) {
+                    if (indexOf >= indexOf2) {
+                        return 0;
+                    }
+                    return -1;
+                }
+                return 1;
+            case 1:
+                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
+                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
+                if (indexOf3 > indexOf4) {
+                    return 1;
+                }
+                return indexOf3 < indexOf4 ? -1 : 0;
+            default:
+                mu6 mu6Var = (mu6) obj;
+                mu6 mu6Var2 = (mu6) obj2;
+                int indexOf5 = arrayList.indexOf(mu6Var.a);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (indexOf5 < 0) {
+                    indexOf5 = Integer.MAX_VALUE;
+                }
+                int indexOf6 = arrayList.indexOf(mu6Var2.a);
+                if (indexOf6 >= 0) {
+                    i = indexOf6;
+                }
+                if (indexOf5 >= i) {
+                    if (indexOf5 <= i) {
+                        int length = mu6Var.b.length();
+                        int length2 = mu6Var2.b.length();
+                        if (length >= length2) {
+                            if (length <= length2) {
+                                return 0;
+                            }
+                        }
+                    }
+                    return 1;
+                }
+                return -1;
         }
-        if (tu4Var.f0 == tu4.k0) {
-            i3 = arrayList.size();
-        } else {
-            ArrayList arrayList2 = tu4Var.g0;
-            if (arrayList2 != null) {
-                i3 = (tu4Var.e0 ? arrayList.size() : 0) + arrayList2.size() + (tu4Var.d0 ? 1 : 0);
-            } else {
-                i3 = 0;
-            }
-        }
-        setMeasuredDimension(size, Math.max(0, (gl.q.y - gl.M(62.0f)) - (((int) (((int) (size / ar0Var.J)) * tu4Var.P)) * ((int) Math.ceil(i3 / ar0Var.J)))));
     }
 }

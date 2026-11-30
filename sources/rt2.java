@@ -9,7 +9,7 @@ import java.io.Serializable;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rt2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class rt2 implements Runnable {
                 break;
             default:
                 Bitmap[] bitmapArr = (Bitmap[]) obj2;
-                gfc gfcVar = (gfc) obj;
+                ngc ngcVar = (ngc) obj;
                 Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Path path = new Path();
@@ -60,11 +60,11 @@ public final /* synthetic */ class rt2 implements Runnable {
                         canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
                         canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
                         canvas.restore();
-                        gl.x2(bitmapArr[i4]);
+                        hl.x2(bitmapArr[i4]);
                     }
                 }
                 Utilities.stackBlurBitmap(createBitmap, 1);
-                gl.d3(new b48(gfcVar, createBitmap, (byte) 23));
+                hl.d3(new i58(ngcVar, createBitmap, (byte) 24));
                 break;
         }
     }

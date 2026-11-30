@@ -2,14 +2,14 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class be0 extends vq5 {
+public final class be0 extends zr5 {
     public static final Pattern e = Pattern.compile("`+");
     public static final Pattern f = Pattern.compile("^`+");
 
-    @Override // vq5
-    public final dk6 b() {
+    @Override // zr5
+    public final hl6 b() {
         String a;
         String a2 = a(f);
         if (a2 == null) {
@@ -23,19 +23,19 @@ public final class be0 extends vq5 {
                 return e(a2);
             }
         } while (!a.equals(a2));
-        gk2 gk2Var = new gk2((byte) 0);
+        hk2 hk2Var = new hk2((byte) 0);
         String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
         if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
             int length = replace.length();
-            if (eye.b(' ', replace, 0, length) != length) {
-                replace = ks2.n(1, 1, replace);
+            if (yze.b(' ', replace, 0, length) != length) {
+                replace = ls2.m(1, 1, replace);
             }
         }
-        gk2Var.h = replace;
-        return gk2Var;
+        hk2Var.h = replace;
+        return hk2Var;
     }
 
-    @Override // vq5
+    @Override // zr5
     public final char c() {
         return '`';
     }

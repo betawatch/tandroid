@@ -20,9 +20,9 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class lo0 extends j25 implements ap7 {
+public final class lo0 extends e35 implements hq7 {
     public final long S;
     public final int T;
     public TL_stories.TL_premium_boostsStatus U;
@@ -49,7 +49,7 @@ public final class lo0 extends j25 implements ap7 {
     public int p0;
 
     public lo0(long j) {
-        int i = pdc.t0;
+        int i = wec.t0;
         this.T = i;
         this.X = new ArrayList();
         this.Y = new ArrayList();
@@ -61,13 +61,13 @@ public final class lo0 extends j25 implements ap7 {
         this.m0 = (byte) 5;
         this.n0 = (byte) 5;
         this.S = j;
-        this.j0 = ce7.s1(i).M0(Long.valueOf(-j));
+        this.j0 = ef7.s1(i).M0(Long.valueOf(-j));
     }
 
     public final void D0(Context context, View view, int i) {
-        if (view instanceof wy4) {
-            wy4 wy4Var = (wy4) view;
-            TL_stories.Boost boost = wy4Var.getBoost();
+        if (view instanceof rz4) {
+            rz4 rz4Var = (rz4) view;
+            TL_stories.Boost boost = rz4Var.getBoost();
             boolean z = boost.giveaway;
             if (!z || boost.stars <= 0) {
                 boolean z2 = boost.gift;
@@ -75,7 +75,7 @@ public final class lo0 extends j25 implements ap7 {
                     TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = new TLRPC.TL_payments_checkedGiftCode();
                     tL_payments_checkedGiftCode.giveaway_msg_id = boost.giveaway_msg_id;
                     tL_payments_checkedGiftCode.to_id = boost.user_id;
-                    tL_payments_checkedGiftCode.from_id = ce7.s1(pdc.t0).y1(-this.j0.id);
+                    tL_payments_checkedGiftCode.from_id = ef7.s1(wec.t0).y1(-this.j0.id);
                     int i2 = boost.date;
                     tL_payments_checkedGiftCode.date = i2;
                     tL_payments_checkedGiftCode.via_giveaway = boost.giveaway;
@@ -88,28 +88,28 @@ public final class lo0 extends j25 implements ap7 {
                     } else {
                         tL_payments_checkedGiftCode.boost = boost;
                     }
-                    new qw4(this, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
+                    new lx4(this, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
                 } else if (z && boost.user_id == -1) {
                     d21 d21Var = new d21(getParentActivity(), getResourceProvider());
                     d21Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
-                    d21Var.b.setText(sc6.M0(2131753288, null));
+                    d21Var.b.setText(xd6.M0(2131753288, null));
                     d21Var.b.setSingleLine(false);
                     d21Var.b.setMaxLines(2);
                     w21.g(this, d21Var, 2750).j();
                 } else if (!z2 && !z) {
-                    presentFragment(ProfileActivity.P2(wy4Var.getDialogId()));
+                    presentFragment(ProfileActivity.P2(rz4Var.getDialogId()));
                 }
             } else {
-                b2b.h1(context, this.T, this.S, boost, getResourceProvider());
+                h3b.h1(context, this.T, this.S, boost, getResourceProvider());
             }
         }
-        boolean z3 = view instanceof hnb;
+        boolean z3 = view instanceof pob;
         long j = this.S;
         if (z3) {
             dn0.E0(this, this.resourceProvider, j, null);
         }
-        if (view instanceof zy4) {
-            dn0.E0(this, this.resourceProvider, j, ((zy4) view).getPrepaidGiveaway());
+        if (view instanceof uz4) {
+            dn0.E0(this, this.resourceProvider, j, ((uz4) view).getPrepaidGiveaway());
         }
         if (((ko0) this.d0.get(i)).a == 9) {
             G0(Boolean.valueOf(this.e0 == 1));
@@ -121,7 +121,7 @@ public final class lo0 extends j25 implements ap7 {
         tL_premium_getBoostsList.limit = this.n0;
         tL_premium_getBoostsList.offset = this.k0;
         int i = this.T;
-        tL_premium_getBoostsList.peer = ce7.s1(i).j1(this.S);
+        tL_premium_getBoostsList.peer = ef7.s1(i).j1(this.S);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new fn0((Object) this, (Object) countDownLatch, (Object) bo0Var, (byte) 4), 2);
     }
 
@@ -131,7 +131,7 @@ public final class lo0 extends j25 implements ap7 {
         tL_premium_getBoostsList.gifts = true;
         tL_premium_getBoostsList.offset = this.l0;
         int i = this.T;
-        tL_premium_getBoostsList.peer = ce7.s1(i).j1(this.S);
+        tL_premium_getBoostsList.peer = ef7.s1(i).j1(this.S);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new fn0((Object) this, (Object) countDownLatch, (Object) bo0Var, (byte) 5), 2);
     }
 
@@ -172,11 +172,11 @@ public final class lo0 extends j25 implements ap7 {
             }
         }
         TLRPC.Chat chat = this.j0;
-        String M0 = sc6.M0(fd2.V(chat) ? 2131753574 : 2131753572, null);
-        SpannableStringBuilder T2 = gl.T2(sc6.M0(fd2.V(chat) ? 2131753573 : 2131753571, null));
+        String M0 = xd6.M0(gd2.V(chat) ? 2131753574 : 2131753572, null);
+        SpannableStringBuilder T2 = hl.T2(xd6.M0(gd2.V(chat) ? 2131753573 : 2131753571, null));
         go0 go0Var = new go0(getParentActivity());
-        go0Var.addView(this.U != null ? this.f0 : new View(go0Var.getContext()), que.d(-1, this.U != null ? -2.0f : 110.0f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
-        h0(M0, T2, go0Var, new io0(this, getParentActivity()));
+        go0Var.addView(this.U != null ? this.f0 : new View(go0Var.getContext()), rwe.d(-1, this.U != null ? -2.0f : 110.0f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
+        i0(M0, T2, go0Var, new io0(this, getParentActivity()));
     }
 
     public final void I0(boolean z) {
@@ -184,11 +184,11 @@ public final class lo0 extends j25 implements ap7 {
         this.d0.clear();
         this.d0.add(new ko0(14, false));
         if (this.U != null) {
-            this.d0.add(new ko0(16, sc6.M0(2131744544, null)));
+            this.d0.add(new ko0(16, xd6.M0(2131744544, null)));
             this.d0.add(new ko0(0, false));
             this.d0.add(new ko0(2, false));
             if (this.U.prepaid_giveaways.size() > 0) {
-                this.d0.add(new ko0(12, sc6.M0(2131753309, null)));
+                this.d0.add(new ko0(12, xd6.M0(2131753309, null)));
                 int i = 0;
                 while (i < this.U.prepaid_giveaways.size()) {
                     TL_stories.PrepaidGiveaway prepaidGiveaway = this.U.prepaid_giveaways.get(i);
@@ -200,9 +200,9 @@ public final class lo0 extends j25 implements ap7 {
                     arrayList2.add(ko0Var);
                     i++;
                 }
-                this.d0.add(new ko0(6, sc6.M0(2131753271, null)));
+                this.d0.add(new ko0(6, xd6.M0(2131753271, null)));
             }
-            this.d0.add(new ko0(13, sc6.M0(2131753591, null)));
+            this.d0.add(new ko0(13, xd6.M0(2131753591, null)));
             if (this.e0 == 0) {
                 if (this.X.isEmpty()) {
                     this.d0.add(new ko0(8, false));
@@ -220,7 +220,7 @@ public final class lo0 extends j25 implements ap7 {
                     } else {
                         arrayList3.add(new ko0(7, false));
                     }
-                    this.d0.add(new ko0(6, sc6.M0(fd2.V(this.j0) ? 2131753590 : 2131753589, null)));
+                    this.d0.add(new ko0(6, xd6.M0(gd2.V(this.j0) ? 2131753590 : 2131753589, null)));
                 }
             } else if (this.Y.isEmpty()) {
                 this.d0.add(new ko0(8, false));
@@ -238,14 +238,14 @@ public final class lo0 extends j25 implements ap7 {
                 } else {
                     arrayList4.add(new ko0(7, false));
                 }
-                this.d0.add(new ko0(6, sc6.M0(fd2.V(this.j0) ? 2131753590 : 2131753589, null)));
+                this.d0.add(new ko0(6, xd6.M0(gd2.V(this.j0) ? 2131753590 : 2131753589, null)));
             }
-            this.d0.add(new ko0(1, sc6.M0(2131748660, null)));
+            this.d0.add(new ko0(1, xd6.M0(2131748660, null)));
             this.d0.add(new ko0(3, this.U.boost_url));
-            if (ce7.s1(this.T).l4.W1.f && fd2.N(this.j0)) {
-                this.d0.add(new ko0(6, sc6.M0(fd2.V(this.j0) ? 2131753254 : 2131753253, null)));
+            if (ef7.s1(this.T).l4.X1.f && gd2.N(this.j0)) {
+                this.d0.add(new ko0(6, xd6.M0(gd2.V(this.j0) ? 2131753254 : 2131753253, null)));
                 this.d0.add(new ko0(10, true));
-                this.d0.add(new ko0(6, sc6.M0(fd2.V(this.j0) ? 2131753488 : 2131753487, null)));
+                this.d0.add(new ko0(6, xd6.M0(gd2.V(this.j0) ? 2131753488 : 2131753487, null)));
             } else {
                 this.d0.add(new ko0(6, ""));
             }
@@ -259,22 +259,22 @@ public final class lo0 extends j25 implements ap7 {
         }
     }
 
-    @Override // j25, org.telegram.ui.ActionBar.e
+    @Override // e35, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         View createView = super.createView(context);
         H0(false);
-        ic3 ic3Var = new ic3();
-        ic3Var.m = false;
-        ic3Var.C = false;
-        this.c.setItemAnimator(ic3Var);
+        lc3 lc3Var = new lc3();
+        lc3Var.m = false;
+        lc3Var.C = false;
+        this.c.setItemAnimator(lc3Var);
         this.c.setOnItemClickListener(new l0(this, context, (byte) 2));
         Activity parentActivity = getParentActivity();
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         this.i0 = linearLayout;
         byte b = 1;
         linearLayout.setOrientation(1);
-        this.i0.addView(new fo0(parentActivity), que.t(100, 100, 17, 0, ep7.E1, 0, 0));
-        ((ViewGroup) this.fragmentView).addView(this.i0, que.e(-1, -2, 17));
+        this.i0.addView(new fo0(parentActivity), rwe.t(100, 100, 17, 0, lq7.E1, 0, 0));
+        ((ViewGroup) this.fragmentView).addView(this.i0, rwe.e(-1, -2, 17));
         this.i0.setAlpha(0.0f);
         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.U;
         LinearLayout linearLayout2 = this.i0;
@@ -289,10 +289,10 @@ public final class lo0 extends j25 implements ap7 {
         return createView;
     }
 
-    @Override // ap7
+    @Override // hq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ep7.X2) {
-            if (i == ep7.r3) {
+        if (i != lq7.W2) {
+            if (i == lq7.q3) {
                 if (this.S == ((Long) objArr[2]).longValue()) {
                     this.U = (TL_stories.TL_premium_boostsStatus) objArr[0];
                     this.V = (yg1) objArr[1];
@@ -306,7 +306,7 @@ public final class lo0 extends j25 implements ap7 {
         boolean booleanValue = ((Boolean) objArr[1]).booleanValue();
         List fragmentStack = getParentLayout().getFragmentStack();
         e eVar = fragmentStack.size() >= 2 ? (e) dp1.m(2, fragmentStack) : null;
-        if (eVar instanceof m92) {
+        if (eVar instanceof n92) {
             ((ActionBarLayout) getParentLayout()).c0(eVar, false);
         }
         List fragmentStack2 = getParentLayout().getFragmentStack();
@@ -332,22 +332,22 @@ public final class lo0 extends j25 implements ap7 {
         }
     }
 
-    @Override // j25
-    public final r99 i0() {
+    @Override // e35
+    public final xa9 j0() {
         return this.g0;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ep7.X2);
-        getNotificationCenter().b(this, ep7.r3);
+        getNotificationCenter().b(this, lq7.W2);
+        getNotificationCenter().b(this, lq7.q3);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ep7.X2);
-        getNotificationCenter().n(this, ep7.r3);
+        getNotificationCenter().n(this, lq7.W2);
+        getNotificationCenter().n(this, lq7.q3);
         super.onFragmentDestroy();
     }
 }

@@ -1,53 +1,42 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class q8b implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r8b b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class q8b extends qa9 {
+    public final Activity c;
+    public final /* synthetic */ r8b d;
 
-    public /* synthetic */ q8b(r8b r8bVar, byte b) {
-        this.a = b;
-        this.b = r8bVar;
+    public q8b(r8b r8bVar, Activity activity) {
+        this.d = r8bVar;
+        this.c = activity;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        r8b r8bVar = this.b;
-        switch (b) {
-            case 0:
-                rab rabVar = r8bVar.c;
-                rabVar.c0 = (TLRPC.Document) obj;
-                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
-                TLRPC.Document document = rabVar.c0;
-                int i = ce7.s5;
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                tL_inputDocument.file_reference = document.file_reference;
-                tL_inputFileStoryDocument.doc = tL_inputDocument;
-                r8bVar.c(tL_inputFileStoryDocument);
-                break;
-            default:
-                fhc fhcVar = (fhc) obj;
-                r8bVar.G = fhcVar;
-                r8bVar.F.r0 = fhcVar;
-                r8bVar.E = fhcVar.r / 1000;
-                if (!fhcVar.b()) {
-                    if (new File(r8bVar.F.r0.o).renameTo(new File(r8bVar.e))) {
-                        tc4.H(r8bVar.N.a).i0(false, 33554432, r8bVar.e, false);
-                        break;
-                    }
-                } else {
-                    MediaController.z().k0(r8bVar.F, false, false, false);
-                    break;
-                }
-                break;
-        }
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        return false;
+    }
+
+    @Override // xa9
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        es esVar = (es) ub9Var.a;
+        ArrayList arrayList = this.d.c;
+        esVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
+    }
+
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        es esVar = new es(this.c, false);
+        esVar.setLayoutParams(new gb9(-1, hl.M(82.0f)));
+        return new ba9(esVar);
     }
 }

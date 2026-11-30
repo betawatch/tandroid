@@ -1,40 +1,73 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a38 implements s9c {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a38 implements fd, uy2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ hfc c;
-    public final /* synthetic */ nu0 d;
-    public final /* synthetic */ f38 e;
-    public final /* synthetic */ bfc f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ l34 r;
+    public final /* synthetic */ g48 b;
 
-    public /* synthetic */ a38(int i, hfc hfcVar, nu0 nu0Var, f38 f38Var, bfc bfcVar, boolean z, boolean z2, l34 l34Var, byte b) {
+    public /* synthetic */ a38(g48 g48Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = hfcVar;
-        this.d = nu0Var;
-        this.e = f38Var;
-        this.f = bfcVar;
-        this.h = z;
-        this.n = z2;
-        this.r = l34Var;
+        this.b = g48Var;
     }
 
-    @Override // s9c
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
+    @Override // fd
+    public final void u(id idVar, int i) {
+        byte b = this.a;
+        g48 g48Var = this.b;
+        switch (b) {
             case 0:
-                g38.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    g48Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    return;
+                }
+            case 1:
+                g48Var.finishFragment();
+                break;
+            case 2:
+            case 3:
+            default:
+                g48Var.p1();
+                break;
+            case 4:
+                g48Var.q1();
+                break;
+        }
+    }
+
+    @Override // uy2
+    public final void v(ry2 ry2Var) {
+        byte b = this.a;
+        g48 g48Var = this.b;
+        switch (b) {
+            case 2:
+                g48Var.Z[5].setText(ry2Var.a);
+                g48Var.s = ry2Var.d;
                 break;
             default:
-                g38.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                g48Var.Z[0].setText(ry2Var.a);
+                if (g48Var.V0.indexOf(ry2Var.a) != -1) {
+                    g48Var.a1 = true;
+                    String str = (String) g48Var.W0.get(ry2Var.a);
+                    g48Var.Z[1].setText(str);
+                    String str2 = (String) g48Var.Y0.get(str);
+                    g48Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
+                    g48Var.a1 = false;
+                }
+                hl.e3(new x28(g48Var, (byte) 3), 300L);
+                g48Var.Z[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor = g48Var.Z[2];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 break;
         }
     }

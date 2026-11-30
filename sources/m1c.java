@@ -1,206 +1,253 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Rect;
+import android.os.RemoteException;
+import android.view.LayoutInflater;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.concurrent.Executor;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class m1c extends a66 {
-    public boolean I;
-    public final /* synthetic */ k2c J;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class m1c implements j09 {
+    public final Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public m1c(k2c k2cVar) {
-        this.J = k2cVar;
+    public m1c(Context context) {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        this.d = layoutParams;
+        this.e = new Rect();
+        this.f = new int[2];
+        this.h = new int[2];
+        this.a = context;
+        View inflate = LayoutInflater.from(context).inflate(R.layout.abc_tooltip, (ViewGroup) null);
+        this.b = inflate;
+        this.c = (TextView) inflate.findViewById(R.id.message);
+        layoutParams.setTitle(m1c.class.getSimpleName());
+        layoutParams.packageName = context.getPackageName();
+        layoutParams.type = 1002;
+        layoutParams.width = -2;
+        layoutParams.height = -2;
+        layoutParams.format = -3;
+        layoutParams.windowAnimations = R.style.Animation_AppCompat_Tooltip;
+        layoutParams.flags = 24;
     }
 
-    @Override // a66, y99
-    public final void a0(wh2 wh2Var, ka9 ka9Var) {
-        boolean z = g11.a;
-        try {
-            super.a0(wh2Var, ka9Var);
-        } catch (IndexOutOfBoundsException e) {
-            yc4.g(e, true);
-            gl.d3(new l1c(this, (byte) 0));
+    public static void d(FrameLayout frameLayout) {
+        z15 z15Var = z15.e;
+        Context context = frameLayout.getContext();
+        int c = z15Var.c(context, a25.a);
+        String b = vbd.b(context, c);
+        String c2 = vbd.c(context, c);
+        LinearLayout linearLayout = new LinearLayout(frameLayout.getContext());
+        linearLayout.setOrientation(1);
+        linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
+        frameLayout.addView(linearLayout);
+        TextView textView = new TextView(frameLayout.getContext());
+        textView.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
+        textView.setText(b);
+        linearLayout.addView(textView);
+        Intent a = z15Var.a(c, context, null);
+        if (a != null) {
+            Button button = new Button(context);
+            button.setId(android.R.id.button1);
+            button.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
+            button.setText(c2);
+            linearLayout.addView(button);
+            button.setOnClickListener(new kd3(context, a));
         }
     }
 
-    @Override // a66
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
+    public final void a() {
+        c(null);
+        jw5 jw5Var = (jw5) this.c;
+        if (jw5Var != null) {
+            jw5Var.v();
+            this.c = null;
+        }
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 
-    @Override // a66
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.O.getPaddingTop();
+    public final void b(aq9 aq9Var, ArrayList arrayList) {
+        trb trbVar = (trb) this.b;
+        LinearLayout linearLayout = (LinearLayout) this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                bj9 bj9Var = (bj9) obj;
+                r49 r49Var = new r49(aq9Var.getContext(), bj9Var, trbVar);
+                r49Var.setPadding(hl.M(8.0f), 0, hl.M(12.0f), 0);
+                r49Var.setBackground(xrb.Y(xrb.v0(xrb.i6, trbVar), 0, 0));
+                r49Var.setOnClickListener(new dy4(this, aq9Var, bj9Var, (byte) 18));
+                ((LinearLayout) this.d).addView(r49Var, rwe.o(-1, 48));
+            }
         }
-        super.g1(i, i2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00c6  */
-    @Override // a66, y99
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int n0(int i, wh2 wh2Var, ka9 ka9Var) {
-        int i2;
-        v1c v1cVar;
-        gi3 gi3Var;
-        float f;
-        int i3;
-        View m;
-        k2c k2cVar = this.J;
-        v1c v1cVar2 = k2cVar.O;
-        boolean z = false;
-        if (v1cVar2.W1) {
-            return 0;
+    public final void c(aq9 aq9Var) {
+        aq9 aq9Var2 = (aq9) this.h;
+        if (aq9Var2 != aq9Var) {
+            if (aq9Var2 != null) {
+                aq9Var2.setShowCommandBackground(false);
+            }
+            this.h = aq9Var;
+            if (aq9Var != null) {
+                aq9Var.setShowCommandBackground(true);
+            }
         }
-        boolean z2 = v1cVar2.getScrollState() == 1;
-        int paddingTop = k2cVar.O.getPaddingTop();
-        if (i < 0 && k2cVar.y > 0 && k2cVar.E == 2) {
-            k2cVar.O.setOverScrollMode(0);
-            int K0 = k2cVar.G.K0();
-            if (K0 == 0 && (m = k2cVar.G.m(K0)) != null) {
-                m.setTranslationX(0.0f);
-                if (m.getBottom() - paddingTop <= gl.M(1.0f)) {
-                    K0 = 1;
-                }
-            }
-            if (!z2) {
-                View m2 = k2cVar.G.m(K0);
-                if (m2 != null) {
-                    int h = dp1.h(K0, 1, gl.M(kha.l1 ? 78.0f : 72.0f) + 1, -(m2.getTop() - paddingTop));
-                    if (h < Math.abs(i)) {
-                        i2 = -h;
-                    }
-                }
-            } else if (K0 == 0) {
-                View m3 = k2cVar.G.m(K0);
-                float top = ((m3.getTop() - paddingTop) / m3.getMeasuredHeight()) + 1.0f;
-                if (top > 1.0f) {
-                    top = 1.0f;
-                }
-                k2cVar.O.setOverScrollMode(2);
-                i2 = (int) mqb.B(top, 0.25f, 0.45f, i);
-                if (i2 > -1) {
-                    i2 = -1;
-                }
-            }
-            v1cVar = k2cVar.O;
-            if (v1cVar.m3 != 0.0f && i > 0 && z2) {
-                f = ((int) r14) - i;
-                if (f >= 0.0f) {
-                    i3 = (int) f;
-                    f = 0.0f;
-                } else {
-                    i3 = 0;
-                }
-                v1cVar.setViewsOffset(f);
-                i2 = i3;
-            }
-            if (k2cVar.E != 0 || k2cVar.y <= 0) {
-                return super.n0(i2, wh2Var, ka9Var);
-            }
-            int n0 = super.n0(i2, wh2Var, ka9Var);
-            gi3 gi3Var2 = k2cVar.x;
-            if (gi3Var2 != null) {
-                gi3Var2.a = n0;
-            }
-            int K02 = k2cVar.G.K0();
-            View m4 = K02 == 0 ? k2cVar.G.m(K02) : null;
-            if (m4 != null) {
-                m4.setTranslationX(0.0f);
-            }
-            if (K02 != 0 || m4 == null || m4.getBottom() - paddingTop < gl.M(4.0f)) {
-                k2cVar.Z = 0L;
-                k2cVar.a0 = false;
-                k2cVar.E = (byte) 2;
-                gi3 gi3Var3 = k2cVar.x;
-                if (gi3Var3 != null) {
-                    ValueAnimator valueAnimator = gi3Var3.z;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    xf3 xf3Var = gi3Var3.H;
-                    if (xf3Var != null) {
-                        xf3Var.removeCallbacks(gi3Var3.d0);
-                    }
-                    gi3Var3.x = 0.0f;
-                    gi3Var3.y = false;
-                    gi3Var3.e0 = false;
-                    k2cVar.x.f(0.0f);
-                    k2cVar.x.I = k2cVar.O;
-                }
-            } else {
-                if (k2cVar.Z == 0) {
-                    k2cVar.Z = System.currentTimeMillis();
-                }
-                if (k2cVar.E == 2 && (gi3Var = k2cVar.x) != null) {
-                    gi3Var.g();
-                }
-                float top2 = ((m4.getTop() - paddingTop) / m4.getMeasuredHeight()) + 1.0f;
-                if (top2 > 1.0f) {
-                    top2 = 1.0f;
-                }
-                long currentTimeMillis = System.currentTimeMillis() - k2cVar.Z;
-                if (top2 > 0.85f && currentTimeMillis > 220) {
-                    z = true;
-                }
-                if (k2cVar.a0 != z) {
-                    k2cVar.a0 = z;
-                    if (k2cVar.E == 2) {
-                        try {
-                            k2cVar.O.performHapticFeedback(3, 2);
-                        } catch (Exception unused) {
-                        }
-                        gi3 gi3Var4 = k2cVar.x;
-                        if (gi3Var4 != null) {
-                            gi3Var4.a(z);
-                        }
-                    }
-                }
-                if (k2cVar.E == 2 && i2 - n0 != 0 && i < 0 && z2) {
-                    float M = 1.0f - (k2cVar.O.m3 / gl.M(72.0f));
-                    v1c v1cVar3 = k2cVar.O;
-                    v1cVar3.setViewsOffset(v1cVar3.m3 - ((i * 0.2f) * M));
-                }
-                gi3 gi3Var5 = k2cVar.x;
-                if (gi3Var5 != null) {
-                    gi3Var5.f(top2);
-                    k2cVar.x.I = k2cVar.O;
-                }
-            }
-            if (m4 != null) {
-                m4.invalidate();
-            }
-            return n0;
-        }
-        i2 = i;
-        v1cVar = k2cVar.O;
-        if (v1cVar.m3 != 0.0f) {
-            f = ((int) r14) - i;
-            if (f >= 0.0f) {
-            }
-            v1cVar.setViewsOffset(f);
-            i2 = i3;
-        }
-        if (k2cVar.E != 0) {
-        }
-        return super.n0(i2, wh2Var, ka9Var);
     }
 
-    @Override // y99
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, ka9Var, i);
+    public final void e(aq9 aq9Var, String str) {
+        jw5 jw5Var;
+        jw5 jw5Var2;
+        if (str == null) {
+            a();
             return;
         }
-        c66 c66Var = new c66(recyclerView.getContext(), 0);
-        c66Var.a = i;
-        v0(c66Var);
+        ArrayList a = bj9.a(str);
+        if (a.isEmpty()) {
+            a();
+            return;
+        }
+        c(aq9Var);
+        if (((aq9) this.f) == aq9Var && a.equals((ArrayList) this.e) && (jw5Var2 = (jw5) this.c) != null && jw5Var2.G()) {
+            return;
+        }
+        if (((aq9) this.f) == aq9Var && (jw5Var = (jw5) this.c) != null && jw5Var.G() && ((LinearLayout) this.d) != null) {
+            this.e = a;
+            b(aq9Var, a);
+            ((jw5) this.c).R();
+            return;
+        }
+        a();
+        c(aq9Var);
+        this.f = aq9Var;
+        this.e = a;
+        LinearLayout linearLayout = new LinearLayout(aq9Var.getContext());
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        b(aq9Var, a);
+        jw5 e = ((cj9) this.a).e(aq9Var.getEditText());
+        e.b0 = true;
+        e.s = (short) 0;
+        e.t = false;
+        e.r((LinearLayout) this.d, rwe.o(lq7.w3, -2));
+        e.i0 = hl.M(240.0f);
+        e.i = (byte) 3;
+        e.d0(-hl.M(12.0f), 0.0f);
+        e.p = new j99(this, (byte) 7);
+        e.o0 = true;
+        if (e.G()) {
+            e.F();
+        }
+        e.c0();
+        this.c = e;
+    }
+
+    public final void f(jbd jbdVar) {
+        if (((er9) this.b) != null) {
+            jbdVar.b();
+            return;
+        }
+        LinkedList linkedList = (LinkedList) this.c;
+        if (linkedList == null) {
+            linkedList = new LinkedList();
+            this.c = linkedList;
+        }
+        linkedList.add(jbdVar);
+        eb9 eb9Var = (eb9) this.d;
+        this.f = eb9Var;
+        ArrayList arrayList = (ArrayList) this.h;
+        Context context = (Context) this.a;
+        if (eb9Var == null || ((er9) this.b) != null) {
+            return;
+        }
+        try {
+            synchronized (cn6.class) {
+                cn6.a(context);
+            }
+            q5f a0 = eaf.a(context).a0(new eu7(context));
+            if (a0 != null) {
+                ((eb9) this.f).g(new er9((st) this.e, a0));
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((er9) this.b).s((r25) obj);
+                }
+                arrayList.clear();
+            }
+        } catch (RemoteException e) {
+            p4d.k(e);
+        } catch (t25 unused) {
+        }
+    }
+
+    @Override // j09
+    public final Object get() {
+        Context context = (Context) ((rs5) this.a).a;
+        gi7 gi7Var = (gi7) ((j09) this.b).get();
+        uv9 uv9Var = (uv9) ((j09) this.c).get();
+        cn3 cn3Var = (cn3) ((er9) this.d).get();
+        Executor executor = (Executor) ((j09) this.e).get();
+        uv9 uv9Var2 = (uv9) ((j09) this.f).get();
+        jfe jfeVar = new jfe();
+        obf obfVar = new obf((byte) 28);
+        uv9 uv9Var3 = (uv9) ((j09) this.h).get();
+        ba0 ba0Var = new ba0();
+        ba0Var.a = context;
+        ba0Var.b = gi7Var;
+        ba0Var.c = uv9Var;
+        ba0Var.d = cn3Var;
+        ba0Var.e = executor;
+        ba0Var.f = uv9Var2;
+        ba0Var.g = jfeVar;
+        ba0Var.h = obfVar;
+        ba0Var.i = uv9Var3;
+        return ba0Var;
+    }
+
+    public m1c(cj9 cj9Var, trb trbVar) {
+        this.a = cj9Var;
+        this.b = trbVar;
+    }
+
+    public m1c(rs5 rs5Var, j09 j09Var, j09 j09Var2, er9 er9Var, j09 j09Var3, j09 j09Var4, j09 j09Var5) {
+        this.a = rs5Var;
+        this.b = j09Var;
+        this.c = j09Var2;
+        this.d = er9Var;
+        this.e = j09Var3;
+        this.f = j09Var4;
+        this.h = j09Var5;
+    }
+
+    public m1c(st stVar, Context context) {
+        this.d = new eb9((Object) this, (byte) 21);
+        this.h = new ArrayList();
+        this.e = stVar;
+        this.a = context;
     }
 }

@@ -1,186 +1,74 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Map;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public final class pb4 {
-    public static final /* synthetic */ int c = 0;
-    public final bqa a = bqa.g();
-    public boolean b;
+    public final ab4 a;
+    public jb4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
 
-    static {
-        new pb4(0);
+    public pb4(js3 js3Var, ab4 ab4Var) {
+        this.a = ab4Var;
     }
 
-    public pb4(int i) {
-        a();
-        a();
+    public final void a(jb4 jb4Var, boolean z, boolean z2) {
+        b();
+        this.b = jb4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        this.e = z && z2;
+        this.g = null;
+        this.f = true;
     }
 
-    public static void b(gl2 gl2Var, x5d x5dVar, int i, Object obj) {
-        if (x5dVar == x5d.d) {
-            gl2Var.A(i, 3);
-            ((p3) obj).b(gl2Var);
-            gl2Var.A(i, 4);
-        }
-        gl2Var.A(i, x5dVar.b);
-        switch (x5dVar.ordinal()) {
-            case 0:
-                gl2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
-                break;
-            case 1:
-                gl2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
-                break;
-            case 2:
-                gl2Var.E(((Long) obj).longValue());
-                break;
-            case 3:
-                gl2Var.E(((Long) obj).longValue());
-                break;
-            case 4:
-                gl2Var.v(((Integer) obj).intValue());
-                break;
-            case 5:
-                gl2Var.t(((Long) obj).longValue());
-                break;
-            case 6:
-                gl2Var.r(((Integer) obj).intValue());
-                break;
-            case 7:
-                gl2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
-                break;
-            case 8:
-                if (!(obj instanceof o51)) {
-                    gl2Var.z((String) obj);
-                    break;
-                } else {
-                    gl2Var.p((o51) obj);
-                    break;
-                }
-            case 9:
-                ((p3) obj).b(gl2Var);
-                break;
-            case 10:
-                p3 p3Var = (p3) obj;
-                gl2Var.C(((gv4) p3Var).a(null));
-                p3Var.b(gl2Var);
-                break;
-            case 11:
-                if (!(obj instanceof o51)) {
-                    byte[] bArr = (byte[]) obj;
-                    int length = bArr.length;
-                    gl2Var.C(length);
-                    gl2Var.m(bArr, 0, length);
-                    break;
-                } else {
-                    gl2Var.p((o51) obj);
-                    break;
-                }
-            case 12:
-                gl2Var.C(((Integer) obj).intValue());
-                break;
-            case 13:
-                gl2Var.v(((Integer) obj).intValue());
-                break;
-            case 14:
-                gl2Var.r(((Integer) obj).intValue());
-                break;
-            case 15:
-                gl2Var.t(((Long) obj).longValue());
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                gl2Var.C((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                gl2Var.E((longValue << 1) ^ (longValue >> 63));
-                break;
-        }
-    }
-
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        bqa bqaVar = this.a;
-        int size = bqaVar.a.size();
-        for (int i = 0; i < size; i++) {
-            Map.Entry d = bqaVar.d(i);
-            if (d.getValue() instanceof gv4) {
-                gv4 gv4Var = (gv4) d.getValue();
-                gv4Var.getClass();
-                uy8 uy8Var = uy8.c;
-                uy8Var.getClass();
-                uy8Var.a(gv4Var.getClass()).c(gv4Var);
-                gv4Var.h();
+    public final void b() {
+        jb4 jb4Var = this.b;
+        if (jb4Var != null) {
+            this.b = null;
+            Integer valueOf = this.e ? Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c)) : null;
+            String str = this.a.b;
+            if (jb4Var == gb4.h) {
+                gb4.h = null;
+            }
+            jb4Var.i = valueOf;
+            if (str != null) {
+                gb4.e.postRunnable(new za4(str, jb4Var, (byte) 0));
             }
         }
-        if (!bqaVar.c) {
-            if (bqaVar.a.size() > 0) {
-                bqaVar.d(0).getKey().getClass();
-                wtb.o();
-                return;
-            } else {
-                Iterator it = bqaVar.e().iterator();
-                if (it.hasNext()) {
-                    ((Map.Entry) it.next()).getKey().getClass();
-                    wtb.o();
-                    return;
-                }
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4 = false;
+        boolean z5 = this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000;
+        jb4 jb4Var = this.b;
+        if (jb4Var != null && (!z || z5)) {
+            this.e = true;
+        }
+        if (jb4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z4 = true;
+        }
+        if (jb4Var != null && this.e && (z5 || (!this.d ? !((!z2 || this.f) && !z4) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if (!(this.d && this.e) && j >= this.c + 1000) {
+                b();
             }
         }
-        if (!bqaVar.c) {
-            bqaVar.b = bqaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(bqaVar.b);
-            bqaVar.e = bqaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(bqaVar.e);
-            bqaVar.c = true;
-        }
-        this.b = true;
-    }
-
-    public final Object clone() {
-        pb4 pb4Var = new pb4();
-        bqa bqaVar = this.a;
-        if (bqaVar.a.size() > 0) {
-            Map.Entry d = bqaVar.d(0);
-            if (d.getKey() != null) {
-                wtb.o();
-                return null;
-            }
-            d.getValue();
-            throw null;
-        }
-        Iterator it = bqaVar.e().iterator();
-        if (!it.hasNext()) {
-            return pb4Var;
-        }
-        Map.Entry entry = (Map.Entry) it.next();
-        if (entry.getKey() != null) {
-            wtb.o();
-            return null;
-        }
-        entry.getValue();
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof pb4) {
-            return this.a.equals(((pb4) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public pb4() {
     }
 }

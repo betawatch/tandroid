@@ -1,223 +1,286 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.os.WorkSource;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class jrc {
-    public static volatile ScheduledExecutorService n;
-    public static final Object o = new Object();
-    public final Object a;
-    public final PowerManager.WakeLock b;
-    public int c;
-    public ScheduledFuture d;
-    public long e;
-    public final HashSet f;
-    public boolean g;
-    public wid h;
-    public final pde i;
-    public final String j;
-    public final HashMap k;
-    public final AtomicInteger l;
-    public final ScheduledExecutorService m;
+public final class jrc implements pib {
+    public static final a53 e;
+    public final i18 a = new i18();
+    public final i18 b = new i18();
+    public final irc c;
+    public Inflater d;
 
-    public jrc(Context context) {
-        String packageName = context.getPackageName();
-        this.a = new Object();
-        this.c = 0;
-        this.f = new HashSet();
-        this.g = true;
-        this.i = pde.a;
-        this.k = new HashMap();
-        this.l = new AtomicInteger(0);
-        vye.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
-        context.getApplicationContext();
-        WorkSource workSource = null;
-        this.h = null;
-        if ("com.google.android.gms".equals(context.getPackageName())) {
-            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
-        } else {
-            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
-        }
-        PowerManager powerManager = (PowerManager) context.getSystemService("power");
-        if (powerManager == null) {
-            StringBuilder sb = new StringBuilder(29);
-            sb.append((CharSequence) "expected a non-null reference", 0, 29);
-            throw new iq2(sb.toString());
-        }
-        this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
-        if (d6d.b(context)) {
-            int i = tfb.a;
-            packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
-            if (context.getPackageManager() != null && packageName != null) {
-                try {
-                    ApplicationInfo applicationInfo = e6d.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
-                    if (applicationInfo == null) {
-                        Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
-                    } else {
-                        int i2 = applicationInfo.uid;
-                        workSource = new WorkSource();
-                        d6d.a(workSource, i2, packageName);
+    static {
+        qq5 qq5Var = sq5.b;
+        e = new a53(-9223372036854775807L, -9223372036854775807L, yc9.e);
+    }
+
+    public jrc(List list) {
+        int i;
+        irc ircVar = new irc();
+        this.c = ircVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = egc.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split = str2.substring(9).split(",", -1);
+                ircVar.f = new int[split.length];
+                for (int i2 = 0; i2 < split.length; i2++) {
+                    int[] iArr = ircVar.f;
+                    try {
+                        i = Integer.parseInt(split[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        xjd.g("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
                     }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
+                    iArr[i2] = i;
                 }
-            }
-            if (workSource != null) {
-                try {
-                    this.b.setWorkSource(workSource);
-                } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
-                    Log.wtf("WakeLock", e.toString());
+            } else if (str2.startsWith("size: ")) {
+                String[] split2 = str2.substring(6).trim().split("x", -1);
+                if (split2.length != 2) {
+                    xjd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        ircVar.g = Integer.parseInt(split2[0]);
+                        ircVar.h = Integer.parseInt(split2[1]);
+                        ircVar.d = true;
+                    } catch (RuntimeException e3) {
+                        xjd.g("VobsubParser", "Parsing IDX failed", e3);
+                    }
                 }
-            }
-        }
-        ScheduledExecutorService scheduledExecutorService = n;
-        if (scheduledExecutorService == null) {
-            synchronized (o) {
-                scheduledExecutorService = n;
-                if (scheduledExecutorService == null) {
-                    scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
-                    n = scheduledExecutorService;
-                }
-            }
-        }
-        this.m = scheduledExecutorService;
-    }
-
-    public final void a() {
-        this.l.incrementAndGet();
-        synchronized (this.a) {
-            if (!b()) {
-                this.h = wid.a;
-                this.b.acquire();
-                this.i.getClass();
-                SystemClock.elapsedRealtime();
-            }
-            this.c++;
-            rod rodVar = (rod) this.k.get(null);
-            if (rodVar == null) {
-                rodVar = new rod();
-                this.k.put(null, rodVar);
-            }
-            rodVar.a++;
-            this.i.getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = Long.MAX_VALUE - elapsedRealtime > 60000 ? elapsedRealtime + 60000 : Long.MAX_VALUE;
-            if (j > this.e) {
-                this.e = j;
-                ScheduledFuture scheduledFuture = this.d;
-                if (scheduledFuture != null) {
-                    scheduledFuture.cancel(false);
-                }
-                this.d = this.m.schedule(new pxa(this, (byte) 24), 60000L, TimeUnit.MILLISECONDS);
             }
         }
     }
 
-    public final boolean b() {
+    @Override // pib
+    public final /* synthetic */ fib e(int i, int i2, byte[] bArr) {
+        return jl9.c(this, bArr, i2);
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Failed to find 'out' block for switch in B:76:0x00b7. Please report as an issue. */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0269  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x027c  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0282  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0276  */
+    @Override // pib
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void l(byte[] bArr, int i, int i2, oib oibVar, xt2 xt2Var) {
+        a53 a53Var;
         boolean z;
-        synchronized (this.a) {
-            z = this.c > 0;
+        long j;
+        boolean z2;
+        boolean z3;
+        x43 x43Var;
+        long j2;
+        long j3;
+        yc9 yc9Var;
+        Rect rect;
+        i18 i18Var = this.a;
+        i18Var.L(i + i2, bArr);
+        i18Var.N(i);
+        Inflater inflater = this.d;
+        if (inflater == null) {
+            inflater = new Inflater();
+            this.d = inflater;
         }
-        return z;
-    }
-
-    public final void c() {
-        if (this.l.decrementAndGet() < 0) {
-            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
+        i18 i18Var2 = this.b;
+        if (egc.R(i18Var, i18Var2, inflater)) {
+            i18Var.L(i18Var2.c, i18Var2.a);
         }
-        synchronized (this.a) {
-            if (this.k.containsKey(null)) {
-                rod rodVar = (rod) this.k.get(null);
-                if (rodVar != null) {
-                    int i = rodVar.a - 1;
-                    rodVar.a = i;
-                    if (i == 0) {
-                        this.k.remove(null);
+        irc ircVar = this.c;
+        long j4 = -9223372036854775807L;
+        ircVar.b = -9223372036854775807L;
+        ircVar.c = -9223372036854775807L;
+        boolean z4 = false;
+        ircVar.e = false;
+        ircVar.i = null;
+        ircVar.j = -1;
+        ircVar.k = -1;
+        int a = i18Var.a();
+        if (a < 2 || i18Var.H() != a) {
+            a53Var = e;
+        } else {
+            if (ircVar.f == null) {
+                xjd.f("VobsubParser", "Skipping SPU (no palette)");
+            } else if (ircVar.d) {
+                int i3 = i18Var.b - 2;
+                i18Var.N(i18Var.H() + i3);
+                while (true) {
+                    if (i18Var.a() < 4) {
+                        j = j4;
+                        z2 = z4;
+                        z = z2;
+                    } else {
+                        int i4 = i18Var.b;
+                        int H = i18Var.H() * 10000;
+                        int H2 = i18Var.H() + i3;
+                        z = (H2 == i4 || H2 >= i18Var.c) ? z4 : true;
+                        int i5 = z ? H2 : i18Var.c;
+                        j = j4;
+                        boolean z5 = true;
+                        while (i18Var.b < i5 && z5) {
+                            long j5 = H;
+                            int[] iArr = ircVar.a;
+                            boolean z6 = z4;
+                            int A = i18Var.A();
+                            if (A != 255) {
+                                switch (A) {
+                                    case 0:
+                                        z3 = true;
+                                        break;
+                                    case 1:
+                                        ircVar.b = j5;
+                                        z3 = true;
+                                        break;
+                                    case 2:
+                                        ircVar.c = j5;
+                                        z3 = true;
+                                        break;
+                                    case 3:
+                                        if (i18Var.a() >= 2) {
+                                            int A2 = i18Var.A();
+                                            int A3 = i18Var.A();
+                                            iArr[3] = irc.a(ircVar.f, A2 >> 4);
+                                            iArr[2] = irc.a(ircVar.f, A2 & 15);
+                                            iArr[1] = irc.a(ircVar.f, A3 >> 4);
+                                            iArr[z6 ? 1 : 0] = irc.a(ircVar.f, A3 & 15);
+                                            ircVar.e = true;
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            xjd.f("VobsubParser", "Incomplete color command");
+                                            break;
+                                        }
+                                    case 4:
+                                        if (i18Var.a() >= 2) {
+                                            if (!ircVar.e) {
+                                                xjd.f("VobsubParser", "Ignoring alpha command before color command");
+                                                break;
+                                            } else {
+                                                int A4 = i18Var.A();
+                                                int A5 = i18Var.A();
+                                                iArr[3] = irc.c(iArr[3], A4 >> 4);
+                                                iArr[2] = irc.c(iArr[2], A4 & 15);
+                                                iArr[1] = irc.c(iArr[1], A5 >> 4);
+                                                iArr[z6 ? 1 : 0] = irc.c(iArr[z6 ? 1 : 0], A5 & 15);
+                                                z3 = true;
+                                                break;
+                                            }
+                                        } else {
+                                            xjd.f("VobsubParser", "Incomplete alpha command");
+                                            break;
+                                        }
+                                    case 5:
+                                        if (i18Var.a() >= 6) {
+                                            int A6 = i18Var.A();
+                                            int A7 = i18Var.A();
+                                            int i6 = (A6 << 4) | (A7 >> 4);
+                                            int A8 = ((A7 & 15) << 8) | i18Var.A();
+                                            int A9 = i18Var.A();
+                                            int A10 = i18Var.A();
+                                            ircVar.i = new Rect(i6, (A9 << 4) | (A10 >> 4), A8 + 1, (((A10 & 15) << 8) | i18Var.A()) + 1);
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            xjd.f("VobsubParser", "Incomplete area command");
+                                            break;
+                                        }
+                                    case 6:
+                                        if (i18Var.a() >= 4) {
+                                            ircVar.j = i18Var.H();
+                                            ircVar.k = i18Var.H();
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            xjd.f("VobsubParser", "Incomplete offsets command");
+                                            break;
+                                        }
+                                    default:
+                                        b00.p(A, "Unrecognized command: ", "VobsubParser");
+                                        break;
+                                }
+                                z4 = z6 ? 1 : 0;
+                                z5 = z3;
+                            }
+                            z3 = z6 ? 1 : 0;
+                            z4 = z6 ? 1 : 0;
+                            z5 = z3;
+                        }
+                        z2 = z4;
+                        if (z) {
+                            i18Var.N(H2);
+                        }
+                    }
+                    if (z) {
+                        j4 = j;
+                        z4 = z2;
+                    } else {
+                        if (ircVar.f != null || !ircVar.d || !ircVar.e || (rect = ircVar.i) == null || ircVar.j == -1 || ircVar.k == -1 || rect.width() < 2 || ircVar.i.height() < 2) {
+                            x43Var = null;
+                        } else {
+                            Rect rect2 = ircVar.i;
+                            int[] iArr2 = new int[rect2.height() * rect2.width()];
+                            ae1 ae1Var = new ae1();
+                            i18Var.N(ircVar.j);
+                            ae1Var.k(i18Var);
+                            ircVar.b(ae1Var, true, rect2, iArr2);
+                            i18Var.N(ircVar.k);
+                            ae1Var.k(i18Var);
+                            ircVar.b(ae1Var, z2, rect2, iArr2);
+                            x43Var = new x43(null, null, null, Bitmap.createBitmap(iArr2, rect2.width(), rect2.height(), Bitmap.Config.ARGB_8888), rect2.top / ircVar.h, 0, 0, rect2.left / ircVar.g, 0, TLObject.FLAG_31, -3.4028235E38f, rect2.width() / ircVar.g, rect2.height() / ircVar.h, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+                        }
+                        j2 = ircVar.c;
+                        if (j2 == j) {
+                            long j6 = ircVar.b;
+                            if (j6 != j && j2 > j6) {
+                                j2 -= j6;
+                            }
+                            j3 = j2;
+                        } else {
+                            j3 = j;
+                        }
+                        if (x43Var == null) {
+                            yc9Var = sq5.u(x43Var);
+                        } else {
+                            qq5 qq5Var = sq5.b;
+                            yc9Var = yc9.e;
+                        }
+                        a53Var = new a53(ircVar.b, j3, yc9Var);
                     }
                 }
             } else {
-                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+                xjd.f("VobsubParser", "Skipping SPU (no plane)");
             }
-            e();
+            j = -9223372036854775807L;
+            z2 = false;
+            if (ircVar.f != null) {
+            }
+            x43Var = null;
+            j2 = ircVar.c;
+            if (j2 == j) {
+            }
+            if (x43Var == null) {
+            }
+            a53Var = new a53(ircVar.b, j3, yc9Var);
         }
+        xt2Var.accept(a53Var);
     }
 
-    public final void d() {
-        HashSet hashSet = this.f;
-        if (hashSet.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList(hashSet);
-        hashSet.clear();
-        if (arrayList.size() <= 0) {
-            return;
-        }
-        arrayList.get(0).getClass();
-        wtb.o();
+    @Override // pib
+    public final int r() {
+        return 2;
     }
 
-    public final void e() {
-        synchronized (this.a) {
-            if (b()) {
-                if (this.g) {
-                    int i = this.c - 1;
-                    this.c = i;
-                    if (i > 0) {
-                        return;
-                    }
-                } else {
-                    this.c = 0;
-                }
-                d();
-                Iterator it = this.k.values().iterator();
-                while (it.hasNext()) {
-                    ((rod) it.next()).a = 0;
-                }
-                this.k.clear();
-                ScheduledFuture scheduledFuture = this.d;
-                if (scheduledFuture != null) {
-                    scheduledFuture.cancel(false);
-                    this.d = null;
-                    this.e = 0L;
-                }
-                try {
-                    if (this.b.isHeld()) {
-                        try {
-                            this.b.release();
-                        } catch (RuntimeException e) {
-                            if (!e.getClass().equals(RuntimeException.class)) {
-                                throw e;
-                            }
-                            Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
-                            if (this.h != null) {
-                                this.h = null;
-                            }
-                        }
-                    } else {
-                        Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
-                    }
-                } finally {
-                    if (this.h != null) {
-                        this.h = null;
-                    }
-                }
-            }
-        }
+    @Override // pib
+    public final void reset() {
     }
 }

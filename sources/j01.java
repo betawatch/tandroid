@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class j01 {
     public final int a;
@@ -14,18 +14,18 @@ public final class j01 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final ud9 f;
+    public final pi9 f;
 
-    public j01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, ud9 ud9Var) {
+    public j01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, pi9 pi9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = ud9Var;
+        this.f = pi9Var;
     }
 
-    public final vg a(rz0 rz0Var, qz0 qz0Var) {
+    public final wg a(rz0 rz0Var, qz0 qz0Var) {
         TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
         TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
         tL_inputGroupCallStream.call = this.b;
@@ -40,7 +40,7 @@ public final class j01 {
         tL_upload_getFile.location = tL_inputGroupCallStream;
         tL_upload_getFile.offset = 0L;
         tL_upload_getFile.limit = i != 0 ? TLObject.FLAG_19 : 131072;
-        return new vg(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new i01(this, qz0Var, (byte) 0), 2, 2, this.c), (byte) 2);
+        return new wg(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new i01(this, qz0Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
     public final void b(ez0 ez0Var) {

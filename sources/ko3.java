@@ -1,51 +1,69 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ko3 implements Runnable {
+public final /* synthetic */ class ko3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mo3 b;
+    public final /* synthetic */ po3 b;
 
-    public /* synthetic */ ko3(mo3 mo3Var, byte b) {
+    public /* synthetic */ ko3(po3 po3Var, byte b) {
         this.a = b;
-        this.b = mo3Var;
+        this.b = po3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    public final void a(final float f) {
+        byte b = this.a;
+        final po3 po3Var = this.b;
+        switch (b) {
             case 0:
-                mo3 mo3Var = this.b;
-                if (!mo3Var.h && !mo3Var.g) {
-                    mo3Var.e.postDelayed(this, 700L);
-                    if (!mo3Var.r && DictationLid.c != 0) {
-                        int c = mo3Var.k.c();
-                        if (c - mo3Var.u >= 16000) {
-                            mo3Var.u = c;
-                            mo3Var.r = true;
-                            byte[] b = mo3Var.k.b(0, c);
-                            DictationLid.a.execute(new fe3(b, new ux1(this, b, (byte) 14), (byte) 20));
-                            break;
+                final byte b2 = 0;
+                po3Var.e.post(new Runnable() { // from class: jo3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        float f2 = f;
+                        po3 po3Var2 = po3Var;
+                        switch (b3) {
+                            case 0:
+                                if (!po3Var2.h) {
+                                    po3Var2.c.e(f2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!po3Var2.h) {
+                                    po3Var2.c.e(f2);
+                                    break;
+                                }
+                                break;
                         }
                     }
-                }
+                });
                 break;
             default:
-                mo3 mo3Var2 = this.b;
-                if (!mo3Var2.h) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - mo3Var2.D;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < mo3Var2.B) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                final byte b3 = 1;
+                po3Var.e.post(new Runnable() { // from class: jo3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        float f2 = f;
+                        po3 po3Var2 = po3Var;
+                        switch (b32) {
+                            case 0:
+                                if (!po3Var2.h) {
+                                    po3Var2.c.e(f2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!po3Var2.h) {
+                                    po3Var2.c.e(f2);
+                                    break;
+                                }
+                                break;
+                        }
                     }
-                    mo3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    mo3Var2.e.postDelayed(this, 50L);
-                    break;
-                }
+                });
                 break;
         }
     }

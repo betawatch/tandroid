@@ -12,7 +12,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class uw1 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -49,34 +49,34 @@ public final class uw1 extends FrameLayout {
                         float i = Utilities.i(f3 * 1.25f, 1.0f, 0.0f);
                         float i2 = Utilities.i((f3 - 0.18f) * 1.25f, 1.0f, 0.0f);
                         float height = getHeight();
-                        float min = Math.min(height - gl.M(44.0f), chatActivityEnterView.e1(this));
-                        float width = getWidth() - gl.M(2.5f);
+                        float min = Math.min(height - hl.M(44.0f), chatActivityEnterView.e1(this));
+                        float width = getWidth() - hl.M(2.5f);
                         ex1 ex1Var = chatActivityEnterView.K0;
                         int i3 = 0;
                         if (ex1Var == null || ex1Var.getVisibility() != 0) {
                             f = 44.0f;
                         } else {
                             f = 44.0f;
-                            RectF rectF2 = gl.P;
+                            RectF rectF2 = hl.P;
                             ex1Var.e(rectF2);
                             ex1Var.getLocationInWindow(iArr2);
                             getLocationInWindow(iArr);
                             float f6 = (iArr2[0] - iArr[0]) + rectF2.left;
-                            if (f6 > gl.M(120.0f)) {
-                                width = f6 - gl.M(6.0f);
+                            if (f6 > hl.M(120.0f)) {
+                                width = f6 - hl.M(6.0f);
                             }
                         }
                         float f7 = 22.0f;
                         if (chatActivityEnterView.L1 == null && chatActivityEnterView.K1 != null) {
-                            ga2 G0 = chatActivityEnterView.G0();
+                            ha2 G0 = chatActivityEnterView.G0();
                             bl0 bl0Var = (G0 == null || (jl0Var = G0.r) == null) ? null : jl0Var.w;
                             if (bl0Var != null) {
                                 jl0 c = chatActivityEnterView.K1.c(this, bl0Var, false);
                                 chatActivityEnterView.L1 = c;
-                                c.s(gl.M(22.0f));
+                                c.s(hl.M(22.0f));
                                 jl0 c2 = chatActivityEnterView.K1.c(this, bl0Var, false);
                                 chatActivityEnterView.M1 = c2;
-                                c2.s(gl.M(22.0f));
+                                c2.s(hl.M(22.0f));
                             }
                         }
                         while (i3 < 2) {
@@ -85,25 +85,25 @@ public final class uw1 extends FrameLayout {
                                 f2 = f7;
                             } else {
                                 if (i3 == 0) {
-                                    rectF = gl.P;
+                                    rectF = hl.P;
                                     f2 = f7;
-                                    rectF.set(f4, height - gl.M(f), gl.M(f), height);
+                                    rectF.set(f4, height - hl.M(f), hl.M(f), height);
                                 } else {
                                     f2 = f7;
-                                    rectF = gl.P;
-                                    rectF.set(gl.M(48.0f), min, width, height);
+                                    rectF = hl.P;
+                                    rectF.set(hl.M(48.0f), min, width, height);
                                 }
-                                float S1 = gl.S1(0.92f, f5, f8);
+                                float S1 = hl.S1(0.92f, f5, f8);
                                 canvas.save();
-                                canvas.scale(S1, S1, rectF.centerX(), height - (gl.M(f) / 2.0f));
+                                canvas.scale(S1, S1, rectF.centerX(), height - (hl.M(f) / 2.0f));
                                 jl0 jl0Var2 = i3 == 0 ? chatActivityEnterView.L1 : chatActivityEnterView.M1;
                                 if (jl0Var2 != null) {
                                     jl0Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                                     jl0Var2.setAlpha((int) (f8 * 255.0f));
                                     jl0Var2.draw(canvas);
                                 } else {
-                                    paint.setColor(pqb.p1(f8, chatActivityEnterView.J0(pqb.Je)));
-                                    canvas.drawRoundRect(rectF, gl.M(f2), gl.M(f2), paint);
+                                    paint.setColor(xrb.p1(f8, chatActivityEnterView.J0(xrb.Je)));
+                                    canvas.drawRoundRect(rectF, hl.M(f2), hl.M(f2), paint);
                                 }
                                 canvas.restore();
                             }
@@ -171,8 +171,8 @@ public final class uw1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.y0(canvas, new yec() { // from class: vw1
-                        @Override // yec
+                    return chatActivityEnterView.y0(canvas, new fgc() { // from class: vw1
+                        @Override // fgc
                         public final Object run() {
                             return uw1.this.a(canvas, view, j);
                         }
@@ -214,7 +214,7 @@ public final class uw1 extends FrameLayout {
                         Float f = (Float) hashMap.get(childAt);
                         if (f != null) {
                             childAt.setTranslationX(f.floatValue() - childAt.getLeft());
-                            childAt.animate().translationX(0.0f).setDuration(150L).setInterpolator(t43.f).start();
+                            childAt.animate().translationX(0.0f).setDuration(150L).setInterpolator(v43.f).start();
                         }
                     }
                     hashMap.clear();
@@ -229,31 +229,31 @@ public final class uw1 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        t43 t43Var;
+        v43 v43Var;
         switch (this.a) {
             case 1:
                 super.onMeasure(i, i2);
-                int max = Math.max(gl.M(44.0f), getMeasuredHeight());
+                int max = Math.max(hl.M(44.0f), getMeasuredHeight());
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                c94 c94Var = chatActivityEnterView.K7;
-                float f = c94Var.f;
+                e94 e94Var = chatActivityEnterView.K7;
+                float f = e94Var.f;
                 if (f > 0.0f) {
-                    if (c94Var.h) {
-                        f = c94Var.g;
+                    if (e94Var.h) {
+                        f = e94Var.g;
                     }
                     float f2 = max;
                     if (f != f2) {
-                        c94Var.d = chatActivityEnterView.H0();
-                        c94Var.e = (byte) 0;
-                        t43 t43Var2 = ib2.V;
-                        if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (t43Var = chatActivityEnterView.G1) != null) {
-                            t43Var2 = t43Var;
+                        e94Var.d = chatActivityEnterView.H0();
+                        e94Var.e = (byte) 0;
+                        v43 v43Var2 = jb2.V;
+                        if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (v43Var = chatActivityEnterView.G1) != null) {
+                            v43Var2 = v43Var;
                         }
-                        c94Var.c = t43Var2;
+                        e94Var.c = v43Var2;
                     }
-                    c94Var.a(f2);
+                    e94Var.a(f2);
                 } else {
-                    c94Var.c(max);
+                    e94Var.c(max);
                 }
                 chatActivityEnterView.S();
                 break;
@@ -268,8 +268,8 @@ public final class uw1 extends FrameLayout {
         switch (this.a) {
             case 2:
                 super.onSizeChanged(i, i2, i3, i4);
-                setPivotX(i - gl.M(22.0f));
-                setPivotY(i2 - gl.M(22.0f));
+                setPivotX(i - hl.M(22.0f));
+                setPivotY(i2 - hl.M(22.0f));
                 break;
             default:
                 super.onSizeChanged(i, i2, i3, i4);

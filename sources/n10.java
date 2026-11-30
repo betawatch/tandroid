@@ -5,9 +5,9 @@ import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class n10 extends m49 {
+public final class n10 extends s59 {
     public final /* synthetic */ i20 E;
     public float r;
     public float s;
@@ -51,7 +51,7 @@ public final class n10 extends m49 {
             this.w = false;
             this.r = rawX;
             this.s = rawY;
-            gl.e3(p1Var, 300L);
+            hl.e3(p1Var, 300L);
             if (getBackground() != null) {
                 getBackground().setHotspot(this.r, this.s);
             }
@@ -65,20 +65,20 @@ public final class n10 extends m49 {
                 float f3 = (f2 * f2) + (f * f);
                 float f4 = this.y;
                 if (f3 > f4 * f4 && !this.w) {
-                    gl.r(p1Var);
+                    hl.r(p1Var);
                     setPressed(false);
                 }
             }
             return true;
         }
         if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
-            MediaController.z().Y(false);
+            MediaController.z().X(false);
             n10Var.setProgress(0.0f);
             n10Var.d();
         }
-        gl.r(p1Var);
+        hl.r(p1Var);
         if (i20Var.C2 > 0) {
-            MediaController.z().p0(true, 1.0f);
+            MediaController.z().o0(true, 1.0f);
             if (MediaController.z().G()) {
                 i20Var.E2 = 0L;
                 i20Var.H2.run();

@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w81 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -23,15 +23,15 @@ public final /* synthetic */ class w81 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ w81(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, s76 s76Var, nx0 nx0Var, kqb kqbVar) {
+    public /* synthetic */ w81(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, v86 v86Var, nx0 nx0Var, trb trbVar) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
         this.d = strArr;
         this.e = frameLayout;
-        this.f = s76Var;
+        this.f = v86Var;
         this.g = nx0Var;
-        this.h = kqbVar;
+        this.h = trbVar;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
@@ -48,44 +48,44 @@ public final /* synthetic */ class w81 implements RequestDelegate {
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
                 String[] strArr = (String[]) obj5;
                 FrameLayout frameLayout = (FrameLayout) obj4;
-                s76 s76Var = (s76) obj3;
+                v86 v86Var = (v86) obj3;
                 nx0 nx0Var = (nx0) obj2;
-                kqb kqbVar = (kqb) obj;
+                trb trbVar = (trb) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 int i = this.b;
                 if (z) {
-                    ce7.s1(i).Y3((TLRPC.Updates) tLObject, false);
+                    ef7.s1(i).Y3((TLRPC.Updates) tLObject, false);
                 }
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
                 exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new in0((Object) strArr, (Object) frameLayout, (Object) s76Var, (Object) nx0Var, (Object) kqbVar, (byte) 2));
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new in0((Object) strArr, (Object) frameLayout, (Object) v86Var, (Object) nx0Var, (Object) trbVar, (byte) 2));
                 break;
             case 1:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
                 int[] iArr = (int[]) obj5;
-                hd hdVar = (hd) obj4;
+                id idVar = (id) obj4;
                 TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
                 String str = (String) obj2;
                 String str2 = (String) obj;
                 ArrayList arrayList = ExternalActionActivity.y;
                 TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
                 if (authorizationform == null) {
-                    gl.d3(new lv2(externalActionActivity, hdVar, tL_error, (byte) 23));
+                    hl.d3(new nv2(externalActionActivity, idVar, tL_error, (byte) 23));
                     break;
                 } else {
                     TL_account.getPassword getpassword = new TL_account.getPassword();
                     int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new w81(externalActionActivity, hdVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new w81(externalActionActivity, idVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
                     break;
                 }
             case 2:
                 String str3 = (String) obj2;
                 String str4 = (String) obj;
                 ArrayList arrayList2 = ExternalActionActivity.y;
-                gl.d3(new j84((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                hl.d3(new l84((ExternalActionActivity) obj6, (id) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 break;
             default:
-                gl.d3(new cy1((ei6) obj6, tLObject, tL_error, (zq8) obj5, this.b, (cr8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                hl.d3(new cy1((jj6) obj6, tLObject, tL_error, (is8) obj5, this.b, (ls8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
                 break;
         }
     }

@@ -1,25 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum eyb extends izb {
+public enum eyb extends p0c {
     public eyb() {
-        super("MarkupDeclarationOpen", 43);
+        super("RawtextLessthanSign", 13);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        if (kk1Var.k("--")) {
-            swbVar.n.s();
-            swbVar.c = izb.i0;
-        } else if (kk1Var.l("DOCTYPE")) {
-            swbVar.c = izb.o0;
-        } else if (kk1Var.k("[CDATA[")) {
-            swbVar.e();
-            swbVar.c = izb.E0;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.m('/')) {
+            zxbVar.e();
+            zxbVar.a(p0c.E);
         } else {
-            swbVar.m(this);
-            swbVar.a(izb.g0);
+            zxbVar.f('<');
+            zxbVar.c = p0c.e;
         }
     }
 }

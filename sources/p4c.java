@@ -1,108 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class p4c {
-    public final g4c a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
+public final class p4c extends BroadcastReceiver {
+    public q4c a;
+    public final /* synthetic */ q4c b;
 
-    public p4c(g4c g4cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        yye.f(iArr.length == jArr2.length);
-        yye.f(jArr.length == jArr2.length);
-        yye.f(iArr2.length == jArr2.length);
-        this.a = g4cVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
-        }
+    public p4c(q4c q4cVar, q4c q4cVar2) {
+        this.b = q4cVar;
+        this.a = q4cVar2;
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
-        int i = 0;
-        if (this.j) {
-            return xec.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int g = km8.g(length, i, 2, i);
-            if (jArr[iArr[g]] <= j) {
-                i = g + 1;
-                i2 = g;
-            } else {
-                length = g - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
+    @Override // android.content.BroadcastReceiver
+    public final synchronized void onReceive(Context context, Intent intent) {
+        q4c q4cVar = this.a;
+        if (q4cVar == null) {
+            return;
         }
-        if (this.j) {
-            return xec.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int g = km8.g(length, i, 2, i);
-            if (jArr[iArr[g]] >= j) {
-                length = g - 1;
-                i2 = g;
-            } else {
-                i = g + 1;
+        if (q4cVar.d()) {
+            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
             }
+            q4c q4cVar2 = this.a;
+            q4cVar2.d.e.schedule(q4cVar2, 0L, TimeUnit.SECONDS);
+            context.unregisterReceiver(this);
+            this.a = null;
         }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
-                }
-                i2 = i3;
-            }
-        }
-        return iArr[i2];
     }
 }

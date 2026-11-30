@@ -1,90 +1,40 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class o7c extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class o7c extends xa9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public static o7c a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        o7c o7cVar = new o7c();
-        o7cVar.a = poll.question;
-        for (int i = 0; i < poll.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            o7cVar.b.add(tL_pollAnswer);
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
         }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            o7cVar.c = tL_textWithEntities;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = pollResults2.solution;
-            tL_textWithEntities.entities = pollResults2.solution_entities;
-        }
-        return o7cVar;
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
-    public static boolean b(y57 y57Var, o7c o7cVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        TLRPC.Poll poll;
-        TLRPC.MessageMedia m1 = y57.m1(y57Var);
-        if (!(m1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1).poll) == null) {
-            return true;
-        }
-        if ((poll.question != null) != (o7cVar.a != null)) {
-            return false;
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        return (pollResults != null && pollResults.solution != null) == (o7cVar.c != null) && poll.answers.size() == o7cVar.b.size();
+    @Override // xa9
+    public final int b() {
+        return 2;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    @Override // xa9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new wtb((byte) 9), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        return this.e;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(613759672);
-        int i = this.a != null ? 1 : 0;
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
-        }
-        if (this.c != null) {
-            i |= 4;
-        }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
-        }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
-        }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new ba9(new n7c(this.c, (byte) 0)) : new ba9(this.d);
     }
 }

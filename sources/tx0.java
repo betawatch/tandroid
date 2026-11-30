@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tx0 extends Dialog {
     public final ey0 a;
@@ -30,24 +30,24 @@ public final class tx0 extends Dialog {
         fy0 d = ey0Var.d();
         rx0 rx0Var = new rx0(this, getContext());
         this.c = rx0Var;
-        paint.setColor(pqb.w0(null, pqb.a7, false));
+        paint.setColor(xrb.w0(null, xrb.a7, false));
         sx0 sx0Var = new sx0(d);
         this.b = sx0Var;
         setContentView(sx0Var, new ViewGroup.LayoutParams(-1, -1));
-        sx0Var.addView(rx0Var, que.e(-1, -2, 80));
+        sx0Var.addView(rx0Var, rwe.e(-1, -2, 80));
         sx0Var.setClipToPadding(false);
     }
 
     public static void a(ey0 ey0Var) {
         e S = LaunchActivity.S();
         if (S != null) {
-            if (gl.P1() || ey0Var.i() || gl.t1(S)) {
+            if (hl.P1() || ey0Var.h() || hl.t1(S)) {
                 tx0 tx0Var = new tx0(ey0Var);
                 if (ey0Var.k(tx0Var)) {
                     sx0 sx0Var = tx0Var.b;
                     View view = (View) sx0Var.a;
-                    gl.C2(view);
-                    sx0Var.addView(view, que.e(-1, -1, ep7.D1));
+                    hl.C2(view);
+                    sx0Var.addView(view, rwe.e(-1, -1, lq7.D1));
                 }
             }
         }
@@ -70,7 +70,7 @@ public final class tx0 extends Dialog {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }
@@ -97,7 +97,7 @@ public final class tx0 extends Dialog {
         attributes.flags &= -3;
         attributes.softInputMode = 16;
         attributes.height = -1;
-        gl.m(attributes);
+        hl.m(attributes);
         window.setAttributes(attributes);
         window.setStatusBarColor(0);
         sx0 sx0Var = this.b;

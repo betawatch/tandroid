@@ -1,116 +1,123 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
+import android.app.Dialog;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dr8 {
-    public byte a;
-    public final w41 b;
-    public final lm e;
-    public Drawable i;
-    public Drawable j;
-    public j49 k;
-    public enb l;
-    public zb6 r;
-    public boolean s;
-    public boolean t;
-    public int u;
-    public long w;
-    public short x;
-    public final /* synthetic */ gr8 y;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public final Rect h = new Rect();
-    public float m = 1.0f;
-    public boolean n = false;
-    public boolean o = false;
-    public boolean p = false;
-    public final float q = 1.0f;
-    public short v = 0;
+public final /* synthetic */ class dr8 implements fd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public dr8(gr8 gr8Var, er8 er8Var) {
-        this.y = gr8Var;
-        this.b = new w41(gr8Var);
-        this.e = new lm(gr8Var, 0L, 250L, t43.f);
-        d(0, er8Var.b, er8Var.c);
-        c(sc6.M0(er8Var.a, null));
+    public /* synthetic */ dr8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
     public final void a() {
-        float e = this.e.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.n = false;
-            if (this.o) {
-                this.p = true;
-                return;
-            }
-            return;
-        }
-        RectF rectF = this.g;
-        float f = rectF.left;
-        RectF rectF2 = this.f;
-        float S1 = gl.S1(f, rectF2.left, e);
-        RectF rectF3 = this.d;
-        rectF3.left = S1;
-        rectF3.right = gl.S1(rectF.right, rectF2.right, e);
-    }
-
-    public final float b() {
-        boolean z = this.o;
-        lm lmVar = this.e;
-        if (z) {
-            return 1.0f - lmVar.e(false, 1.0f);
-        }
-        if (this.n) {
-            return lmVar.e(false, 1.0f);
-        }
-        return 1.0f;
-    }
-
-    public final void c(String str) {
-        enb enbVar = new enb(str, 11.0f, gl.o());
-        enbVar.l(3);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        enbVar.a();
-        this.l = enbVar;
-    }
-
-    public final void d(int i, int i2, int i3) {
-        gr8 gr8Var = this.y;
-        if (i != 0) {
-            j49 j49Var = new j49(i, gl.M(56.0f), gl.M(56.0f), false, null);
-            j49Var.M(gr8Var);
-            j49Var.start();
-            this.k = j49Var;
-        } else {
-            this.k = null;
-        }
-        this.i = i2 != 0 ? gr8Var.getResources().getDrawable(i2).mutate() : null;
-        this.j = i3 != 0 ? gr8Var.getResources().getDrawable(i3).mutate() : null;
-        j49 j49Var2 = this.k;
-        Rect rect = this.h;
-        if (j49Var2 != null) {
-            j49Var2.setBounds(rect);
-        }
-        Drawable drawable = this.i;
-        if (drawable != null) {
-            drawable.setBounds(rect);
-        }
-        Drawable drawable2 = this.j;
-        if (drawable2 != null) {
-            drawable2.setBounds(rect);
+        int i;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 2:
+                gr8 gr8Var = privacySettingsActivity.a;
+                if (gr8Var != null && (i = privacySettingsActivity.s) >= 0) {
+                    gr8Var.g(i);
+                    break;
+                }
+                break;
+            default:
+                privacySettingsActivity.C0();
+                break;
         }
     }
 
-    public dr8(gr8 gr8Var) {
-        this.y = gr8Var;
-        this.b = new w41(gr8Var);
-        this.e = new lm(gr8Var, 0L, 250L, t43.f);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // fd
+    public final void u(id idVar, int i) {
+        String M0;
+        byte b = this.a;
+        Object[] objArr = 0;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.getClass();
+                try {
+                    Dialog dialog = privacySettingsActivity.visibleDialog;
+                    if (dialog != null) {
+                        dialog.dismiss();
+                    }
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
+                String M02 = xd6.M0(2131746515, "PrivacyPaymentsClearAlertTitle");
+                id idVar2 = alertDialog$Builder.a;
+                idVar2.S = M02;
+                idVar2.U = xd6.M0(2131746517, "PrivacyPaymentsClearAlert");
+                alertDialog$Builder.j(xd6.M0(2131752056, "ClearButton"), new dr8(privacySettingsActivity, b2));
+                alertDialog$Builder.g(xd6.M0(2131752562, "Cancel"), null);
+                privacySettingsActivity.showDialog(idVar2);
+                privacySettingsActivity.showDialog(idVar2);
+                TextView textView = (TextView) idVar2.c(-1);
+                if (textView != null) {
+                    vsb.X(textView, xrb.q7, null);
+                    break;
+                }
+                break;
+            case 1:
+                privacySettingsActivity.getClass();
+                TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
+                boolean[] zArr = privacySettingsActivity.a0;
+                tL_payments_clearSavedInfo.credentials = zArr[1];
+                tL_payments_clearSavedInfo.info = zArr[0];
+                privacySettingsActivity.getUserConfig().y = null;
+                privacySettingsActivity.getUserConfig().u(false);
+                privacySettingsActivity.getConnectionsManager().sendRequest(tL_payments_clearSavedInfo, new hf2(objArr == true ? 1 : 0));
+                if (zArr[0]) {
+                    M0 = zArr[1] ? xd6.M0(2131746513, "PrivacyPaymentsPaymentShippingCleared") : xd6.M0(2131746512, "PrivacyPaymentsShippingInfoCleared");
+                } else if (zArr[1]) {
+                    M0 = xd6.M0(2131746514, "PrivacyPaymentsPaymentInfoCleared");
+                }
+                e31.b0(privacySettingsActivity).Q(R.raw.chats_infotip, 36, M0).j();
+                break;
+            case 2:
+            case 3:
+            default:
+                id o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
+                privacySettingsActivity.c = o;
+                o.j0 = false;
+                if (privacySettingsActivity.T != privacySettingsActivity.U) {
+                    wec userConfig = privacySettingsActivity.getUserConfig();
+                    boolean z = privacySettingsActivity.U;
+                    userConfig.V = z;
+                    privacySettingsActivity.T = z;
+                    privacySettingsActivity.getUserConfig().u(false);
+                }
+                wv2 contactsController = privacySettingsActivity.getContactsController();
+                br8 br8Var = new br8(privacySettingsActivity, b2);
+                contactsController.K();
+                TLRPC.TL_contacts_deleteContacts tL_contacts_deleteContacts = new TLRPC.TL_contacts_deleteContacts();
+                int size = contactsController.f0.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    tL_contacts_deleteContacts.id.add(contactsController.getMessagesController().o1(((TLRPC.TL_contact) contactsController.f0.get(i2)).user_id));
+                }
+                contactsController.getConnectionsManager().sendRequest(tL_contacts_deleteContacts, new ql(contactsController, br8Var, (byte) 26));
+                break;
+            case 4:
+                privacySettingsActivity.getClass();
+                ak6 ak6Var = new ak6();
+                br8 br8Var2 = new br8(privacySettingsActivity, (byte) 2);
+                ak6Var.G = (byte) 3;
+                ak6Var.a = 12;
+                ak6Var.e0 = br8Var2;
+                privacySettingsActivity.presentFragment(ak6Var);
+                break;
+        }
     }
 }

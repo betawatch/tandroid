@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ph0 {
     public static ph0 m;
@@ -44,7 +44,7 @@ public final class ph0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return "";
         }
     }
@@ -53,7 +53,7 @@ public final class ph0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return 0;
         }
     }
@@ -94,7 +94,7 @@ public final class ph0 {
         }
         this.h = true;
         this.g = false;
-        new nj5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+        new rk5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
     }
 
     public final void b(boolean z) {
@@ -105,47 +105,47 @@ public final class ph0 {
         this.j = true;
         this.k = 0.0f;
         final byte b2 = 0;
-        ep7.e().k(ep7.U4, new Object[0]);
+        lq7.e().k(lq7.U4, new Object[0]);
         if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new gfc(this) { // from class: oh0
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new ngc(this) { // from class: oh0
                 public final /* synthetic */ ph0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // gfc
+                @Override // ngc
                 public final void a(Object obj) {
                     byte b3 = b2;
                     ph0 ph0Var = this.b;
                     switch (b3) {
                         case 0:
-                            gl.d3(new z20(ph0Var, (File) obj, (byte) 6));
+                            hl.d3(new z20(ph0Var, (File) obj, (byte) 6));
                             break;
                         default:
                             ph0Var.k = ((Float) obj).floatValue();
-                            ep7.e().k(ep7.U4, new Object[0]);
+                            lq7.e().k(lq7.U4, new Object[0]);
                             break;
                     }
                 }
-            }, new gfc(this) { // from class: oh0
+            }, new ngc(this) { // from class: oh0
                 public final /* synthetic */ ph0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // gfc
+                @Override // ngc
                 public final void a(Object obj) {
                     byte b3 = b;
                     ph0 ph0Var = this.b;
                     switch (b3) {
                         case 0:
-                            gl.d3(new z20(ph0Var, (File) obj, (byte) 6));
+                            hl.d3(new z20(ph0Var, (File) obj, (byte) 6));
                             break;
                         default:
                             ph0Var.k = ((Float) obj).floatValue();
-                            ep7.e().k(ep7.U4, new Object[0]);
+                            lq7.e().k(lq7.U4, new Object[0]);
                             break;
                     }
                 }

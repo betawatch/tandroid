@@ -1,104 +1,112 @@
 // default package
 
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class hqe {
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        wtb.i(glGetShaderInfoLog);
-        return 0;
+public enum hqe implements fhd {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(lq7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(lq7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(lq7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(lq7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(lq7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(lq7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(lq7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    c(9999);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hqe(int i) {
+        this.a = i;
     }
 
-    public static boolean b(int i, AtomicFile atomicFile) {
-        DataInputStream dataInputStream;
-        if (!atomicFile.getBaseFile().isFile()) {
-            return false;
-        }
-        try {
-            dataInputStream = new DataInputStream(atomicFile.openRead());
-            try {
-            } finally {
-            }
-        } catch (Exception unused) {
-        }
-        if (dataInputStream.readInt() != 1145524273) {
-            throw new IllegalStateException("Invalid program cache");
-        }
-        int readInt = dataInputStream.readInt();
-        int readInt2 = dataInputStream.readInt();
-        if (readInt2 <= 0 || readInt2 > 16777216) {
-            throw new IllegalStateException("Invalid binary length");
-        }
-        int[] iArr = new int[1];
-        byte[] bArr = new byte[readInt2];
-        dataInputStream.readFully(bArr);
-        if (dataInputStream.read() != -1) {
-            throw new IllegalStateException("Invalid binary size");
-        }
-        ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
-        order.put(bArr).position(0);
-        while (GLES20.glGetError() != 0) {
-        }
-        GLES30.glProgramBinary(i, readInt, order, readInt2);
-        int glGetError = GLES20.glGetError();
-        GLES20.glGetProgramiv(i, 35714, iArr, 0);
-        if (glGetError == 0 && iArr[0] != 0) {
-            dataInputStream.close();
-            return true;
-        }
-        dataInputStream.close();
-        atomicFile.delete();
-        return false;
-    }
-
-    public static void c(int i, AtomicFile atomicFile) {
-        FileOutputStream fileOutputStream = null;
-        try {
-            int[] iArr = new int[1];
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(i, 34625, iArr, 0);
-            int i2 = iArr[0];
-            if (i2 <= 0 || i2 > 16777216) {
-                return;
-            }
-            ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
-            GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
-            int i3 = iArr[0];
-            if (i3 > 0) {
-                byte[] bArr = new byte[i3];
-                order.position(0);
-                order.get(bArr);
-                fileOutputStream = atomicFile.startWrite();
-                DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-                dataOutputStream.writeInt(1145524273);
-                dataOutputStream.writeInt(iArr2[0]);
-                dataOutputStream.writeInt(i3);
-                dataOutputStream.write(bArr);
-                dataOutputStream.flush();
-                atomicFile.finishWrite(fileOutputStream);
-            }
-        } catch (Exception unused) {
-            if (fileOutputStream != null) {
-                atomicFile.failWrite(fileOutputStream);
-            }
-        }
+    @Override // fhd
+    public final int zza() {
+        return this.a;
     }
 }

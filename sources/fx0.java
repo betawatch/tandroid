@@ -14,7 +14,7 @@ import j$.util.Objects;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class fx0 extends TextView {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class fx0 extends TextView {
         switch (b) {
             case 4:
                 super(context);
-                this.b = new wv2(this, (byte) 2);
+                this.b = new yv2(this, (byte) 2);
                 break;
             default:
                 break;
@@ -41,8 +41,8 @@ public final class fx0 extends TextView {
     public final void b(int i) {
         FragmentContextView fragmentContextView = (FragmentContextView) this.b;
         if (fragmentContextView.N != i) {
-            qq4 qq4Var = fragmentContextView.d;
-            qq4Var.setPadding(qq4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
+            vq4 vq4Var = fragmentContextView.d;
+            vq4Var.setPadding(vq4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
             fragmentContextView.N = i;
         }
     }
@@ -52,23 +52,23 @@ public final class fx0 extends TextView {
         switch (this.a) {
             case 2:
                 super.draw(canvas);
-                int M = gl.M(1.0f);
-                RectF rectF = gl.P;
+                int M = hl.M(1.0f);
+                RectF rectF = hl.P;
                 float f = M;
                 rectF.set(f, f, getWidth() - M, getHeight() - M);
-                ((FragmentContextView) this.b).O.a(gl.M(16.0f), canvas, rectF, this);
+                ((FragmentContextView) this.b).O.a(hl.M(16.0f), canvas, rectF, this);
                 break;
             case 5:
                 super.draw(canvas);
-                lda ldaVar = (lda) this.b;
-                he1 he1Var = ldaVar.c;
+                rea reaVar = (rea) this.b;
+                he1 he1Var = reaVar.c;
                 if (he1Var.g <= 1.0f) {
-                    SessionsActivity sessionsActivity = ldaVar.f;
+                    SessionsActivity sessionsActivity = reaVar.f;
                     if (sessionsActivity.W && sessionsActivity.X) {
-                        RectF rectF2 = gl.P;
+                        RectF rectF2 = hl.P;
                         rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
                         he1Var.f = getMeasuredWidth();
-                        he1Var.a(gl.M(8.0f), canvas, rectF2, null);
+                        he1Var.a(hl.M(8.0f), canvas, rectF2, null);
                         invalidate();
                         break;
                     }
@@ -85,7 +85,7 @@ public final class fx0 extends TextView {
         switch (this.a) {
             case 4:
                 super.onAttachedToWindow();
-                ep7.e().b((wv2) this.b, ep7.l4);
+                lq7.e().b((yv2) this.b, lq7.l4);
                 break;
             default:
                 super.onAttachedToWindow();
@@ -98,7 +98,7 @@ public final class fx0 extends TextView {
         switch (this.a) {
             case 4:
                 super.onDetachedFromWindow();
-                ep7.e().n((wv2) this.b, ep7.l4);
+                lq7.e().n((yv2) this.b, lq7.l4);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -119,25 +119,25 @@ public final class fx0 extends TextView {
                     he1Var.m = 2.0f;
                 }
                 he1Var.f = getMeasuredWidth();
-                RectF rectF = gl.P;
+                RectF rectF = hl.P;
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                ((he1) this.b).a(gl.M(22.0f), canvas, rectF, null);
+                ((he1) this.b).a(hl.M(22.0f), canvas, rectF, null);
                 invalidate();
                 break;
             case 6:
                 super.onDraw(canvas);
                 Paint paint = (Paint) this.b;
                 paint.setColor(getCurrentTextColor());
-                RectF rectF2 = gl.P;
-                rectF2.set(gl.M(1.0f), gl.M(1.0f), getMeasuredWidth() - gl.M(1.0f), getMeasuredHeight() - gl.M(1.0f));
-                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), paint);
+                RectF rectF2 = hl.P;
+                rectF2.set(hl.M(1.0f), hl.M(1.0f), getMeasuredWidth() - hl.M(1.0f), getMeasuredHeight() - hl.M(1.0f));
+                canvas.drawRoundRect(rectF2, hl.M(4.0f), hl.M(4.0f), paint);
                 break;
             case 9:
-                auc aucVar = (auc) this.b;
-                float e = aucVar.h0.e(false, aucVar.f0);
+                lvc lvcVar = (lvc) this.b;
+                float e = lvcVar.h0.e(false, lvcVar.f0);
                 TextPaint paint2 = getPaint();
                 Objects.requireNonNull(paint2);
-                aucVar.c(e, new gc1(paint2, (byte) 2), new fmc(this, canvas, (byte) 18));
+                lvcVar.c(e, new gc1(paint2, (byte) 2), new nnc(this, canvas, (byte) 19));
                 break;
             default:
                 super.onDraw(canvas);
@@ -151,7 +151,7 @@ public final class fx0 extends TextView {
             case 8:
                 super.onLayout(z, i, i2, i3, i4);
                 if (z) {
-                    ((enc) this.b).y();
+                    ((noc) this.b).y();
                     break;
                 }
                 break;
@@ -178,7 +178,7 @@ public final class fx0 extends TextView {
                             View childAt = nx0Var.b.getChildAt(i3);
                             if (childAt instanceof hx0) {
                                 ((ViewGroup.MarginLayoutParams) childAt.getLayoutParams()).topMargin = measuredHeight;
-                                measuredHeight = gl.M(48.0f) + measuredHeight;
+                                measuredHeight = hl.M(48.0f) + measuredHeight;
                             }
                         }
                         break;
@@ -191,18 +191,18 @@ public final class fx0 extends TextView {
                 break;
             case 7:
                 super.onMeasure(i, i2);
-                if (sc6.a0) {
-                    ((f6c) this.b).b.setPivotX(getMeasuredWidth());
+                if (xd6.a0) {
+                    ((m7c) this.b).b.setPivotX(getMeasuredWidth());
                     break;
                 }
                 break;
             case 10:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((zwc) this.b).Y));
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((kyc) this.b).Y));
                 break;
             case 11:
                 super.onMeasure(i, i2);
-                ((e0d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                ((w1d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -227,7 +227,7 @@ public final class fx0 extends TextView {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 3:
-                if (Math.abs(((hb5) this.b).O.getAlpha() - 1.0f) <= 0.001f) {
+                if (Math.abs(((mc5) this.b).O.getAlpha() - 1.0f) <= 0.001f) {
                     break;
                 }
                 break;

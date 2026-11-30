@@ -1,72 +1,54 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class k7f extends c4 {
-    public static final Parcelable.Creator<k7f> CREATOR = new q7f((byte) 6);
-    public final int a;
-    public final Bundle b;
-
-    public k7f(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
+public abstract class k7f {
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
+        }
+        return i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static eb9 b(i18 i18Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, i18Var, false);
         }
-        if (!(obj instanceof k7f)) {
-            return false;
+        i18Var.y((int) i18Var.r(), StandardCharsets.UTF_8);
+        long r = i18Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = i18Var.y((int) i18Var.r(), StandardCharsets.UTF_8);
         }
-        k7f k7fVar = (k7f) obj;
-        Bundle bundle = k7fVar.b;
-        if (this.a != k7fVar.a) {
-            return false;
+        if (z2 && (i18Var.A() & 1) == 0) {
+            throw l18.a("framing bit expected to be set", null);
         }
-        Bundle bundle2 = this.b;
-        if (bundle2 == null) {
-            return bundle == null;
-        }
-        if (bundle == null || bundle2.size() != bundle.size()) {
-            return false;
-        }
-        for (String str : bundle2.keySet()) {
-            if (!bundle.containsKey(str) || !txe.a(bundle2.getString(str), bundle.getString(str))) {
+        return new eb9(strArr, (byte) 19);
+    }
+
+    public static boolean c(int i, i18 i18Var, boolean z) {
+        if (i18Var.a() < 7) {
+            if (z) {
                 return false;
             }
+            throw l18.a("too short header: " + i18Var.a(), null);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
+        if (i18Var.A() != i) {
+            if (z) {
+                return false;
             }
+            throw l18.a("expected header type " + Integer.toHexString(i), null);
         }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        a1f.b(parcel, 2, this.b);
-        a1f.s(parcel, r);
+        if (i18Var.A() == 118 && i18Var.A() == 111 && i18Var.A() == 114 && i18Var.A() == 98 && i18Var.A() == 105 && i18Var.A() == 115) {
+            return true;
+        }
+        if (z) {
+            return false;
+        }
+        throw l18.a("expected characters 'vorbis'", null);
     }
 }

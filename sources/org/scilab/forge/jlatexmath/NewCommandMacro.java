@@ -3,7 +3,7 @@ package org.scilab.forge.jlatexmath;
 import java.util.HashMap;
 import java.util.regex.Matcher;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class NewCommandMacro {
     protected static HashMap<String, String> macrocode = new HashMap<>();
@@ -11,7 +11,7 @@ public class NewCommandMacro {
 
     public static void addNewCommand(String str, String str2, int i, String str3) {
         if (macrocode.get(str) != null) {
-            rm0.i(me4.y("Command ", str, " already exists ! Use renewcommand instead ..."));
+            rm0.j(uv6.o("Command ", str, " already exists ! Use renewcommand instead ..."));
             return;
         }
         macrocode.put(str, str2);
@@ -21,7 +21,7 @@ public class NewCommandMacro {
 
     public static void addReNewCommand(String str, String str2, int i) {
         if (macrocode.get(str) == null) {
-            rm0.i(me4.y("Command ", str, " is not defined ! Use newcommand instead ..."));
+            rm0.j(uv6.o("Command ", str, " is not defined ! Use newcommand instead ..."));
         } else {
             macrocode.put(str, str2);
             MacroInfo.Commands.put(str, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", i));

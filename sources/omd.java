@@ -1,123 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class omd extends e15 {
-    public static final mf6 H = new mf6("CastClient", null);
-    public static final yn I = new yn("Cast.API_CXLESS", new rs5(13), lfd.a);
-    public rhd A;
-    public final CastDevice B;
-    public final HashMap C;
-    public final HashMap D;
-    public final hpf E;
-    public final List F;
-    public byte G;
-    public final hmd l;
-    public jb9 m;
-    public boolean n;
-    public boolean o;
-    public TaskCompletionSource p;
-    public TaskCompletionSource q;
-    public final AtomicLong r;
-    public final Object s;
-    public final Object t;
-    public wr u;
-    public String v;
-    public double w;
-    public boolean x;
-    public int y;
-    public int z;
+public final class omd {
+    public final ujd a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    public omd(Context context, id1 id1Var) {
-        super(context, I, id1Var, d15.c);
-        this.l = new hmd(this);
-        this.s = new Object();
-        this.t = new Object();
-        this.F = DesugarCollections.synchronizedList(new ArrayList());
-        this.E = id1Var.b;
-        this.B = id1Var.a;
-        this.C = new HashMap();
-        this.D = new HashMap();
-        this.r = new AtomicLong(0L);
-        this.G = (byte) 1;
-        j();
-    }
-
-    public static void f(omd omdVar, long j, int i) {
-        TaskCompletionSource taskCompletionSource;
-        synchronized (omdVar.C) {
-            HashMap hashMap = omdVar.C;
-            Long valueOf = Long.valueOf(j);
-            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
-            omdVar.C.remove(valueOf);
-        }
-        if (taskCompletionSource != null) {
-            if (i == 0) {
-                taskCompletionSource.setResult(null);
-            } else {
-                taskCompletionSource.setException(ptd.a(new Status(i, null, null, null)));
-            }
+    public omd(ujd ujdVar) {
+        if (ujdVar != null) {
+            this.a = ujdVar;
+        } else {
+            p4d.j("ticker");
+            throw null;
         }
     }
 
-    public static void g(omd omdVar, int i) {
-        synchronized (omdVar.t) {
-            TaskCompletionSource taskCompletionSource = omdVar.q;
-            if (taskCompletionSource == null) {
-                return;
-            }
-            if (i == 0) {
-                taskCompletionSource.setResult(new Status(0, null, null, null));
-            } else {
-                taskCompletionSource.setException(ptd.a(new Status(i, null, null, null)));
-            }
-            omdVar.q = null;
+    public final void a() {
+        if (this.b) {
+            llb.g("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
         }
     }
 
-    public static Handler k(omd omdVar) {
-        jb9 jb9Var = omdVar.m;
-        if (jb9Var != null) {
-            return jb9Var;
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (jmd.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                d85.g();
+                return null;
         }
-        jb9 jb9Var2 = new jb9(omdVar.g, (byte) 3);
-        omdVar.m = jb9Var2;
-        return jb9Var2;
-    }
-
-    public final void h() {
-        H.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.D) {
-            this.D.clear();
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.s) {
-            TaskCompletionSource taskCompletionSource = this.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setException(ptd.a(new Status(i, null, null, null)));
-            }
-            this.p = null;
-        }
-    }
-
-    public final void j() {
-        CastDevice castDevice = this.B;
-        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
+        return uv6.o(format, " ", str);
     }
 }

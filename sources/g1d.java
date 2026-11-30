@@ -1,20 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g1d implements RequestTimeDelegate {
-    public final /* synthetic */ i1d a;
-    public final /* synthetic */ h1d b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class g1d extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    public /* synthetic */ g1d(i1d i1dVar, h1d h1dVar) {
-        this.a = i1dVar;
-        this.b = h1dVar;
+    public final String a() {
+        boolean a = h1d.a();
+        float f = this.d;
+        if (!a) {
+            return jl9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+        }
+        return Math.round(f) + "°C";
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(long j) {
-        gl.d3(new z7b((Object) this.a, (Object) this.b, j, (byte) 15));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
     }
 }

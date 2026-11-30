@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class kx0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final class kx0 extends AnimatorListenerAdapter {
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     lx0Var.h = null;
                 }
-                ep7.e().k(100, 512);
+                lq7.e().k(100, 512);
                 break;
             case 1:
                 lx0Var.E = 0.0f;
@@ -43,8 +43,8 @@ public final class kx0 extends AnimatorListenerAdapter {
             default:
                 nx0 nx0Var3 = lx0Var.H;
                 nx0Var3.b.setTranslationY(0.0f);
-                nx0Var3.e0();
-                nx0Var3.n0(nx0Var3.b.getTranslationY());
+                nx0Var3.f0();
+                nx0Var3.o0(nx0Var3.b.getTranslationY());
                 lx0Var.invalidate();
                 break;
         }

@@ -1,68 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kbc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lbc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ j61 d;
-    public final /* synthetic */ TLRPC.TL_error e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class kbc extends d6 {
+    public final /* synthetic */ nbc a;
 
-    public /* synthetic */ kbc(lbc lbcVar, TLObject tLObject, j61 j61Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = lbcVar;
-        this.c = tLObject;
-        this.d = j61Var;
-        this.e = tL_error;
+    public kbc(nbc nbcVar) {
+        this.a = nbcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        j61 j61Var = this.d;
-        lbc lbcVar = this.b;
-        switch (b) {
-            case 0:
-                mbc mbcVar = lbcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    mbcVar.getClass();
-                    r1 = false;
+    @Override // d6
+    public final void b(int i) {
+        zm5 zm5Var;
+        nbc nbcVar = this.a;
+        if (i == -1) {
+            if (nbcVar.H >= 0) {
+                zm5Var = ((e) nbcVar).parentLayout;
+                if (zm5Var.getFragmentStack().size() == 1) {
+                    nbcVar.M0();
+                    return;
                 }
-                j61Var.a(Boolean.valueOf(r1));
-                mbcVar.getClass();
-                break;
-            case 1:
-                mbc mbcVar2 = lbcVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    ce7.s1(mbcVar2.a).Y3((TLRPC.Updates) tLObject, false);
-                }
-                z31.a(mbcVar2.a).b();
-                j61Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
-            default:
-                mbc mbcVar3 = lbcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    mbcVar3.getClass();
-                    r1 = false;
-                }
-                j61Var.a(Boolean.valueOf(r1));
-                mbcVar3.getClass();
-                break;
+            }
+            nbcVar.finishFragment();
+            return;
         }
-    }
-
-    public /* synthetic */ kbc(lbc lbcVar, j61 j61Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = lbcVar;
-        this.d = j61Var;
-        this.c = tLObject;
-        this.e = tL_error;
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(nbcVar.getParentActivity());
+            TL_account.Password password = nbcVar.V;
+            String M0 = (password == null || !password.has_password) ? xd6.M0(2131752551, null) : xd6.M0(2131752559, null);
+            String M02 = xd6.M0(2131752558, null);
+            String M03 = xd6.M0(2131754946, null);
+            id idVar = alertDialog$Builder.a;
+            idVar.U = M0;
+            idVar.S = M02;
+            alertDialog$Builder.j(M03, new dxb(this, (byte) 3));
+            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+            nbcVar.showDialog(idVar);
+            TextView textView = (TextView) idVar.c(-1);
+            if (textView != null) {
+                vsb.X(textView, xrb.q7, null);
+            }
+        }
     }
 }

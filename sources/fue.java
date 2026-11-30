@@ -1,46 +1,81 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fue extends v8f {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public fue(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
-    }
-
-    @Override // v8f
-    public final void a(m7f m7fVar, m7f m7fVar2) {
-        this.b.lazySet(m7fVar, m7fVar2);
-    }
-
-    @Override // v8f
-    public final void b(m7f m7fVar, Thread thread) {
-        this.a.lazySet(m7fVar, thread);
-    }
-
-    @Override // v8f
-    public final boolean c(mcf mcfVar, tje tjeVar, tje tjeVar2) {
-        return daf.a(this.d, mcfVar, tjeVar, tjeVar2);
-    }
-
-    @Override // v8f
-    public final boolean d(mcf mcfVar, Object obj, Object obj2) {
-        return daf.a(this.e, mcfVar, obj, obj2);
-    }
-
-    @Override // v8f
-    public final boolean e(mcf mcfVar, m7f m7fVar, m7f m7fVar2) {
-        return daf.a(this.c, mcfVar, m7fVar, m7fVar2);
+public abstract class fue {
+    public static Icon a(IconCompat iconCompat, Context context) {
+        Icon createWithBitmap;
+        switch (iconCompat.a) {
+            case -1:
+                return (Icon) iconCompat.b;
+            case 0:
+            default:
+                wd6.i("Unknown type");
+                return null;
+            case 1:
+                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
+                break;
+            case 2:
+                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
+                break;
+            case 3:
+                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
+                break;
+            case 4:
+                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
+                break;
+            case 5:
+                int i = Build.VERSION.SDK_INT;
+                Object obj = iconCompat.b;
+                if (i < 26) {
+                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
+                    break;
+                } else {
+                    createWithBitmap = i00.b((Bitmap) obj);
+                    break;
+                }
+            case 6:
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 30) {
+                    createWithBitmap = foa.d(iconCompat.j());
+                    break;
+                } else {
+                    if (context == null) {
+                        h22.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                        return null;
+                    }
+                    InputStream k = iconCompat.k(context);
+                    if (k == null) {
+                        d85.n(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        return null;
+                    }
+                    if (i2 < 26) {
+                        createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
+                        break;
+                    } else {
+                        createWithBitmap = i00.b(BitmapFactory.decodeStream(k));
+                        break;
+                    }
+                }
+        }
+        ColorStateList colorStateList = iconCompat.g;
+        if (colorStateList != null) {
+            createWithBitmap.setTintList(colorStateList);
+        }
+        PorterDuff.Mode mode = iconCompat.h;
+        if (mode != IconCompat.k) {
+            createWithBitmap.setTintMode(mode);
+        }
+        return createWithBitmap;
     }
 }

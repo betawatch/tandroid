@@ -1,42 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class de7 implements tf3 {
-    public final /* synthetic */ ge7 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class de7 implements hq7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ te7 e;
+    public final /* synthetic */ ef7 f;
 
-    public de7(ge7 ge7Var) {
-        this.a = ge7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public de7(ef7 ef7Var, int i, int i2, int i3, long j, te7 te7Var) {
+        this.f = ef7Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = te7Var;
     }
 
-    @Override // tf3
-    public final void k(xf3 xf3Var) {
-        ge7 ge7Var = this.a;
-        cv1 cv1Var = ge7Var.f;
-        if (ce7.s1(ge7Var.r).O1().J(xf3Var.getDialogId())) {
-            cv1Var.getOrCreateStoryViewer().getClass();
-            cv1Var.getOrCreateStoryViewer().H(ge7Var.c, xf3Var.getDialogId(), a9b.a((l99) xf3Var.getParent()));
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = lq7.H;
+        te7 te7Var = this.e;
+        int i4 = this.a;
+        ef7 ef7Var = this.f;
+        int i5 = lq7.G;
+        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
+            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
+                ef7Var.getNotificationCenter().n(this, i5);
+                ef7Var.getNotificationCenter().n(this, i3);
+                if (te7Var != null) {
+                    te7Var.a();
+                    return;
+                }
+                return;
+            }
+            return;
         }
-    }
-
-    @Override // tf3
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // tf3
-    public final void r() {
-    }
-
-    @Override // tf3
-    public final void o(xf3 xf3Var) {
-    }
-
-    @Override // tf3
-    public final void v(xf3 xf3Var) {
-    }
-
-    @Override // tf3
-    public final void w(xf3 xf3Var) {
+        int intValue = ((Integer) objArr[1]).intValue();
+        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
+        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
+        int intValue2 = ((Integer) objArr[4]).intValue();
+        byte b = this.b;
+        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
+            ef7Var.getNotificationCenter().n(this, i5);
+            ef7Var.getNotificationCenter().n(this, i3);
+            if (te7Var != null) {
+                te7Var.l(booleanValue);
+                return;
+            }
+            return;
+        }
+        int i6 = this.c;
+        long j = this.d;
+        if (i6 != 0) {
+            ef7Var.h3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+        } else {
+            ef7Var.h3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+        }
     }
 }

@@ -2,16 +2,16 @@
 
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xt1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ec2 b;
+    public final /* synthetic */ fc2 b;
     public final /* synthetic */ RectF c;
 
-    public /* synthetic */ xt1(ec2 ec2Var, RectF rectF, byte b) {
+    public /* synthetic */ xt1(fc2 fc2Var, RectF rectF, byte b) {
         this.a = b;
-        this.b = ec2Var;
+        this.b = fc2Var;
         this.c = rectF;
     }
 
@@ -19,14 +19,14 @@ public final /* synthetic */ class xt1 implements Runnable {
     public final void run() {
         byte b = this.a;
         RectF rectF = this.c;
-        ec2 ec2Var = this.b;
+        fc2 fc2Var = this.b;
         switch (b) {
             case 0:
-                gl.e3(new xt1(ec2Var, rectF, (byte) 1), 400L);
+                hl.e3(new xt1(fc2Var, rectF, (byte) 1), 400L);
                 break;
             default:
-                if (ec2Var.getScrimBlockBounds() == rectF) {
-                    ec2Var.setScrimBlockBounds(null);
+                if (fc2Var.getScrimBlockBounds() == rectF) {
+                    fc2Var.setScrimBlockBounds(null);
                     break;
                 }
                 break;

@@ -2,30 +2,30 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class hp1 implements View.OnAttachStateChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tl b;
+    public final /* synthetic */ ul b;
 
-    public /* synthetic */ hp1(tl tlVar, byte b) {
+    public /* synthetic */ hp1(ul ulVar, byte b) {
         this.a = b;
-        this.b = tlVar;
+        this.b = ulVar;
     }
 
     @Override // android.view.View.OnAttachStateChangeListener
     public final void onViewAttachedToWindow(View view) {
         byte b = this.a;
-        tl tlVar = this.b;
+        ul ulVar = this.b;
         switch (b) {
             case 0:
-                tlVar.a();
+                ulVar.a();
                 break;
             case 1:
-                tlVar.a();
+                ulVar.a();
                 break;
             default:
-                tlVar.a();
+                ulVar.a();
                 break;
         }
     }
@@ -33,16 +33,16 @@ public final class hp1 implements View.OnAttachStateChangeListener {
     @Override // android.view.View.OnAttachStateChangeListener
     public final void onViewDetachedFromWindow(View view) {
         byte b = this.a;
-        tl tlVar = this.b;
+        ul ulVar = this.b;
         switch (b) {
             case 0:
-                tlVar.b();
+                ulVar.b();
                 break;
             case 1:
-                tlVar.b();
+                ulVar.b();
                 break;
             default:
-                tlVar.b();
+                ulVar.b();
                 break;
         }
     }

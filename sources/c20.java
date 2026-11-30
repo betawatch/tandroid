@@ -18,7 +18,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public abstract class c20 extends FrameLayout {
     public final TextView[] a;
@@ -39,7 +39,7 @@ public abstract class c20 extends FrameLayout {
         super(context);
         this.a = new TextView[2];
         this.b = new float[]{0.0f, 0.75f};
-        this.c = gl.M(24.0f);
+        this.c = hl.M(24.0f);
         this.s = -1;
         this.w = new RectF();
         for (int i = 0; i < 2; i++) {
@@ -48,7 +48,7 @@ public abstract class c20 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], que.c(-1.0f, -2));
+            addView(this.a[i], rwe.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -190,7 +190,7 @@ public abstract class c20 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof mm6) && ((mm6) textView).d) {
+                if ((textView instanceof pn6) && ((pn6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -293,8 +293,8 @@ public abstract class c20 extends FrameLayout {
     public void setCustomPaddingRight(int i) {
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof mm6) {
-                ((mm6) textView).setCustomPaddingRight(i);
+            if (textView instanceof pn6) {
+                ((pn6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

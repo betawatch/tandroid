@@ -1,122 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class raa extends r4b {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public float d;
-    public final Paint e;
+public final /* synthetic */ class raa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kba b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ e d;
+    public final /* synthetic */ TLRPC.TL_messages_editMessage e;
 
-    public raa(boolean z) {
-        if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(gl.M(2.0f));
+    public /* synthetic */ raa(kba kbaVar, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, byte b) {
+        this.a = b;
+        this.b = kbaVar;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = tL_messages_editMessage;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_editMessage tL_messages_editMessage = this.e;
+        e eVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        kba kbaVar = this.b;
+        switch (b) {
+            case 0:
+                jj.c0(kbaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
+                break;
+            default:
+                jj.c0(kbaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
+                break;
         }
-    }
-
-    @Override // r4b
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // r4b
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // r4b
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = pqb.d2;
-        }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(ep7.d4);
-            }
-            float M = (gl.M(5.0f) * i) + (gl.M(5.0f) * this.d);
-            float f = 8.0f;
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, gl.M(this.a ? 3.0f : 4.0f), M + gl.M(4.0f), gl.M(this.a ? 7.0f : 8.0f), paint2);
-            float M2 = gl.M(this.a ? 11.0f : 12.0f);
-            float M3 = M + gl.M(4.0f);
-            if (this.a) {
-                f = 7.0f;
-            }
-            canvas2.drawLine(M, M2, M3, gl.M(f), paint2);
-            i++;
-            canvas = canvas2;
-        }
-        if (!this.c) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.b;
-        this.b = currentTimeMillis;
-        if (j > 50) {
-            j = 50;
-        }
-        this.d = (j / 500.0f) + this.d;
-        while (true) {
-            float f2 = this.d;
-            if (f2 <= 1.0f) {
-                a();
-                return;
-            }
-            this.d = f2 - 1.0f;
-        }
-    }
-
-    @Override // r4b
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

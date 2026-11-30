@@ -1,174 +1,394 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.util.Xml;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class mh9 extends View {
-    public final mm9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final vf7 e;
-    public final /* synthetic */ ph9 f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class mh9 {
+    public static mh9 i;
+    public WeakHashMap a;
+    public npa b;
+    public fsa c;
+    public final WeakHashMap d = new WeakHashMap(0);
+    public TypedValue e;
+    public boolean f;
+    public ep g;
+    public static final PorterDuff.Mode h = PorterDuff.Mode.SRC_IN;
+    public static final kh9 j = new kh9(6);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mh9(ph9 ph9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = ph9Var;
-        this.b = i;
-        int i2 = ph9Var.n;
-        int d = b00.d(32.0f, gl.q.x, gl.M(240.0f));
-        kqb kqbVar = ph9Var.r;
-        d89 d89Var = new d89(this, (byte) 6);
-        pn9 pn9Var = new pn9(i2, d, kqbVar);
-        SpannableStringBuilder l = pn9Var.l(pageButton.text, pn9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        mm9 mm9Var = new mm9(pn9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, d89Var);
-        this.a = mm9Var;
-        this.e = new vf7(this, i, (byte) 15);
-        mm9Var.e = mm9Var.h();
-        setContentDescription(uo9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public static synchronized mh9 d() {
+        mh9 mh9Var;
+        synchronized (mh9.class) {
+            if (i == null) {
+                mh9 mh9Var2 = new mh9();
+                i = mh9Var2;
+                j(mh9Var2);
+            }
+            mh9Var = i;
+        }
+        return mh9Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.i(this);
+    public static synchronized PorterDuffColorFilter h(int i2, PorterDuff.Mode mode) {
+        PorterDuffColorFilter porterDuffColorFilter;
+        synchronized (mh9.class) {
+            kh9 kh9Var = j;
+            kh9Var.getClass();
+            int i3 = (31 + i2) * 31;
+            porterDuffColorFilter = (PorterDuffColorFilter) kh9Var.a(Integer.valueOf(mode.hashCode() + i3));
+            if (porterDuffColorFilter == null) {
+                porterDuffColorFilter = new PorterDuffColorFilter(i2, mode);
+            }
+        }
+        return porterDuffColorFilter;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        gl.r(this.e);
-        this.a.a.f(this);
-        super.onDetachedFromWindow();
+    public static void j(mh9 mh9Var) {
+        if (Build.VERSION.SDK_INT < 24) {
+            mh9Var.a("vector", new lh9((byte) 3));
+            mh9Var.a("animated-vector", new lh9((byte) 2));
+            mh9Var.a("animated-selector", new lh9((byte) 1));
+            mh9Var.a("drawable", new lh9((byte) 0));
+        }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        mm9 mm9Var = this.a;
-        canvas.translate(0.0f, (height - mm9Var.c()) / 2.0f);
-        mm9Var.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        mm9 mm9Var = this.a;
-        setMeasuredDimension(mm9Var.e, gl.M(8.0f) + mm9Var.c());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
-    @Override // android.view.View
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0052  */
+    /* JADX WARN: Removed duplicated region for block: B:25:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ph9 ph9Var;
-        nh9 nh9Var;
-        mk0 mk0Var;
-        char c;
-        int actionMasked = motionEvent.getActionMasked();
-        vf7 vf7Var = this.e;
-        mm9 mm9Var = this.a;
-        if (actionMasked == 0) {
-            this.c = true;
-            this.d = false;
-            mm9Var.m(true);
-            gl.e3(vf7Var, ViewConfiguration.getLongPressTimeout());
-            return true;
+    public static void n(Drawable drawable, o34 o34Var, int[] iArr) {
+        ColorStateList colorStateList;
+        int[] state = drawable.getState();
+        int[] iArr2 = pr3.a;
+        if (drawable.mutate() != drawable) {
+            Log.d("ResourceManagerInternal", "Mutated drawable is not the same instance as the input.");
+            return;
         }
-        if (actionMasked == 1) {
-            boolean z = this.c && !this.d;
-            this.c = false;
-            mm9Var.m(false);
-            gl.r(vf7Var);
-            if (z && (nh9Var = (ph9Var = this.f).F) != null && (mk0Var = ph9Var.a) != null) {
-                xk9 xk9Var = ((pk9) nh9Var).a;
-                TL_iv.PageBlock pageBlock = mk0Var.b;
-                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                    int i = this.b;
-                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
-                        kj9 kj9Var = xk9Var.R3;
-                        if (kj9Var != null) {
-                            kj9Var.d();
+        if ((drawable instanceof LayerDrawable) && drawable.isStateful()) {
+            drawable.setState(new int[0]);
+            drawable.setState(state);
+        }
+        PorterDuffColorFilter porterDuffColorFilter = null;
+        if (o34Var.b) {
+            colorStateList = (ColorStateList) o34Var.c;
+        } else {
+            if (!o34Var.a) {
+                drawable.clearColorFilter();
+                if (Build.VERSION.SDK_INT > 23) {
+                    drawable.invalidateSelf();
+                    return;
+                }
+                return;
+            }
+            colorStateList = null;
+        }
+        PorterDuff.Mode mode = o34Var.a ? (PorterDuff.Mode) o34Var.d : h;
+        if (colorStateList != null && mode != null) {
+            porterDuffColorFilter = h(colorStateList.getColorForState(iArr, 0), mode);
+        }
+        drawable.setColorFilter(porterDuffColorFilter);
+        if (Build.VERSION.SDK_INT > 23) {
+        }
+    }
+
+    public final void a(String str, lh9 lh9Var) {
+        npa npaVar = this.b;
+        if (npaVar == null) {
+            npaVar = new npa(0);
+            this.b = npaVar;
+        }
+        npaVar.put(str, lh9Var);
+    }
+
+    public final synchronized void b(Context context, long j2, Drawable drawable) {
+        Drawable.ConstantState constantState = drawable.getConstantState();
+        if (constantState != null) {
+            ik6 ik6Var = (ik6) this.d.get(context);
+            if (ik6Var == null) {
+                ik6Var = new ik6();
+                this.d.put(context, ik6Var);
+            }
+            ik6Var.k(j2, new WeakReference(constantState));
+        }
+    }
+
+    public final Drawable c(Context context, int i2) {
+        TypedValue typedValue = this.e;
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            this.e = typedValue;
+        }
+        context.getResources().getValue(i2, typedValue, true);
+        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
+        Drawable e = e(context, j2);
+        if (e != null) {
+            return e;
+        }
+        LayerDrawable layerDrawable = null;
+        if (this.g != null) {
+            if (i2 == R.drawable.abc_cab_background_top_material) {
+                layerDrawable = new LayerDrawable(new Drawable[]{g(context, R.drawable.abc_cab_background_internal_bg), g(context, R.drawable.abc_cab_background_top_mtrl_alpha)});
+            } else if (i2 == R.drawable.abc_ratingbar_material) {
+                layerDrawable = ep.g(this, context, R.dimen.abc_star_big);
+            } else if (i2 == R.drawable.abc_ratingbar_indicator_material) {
+                layerDrawable = ep.g(this, context, R.dimen.abc_star_medium);
+            } else if (i2 == R.drawable.abc_ratingbar_small_material) {
+                layerDrawable = ep.g(this, context, R.dimen.abc_star_small);
+            }
+        }
+        if (layerDrawable != null) {
+            layerDrawable.setChangingConfigurations(typedValue.changingConfigurations);
+            b(context, j2, layerDrawable);
+        }
+        return layerDrawable;
+    }
+
+    public final synchronized Drawable e(Context context, long j2) {
+        ik6 ik6Var = (ik6) this.d.get(context);
+        if (ik6Var == null) {
+            return null;
+        }
+        WeakReference weakReference = (WeakReference) ik6Var.f(j2);
+        if (weakReference != null) {
+            Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
+            if (constantState != null) {
+                return constantState.newDrawable(context.getResources());
+            }
+            ik6Var.l(j2);
+        }
+        return null;
+    }
+
+    public final synchronized Drawable f(int i2, Context context, boolean z) {
+        Drawable k;
+        if (!this.f) {
+            this.f = true;
+            Drawable g = g(context, R.drawable.abc_vector_test);
+            if (g == null || (!(g instanceof qhc) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
+                this.f = false;
+                throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
+            }
+        }
+        k = k(context, i2);
+        if (k == null) {
+            k = c(context, i2);
+        }
+        if (k == null) {
+            k = context.getDrawable(i2);
+        }
+        if (k != null) {
+            k = m(context, i2, z, k);
+        }
+        if (k != null) {
+            pr3.a(k);
+        }
+        return k;
+    }
+
+    public final synchronized Drawable g(Context context, int i2) {
+        return f(i2, context, false);
+    }
+
+    public final synchronized ColorStateList i(Context context, int i2) {
+        ColorStateList colorStateList;
+        fsa fsaVar;
+        WeakHashMap weakHashMap = this.a;
+        colorStateList = (weakHashMap == null || (fsaVar = (fsa) weakHashMap.get(context)) == null) ? null : (ColorStateList) mmd.a(fsaVar, i2);
+        if (colorStateList == null) {
+            ep epVar = this.g;
+            ColorStateList h2 = epVar != null ? epVar.h(context, i2) : null;
+            if (h2 != null) {
+                WeakHashMap weakHashMap2 = this.a;
+                if (weakHashMap2 == null) {
+                    weakHashMap2 = new WeakHashMap();
+                    this.a = weakHashMap2;
+                }
+                fsa fsaVar2 = (fsa) weakHashMap2.get(context);
+                if (fsaVar2 == null) {
+                    fsaVar2 = new fsa();
+                    this.a.put(context, fsaVar2);
+                }
+                fsaVar2.a(i2, h2);
+            }
+            colorStateList = h2;
+        }
+        return colorStateList;
+    }
+
+    public final Drawable k(Context context, int i2) {
+        int next;
+        npa npaVar = this.b;
+        if (npaVar == null || npaVar.isEmpty()) {
+            return null;
+        }
+        fsa fsaVar = this.c;
+        if (fsaVar != null) {
+            String str = (String) mmd.a(fsaVar, i2);
+            if ("appcompat_skip_skip".equals(str)) {
+                return null;
+            }
+            if (str != null && this.b.get(str) == null) {
+                return null;
+            }
+        } else {
+            this.c = new fsa();
+        }
+        TypedValue typedValue = this.e;
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            this.e = typedValue;
+        }
+        Resources resources = context.getResources();
+        resources.getValue(i2, typedValue, true);
+        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
+        Drawable e = e(context, j2);
+        if (e != null) {
+            return e;
+        }
+        CharSequence charSequence = typedValue.string;
+        if (charSequence != null && charSequence.toString().endsWith(".xml")) {
+            try {
+                XmlResourceParser xml = resources.getXml(i2);
+                AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
+                do {
+                    next = xml.next();
+                    if (next == 2) {
+                        String name = xml.getName();
+                        this.c.a(i2, name);
+                        lh9 lh9Var = (lh9) this.b.get(name);
+                        if (lh9Var != null) {
+                            e = lh9Var.a(context, xml, asAttributeSet, context.getTheme());
                         }
-                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
-                        if (pageButton != null) {
-                            TL_keyboard.RichButtonStyle richButtonStyle = pageButton.style;
-                            if (richButtonStyle != null) {
-                                if (richButtonStyle.bg_primary) {
-                                    c = 2;
-                                } else if (richButtonStyle.bg_danger) {
-                                    c = 3;
-                                } else if (richButtonStyle.bg_success) {
-                                    c = 0;
-                                }
-                                if (richButtonStyle == null) {
-                                    richButtonStyle = new TL_keyboard.RichButtonStyle();
-                                }
-                                richButtonStyle.flags = 0;
-                                richButtonStyle.bg_primary = c != 1;
-                                richButtonStyle.bg_danger = c != 2;
-                                richButtonStyle.bg_success = c != 3;
-                                richButtonStyle.link = false;
-                                pageButton.style = richButtonStyle;
+                        if (e != null) {
+                            e.setChangingConfigurations(typedValue.changingConfigurations);
+                            b(context, j2, e);
+                        }
+                    }
+                } while (next != 1);
+                throw new XmlPullParserException("No start tag found");
+            } catch (Exception e2) {
+                Log.e("ResourceManagerInternal", "Exception while inflating drawable", e2);
+            }
+        }
+        if (e == null) {
+            this.c.a(i2, "appcompat_skip_skip");
+        }
+        return e;
+    }
+
+    public final synchronized void l(ep epVar) {
+        this.g = epVar;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00dd  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Drawable m(Context context, int i2, boolean z, Drawable drawable) {
+        boolean z2;
+        int i3;
+        PorterDuffColorFilter h2;
+        ColorStateList i4 = i(context, i2);
+        PorterDuff.Mode mode = null;
+        if (i4 != null) {
+            int[] iArr = pr3.a;
+            Drawable mutate = drawable.mutate();
+            mutate.setTintList(i4);
+            if (this.g != null && i2 == R.drawable.abc_switch_thumb_material) {
+                mode = PorterDuff.Mode.MULTIPLY;
+            }
+            if (mode != null) {
+                mutate.setTintMode(mode);
+            }
+            return mutate;
+        }
+        ep epVar = this.g;
+        int i5 = R.attr.colorControlNormal;
+        if (epVar != null) {
+            if (i2 == R.drawable.abc_seekbar_track_material) {
+                LayerDrawable layerDrawable = (LayerDrawable) drawable;
+                Drawable findDrawableByLayerId = layerDrawable.findDrawableByLayerId(android.R.id.background);
+                int c = zub.c(context, R.attr.colorControlNormal);
+                PorterDuff.Mode mode2 = fp.b;
+                ep.m(findDrawableByLayerId, c, mode2);
+                ep.m(layerDrawable.findDrawableByLayerId(android.R.id.secondaryProgress), zub.c(context, R.attr.colorControlNormal), mode2);
+                ep.m(layerDrawable.findDrawableByLayerId(android.R.id.progress), zub.c(context, R.attr.colorControlActivated), mode2);
+                return drawable;
+            }
+            if (i2 == R.drawable.abc_ratingbar_material || i2 == R.drawable.abc_ratingbar_indicator_material || i2 == R.drawable.abc_ratingbar_small_material) {
+                LayerDrawable layerDrawable2 = (LayerDrawable) drawable;
+                Drawable findDrawableByLayerId2 = layerDrawable2.findDrawableByLayerId(android.R.id.background);
+                int b = zub.b(context, R.attr.colorControlNormal);
+                PorterDuff.Mode mode3 = fp.b;
+                ep.m(findDrawableByLayerId2, b, mode3);
+                ep.m(layerDrawable2.findDrawableByLayerId(android.R.id.secondaryProgress), zub.c(context, R.attr.colorControlActivated), mode3);
+                ep.m(layerDrawable2.findDrawableByLayerId(android.R.id.progress), zub.c(context, R.attr.colorControlActivated), mode3);
+                return drawable;
+            }
+        }
+        ep epVar2 = this.g;
+        boolean z3 = false;
+        if (epVar2 != null) {
+            PorterDuff.Mode mode4 = fp.b;
+            if (!ep.b((int[]) epVar2.a, i2)) {
+                if (ep.b((int[]) epVar2.c, i2)) {
+                    i5 = R.attr.colorControlActivated;
+                } else {
+                    boolean b2 = ep.b((int[]) epVar2.d, i2);
+                    i5 = android.R.attr.colorBackground;
+                    if (b2) {
+                        mode4 = PorterDuff.Mode.MULTIPLY;
+                    } else if (i2 == R.drawable.abc_list_divider_mtrl_alpha) {
+                        i5 = android.R.attr.colorForeground;
+                        i3 = 41;
+                        z2 = true;
+                        if (z2) {
+                            int[] iArr2 = pr3.a;
+                            Drawable mutate2 = drawable.mutate();
+                            int c2 = zub.c(context, i5);
+                            synchronized (fp.class) {
+                                h2 = h(c2, mode4);
                             }
-                            c = 1;
-                            if (richButtonStyle == null) {
+                            mutate2.setColorFilter(h2);
+                            if (i3 != -1) {
+                                mutate2.setAlpha(i3);
                             }
-                            richButtonStyle.flags = 0;
-                            richButtonStyle.bg_primary = c != 1;
-                            richButtonStyle.bg_danger = c != 2;
-                            richButtonStyle.bg_success = c != 3;
-                            richButtonStyle.link = false;
-                            pageButton.style = richButtonStyle;
+                            z3 = true;
                         }
-                        xk9Var.g3.O(false);
-                        kj9 kj9Var2 = xk9Var.R3;
-                        if (kj9Var2 != null) {
-                            kj9Var2.h();
+                    } else if (i2 != R.drawable.abc_dialog_material_background) {
+                        z2 = false;
+                        i5 = 0;
+                        i3 = -1;
+                        if (z2) {
                         }
-                        xk9Var.p3.onContentChanged();
                     }
                 }
             }
-        } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                this.c = false;
-                mm9Var.m(false);
-                gl.r(vf7Var);
-                return true;
-            }
-            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
-                this.c = false;
-                mm9Var.m(false);
-                gl.r(vf7Var);
-                return true;
+            z2 = true;
+            i3 = -1;
+            if (z2) {
             }
         }
-        return true;
+        if (z3 || !z) {
+            return drawable;
+        }
+        return null;
     }
 }

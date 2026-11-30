@@ -6,21 +6,21 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class wf1 extends jpa {
-    public final /* synthetic */ yf1 g0;
+public abstract class wf1 extends rqa {
+    public final /* synthetic */ yf1 m0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public wf1(yf1 yf1Var, Context context) {
         super(context, null);
-        this.g0 = yf1Var;
+        this.m0 = yf1Var;
     }
 
     public final void X(Canvas canvas, RectF rectF) {
         boolean z;
         long uptimeMillis = SystemClock.uptimeMillis();
-        yf1 yf1Var = this.g0;
+        yf1 yf1Var = this.m0;
         if (yf1Var.w.c1()) {
             canvas.save();
             canvas.clipRect(rectF);
@@ -50,22 +50,22 @@ public abstract class wf1 extends jpa {
                 z = !rectF2.intersect(rectF);
             }
             if (!z) {
-                if (childAt instanceof ec2) {
+                if (childAt instanceof fc2) {
                     canvas.save();
                     canvas.translate(childAt.getX(), childAt.getY());
-                    ec2 ec2Var = (ec2) childAt;
-                    if (ec2Var.L0()) {
+                    fc2 fc2Var = (fc2) childAt;
+                    if (fc2Var.L0()) {
                         canvas.save();
-                        canvas.translate(0.0f, ec2Var.W);
-                        ec2Var.M0(canvas, true, false);
+                        canvas.translate(0.0f, fc2Var.W);
+                        fc2Var.M0(canvas, true, false);
                         canvas.restore();
                     }
                     canvas.restore();
                     yf1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                    if (ec2Var.l2()) {
+                    if (fc2Var.l2()) {
                         canvas.save();
-                        canvas.translate(ec2Var.getX(), ec2Var.getY());
-                        ec2Var.i1(canvas);
+                        canvas.translate(fc2Var.getX(), fc2Var.getY());
+                        fc2Var.i1(canvas);
                         canvas.restore();
                     }
                 } else {

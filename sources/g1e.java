@@ -1,101 +1,19 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class g1e {
-    public static final g1e c = new g1e();
-    public final vvd a;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
+public final class g1e implements cu7 {
+    public static final g1e a = new g1e();
 
-    public g1e() {
-        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
-        vvd vvdVar = null;
-        for (int i = 0; i <= 0; i++) {
-            try {
-                vvdVar = (vvd) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
-            } catch (Throwable unused) {
-                vvdVar = null;
-            }
-            if (vvdVar != null) {
-                break;
-            }
-        }
-        this.a = vvdVar == null ? new vvd() : vvdVar;
+    static {
+        irb.z(irb.o(ogd.class, new lfd(1)));
     }
 
-    public final i2e a(Class cls) {
-        b0e b0eVar;
-        hud hudVar;
-        w5e w5eVar;
-        xmd xmdVar;
-        lxd lxdVar;
-        i2e n;
-        Class cls2;
-        Charset charset = sqd.a;
-        if (cls == null) {
-            m6d.h("messageType");
-            return null;
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        i2e i2eVar = (i2e) concurrentHashMap.get(cls);
-        if (i2eVar != null) {
-            return i2eVar;
-        }
-        vvd vvdVar = this.a;
-        vvdVar.getClass();
-        Class cls3 = t2e.a;
-        if (!jqd.class.isAssignableFrom(cls) && (cls2 = t2e.a) != null && !cls2.isAssignableFrom(cls)) {
-            kr5.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        s1e zzb = vvdVar.a.zzb(cls);
-        if (!((zzb.b.d & 2) == 2)) {
-            if (jqd.class.isAssignableFrom(cls)) {
-                int i = zzb.b.d & 1;
-                b0eVar = i0e.b;
-                if (i == 1) {
-                    hudVar = hud.b;
-                    w5eVar = t2e.d;
-                    xmdVar = hnd.a;
-                } else {
-                    hudVar = hud.b;
-                    w5eVar = t2e.d;
-                    xmdVar = null;
-                }
-                lxdVar = rxd.b;
-            } else {
-                if ((zzb.b.d & 1) == 1) {
-                    b0eVar = i0e.a;
-                    hudVar = hud.a;
-                    w5eVar = t2e.b;
-                    xmdVar = hnd.b;
-                    if (xmdVar == null) {
-                        wtb.i("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    b0eVar = i0e.a;
-                    hudVar = hud.a;
-                    w5eVar = t2e.c;
-                    xmdVar = null;
-                }
-                lxdVar = rxd.a;
-            }
-            n = zyd.n(zzb, b0eVar, hudVar, w5eVar, xmdVar, lxdVar);
-        } else if (jqd.class.isAssignableFrom(cls)) {
-            n = new kzd(t2e.d, hnd.a, zzb.a);
-        } else {
-            w5e w5eVar2 = t2e.b;
-            xmd xmdVar2 = hnd.b;
-            if (xmdVar2 == null) {
-                wtb.i("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            n = new kzd(w5eVar2, xmdVar2, zzb.a);
-        }
-        i2e i2eVar2 = (i2e) concurrentHashMap.putIfAbsent(cls, n);
-        return i2eVar2 != null ? i2eVar2 : n;
+        throw null;
     }
 }

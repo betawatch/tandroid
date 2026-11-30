@@ -4,20 +4,20 @@ import java.io.File;
 import java.util.Set;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class t20 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ th2 b;
+    public final /* synthetic */ uh2 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ xo6 d;
+    public final /* synthetic */ aq6 d;
     public final /* synthetic */ File e;
 
-    public /* synthetic */ t20(th2 th2Var, long j, xo6 xo6Var, File file, byte b) {
+    public /* synthetic */ t20(uh2 uh2Var, long j, aq6 aq6Var, File file, byte b) {
         this.a = b;
-        this.b = th2Var;
+        this.b = uh2Var;
         this.c = j;
-        this.d = xo6Var;
+        this.d = aq6Var;
         this.e = file;
     }
 
@@ -25,14 +25,14 @@ public final /* synthetic */ class t20 implements Runnable {
     public final void run() {
         byte b = this.a;
         File file = this.e;
-        xo6 xo6Var = this.d;
+        aq6 aq6Var = this.d;
         long j = this.c;
-        th2 th2Var = this.b;
+        uh2 uh2Var = this.b;
         switch (b) {
             case 0:
-                if (((u20) th2Var.c).e.remove(Long.valueOf(j))) {
+                if (((u20) uh2Var.c).e.remove(Long.valueOf(j))) {
                     t60.b(file);
-                    MediaController mediaController = xo6Var.a;
+                    MediaController mediaController = aq6Var.a;
                     if (file.equals(mediaController.k1)) {
                         mediaController.k1 = null;
                         break;
@@ -40,7 +40,7 @@ public final /* synthetic */ class t20 implements Runnable {
                 }
                 break;
             default:
-                u20 u20Var = (u20) th2Var.c;
+                u20 u20Var = (u20) uh2Var.c;
                 if (!u20Var.h) {
                     u20Var.e.add(Long.valueOf(j));
                     Set set = t60.a;
@@ -48,7 +48,7 @@ public final /* synthetic */ class t20 implements Runnable {
                     if (absolutePath != null) {
                         t60.a.add(absolutePath);
                     }
-                    xo6Var.a.k1 = file;
+                    aq6Var.a.k1 = file;
                     break;
                 }
                 break;

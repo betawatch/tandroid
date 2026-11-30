@@ -1,36 +1,98 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class nx3 implements Runnable {
-    public final ArrayList a;
-    public final byte b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class nx3 extends PopupWindow {
+    public static Field f;
+    public static final e8 g = new e8();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final mx3 c;
+    public boolean d;
+    public final int e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nx3(List list, int i, Throwable th) {
-        cze.a(list, "initCallbacks cannot be null");
-        this.a = new ArrayList(list);
-        this.b = i;
+    public nx3(mx3 mx3Var) {
+        super(mx3Var);
+        this.e = hl.M(hl.P1() ? 40.0f : 32.0f);
+        this.c = mx3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        mx3Var.setFocusableInTouchMode(true);
+        mx3Var.setOnKeyListener(new w6(this, (byte) 3));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        if (this.b != 1) {
-            while (i < size) {
-                ((mx3) arrayList.get(i)).getClass();
-                i++;
-            }
-        } else {
-            while (i < size) {
-                ((mx3) arrayList.get(i)).a();
-                i++;
+    public final void a(View view) {
+        if (this.a != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
             }
         }
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
+        }
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

@@ -1,35 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eh3 implements Runnable {
+public final /* synthetic */ class eh3 implements ngc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dk3 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ LaunchActivity d;
+    public final /* synthetic */ gk3 b;
 
-    public /* synthetic */ eh3(dk3 dk3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ eh3(gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = dk3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+        this.b = gk3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ngc
+    public final void a(Object obj) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        dk3 dk3Var = this.b;
+        gk3 gk3Var = this.b;
         switch (b) {
             case 0:
-                dk3Var.c4(tL_attachMenuBot, launchActivity);
+                gk3Var.Q1 = (Long) obj;
+                gk3Var.p5();
                 break;
             default:
-                dk3Var.a4(tL_attachMenuBot, launchActivity);
+                gk3Var.p4((TL_account.TL_birthday) obj);
                 break;
         }
     }

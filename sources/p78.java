@@ -1,63 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class p78 implements p69 {
-    public final /* synthetic */ m88 a;
+public final /* synthetic */ class p78 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ MediaStream c;
 
-    public p78(m88 m88Var) {
-        this.a = m88Var;
+    public /* synthetic */ p78(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
-    @Override // p69
-    public final void a(View view, e79 e79Var, boolean z, boolean z2) {
-        m88 m88Var = this.a;
-        if (z) {
-            ij.X(m88Var.m2, m88Var.l1, 1, new zv1(this, z, e79Var, view));
-        } else {
-            m88Var.d0(new tc7(this, view, e79Var, z, z2));
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                break;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                break;
         }
     }
 
-    @Override // p69
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // p69
-    public final boolean c() {
-        return this.a.G0();
-    }
-
-    @Override // p69
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        m88 m88Var = this.a;
-        Paint paint = m88Var.X1;
-        ep epVar = m88Var.z1;
-        float f4 = -f2;
-        float f5 = -f3;
-        epVar.i(f4, f5, m88Var.getMeasuredWidth() + f4, m88Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) epVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, (Paint) epVar.a);
-            canvas.drawRect(rectF, paint);
-        }
-    }
-
-    @Override // p69
-    public final void k() {
-        ((teb) this.a.A1).b(false);
-    }
-
-    @Override // p69
-    public final boolean n() {
-        return false;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

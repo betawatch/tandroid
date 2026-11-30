@@ -1,53 +1,109 @@
 // default package
 
+import j$.time.LocalDate;
+import j$.time.Period;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zv8 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw8 b;
-    public final /* synthetic */ TL_stars.SavedStarGift c;
+public final class zv8 {
+    public final int a;
+    public boolean b;
+    public bw8 c;
+    public final boolean[] g;
+    public boolean i;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList j = new ArrayList();
 
-    public /* synthetic */ zv8(gw8 gw8Var, TL_stars.SavedStarGift savedStarGift, byte b) {
-        this.a = b;
-        this.b = gw8Var;
-        this.c = savedStarGift;
+    public zv8(int i, int i2) {
+        boolean[] zArr = new boolean[2];
+        this.g = zArr;
+        this.a = i2;
+        if (i2 <= 0) {
+            zArr[0] = true;
+        } else {
+            ArrayList arrayList = new ArrayList();
+            HashSet hashSet = new HashSet();
+            String valueOf = String.valueOf(i2);
+            for (int i3 = 0; i3 < valueOf.length(); i3++) {
+                int charAt = valueOf.charAt(i3) - '0';
+                if (charAt >= 0 && charAt <= 9) {
+                    arrayList.add(Integer.valueOf(charAt));
+                    hashSet.add(Integer.valueOf(charAt));
+                }
+            }
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            String[] strArr = cw8.s;
+            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
+            qu6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new jp7((Object) this, (Object) hashSet, (Object) arrayList, (byte) 5));
+        }
+        String str = cw8.s[Utilities.b.nextInt(3)];
+        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
+        qu6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new c55(this, str, (byte) 23));
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TL_stars.SavedStarGift savedStarGift = this.c;
-        gw8 gw8Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                gw8Var.a.e.b(new zv8(gw8Var, savedStarGift, b2), (String) obj);
-                break;
-            default:
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                pia piaVar = gw8Var.a;
-                mza mzaVar = piaVar.e;
-                int i = tL_starGiftCollection.collection_id;
-                mzaVar.getClass();
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(savedStarGift);
-                mzaVar.a(i, arrayList);
-                piaVar.f(true);
-                llc llcVar = piaVar.n;
-                int i2 = tL_starGiftCollection.collection_id;
-                llcVar.e(i2, piaVar.e.f(i2) + 1);
-                e eVar = piaVar.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).j3(true);
-                }
-                piaVar.o();
-                e31.b0(eVar).R(savedStarGift.gift.getDocument(), gl.T2(sc6.a0(null, null, 2131750346, kxa.u1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                break;
+    public static zv8 c(int i, TLRPC.UserFull userFull, zv8 zv8Var) {
+        TL_account.TL_birthday tL_birthday;
+        if (!oa6.e(2) || !pj0.d(userFull)) {
+            if (zv8Var == null) {
+                return null;
+            }
+            zv8Var.b(false);
+            return null;
+        }
+        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
+        if (zv8Var != null) {
+            if (zv8Var.a == years) {
+                return zv8Var;
+            }
+            zv8Var.b(false);
+        }
+        return new zv8(i, years);
+    }
+
+    public final void a() {
+        if (this.b || this.f.size() < this.e.size()) {
+            return;
+        }
+        boolean[] zArr = this.g;
+        int i = 0;
+        if (zArr[0] && zArr[1]) {
+            this.b = true;
+            ArrayList arrayList = this.h;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((Runnable) obj).run();
+            }
+            arrayList.clear();
+        }
+    }
+
+    public final void b(boolean z) {
+        if (!z && !this.j.isEmpty()) {
+            this.i = true;
+            return;
+        }
+        this.h.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                return;
+            } else {
+                ((bw8) arrayList.get(i)).K();
+                i++;
+            }
         }
     }
 }

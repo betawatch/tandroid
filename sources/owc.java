@@ -1,34 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class owc implements gfc {
+public final /* synthetic */ class owc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zwc b;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ ggc c;
 
-    public /* synthetic */ owc(zwc zwcVar, byte b) {
+    public /* synthetic */ owc(AtomicBoolean atomicBoolean, ggc ggcVar, byte b) {
         this.a = b;
-        this.b = zwcVar;
+        this.b = atomicBoolean;
+        this.c = ggcVar;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zwc zwcVar = this.b;
+        ggc ggcVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                zwcVar.p0((String) obj);
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, ggcVar);
                 break;
             case 1:
-                zwcVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-            case 2:
-                zwcVar.r0 = (TL_wallet.walletTransaction) obj;
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, ggcVar);
                 break;
             default:
-                zwcVar.r0 = (TL_wallet.walletTransaction) obj;
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, ggcVar);
                 break;
         }
     }

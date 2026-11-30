@@ -15,9 +15,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rg1 implements z89 {
+public final /* synthetic */ class rg1 implements fa9 {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ Context c;
@@ -25,12 +25,12 @@ public final /* synthetic */ class rg1 implements z89 {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ rg1(vg1 vg1Var, Context context, long j, kqb kqbVar, k4b k4bVar) {
+    public /* synthetic */ rg1(vg1 vg1Var, Context context, long j, trb trbVar, q5b q5bVar) {
         this.d = vg1Var;
         this.c = context;
         this.b = j;
-        this.e = kqbVar;
-        this.f = k4bVar;
+        this.e = trbVar;
+        this.f = q5bVar;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:92:0x01cf, code lost:
@@ -38,11 +38,11 @@ public final /* synthetic */ class rg1 implements z89 {
         if (r14.user_id < 0) goto L76;
      */
     /* JADX WARN: Removed duplicated region for block: B:51:0x0105  */
-    @Override // z89
+    @Override // fa9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void e(int i, View view) {
+    public final void d(int i, View view) {
         long j;
         String str;
         TLRPC.TL_chatInviteExported tL_chatInviteExported;
@@ -52,11 +52,11 @@ public final /* synthetic */ class rg1 implements z89 {
                 vg1 vg1Var = (vg1) this.d;
                 Context context = this.c;
                 long j2 = this.b;
-                kqb kqbVar = (kqb) this.e;
-                k4b k4bVar = (k4b) this.f;
-                if (view instanceof wy4) {
-                    wy4 wy4Var = (wy4) view;
-                    TL_stories.Boost boost = wy4Var.getBoost();
+                trb trbVar = (trb) this.e;
+                q5b q5bVar = (q5b) this.f;
+                if (view instanceof rz4) {
+                    rz4 rz4Var = (rz4) view;
+                    TL_stories.Boost boost = rz4Var.getBoost();
                     boolean z = boost.giveaway;
                     if (!z || boost.stars <= 0) {
                         boolean z2 = boost.gift;
@@ -68,20 +68,20 @@ public final /* synthetic */ class rg1 implements z89 {
                         }
                         if (!boost.unclaimed) {
                             if (z && boost.user_id == j) {
-                                d21 d21Var = new d21(k4bVar.getParentActivity(), k4bVar.getResourceProvider());
+                                d21 d21Var = new d21(q5bVar.getParentActivity(), q5bVar.getResourceProvider());
                                 d21Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
-                                d21Var.b.setText(sc6.M0(2131753288, null));
+                                d21Var.b.setText(xd6.M0(2131753288, null));
                                 d21Var.b.setSingleLine(false);
                                 d21Var.b.setMaxLines(2);
-                                w21.g(k4bVar, d21Var, 2750).j();
+                                w21.g(q5bVar, d21Var, 2750).j();
                             } else if (!z2 && !z) {
-                                k4bVar.presentFragment(ProfileActivity.P2(wy4Var.getDialogId()));
+                                q5bVar.presentFragment(ProfileActivity.P2(rz4Var.getDialogId()));
                             }
                         }
                         TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = new TLRPC.TL_payments_checkedGiftCode();
                         tL_payments_checkedGiftCode.giveaway_msg_id = boost.giveaway_msg_id;
                         tL_payments_checkedGiftCode.to_id = boost.user_id;
-                        tL_payments_checkedGiftCode.from_id = ce7.s1(pdc.t0).y1(-vg1Var.J.id);
+                        tL_payments_checkedGiftCode.from_id = ef7.s1(wec.t0).y1(-vg1Var.J.id);
                         int i2 = boost.date;
                         tL_payments_checkedGiftCode.date = i2;
                         tL_payments_checkedGiftCode.via_giveaway = boost.giveaway;
@@ -94,16 +94,16 @@ public final /* synthetic */ class rg1 implements z89 {
                         } else {
                             tL_payments_checkedGiftCode.boost = boost;
                         }
-                        new qw4(k4bVar, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
+                        new lx4(q5bVar, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
                     } else {
-                        b2b.h1(context, vg1Var.b, j2, boost, kqbVar);
+                        h3b.h1(context, vg1Var.b, j2, boost, trbVar);
                     }
                 }
-                if (view instanceof hnb) {
-                    dn0.E0(k4bVar, kqbVar, j2, null);
+                if (view instanceof pob) {
+                    dn0.E0(q5bVar, trbVar, j2, null);
                 }
-                if (view instanceof zy4) {
-                    dn0.E0(k4bVar, kqbVar, j2, ((zy4) view).getPrepaidGiveaway());
+                if (view instanceof uz4) {
+                    dn0.E0(q5bVar, trbVar, j2, ((uz4) view).getPrepaidGiveaway());
                 }
                 if (((ug1) vg1Var.y.get(i)).a == 9) {
                     vg1Var.c(Boolean.valueOf(vg1Var.E == 1));
@@ -111,49 +111,49 @@ public final /* synthetic */ class rg1 implements z89 {
                 }
                 break;
             default:
-                lu5 lu5Var = (lu5) this.d;
+                ov5 ov5Var = (ov5) this.d;
                 long j3 = this.b;
                 e eVar = (e) this.e;
-                ej6 ej6Var = (ej6) this.f;
+                ik6 ik6Var = (ik6) this.f;
                 Context context2 = this.c;
-                r99 adapter = lu5Var.n1.getAdapter();
-                hu5 hu5Var = lu5Var.Q1;
-                if (adapter == hu5Var) {
-                    int size = hu5Var.c.size();
-                    int size2 = lu5Var.Q1.e.e.size();
-                    int size3 = lu5Var.Q1.e.d.size();
+                xa9 adapter = ov5Var.n1.getAdapter();
+                kv5 kv5Var = ov5Var.Q1;
+                if (adapter == kv5Var) {
+                    int size = kv5Var.c.size();
+                    int size2 = ov5Var.Q1.e.e.size();
+                    int size3 = ov5Var.Q1.e.d.size();
                     int i4 = i - 1;
                     if (i4 >= 0 && i4 < size) {
-                        tLObject = (TLObject) lu5Var.Q1.c.get(i4);
+                        tLObject = (TLObject) ov5Var.Q1.c.get(i4);
                     } else if (i4 >= size && i4 < size3 + size) {
-                        tLObject = (TLObject) lu5Var.Q1.e.d.get(i4 - size);
+                        tLObject = (TLObject) ov5Var.Q1.e.d.get(i4 - size);
                     } else if (i4 > size + size3 && i4 <= size2 + size + size3) {
-                        tLObject = (TLObject) lu5Var.Q1.e.e.get(((i4 - size) - size3) - 1);
+                        tLObject = (TLObject) ov5Var.Q1.e.e.get(((i4 - size) - size3) - 1);
                     }
-                    if (lu5Var.g2 != null) {
-                        gl.u1(lu5Var.v1.L);
+                    if (ov5Var.g2 != null) {
+                        hl.u1(ov5Var.v1.L);
                     }
-                } else if (i == lu5Var.R1) {
-                    TLRPC.Chat M0 = ce7.s1(lu5Var.a).M0(Long.valueOf(j3));
-                    TLRPC.ChatFull N0 = ce7.s1(lu5Var.a).N0(j3);
+                } else if (i == ov5Var.R1) {
+                    TLRPC.Chat M0 = ef7.s1(ov5Var.a).M0(Long.valueOf(j3));
+                    TLRPC.ChatFull N0 = ef7.s1(ov5Var.a).N0(j3);
                     if (M0 != null) {
-                        String K = fd2.K(M0, false);
+                        String K = gd2.K(M0, false);
                         if (!TextUtils.isEmpty(K)) {
-                            str = uv6.o(ce7.s1(lu5Var.a).N2, "/", K, new StringBuilder("https://"));
+                            str = uv6.p(ef7.s1(ov5Var.a).N2, "/", K, new StringBuilder("https://"));
                             if (str == null) {
                                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
-                                lu5Var.dismiss();
+                                ov5Var.dismiss();
                                 e31.j(eVar).j();
                             }
                         }
                     }
                     if (N0 == null || (tL_chatInviteExported = N0.exported_invite) == null) {
-                        if (!lu5Var.s2) {
-                            lu5Var.s2 = true;
+                        if (!ov5Var.s2) {
+                            ov5Var.s2 = true;
                             TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
                             tL_messages_exportChatInvite.legacy_revoke_permanent = true;
-                            tL_messages_exportChatInvite.peer = ce7.s1(lu5Var.a).j1(-lu5Var.p2);
-                            ConnectionsManager.getInstance(lu5Var.a).sendRequest(tL_messages_exportChatInvite, new t25(lu5Var, (byte) 5));
+                            tL_messages_exportChatInvite.peer = ef7.s1(ov5Var.a).j1(-ov5Var.p2);
+                            ConnectionsManager.getInstance(ov5Var.a).sendRequest(tL_messages_exportChatInvite, new o35(ov5Var, (byte) 5));
                         }
                         str = null;
                     } else {
@@ -161,26 +161,26 @@ public final /* synthetic */ class rg1 implements z89 {
                     }
                     if (str == null) {
                     }
-                } else if (i >= lu5Var.S1 && i < lu5Var.T1) {
-                    tLObject = ((fu5) lu5Var.p1).E(i);
+                } else if (i >= ov5Var.S1 && i < ov5Var.T1) {
+                    tLObject = ((iv5) ov5Var.p1).E(i);
                 }
                 if (tLObject != null) {
                     long j4 = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.Chat ? -((TLRPC.Chat) tLObject).id : 0L;
-                    if (ej6Var == null || ej6Var.h(j4) < 0) {
+                    if (ik6Var == null || ik6Var.h(j4) < 0) {
                         if (j4 != 0) {
-                            if (lu5Var.Z1.h(j4) >= 0) {
-                                xd5 xd5Var = (xd5) lu5Var.Z1.f(j4);
-                                lu5Var.Z1.l(j4);
-                                lu5Var.O1.b(xd5Var);
+                            if (ov5Var.Z1.h(j4) >= 0) {
+                                bf5 bf5Var = (bf5) ov5Var.Z1.f(j4);
+                                ov5Var.Z1.l(j4);
+                                ov5Var.O1.b(bf5Var);
                             } else {
-                                xd5 xd5Var2 = new xd5(context2, tLObject);
-                                xd5Var2.setOnClickListener(lu5Var.l2);
-                                lu5Var.Z1.k(j4, xd5Var2);
-                                lu5Var.O1.a(xd5Var2, true);
+                                bf5 bf5Var2 = new bf5(context2, tLObject);
+                                bf5Var2.setOnClickListener(ov5Var.l2);
+                                ov5Var.Z1.k(j4, bf5Var2);
+                                ov5Var.O1.a(bf5Var2, true);
                             }
                         }
-                        lu5Var.O0(true);
-                        gl.W3(lu5Var.n1);
+                        ov5Var.O0(true);
+                        hl.W3(ov5Var.n1);
                         break;
                     }
                 }
@@ -188,11 +188,11 @@ public final /* synthetic */ class rg1 implements z89 {
         }
     }
 
-    public /* synthetic */ rg1(lu5 lu5Var, long j, e eVar, ej6 ej6Var, Context context) {
-        this.d = lu5Var;
+    public /* synthetic */ rg1(ov5 ov5Var, long j, e eVar, ik6 ik6Var, Context context) {
+        this.d = ov5Var;
         this.b = j;
         this.e = eVar;
-        this.f = ej6Var;
+        this.f = ik6Var;
         this.c = context;
     }
 }

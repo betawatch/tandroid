@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class pr implements ah7 {
+public final class pr implements di7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class pr implements ah7 {
         this.b = str;
     }
 
-    @Override // ah7
-    public final ip4 a() {
+    @Override // di7
+    public final np4 a() {
         return null;
     }
 
-    @Override // ah7
+    @Override // di7
     public final byte[] c() {
         return null;
     }
@@ -28,7 +28,7 @@ public final class pr implements ah7 {
         return b00.k(sb, this.b, ")");
     }
 
-    @Override // ah7
-    public final void b(pu6 pu6Var) {
+    @Override // di7
+    public final void b(rv6 rv6Var) {
     }
 }

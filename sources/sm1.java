@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -29,8 +29,8 @@ public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateLi
             case 0:
                 cv1 cv1Var = (cv1) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Y8 = floatValue;
-                cv1Var.c9 = floatValue / f;
+                cv1Var.Z8 = floatValue;
+                cv1Var.d9 = floatValue / f;
                 View view = cv1Var.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -46,7 +46,7 @@ public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateLi
                     wx1Var.setAlpha(1.0f - floatValue2);
                 }
                 tw1 tw1Var = chatActivityEnterView.N4;
-                float S1 = gl.S1(1.0f, 0.6f, floatValue2);
+                float S1 = hl.S1(1.0f, 0.6f, floatValue2);
                 tw1Var.getClass();
                 ChatActivityEnterView chatActivityEnterView2 = tw1Var.b;
                 chatActivityEnterView2.h = S1;
@@ -61,7 +61,7 @@ public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateLi
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((t7) obj).c;
                 tw1 tw1Var3 = chatActivityEnterView4.N4;
-                float S12 = gl.S1(0.6f, 1.0f, floatValue3);
+                float S12 = hl.S1(0.6f, 1.0f, floatValue3);
                 tw1Var3.getClass();
                 ChatActivityEnterView chatActivityEnterView5 = tw1Var3.b;
                 chatActivityEnterView5.h = S12;
@@ -73,7 +73,7 @@ public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateLi
                 chatActivityEnterView6.x2();
                 break;
             case 3:
-                ((g72) obj).F.setTranslationY(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((h72) obj).F.setTranslationY(hl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 4:
                 ArrayList arrayList = (ArrayList) obj;
@@ -86,31 +86,31 @@ public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             case 5:
-                um4 um4Var = (um4) obj;
-                WindowManager.LayoutParams layoutParams = um4Var.f;
+                zm4 zm4Var = (zm4) obj;
+                WindowManager.LayoutParams layoutParams = zm4Var.f;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                um4Var.E = floatValue5;
+                zm4Var.E = floatValue5;
                 layoutParams.x = (int) floatValue5;
-                um4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                um4Var.v();
+                zm4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                zm4Var.v();
                 break;
             case 6:
-                ((yj8) obj).S.setTranslationY(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((hl8) obj).S.setTranslationY(hl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 7:
-                nz8 nz8Var = (nz8) obj;
+                w09 w09Var = (w09) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float S13 = gl.S1(0.0f, f, floatValue6);
-                nz8Var.a.setTranslationX(S13);
-                nz8Var.b.setTranslationX(S13);
-                ImageView imageView = nz8Var.c;
+                float S13 = hl.S1(0.0f, f, floatValue6);
+                w09Var.a.setTranslationX(S13);
+                w09Var.b.setTranslationX(S13);
+                ImageView imageView = w09Var.c;
                 imageView.setTranslationX(S13);
-                xg2 xg2Var = nz8Var.f;
-                xg2Var.setTranslationX((sc6.a0 ? gl.M(32.0f) : -gl.M(32.0f)) + S13);
+                yg2 yg2Var = w09Var.f;
+                yg2Var.setTranslationX((xd6.a0 ? hl.M(32.0f) : -hl.M(32.0f)) + S13);
                 float f2 = (floatValue6 * 0.5f) + 0.5f;
-                xg2Var.setScaleX(f2);
-                xg2Var.setScaleY(f2);
-                xg2Var.setAlpha(floatValue6);
+                yg2Var.setScaleX(f2);
+                yg2Var.setScaleY(f2);
+                yg2Var.setAlpha(floatValue6);
                 float f3 = 1.0f - floatValue6;
                 float f4 = (f3 * 0.5f) + 0.5f;
                 imageView.setScaleX(f4);
@@ -118,17 +118,17 @@ public final /* synthetic */ class sm1 implements ValueAnimator.AnimatorUpdateLi
                 imageView.setAlpha(f3);
                 break;
             case 8:
-                trc trcVar = (trc) obj;
-                trcVar.getClass();
-                trcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                trcVar.a.invalidate();
+                dtc dtcVar = (dtc) obj;
+                dtcVar.getClass();
+                dtcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                dtcVar.a.invalidate();
                 break;
             default:
-                ewc ewcVar = (ewc) obj;
+                pxc pxcVar = (pxc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ewcVar.c = ewcVar.c();
-                ewcVar.d = f * floatValue7;
-                ewcVar.s = floatValue7 > 0.0f;
+                pxcVar.c = pxcVar.c();
+                pxcVar.d = f * floatValue7;
+                pxcVar.s = floatValue7 > 0.0f;
                 break;
         }
     }

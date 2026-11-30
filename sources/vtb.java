@@ -1,76 +1,45 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class vtb extends jw5 {
-    public static final /* synthetic */ long h = ex.a.objectFieldOffset(vtb.class.getDeclaredField("_state$volatile"));
-    private volatile /* synthetic */ int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public op3 f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class vtb extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ nub e;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    /* JADX WARN: Multi-variable type inference failed */
+    public vtb(nub nubVar, boolean z, int i, int i2, boolean z2) {
+        this.e = nubVar;
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = z2;
     }
 
-    @Override // jw5
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // jw5
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
-                    return;
-                }
-                n(intVolatile);
-                throw null;
-            }
-            vtb vtbVar = this;
-            if (unsafe.compareAndSwapInt(vtbVar, h, intVolatile, 2)) {
-                vtbVar.e.interrupt();
-                unsafe.putIntVolatile(vtbVar, j, 3);
-                return;
-            }
-            this = vtbVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        nub nubVar = this.e;
+        nubVar.t1 = null;
+        FrameLayout[] frameLayoutArr = nubVar.N0;
+        int i = this.c;
+        boolean z = this.b;
+        if (!this.a) {
+            frameLayoutArr[i].setVisibility(4);
+        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
+            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
+            frameLayoutArr[z ? 1 : 0].setVisibility(4);
         }
-    }
-
-    public final void m() {
-        vtb vtbVar;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == 0) {
-                vtbVar = this;
-                if (unsafe.compareAndSwapInt(vtbVar, j, intVolatile, 1)) {
-                    op3 op3Var = vtbVar.f;
-                    if (op3Var != null) {
-                        op3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                vtbVar = this;
-            }
-            this = vtbVar;
+        byte b = nubVar.b;
+        if (b == 1 || b == 2) {
+            nubVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
+        } else if (i == 1) {
+            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
         }
     }
 }

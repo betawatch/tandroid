@@ -1,22 +1,55 @@
 // default package
 
+import android.graphics.Rect;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface hka {
-    void H();
+public final class hka extends db9 {
+    public final /* synthetic */ aka a;
+    public final /* synthetic */ yma b;
 
-    void U();
+    public hka(yma ymaVar, aka akaVar) {
+        this.b = ymaVar;
+        this.a = akaVar;
+    }
 
-    boolean W();
-
-    l99 d();
-
-    TLRPC.Chat e();
-
-    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
-
-    boolean u();
+    @Override // db9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
+        aka akaVar = this.a;
+        if (akaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            bka bkaVar = akaVar.x;
+            bkaVar.z1();
+            if (S <= bkaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = hl.M(2.0f);
+            }
+            rect.right = akaVar.x.C1(S) ? 0 : hl.M(2.0f);
+            return;
+        }
+        if (!(view instanceof cna)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
+        }
+        cna cnaVar = (cna) view;
+        akaVar.h.getClass();
+        int S2 = RecyclerView.S(cnaVar);
+        int i = akaVar.x.J;
+        cnaVar.b0 = S2 < i;
+        int i2 = S2 % i;
+        cnaVar.W = i2 == 0;
+        cnaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
+    }
 }

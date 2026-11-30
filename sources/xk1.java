@@ -11,14 +11,14 @@ import android.text.style.LineHeightSpan;
 import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class xk1 {
-    public static void a(hhb hhbVar, View view) {
+    public static void a(oib oibVar, View view) {
         if (Build.VERSION.SDK_INT >= 29) {
-            hhbVar.a(view.getUniqueDrawingId());
+            oibVar.a(view.getUniqueDrawingId());
         } else {
-            hhbVar.b = true;
+            oibVar.b = true;
         }
     }
 
@@ -80,8 +80,5 @@ public abstract /* synthetic */ class xk1 {
 
     public static /* synthetic */ RenderNode q() {
         return new RenderNode("glass-fade-content");
-    }
-
-    public static /* synthetic */ void r() {
     }
 }

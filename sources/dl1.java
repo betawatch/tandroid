@@ -7,7 +7,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class dl1 {
     public float a;
@@ -17,7 +17,7 @@ public final class dl1 {
     public TextPaint e;
     public final ArrayList f = new ArrayList();
     public final AtomicReference g = new AtomicReference();
-    public cm h;
+    public dm h;
     public final /* synthetic */ fl1 i;
 
     public dl1(fl1 fl1Var) {
@@ -30,13 +30,13 @@ public final class dl1 {
         StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
         this.d = staticLayout;
         fl1 fl1Var = this.i;
-        y57 y57Var = fl1Var.Q0;
+        a77 a77Var = fl1Var.Q0;
         ArrayList arrayList = this.f;
-        if (y57Var == null || !y57Var.N0) {
-            zra.b(fl1Var, staticLayout, -1, i, null, arrayList);
+        if (a77Var == null || !a77Var.N0) {
+            hta.b(fl1Var, staticLayout, -1, i, null, arrayList);
         } else {
             arrayList.clear();
         }
-        this.h = gm.update(0, (View) fl1Var, false, this.h, this.d);
+        this.h = hm.update(0, (View) fl1Var, false, this.h, this.d);
     }
 }

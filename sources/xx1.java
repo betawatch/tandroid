@@ -5,7 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class xx1 implements View.OnKeyListener {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -41,14 +41,14 @@ public final class xx1 implements View.OnKeyListener {
             chatActivityEnterView.D0 = keyEvent.isCtrlPressed();
         }
         if (i == 4 && !chatActivityEnterView.o3 && chatActivityEnterView.U0() && keyEvent.getAction() == 1) {
-            if (ax2.g0 != null && ax2.e().E) {
-                ax2.e().c();
+            if (cx2.g0 != null && cx2.e().E) {
+                cx2.e().c();
                 return true;
             }
             if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
                 if (keyEvent.getAction() == 1) {
                     if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
-                        ce7.s1(chatActivityEnterView.R).Y3.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.e1()).commit();
+                        ef7.s1(chatActivityEnterView.R).Y3.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.e1()).commit();
                     }
                     if (chatActivityEnterView.G2 != 0) {
                         chatActivityEnterView.Z1(0, true);

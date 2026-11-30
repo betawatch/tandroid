@@ -1,77 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ajc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final /* synthetic */ djc c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ajc extends c4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public static final rg6 d = new rg6("VideoInfo", null);
+    public static final Parcelable.Creator<ajc> CREATOR = new xyd((byte) 9);
 
-    public ajc(djc djcVar) {
-        this.c = djcVar;
+    public ajc(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        djc djcVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = djcVar.E.getFrameAtTime(djcVar.I * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(djcVar.J, djcVar.K, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(djcVar.J / frameAtTime.getWidth(), djcVar.K / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                    int i = djcVar.J;
-                    int i2 = djcVar.K;
-                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                yc4.g(e, true);
-                return bitmap;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return null;
+        if (!(obj instanceof ajc)) {
+            return false;
+        }
+        ajc ajcVar = (ajc) obj;
+        return this.b == ajcVar.b && this.a == ajcVar.a && this.c == ajcVar.c;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        djc djcVar = this.c;
-        ArrayList arrayList = djcVar.G;
-        bjc bjcVar = new bjc();
-        bjcVar.a = bitmap;
-        arrayList.add(bjcVar);
-        djcVar.invalidate();
-        int i = this.a;
-        if (i < djcVar.L) {
-            djcVar.d(i + 1);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u2f.s(parcel, r);
     }
 }

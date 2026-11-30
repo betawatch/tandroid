@@ -1,63 +1,26 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class aqa implements ah7 {
-    public final ArrayList a;
+public final class aqa extends lx2 {
+    public Object a;
+    public jm7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ dqa d;
+    public int e;
 
-    public aqa(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((zpa) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((zpa) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((zpa) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        yye.f(!z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aqa(dqa dqaVar, kx2 kx2Var) {
+        super(kx2Var);
+        this.d = dqaVar;
     }
 
-    @Override // ah7
-    public final ip4 a() {
-        return null;
-    }
-
-    @Override // ah7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || aqa.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((aqa) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // ah7
-    public final void b(pu6 pu6Var) {
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

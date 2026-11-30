@@ -1,13 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class t6e implements us7 {
-    public static final t6e a = new t6e();
-    public static final ob4 b = new ob4("identifiedLanguage", b00.n(mqb.o(yfd.class, new red(1))));
+import java.util.Collections;
+import java.util.Map;
 
-    @Override // u34
-    public final void a(Object obj, Object obj2) {
-        ((vs7) obj2).a(b, ((vue) obj).a);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class t6e {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        Map map = Collections.EMPTY_MAP;
     }
 }

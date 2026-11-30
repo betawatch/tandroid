@@ -1,156 +1,17 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class unf extends bed {
-    public final AtomicReference c;
-    public final jb9 d;
+public abstract class unf {
+    public static final tnf a = new tnf();
+    public static final tnf b;
 
-    public unf(lof lofVar) {
-        super((byte) 1);
-        this.c = new AtomicReference(lofVar);
-        this.d = new jb9(lofVar.i, (byte) 3);
-    }
-
-    @Override // bed
-    public final void T(wr wrVar, String str, String str2, boolean z) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
+    static {
+        tnf tnfVar = null;
+        try {
+            tnfVar = (tnf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        lofVar.F = wrVar;
-        lofVar.T = wrVar.a;
-        lofVar.U = str2;
-        lofVar.L = str;
-        synchronized (lof.Y) {
-        }
-    }
-
-    @Override // bed
-    public final void V(int i) {
-        if (((lof) this.c.get()) == null) {
-            return;
-        }
-        synchronized (lof.Y) {
-        }
-    }
-
-    @Override // bed
-    public final void W(int i) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar != null) {
-            lofVar.T = null;
-            lofVar.U = null;
-            lofVar.D(i);
-            if (lofVar.H != null) {
-                this.d.post(new gf0(lofVar, i, (byte) 6));
-            }
-        }
-    }
-
-    @Override // bed
-    public final void X(int i) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lofVar.D(i);
-    }
-
-    @Override // bed
-    public final void Y(qcd qcdVar) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lof.X.b("onApplicationStatusChanged", new Object[0]);
-        this.d.post(new ftd(lofVar, qcdVar, (byte) 22));
-    }
-
-    @Override // bed
-    public final void Z(int i) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lofVar.D(i);
-    }
-
-    @Override // bed
-    public final void a0(String str, byte[] bArr) {
-        if (((lof) this.c.get()) == null) {
-            return;
-        }
-        lof.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    @Override // bed
-    public final void c0(cdd cddVar) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lof.X.b("onDeviceStatusChanged", new Object[0]);
-        this.d.post(new ftd(lofVar, cddVar, (byte) 21));
-    }
-
-    @Override // bed
-    public final void d0(int i) {
-        lof lofVar = null;
-        lof lofVar2 = (lof) this.c.getAndSet(null);
-        if (lofVar2 != null) {
-            lofVar2.R = -1;
-            lofVar2.S = -1;
-            lofVar2.F = null;
-            lofVar2.L = null;
-            lofVar2.P = 0.0d;
-            lofVar2.E();
-            lofVar2.M = false;
-            lofVar2.Q = null;
-            lofVar = lofVar2;
-        }
-        if (lofVar != null) {
-            lof.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
-            if (i != 0) {
-                int i2 = lofVar.C.get();
-                fjd fjdVar = lofVar.k;
-                fjdVar.sendMessage(fjdVar.obtainMessage(6, i2, 2));
-            }
-        }
-    }
-
-    @Override // bed
-    public final void e0(long j) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lofVar.C(0, j);
-    }
-
-    @Override // bed
-    public final void f0(int i, long j) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lofVar.C(i, j);
-    }
-
-    @Override // bed
-    public final void g0() {
-        lof.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
-    }
-
-    @Override // bed
-    public final void i0(String str, String str2) {
-        lof lofVar = (lof) this.c.get();
-        if (lofVar == null) {
-            return;
-        }
-        lof.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new xy1(lofVar, str, str2, false, (byte) 11));
+        b = tnfVar;
     }
 }

@@ -8,18 +8,18 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class WearAuthListenerService extends Service implements qg1 {
     public static final /* synthetic */ int r = 0;
     public ComponentName a;
-    public iaf b;
-    public ucd c;
+    public acf b;
+    public med c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final pjd n = new pjd(new hgd());
+    public final hld n = new hld(new zhd());
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0048, code lost:
@@ -95,11 +95,11 @@ public class WearAuthListenerService extends Service implements qg1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new iaf(this, looper);
+        this.b = new acf(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new ucd(this);
+        this.c = new med(this);
     }
 
     @Override // android.app.Service
@@ -109,29 +109,29 @@ public class WearAuthListenerService extends Service implements qg1 {
         }
         synchronized (this.f) {
             this.h = true;
-            iaf iafVar = this.b;
-            if (iafVar == null) {
+            acf acfVar = this.b;
+            if (acfVar == null) {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
-            iafVar.getLooper().quit();
-            iafVar.a("quit");
+            acfVar.getLooper().quit();
+            acfVar.a("quit");
         }
         super.onDestroy();
     }
 
     @Override // qg1
-    public final void a(cmd cmdVar) {
+    public final void a(und undVar) {
     }
 
     @Override // qg1
-    public final void b(cmd cmdVar) {
+    public final void b(und undVar) {
     }
 
     @Override // qg1
-    public final void c(cmd cmdVar) {
+    public final void c(und undVar) {
     }
 
     @Override // qg1
-    public final void d(cmd cmdVar) {
+    public final void d(und undVar) {
     }
 }

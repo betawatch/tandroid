@@ -5,21 +5,21 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class c00 {
-    public final cib a;
+    public final jjb a;
     public final Handler b;
-    public l74 c;
+    public n74 c;
     public nz d;
     public byte f;
     public f00 h;
     public float g = 1.0f;
     public byte e = 0;
 
-    public c00(Context context, Looper looper, l74 l74Var) {
-        this.a = n2f.a(new a00(context, (byte) 0));
-        this.c = l74Var;
+    public c00(Context context, Looper looper, n74 n74Var) {
+        this.a = g4f.a(new a00(context, (byte) 0));
+        this.c = n74Var;
         this.b = new Handler(looper);
     }
 
@@ -38,9 +38,9 @@ public final class c00 {
             float f = i == 4 ? 0.2f : 1.0f;
             if (this.g != f) {
                 this.g = f;
-                l74 l74Var = this.c;
-                if (l74Var != null) {
-                    l74Var.h.h(34);
+                n74 n74Var = this.c;
+                if (n74Var != null) {
+                    n74Var.h.h(34);
                 }
             }
         }

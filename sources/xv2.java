@@ -1,380 +1,54 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Bundle;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
+import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class xv2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public ej6 g;
-    public boolean h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class xv2 extends LinearLayout {
+    public final de0 a;
 
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final int getCount() {
-        if (this.h) {
-            return 1;
+    public xv2(Context context) {
+        super(context);
+        setOrientation(1);
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setImageDrawable(new hd6(de0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", hl.M(110.0f), hl.M(110.0f)));
+        if (!hl.P1()) {
+            addView(de0Var, rwe.r(lq7.u1, lq7.u1, 49));
         }
-        return ((int) Math.ceil(this.a.size() / 2.0f)) + 1;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        vsb.X(textView, xrb.G6, null);
+        textView.setGravity(1);
+        textView.setText(xd6.M0(2131747942, null));
+        textView.setTypeface(hl.o());
+        addView(textView, rwe.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        vsb.X(textView2, xrb.c7, null);
+        textView2.setGravity(1);
+        textView2.setText(xd6.M0(2131747941, null));
+        textView2.setMaxWidth(hl.M(260.0f));
+        textView2.setLineSpacing(hl.M(2.0f), 1.0f);
+        addView(textView2, rwe.t(-2, -2, 49, 0, 0, 0, 19));
+        d51 d51Var = new d51(null, context, true);
+        d51Var.setUseWrapContent(true);
+        d51Var.f();
+        d51Var.setPadding(hl.M(28.0f), 0, hl.M(28.0f), 0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new gn2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) xd6.M0(2131748029, null));
+        d51Var.i(spannableStringBuilder, false, true);
+        addView(d51Var, rwe.r(-2, 44, 49));
     }
 
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0243  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0296  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x02b9  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x02bd  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x02a0  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0281  */
-    /* JADX WARN: Type inference failed for: r0v10 */
-    /* JADX WARN: Type inference failed for: r0v11 */
-    /* JADX WARN: Type inference failed for: r0v12, types: [org.telegram.tgnet.TLRPC$User] */
-    /* JADX WARN: Type inference failed for: r0v41, types: [rb0] */
-    /* JADX WARN: Type inference failed for: r0v56 */
-    /* JADX WARN: Type inference failed for: r0v57 */
-    /* JADX WARN: Type inference failed for: r12v40 */
-    /* JADX WARN: Type inference failed for: r12v41 */
-    /* JADX WARN: Type inference failed for: r12v5 */
-    /* JADX WARN: Type inference failed for: r12v7 */
-    /* JADX WARN: Type inference failed for: r12v8, types: [org.telegram.tgnet.TLRPC$Chat] */
-    /* JADX WARN: Type inference failed for: r13v12, types: [android.graphics.Bitmap] */
-    /* JADX WARN: Type inference failed for: r13v19 */
-    /* JADX WARN: Type inference failed for: r13v26 */
-    /* JADX WARN: Type inference failed for: r14v22 */
-    /* JADX WARN: Type inference failed for: r14v23 */
-    /* JADX WARN: Type inference failed for: r14v24 */
-    /* JADX WARN: Type inference failed for: r14v5 */
-    /* JADX WARN: Type inference failed for: r14v6, types: [org.telegram.tgnet.TLObject] */
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final RemoteViews getViewAt(int i) {
-        String str;
-        String str2;
-        ?? r12;
-        ?? r0;
-        TLRPC.FileLocation fileLocation;
-        ?? r14;
-        String str3;
-        int i2;
-        TLRPC.Dialog dialog;
-        int i3;
-        int i4;
-        int i5;
-        String format;
-        ?? r13;
-        Canvas canvas;
-        rb0 rb0Var;
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        TLRPC.FileLocation fileLocation2;
-        ArrayList arrayList = this.a;
-        Context context = this.b;
-        k5 k5Var = this.d;
-        String str4 = null;
-        if (this.h) {
-            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
-            remoteViews.setTextViewText(R.id.widget_deleted_text, sc6.M0(2131742497, null));
-            return remoteViews;
-        }
-        if (i >= getCount() - 1) {
-            RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
-            remoteViews2.setTextViewText(R.id.widget_edititem_text, sc6.M0(2131743901, null));
-            Bundle bundle = new Bundle();
-            bundle.putInt("appWidgetId", this.c);
-            bundle.putInt("appWidgetType", 1);
-            bundle.putInt("currentAccount", k5Var.a);
-            Intent intent = new Intent();
-            intent.putExtras(bundle);
-            remoteViews2.setOnClickFillInIntent(R.id.widget_edititem, intent);
-            return remoteViews2;
-        }
-        RemoteViews remoteViews3 = new RemoteViews(context.getPackageName(), R.layout.contacts_widget_item);
-        int i6 = 0;
-        int i7 = 0;
-        while (i7 < 2) {
-            int i8 = (i << 1) + i7;
-            if (i8 >= arrayList.size()) {
-                remoteViews3.setViewVisibility(i7 == 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, 4);
-                str3 = str4;
-                i4 = i6;
-            } else {
-                remoteViews3.setViewVisibility(i7 == 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, i6);
-                Long l = (Long) arrayList.get(i8);
-                if (fg3.D(l.longValue())) {
-                    TLRPC.User X1 = ce7.s1(k5Var.a).X1(l);
-                    String M0 = cec.D(X1) ? sc6.M0(2131745621, str4) : cec.B(X1) ? sc6.M0(2131745985, str4) : cec.z(X1) ? sc6.M0(2131749074, str4) : cec.k(X1, true);
-                    if (cec.B(X1) || cec.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
-                        String str5 = str4;
-                        str2 = M0;
-                        r12 = str5;
-                        r0 = X1;
-                        r14 = str5;
-                    } else {
-                        r14 = fileLocation2;
-                        str2 = M0;
-                        r12 = str4;
-                        r0 = X1;
-                    }
-                } else {
-                    TLRPC.Chat M02 = ce7.s1(k5Var.a).M0(Long.valueOf(-l.longValue()));
-                    if (M02 != null) {
-                        str = M02.title;
-                        TLRPC.ChatPhoto chatPhoto = M02.photo;
-                        if (chatPhoto != null && (fileLocation = chatPhoto.photo_small) != null && fileLocation.volume_id != 0 && fileLocation.local_id != 0) {
-                            r14 = fileLocation;
-                            str2 = str;
-                            r12 = M02;
-                            r0 = str4;
-                        }
-                    } else {
-                        str = "";
-                    }
-                    String str6 = str4;
-                    str2 = str;
-                    r12 = M02;
-                    r0 = str6;
-                    r14 = str6;
-                }
-                remoteViews3.setTextViewText(i7 == 0 ? R.id.contacts_widget_item_text1 : R.id.contacts_widget_item_text2, str2);
-                if (r14 != 0) {
-                    try {
-                        tc4.H(pdc.t0);
-                        r13 = BitmapFactory.decodeFile(tc4.K(r14, str4, true, true).toString());
-                    } catch (Throwable th) {
-                        th = th;
-                        str3 = str4;
-                        i2 = i6;
-                        yc4.g(th, true);
-                        dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-                        i3 = R.id.contacts_widget_item_badge_bg2;
-                        if (dialog != null) {
-                        }
-                        i4 = i2;
-                        if (i7 == 0) {
-                        }
-                        remoteViews3.setViewVisibility(i3, 8);
-                        Bundle bundle2 = new Bundle();
-                        if (fg3.D(l.longValue())) {
-                        }
-                        bundle2.putInt("currentAccount", k5Var.a);
-                        Intent intent2 = new Intent();
-                        intent2.putExtras(bundle2);
-                        remoteViews3.setOnClickFillInIntent(i7 != 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, intent2);
-                        i7++;
-                        i6 = i4;
-                        str4 = str3;
-                    }
-                } else {
-                    r13 = str4;
-                }
-                int M = gl.M(48.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
-                createBitmap.eraseColor(i6);
-                try {
-                    canvas = new Canvas(createBitmap);
-                    if (r13 == 0) {
-                        if (r0 != 0) {
-                            rb0Var = new rb0(i6, r0);
-                            if (cec.B(r0)) {
-                                rb0Var.f(12);
-                            } else if (cec.D(r0)) {
-                                rb0Var.f(1);
-                            }
-                        } else {
-                            ?? rb0Var2 = new rb0((kqb) null);
-                            int i9 = k5Var.a;
-                            rb0Var2.p(r12);
-                            rb0Var = rb0Var2;
-                        }
-                        rb0Var.setBounds(i6, i6, M, M);
-                        rb0Var.draw(canvas);
-                        i2 = i6;
-                    } else {
-                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                        BitmapShader bitmapShader = new BitmapShader(r13, tileMode, tileMode);
-                        if (this.e == null) {
-                            this.e = new Paint(1);
-                            this.f = new RectF();
-                        }
-                        float width = M / r13.getWidth();
-                        canvas.save();
-                        canvas.scale(width, width);
-                        this.e.setShader(bitmapShader);
-                        i2 = i6;
-                        try {
-                            this.f.set(0.0f, 0.0f, r13.getWidth(), r13.getHeight());
-                            canvas.drawRoundRect(this.f, r13.getWidth(), r13.getHeight(), this.e);
-                            canvas.restore();
-                        } catch (Throwable th2) {
-                            th = th2;
-                            str3 = null;
-                            yc4.g(th, true);
-                            dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-                            i3 = R.id.contacts_widget_item_badge_bg2;
-                            if (dialog != null) {
-                            }
-                            i4 = i2;
-                            if (i7 == 0) {
-                            }
-                            remoteViews3.setViewVisibility(i3, 8);
-                            Bundle bundle22 = new Bundle();
-                            if (fg3.D(l.longValue())) {
-                            }
-                            bundle22.putInt("currentAccount", k5Var.a);
-                            Intent intent22 = new Intent();
-                            intent22.putExtras(bundle22);
-                            remoteViews3.setOnClickFillInIntent(i7 != 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, intent22);
-                            i7++;
-                            i6 = i4;
-                            str4 = str3;
-                        }
-                    }
-                    str3 = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    i2 = i6;
-                }
-                try {
-                    canvas.setBitmap(null);
-                    remoteViews3.setImageViewBitmap(i7 == 0 ? R.id.contacts_widget_item_avatar1 : R.id.contacts_widget_item_avatar2, createBitmap);
-                } catch (Throwable th4) {
-                    th = th4;
-                    yc4.g(th, true);
-                    dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-                    i3 = R.id.contacts_widget_item_badge_bg2;
-                    if (dialog != null) {
-                    }
-                    i4 = i2;
-                    if (i7 == 0) {
-                    }
-                    remoteViews3.setViewVisibility(i3, 8);
-                    Bundle bundle222 = new Bundle();
-                    if (fg3.D(l.longValue())) {
-                    }
-                    bundle222.putInt("currentAccount", k5Var.a);
-                    Intent intent222 = new Intent();
-                    intent222.putExtras(bundle222);
-                    remoteViews3.setOnClickFillInIntent(i7 != 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, intent222);
-                    i7++;
-                    i6 = i4;
-                    str4 = str3;
-                }
-                dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-                i3 = R.id.contacts_widget_item_badge_bg2;
-                if (dialog != null || (i5 = dialog.unread_count) <= 0) {
-                    i4 = i2;
-                    if (i7 == 0) {
-                        i3 = R.id.contacts_widget_item_badge_bg1;
-                    }
-                    remoteViews3.setViewVisibility(i3, 8);
-                } else {
-                    if (i5 > 99) {
-                        Object[] objArr = new Object[1];
-                        objArr[i2] = 99;
-                        format = String.format("%d+", objArr);
-                    } else {
-                        Object[] objArr2 = new Object[1];
-                        objArr2[i2] = Integer.valueOf(i5);
-                        format = String.format("%d", objArr2);
-                    }
-                    remoteViews3.setTextViewText(i7 == 0 ? R.id.contacts_widget_item_badge1 : R.id.contacts_widget_item_badge2, format);
-                    if (i7 == 0) {
-                        i3 = R.id.contacts_widget_item_badge_bg1;
-                    }
-                    i4 = i2;
-                    remoteViews3.setViewVisibility(i3, i4);
-                }
-                Bundle bundle2222 = new Bundle();
-                if (fg3.D(l.longValue())) {
-                    bundle2222.putLong("chatId", -l.longValue());
-                } else {
-                    bundle2222.putLong("userId", l.longValue());
-                }
-                bundle2222.putInt("currentAccount", k5Var.a);
-                Intent intent2222 = new Intent();
-                intent2222.putExtras(bundle2222);
-                remoteViews3.setOnClickFillInIntent(i7 != 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, intent2222);
-            }
-            i7++;
-            i6 = i4;
-            str4 = str3;
-        }
-        return remoteViews3;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (pdc.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ej6 ej6Var = new ej6();
-                rg7 a0 = rg7.a0(i);
-                int i2 = this.c;
-                ej6 ej6Var2 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new zf7(a0, i2, arrayList, 1, ej6Var2, ej6Var, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
-                }
-                ce7.s1(i).j4(arrayList2, true);
-                ce7.s1(i).c4(arrayList3, true);
-            }
-        }
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final void onDestroy() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.setImageDrawable(new p59(R.raw.utyan_empty, hl.M(110.0f), hl.M(110.0f)));
     }
 }

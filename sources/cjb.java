@@ -1,31 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
+import android.R;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class cjb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Switch b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class cjb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    public /* synthetic */ cjb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                break;
-            default:
-                r1.e = null;
-                break;
-        }
+    public cjb(View view) {
+        this.a = (TextView) view.findViewById(R.id.text1);
+        this.b = (TextView) view.findViewById(R.id.text2);
+        this.c = (ImageView) view.findViewById(R.id.icon1);
+        this.d = (ImageView) view.findViewById(R.id.icon2);
+        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
     }
 }

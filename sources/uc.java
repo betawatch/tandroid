@@ -1,64 +1,72 @@
 // default package
 
-import android.view.View;
-import android.view.inputmethod.InputMethodManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ id b;
 
-    public /* synthetic */ uc(View view, byte b) {
+    public /* synthetic */ uc(id idVar, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = idVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        View view = this.b;
+        id idVar = this.b;
         switch (b) {
             case 0:
-                if (view instanceof npb) {
-                    npb npbVar = (npb) view;
-                    if (!npbVar.a) {
-                        npbVar.a = true;
-                        npbVar.invalidate();
+                idVar.dismiss();
+                break;
+            case 1:
+                if (!idVar.isShowing()) {
+                    try {
+                        idVar.show();
                         break;
+                    } catch (Exception unused) {
+                        return;
                     }
                 }
                 break;
-            case 1:
-                view.setBackgroundDrawable(null);
-                break;
             case 2:
-            case 4:
-                view.callOnClick();
-                break;
+                try {
+                    idVar.dismiss();
+                    break;
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    return;
+                }
             case 3:
-                view.performClick();
+                idVar.dismiss();
+                break;
+            case 4:
+                idVar.dismiss();
                 break;
             case 5:
-                gl.u1(view);
-                break;
-            case 6:
-                view.invalidate();
-                break;
-            case 7:
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
-                break;
-            case 8:
-                kha.H(0);
-                ((gpb) view).c.c(sc6.M0(2131744046, null), true, true);
-                break;
-            case 9:
-                kha.H(1);
-                ((gpb) view).c.c(sc6.M0(2131744045, null), true, true);
-                break;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                try {
+                    idVar.dismiss();
+                    break;
+                } catch (Exception e2) {
+                    ed4.g(e2, true);
+                    return;
+                }
             default:
-                kha.H(2);
-                ((gpb) view).c.c(sc6.M0(2131744044, null), true, true);
+                idVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    w21 Q = e31.b0(S).Q(R.raw.error, 36, xd6.M0(2131748298, null));
+                    Q.u = true;
+                    Q.j();
+                    break;
+                }
                 break;
         }
     }

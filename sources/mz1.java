@@ -9,9 +9,9 @@ import android.graphics.Shader;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class mz1 extends View implements hqb {
+public final class mz1 extends View implements qrb {
     public LinearGradient E;
     public int F;
     public int G;
@@ -22,13 +22,13 @@ public final class mz1 extends View implements hqb {
     public rl0 b;
     public int c;
     public int d;
-    public l05 e;
+    public g15 e;
     public int f;
     public int h;
     public final Paint n;
     public LinearGradient r;
     public LinearGradient s;
-    public kqb w;
+    public trb w;
     public final Paint x;
     public LinearGradient y;
 
@@ -45,15 +45,15 @@ public final class mz1 extends View implements hqb {
         this.r = null;
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.f));
     }
 
     public final LinearGradient b(boolean z) {
         int i = this.h;
-        int o = en2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = en2.o(this.h, 0);
+        int o = fn2.o(i, (Color.alpha(i) << 1) / 3);
+        int o2 = fn2.o(this.h, 0);
         return z ? new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
     }
 
@@ -62,12 +62,12 @@ public final class mz1 extends View implements hqb {
         c.q(ol0Var);
         rl0 rl0Var = new rl0(c);
         this.a = rl0Var;
-        rl0Var.b(-gl.M(30.0f), true);
+        rl0Var.b(-hl.M(30.0f), true);
         jl0 c2 = ll0Var.c(this, null, false);
         c2.q(ol0Var);
         rl0 rl0Var2 = new rl0(c2);
         this.b = rl0Var2;
-        rl0Var2.b(gl.M(30.0f), true);
+        rl0Var2.b(hl.M(30.0f), true);
     }
 
     @Override // android.view.View
@@ -75,9 +75,9 @@ public final class mz1 extends View implements hqb {
         Canvas canvas2;
         Paint paint;
         super.onDraw(canvas);
-        if (pqb.g1(this.w)) {
-            int w0 = pqb.w0(null, pqb.Ca, false);
-            int w02 = pqb.w0(null, pqb.Da, false);
+        if (xrb.g1(this.w)) {
+            int w0 = xrb.w0(null, xrb.Ca, false);
+            int w02 = xrb.w0(null, xrb.Da, false);
             int measuredHeight = getMeasuredHeight();
             if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
                 this.G = w0;
@@ -85,7 +85,7 @@ public final class mz1 extends View implements hqb {
                 this.H = this.c;
                 this.I = this.d;
                 this.J = measuredHeight;
-                int[] iArr = {w0, w02, en2.o(w02, 0)};
+                int[] iArr = {w0, w02, fn2.o(w02, 0)};
                 Shader.TileMode tileMode = Shader.TileMode.CLAMP;
                 this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
                 this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
@@ -99,7 +99,7 @@ public final class mz1 extends View implements hqb {
             }
             if (this.d > 0) {
                 paint2.setShader(this.E);
-                paint2.setAlpha(ep7.d4);
+                paint2.setAlpha(lq7.d4);
                 canvas2 = canvas;
                 canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
             } else {
@@ -133,7 +133,7 @@ public final class mz1 extends View implements hqb {
                     this.s = linearGradient2;
                 }
                 paint.setShader(linearGradient2);
-                paint.setAlpha(ep7.d4);
+                paint.setAlpha(lq7.d4);
                 canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
             }
         }
@@ -191,8 +191,8 @@ public final class mz1 extends View implements hqb {
         }
     }
 
-    public void setResourcesProvider(kqb kqbVar) {
-        this.w = kqbVar;
+    public void setResourcesProvider(trb trbVar) {
+        this.w = trbVar;
     }
 
     public void setup(ll0 ll0Var) {
@@ -202,22 +202,22 @@ public final class mz1 extends View implements hqb {
     public void setupColorKey(int i) {
         this.f = i;
         if (this.e == null) {
-            l05 l05Var = new l05();
-            this.e = l05Var;
-            l05Var.a(pqb.w0(null, i, false));
-            l05 l05Var2 = this.e;
-            setup(new ll0(l05Var2, l05Var2, l05Var2));
+            g15 g15Var = new g15();
+            this.e = g15Var;
+            g15Var.a(xrb.w0(null, i, false));
+            g15 g15Var2 = this.e;
+            setup(new ll0(g15Var2, g15Var2, g15Var2));
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         int i;
-        l05 l05Var = this.e;
-        if (l05Var == null || (i = this.f) == -1) {
+        g15 g15Var = this.e;
+        if (g15Var == null || (i = this.f) == -1) {
             return;
         }
-        l05Var.a(pqb.w0(null, i, false));
+        g15Var.a(xrb.w0(null, i, false));
         invalidate();
     }
 }

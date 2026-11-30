@@ -1,27 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class bm8 {
-    public final String a;
+import android.content.Context;
 
-    public bm8(String str) {
-        str.getClass();
-        this.a = str;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bm8 extends em8 {
+    public final /* synthetic */ cm8 e;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bm8)) {
-            return false;
-        }
-        return us5.a(this.a, ((bm8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bm8(cm8 cm8Var, Context context) {
+        super(cm8Var.s, context);
+        this.e = cm8Var;
     }
 }

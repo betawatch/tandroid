@@ -1,52 +1,163 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.BufferedInputStream;
+import java.io.FilterInputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class yk6 implements x66 {
-    public final /* synthetic */ hl6 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class yk6 extends FilterInputStream {
+    public final /* synthetic */ byte a;
 
-    public yk6(hl6 hl6Var) {
-        this.a = hl6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yk6(BufferedInputStream bufferedInputStream, byte b) {
+        super(bufferedInputStream);
+        this.a = b;
     }
 
-    @Override // x66
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.h0(tL_chatInviteExported);
+    public static int a(int i) {
+        if (i >= 48 && i <= 57) {
+            return i - 48;
+        }
+        if (i >= 65 && i <= 70) {
+            return i - 55;
+        }
+        if (i < 97 || i > 102) {
+            return 0;
+        }
+        return i - 87;
     }
 
-    @Override // x66
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        hl6 hl6Var = this.a;
-        ArrayList arrayList = hl6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            hl6Var.d0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        hl6Var.m0(true);
-                        return;
-                    } else {
-                        zk6 j0 = hl6Var.j0();
-                        arrayList.remove(i);
-                        hl6Var.k0.add(0, tL_chatInviteExported2);
-                        hl6Var.l0(j0);
-                        return;
-                    }
-                }
+    public final void b(int i, byte[] bArr) {
+        int i2 = 0;
+        while (i2 < i) {
+            int read = read(bArr, i2, i - i2);
+            if (read <= 0) {
+                throw new ht5(i2);
             }
+            i2 += read;
         }
     }
 
-    @Override // x66
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            gl.e3(new c76(this, tLObject, (byte) 27), 200L);
+    public final j3d c() {
+        byte[] bArr;
+        byte[] bArr2 = new byte[8];
+        try {
+            b(2, bArr2);
+            byte b = bArr2[0];
+            boolean z = (b & 128) != 0;
+            boolean z2 = (b & 64) != 0;
+            boolean z3 = (b & 32) != 0;
+            boolean z4 = (b & 16) != 0;
+            int i = b & 15;
+            byte b2 = bArr2[1];
+            boolean z5 = (b2 & 128) != 0;
+            long j = b2 & Byte.MAX_VALUE;
+            if (j == 126) {
+                b(2, bArr2);
+                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
+            } else if (j == 127) {
+                b(8, bArr2);
+                byte b3 = bArr2[0];
+                if ((b3 & 128) != 0) {
+                    throw new g3d(21, "The payload length of a frame is invalid.");
+                }
+                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
+            }
+            byte[] bArr3 = null;
+            if (z5) {
+                bArr = new byte[4];
+                b(4, bArr);
+            } else {
+                bArr = null;
+            }
+            if (2147483647L < j) {
+                try {
+                    skip(j);
+                } catch (IOException unused) {
+                }
+                throw new g3d(22, "The payload length of a frame exceeds the maximum array size in Java.");
+            }
+            if (j != 0) {
+                int i2 = (int) j;
+                try {
+                    byte[] bArr4 = new byte[i2];
+                    b(i2, bArr4);
+                    if (z5 && bArr != null && bArr.length >= 4) {
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
+                        }
+                    }
+                    bArr3 = bArr4;
+                } catch (OutOfMemoryError e) {
+                    try {
+                        skip(j);
+                    } catch (IOException unused2) {
+                    }
+                    throw new g3d(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
+                }
+            }
+            j3d j3dVar = new j3d();
+            j3dVar.a = z;
+            j3dVar.b = z2;
+            j3dVar.c = z3;
+            j3dVar.d = z4;
+            j3dVar.e = i;
+            j3dVar.f = z5;
+            j3dVar.c(bArr3);
+            return j3dVar;
+        } catch (ht5 e2) {
+            if (e2.b == 0) {
+                throw new rp7(48, "No more WebSocket frame from the server.");
+            }
+            throw e2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        switch (this.a) {
+            case 0:
+                int read = ((FilterInputStream) this).in.read();
+                if (read != 61) {
+                    return read;
+                }
+                int read2 = ((FilterInputStream) this).in.read();
+                int read3 = ((FilterInputStream) this).in.read();
+                if (read2 == -1 || read3 == -1) {
+                    return -1;
+                }
+                if (read2 == 13 && read3 == 10) {
+                    return read();
+                }
+                if (read2 == 10 || read3 == 10) {
+                    return read3;
+                }
+                return a(read3) | (a(read2) << 4);
+            default:
+                return super.read();
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int i3 = 0;
+                for (int i4 = 0; i4 < i2; i4++) {
+                    int read = read();
+                    if (read == -1) {
+                        if (i3 == 0) {
+                            return -1;
+                        }
+                        return i3;
+                    }
+                    bArr[i + i4] = (byte) read;
+                    i3++;
+                }
+                return i3;
+            default:
+                return super.read(bArr, i, i2);
         }
     }
 }

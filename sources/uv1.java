@@ -5,7 +5,7 @@ import android.view.animation.AnimationUtils;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uv1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a = 1;
@@ -14,9 +14,9 @@ public final /* synthetic */ class uv1 implements ValueAnimator.AnimatorUpdateLi
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ uv1(ar5 ar5Var, xi8 xi8Var, w01 w01Var, float f) {
-        this.c = ar5Var;
-        this.d = xi8Var;
+    public /* synthetic */ uv1(es5 es5Var, fk8 fk8Var, w01 w01Var, float f) {
+        this.c = es5Var;
+        this.d = fk8Var;
         this.e = w01Var;
         this.b = f;
     }
@@ -40,7 +40,7 @@ public final /* synthetic */ class uv1 implements ValueAnimator.AnimatorUpdateLi
                     floatValue = Math.max(floatValue, ((chatActivityEnterView.M5 != 0.0f ? AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.N5 : chatActivityEnterView.T5) / 1000.0f) * 1000.0f);
                 }
                 chatActivityEnterView.T5 = floatValue;
-                float interpolation = t43.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float interpolation = v43.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
                 float f3 = chatActivityEnterView.U5;
                 float i2 = Utilities.i((floatValue - f3) / Math.max(60.0f, chatActivityEnterView.V5 - f3), 1.0f, 0.0f);
                 cz1Var.w = interpolation;
@@ -60,17 +60,17 @@ public final /* synthetic */ class uv1 implements ValueAnimator.AnimatorUpdateLi
                 break;
             default:
                 w01 w01Var = (w01) obj;
-                xc9 xc9Var = ((ar5) obj3).a;
+                ee9 ee9Var = ((es5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h38 h38Var = new h38(new xi8[]{(xi8) obj2});
+                o48 o48Var = new o48(new fk8[]{(fk8) obj2});
                 w01Var.getClass();
-                h38Var.c = w01Var instanceof s01 ? -1 : xc9Var.getCurrentColor();
-                h38Var.d = floatValue2 * f;
-                h38Var.e = w01Var;
-                kz7 painting = xc9Var.getPainting();
+                o48Var.c = w01Var instanceof s01 ? -1 : ee9Var.getCurrentColor();
+                o48Var.d = floatValue2 * f;
+                o48Var.e = w01Var;
+                r08 painting = ee9Var.getPainting();
                 if (painting.L == null) {
                     boolean z = true;
-                    painting.f.f(new qz6(painting, h38Var, z, z, null, (byte) 1));
+                    painting.f.f(new r07(painting, o48Var, z, z, null, (byte) 1));
                     break;
                 }
                 break;

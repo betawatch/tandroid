@@ -1,15 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class kw2 {
-    public final jw2 a;
+import android.content.ClipData;
+import android.view.ContentInfo;
 
-    public kw2(jw2 jw2Var) {
-        this.a = jw2Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class kw2 implements lw2 {
+    public final ContentInfo a;
+
+    public kw2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
+    }
+
+    @Override // lw2
+    public final int a() {
+        return this.a.getFlags();
+    }
+
+    @Override // lw2
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override // lw2
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override // lw2
+    public final int f() {
+        return this.a.getSource();
     }
 
     public final String toString() {
-        return this.a.toString();
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

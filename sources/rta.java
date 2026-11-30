@@ -1,81 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class rta extends s05 implements b94 {
-    public static final /* synthetic */ int w = 0;
-    public final c94 f;
-    public final ak9 h;
-    public final r05[] n;
-    public final kqb r;
-    public int s;
+public final class rta extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    public rta(Context context, kqb kqbVar, ak9 ak9Var) {
-        super(context);
-        this.f = new c94(0, this, t43.h, 1600L);
-        this.h = ak9Var;
-        this.r = kqbVar;
-        int i = pqb.Nl;
-        int p1 = pqb.p1(0.09411765f, pqb.v0(i, kqbVar));
-        pqb.p1(0.1254902f, pqb.v0(i, kqbVar));
-        this.e.setColor(p1);
-        this.n = new r05[]{r05.c(context, kqbVar, q05.I, 2131749406), r05.c(context, kqbVar, q05.x, 2131749423), r05.c(context, kqbVar, q05.L, 2131749404)};
-        int i2 = 0;
-        while (true) {
-            r05[] r05VarArr = this.n;
-            if (i2 >= r05VarArr.length) {
-                r05VarArr[0].f(true, false);
-                return;
-            } else {
-                this.a.addView(r05VarArr[i2], que.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 25));
+    public rta() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        Layout layout2 = layout;
+        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
+            return;
+        }
+        Spanned spanned = (Spanned) text;
+        rta[] rtaVarArr = (rta[]) spanned.getSpans(0, spanned.length(), rta.class);
+        if (rtaVarArr == null || rtaVarArr.length == 0) {
+            return;
+        }
+        int i = 0;
+        while (i < rtaVarArr.length) {
+            rta rtaVar = rtaVarArr[i];
+            int spanStart = spanned.getSpanStart(rtaVar);
+            int spanEnd = spanned.getSpanEnd(rtaVar);
+            int lineForOffset = layout2.getLineForOffset(spanStart);
+            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+            int i2 = lineForOffset;
+            while (i2 <= lineForOffset2) {
+                float lineBottom = layout2.getLineBottom(i2) - hl.M(1.0f);
+                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
+                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
+                rtaVar.getClass();
+                float M = hl.M(1.33f);
+                float M2 = hl.M(10.0f);
+                float M3 = hl.M(2.0f);
+                Paint paint = rtaVar.a;
+                Spanned spanned2 = spanned;
+                rta[] rtaVarArr2 = rtaVarArr;
+                int i3 = i;
+                paint.setColor(xrb.w0(null, xrb.Fi, false));
+                paint.setStrokeWidth(M);
+                rtaVar.b.rewind();
+                rtaVar.b.moveTo(primaryHorizontal, lineBottom);
+                float f = primaryHorizontal;
+                while (f < primaryHorizontal2) {
+                    rtaVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                    f += M2;
+                    rtaVar.b.quadTo(uv6.d(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                    spanStart = spanStart;
+                    spanEnd = spanEnd;
+                }
+                int i4 = spanStart;
+                int i5 = spanEnd;
+                if (f > primaryHorizontal2) {
+                    canvas.save();
+                    float f2 = M / 2.0f;
+                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                    canvas.drawPath(rtaVar.b, paint);
+                    canvas.restore();
+                } else {
+                    canvas.drawPath(rtaVar.b, paint);
+                }
                 i2++;
+                layout2 = layout;
+                spanned = spanned2;
+                rtaVarArr = rtaVarArr2;
+                i = i3;
+                spanStart = i4;
+                spanEnd = i5;
             }
+            i++;
+            layout2 = layout;
         }
     }
 
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            r05[] r05VarArr = this.n;
-            r05VarArr[i2].f(false, true);
-            r05VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
-        }
-    }
-
-    public final void b() {
-        float f = this.f.f;
-        float V1 = gl.V1(f / 3.0f, gl.M(8.0f), getMeasuredWidth() - gl.M(8.0f));
-        float V12 = gl.V1((f + 1.0f) / 3.0f, gl.M(8.0f), getMeasuredWidth() - gl.M(8.0f));
-        int measuredHeight = getMeasuredHeight() - gl.M(8.0f);
-        Rect rect = this.c;
-        rect.set((int) V1, gl.M(8.0f), (int) V12, measuredHeight);
-        int M = gl.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override // b94
-    public final void t(int i, float f, float f2, c94 c94Var) {
-        b();
-        invalidate();
-    }
-
-    @Override // b94
-    public final void v0(float f, int i) {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

@@ -1,45 +1,66 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zf9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eh9 b;
+    public final /* synthetic */ odc[] c;
+    public final /* synthetic */ jw5 d;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public enum zf9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
-
-    public static final Parcelable.Creator<zf9> CREATOR = new zgd((byte) 5);
-    public final String a;
-
-    zf9(String str) {
-        this.a = str;
+    public /* synthetic */ zf9(eh9 eh9Var, odc[] odcVarArr, jw5 jw5Var, byte b) {
+        this.a = b;
+        this.b = eh9Var;
+        this.c = odcVarArr;
+        this.d = jw5Var;
     }
 
-    public static zf9 a(String str) {
-        for (zf9 zf9Var : values()) {
-            if (str.equals(zf9Var.a)) {
-                return zf9Var;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jw5 jw5Var = this.d;
+        odc[] odcVarArr = this.c;
+        eh9 eh9Var = this.b;
+        switch (b) {
+            case 0:
+                vg9 vg9Var = eh9Var.e;
+                if (!vg9Var.l.isEmpty()) {
+                    vg9Var.l.clear();
+                    vg9Var.p();
+                    odc odcVar = odcVarArr[0];
+                    if (odcVar != null) {
+                        odcVar.g3.O(true);
+                    }
+                    jw5Var.y0 = true;
+                    break;
+                }
+                break;
+            case 1:
+                vg9 vg9Var2 = eh9Var.e;
+                if (!vg9Var2.k.isEmpty()) {
+                    vg9Var2.k.clear();
+                    vg9Var2.p();
+                    odc odcVar2 = odcVarArr[0];
+                    if (odcVar2 != null) {
+                        odcVar2.g3.O(true);
+                    }
+                    jw5Var.y0 = true;
+                    break;
+                }
+                break;
+            default:
+                vg9 vg9Var3 = eh9Var.e;
+                if (!vg9Var3.m.isEmpty()) {
+                    vg9Var3.m.clear();
+                    vg9Var3.p();
+                    odc odcVar3 = odcVarArr[0];
+                    if (odcVar3 != null) {
+                        odcVar3.g3.O(true);
+                    }
+                    jw5Var.y0 = true;
+                    break;
+                }
+                break;
         }
-        throw new yf9(me4.y("Resident key requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

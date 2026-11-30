@@ -1,50 +1,57 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class de2 extends q69 {
-    public float n1;
-    public long o1;
+public final /* synthetic */ class de2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ge2 b;
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
-        this.o1 = System.currentTimeMillis();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.n1;
-            if (f != 0.0f) {
-                this.n1 = dp1.x(min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.n1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.n1;
-            if (f2 != 1.0f) {
-                this.n1 = uv6.z(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public /* synthetic */ de2(ge2 ge2Var, byte b) {
+        this.a = b;
+        this.b = ge2Var;
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i != 8 || this.n1 == 0.0f) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ge2 ge2Var = this.b;
+        switch (b) {
+            case 0:
+                ge2Var.c(true);
+                break;
+            default:
+                ge2Var.e = ge2Var.b();
+                byte b2 = ge2Var.f;
+                byte b3 = ge2Var.h;
+                cv1 cv1Var = ge2Var.a;
+                if (ge2Var.b == null) {
+                    ee2 ee2Var = new ee2((cv1Var.getUserConfig().e() > cv1Var.a() ? 1 : (cv1Var.getUserConfig().e() == cv1Var.a() ? 0 : -1)) == 0 ? 3 : 0, cv1Var.getCurrentAccount(), cv1Var.getResourceProvider(), ge2Var.getContext(), ge2Var.a);
+                    ee2Var.n1 = 1.0f;
+                    ee2Var.setWillNotDraw(false);
+                    ge2Var.b = ee2Var;
+                    int M = hl.M(4.0f) + (xd6.a0 ? (byte) 0 : b3);
+                    int M2 = hl.M(4.0f);
+                    int M3 = hl.M(4.0f);
+                    if (!xd6.a0) {
+                        b3 = 0;
+                    }
+                    ee2Var.setPadding(M, M2, M3 + b3, hl.M(b2));
+                    ge2Var.b.setDelegate(new al6(ge2Var, (byte) 18));
+                    ge2Var.b.setClipChildren(false);
+                    ge2Var.b.setClipToPadding(false);
+                    ge2Var.addView(ge2Var.b, rwe.e(-2, b2 + 70, 5));
+                }
+                ge2Var.c(false);
+                if (!ge2Var.b.isEnabled()) {
+                    ge2Var.y = false;
+                    ge2Var.b.setTransitionProgress(1.0f);
+                    break;
+                } else {
+                    ge2Var.y = true;
+                    ge2Var.b.m(ge2Var.e, cv1Var.s8, true);
+                    ge2Var.b.p(false);
+                    break;
+                }
         }
-        this.n1 = 0.0f;
     }
 }

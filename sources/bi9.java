@@ -1,29 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class bi9 {
+    public final float a;
+    public final float b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class bi9 extends sac {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        sac.h(new bi9());
+    public bi9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ((ci9) view).c = (mk0) tacVar.H;
+    public static float a(bi9 bi9Var, bi9 bi9Var2) {
+        return vxe.a(bi9Var.a, bi9Var.b, bi9Var2.a, bi9Var2.b);
     }
 
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new ci9(context, kqbVar);
-    }
-
-    @Override // sac
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof bi9) {
+            bi9 bi9Var = (bi9) obj;
+            if (this.a == bi9Var.a && this.b == bi9Var.b) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

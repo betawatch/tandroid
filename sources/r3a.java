@@ -1,52 +1,47 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u3a b;
-    public final /* synthetic */ Integer c;
+public final class r3a extends yo {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ f5a d;
 
-    public /* synthetic */ r3a(u3a u3aVar, Integer num, byte b) {
-        this.a = b;
-        this.b = u3aVar;
-        this.c = num;
+    public /* synthetic */ r3a(f5a f5aVar, byte b) {
+        this.c = b;
+        this.d = f5aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u3a u3aVar = this.b;
+    @Override // yo
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        f5a f5aVar = this.d;
         switch (b) {
             case 0:
-                u3aVar.d(this.c);
-                break;
+                return (f5aVar.x0.indexOfKey(i) >= 0 || f5aVar.A0.indexOfKey(i) >= 0 || i == f5aVar.f || i == f5aVar.E || i == f5aVar.n || i == f5aVar.h || i == f5aVar.w || i == f5aVar.a || i == f5aVar.y) ? f5aVar.s0.J : ((i < f5aVar.F || i >= f5aVar.G) && !f5aVar.R) ? 5 : 8;
             default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        u3aVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
+                p4a p4aVar = f5aVar.r0;
+                int d = p4aVar.d(i);
+                if (d == 6) {
+                    return f5aVar.s0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                f5a f5aVar2 = p4aVar.s;
+                if (f5aVar2.a0 == 14) {
+                    ArrayList arrayList = f5aVar2.D1;
+                    if (arrayList != null && i >= (i2 = p4aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
                     }
-                    n2a n2aVar = (n2a) u3aVar;
-                    y3a y3aVar = n2aVar.T.e;
-                    List list = y3a.b2;
-                    y3aVar.k();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = n2aVar.R;
-                    long j = ((h3a) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    y3aVar.o(view, Long.valueOf(j), ((h3a) n2aVar.R).e.document, n2aVar.S, num);
-                    if (n2aVar.S == null) {
-                        ot6.d0(y3aVar.W).F1(tL_emojiStatus);
-                        break;
+                } else {
+                    if (i > p4aVar.c && (i - r0) - 1 < f5aVar2.E1.size()) {
+                        return 8;
                     }
                 }
-                break;
+                return 5;
         }
     }
 }

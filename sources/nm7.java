@@ -1,15 +1,21 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class nm7 {
+    public final sq5 a;
+    public final int[] b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public interface nm7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
-
-    int getMeasuredHeight();
-
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    public nm7(yc9 yc9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = sq5.q(yc9Var);
+                this.b = iArr;
+                break;
+            default:
+                this.a = sq5.q(yc9Var);
+                this.b = iArr;
+                break;
+        }
+    }
 }

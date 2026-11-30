@@ -1,34 +1,74 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public class q1d {
-    public final String a;
-    public final LinkedHashMap b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public abstract class q1d extends Drawable {
+    private final Path a = new Path();
+    public final Paint b;
+    public final mm c;
 
-    public q1d(String str) {
-        if (!f3f.a(str)) {
-            kr5.i("'name' is not a valid token.");
-            throw null;
-        }
-        this.a = str;
-        this.b = new LinkedHashMap();
+    public q1d() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new mm(new zoc(this, (byte) 22), 350L, v43.h, 0);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
-        }
-        return sb.toString();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.c.d(true);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        float f = 0.57f * width;
+        this.a.rewind();
+        float f2 = f / 2.0f;
+        this.a.moveTo(centerX - hl.S1(f2, (-f) / 2.0f, d), centerY);
+        float f3 = f2 + centerX;
+        this.a.lineTo(f3, centerY);
+        float f4 = f3 - (0.27f * width);
+        float f5 = (0.54f * width) / 2.0f;
+        this.a.moveTo(f4, centerY - f5);
+        this.a.lineTo(f3, centerY);
+        this.a.lineTo(f4, f5 + centerY);
+        canvas.save();
+        float M = hl.M(2.0f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(M);
+        canvas.translate(0.0f, (-width) * 0.1f * d);
+        canvas.rotate(d * 90.0f, centerX, centerY);
+        canvas.drawPath(this.a, paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return hl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return hl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

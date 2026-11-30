@@ -1,56 +1,228 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class eac extends ViewGroup {
-    public final /* synthetic */ m08 a;
-    public final /* synthetic */ gac b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class eac extends AtomicReference implements Runnable {
+    public static final sv d;
+    public static final sv e;
+    public static final sv f;
+    public static final sv h;
+    public final /* synthetic */ byte a = 0;
+    public final Callable b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eac(gac gacVar, Context context, m08 m08Var) {
-        super(context);
-        this.b = gacVar;
-        this.a = m08Var;
+    static {
+        byte b = 8;
+        d = new sv(b);
+        e = new sv(b);
+        byte b2 = 16;
+        f = new sv(b2);
+        h = new sv(b2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        gac gacVar = this.b;
-        aVar = ((e) gacVar).actionBar;
-        aVar2 = ((e) gacVar).actionBar;
-        int measuredWidth = aVar2.getMeasuredWidth();
-        aVar3 = ((e) gacVar).actionBar;
-        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
-        b81 b81Var = gacVar.E;
-        b81Var.layout(0, 0, b81Var.getMeasuredWidth(), gacVar.E.getMeasuredHeight());
-        m08 m08Var = this.a;
-        m08Var.layout(0, 0, m08Var.getMeasuredWidth(), m08Var.getMeasuredHeight());
+    public eac(jmf jmfVar, Callable callable) {
+        this.c = jmfVar;
+        callable.getClass();
+        this.b = callable;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        gac gacVar = this.b;
-        aVar = ((e) gacVar).actionBar;
-        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-        b81 b81Var = gacVar.E;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        aVar2 = ((e) gacVar).actionBar;
-        b81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(3.0f) + aVar2.getMeasuredHeight(), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-        setMeasuredDimension(size, size2);
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        wt5 wt5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof wt5;
+            sv svVar = e;
+            if (!z2) {
+                if (runnable != svVar) {
+                    break;
+                }
+            } else {
+                wt5Var = (wt5) runnable;
+            }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == svVar || compareAndSet(runnable, svVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(wt5Var);
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        olf olfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof olf;
+            sv svVar = h;
+            if (!z2) {
+                if (runnable != svVar) {
+                    break;
+                }
+            } else {
+                olfVar = (olf) runnable;
+            }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == svVar || compareAndSet(runnable, svVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(olfVar);
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                fac facVar = (fac) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = facVar.isDone();
+                    sv svVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
+                            try {
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread, svVar)) {
+                                    a(currentThread);
+                                }
+                                if (isDone) {
+                                    return;
+                                }
+                                facVar.m(th);
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, svVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    facVar.l(null);
+                                }
+                            }
+                        }
+                    }
+                    if (isDone) {
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            default:
+                jmf jmfVar = (jmf) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = jmfVar.isDone();
+                    sv svVar2 = f;
+                    if (isDone2) {
+                        call = null;
+                    } else {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, svVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (alf.f.f(jmfVar, null, new tkf(th2))) {
+                                    alf.g(jmfVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, svVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (alf.f.f(jmfVar, null, alf.h)) {
+                                    alf.g(jmfVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    }
+                    if (!compareAndSet(currentThread2, svVar2)) {
+                        b(currentThread2);
+                    }
+                    if (isDone2) {
+                        return;
+                    }
+                    if (call == null) {
+                        call = alf.h;
+                    }
+                    if (alf.f.f(jmfVar, null, call)) {
+                        alf.g(jmfVar);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override // java.util.concurrent.atomic.AtomicReference
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof wt5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
+                }
+                StringBuilder l = b00.l(str, ", ");
+                l.append(callable.toString());
+                return l.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof olf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = uv6.o("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return uv6.o(str, ", ", callable.toString());
+        }
+    }
+
+    public eac(fac facVar, Callable callable) {
+        this.c = facVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

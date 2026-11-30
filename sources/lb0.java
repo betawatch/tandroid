@@ -11,14 +11,14 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class lb0 extends View {
     public jb0 a;
-    public final lm b;
+    public final mm b;
     public boolean c;
     public boolean d;
-    public final l25 e;
+    public final g35 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -31,10 +31,10 @@ public final class lb0 extends View {
     public lb0(ob0 ob0Var, Context context) {
         super(context);
         this.x = ob0Var;
-        lm lmVar = new lm(400L, gl.H);
-        this.b = lmVar;
-        this.e = new l25();
-        lmVar.a = this;
+        mm mmVar = new mm(400L, hl.H);
+        this.b = mmVar;
+        this.e = new g35();
+        mmVar.a = this;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
@@ -49,8 +49,8 @@ public final class lb0 extends View {
         Paint paint;
         super.onDraw(canvas);
         float f = this.c ? 1.0f : 0.0f;
-        lm lmVar = this.b;
-        lmVar.e(false, f);
+        mm mmVar = this.b;
+        mmVar.e(false, f);
         float measuredWidth = getMeasuredWidth() / 2.0f;
         float measuredHeight = getMeasuredHeight() / 2.0f;
         jb0 jb0Var = this.a;
@@ -59,26 +59,26 @@ public final class lb0 extends View {
             int i2 = jb0Var.d;
             int i3 = jb0Var.e;
             int i4 = jb0Var.f;
-            l25 l25Var = this.e;
-            l25Var.d(i, i2, i3, i4);
-            l25Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            paint = l25Var.c;
+            g35 g35Var = this.e;
+            g35Var.d(i, i2, i3, i4);
+            g35Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = g35Var.c;
         } else {
             if (this.s == null) {
                 Paint paint2 = new Paint(1);
                 this.s = paint2;
-                paint2.setColor(pqb.w0(null, pqb.zf, false));
+                paint2.setColor(xrb.w0(null, xrb.zf, false));
             }
             paint = this.s;
         }
-        if (lmVar.c == 0.0f) {
-            canvas.drawCircle(measuredWidth, measuredHeight, gl.M(15.0f), paint);
+        if (mmVar.c == 0.0f) {
+            canvas.drawCircle(measuredWidth, measuredHeight, hl.M(15.0f), paint);
         } else {
             paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(gl.M(2.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, gl.O(13.5f), paint);
+            paint.setStrokeWidth(hl.M(2.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, hl.O(13.5f), paint);
             paint.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(measuredWidth, measuredHeight, me4.A(1.0f, lmVar.c, gl.M(5.0f), gl.M(10.0f)), paint);
+            canvas.drawCircle(measuredWidth, measuredHeight, se4.A(1.0f, mmVar.c, hl.M(5.0f), hl.M(10.0f)), paint);
         }
         if (this.w) {
             if (this.h != null) {
@@ -86,9 +86,9 @@ public final class lb0 extends View {
             this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
             boolean z = this.d && this.a == null;
             this.n = z;
-            this.h.setColorFilter(new PorterDuffColorFilter(z ? pqb.w0(null, pqb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? xrb.w0(null, xrb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
             this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
-            float S1 = gl.S1(1.05f, 0.92f, lmVar.c);
+            float S1 = hl.S1(1.05f, 0.92f, mmVar.c);
             canvas.save();
             canvas.scale(S1, S1, measuredWidth, measuredHeight);
             this.h.draw(canvas);
@@ -100,7 +100,7 @@ public final class lb0 extends View {
                 if (this.f == null) {
                     Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
                     this.f = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(pqb.w0(null, pqb.Bf, false), PorterDuff.Mode.MULTIPLY));
+                    drawable.setColorFilter(new PorterDuffColorFilter(xrb.w0(null, xrb.Bf, false), PorterDuff.Mode.MULTIPLY));
                 }
                 this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
                 this.f.draw(canvas);
@@ -111,15 +111,15 @@ public final class lb0 extends View {
                 this.r = paint3;
                 paint3.setColor(-1);
             }
-            this.r.setAlpha(Math.round(Utilities.i(lmVar.c, 1.0f, 0.0f) * 255.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, gl.M(1.5f), this.r);
-            canvas.drawCircle(measuredWidth - (gl.M(5.0f) * lmVar.c), measuredHeight, gl.M(1.5f), this.r);
-            canvas.drawCircle((gl.M(5.0f) * lmVar.c) + measuredWidth, measuredHeight, gl.M(1.5f), this.r);
+            this.r.setAlpha(Math.round(Utilities.i(mmVar.c, 1.0f, 0.0f) * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, hl.M(1.5f), this.r);
+            canvas.drawCircle(measuredWidth - (hl.M(5.0f) * mmVar.c), measuredHeight, hl.M(1.5f), this.r);
+            canvas.drawCircle((hl.M(5.0f) * mmVar.c) + measuredWidth, measuredHeight, hl.M(1.5f), this.r);
         }
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), TLObject.FLAG_30));
     }
 }

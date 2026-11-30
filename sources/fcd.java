@@ -1,29 +1,42 @@
 // default package
 
-import android.content.Context;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fcd implements fkd, dt3, cr2, mmf {
-    @Override // dt3
-    public final int a(Context context, String str, boolean z) {
-        return ft3.d(context, str, z);
+public final class fcd extends fad {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fcd(sb4 sb4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    @Override // dt3
-    public final int b(Context context, String str) {
-        return ft3.a(context, str);
+    @Override // fad
+    public final void T(Status status, gj7 gj7Var) {
+        switch (this.c) {
+            case 0:
+                n4f.b(status, gj7Var, this.d);
+                break;
+            default:
+                super.T(status, gj7Var);
+                break;
+        }
     }
 
-    @Override // cr2
-    public final Object b0(jm2 jm2Var) {
-        return new fc9(jm2Var.d(pde.class));
-    }
-
-    @Override // fkd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    @Override // fad
+    public final void V(Status status, ij7 ij7Var) {
+        switch (this.c) {
+            case 1:
+                n4f.b(status, ij7Var, this.d);
+                break;
+            default:
+                super.V(status, ij7Var);
+                break;
+        }
     }
 }

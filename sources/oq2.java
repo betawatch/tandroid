@@ -1,53 +1,69 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class oq2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final cr2 f;
-    public final Set g;
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public dr2 f;
+    public final HashSet g;
+
+    public oq2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(y39.a(cls));
+        for (Class cls2 : clsArr) {
+            v0f.a(cls2, "Null interface");
+            this.b.add(y39.a(cls2));
+        }
+    }
+
+    public final void a(cf3 cf3Var) {
+        if (this.b.contains(cf3Var.a)) {
+            wd6.i("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(cf3Var);
+        }
+    }
+
+    public final pq2 b() {
+        if (!(this.f != null)) {
+            llb.g("Missing required property: factory.");
+            return null;
+        }
+        return new pq2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public oq2(String str, Set set, Set set2, int i, int i2, cr2 cr2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = cr2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
-    }
-
-    public static nq2 a(q29 q29Var) {
-        return new nq2(q29Var, new q29[0]);
-    }
-
-    public static nq2 b(Class cls) {
-        return new nq2(cls, new Class[0]);
-    }
-
-    public static oq2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(q29.a(cls));
-        for (Class cls2 : clsArr) {
-            bze.a(cls2, "Null interface");
-            hashSet.add(q29.a(cls2));
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            llb.g("Instantiation type has already been set.");
         }
-        return new oq2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new mq2(obj, (byte) 0), hashSet3);
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public oq2(y39 y39Var, y39... y39VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(y39Var);
+        for (y39 y39Var2 : y39VarArr) {
+            v0f.a(y39Var2, "Null interface");
+        }
+        Collections.addAll(this.b, y39VarArr);
     }
 }

@@ -1,48 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zna implements a86, m7 {
-    public final /* synthetic */ coa a;
+import android.content.Context;
+import android.content.Intent;
+import android.content.LocusId;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import java.util.Arrays;
 
-    public /* synthetic */ zna(coa coaVar) {
-        this.a = coaVar;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class zna {
+    public final aoa a;
 
-    @Override // a86
-    public final void H() {
-        coa coaVar = this.a;
-        coaVar.d();
-        coaVar.a.invalidate();
-    }
-
-    @Override // m7
-    public final void g(int i) {
-        d6 d6Var = this.a.a.f0;
-        if (d6Var != null) {
-            d6Var.b(i);
+    public zna(Context context, ShortcutInfo shortcutInfo) {
+        ga8[] ga8VarArr;
+        String string;
+        aoa aoaVar = new aoa();
+        this.a = aoaVar;
+        aoaVar.a = context;
+        aoaVar.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        aoaVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        aoaVar.d = shortcutInfo.getActivity();
+        aoaVar.e = shortcutInfo.getShortLabel();
+        aoaVar.f = shortcutInfo.getLongLabel();
+        aoaVar.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
+        } else {
+            shortcutInfo.isEnabled();
         }
+        aoaVar.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        ig6 ig6Var = null;
+        if (extras == null || !extras.containsKey("extraPersonCount")) {
+            ga8VarArr = null;
+        } else {
+            int i = extras.getInt("extraPersonCount");
+            ga8VarArr = new ga8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                ga8 ga8Var = new ga8();
+                ga8Var.a = string2;
+                ga8Var.b = null;
+                ga8Var.c = string3;
+                ga8Var.d = string4;
+                ga8Var.e = z;
+                ga8Var.f = z2;
+                ga8VarArr[i2] = ga8Var;
+                i2 = i3;
+            }
+        }
+        aoaVar.i = ga8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        aoa aoaVar2 = this.a;
+        if (i4 < 29) {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                ig6Var = new ig6(string);
+            }
+        } else if (shortcutInfo.getLocusId() != null) {
+            LocusId locusId = shortcutInfo.getLocusId();
+            w0f.a(locusId, "locusId cannot be null");
+            String id = locusId.getId();
+            if (TextUtils.isEmpty(id)) {
+                wd6.i("id cannot be empty");
+                throw null;
+            }
+            ig6Var = new ig6(id);
+        }
+        aoaVar2.k = ig6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
     }
 
-    @Override // a86
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // a86
-    public final boolean n(float f) {
-        return false;
-    }
-
-    @Override // a86
-    public final void c() {
-    }
-
-    @Override // a86
-    public final void p() {
-    }
-
-    @Override // a86
-    public final void j(boolean z) {
+    public final aoa a() {
+        aoa aoaVar = this.a;
+        if (TextUtils.isEmpty(aoaVar.e)) {
+            wd6.i("Shortcut must have a non-empty label");
+            return null;
+        }
+        Intent[] intentArr = aoaVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return aoaVar;
+        }
+        wd6.i("Shortcut must have an intent");
+        return null;
     }
 }

@@ -1,35 +1,10 @@
 // default package
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class te2 implements ResultCallback {
-    public final /* synthetic */ jf2 a;
-    public final /* synthetic */ xe2 b;
-
-    public te2(xe2 xe2Var, jf2 jf2Var) {
-        this.b = xe2Var;
-        this.a = jf2Var;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        ArrayList d = this.a.d(7);
-        xe2 xe2Var = this.b;
-        ep7.f(xe2Var.a).d(new la2(this, d, (byte) 9));
-        xe2Var.U1 = false;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+public final class te2 extends f76 {
+    @Override // f76
+    public final int n(int i) {
+        return super.n(i) * 6;
     }
 }

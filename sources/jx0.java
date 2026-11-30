@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jx0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,8 +21,8 @@ public final /* synthetic */ class jx0 implements ValueAnimator.AnimatorUpdateLi
             case 0:
                 nx0 nx0Var = lx0Var.H;
                 nx0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                nx0Var.e0();
-                nx0Var.n0(nx0Var.b.getTranslationY());
+                nx0Var.f0();
+                nx0Var.o0(nx0Var.b.getTranslationY());
                 lx0Var.invalidate();
                 break;
             case 1:
@@ -50,7 +50,7 @@ public final /* synthetic */ class jx0 implements ValueAnimator.AnimatorUpdateLi
                 if (ex0Var != null) {
                     ex0Var.invalidate();
                 }
-                nx0Var5.e0();
+                nx0Var5.f0();
                 break;
         }
     }

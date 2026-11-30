@@ -1,31 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class y83 {
-    public static final n03 b = new n03();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final dz2 e = new dz2((byte) 14);
-    public final be9 a;
+import org.telegram.tgnet.TLObject;
 
-    public y83(be9 be9Var) {
-        this.a = be9Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class y83 extends lx2 {
+    public cc9 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ a93 c;
+    public int d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y83(a93 a93Var, lx2 lx2Var) {
+        super(lx2Var);
+        this.c = a93Var;
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length < 0 || length > 1) {
-            kr5.i("Invalid input received");
-            return null;
-        }
-        StringBuilder sb = new StringBuilder(str2.length() + str.length());
-        for (int i = 0; i < str.length(); i++) {
-            sb.append(str.charAt(i));
-            if (str2.length() > i) {
-                sb.append(str2.charAt(i));
-            }
-        }
-        return sb.toString();
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.i(null, false, this);
     }
 }

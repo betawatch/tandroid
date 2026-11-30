@@ -1,42 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u19 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z19 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ u19(z19 z19Var, byte b) {
-        this.a = b;
-        this.b = z19Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class u19 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
+
+    public u19() {
+        a();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z19 z19Var = this.b;
-        switch (b) {
-            case 0:
-                if (z19Var.h == null && z19Var.d != null && !z19Var.isFinished && z19Var.getParentActivity() != null) {
-                    z19Var.e0(z19Var.d.H0(), 0.0f, true);
-                    z19Var.h.setVisibility(4);
-                    wy3 wy3Var = z19Var.y;
-                    if (wy3Var != null) {
-                        wy3Var.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                wy3 wy3Var2 = z19Var.y;
-                if (wy3Var2 != null) {
-                    wy3Var2.invalidate();
-                }
-                z19Var.l0();
-                break;
-            default:
-                z19Var.j0();
-                break;
+    public final void a() {
+        int M = hl.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, hl.O(4.98f));
+        this.a.lineTo(hl.O(4.95f), hl.O(9.0f));
+        this.a.lineTo(M - hl.O(4.95f), hl.O(9.0f));
+        this.a.lineTo(f, hl.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(hl.O(1.0f));
+        this.c = hl.p;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c != hl.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(hl.O(7.56f), hl.O(8.0f), hl.M(18.0f) - hl.O(7.56f), hl.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return hl.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return hl.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

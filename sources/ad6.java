@@ -1,35 +1,64 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ad6 {
-    public final Uri a;
-    public final String b;
+public final class ad6 extends cm7 {
+    public final cdd l;
+    public n56 m;
+    public o31 n;
 
-    public ad6(Uri uri) {
-        this(uri, uri.toString());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public ad6(cdd cddVar) {
+        this.l = cddVar;
+        if (cddVar.a == null) {
+            cddVar.a = this;
+        } else {
+            llb.g("There is already a listener registered");
+            throw null;
         }
-        if (!(obj instanceof ad6)) {
-            return false;
+    }
+
+    @Override // cm7
+    public final void e() {
+        cdd cddVar = this.l;
+        cddVar.b = true;
+        cddVar.d = false;
+        cddVar.c = false;
+        cddVar.i.drainPermits();
+        cddVar.c();
+    }
+
+    @Override // cm7
+    public final void f() {
+        this.l.b = false;
+    }
+
+    @Override // cm7
+    public final void h(fu7 fu7Var) {
+        super.h(fu7Var);
+        this.m = null;
+        this.n = null;
+    }
+
+    public final void j() {
+        n56 n56Var = this.m;
+        o31 o31Var = this.n;
+        if (n56Var == null || o31Var == null) {
+            return;
         }
-        ad6 ad6Var = (ad6) obj;
-        return Objects.equals(this.a, ad6Var.a) && Objects.equals(this.b, ad6Var.b);
+        super.h(o31Var);
+        d(n56Var, o31Var);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public ad6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        sb.append("LoaderInfo{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" #0 : ");
+        Class<?> cls = this.l.getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append("}}");
+        return sb.toString();
     }
 }

@@ -1,43 +1,84 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class yk3 extends ccc {
+public class yk3 extends jdc {
     public final int Q;
     public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
+    public final boolean S;
+    public final xk3 T;
     public final ArrayList U;
     public final ArrayList V;
-    public boolean W;
+    public final ArrayList W;
     public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final ih3 f0;
+    public boolean Y;
+    public final SpannableStringBuilder Z;
+    public int a0;
+    public int b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final tk3 i0;
+    public boolean j0;
+    public final lk3 k0;
 
-    public yk3(l99 l99Var, Activity activity, int i, int i2) {
-        super(l99Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
+    public yk3(ra9 ra9Var, Context context, int i, int i2, boolean z, trb trbVar) {
+        super(ra9Var, context, i, 0, true, null, trbVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
-        this.Y = new ArrayList();
-        uz9 uz9Var = (uz9) this;
-        this.f0 = new ih3(uz9Var, (byte) 10);
-        this.w = new t82(uz9Var, (byte) 20);
+        this.W = new ArrayList();
+        this.i0 = new tk3(this, (byte) 0);
+        this.j0 = true;
+        this.k0 = new lk3(this, (byte) 1);
+        this.w = new u82(this, (byte) 19);
         this.Q = i;
         this.R = i2;
+        this.S = z;
+        this.T = new xk3(i, new tk3(this, (byte) 1));
+        this.Z = hl.E2(hl.O2(xd6.M0(2131754162, null), -1, 0, new he0(this, trbVar, context), null), true);
         O(false);
+        qu6.d0(i).P0(true);
+    }
+
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.h0);
+        ra9 ra9Var = this.d;
+        if (isEmpty) {
+            if (!this.j0) {
+                if (ra9Var != null) {
+                    for (int i = 0; i < ra9Var.getChildCount(); i++) {
+                        if (!(ra9Var.getChildAt(i) instanceof ul4)) {
+                        }
+                    }
+                }
+            }
+            this.T.a();
+            break;
+        }
+        if (this.e0 && !this.c0 && ra9Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= ra9Var.getChildCount()) {
+                    break;
+                }
+                if (!(ra9Var.getChildAt(i2) instanceof ul4)) {
+                    i2++;
+                } else if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
+                    X(true);
+                }
+            }
+        }
+        this.j0 = false;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
@@ -47,40 +88,40 @@ public abstract class yk3 extends ccc {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void W(boolean z) {
-        this.Z = true;
-        int i = this.d0 + 1;
-        this.d0 = i;
+    public final void X(boolean z) {
+        this.c0 = true;
+        int i = this.g0 + 1;
+        this.g0 = i;
         TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = true;
+        tL_messages_searchGlobal.broadcasts_only = false;
         int i2 = this.R;
         if (i2 != 0) {
             tL_messages_searchGlobal.flags |= 1;
             tL_messages_searchGlobal.folder_id = i2;
         }
-        tL_messages_searchGlobal.q = this.e0;
+        tL_messages_searchGlobal.q = this.h0;
         tL_messages_searchGlobal.limit = 25;
         tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
         int i3 = this.Q;
         if (z) {
-            ArrayList arrayList = this.S;
+            ArrayList arrayList = this.W;
             if (!arrayList.isEmpty()) {
-                y57 y57Var = (y57) b00.g(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = y57Var.e1();
-                if (y57Var.k.peer_id == null) {
+                a77 a77Var = (a77) b00.g(1, arrayList);
+                tL_messages_searchGlobal.offset_rate = this.f0;
+                tL_messages_searchGlobal.offset_id = a77Var.e1();
+                if (a77Var.k.peer_id == null) {
                     tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
                 } else {
-                    tL_messages_searchGlobal.offset_peer = ce7.s1(i3).m1(y57Var.k.peer_id);
+                    tL_messages_searchGlobal.offset_peer = ef7.s1(i3).m1(a77Var.k.peer_id);
                 }
-                gl.e3(new rs1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
+                hl.e3(new rs1(this, i, tL_messages_searchGlobal, z, (byte) 2), !z ? 800L : 0L);
                 if (z) {
-                    this.a0 = true;
+                    this.d0 = true;
                     TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 20;
-                    tL_contacts_search.broadcasts = true;
-                    tL_contacts_search.q = this.e0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new hc((byte) 0), new ze2(this, tL_contacts_search, (byte) 12));
+                    tL_contacts_search.limit = 30;
+                    tL_contacts_search.bots = true;
+                    tL_contacts_search.q = this.h0;
+                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new ic((byte) 0), new af2(this, tL_contacts_search, (byte) 11));
                     return;
                 }
                 return;
@@ -89,30 +130,8 @@ public abstract class yk3 extends ccc {
         tL_messages_searchGlobal.offset_rate = 0;
         tL_messages_searchGlobal.offset_id = 0;
         tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        gl.e3(new rs1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
+        hl.e3(new rs1(this, i, tL_messages_searchGlobal, z, (byte) 2), !z ? 800L : 0L);
         if (z) {
         }
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = ce7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = ce7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && fd2.V(M0) && fd2.t0(M0) && !fd2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
-                }
-            }
-        }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

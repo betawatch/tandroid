@@ -1,72 +1,65 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class cr3 {
-    public final br3 b;
-    public final br3 c;
-    public long e;
-    public final RenderNode a = xk1.k();
-    public final Rect d = new Rect();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class cr3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
 
-    public cr3(dr3 dr3Var) {
-        boolean z = dr3Var.a;
-        boolean z2 = dr3Var.c;
-        if (!z) {
-            if (z2) {
-                br3 br3Var = new br3(dr3Var, "blur", 0, false);
-                this.b = br3Var;
-                byte b = dr3Var.b ? (byte) 16 : (byte) 8;
-                br3Var.e = b;
-                br3Var.f = b;
-                br3Var.d(gl.O(40.0f), yz.m());
-                this.c = null;
-                return;
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else {
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
             }
-            br3 br3Var2 = new br3(dr3Var, "blur", 1, false);
-            this.b = br3Var2;
-            br3Var2.e = (byte) 8;
-            br3Var2.f = (byte) 8;
-            br3Var2.c(gl.O(40.0f));
-            br3Var2.e(yz.m());
-            this.c = null;
-            return;
         }
-        if (z2) {
-            br3 br3Var3 = new br3(dr3Var, "glass", 0, true);
-            this.c = br3Var3;
-            br3Var3.e = (byte) 4;
-            br3Var3.f = (byte) 4;
-            br3Var3.d(gl.O(6.0f), yz.m());
-        } else {
-            br3 br3Var4 = new br3(dr3Var, "glass", 1, true);
-            this.c = br3Var4;
-            br3Var4.e = (byte) 4;
-            br3Var4.f = (byte) 4;
-            br3Var4.c(gl.O(6.0f));
-            br3Var4.e(yz.m());
-        }
-        br3 br3Var5 = new br3(dr3Var, "blur", 0, false);
-        this.b = br3Var5;
-        br3Var5.e = (byte) 8;
-        br3Var5.f = (byte) 8;
-        br3Var5.c(gl.O(38.34f));
+        return ~i4;
     }
 
-    public final void a(RectF rectF) {
-        float f = rectF.left;
-        int round = Math.round(f - (f % 16.0f));
-        Rect rect = this.d;
-        rect.left = round;
-        float f2 = rectF.top;
-        rect.top = Math.round(f2 - (f2 % 16.0f));
-        float f3 = rectF.right;
-        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
-        float f4 = rectF.bottom;
-        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
+        }
+        return ~i3;
+    }
+
+    public static synchronized long c() {
+        synchronized (cr3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return xa3.d(a.b).b();
+            }
+            return (long) a;
+        }
+    }
+
+    public static boolean d() {
+        return c() >= 3000000;
     }
 }

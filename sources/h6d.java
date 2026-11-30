@@ -1,43 +1,91 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class h6d {
-    public static final h6d c;
-    public static final h6d d;
-    public static final h6d e;
-    public static final h6d f;
-    public static final /* synthetic */ h6d[] h;
-    public static final /* synthetic */ s44 n;
-    public final char a;
-    public final char b;
+public final class h6d extends k6d {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final i94 f = new i94(i94.c);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    static {
-        h6d h6dVar = new h6d("OBJ", 0, '{', '}');
-        c = h6dVar;
-        h6d h6dVar2 = new h6d("LIST", 1, '[', ']');
-        d = h6dVar2;
-        h6d h6dVar3 = new h6d("MAP", 2, '{', '}');
-        e = h6dVar3;
-        h6d h6dVar4 = new h6d("POLY_OBJ", 3, '[', ']');
-        f = h6dVar4;
-        h6d[] h6dVarArr = {h6dVar, h6dVar2, h6dVar3, h6dVar4};
-        h = h6dVarArr;
-        n = new s44(h6dVarArr);
+    public static void e(View view) {
+        y5d i = i(view);
+        if (i != null) {
+            i.b();
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2));
+            }
+        }
     }
 
-    public h6d(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
+    public static void f(View view, a7d a7dVar, boolean z) {
+        y5d i = i(view);
+        if (i != null) {
+            i.a = a7dVar;
+            if (!z) {
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), a7dVar, z);
+            }
+        }
     }
 
-    public static h6d valueOf(String str) {
-        return (h6d) Enum.valueOf(h6d.class, str);
+    public static void g(View view, a7d a7dVar, List list) {
+        y5d i = i(view);
+        if (i != null) {
+            i.c(a7dVar, list);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), a7dVar, list);
+            }
+        }
     }
 
-    public static h6d[] values() {
-        return (h6d[]) h.clone();
+    public static void h(View view, gbb gbbVar) {
+        y5d i = i(view);
+        if (i != null) {
+            if (i.c == 0) {
+                Iterator it = i.d.iterator();
+                while (it.hasNext()) {
+                    ((x5d) it.next()).v();
+                }
+            }
+            i.c++;
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), gbbVar);
+            }
+        }
+    }
+
+    public static y5d i(View view) {
+        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
+        if (tag instanceof g6d) {
+            return ((g6d) tag).a;
+        }
+        return null;
     }
 }

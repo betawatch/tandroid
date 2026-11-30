@@ -1,32 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ms6 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ot6 b;
-    public final /* synthetic */ TLRPC.StickerSet c;
+public final /* synthetic */ class ms6 implements Runnable {
+    public final /* synthetic */ qu6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ int n;
 
-    public /* synthetic */ ms6(ot6 ot6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = ot6Var;
-        this.c = stickerSet;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ms6(qu6 qu6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = qu6Var;
+        this.b = j;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        ot6 ot6Var = this.b;
-        switch (b) {
-            case 0:
-                ot6Var.h1(stickerSet.id, false);
-                break;
-            default:
-                ot6Var.i1(stickerSet.id, false);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j = this.b;
+        boolean B = ig3.B(j);
+        boolean z = this.c;
+        int i = this.d;
+        byte b = this.e;
+        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
+        qu6 qu6Var = this.a;
+        long j2 = this.h;
+        if (z2 || (this.f == 1 && !B)) {
+            qu6Var.f0(b, this.n, j, j2, false);
         }
+        if (z2) {
+            return;
+        }
+        if (!z) {
+            qu6Var.L1(b, i, j, j2);
+        }
+        qu6Var.getNotificationCenter().k(lq7.W, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
 }

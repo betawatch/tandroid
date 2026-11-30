@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class df1 implements p89, oz4 {
+public final /* synthetic */ class df1 implements v99, j05 {
     public final /* synthetic */ yf1 a;
 
-    @Override // p89
-    public final void f() {
+    @Override // v99
+    public final void e() {
         this.a.g1();
     }
 
-    @Override // oz4
-    public final void q(int i) {
+    @Override // j05
+    public final void j(int i) {
         this.a.Q0(i);
     }
 }

@@ -21,29 +21,29 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
+public class ActionBarOverlayLayout extends ViewGroup implements nn7, on7 {
     public static final int[] S = {R.attr.actionBarSize, android.R.attr.windowContentOverlay};
     public final Rect E;
     public final Rect F;
     public final Rect G;
-    public i5d H;
-    public i5d I;
-    public i5d J;
-    public i5d K;
+    public a7d H;
+    public a7d I;
+    public a7d J;
+    public a7d K;
     public c8 L;
     public OverScroller M;
     public ViewPropertyAnimator N;
     public final h0 O;
     public final b8 P;
     public final b8 Q;
-    public final u29 R;
+    public final a49 R;
     public int a;
     public int b;
     public ContentFrameLayout c;
     public ActionBarContainer d;
-    public ia3 e;
+    public la3 e;
     public Drawable f;
     public boolean h;
     public boolean n;
@@ -59,16 +59,16 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         this.E = new Rect();
         this.F = new Rect();
         this.G = new Rect();
-        i5d i5dVar = i5d.b;
-        this.H = i5dVar;
-        this.I = i5dVar;
-        this.J = i5dVar;
-        this.K = i5dVar;
+        a7d a7dVar = a7d.b;
+        this.H = a7dVar;
+        this.I = a7dVar;
+        this.J = a7dVar;
+        this.K = a7dVar;
         this.O = new h0(this, (byte) 2);
         this.P = new b8(this, (byte) 0);
         this.Q = new b8(this, (byte) 1);
         c(context);
-        this.R = new u29((byte) 3);
+        this.R = new a49((byte) 3);
     }
 
     public static boolean a(View view, Rect rect, boolean z) {
@@ -133,10 +133,10 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
     public final void d(int i) {
         e();
         if (i == 2) {
-            ((a0c) this.e).getClass();
+            ((h1c) this.e).getClass();
             Log.i("ToolbarWidgetWrapper", "Progress display unsupported");
         } else if (i == 5) {
-            ((a0c) this.e).getClass();
+            ((h1c) this.e).getClass();
             Log.i("ToolbarWidgetWrapper", "Progress display unsupported");
         } else {
             if (i != 109) {
@@ -163,16 +163,16 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
     }
 
     public final void e() {
-        ia3 wrapper;
+        la3 wrapper;
         if (this.c == null) {
             this.c = (ContentFrameLayout) findViewById(R.id.action_bar_activity_content);
             this.d = (ActionBarContainer) findViewById(R.id.action_bar_container);
             KeyEvent.Callback findViewById = findViewById(R.id.action_bar);
-            if (findViewById instanceof ia3) {
-                wrapper = (ia3) findViewById;
+            if (findViewById instanceof la3) {
+                wrapper = (la3) findViewById;
             } else {
                 if (!(findViewById instanceof Toolbar)) {
-                    wtb.i("Can't make a decor toolbar out of ".concat(findViewById.getClass().getSimpleName()));
+                    llb.g("Can't make a decor toolbar out of ".concat(findViewById.getClass().getSimpleName()));
                     return;
                 }
                 wrapper = ((Toolbar) findViewById).getWrapper();
@@ -181,36 +181,36 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         }
     }
 
-    public final void f(j37 j37Var, c47 c47Var) {
+    public final void f(l47 l47Var, e57 e57Var) {
         e();
-        a0c a0cVar = (a0c) this.e;
-        Toolbar toolbar = a0cVar.a;
-        b9 b9Var = a0cVar.m;
+        h1c h1cVar = (h1c) this.e;
+        Toolbar toolbar = h1cVar.a;
+        b9 b9Var = h1cVar.m;
         if (b9Var == null) {
             b9Var = new b9(toolbar.getContext());
-            a0cVar.m = b9Var;
+            h1cVar.m = b9Var;
         }
-        b9Var.e = c47Var;
-        if (j37Var == null && toolbar.a == null) {
+        b9Var.e = e57Var;
+        if (l47Var == null && toolbar.a == null) {
             return;
         }
         toolbar.f();
-        j37 j37Var2 = toolbar.a.G;
-        if (j37Var2 == j37Var) {
+        l47 l47Var2 = toolbar.a.G;
+        if (l47Var2 == l47Var) {
             return;
         }
-        if (j37Var2 != null) {
-            j37Var2.r(toolbar.e0);
-            j37Var2.r(toolbar.f0);
+        if (l47Var2 != null) {
+            l47Var2.r(toolbar.e0);
+            l47Var2.r(toolbar.f0);
         }
         if (toolbar.f0 == null) {
-            toolbar.f0 = new vzb(toolbar);
+            toolbar.f0 = new c1c(toolbar);
         }
         b9Var.H = true;
         Context context = toolbar.s;
-        if (j37Var != null) {
-            j37Var.b(b9Var, context);
-            j37Var.b(toolbar.f0, toolbar.s);
+        if (l47Var != null) {
+            l47Var.b(b9Var, context);
+            l47Var.b(toolbar.f0, toolbar.s);
         } else {
             b9Var.k(context, null);
             toolbar.f0.k(toolbar.s, null);
@@ -253,29 +253,29 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
 
     public CharSequence getTitle() {
         e();
-        return ((a0c) this.e).a.getTitle();
+        return ((h1c) this.e).a.getTitle();
     }
 
-    @Override // lm7
+    @Override // nn7
     public final void k(int i, View view) {
         if (i == 0) {
             onStopNestedScroll(view);
         }
     }
 
-    @Override // mm7
+    @Override // on7
     public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         m(view, i, i2, i3, i4, i5);
     }
 
-    @Override // lm7
+    @Override // nn7
     public final void m(View view, int i, int i2, int i3, int i4, int i5) {
         if (i5 == 0) {
             onNestedScroll(view, i, i2, i3, i4);
         }
     }
 
-    @Override // lm7
+    @Override // nn7
     public final boolean n(View view, View view2, int i, int i2) {
         return i2 == 0 && onStartNestedScroll(view, view2, i);
     }
@@ -283,17 +283,17 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
     @Override // android.view.View
     public final WindowInsets onApplyWindowInsets(WindowInsets windowInsets) {
         e();
-        i5d h = i5d.h(this, windowInsets);
+        a7d h = a7d.h(this, windowInsets);
         boolean a = a(this.d, new Rect(h.b(), h.d(), h.c(), h.a()), false);
-        WeakHashMap weakHashMap = zjc.a;
+        WeakHashMap weakHashMap = hlc.a;
         Rect rect = this.E;
-        rjc.b(this, h, rect);
+        zkc.b(this, h, rect);
         int i = rect.left;
         int i2 = rect.top;
         int i3 = rect.right;
         int i4 = rect.bottom;
-        f5d f5dVar = h.a;
-        i5d m = f5dVar.m(i, i2, i3, i4);
+        x6d x6dVar = h.a;
+        a7d m = x6dVar.m(i, i2, i3, i4);
         this.H = m;
         boolean z = true;
         if (!this.I.equals(m)) {
@@ -309,15 +309,15 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         if (z) {
             requestLayout();
         }
-        return f5dVar.a().a.c().a.b().g();
+        return x6dVar.a().a.c().a.b().g();
     }
 
     @Override // android.view.View
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         c(getContext());
-        WeakHashMap weakHashMap = zjc.a;
-        pjc.c(this);
+        WeakHashMap weakHashMap = hlc.a;
+        xkc.c(this);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -353,7 +353,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         int max = Math.max(0, this.d.getMeasuredWidth() + ((ViewGroup.MarginLayoutParams) d8Var).leftMargin + ((ViewGroup.MarginLayoutParams) d8Var).rightMargin);
         int max2 = Math.max(0, this.d.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) d8Var).topMargin + ((ViewGroup.MarginLayoutParams) d8Var).bottomMargin);
         int combineMeasuredStates = View.combineMeasuredStates(0, this.d.getMeasuredState());
-        WeakHashMap weakHashMap = zjc.a;
+        WeakHashMap weakHashMap = hlc.a;
         boolean z = (getWindowSystemUiVisibility() & 256) != 0;
         if (z) {
             measuredHeight = this.a;
@@ -366,25 +366,25 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         Rect rect = this.E;
         Rect rect2 = this.G;
         rect2.set(rect);
-        i5d i5dVar = this.H;
-        this.J = i5dVar;
+        a7d a7dVar = this.H;
+        this.J = a7dVar;
         if (this.n || z) {
-            lr5 b = lr5.b(i5dVar.b(), this.J.d() + measuredHeight, this.J.c(), this.J.a());
-            i5d i5dVar2 = this.J;
+            os5 b = os5.b(a7dVar.b(), this.J.d() + measuredHeight, this.J.c(), this.J.a());
+            a7d a7dVar2 = this.J;
             int i3 = Build.VERSION.SDK_INT;
-            y4d x4dVar = i3 >= 34 ? new x4d(i5dVar2) : i3 >= 30 ? new w4d(i5dVar2) : i3 >= 29 ? new v4d(i5dVar2) : new u4d(i5dVar2);
-            x4dVar.g(b);
-            this.J = x4dVar.b();
+            q6d p6dVar = i3 >= 34 ? new p6d(a7dVar2) : i3 >= 30 ? new o6d(a7dVar2) : i3 >= 29 ? new n6d(a7dVar2) : new m6d(a7dVar2);
+            p6dVar.g(b);
+            this.J = p6dVar.b();
         } else {
             rect2.top += measuredHeight;
             rect2.bottom = rect2.bottom;
-            this.J = i5dVar.a.m(0, measuredHeight, 0, 0);
+            this.J = a7dVar.a.m(0, measuredHeight, 0, 0);
         }
         a(this.c, rect2, true);
         if (!this.K.equals(this.J)) {
-            i5d i5dVar3 = this.J;
-            this.K = i5dVar3;
-            zjc.b(this.c, i5dVar3);
+            a7d a7dVar3 = this.J;
+            this.K = a7dVar3;
+            hlc.b(this.c, a7dVar3);
         }
         measureChildWithMargins(this.c, i, 0, i2, 0);
         d8 d8Var2 = (d8) this.c.getLayoutParams();
@@ -425,17 +425,17 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
 
     @Override // android.view.ViewGroup, android.view.ViewParent
     public final void onNestedScrollAccepted(View view, View view2, int i) {
-        m4d m4dVar;
-        slc slcVar;
+        e6d e6dVar;
+        anc ancVar;
         this.R.b = i;
         this.x = getActionBarHideOffset();
         b();
         c8 c8Var = this.L;
-        if (c8Var == null || (slcVar = (m4dVar = (m4d) c8Var).s) == null) {
+        if (c8Var == null || (ancVar = (e6dVar = (e6d) c8Var).s) == null) {
             return;
         }
-        slcVar.a();
-        m4dVar.s = null;
+        ancVar.a();
+        e6dVar.s = null;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -470,23 +470,23 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         boolean z2 = (i & 256) != 0;
         c8 c8Var = this.L;
         if (c8Var != null) {
-            m4d m4dVar = (m4d) c8Var;
-            m4dVar.o = !z2;
+            e6d e6dVar = (e6d) c8Var;
+            e6dVar.o = !z2;
             if (z || !z2) {
-                if (m4dVar.p) {
-                    m4dVar.p = false;
-                    m4dVar.d(true);
+                if (e6dVar.p) {
+                    e6dVar.p = false;
+                    e6dVar.d(true);
                 }
-            } else if (!m4dVar.p) {
-                m4dVar.p = true;
-                m4dVar.d(true);
+            } else if (!e6dVar.p) {
+                e6dVar.p = true;
+                e6dVar.d(true);
             }
         }
         if ((i2 & 256) == 0 || this.L == null) {
             return;
         }
-        WeakHashMap weakHashMap = zjc.a;
-        pjc.c(this);
+        WeakHashMap weakHashMap = hlc.a;
+        xkc.c(this);
     }
 
     @Override // android.view.View
@@ -495,11 +495,11 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
         this.b = i;
         c8 c8Var = this.L;
         if (c8Var != null) {
-            ((m4d) c8Var).n = i;
+            ((e6d) c8Var).n = i;
         }
     }
 
-    @Override // lm7
+    @Override // nn7
     public final void q(View view, View view2, int i, int i2) {
         if (i2 == 0) {
             onNestedScrollAccepted(view, view2, i);
@@ -514,12 +514,12 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
     public void setActionBarVisibilityCallback(c8 c8Var) {
         this.L = c8Var;
         if (getWindowToken() != null) {
-            ((m4d) this.L).n = this.b;
+            ((e6d) this.L).n = this.b;
             int i = this.y;
             if (i != 0) {
                 onWindowSystemUiVisibilityChanged(i);
-                WeakHashMap weakHashMap = zjc.a;
-                pjc.c(this);
+                WeakHashMap weakHashMap = hlc.a;
+                xkc.c(this);
             }
         }
     }
@@ -541,16 +541,16 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
 
     public void setIcon(int i) {
         e();
-        a0c a0cVar = (a0c) this.e;
-        a0cVar.d = i != 0 ? vtd.a(a0cVar.a.getContext(), i) : null;
-        a0cVar.c();
+        h1c h1cVar = (h1c) this.e;
+        h1cVar.d = i != 0 ? svd.a(h1cVar.a.getContext(), i) : null;
+        h1cVar.c();
     }
 
     public void setLogo(int i) {
         e();
-        a0c a0cVar = (a0c) this.e;
-        a0cVar.e = i != 0 ? vtd.a(a0cVar.a.getContext(), i) : null;
-        a0cVar.c();
+        h1c h1cVar = (h1c) this.e;
+        h1cVar.e = i != 0 ? svd.a(h1cVar.a.getContext(), i) : null;
+        h1cVar.c();
     }
 
     public void setOverlayMode(boolean z) {
@@ -560,21 +560,21 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
 
     public void setWindowCallback(Window.Callback callback) {
         e();
-        ((a0c) this.e).k = callback;
+        ((h1c) this.e).k = callback;
     }
 
     public void setWindowTitle(CharSequence charSequence) {
         e();
-        a0c a0cVar = (a0c) this.e;
-        if (a0cVar.g) {
+        h1c h1cVar = (h1c) this.e;
+        if (h1cVar.g) {
             return;
         }
-        Toolbar toolbar = a0cVar.a;
-        a0cVar.h = charSequence;
-        if ((a0cVar.b & 8) != 0) {
+        Toolbar toolbar = h1cVar.a;
+        h1cVar.h = charSequence;
+        if ((h1cVar.b & 8) != 0) {
             toolbar.setTitle(charSequence);
-            if (a0cVar.g) {
-                zjc.m(toolbar.getRootView(), charSequence);
+            if (h1cVar.g) {
+                hlc.m(toolbar.getRootView(), charSequence);
             }
         }
     }
@@ -591,9 +591,9 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
 
     public void setIcon(Drawable drawable) {
         e();
-        a0c a0cVar = (a0c) this.e;
-        a0cVar.d = drawable;
-        a0cVar.c();
+        h1c h1cVar = (h1c) this.e;
+        h1cVar.d = drawable;
+        h1cVar.c();
     }
 
     public void setShowingForActionMode(boolean z) {
@@ -610,7 +610,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements lm7, mm7 {
     public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
     }
 
-    @Override // lm7
+    @Override // nn7
     public final void r(View view, int i, int i2, int[] iArr, int i3) {
     }
 }

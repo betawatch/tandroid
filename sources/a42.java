@@ -10,44 +10,44 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class a42 extends k12 {
-    public final x24 n;
-    public final l99 r;
-    public final a66 s;
+    public final a34 n;
+    public final ra9 r;
+    public final e76 s;
     public final HorizontalScrollView w;
     public final boolean x;
 
-    public a42(s12 s12Var, Context context, kqb kqbVar, boolean z) {
-        super(s12Var, kqbVar, context);
+    public a42(s12 s12Var, Context context, trb trbVar, boolean z) {
+        super(s12Var, trbVar, context);
         this.x = z;
         this.f = true;
         e eVar = s12Var.Z1;
         boolean z2 = !z;
-        x24 x24Var = new x24(eVar, z2, z, false, getContext(), true, null, null, false, kqbVar, false, true);
-        this.n = x24Var;
-        x24Var.x0 = false;
-        x24Var.H(z2, z, false, false);
-        x24Var.o2 = true;
-        n04 n04Var = x24Var.y;
-        if (n04Var != null) {
-            n04Var.setVisibility(8);
+        a34 a34Var = new a34(eVar, z2, z, false, getContext(), true, null, null, false, trbVar, false, true);
+        this.n = a34Var;
+        a34Var.x0 = false;
+        a34Var.H(z2, z, false, false);
+        a34Var.o2 = true;
+        q04 q04Var = a34Var.y;
+        if (q04Var != null) {
+            q04Var.setVisibility(8);
         }
-        x24Var.p2 = true;
-        ImageView imageView = x24Var.E;
+        a34Var.p2 = true;
+        ImageView imageView = a34Var.E;
         if (imageView != null) {
             imageView.setVisibility(8);
         }
-        x24Var.S2 = true;
-        addView(x24Var, que.c(-1.0f, -1));
-        HorizontalScrollView x = x24Var.x(z2 ? 1 : 0);
-        this.w = x;
-        l99 w = x24Var.w(z2 ? 1 : 0);
-        this.r = w;
-        w.j(new y(this, (byte) 20));
-        this.s = (a66) w.getLayoutManager();
-        x.setTranslationY(Math.max(0, getCurrentItemTop()));
+        a34Var.S2 = true;
+        addView(a34Var, rwe.c(-1.0f, -1));
+        HorizontalScrollView w = a34Var.w(z2 ? 1 : 0);
+        this.w = w;
+        ra9 v = a34Var.v(z2 ? 1 : 0);
+        this.r = v;
+        v.j(new y(this, (byte) 20));
+        this.s = (e76) v.getLayoutManager();
+        w.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x003d  */
@@ -61,32 +61,32 @@ public final class a42 extends k12 {
         int i3;
         int M;
         int M2;
-        l99 l99Var;
+        ra9 ra9Var;
         ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        if (!gl.P1()) {
-            Point point = gl.q;
+        if (!hl.P1()) {
+            Point point = hl.q;
             if (point.x > point.y) {
                 i3 = (int) (i2 / 3.5f);
-                M = i3 - gl.M(52.0f);
+                M = i3 - hl.M(52.0f);
                 if (M < 0) {
                     M = 0;
                 }
-                M2 = gl.M(36.0f) + M;
-                l99Var = this.r;
-                if (l99Var.getPaddingTop() == M2) {
-                    l99Var.setPadding(gl.M(6.0f), M2, gl.M(6.0f), gl.M(48.0f));
+                M2 = hl.M(36.0f) + M;
+                ra9Var = this.r;
+                if (ra9Var.getPaddingTop() == M2) {
+                    ra9Var.setPadding(hl.M(6.0f), M2, hl.M(6.0f), hl.M(48.0f));
                     return;
                 }
                 return;
             }
         }
         i3 = (i2 / 5) << 1;
-        M = i3 - gl.M(52.0f);
+        M = i3 - hl.M(52.0f);
         if (M < 0) {
         }
-        M2 = gl.M(36.0f) + M;
-        l99Var = this.r;
-        if (l99Var.getPaddingTop() == M2) {
+        M2 = hl.M(36.0f) + M;
+        ra9Var = this.r;
+        if (ra9Var.getPaddingTop() == M2) {
         }
     }
 
@@ -97,7 +97,7 @@ public final class a42 extends k12 {
             s12Var.U2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        s12Var.U2.setTitle(sc6.M0(this.x ? 2131745372 : 2131745378, null));
+        s12Var.U2.setTitle(xd6.M0(this.x ? 2131745372 : 2131745378, null));
         this.s.g1(0, 0);
     }
 
@@ -108,25 +108,25 @@ public final class a42 extends k12 {
 
     @Override // k12
     public int getCurrentItemTop() {
-        l99 l99Var = this.r;
-        if (l99Var.getChildCount() <= 0) {
-            l99Var.setTopGlowOffset(l99Var.getPaddingTop());
+        ra9 ra9Var = this.r;
+        if (ra9Var.getChildCount() <= 0) {
+            ra9Var.setTopGlowOffset(ra9Var.getPaddingTop());
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        View childAt = l99Var.getChildAt(0);
-        v89 v89Var = (v89) l99Var.H(childAt);
-        int top = childAt.getTop() - gl.M(36.0f);
-        int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || v89Var == null || v89Var.b() != 0) {
+        View childAt = ra9Var.getChildAt(0);
+        ba9 ba9Var = (ba9) ra9Var.H(childAt);
+        int top = childAt.getTop() - hl.M(36.0f);
+        int M = hl.M(7.0f);
+        if (top < hl.M(7.0f) || ba9Var == null || ba9Var.b() != 0) {
             top = M;
         }
-        l99Var.setTopGlowOffset(top);
+        ra9Var.setTopGlowOffset(top);
         return top;
     }
 
     @Override // k12
     public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
+        return hl.M(56.0f) + getListTopPadding();
     }
 
     @Override // k12
@@ -145,8 +145,8 @@ public final class a42 extends k12 {
         this.w.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
 
-    public void setDelegate(y14 y14Var) {
-        this.n.setDelegate(y14Var);
+    public void setDelegate(b24 b24Var) {
+        this.n.setDelegate(b24Var);
     }
 
     @Override // android.view.View

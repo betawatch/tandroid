@@ -1,224 +1,35 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.CheckBox;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class zxc extends FrameLayout implements hqb {
-    public int a;
-    public boolean b;
-    public final yxc[] c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Drawable w;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zxc implements ngc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kyc b;
 
-    public zxc(Context context, int i) {
-        super(context);
-        this.b = true;
-        this.d = (byte) 3;
-        this.c = new yxc[i];
-        final int i2 = 0;
-        while (true) {
-            yxc[] yxcVarArr = this.c;
-            if (i2 >= yxcVarArr.length) {
-                Paint paint = new Paint();
-                this.n = paint;
-                paint.setColor(855638016);
-                this.r = new Paint(1);
-                this.w = b00.e(context, R.drawable.background_selected);
-                Paint paint2 = new Paint();
-                this.s = paint2;
-                paint2.setColor(pqb.w0(null, pqb.Ci, false));
-                return;
-            }
-            final yxc yxcVar = new yxc(this, context);
-            yxcVarArr[i2] = yxcVar;
-            yxcVar.setClipToOutline(true);
-            addView(yxcVar);
-            yxcVar.setOnClickListener(new zd((Object) this, (Object) yxcVar, i2, (byte) 21));
-            yxcVar.setOnLongClickListener(new View.OnLongClickListener() { // from class: xxc
-                @Override // android.view.View.OnLongClickListener
-                public final boolean onLongClick(View view) {
-                    int i3 = i2;
-                    return zxc.this.b(yxcVar.h, i3);
-                }
-            });
-            i2++;
-        }
+    public /* synthetic */ zxc(kyc kycVar, byte b) {
+        this.a = b;
+        this.b = kycVar;
     }
 
-    public abstract void a(int i, Object obj);
-
-    public boolean b(Object obj, int i) {
-        return false;
-    }
-
-    public final void c(int i, boolean z, boolean z2) {
-        yxc yxcVar = this.c[i];
-        mb0 mb0Var = yxcVar.a;
-        CheckBox checkBox = yxcVar.c;
-        if (checkBox.getVisibility() != 0) {
-            checkBox.setVisibility(0);
+    @Override // ngc
+    public final void a(Object obj) {
+        byte b = this.a;
+        kyc kycVar = this.b;
+        switch (b) {
+            case 0:
+                kycVar.q0((String) obj);
+                break;
+            case 1:
+                kycVar.r0 = (TL_wallet.walletTransaction) obj;
+                break;
+            case 2:
+                kycVar.r0 = (TL_wallet.walletTransaction) obj;
+                break;
+            default:
+                kycVar.r0 = (TL_wallet.walletTransaction) obj;
+                break;
         }
-        checkBox.b(z, z2);
-        AnimatorSet animatorSet = yxcVar.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            yxcVar.f = null;
-        }
-        if (z2) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            yxcVar.f = animatorSet2;
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(mb0Var, "scaleX", z ? 0.8875f : 1.0f), ObjectAnimator.ofFloat(mb0Var, "scaleY", z ? 0.8875f : 1.0f));
-            yxcVar.f.setDuration(200L);
-            yxcVar.f.addListener(new t3a((byte) 16, yxcVar, z));
-            yxcVar.f.start();
-        } else {
-            mb0Var.setScaleX(z ? 0.8875f : 1.0f);
-            mb0Var.setScaleY(z ? 0.8875f : 1.0f);
-        }
-        yxcVar.invalidate();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        int i2 = 0;
-        while (true) {
-            yxc[] yxcVarArr = this.c;
-            if (i2 >= yxcVarArr.length) {
-                return;
-            }
-            okc okcVar = null;
-            if ((z || z2) && (i2 == 0 || i2 == i - 1)) {
-                yxc yxcVar = yxcVarArr[i2];
-                int M = gl.M(16.0f);
-                boolean z5 = i2 == 0;
-                boolean z6 = i2 == i + (-1);
-                xi xiVar = pkc.a;
-                if ((z5 || z6) && (z || z2)) {
-                    z3 = z;
-                    z4 = z2;
-                    okcVar = new okc(M, z5, z3, z6, z4);
-                } else {
-                    z3 = z;
-                    z4 = z2;
-                }
-                yxcVar.setOutlineProvider(okcVar);
-            } else {
-                yxcVarArr[i2].setOutlineProvider(null);
-                z3 = z;
-                z4 = z2;
-            }
-            yxcVarArr[i2].setVisibility(i2 < i ? 0 : 8);
-            yxcVarArr[i2].clearAnimation();
-            i2++;
-            z = z3;
-            z2 = z4;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void e(Object obj, int i, int i2, Object obj2) {
-        this.h = i;
-        yxc[] yxcVarArr = this.c;
-        if (obj == null) {
-            yxcVarArr[i2].setVisibility(8);
-            yxcVarArr[i2].clearAnimation();
-        } else {
-            yxcVarArr[i2].setVisibility(0);
-            yxcVarArr[i2].a(obj, obj2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        for (int i = 0; i < this.d; i++) {
-            this.c[i].invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.d == 1) {
-            super.onLayout(z, i, i2, i3, i4);
-            return;
-        }
-        int M = gl.M(12.0f);
-        int M2 = this.e ? gl.M(12.0f) : 0;
-        for (int i5 = 0; i5 < this.d; i5++) {
-            yxc[] yxcVarArr = this.c;
-            int measuredWidth = yxcVarArr[i5].getMeasuredWidth();
-            yxc yxcVar = yxcVarArr[i5];
-            yxcVar.layout(M, M2, M + measuredWidth, yxcVar.getMeasuredHeight() + M2);
-            M = ck9.w(3.0f, measuredWidth, M);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = 0;
-        if (this.d == 1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30), km8.E(3.0f, this.a, TLObject.FLAG_30));
-            setPadding(0, 0, 0, gl.M(3.0f));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(dp1.h(this.d, 1, 3, 24));
-        int i4 = M / this.d;
-        boolean z = this.h;
-        int M2 = (z == 0 || z == 2 || z == 3) ? gl.M(180.0f) : i4;
-        setMeasuredDimension(size, gl.M(this.f ? 12.0f : 3.0f) + (this.e ? gl.M(12.0f) : 0) + M2);
-        while (true) {
-            byte b = this.d;
-            if (i3 >= b) {
-                return;
-            }
-            this.c[i3].measure(View.MeasureSpec.makeMeasureSpec(i3 == b + (-1) ? M : i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30));
-            M -= i4;
-            i3++;
-        }
-    }
-
-    public void setSize(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    @Override // hqb
-    public final void updateColors() {
-        try {
-            this.s.setColor(pqb.w0(null, pqb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

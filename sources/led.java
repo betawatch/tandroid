@@ -1,20 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class led {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
 
-    public led(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class led extends yea {
+    public final vp2 b;
+    public final /* synthetic */ rgd c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public led(rgd rgdVar, vp2 vp2Var) {
+        super((byte) 2);
+        this.c = rgdVar;
+        vp2Var.getClass();
+        this.b = vp2Var;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(uv6.o(String.valueOf(obj), "=", String.valueOf(this.c), mqb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
+            }
+            d3Var.next();
+            d3Var.remove();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
     }
 }

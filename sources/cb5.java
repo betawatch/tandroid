@@ -1,48 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cb5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hb5 b;
-
-    public /* synthetic */ cb5(hb5 hb5Var, byte b) {
-        this.a = b;
-        this.b = hb5Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        hb5 hb5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hb5Var.a0 = floatValue;
-                hb5Var.b0.setAlpha(floatValue);
-                hb5Var.a.invalidate();
-                break;
-            default:
-                db5 db5Var = hb5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
-                }
-                if (z && !hb5Var.I0) {
-                    hb5Var.x0.setAlpha(1.0f);
-                    hb5Var.I0 = true;
-                    db5Var.d.a();
-                }
-                float f = floatValue2 * 180.0f;
-                hb5Var.x0.setRotationY(f);
-                db5Var.d.setRotationY(f);
-                break;
+public final class cb5 extends vd5 {
+    @Override // vd5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (hl.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

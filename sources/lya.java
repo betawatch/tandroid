@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lya implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fw4 b;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ lya(fw4 fw4Var, byte b) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lya implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oya b;
+
+    public /* synthetic */ lya(oya oyaVar, byte b) {
         this.a = b;
-        this.b = fw4Var;
+        this.b = oyaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        fw4 fw4Var = this.b;
+        oya oyaVar = this.b;
         switch (b) {
             case 0:
-                fw4Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                oyaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oyaVar.d(oyaVar.b0);
                 break;
             case 1:
-                fw4Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                gl.d3(new lya(fw4Var, (byte) 3));
+                float x = b00.x((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                oyaVar.A0 = x;
+                FrameLayout frameLayout = oyaVar.b;
+                frameLayout.setScaleX(x);
+                frameLayout.setScaleY(oyaVar.A0);
+                oyaVar.invalidate();
                 break;
             default:
-                fw4Var.a(Boolean.FALSE, null);
+                oyaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oyaVar.d(oyaVar.b0);
                 break;
         }
     }

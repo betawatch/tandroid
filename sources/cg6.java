@@ -1,106 +1,156 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ig6 b;
+public final class cg6 extends t44 {
+    public final uf6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
 
-    public /* synthetic */ cg6(ig6 ig6Var, byte b) {
-        this.a = b;
-        this.b = ig6Var;
+    public cg6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        uf6 uf6Var = new uf6(context, f);
+        this.s0 = uf6Var;
+        uf6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        uf6Var.e(0, this.u0);
+        addView(uf6Var, rwe.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        int i2 = 0;
-        r4 = false;
-        r4 = false;
-        boolean z = false;
-        ig6 ig6Var = this.b;
-        switch (b) {
-            case 0:
-                ig6Var.o();
-                break;
-            case 1:
-                ig6Var.postDelayed(new cg6(ig6Var, (byte) 2), 150L);
-                cg6 cg6Var = ig6Var.T;
-                ig6Var.removeCallbacks(cg6Var);
-                ig6Var.postDelayed(cg6Var, 3000L);
-                ig6Var.S = true;
-                break;
-            case 2:
-                gg6 gg6Var = ig6Var.a;
-                gg6Var.e = false;
-                gg6Var.f[0].requestFocus();
-                while (true) {
-                    xk2[] xk2VarArr = gg6Var.f;
-                    if (i >= xk2VarArr.length) {
-                        break;
-                    } else {
-                        xk2VarArr[i].A(0.0f);
-                        i++;
-                    }
-                }
-            case 3:
-                ig6Var.postDelayed(new cg6(ig6Var, (byte) 5), 150L);
-                break;
-            case 4:
-                hg6 hg6Var = ig6Var.R;
-                ig6Var.S = false;
-                int i3 = 0;
-                while (true) {
-                    xk2[] xk2VarArr2 = ig6Var.a.f;
-                    if (i3 >= xk2VarArr2.length) {
-                        if (hg6Var.getCurrentView() != ig6Var.e) {
-                            hg6Var.showNext();
-                            FrameLayout frameLayout = ig6Var.h;
-                            if (ig6Var.f.getVisibility() != 0 && ig6Var.a0.G != 3 && !ig6Var.Q) {
-                                z = true;
-                            }
-                            gl.U3(frameLayout, z, 1.0f, true, true);
-                            break;
-                        }
-                    } else {
-                        xk2VarArr2[i3].A(0.0f);
-                        i3++;
-                    }
-                }
-                break;
-            case 5:
-                gg6 gg6Var2 = ig6Var.a;
-                gg6Var2.e = false;
-                gg6Var2.f[0].requestFocus();
-                while (true) {
-                    xk2[] xk2VarArr3 = gg6Var2.f;
-                    if (i2 >= xk2VarArr3.length) {
-                        break;
-                    } else {
-                        xk2VarArr3[i2].A(0.0f);
-                        i2++;
-                    }
-                }
-            case 6:
-                ig6Var.p(true);
-                break;
-            case 7:
-                ig6Var.q();
-                break;
-            default:
-                m49 m49Var = ig6Var.x;
-                m49Var.getAnimatedDrawable().I(0, false, false);
-                m49Var.d();
-                gg6 gg6Var3 = ig6Var.a;
-                if (gg6Var3 != null && gg6Var3.f != null) {
-                    gg6Var3.setText("");
-                    gg6Var3.f[0].requestFocus();
-                    break;
-                }
-                break;
+    public static String q(double d) {
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String k = jl9.k(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(k);
+        sb.append(floor2 <= 0.0d ? "0" : "");
+        sb.append(floor2 < 10.0d ? "0" : "");
+        String k2 = jl9.k(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(k2);
+        sb2.append(floor3 <= 0.0d ? "0" : "");
+        sb2.append(floor3 < 10.0d ? "0" : "");
+        return jl9.k(sb2, (int) floor3, "\"");
+    }
+
+    @Override // t44
+    public final s44 a() {
+        return new bg6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override // t44
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override // t44
+    public o99 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new o99();
         }
+        float scaleX = viewGroup.getScaleX();
+        float M = (hl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (hl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = jl9.e(M, 2.0f, getPositionX(), scaleX);
+        return new o99(e, jl9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // t44
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override // t44
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override // t44
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override // t44
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str2 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            sb.append(d > 0.0d ? "N" : "S");
+            sb.append(" ");
+            sb.append(q(d2));
+            sb.append(d2 > 0.0d ? "E" : "W");
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str2 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
+        }
+        uf6 uf6Var = this.s0;
+        uf6Var.d(i, str2);
+        uf6Var.setText(str);
+        m();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

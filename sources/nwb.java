@@ -1,159 +1,68 @@
 // default package
 
-import java.util.Locale;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class nwb extends jv5 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public fy m;
+public final class nwb {
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
 
-    public nwb(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+    public nwb(String str) {
+        this.b = str;
     }
 
-    public final void A() {
-        if (this.m == null) {
-            this.m = new fy();
+    public static void a(mwb mwbVar) {
+        if (mwbVar != null) {
+            if (mwbVar.b < 0) {
+                nwb nwbVar = mwbVar.e;
+                int i = nwbVar.a;
+                nwbVar.a = i - 1;
+                mwbVar.d = i;
+            }
+            mwbVar.b = System.currentTimeMillis();
         }
-        String str = this.g;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            String trim = str.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
-                fy fyVar = this.m;
-                String str2 = this.g;
-                int h = fyVar.h(str2);
-                if (h != -1) {
-                    fyVar.c[h] = sb2;
-                } else {
-                    int i = fyVar.a;
-                    int i2 = i + 1;
-                    if (i2 < i) {
-                        kr5.i("Must be true");
-                        return;
+    }
+
+    public static void b(nwb nwbVar) {
+        if (nwbVar != null) {
+            ArrayList arrayList = nwbVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - nwbVar.c;
+            StringBuilder sb = new StringBuilder(nwbVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((mwb) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
                     }
-                    String[] strArr = fyVar.b;
-                    int length = strArr.length;
-                    if (length < i2) {
-                        int i3 = length >= 4 ? i << 1 : 4;
-                        if (i2 <= i3) {
-                            i2 = i3;
-                        }
-                        String[] strArr2 = new String[i2];
-                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                        fyVar.b = strArr2;
-                        String[] strArr3 = fyVar.c;
-                        String[] strArr4 = new String[i2];
-                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                        fyVar.c = strArr4;
-                    }
-                    String[] strArr5 = fyVar.b;
-                    int i4 = fyVar.a;
-                    strArr5[i4] = str2;
-                    fyVar.c[i4] = sb2;
-                    fyVar.a = i4 + 1;
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
                 }
             }
-        }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        jv5.t(sb);
-        this.i = null;
-    }
-
-    @Override // jv5
-    /* renamed from: B, reason: merged with bridge method [inline-methods] */
-    public nwb s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        jv5.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
-        }
-        this.g = valueOf;
-    }
-
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
-        } else {
-            sb.append(str);
+            ed4.b(sb.toString());
         }
     }
 
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
+    public static void c(nwb nwbVar, String str) {
+        if (nwbVar != null) {
+            nwbVar.d.add(new lwb(nwbVar, str));
         }
     }
 
-    public final void y(String str) {
-        String str2 = this.e;
-        if (str2 != null) {
-            str = str2.concat(str);
+    public static mwb d(nwb nwbVar, String str) {
+        if (nwbVar == null) {
+            return null;
         }
-        this.e = str;
-        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
-    }
-
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
-        }
-        kr5.i("Must be false");
-        return null;
+        mwb mwbVar = new mwb(nwbVar, str);
+        nwbVar.d.add(mwbVar);
+        return mwbVar;
     }
 }

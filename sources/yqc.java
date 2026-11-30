@@ -1,31 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class yqc extends AnimatorListenerAdapter {
-    public final /* synthetic */ zqc a;
+public final class yqc extends Drawable {
+    public final int a = -15130842;
 
-    public yqc(zqc zqcVar) {
-        this.a = zqcVar;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        zqc zqcVar = this.a;
-        zqcVar.e = zqcVar.c;
-        zqcVar.f = zqcVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        zqcVar.c = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
-        zqcVar.d = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
-        ValueAnimator valueAnimator = zqcVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

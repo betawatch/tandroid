@@ -1,83 +1,176 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class e48 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ int[] d;
+public final class e48 extends FrameLayout implements wq3 {
+    public final TextView a;
+    public final TextView b;
+    public final de0 c;
+    public final u59 d;
+    public int e;
+    public g2a f;
+    public final int h;
+    public final /* synthetic */ g48 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e48(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public e48(g48 g48Var, Activity activity) {
+        super(activity);
+        int i;
+        this.n = g48Var;
+        i = ((e) g48Var).currentAccount;
+        this.h = yq3.q(i).k();
+        this.d = new u59(this);
+        de0 de0Var = new de0(activity);
+        this.c = de0Var;
+        addView(de0Var, rwe.d(48, 48.0f, (xd6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        vsb.X(textView, xrb.G6, null);
+        tn8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((xd6.a0 ? 5 : 3) | 16);
+        boolean z = xd6.a0;
+        addView(textView, rwe.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        vsb.X(textView2, xrb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(xd6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        boolean z2 = xd6.a0;
+        addView(textView2, rwe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = gl.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
-            }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
-            }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
-                }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
-        }
-        this.a = false;
-        super.onMeasure(i, i2);
+    @Override // wq3
+    public final void A(boolean z) {
+        a(false);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
+    @Override // wq3
+    public final void M(String str) {
+        this.d.e(true, 1.0f);
+        a(true);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String s = zc4.s(null, this.f);
+        zc4.H(wec.t0);
+        boolean exists = zc4.J(this.f).exists();
+        boolean isEmpty = TextUtils.isEmpty(s);
+        u59 u59Var = this.d;
+        if (isEmpty) {
+            u59Var.d(null, false, false);
             return;
         }
-        super.requestLayout();
+        g2a g2aVar = this.f;
+        String str = g2aVar.c;
+        g48 g48Var = this.n;
+        if (str != null) {
+            if (g2aVar.d != null) {
+                i4 = ((e) g48Var).currentAccount;
+                yq3.q(i4).v(this);
+                u59Var.d(null, false, z);
+                this.e = -1;
+                return;
+            }
+            i3 = ((e) g48Var).currentAccount;
+            yq3.q(i3).a(this.f.c, null, this);
+            this.e = 1;
+            Float s2 = lp5.z().s(this.f.c);
+            u59Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+            u59Var.e(false, s2 != null ? s2.floatValue() : 0.0f);
+            invalidate();
+            return;
+        }
+        if (exists) {
+            i2 = ((e) g48Var).currentAccount;
+            yq3.q(i2).v(this);
+            this.e = -1;
+            u59Var.d(null, false, z);
+            invalidate();
+            return;
+        }
+        i = ((e) g48Var).currentAccount;
+        yq3.q(i).a(s, null, this);
+        this.e = 1;
+        Float s3 = lp5.z().s(s);
+        u59Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+        u59Var.e(z, s3 != null ? s3.floatValue() : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view == this.c) {
+            this.d.a(canvas);
+        }
+        return drawChild;
+    }
+
+    @Override // wq3
+    public int getObserverTag() {
+        return this.h;
+    }
+
+    @Override // wq3
+    public final void h(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+        if (this.e != 1) {
+            a(false);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // wq3
+    public final void l(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(xd6.a0 ? 0.0f : hl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(20.0f) : 0), getMeasuredHeight() - 1, xrb.j0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        de0 de0Var = this.c;
+        int measuredWidth = ((de0Var.getMeasuredWidth() - hl.M(24.0f)) / 2) + de0Var.getLeft();
+        int measuredHeight = ((de0Var.getMeasuredHeight() - hl.M(24.0f)) / 2) + de0Var.getTop();
+        this.d.f(measuredWidth, measuredHeight, hl.M(24.0f) + measuredWidth, hl.M(24.0f) + measuredHeight);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), tn8.E(64.0f, 1, TLObject.FLAG_30));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

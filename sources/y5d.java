@@ -1,49 +1,87 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class y5d {
-    public static final y5d a;
-    public static final y5d b;
-    public static final y5d c;
-    public static final y5d d;
-    public static final y5d e;
-    public static final y5d f;
-    public static final y5d h;
-    public static final y5d n;
-    public static final y5d r;
-    public static final /* synthetic */ y5d[] s;
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public a7d a;
+    public final FrameLayout b;
+    public int c;
+    public final gc9 d = new gc9(0, false);
 
-    static {
-        y5d y5dVar = new y5d("INT", 0);
-        a = y5dVar;
-        y5d y5dVar2 = new y5d("LONG", 1);
-        b = y5dVar2;
-        y5d y5dVar3 = new y5d("FLOAT", 2);
-        c = y5dVar3;
-        y5d y5dVar4 = new y5d("DOUBLE", 3);
-        d = y5dVar4;
-        y5d y5dVar5 = new y5d("BOOLEAN", 4);
-        e = y5dVar5;
-        y5d y5dVar6 = new y5d("STRING", 5);
-        f = y5dVar6;
-        o51 o51Var = o51.c;
-        y5d y5dVar7 = new y5d("BYTE_STRING", 6);
-        h = y5dVar7;
-        y5d y5dVar8 = new y5d("ENUM", 7);
-        n = y5dVar8;
-        y5d y5dVar9 = new y5d("MESSAGE", 8);
-        r = y5dVar9;
-        s = new y5d[]{y5dVar, y5dVar2, y5dVar3, y5dVar4, y5dVar5, y5dVar6, y5dVar7, y5dVar8, y5dVar9};
+    public y5d(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = hlc.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            j6d.g(frameLayout, this);
+            return;
+        }
+        PathInterpolator pathInterpolator = h6d.e;
+        View.OnApplyWindowInsetsListener g6dVar = new g6d(frameLayout, this);
+        frameLayout.setTag(R.id.tag_window_insets_animation_callback, g6dVar);
+        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(g6dVar);
+        }
     }
 
-    public static y5d valueOf(String str) {
-        return (y5d) Enum.valueOf(y5d.class, str);
+    public static a7d a(a7d a7dVar, View view, View view2) {
+        if (view == null || view2 == null || a7dVar == null) {
+            return null;
+        }
+        RectF rectF = e;
+        if (!xmc.c(view, view2, rectF)) {
+            return null;
+        }
+        Rect rect = f;
+        rectF.round(rect);
+        int i = rect.left;
+        int i2 = rect.top;
+        int width = view2.getWidth() - rect.right;
+        int height = view2.getHeight() - rect.bottom;
+        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+            return a7dVar;
+        }
+        return a7dVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
     }
 
-    public static y5d[] values() {
-        return (y5d[]) s.clone();
+    public final void b() {
+        int i = this.c - 1;
+        this.c = i;
+        if (i == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((x5d) it.next()).O();
+            }
+        }
+    }
+
+    public final void c(a7d a7dVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((l6d) it.next()).a.c();
+        }
+        if (uxd.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                x5d x5dVar = (x5d) it2.next();
+                a7d a = a(a7dVar, x5dVar.Q(), this.b);
+                if (a != null) {
+                    x5dVar.o(a);
+                }
+            }
+        }
     }
 }

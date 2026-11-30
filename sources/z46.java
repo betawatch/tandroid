@@ -1,46 +1,27 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.PremiumPreviewFragment;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class z46 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final mda c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z46 implements ed, b99 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o56 b;
-
-    public /* synthetic */ z46(o56 o56Var, byte b) {
-        this.a = b;
-        this.b = o56Var;
+    static {
+        String str = egc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    @Override // b99
-    public final boolean e(int i, View view) {
-        o56 o56Var = this.b;
-        o56Var.n1.getOnItemClickListener().e(i, view);
-        if (o56Var.c2 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        o56 o56Var = this.b;
-        switch (b) {
-            case 0:
-                o56Var.F2.presentFragment(new PremiumPreviewFragment(0, null));
-                o56Var.dismiss();
-                hdVar.dismiss();
-                break;
-            default:
-                hdVar.dismiss();
-                o56Var.a1();
-                break;
-        }
+    public z46(int i, long j, mda mdaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = mdaVar;
     }
 }

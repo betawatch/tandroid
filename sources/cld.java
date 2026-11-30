@@ -1,57 +1,70 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class cld extends BasePendingResult {
-    public t29 o;
-    public final boolean p;
-    public final /* synthetic */ dc9 q;
+public final class cld extends umd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ kd9 t;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cld(dc9 dc9Var, boolean z) {
-        super(null);
-        this.q = dc9Var;
-        this.p = z;
+    public /* synthetic */ cld(kd9 kd9Var, double d, byte b) {
+        super(kd9Var, false);
+        this.r = b;
+        this.t = kd9Var;
+        this.s = d;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ sg9 d(Status status) {
-        return new lkd(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final vgd o() {
-        t29 t29Var = this.o;
-        if (t29Var != null) {
-            return t29Var;
-        }
-        t29 t29Var2 = new t29(this, (byte) 26);
-        this.o = t29Var2;
-        return t29Var2;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw uv6.l(it);
-            }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((cc9) it2.next()).f();
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (cgd unused) {
-            a(new lkd(new Status(2100, null, null, null), (byte) 1));
+    @Override // umd
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        kd9 kd9Var = this.t;
+        switch (b) {
+            case 0:
+                gid gidVar = kd9Var.c;
+                nid o = o();
+                gidVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
+                }
+                JSONObject jSONObject = new JSONObject();
+                long l = gidVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", gidVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
+                }
+                gidVar.n(l, jSONObject.toString());
+                gidVar.n.a(l, o);
+                return;
+            default:
+                gid gidVar2 = kd9Var.c;
+                nid o2 = o();
+                if (gidVar2.f == null) {
+                    throw new uhd();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = gidVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    r0f.i(gidVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", gidVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                gidVar2.n(l2, jSONObject3.toString());
+                gidVar2.u.a(l2, o2);
+                return;
         }
     }
 }

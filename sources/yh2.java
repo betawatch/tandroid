@@ -1,200 +1,152 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class yh2 implements x43 {
-    public final ArrayList a;
+public final class yh2 {
+    public final String a;
+    public final sv6 b;
+    public final Uri c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public yh2(byte b) {
-        switch (b) {
-            case 2:
-                this.a = new ArrayList();
-                break;
-            case 3:
-                this.a = new ArrayList();
-                break;
-            default:
-                this.a = new ArrayList();
-                break;
-        }
-    }
-
-    @Override // x43
-    public final long a(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return Long.MIN_VALUE;
-        }
-        if (j < ((y43) arrayList.get(0)).b) {
-            return ((y43) arrayList.get(0)).b;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((y43) arrayList.get(i)).b;
-            if (j < j2) {
-                long j3 = ((y43) arrayList.get(i - 1)).d;
-                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
-            }
-        }
-        long j4 = ((y43) ate.b(arrayList)).d;
-        if (j4 == -9223372036854775807L || j >= j4) {
-            return Long.MIN_VALUE;
-        }
-        return j4;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
-    @Override // x43
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(y43 y43Var, long j) {
-        boolean z;
-        int size;
-        long j2 = y43Var.b;
-        yye.f(j2 != -9223372036854775807L);
-        if (j2 <= j) {
-            long j3 = y43Var.d;
-            if (j3 == -9223372036854775807L || j < j3) {
-                z = true;
-                ArrayList arrayList = this.a;
-                for (size = arrayList.size() - 1; size >= 0; size--) {
-                    if (j2 >= ((y43) arrayList.get(size)).b) {
-                        arrayList.add(size + 1, y43Var);
-                        return z;
-                    }
-                    if (((y43) arrayList.get(size)).b <= j) {
-                        z = false;
-                    }
-                }
-                arrayList.add(0, y43Var);
-                return z;
-            }
-        }
-        z = false;
-        ArrayList arrayList2 = this.a;
-        while (size >= 0) {
-        }
-        arrayList2.add(0, y43Var);
-        return z;
-    }
-
-    @Override // x43
-    public final op5 c(long j) {
-        int f = f(j);
-        if (f == 0) {
-            mp5 mp5Var = op5.b;
-            return rb9.e;
-        }
-        y43 y43Var = (y43) this.a.get(f - 1);
-        long j2 = y43Var.d;
-        if (j2 == -9223372036854775807L || j < j2) {
-            return y43Var.a;
-        }
-        mp5 mp5Var2 = op5.b;
-        return rb9.e;
-    }
-
-    @Override // x43
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // x43
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty() || j < ((y43) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((y43) arrayList.get(i)).b;
-            if (j == j2) {
-                return j2;
-            }
-            if (j < j2) {
-                y43 y43Var = (y43) arrayList.get(i - 1);
-                long j3 = y43Var.d;
-                return (j3 == -9223372036854775807L || j3 > j) ? y43Var.b : j3;
-            }
-        }
-        y43 y43Var2 = (y43) ate.b(arrayList);
-        long j4 = y43Var2.d;
-        return (j4 == -9223372036854775807L || j < j4) ? y43Var2.b : j4;
-    }
-
-    @Override // x43
-    public final void e(long j) {
-        int f = f(j);
-        if (f == 0) {
-            return;
-        }
-        ArrayList arrayList = this.a;
-        long j2 = ((y43) arrayList.get(f - 1)).d;
-        if (j2 == -9223372036854775807L || j2 >= j) {
-            f--;
-        }
-        arrayList.subList(0, f).clear();
-    }
-
-    public final int f(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                return arrayList.size();
-            }
-            if (j < ((y43) arrayList.get(i)).b) {
-                return i;
-            }
-            i++;
-        }
-    }
-
-    public final synchronized List g() {
-        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
-    }
-
-    public final xh2 h(int i) {
-        return (xh2) this.a.get(i);
-    }
-
-    public final ArrayList i(int i, int i2, int i3, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.a;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        int size = arrayList3.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList3.get(i4);
-            i4++;
-            int[] iArr = (int[]) obj;
-            if (!z || iArr[2] != 0) {
-                if (i3 != 0) {
-                    if (iArr[2] <= i3) {
-                        arrayList.add(iArr);
-                        arrayList2.remove(iArr);
-                    }
-                } else if (iArr[0] == i) {
-                    if (i2 != 0 && iArr[1] != i2) {
-                    }
-                    arrayList.add(iArr);
-                    arrayList2.remove(iArr);
-                }
-            }
-        }
-        return arrayList;
-    }
-
     public yh2(xh2 xh2Var) {
-        ArrayList arrayList = new ArrayList(1);
-        this.a = arrayList;
-        arrayList.add(xh2Var);
-    }
-
-    public yh2(ArrayList arrayList) {
-        this.a = arrayList;
+        String str;
+        int i;
+        sv6 sv6Var;
+        Bundle bundle;
+        StringBuilder sb;
+        StringBuilder sb2;
+        String str2;
+        String str3;
+        int i2;
+        str = (String) xh2Var.c;
+        this.a = str;
+        str.getClass();
+        i = 3;
+        switch (str) {
+            case "image/jpeg":
+            case "image/png":
+                i = 4;
+                sv6Var = (sv6) xh2Var.h;
+                sv6Var = sv6Var == null ? new sv6(i) : sv6Var;
+                bundle = sv6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) xh2Var.e;
+                if (str2 != null) {
+                    sb.append(str2);
+                }
+                str3 = (String) xh2Var.f;
+                if (str3 != null) {
+                    sb2.append(str3);
+                }
+                i2 = xh2Var.a;
+                if (i2 != 0 && xh2Var.b != 0) {
+                    sv6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
+                    int i3 = xh2Var.b;
+                    sv6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
+                    if (sb2.length() > 0) {
+                        sb2.append(' ');
+                    }
+                    sb2.append("(");
+                    sb2.append(xh2Var.a);
+                    sb2.append("x");
+                    sb2.append(xh2Var.b);
+                    sb2.append(")");
+                }
+                if (sb.length() > 0) {
+                    sv6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
+                } else {
+                    sv6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
+                }
+                if (sb2.length() > 0) {
+                    sv6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
+                    break;
+                }
+                break;
+            case "application/x-mpegURL":
+            case "video/mp4":
+                i = 1;
+                sv6Var = (sv6) xh2Var.h;
+                if (sv6Var == null) {
+                }
+                bundle = sv6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) xh2Var.e;
+                if (str2 != null) {
+                }
+                str3 = (String) xh2Var.f;
+                if (str3 != null) {
+                }
+                i2 = xh2Var.a;
+                if (i2 != 0) {
+                    sv6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
+                    int i32 = xh2Var.b;
+                    sv6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
+                    if (sb2.length() > 0) {
+                    }
+                    sb2.append("(");
+                    sb2.append(xh2Var.a);
+                    sb2.append("x");
+                    sb2.append(xh2Var.b);
+                    sb2.append(")");
+                    break;
+                }
+                if (sb.length() > 0) {
+                }
+                if (sb2.length() > 0) {
+                }
+                break;
+            default:
+                if (!str.startsWith("audio/")) {
+                    sv6Var = null;
+                    break;
+                }
+                sv6Var = (sv6) xh2Var.h;
+                if (sv6Var == null) {
+                }
+                bundle = sv6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) xh2Var.e;
+                if (str2 != null) {
+                }
+                str3 = (String) xh2Var.f;
+                if (str3 != null) {
+                }
+                i2 = xh2Var.a;
+                if (i2 != 0) {
+                }
+                if (sb.length() > 0) {
+                }
+                if (sb2.length() > 0) {
+                }
+                break;
+        }
+        this.b = sv6Var;
+        this.c = (Uri) xh2Var.g;
+        this.d = (String) xh2Var.d;
+        this.e = xh2Var.a;
+        this.f = xh2Var.b;
     }
 }

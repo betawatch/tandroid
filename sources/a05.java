@@ -1,70 +1,52 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class a05 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class a05 implements e15, o05 {
+    public final int a;
+    public final /* synthetic */ b05 b;
 
-    static {
-        Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
+    public a05(b05 b05Var, int i) {
+        this.b = b05Var;
+        this.a = i;
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        if (f7 <= 0.01f) {
-            return;
-        }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f9 = round / 48.0f;
-            int e2 = z ? qn3.e(en2.f(f9, -14717953, -7447553)) : en2.f(f9, e, f);
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
-        }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f10 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f10);
-        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+    @Override // o05
+    public final int a() {
+        boolean c = se4.c(this.a);
+        b05 b05Var = this.b;
+        return c ? b05Var.s : b05Var.q;
+    }
+
+    @Override // o05
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
+    }
+
+    @Override // e15
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
+    }
+
+    @Override // o05
+    public final int f() {
+        boolean c = se4.c(this.a);
+        b05 b05Var = this.b;
+        return c ? b05Var.n : b05Var.m;
+    }
+
+    @Override // o05
+    public final int g() {
+        boolean c = se4.c(this.a);
+        b05 b05Var = this.b;
+        return c ? b05Var.r : b05Var.p;
+    }
+
+    @Override // o05
+    public final boolean h() {
+        return true;
     }
 }

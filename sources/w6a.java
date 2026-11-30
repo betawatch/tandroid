@@ -1,12 +1,363 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class w6a {
-    public static final int a = p2f.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final px5 b = new px5("PERMIT", (byte) 1);
-    public static final px5 c = new px5("TAKEN", (byte) 1);
-    public static final px5 d = new px5("BROKEN", (byte) 1);
-    public static final px5 e = new px5("CANCELLED", (byte) 1);
-    public static final int f = p2f.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.Date;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class w6a extends if0 implements qrb {
+    public final ImageView E;
+    public boolean F;
+    public final ImageView G;
+    public boolean H;
+    public TLRPC.User I;
+    public TLRPC.Chat J;
+    public TL_stories.TL_myBoost K;
+    public final w5b L;
+    public int M;
+    public final boolean[] s;
+    public final yg2 w;
+    public final ImageView x;
+    public boolean y;
+
+    public w6a(Context context, boolean z, boolean z2, trb trbVar, boolean z3) {
+        super(context, trbVar);
+        this.s = new boolean[1];
+        this.H = true;
+        this.L = new w5b(this);
+        this.d.setTypeface(hl.o());
+        this.f.setVisibility(8);
+        if (z2) {
+            yg2 yg2Var = new yg2(21, trbVar, context);
+            this.w = yg2Var;
+            yg2Var.b(xrb.B5, xrb.h5, xrb.k7);
+            yg2Var.setDrawUnchecked(false);
+            yg2Var.setDrawBackgroundAsArc(3);
+            boolean z4 = xd6.a0;
+            addView(yg2Var, rwe.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 40.0f, 33.0f, z4 ? 39.0f : 0.0f, 0.0f));
+            d();
+        } else if (z) {
+            yg2 yg2Var2 = new yg2(21, trbVar, context);
+            this.w = yg2Var2;
+            if (z3) {
+                yg2Var2.b(xrb.i7, xrb.j7, xrb.C5);
+            } else {
+                yg2Var2.b(xrb.B5, xrb.j7, xrb.C5);
+            }
+            yg2Var2.setDrawUnchecked(true);
+            yg2Var2.setDrawBackgroundAsArc(10);
+            addView(yg2Var2);
+            yg2Var2.a(false, false);
+            yg2Var2.setLayoutParams(rwe.d(24, 24.0f, (xd6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+            d();
+        } else {
+            this.w = null;
+        }
+        ImageView imageView = new ImageView(context);
+        this.x = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        int i = xrb.rd;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        vsb.s(imageView, i, trbVar, mode);
+        addView(imageView, rwe.d(32, 32.0f, (xd6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.E = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.menu_phone);
+        int i2 = xrb.Fi;
+        vsb.s(imageView2, i2, trbVar, mode);
+        boolean z5 = xd6.a0;
+        addView(imageView2, rwe.d(32, 32.0f, (z5 ? 3 : 5) | 16, z5 ? 52.0f : 12.0f, 0.0f, z5 ? 12.0f : 52.0f, 0.0f));
+        imageView2.setVisibility(8);
+        ImageView imageView3 = new ImageView(context);
+        this.G = imageView3;
+        imageView3.setScaleType(scaleType);
+        imageView3.setImageResource(R.drawable.menu_videocall);
+        vsb.s(imageView3, i2, trbVar, mode);
+        addView(imageView3, rwe.d(32, 32.0f, (xd6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        imageView3.setVisibility(8);
+    }
+
+    public static String f(long j) {
+        long j2 = j / 3600000;
+        long j3 = j % 3600000;
+        long j4 = j3 / 60000;
+        long j5 = (j3 % 60000) / 1000;
+        StringBuilder sb = new StringBuilder();
+        if (j2 > 0) {
+            sb.append(String.format("%02d", Long.valueOf(j2)));
+            sb.append(":");
+        }
+        sb.append(String.format("%02d", Long.valueOf(j4)));
+        sb.append(":");
+        sb.append(String.format("%02d", Long.valueOf(j5)));
+        return sb.toString();
+    }
+
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.z9));
+    }
+
+    @Override // if0
+    public final boolean b() {
+        yg2 yg2Var = this.w;
+        return yg2Var != null && yg2Var.getDrawUnchecked();
+    }
+
+    @Override // if0
+    public final void c(boolean z, boolean z2) {
+        yg2 yg2Var = this.w;
+        if (yg2Var == null || yg2Var.getVisibility() != 0) {
+            return;
+        }
+        yg2Var.a(z, z2);
+    }
+
+    public final void g(boolean z, boolean z2) {
+        if (this.H == z) {
+            return;
+        }
+        this.H = z;
+        float f = 0.0f;
+        ImageView imageView = this.E;
+        ImageView imageView2 = this.G;
+        if (!z2) {
+            imageView.animate().cancel();
+            imageView.setAlpha((z && this.y) ? 1.0f : 0.0f);
+            imageView.setVisibility((z && this.y) ? 0 : 8);
+            imageView2.animate().cancel();
+            if (z && this.F) {
+                f = 1.0f;
+            }
+            imageView2.setAlpha(f);
+            imageView2.setVisibility((z && this.F) ? (byte) 0 : (byte) 8);
+            return;
+        }
+        imageView.setVisibility(0);
+        ViewPropertyAnimator alpha = imageView.animate().alpha((z && this.y) ? 1.0f : 0.0f);
+        Runnable runnable = null;
+        alpha.withEndAction((z && this.y) ? null : new Runnable(this) { // from class: u6a
+            public final /* synthetic */ w6a b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b = r2;
+                w6a w6aVar = this.b;
+                switch (b) {
+                    case 0:
+                        w6aVar.E.setVisibility(8);
+                        break;
+                    default:
+                        w6aVar.G.setVisibility(8);
+                        break;
+                }
+            }
+        }).start();
+        imageView2.setVisibility(0);
+        ViewPropertyAnimator animate = imageView2.animate();
+        if (z && this.F) {
+            f = 1.0f;
+        }
+        ViewPropertyAnimator alpha2 = animate.alpha(f);
+        if (!z || !this.F) {
+            final byte b = 1;
+            runnable = new Runnable(this) { // from class: u6a
+                public final /* synthetic */ w6a b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    w6a w6aVar = this.b;
+                    switch (b2) {
+                        case 0:
+                            w6aVar.E.setVisibility(8);
+                            break;
+                        default:
+                            w6aVar.G.setVisibility(8);
+                            break;
+                    }
+                }
+            };
+        }
+        alpha2.withEndAction(runnable).start();
+    }
+
+    public TL_stories.TL_myBoost getBoost() {
+        return this.K;
+    }
+
+    public TLRPC.Chat getChat() {
+        return this.J;
+    }
+
+    public TLRPC.User getUser() {
+        return this.I;
+    }
+
+    public final void h(int i, TLRPC.Chat chat) {
+        String M0;
+        this.x.setVisibility(8);
+        this.J = chat;
+        this.I = null;
+        rb0 rb0Var = this.b;
+        rb0Var.p(chat);
+        int M = hl.M(gd2.c0(chat) ? 12.0f : 20.0f);
+        de0 de0Var = this.c;
+        de0Var.setRoundRadius(M);
+        de0Var.g(chat, rb0Var);
+        String str = chat.title;
+        ff0 ff0Var = this.d;
+        ff0Var.k(str);
+        ff0Var.i(null);
+        if (i <= 0) {
+            i = chat.participants_count;
+        }
+        boolean V = gd2.V(chat);
+        if (i >= 1) {
+            M0 = xd6.G(i, V ? "Subscribers" : "Members", new Object[0]);
+        } else {
+            M0 = xd6.M0(V ? 2131751347 : 2131754872, null);
+        }
+        setSubtitle(M0);
+        vsb.W(this.e, xrb.r5, this.a);
+        i(false, i > 200 ? 0.3f : 1.0f);
+    }
+
+    public final void i(boolean z, float f) {
+        yg2 yg2Var = this.w;
+        if (yg2Var != null) {
+            if (!z) {
+                yg2Var.animate().cancel();
+                yg2Var.setAlpha(f);
+            } else if (Math.abs(yg2Var.getAlpha() - f) > 0.1d) {
+                yg2Var.animate().cancel();
+                yg2Var.animate().alpha(f).start();
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.L.a.b();
+    }
+
+    public void setBoost(TL_stories.TL_myBoost tL_myBoost) {
+        this.x.setVisibility(8);
+        this.K = tL_myBoost;
+        TLRPC.Chat M0 = ef7.s1(wec.t0).M0(Long.valueOf(-ig3.n(tL_myBoost.peer)));
+        this.J = M0;
+        rb0 rb0Var = this.b;
+        rb0Var.p(M0);
+        int M = hl.M(20.0f);
+        de0 de0Var = this.c;
+        de0Var.setRoundRadius(M);
+        de0Var.g(this.J, rb0Var);
+        String str = this.J.title;
+        ff0 ff0Var = this.d;
+        ff0Var.k(str);
+        int i = xrb.r5;
+        trb trbVar = this.a;
+        xpa xpaVar = this.e;
+        vsb.W(xpaVar, i, trbVar);
+        setSubtitle(xd6.a0(null, null, 2131753646, xd6.D0().n0().format(new Date(tL_myBoost.expires * 1000))));
+        int i2 = tL_myBoost.cooldown_until_date;
+        if (i2 <= 0) {
+            ff0Var.setAlpha(1.0f);
+            xpaVar.setAlpha(1.0f);
+            i(false, 1.0f);
+        } else {
+            setSubtitle(xd6.a0(null, null, 2131753579, f((i2 * 1000) - System.currentTimeMillis())));
+            ff0Var.setAlpha(0.65f);
+            xpaVar.setAlpha(0.65f);
+            i(false, 0.3f);
+        }
+    }
+
+    public void setOptions(View.OnClickListener onClickListener) {
+        ImageView imageView = this.x;
+        if (onClickListener == null) {
+            imageView.setVisibility(8);
+        } else {
+            imageView.setVisibility(0);
+            imageView.setOnClickListener(onClickListener);
+        }
+    }
+
+    public void setUser(TLRPC.User user) {
+        this.x.setVisibility(8);
+        this.I = user;
+        this.J = null;
+        rb0 rb0Var = this.b;
+        rb0Var.q(user);
+        int M = hl.M(20.0f);
+        de0 de0Var = this.c;
+        de0Var.setRoundRadius(M);
+        de0Var.g(user, rb0Var);
+        String r = jfc.r(user);
+        ff0 ff0Var = this.d;
+        ff0Var.k(r);
+        boolean[] zArr = this.s;
+        zArr[0] = false;
+        if (jfc.v(user)) {
+            int i = user.bot_active_users;
+            if (i > 0) {
+                setSubtitle(xd6.H(',', "BotUsers", i));
+            } else {
+                setSubtitle(xd6.M0(2131753141, null));
+            }
+        } else {
+            setSubtitle(xd6.d0(wec.t0, user, zArr, null));
+        }
+        vsb.W(this.e, zArr[0] ? xrb.n5 : xrb.r5, this.a);
+        yg2 yg2Var = this.w;
+        if (yg2Var != null) {
+            yg2Var.setAlpha(1.0f);
+        }
+        int w0 = xrb.w0(null, xrb.z9, false);
+        this.M = w0;
+        ff0Var.i(this.L.a(user, w0, false));
+    }
+
+    @Override // qrb
+    public final void updateColors() {
+        w5b w5bVar;
+        ff0 ff0Var;
+        int w0;
+        try {
+            if (this.I == null || (w5bVar = this.L) == null || (ff0Var = this.d) == null || (w0 = xrb.w0(null, xrb.z9, false)) == this.M) {
+                return;
+            }
+            this.M = w0;
+            w5bVar.a(this.I, w0, false);
+            ff0Var.invalidate();
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
 }

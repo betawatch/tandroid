@@ -1,24 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class x7d extends c4 {
-    public static final Parcelable.Creator<x7d> CREATOR = new qy6((byte) 25);
-    public final String a;
+public final class x7d {
+    public static final x7d b;
+    public vj0 a;
 
-    public x7d(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        x7d x7dVar = new x7d();
+        x7dVar.a = null;
+        b = x7dVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 1, this.a);
-        a1f.s(parcel, r);
+    public static vj0 a(Context context) {
+        vj0 vj0Var;
+        x7d x7dVar = b;
+        synchronized (x7dVar) {
+            vj0Var = x7dVar.a;
+            if (vj0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                vj0Var = new vj0(context, 0);
+                x7dVar.a = vj0Var;
+            }
+        }
+        return vj0Var;
     }
 }

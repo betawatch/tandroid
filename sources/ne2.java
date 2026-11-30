@@ -1,21 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ne2 extends ftb {
-    public final /* synthetic */ byte m2;
+public final /* synthetic */ class ne2 implements mub {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s12 b;
+    public final /* synthetic */ ch1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ne2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.m2 = b;
+    public /* synthetic */ ne2(s12 s12Var, ch1 ch1Var, byte b) {
+        this.a = b;
+        this.b = s12Var;
+        this.c = ch1Var;
     }
 
-    @Override // ftb
-    public final boolean V0() {
-        byte b = this.m2;
-        return true;
+    @Override // mub
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        ch1 ch1Var = this.c;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                s12Var.H();
+                ch1Var.a(wallPaper);
+                break;
+            default:
+                s12Var.H();
+                ch1Var.a(wallPaper);
+                break;
+        }
     }
 }

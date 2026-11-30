@@ -11,10 +11,10 @@ import java.util.HashMap;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class vo0 extends e {
-    public hcc a;
+    public odc a;
     public final ArrayList b;
     public final HashMap c;
 
@@ -24,12 +24,12 @@ public final class vo0 extends e {
         this.c = new HashMap();
     }
 
-    public final void X(ArrayList arrayList) {
+    public final void Y(ArrayList arrayList) {
         int i = 0;
         while (true) {
             ArrayList arrayList2 = this.b;
             if (i >= arrayList2.size()) {
-                arrayList.add(tac.C(sc6.M0(2131746582, null)));
+                arrayList.add(acc.C(xd6.M0(2131746582, null)));
                 return;
             }
             to0 to0Var = (to0) arrayList2.get(i);
@@ -41,25 +41,25 @@ public final class vo0 extends e {
                 gc0 gc0Var = new gc0(24.0f, this.currentAccount, null);
                 gc0Var.e(to0Var.a);
                 spannableStringBuilder.setSpan(gc0Var, 0, 1, 33);
-                spannableStringBuilder.append((CharSequence) cec.r(to0Var.a));
+                spannableStringBuilder.append((CharSequence) jfc.r(to0Var.a));
                 hashMap.put(to0Var, spannableStringBuilder);
             }
-            tac i2 = tac.i(i, spannableStringBuilder);
+            acc i2 = acc.i(i, spannableStringBuilder);
             i2.L(!to0Var.b);
             arrayList.add(i2);
             i++;
         }
     }
 
-    public final void Y(tac tacVar) {
+    public final void Z(acc accVar) {
         int i;
-        ccc cccVar;
-        if (tacVar.a != 4 || (i = tacVar.d) < 0) {
+        jdc jdcVar;
+        if (accVar.a != 4 || (i = accVar.d) < 0) {
             return;
         }
         ArrayList arrayList = this.b;
         if (i < arrayList.size()) {
-            to0 to0Var = (to0) arrayList.get(tacVar.d);
+            to0 to0Var = (to0) arrayList.get(accVar.d);
             to0Var.b = !to0Var.b;
             Activity parentActivity = getParentActivity();
             int i2 = this.currentAccount;
@@ -73,11 +73,11 @@ public final class vo0 extends e {
                 edit.putString(String.valueOf(j), "");
             }
             edit.apply();
-            hcc hccVar = this.a;
-            if (hccVar == null || (cccVar = hccVar.g3) == null) {
+            odc odcVar = this.a;
+            if (odcVar == null || (jdcVar = odcVar.g3) == null) {
                 return;
             }
-            cccVar.O(true);
+            jdcVar.O(true);
         }
     }
 
@@ -85,14 +85,14 @@ public final class vo0 extends e {
     public final View createView(Context context) {
         this.actionBar.setBackButtonDrawable(new gd0(false));
         this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(sc6.M0(2131746584, null));
+        this.actionBar.setTitle(xd6.M0(2131746584, null));
         this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 8));
         FrameLayout frameLayout = new FrameLayout(context);
-        nrb.h(pqb.a7, this.resourceProvider, frameLayout);
-        hcc hccVar = new hcc(this, new c(this, (byte) 15), new tg0(this, (byte) 8), new rm0(this, (byte) 3));
-        this.a = hccVar;
-        frameLayout.addView(hccVar, que.e(-1, -1, ep7.D1));
-        uo0.c(getParentActivity(), this.currentAccount, new cf2(this, (byte) 7));
+        vsb.h(xrb.a7, this.resourceProvider, frameLayout);
+        odc odcVar = new odc(this, new c(this, (byte) 15), new tg0(this, (byte) 8), new rm0(this, (byte) 3));
+        this.a = odcVar;
+        frameLayout.addView(odcVar, rwe.e(-1, -1, lq7.D1));
+        uo0.c(getParentActivity(), this.currentAccount, new df2(this, (byte) 7));
         this.fragmentView = frameLayout;
         return frameLayout;
     }

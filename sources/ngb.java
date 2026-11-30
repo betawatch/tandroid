@@ -1,68 +1,80 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ngb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public boolean e;
-    public long f;
-    public final /* synthetic */ q90 g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class ngb extends kgb {
+    public final mgb a;
+    public final TL_stories.TL_mediaAreaWeather b;
+    public View c;
+    public final /* synthetic */ ogb d;
 
-    public ngb(q90 q90Var, int i) {
-        this.g = q90Var;
-        this.a = i;
+    public ngb(ogb ogbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
+        this.d = ogbVar;
+        this.b = tL_mediaAreaWeather;
+        g1d g1dVar = new g1d();
+        g1dVar.c = tL_mediaAreaWeather.emoji;
+        g1dVar.d = (float) tL_mediaAreaWeather.temperature_c;
+        mgb mgbVar = new mgb(this, a.b, hl.p);
+        this.a = mgbVar;
+        mgbVar.setMaxWidth(hl.q.x);
+        mgbVar.setIsVideo(false);
+        mgbVar.d(wec.t0, g1dVar.c);
+        mgbVar.setText(g1dVar.a());
+        mgbVar.e(3, tL_mediaAreaWeather.color);
+        mgbVar.f();
     }
 
-    public final void a() {
-        long duration;
-        q90 q90Var = this.g;
-        nub nubVar = (nub) q90Var.e;
-        njb njbVar = (njb) q90Var.f;
-        b74 b74Var = (b74) q90Var.a;
-        qub y0 = b74Var.y0();
-        Object l = y0.p() ? null : y0.l(b74Var.A());
-        int k0 = b74Var.k0();
-        int L = b74Var.L();
-        long k = b74Var.k();
-        if (l == null || k0 != -1) {
-            duration = k0 != -1 ? b74Var.getDuration() : -9223372036854775807L;
+    @Override // kgb
+    public final void a(Canvas canvas, float f) {
+        ogb ogbVar = this.d;
+        double d = ogbVar.b;
+        double d2 = ogbVar.d;
+        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
+        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
+        float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
+        double d3 = ogbVar.c;
+        double d4 = ogbVar.e;
+        float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
+        float f4 = (float) ((d2 * mediaAreaCoordinates.w) / 100.0d);
+        float f5 = (float) ((d4 * mediaAreaCoordinates.h) / 100.0d);
+        canvas.save();
+        canvas.translate(f2, f3);
+        mgb mgbVar = this.a;
+        float min = Math.min(f4 / ((mgbVar.getWidthInternal() - mgbVar.getPaddingLeft()) - mgbVar.getPaddingRight()), f5 / ((mgbVar.getHeightInternal() - mgbVar.getPaddingTop()) - mgbVar.getPaddingBottom()));
+        canvas.scale(min, min);
+        double d5 = tL_mediaAreaWeather.coordinates.rotation;
+        if (d5 != 0.0d) {
+            canvas.rotate((float) d5);
+        }
+        canvas.translate(((-r2) / 2.0f) - mgbVar.getPaddingLeft(), ((-r3) / 2.0f) - mgbVar.getPaddingTop());
+        mgbVar.a(canvas);
+        canvas.restore();
+    }
+
+    @Override // kgb
+    public final void b(boolean z) {
+        mgb mgbVar = this.a;
+        if (!z) {
+            mgbVar.L = false;
+            mgbVar.r.K();
+            mgbVar.s.K();
         } else {
-            y0.g(l, nubVar);
-            k -= xec.i0(nubVar.e);
-            duration = xec.i0(nubVar.d);
-        }
-        boolean i = b74Var.i();
-        if (!i || duration == -9223372036854775807L || k < duration) {
-            njbVar.g(3);
-            if (i && duration != -9223372036854775807L) {
-                njbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - k) / b74Var.f().a));
+            mgbVar.L = true;
+            if (mgbVar.M) {
+                mgbVar.s.I();
+            } else {
+                mgbVar.r.I();
             }
-            this.e = false;
-            return;
         }
-        ((ljb) q90Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.e;
-        int i2 = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            if (elapsedRealtime - this.f >= i2) {
-                ((w64) q90Var.c).a.t1(new n64(2, new pgb(3, i2), 1003));
-                return;
-            }
-            return;
-        }
-        this.e = true;
-        this.f = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        njbVar.g(3);
-        njbVar.a.sendEmptyMessageDelayed(3, i2);
+    }
+
+    @Override // kgb
+    public final void c(View view) {
+        this.c = view;
     }
 }

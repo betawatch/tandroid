@@ -1,35 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bb4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+public final /* synthetic */ class bb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
 
-    public bb4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+    public /* synthetic */ bb4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof bb4) && obj.toString().equals(toString());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                gb4.j.d(i, iArr[0], 0, false);
+                break;
+            case 1:
+                hl.d3(new bb4((byte) 2, i, iArr));
+                break;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    gb4.a(gb4.j.d(i, i2, 0, false));
+                    break;
+                }
+                break;
+        }
     }
 
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        Long l = this.a;
-        sb.append(l == null ? "-" : l.toString());
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str = this.c;
-        sb.append(str != null ? str : "-");
-        return sb.toString();
+    public /* synthetic */ bb4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

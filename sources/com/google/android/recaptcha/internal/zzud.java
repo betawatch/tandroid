@@ -4,7 +4,7 @@ import java.util.AbstractList;
 import java.util.Arrays;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 final class zzud extends zzpz implements RandomAccess {
     private static final Object[] zza;
@@ -36,7 +36,7 @@ final class zzud extends zzpz implements RandomAccess {
 
     private final void zzi(int i) {
         if (i < 0 || i >= this.zzd) {
-            bv3.g(zzh(i));
+            js3.g(zzh(i));
         }
     }
 
@@ -45,7 +45,7 @@ final class zzud extends zzpz implements RandomAccess {
         int i2;
         zza();
         if (i < 0 || i > (i2 = this.zzd)) {
-            bv3.g(zzh(i));
+            js3.g(zzh(i));
             return;
         }
         int i3 = i + 1;
@@ -105,7 +105,7 @@ final class zzud extends zzpz implements RandomAccess {
         if (i >= this.zzd) {
             return new zzud(i == 0 ? zza : Arrays.copyOf(this.zzc, i), this.zzd, true);
         }
-        q09.c();
+        vd8.d();
         return null;
     }
 

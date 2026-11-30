@@ -1,43 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class veb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ leb b;
+public final class veb extends os3 {
+    public final /* synthetic */ qfb c0;
 
-    public /* synthetic */ veb(leb lebVar, byte b) {
-        this.a = b;
-        this.b = lebVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public veb(qfb qfbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = qfbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        leb lebVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                cfb cfbVar = lebVar.b;
-                bh9 bh9Var = cfbVar.u1;
-                if (bh9Var != null) {
-                    bh9Var.b();
-                    cfbVar.w.removeView(cfbVar.u1);
-                }
-                cfbVar.u1 = null;
-                cfbVar.U();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                bh9 bh9Var2 = lebVar.b.u1;
-                if (bh9Var2 != null) {
-                    bh9Var2.a(true);
-                    break;
-                }
-                break;
+    @Override // os3
+    public final void k0(boolean z) {
+        qfb qfbVar = this.c0;
+        qfbVar.p1.b(qfbVar.d1.getText());
+        qfbVar.p1.a(false, z, qfbVar.l0);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        i99 i99Var = this.c0.P0;
+        if (i99Var != null) {
+            i99Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
+    }
+
+    @Override // os3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        qfb qfbVar = this.c0;
+        qfbVar.G0.setValue(isDual());
+        qfbVar.G0.setContentDescription(xd6.M0(isDual() ? 2131754882 : 2131754883, null));
+        qfbVar.e0(qfbVar.B());
     }
 }

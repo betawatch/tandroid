@@ -2,425 +2,275 @@
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.util.Property;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
 import android.view.MotionEvent;
-import android.view.VelocityTracker;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.BubbleActivity;
+import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class pb8 extends jpa {
-    public int g0;
-    public boolean h0;
-    public boolean i0;
-    public int j0;
-    public int k0;
-    public VelocityTracker l0;
-    public boolean m0;
-    public final /* synthetic */ rb8 n0;
+public final class pb8 extends FrameLayout {
+    public final trb E;
+    public final mb8 F;
+    public final mb8 G;
+    public ob8 a;
+    public final m43 b;
+    public final e43 c;
+    public final boolean d;
+    public final ImageReceiver e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public float r;
+    public AnimatorSet s;
+    public AnimatorSet w;
+    public float x;
+    public final Paint y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pb8(rb8 rb8Var, Context context) {
-        super(context, null);
-        this.n0 = rb8Var;
+    public pb8(ContextThemeWrapper contextThemeWrapper, trb trbVar) {
+        super(contextThemeWrapper);
+        this.h = true;
+        this.r = 1.0f;
+        this.x = 0.0f;
+        this.y = new Paint(1);
+        this.F = new mb8(this, (byte) 0);
+        this.G = new mb8(this, (byte) 1);
+        this.E = trbVar;
+        this.d = contextThemeWrapper instanceof BubbleActivity;
+        m43 m43Var = new m43(contextThemeWrapper);
+        this.b = m43Var;
+        m43Var.setListener(new zh4((Object) this, (byte) 23));
+        m43Var.setBottomPadding(hl.M(64.0f));
+        addView(m43Var);
+        this.e = new ImageReceiver(this);
+        e43 e43Var = new e43(contextThemeWrapper);
+        this.c = e43Var;
+        e43Var.setListener(new u33(this, (byte) 2));
+        addView(e43Var, rwe.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x005f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean X() {
-        AnimatorSet animatorSet;
-        rb8 rb8Var = this.n0;
-        qb8[] qb8VarArr = rb8Var.n;
-        if (!rb8Var.s) {
-            return false;
-        }
-        if (!rb8Var.x) {
-            if (Math.abs(qb8VarArr[1].getTranslationX()) < 1.0f) {
-                qb8VarArr[0].setTranslationX(r1.getMeasuredWidth() * (rb8Var.w ? -1 : 1));
-                qb8VarArr[1].setTranslationX(0.0f);
-                animatorSet = rb8Var.r;
-                if (animatorSet != null) {
-                }
-                rb8Var.s = false;
+    public final void a() {
+        m43 m43Var = this.b;
+        m43Var.b.setVisibility(4);
+        CropAreaView cropAreaView = m43Var.a;
+        cropAreaView.setDimVisibility(false);
+        cropAreaView.f(false, false);
+        cropAreaView.invalidate();
+    }
+
+    public final void b(Bitmap bitmap, int i, boolean z, boolean z2, f43 f43Var, jic jicVar, mq6 mq6Var) {
+        mq6 mq6Var2;
+        requestLayout();
+        this.f = false;
+        this.e.g0(null);
+        m43 m43Var = this.b;
+        ImageView imageView = m43Var.b;
+        m43Var.y = z;
+        m43Var.d = jicVar;
+        m43Var.e = f43Var;
+        m43Var.L = i;
+        m43Var.x = bitmap;
+        CropAreaView cropAreaView = m43Var.a;
+        cropAreaView.setIsVideo(jicVar != null);
+        if (bitmap == null && jicVar == null) {
+            m43Var.M = null;
+            imageView.setImageDrawable(null);
+            mq6Var2 = mq6Var;
+        } else {
+            int currentWidth = m43Var.getCurrentWidth();
+            int currentHeight = m43Var.getCurrentHeight();
+            k43 k43Var = m43Var.M;
+            if (k43Var == null || !z2) {
+                m43Var.M = new k43(m43Var, currentWidth, currentHeight);
+                mq6Var2 = mq6Var;
+                cropAreaView.getViewTreeObserver().addOnPreDrawListener(new i43(m43Var, mq6Var2, currentHeight, currentWidth, (byte) 1));
+            } else {
+                float f = currentWidth;
+                k43Var.e *= k43Var.a / f;
+                k43Var.a = f;
+                k43Var.b = currentHeight;
+                k43Var.h();
+                Matrix matrix = k43Var.k;
+                m43 m43Var2 = k43Var.l;
+                matrix.getValues(m43Var2.I);
+                matrix.reset();
+                float f2 = k43Var.e;
+                matrix.postScale(f2, f2);
+                float[] fArr = m43Var2.I;
+                matrix.postTranslate(fArr[2], fArr[5]);
+                m43Var2.r(false);
+                mq6Var2 = mq6Var;
             }
-            return rb8Var.s;
+            imageView.setImageBitmap(jicVar == null ? m43Var.x : null);
         }
-        if (Math.abs(qb8VarArr[0].getTranslationX()) < 1.0f) {
-            qb8VarArr[0].setTranslationX(0.0f);
-            qb8VarArr[1].setTranslationX(qb8VarArr[0].getMeasuredWidth() * (rb8Var.w ? 1 : -1));
-            animatorSet = rb8Var.r;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                rb8Var.r = null;
+        e43 e43Var = this.c;
+        e43Var.setFreeform(z);
+        e43Var.b(0.0f);
+        e43Var.setMirrored(false);
+        e43Var.setRotated(false);
+        if (mq6Var2 != null) {
+            e43Var.b(mq6Var2.d);
+            e43Var.setRotated(mq6Var2.k != 0);
+            e43Var.setMirrored(mq6Var2.l);
+        } else {
+            e43Var.setRotated(false);
+            e43Var.setMirrored(false);
+        }
+        e43Var.setVisibility(z ? 0 : 4);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        m43 m43Var;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (this.f && view == (m43Var = this.b)) {
+            RectF actualRect = m43Var.getActualRect();
+            int M = hl.M(32.0f);
+            be8 be8Var = (be8) this.a;
+            be8Var.getClass();
+            int M2 = hl.M(2.0f) + (((int) (((r1.Y7.getMeasuredWidth() - hl.M(32.0f)) * be8Var.a.C8) + hl.M(16.0f))) - (M / 2));
+            int measuredHeight = getMeasuredHeight() - hl.M(156.0f);
+            float f = actualRect.left;
+            float f2 = this.r;
+            float f3 = ((M2 - f) * f2) + f;
+            float f4 = actualRect.top;
+            float A = se4.A(measuredHeight, f4, f2, f4);
+            float width = ((M - actualRect.width()) * this.r) + actualRect.width();
+            ImageReceiver imageReceiver = this.e;
+            imageReceiver.q0((int) (width / 2.0f));
+            imageReceiver.i0(f3, A, width, width);
+            imageReceiver.setAlpha(this.n);
+            imageReceiver.h(canvas, null);
+            float f5 = this.x;
+            Paint paint = this.y;
+            if (f5 > 0.0f) {
+                paint.setColor(-1);
+                paint.setAlpha((int) (this.x * 255.0f));
+                canvas.drawCircle(actualRect.centerX(), actualRect.centerY(), actualRect.width() / 2.0f, paint);
             }
-            rb8Var.s = false;
+            paint.setColor(xrb.v0(xrb.qg, this.E));
+            paint.setAlpha(Math.min(lq7.d4, (int) (this.r * 255.0f * this.n)));
+            canvas.drawCircle(M2 + r1, hl.M(8.0f) + measuredHeight + M, hl.M(3.0f), paint);
         }
-        return rb8Var.s;
+        return drawChild;
     }
 
-    public final boolean Y(MotionEvent motionEvent, boolean z) {
-        a aVar;
-        rb8 rb8Var = this.n0;
-        qb8[] qb8VarArr = rb8Var.n;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = rb8Var.h;
-        int i = scrollSlidingTextTabStrip.P.get(scrollSlidingTextTabStrip.n + (z ? 1 : -1), -1);
-        if (i < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.i0 = false;
-        this.h0 = true;
-        this.j0 = (int) motionEvent.getX();
-        aVar = ((e) rb8Var).actionBar;
-        aVar.setEnabled(false);
-        rb8Var.h.setEnabled(false);
-        qb8 qb8Var = qb8VarArr[1];
-        qb8Var.b = i;
-        qb8Var.setVisibility(0);
-        rb8Var.w = z;
-        rb8Var.m0(true);
-        if (z) {
-            qb8VarArr[1].setTranslationX(qb8VarArr[0].getMeasuredWidth());
-            return true;
-        }
-        qb8VarArr[1].setTranslationX(-qb8VarArr[0].getMeasuredWidth());
-        return true;
+    public float getRectSizeX() {
+        return this.b.getCropWidth();
     }
 
-    @Override // jpa, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        rb8 rb8Var = this.n0;
-        aVar = ((e) rb8Var).actionBar;
-        int measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) rb8Var).actionBar;
-        float translationY = measuredHeight + ((int) aVar2.getTranslationY());
-        canvas.drawLine(0.0f, translationY, getWidth(), translationY, pqb.j0);
+    public float getRectSizeY() {
+        return this.b.getCropHeight();
+    }
+
+    public float getRectX() {
+        return this.b.getCropLeft() - hl.M(14.0f);
+    }
+
+    public float getRectY() {
+        return (this.b.getCropTop() - hl.M(14.0f)) - (!this.d ? hl.m : 0);
+    }
+
+    public Bitmap getVideoThumb() {
+        if (this.f && this.h) {
+            return this.e.n();
+        }
+        return null;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        rb8 rb8Var = this.n0;
-        Paint paint = rb8Var.f;
-        paint.setColor(pqb.w0(null, pqb.a7, false));
-        aVar = ((e) rb8Var).actionBar;
-        float measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) rb8Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + measuredHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
     }
 
     @Override // android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return X() || this.n0.h.I || onTouchEvent(motionEvent);
+        if (this.h && this.f) {
+            if (this.e.H(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getAction() == 1) {
+                    ((be8) this.a).c();
+                }
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00ad  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0091  */
-    @Override // jpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        su3 su3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int childCount = getChildCount();
-        int M = gl.M(20.0f);
-        rb8 rb8Var = this.n0;
-        int emojiPadding = (M < 0 || gl.E || gl.P1()) ? 0 : rb8Var.d.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i11 = 0; i11 < childCount; i11++) {
-            View childAt = getChildAt(i11);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i12 = layoutParams.gravity;
-                if (i12 == -1) {
-                    i12 = 51;
-                }
-                int i13 = i12 & ep7.w1;
-                int i14 = i12 & 7;
-                if (i14 == 1) {
-                    i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i14 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i13 == 16) {
-                        if (i13 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i13 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = me4.f(i4, emojiPadding, i2, measuredHeight3);
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        su3Var = rb8Var.d;
-                        if (su3Var != null && su3Var.l(childAt)) {
-                            if (gl.P1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    su3Var = rb8Var.d;
-                    if (su3Var != null) {
-                        if (gl.P1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = ((i3 - i) - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
-                }
-                i7 = i5 - i6;
-                if (i13 == 16) {
-                }
-                i10 = i8 - i9;
-                su3Var = rb8Var.d;
-                if (su3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-            }
+        k43 k43Var;
+        super.onLayout(z, i, i2, i3, i4);
+        m43 m43Var = this.b;
+        CropAreaView cropAreaView = m43Var.a;
+        float cropWidth = cropAreaView.getCropWidth();
+        if (cropWidth == 0.0f || (k43Var = m43Var.M) == null) {
+            return;
         }
-        R();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0075 A[EDGE_INSN: B:18:0x0075->B:19:0x0075 BREAK  A[LOOP:0: B:7:0x004d->B:15:0x0072], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x007e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0052  */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        int i3;
-        a aVar2;
-        int i4;
-        qb8[] qb8VarArr;
-        int childCount;
-        int i5;
-        a aVar3;
-        l99 l99Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        rb8 rb8Var = this.n0;
-        aVar = ((e) rb8Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        if (gl.M(20.0f) < 0) {
-            this.m0 = true;
-            rb8Var.d.j();
-            this.m0 = false;
-        } else if (!gl.E) {
-            size2 -= rb8Var.d.getEmojiPadding();
-            i3 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
-            aVar2 = ((e) rb8Var).actionBar;
-            int measuredHeight = aVar2.getMeasuredHeight();
-            this.m0 = true;
-            i4 = 0;
-            while (true) {
-                qb8VarArr = rb8Var.n;
-                if (i4 < qb8VarArr.length) {
-                    break;
-                }
-                qb8 qb8Var = qb8VarArr[i4];
-                if (qb8Var != null && (l99Var = (l99) qb8Var.f) != null) {
-                    l99Var.setPadding(gl.M(4.0f), gl.M(4.0f) + measuredHeight, gl.M(4.0f), gl.M(4.0f));
-                }
-                i4++;
-            }
-            this.m0 = false;
-            childCount = getChildCount();
-            for (i5 = 0; i5 < childCount; i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt != null && childAt.getVisibility() != 8) {
-                    aVar3 = ((e) rb8Var).actionBar;
-                    if (childAt != aVar3) {
-                        su3 su3Var = rb8Var.d;
-                        if (su3Var == null || !su3Var.l(childAt)) {
-                            measureChildWithMargins(childAt, i, 0, i3, 0);
-                        } else if (!gl.E && !gl.P1()) {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                        } else if (gl.P1()) {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(gl.P1() ? 200.0f : 320.0f), getPaddingTop() + (size2 - gl.m)), TLObject.FLAG_30));
-                        } else {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size2 - gl.m), TLObject.FLAG_30));
-                        }
-                    }
-                }
-            }
-        }
-        i3 = i2;
-        aVar2 = ((e) rb8Var).actionBar;
-        int measuredHeight2 = aVar2.getMeasuredHeight();
-        this.m0 = true;
-        i4 = 0;
-        while (true) {
-            qb8VarArr = rb8Var.n;
-            if (i4 < qb8VarArr.length) {
-            }
-            i4++;
-        }
-        this.m0 = false;
-        childCount = getChildCount();
-        while (i5 < childCount) {
-        }
+        cropAreaView.a(m43Var.h, k43Var.a / k43Var.b);
+        cropAreaView.setActualRect(cropAreaView.getAspectRatio());
+        cropAreaView.d(m43Var.f);
+        m43Var.M.f(cropAreaView.getCropWidth() / cropWidth, 0.0f, 0.0f);
+        m43Var.r(false);
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        vl5 vl5Var;
-        float f;
-        float f2;
-        a aVar;
-        float measuredWidth;
-        rb8 rb8Var = this.n0;
-        qb8[] qb8VarArr = rb8Var.n;
-        vl5Var = ((e) rb8Var).parentLayout;
-        if (((ActionBarLayout) vl5Var).h() || X()) {
-            return false;
-        }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.l0;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.l0 = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
-        }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.h0 && !this.i0) {
-            this.g0 = motionEvent.getPointerId(0);
-            this.i0 = true;
-            this.j0 = (int) motionEvent.getX();
-            this.k0 = (int) motionEvent.getY();
-            this.l0.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.g0) {
-            int x = (int) (motionEvent.getX() - this.j0);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.k0);
-            if (this.h0 && (!rb8Var.w ? x < 0 : x > 0)) {
-                if (!Y(motionEvent, x < 0)) {
-                    this.i0 = true;
-                    this.h0 = false;
-                    qb8VarArr[0].setTranslationX(0.0f);
-                    qb8VarArr[1].setTranslationX(rb8Var.w ? qb8VarArr[0].getMeasuredWidth() : -qb8VarArr[0].getMeasuredWidth());
-                    rb8Var.h.i(0.0f, qb8VarArr[1].b);
+        if (this.h && this.f) {
+            if (this.e.H(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getAction() == 1) {
+                    ((be8) this.a).c();
                 }
-            }
-            if (!this.i0 || this.h0) {
-                if (this.h0) {
-                    qb8VarArr[0].setTranslationX(x);
-                    if (rb8Var.w) {
-                        qb8VarArr[1].setTranslationX(qb8VarArr[0].getMeasuredWidth() + x);
-                    } else {
-                        qb8VarArr[1].setTranslationX(x - qb8VarArr[0].getMeasuredWidth());
-                    }
-                    rb8Var.h.i(Math.abs(x) / qb8VarArr[0].getMeasuredWidth(), qb8VarArr[1].b);
-                }
-            } else if (Math.abs(x) >= gl.a1(true, 0.3f) && Math.abs(x) > abs) {
-                Y(motionEvent, x < 0);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.g0 && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.l0.computeCurrentVelocity(1000, rb8Var.y);
-            if (motionEvent == null || motionEvent.getAction() == 3) {
-                f = 0.0f;
-                f2 = 0.0f;
-            } else {
-                f = this.l0.getXVelocity();
-                f2 = this.l0.getYVelocity();
-                if (!this.h0 && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    Y(motionEvent, f < 0.0f);
-                }
-            }
-            if (this.h0) {
-                float x2 = qb8VarArr[0].getX();
-                rb8Var.r = new AnimatorSet();
-                boolean z = Math.abs(x2) < ((float) qb8VarArr[0].getMeasuredWidth()) / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2));
-                rb8Var.x = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z2 = rb8Var.w;
-                    AnimatorSet animatorSet = rb8Var.r;
-                    if (z2) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(qb8VarArr[0], (Property<qb8, Float>) property, 0.0f), ObjectAnimator.ofFloat(qb8VarArr[1], (Property<qb8, Float>) property, r1.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(qb8VarArr[0], (Property<qb8, Float>) property, 0.0f), ObjectAnimator.ofFloat(qb8VarArr[1], (Property<qb8, Float>) property, -r1.getMeasuredWidth()));
-                    }
-                } else {
-                    measuredWidth = qb8VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z3 = rb8Var.w;
-                    AnimatorSet animatorSet2 = rb8Var.r;
-                    if (z3) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(qb8VarArr[0], (Property<qb8, Float>) property, -r7.getMeasuredWidth()), ObjectAnimator.ofFloat(qb8VarArr[1], (Property<qb8, Float>) property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(qb8VarArr[0], (Property<qb8, Float>) property, r7.getMeasuredWidth()), ObjectAnimator.ofFloat(qb8VarArr[1], (Property<qb8, Float>) property, 0.0f));
-                    }
-                }
-                rb8Var.r.setInterpolator(rb8.E);
-                int measuredWidth2 = getMeasuredWidth();
-                float f3 = measuredWidth2 / 2;
-                float J = (gl.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
-                rb8Var.r.setDuration(Math.max(ep7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
-                rb8Var.r.addListener(new la8(this, (byte) 2));
-                rb8Var.r.start();
-                rb8Var.s = true;
-                this.h0 = false;
-            } else {
-                this.i0 = false;
-                aVar = ((e) rb8Var).actionBar;
-                aVar.setEnabled(true);
-                rb8Var.h.setEnabled(true);
-            }
-            VelocityTracker velocityTracker2 = this.l0;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.l0 = null;
+                return true;
             }
         }
-        return this.h0;
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.m0) {
+    public void setAspectRatio(float f) {
+        this.b.setAspectRatio(f);
+    }
+
+    public void setDelegate(ob8 ob8Var) {
+        this.a = ob8Var;
+    }
+
+    public void setFreeform(boolean z) {
+        this.b.setFreeform(z);
+    }
+
+    public void setSubtitle(String str) {
+        this.b.setSubtitle(str);
+    }
+
+    public void setVideoThumbFlashAlpha(float f) {
+        this.x = f;
+        invalidate();
+    }
+
+    public void setVideoThumbVisible(boolean z) {
+        if (this.h == z) {
             return;
         }
-        super.requestLayout();
+        this.h = z;
+        AnimatorSet animatorSet = this.w;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.w = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.G, z ? 1.0f : 0.0f));
+        this.w.setDuration(180L);
+        this.w.addListener(new nb8(this, (byte) 1));
+        this.w.start();
     }
 }

@@ -1,32 +1,87 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t7a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eaa b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class t7a extends emc {
+    public boolean x0;
+    public final /* synthetic */ y7a y0;
+    public final /* synthetic */ y7a z0;
 
-    public /* synthetic */ t7a(eaa eaaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
-        this.a = b;
-        this.b = eaaVar;
-        this.c = tL_updateNewChannelMessage;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t7a(y7a y7aVar, Context context) {
+        super(context);
+        this.z0 = y7aVar;
+        this.y0 = y7aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        eaa eaaVar = this.b;
-        switch (b) {
-            case 0:
-                eaaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                break;
-            default:
-                eaaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                break;
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
         }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (!this.x0 || this.y0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // emc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        y7a y7aVar = this.z0;
+        currentTopOffset = y7aVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = y7aVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - y7aVar.d) > hl.M(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // emc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        y7a y7aVar = this.z0;
+        currentTopOffset = y7aVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = y7aVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - y7aVar.d) > hl.M(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

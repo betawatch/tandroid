@@ -5,15 +5,15 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class s52 extends r7 {
     public final /* synthetic */ byte A0;
     public final /* synthetic */ Object B0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s52(FrameLayout frameLayout, Context context, r6 r6Var, kqb kqbVar, byte b) {
-        super(context, r6Var, 0, 0, false, kqbVar);
+    public /* synthetic */ s52(FrameLayout frameLayout, Context context, r6 r6Var, trb trbVar, byte b) {
+        super(context, r6Var, 0, 0, false, trbVar);
         this.A0 = b;
         this.B0 = frameLayout;
     }
@@ -29,23 +29,23 @@ public final class s52 extends r7 {
                 break;
             case 1:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((i62) obj).y.getText());
+                accessibilityNodeInfo.setText(((j62) obj).y.getText());
                 break;
             case 2:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((tu4) obj).E.getText());
+                accessibilityNodeInfo.setText(((cv4) obj).E.getText());
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ftb) obj).h.getText());
+                accessibilityNodeInfo.setText(((nub) obj).h.getText());
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s52(ftb ftbVar, Context context, r6 r6Var) {
+    public s52(nub nubVar, Context context, r6 r6Var) {
         super(context, r6Var, 0);
         this.A0 = (byte) 3;
-        this.B0 = ftbVar;
+        this.B0 = nubVar;
     }
 }

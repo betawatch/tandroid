@@ -1,29 +1,36 @@
 // default package
 
 import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public interface li9 {
-    boolean F(mi9 mi9Var);
+public final class li9 implements TextWatcher {
+    public final /* synthetic */ mi9 a;
 
-    void G();
+    public li9(mi9 mi9Var) {
+        this.a = mi9Var;
+    }
 
-    void M(CharSequence charSequence);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        mi9 mi9Var = this.a;
+        if (mi9Var.d2 != null) {
+            mi9Var.d2 = null;
+            mi9Var.a2.i(xd6.M0(2131754044, null), true, true);
+            jdc jdcVar = mi9Var.U1;
+            if (jdcVar != null) {
+                jdcVar.O(true);
+            }
+        }
+        mi9Var.Z0();
+    }
 
-    void Q(Editable editable);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 
-    void U(mi9 mi9Var);
-
-    boolean W(boolean z);
-
-    void e(mi9 mi9Var);
-
-    boolean i();
-
-    void l(int i, int i2);
-
-    void s(mi9 mi9Var, int i, int i2);
-
-    boolean w(mi9 mi9Var);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

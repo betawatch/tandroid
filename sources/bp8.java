@@ -1,182 +1,82 @@
 // default package
 
-import j$.util.DesugarCollections;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class bp8 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public mk2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new x20((byte) 4));
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bp8 extends ra9 {
+    public final Paint f3;
+    private Path g3;
+    public final /* synthetic */ ep8 h3;
 
-    public bp8(h22 h22Var, h22 h22Var2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bp8(ep8 ep8Var, Context context) {
+        super(context, null);
+        this.h3 = ep8Var;
+        Paint paint = new Paint(1);
+        this.f3 = paint;
+        paint.setColor(xrb.w0(null, xrb.h5, false));
+        this.g3 = new Path();
     }
 
-    public static String b(String str) {
-        String lowerCase;
-        if (str == null) {
-            return "";
-        }
-        lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        switch (lowerCase) {
-            case "c#":
-                return "csharp";
-            case "fc":
-                return "func";
-            case "c++":
-                return "cpp";
-            case "fif":
-                return "fift";
-            case "tl-b":
-                return "tlb";
-            default:
-                return lowerCase;
-        }
+    @Override // ra9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        this.g3.rewind();
+        RectF rectF = hl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.g3.addRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), Path.Direction.CW);
+        int w0 = xrb.w0(null, xrb.h5, false);
+        Paint paint = this.f3;
+        paint.setColor(w0);
+        canvas.drawPath(this.g3, paint);
+        canvas.save();
+        canvas.clipPath(this.g3);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        mk2 a = h22.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            yc4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    yc4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    yc4.g(e, true);
-                    return false;
-                }
-            }
+    @Override // ra9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.n.r0 >= 1.0f) {
             return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void c(zo8 zo8Var, rn4 rn4Var) {
-        xo8 xo8Var = new xo8(zo8Var, rn4Var);
-        long j = xo8Var.b;
-        if (j > 8388608) {
-            return;
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.n.r0 >= 1.0f) {
+            return false;
         }
-        LinkedHashMap linkedHashMap = this.c;
-        linkedHashMap.put(zo8Var, xo8Var);
-        this.e += j;
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
+        int i5 = 0;
+        int i6 = 0;
         while (true) {
-            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 >= arrayList.size()) {
+                premiumPreviewFragment.P = i6;
                 return;
             }
-            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-            this.e -= ((xo8) entry.getValue()).b;
-            linkedHashMap.remove(entry.getKey());
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (!it.hasNext()) {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new wo8(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-                ArrayList arrayList = (ArrayList) it.next();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((ap8) obj).a = null;
-                }
-            }
-        }
-    }
-
-    public final ap8 d(String str, String str2, yo8 yo8Var) {
-        if (str == null) {
-            throw null;
-        }
-        zo8 zo8Var = new zo8(str, b(str2));
-        ap8 ap8Var = new ap8();
-        ap8Var.a = yo8Var;
-        synchronized (this.a) {
-            if (this.f) {
-                throw new IllegalStateException("Service is closed");
-            }
-            ArrayList arrayList = (ArrayList) this.d.get(zo8Var);
-            if (arrayList != null) {
-                arrayList.add(ap8Var);
-                return ap8Var;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(ap8Var);
-            this.d.put(zo8Var, arrayList2);
-            this.b.execute(new b48(this, zo8Var, (byte) 26));
-            return ap8Var;
+            premiumPreviewFragment.N.a((gp8) arrayList.get(i5), false);
+            premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+            ((gp8) arrayList.get(i5)).h = i6;
+            i6 += premiumPreviewFragment.N.getMeasuredHeight();
+            i5++;
         }
     }
 }

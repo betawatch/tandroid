@@ -1,110 +1,14 @@
 // default package
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class g37 extends BaseAdapter {
-    public final j37 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
-
-    public g37(j37 j37Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = j37Var;
-        this.f = i;
-        a();
-    }
-
-    public final void a() {
-        j37 j37Var = this.a;
-        n37 n37Var = j37Var.v;
-        if (n37Var != null) {
-            j37Var.i();
-            ArrayList arrayList = j37Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((n37) arrayList.get(i)) == n37Var) {
-                    this.b = i;
-                    return;
-                }
-            }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class g37 extends sb0 {
+    @Override // sb0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.Q.getRealCount() > 1) {
+            super.onDraw(canvas);
         }
-        this.b = -1;
-    }
-
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final n37 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        j37 j37Var = this.a;
-        if (z) {
-            j37Var.i();
-            l = j37Var.j;
-        } else {
-            l = j37Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (n37) l.get(i);
-    }
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        j37 j37Var = this.a;
-        if (z) {
-            j37Var.i();
-            l = j37Var.j;
-        } else {
-            l = j37Var.l();
-        }
-        return this.b < 0 ? l.size() : l.size() - 1;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i2 = getItem(i).b;
-        int i3 = i - 1;
-        int i4 = i3 >= 0 ? getItem(i3).b : i2;
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i2 != i4) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        f47 f47Var = (f47) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        f47Var.a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
     }
 }

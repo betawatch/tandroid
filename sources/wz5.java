@@ -1,117 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wz5 extends LinearLayout {
-    public final TextView a;
-    public final vz5 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ yz5 r;
+public final class wz5 {
+    public static final wz5 a;
+    public static final wz5 b;
+    public static final wz5 c;
+    public static final wz5 d;
+    public static final /* synthetic */ wz5[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wz5(yz5 yz5Var, Context context) {
-        super(context);
-        this.r = yz5Var;
-        setOrientation(0);
-        int i = pqb.i6;
-        zy5 zy5Var = yz5Var.A1;
-        setBackground(pqb.f0(pqb.v0(i, zy5Var), 2, -1));
-        vz5 vz5Var = new vz5(this, context);
-        this.b = vz5Var;
-        addView(vz5Var, que.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = pqb.E8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        nrb.s(imageView2, i2, zy5Var, mode);
-        vz5Var.addView(this.c, que.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        nrb.s(this.d, i2, zy5Var, mode);
-        this.d.setVisibility(8);
-        vz5Var.addView(this.d, que.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        nrb.X(textView, i2, zy5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, que.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        nrb.s(imageView4, pqb.h7, zy5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, que.o(50, -1));
+    static {
+        wz5 wz5Var = new wz5("STATE_FULLY_HIDDEN", 0);
+        a = wz5Var;
+        wz5 wz5Var2 = new wz5("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = wz5Var2;
+        wz5 wz5Var3 = new wz5("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = wz5Var3;
+        wz5 wz5Var4 = new wz5("STATE_FULLY_VISIBLE", 3);
+        d = wz5Var4;
+        e = new wz5[]{wz5Var, wz5Var2, wz5Var3, wz5Var4};
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
-            return;
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
-        }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new d20((byte) 4, this, z));
-        this.h.addListener(new yd5((Object) this, (byte) 8));
-        this.h.setInterpolator(t43.h);
-        this.h.setDuration(420L);
-        this.h.start();
+    public static wz5 valueOf(String str) {
+        return (wz5) Enum.valueOf(wz5.class, str);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        yz5 yz5Var = this.r;
-        m8 m8Var = yz5Var.B1;
-        if (m8Var != null && m8Var.isShowing()) {
-            yz5Var.B1.d(true);
-        }
-        return super.performClick();
-    }
-
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    public static wz5[] values() {
+        return (wz5[]) e.clone();
     }
 }

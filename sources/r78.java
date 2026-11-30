@@ -1,49 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class r78 implements p69 {
-    public final /* synthetic */ m88 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class r78 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ RTCStatsCollectorCallback c;
 
-    public r78(m88 m88Var) {
-        this.a = m88Var;
+    public /* synthetic */ r78(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
-    @Override // p69
-    public final void a(View view, e79 e79Var, boolean z, boolean z2) {
-        oe7 oe7Var = new oe7(this, e79Var, view, (byte) 29);
-        if (z) {
-            oe7Var.run();
-        } else {
-            this.a.d0(oe7Var);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                break;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                break;
         }
     }
 
-    @Override // p69
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // p69
-    public final boolean c() {
-        ((teb) this.a.A1).b(false);
-        return false;
-    }
-
-    @Override // p69
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // p69
-    public final void k() {
-    }
-
-    @Override // p69
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

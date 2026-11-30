@@ -1,26 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class bcc extends ColorDrawable {
-    public final int a;
-    public final kqb b;
+public final class bcc extends ecc {
+    public static boolean h = true;
+    public final int e;
+    public final pqb f;
 
-    public bcc(int i, kqb kqbVar) {
-        super(pqb.v0(i, kqbVar));
-        this.a = i;
-        this.b = kqbVar;
+    public bcc(String str, int i, pqb pqbVar) {
+        super(str, (pqb) null);
+        this.e = i;
+        this.f = pqbVar;
     }
 
-    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int v0 = pqb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
+    @Override // ecc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(xrb.w0(null, z ? xrb.Yc : xrb.Wc, false));
+            } else {
+                textPaint.setColor(xrb.w0(null, z ? xrb.Xc : xrb.Vc, false));
+            }
         }
-        super.draw(canvas);
+        pqb pqbVar = this.f;
+        if (pqbVar != null) {
+            pqbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

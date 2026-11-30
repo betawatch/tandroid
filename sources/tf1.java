@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tf1 implements cl1 {
     public final /* synthetic */ vf1 a;
@@ -27,14 +27,14 @@ public final class tf1 implements cl1 {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
             i2 = ((e) yf1Var).currentAccount;
-            if (ce7.s1(i2).C(bundle, yf1Var, null, null)) {
+            if (ef7.s1(i2).C(bundle, yf1Var, null, null)) {
                 yf1Var.presentFragment(new cv1(bundle), true);
                 return;
             }
             return;
         }
         i = ((e) yf1Var).currentAccount;
-        if (j != pdc.h(i).e()) {
+        if (j != wec.h(i).e()) {
             Bundle k = uv6.k(j, "user_id");
             yf1Var.I0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
@@ -68,19 +68,19 @@ public final class tf1 implements cl1 {
     @Override // cl1
     public final void o(fl1 fl1Var) {
         yf1 yf1Var = this.a.n;
-        y57 messageObject = fl1Var.getMessageObject();
+        a77 messageObject = fl1Var.getMessageObject();
         if (messageObject.D == 22) {
             yh1 yh1Var = new yh1(a());
             yh1Var.m0 = yf1Var;
             yf1Var.presentFragment(yh1Var);
             return;
         }
-        PhotoViewer.q0().T1(null, yf1Var, null);
-        TLRPC.PhotoSize x = tc4.x(messageObject.p0, 640, false, null, false);
+        PhotoViewer.r0().T1(null, yf1Var, null);
+        TLRPC.PhotoSize x = zc4.x(messageObject.p0, 640, false, null, false);
         if (x == null) {
-            PhotoViewer.q0().l1(messageObject, null, 0L, 0L, 0L, yf1Var.D0);
+            PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, yf1Var.D0);
         } else {
-            PhotoViewer.q0().k1(x.location, io5.i(x, messageObject.k.action.photo), yf1Var.D0);
+            PhotoViewer.r0().k1(x.location, mp5.i(x, messageObject.k.action.photo), yf1Var.D0);
         }
     }
 
@@ -102,7 +102,7 @@ public final class tf1 implements cl1 {
                 yf1Var.d1((TLRPC.TL_messages_exportedChatInvite) obj, yf1Var.B0);
                 return;
             } else {
-                ks2.v(null, 2131748659, e31.b0(yf1Var), R.raw.linkbroken, 36);
+                ls2.u(null, 2131748659, e31.b0(yf1Var), R.raw.linkbroken, 36);
                 return;
             }
         }
@@ -111,16 +111,16 @@ public final class tf1 implements cl1 {
         tL_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
         yf1Var.C0 = true;
         final boolean[] zArr = new boolean[1];
-        hd hdVar = new hd(3, null, yf1Var.getParentActivity());
-        hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: sf1
+        id idVar = new id(3, null, yf1Var.getParentActivity());
+        idVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: sf1
             @Override // android.content.DialogInterface.OnCancelListener
             public final void onCancel(DialogInterface dialogInterface) {
                 tf1.this.a.n.C0 = false;
                 zArr[0] = true;
             }
         });
-        hdVar.q(300L);
-        int sendRequest = yf1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new au0((Object) this, (Object) tL_chatInviteExported, (Object) zArr, (Object) hdVar, (byte) 2));
+        idVar.q(300L);
+        int sendRequest = yf1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new au0((Object) this, (Object) tL_chatInviteExported, (Object) zArr, (Object) idVar, (byte) 2));
         ConnectionsManager connectionsManager = yf1Var.getConnectionsManager();
         i = ((e) yf1Var).classGuid;
         connectionsManager.bindRequestToGuid(sendRequest, i);
@@ -143,7 +143,7 @@ public final class tf1 implements cl1 {
     }
 
     @Override // cl1
-    public final void k(fl1 fl1Var, String str) {
+    public final void l(fl1 fl1Var, String str) {
     }
 
     @Override // cl1
@@ -155,7 +155,7 @@ public final class tf1 implements cl1 {
     }
 
     @Override // cl1
-    public final void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    public final void r(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
     }
 
     @Override // cl1

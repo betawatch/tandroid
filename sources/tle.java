@@ -1,15 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class tle {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof b23) {
-            return new b23(i1Var, str);
+    public static void a(t73 t73Var) {
+        if (t73Var != null) {
+            try {
+                t73Var.close();
+            } catch (IOException unused) {
+            }
         }
-        if (exc instanceof bw4) {
-            return new bw4(i1Var, str);
-        }
-        throw new ks4();
     }
 }

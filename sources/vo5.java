@@ -1,40 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class vo5 extends ye8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ yo5 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class vo5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ lp5 b;
 
-    public vo5(yo5 yo5Var, ArrayList arrayList) {
-        this.b = yo5Var;
-        this.a = arrayList;
+    public vo5(lp5 lp5Var, int i) {
+        this.b = lp5Var;
+        this.a = i;
     }
 
-    @Override // ye8, ef8
-    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((rp6) this.a.get(0));
-    }
-
-    @Override // ye8, ef8
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        xo5 xo5Var = this.b.b;
-        if (xo5Var == null) {
-            return null;
+    public final void a(pe4 pe4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = pe4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            pe4Var.S = elapsedRealtime;
+            final int i = this.a;
+            hl.d3(new Runnable() { // from class: to5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    lq7.f(i).k(lq7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+                }
+            });
         }
-        return xo5Var.getCloseIntoObject();
-    }
-
-    @Override // ye8, ef8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // ye8, ef8
-    public final boolean y() {
-        return false;
     }
 }

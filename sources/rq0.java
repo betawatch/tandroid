@@ -4,19 +4,19 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class rq0 implements LocationListener {
     public final /* synthetic */ LocationManager a;
     public final /* synthetic */ LocationListener[] b;
-    public final /* synthetic */ gfc c;
+    public final /* synthetic */ ngc c;
     public final /* synthetic */ tq0 d;
 
-    public rq0(tq0 tq0Var, LocationManager locationManager, LocationListener[] locationListenerArr, gfc gfcVar) {
+    public rq0(tq0 tq0Var, LocationManager locationManager, LocationListener[] locationListenerArr, ngc ngcVar) {
         this.d = tq0Var;
         this.a = locationManager;
         this.b = locationListenerArr;
-        this.c = gfcVar;
+        this.c = ngcVar;
     }
 
     @Override // android.location.LocationListener

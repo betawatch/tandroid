@@ -1,28 +1,19 @@
 // default package
 
-import android.view.CollapsibleActionView;
-import android.view.View;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class p37 extends ep {
+    public final /* synthetic */ x37 g;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class p37 extends FrameLayout implements vl2 {
-    public final CollapsibleActionView a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public p37(View view) {
-        super(view.getContext());
-        this.a = (CollapsibleActionView) view;
-        addView(view);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p37(x37 x37Var, o37 o37Var) {
+        super(o37Var);
+        this.g = x37Var;
     }
 
-    @Override // vl2
-    public final void onActionViewCollapsed() {
-        this.a.onActionViewCollapsed();
-    }
-
-    @Override // vl2
-    public final void onActionViewExpanded() {
-        this.a.onActionViewExpanded();
+    @Override // ep
+    public final void o() {
+        super.o();
+        this.g.A0 = null;
     }
 }

@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class t54 {
-    public final double a;
-    public double b;
-    public double c;
+    public final q54[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    public t54(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+    public t54(String str, String str2, long[] jArr, q54[] q54VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = q54VarArr;
     }
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
-            }
-        }
-        return this.b;
-    }
-
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+    public final String a() {
+        return this.c + "/" + this.d;
     }
 }

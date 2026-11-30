@@ -1,27 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class i2b extends ProfileActivity {
-    public final /* synthetic */ boolean b7;
-    public final /* synthetic */ s2b c7;
+public final class i2b extends ClickableSpan {
+    public final /* synthetic */ l1b a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i2b(s2b s2bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.c7 = s2bVar;
-        this.b7 = z;
+    public i2b(l1b l1bVar) {
+        this.a = l1bVar;
     }
 
-    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.b7) {
-            return;
-        }
-        this.c7.show();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

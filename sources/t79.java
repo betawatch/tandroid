@@ -1,81 +1,145 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t79 implements zec {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y79 b;
+public final class t79 extends de0 {
+    public final /* synthetic */ byte H;
+    public final /* synthetic */ u79 I;
 
-    public /* synthetic */ t79(y79 y79Var, byte b) {
-        this.a = b;
-        this.b = y79Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t79(u79 u79Var, Context context, byte b) {
+        super(context);
+        this.H = b;
+        this.I = u79Var;
     }
 
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        y79 y79Var = this.b;
+    @Override // de0
+    public final ImageReceiver c() {
+        switch (this.H) {
+            case 0:
+                return new s79(this, (byte) 0);
+            case 1:
+                return new s79(this, (byte) 1);
+            default:
+                return super.c();
+        }
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.H) {
+            case 0:
+                u79 u79Var = this.I;
+                t79 t79Var = u79Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.y() != null && !u79Var.F) {
+                    this.a.y().start();
+                }
+                if (u79Var.s && !u79Var.w && this.a.y() != null && this.a.y().v() && t79Var.a.y() != null && t79Var.a.y().p()) {
+                    u79Var.w = true;
+                    t79Var.a.y().I(0, false, true);
+                    t79Var.setVisibility(0);
+                    Runnable runnable = u79Var.Q.Q0;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    hl.d3(new hk8(this, (byte) 26));
+                }
+                invalidate();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.H;
+        u79 u79Var = this.I;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                arrayList.clear();
-                ArrayList arrayList2 = y79Var.j;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj3 = arrayList2.get(i);
-                    i++;
-                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
-                    long n = fg3.n(messagePeerVote.peer);
-                    TLObject b2 = ce7.s1(y79Var.a).b2(n);
-                    int i2 = messagePeerVote.date;
-                    ly lyVar = new ly(y79Var, n, (byte) 5);
-                    int i3 = v79.b;
-                    tac K = tac.K(v79.class);
-                    K.H = b2;
-                    K.C = n;
-                    K.A = i2;
-                    K.E = lyVar;
-                    arrayList.add(K);
+                w79 w79Var = u79Var.Q;
+                if (!uk5.c(this, w79Var)) {
+                    super.invalidate();
+                    w79Var.invalidate();
+                    break;
                 }
-                if (!y79Var.h) {
-                    if (!arrayList2.isEmpty()) {
-                        int i4 = x79.b;
-                        arrayList.add(tac.K(x79.class));
-                        break;
-                    } else {
-                        int i5 = w79.b;
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        break;
-                    }
+                break;
+            case 1:
+                if (!uk5.c(this)) {
+                    super.invalidate();
+                    break;
                 }
                 break;
             default:
-                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
-                int i6 = y79Var.a;
-                y79Var.i = false;
-                if (tL_messages_votesList == null) {
-                    y79Var.g = null;
-                    y79Var.h = true;
-                    break;
-                } else {
-                    ce7.s1(i6).j4(tL_messages_votesList.users, false);
-                    ce7.s1(i6).c4(tL_messages_votesList.chats, false);
-                    String str = tL_messages_votesList.next_offset;
-                    y79Var.g = str;
-                    y79Var.h = str == null;
-                    y79Var.j.addAll(tL_messages_votesList.votes);
-                    y79Var.e.run();
+                super.invalidate();
+                u79Var.Q.invalidate();
+                break;
+        }
+    }
+
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.H) {
+            case 1:
+                this.I.a();
+                super.onDraw(canvas);
+                break;
+            case 2:
+                wl wlVar = this.e;
+                ImageReceiver imageReceiver = wlVar != null ? wlVar.k : this.a;
+                if (imageReceiver != null && imageReceiver.y() != null) {
+                    imageReceiver.y().start();
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.H) {
+            case 0:
+                if (!uk5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
                     break;
                 }
+                break;
+            case 1:
+                if (!uk5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        switch (this.H) {
+            case 0:
+                w79 w79Var = this.I.Q;
+                if (!uk5.c(this, w79Var)) {
+                    super.invalidate(rect);
+                    w79Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(rect);
+                break;
         }
     }
 }

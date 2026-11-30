@@ -1,41 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class iq3 implements lz5 {
+    public static final iq3 a = new iq3();
+    public static final bq8 b = new bq8("kotlin.Double", aq8.c);
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class iq3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
-
-    public iq3(Context context, kqb kqbVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ks2.t(textView, 1, 15.0f);
-        nrb.X(textView, pqb.G6, kqbVar);
-        addView(textView, que.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        nrb.X(textView2, pqb.y6, kqbVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, que.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, kqbVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, que.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    @Override // lz5
+    public final void b(c30 c30Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        yj1 yj1Var = (yj1) ((o31) c30Var.b).c;
+        if (c30Var.a) {
+            c30Var.k(String.valueOf(doubleValue));
+        } else {
+            yj1Var.c(String.valueOf(doubleValue));
+        }
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new az5("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) cve.b(-1, yj1Var.toString())));
+        }
     }
 
-    public final void a(hq3 hq3Var) {
-        this.a.setText(hq3Var.a);
-        this.b.setText(hq3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(hq3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(hq3Var.c)));
+    @Override // lz5
+    public final Object c(npf npfVar) {
+        b6c b6cVar = (b6c) npfVar.d;
+        String k = b6cVar.k();
+        try {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            b6c.m(b6cVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            b6c.m(b6cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
+        }
+    }
+
+    @Override // lz5
+    public final hca d() {
+        return b;
     }
 }

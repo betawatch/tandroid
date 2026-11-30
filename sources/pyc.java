@@ -1,26 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.File;
-import org.telegram.ui.WallpapersListActivity;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pyc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ syc b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class pyc implements lyc {
-    public final /* synthetic */ WallpapersListActivity a;
-
-    public pyc(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public /* synthetic */ pyc(syc sycVar, byte b) {
+        this.a = b;
+        this.b = sycVar;
     }
 
-    @Override // lyc
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        ftb ftbVar = new ftb(new vyc(file, file, ""), bitmap, false);
-        ftbVar.g1(0L);
-        this.a.presentFragment(ftbVar, z);
-    }
-
-    @Override // lyc
-    public final void a() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        syc sycVar = this.b;
+        switch (b) {
+            case 0:
+                sycVar.e0 = null;
+                break;
+            default:
+                sycVar.getClass();
+                e31.b0(sycVar).N(xd6.M0(2131745581, null), xd6.M0(2131751062, null)).j();
+                break;
+        }
     }
 }

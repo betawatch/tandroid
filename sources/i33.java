@@ -1,36 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q23 b;
-    public final /* synthetic */ vv4 c;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
+import android.os.Bundle;
+import android.os.OutcomeReceiver;
+import android.util.Log;
 
-    public /* synthetic */ i33(q23 q23Var, vv4 vv4Var, byte b) {
-        this.a = b;
-        this.b = q23Var;
-        this.c = vv4Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class i33 implements OutcomeReceiver {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ s23 b;
+
+    public i33(s23 s23Var, j33 j33Var) {
+        this.b = s23Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final void onError(Throwable th) {
         byte b = this.a;
-        Object obj = this.c;
-        q23 q23Var = this.b;
+        s23 s23Var = this.b;
         switch (b) {
             case 0:
-                q23Var.B(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new uv4("No provider data returned", (byte) 2);
-                }
-                q23Var.B(obj);
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((r23) s23Var).a(x8e.a(createCredentialException.getMessage(), type));
                 break;
             default:
-                q23Var.B(obj);
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                s23Var.a(x8e.b(getCredentialException.getMessage(), type2));
                 break;
         }
+    }
+
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        s23 s23Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((r23) s23Var).onResult(lje.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                break;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                s23Var.onResult(new tw4(xje.a(type, data2)));
+                break;
+        }
+    }
+
+    public i33(r23 r23Var, d23 d23Var, j33 j33Var) {
+        this.b = r23Var;
     }
 }

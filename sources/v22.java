@@ -4,9 +4,9 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v22 extends pe4 {
+public final class v22 extends ve4 {
     public final /* synthetic */ byte U;
     public final /* synthetic */ k12 V;
 
@@ -17,7 +17,7 @@ public final class v22 extends pe4 {
         this.V = x42Var;
     }
 
-    @Override // y99
+    @Override // fb9
     public final int[] t(View view, Rect rect) {
         switch (this.U) {
             case 3:
@@ -35,8 +35,8 @@ public final class v22 extends pe4 {
         }
     }
 
-    @Override // y99
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
+    @Override // fb9
+    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
         switch (this.U) {
             case 0:
                 u22 u22Var = new u22(this, recyclerView.getContext());
@@ -54,34 +54,34 @@ public final class v22 extends pe4 {
                 v0(t42Var);
                 break;
             case 3:
-                x62 x62Var = new x62(this, recyclerView.getContext());
-                x62Var.a = i;
-                v0(x62Var);
+                y62 y62Var = new y62(this, recyclerView.getContext());
+                y62Var.a = i;
+                v0(y62Var);
                 break;
             default:
-                h72 h72Var = new h72(this, recyclerView.getContext());
-                h72Var.a = i;
-                v0(h72Var);
+                i72 i72Var = new i72(this, recyclerView.getContext());
+                i72Var.a = i;
+                v0(i72Var);
                 break;
         }
     }
 
-    @Override // a66
-    public final void y0(ka9 ka9Var, int[] iArr) {
+    @Override // e76
+    public final void y0(rb9 rb9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(ka9Var, iArr);
+                super.y0(rb9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((x42) this.V).M.getHeight());
                 break;
             default:
-                super.y0(ka9Var, iArr);
+                super.y0(rb9Var, iArr);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v22(k12 k12Var, int i, l99 l99Var, byte b) {
-        super(i, 0, l99Var);
+    public /* synthetic */ v22(k12 k12Var, int i, ra9 ra9Var, byte b) {
+        super(i, 0, ra9Var);
         this.U = b;
         this.V = k12Var;
     }

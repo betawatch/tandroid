@@ -1,28 +1,52 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class oj2 {
-    public static final oj2 a;
-    public static final /* synthetic */ oj2[] b;
+public final class oj2 extends c4 {
+    public static final Parcelable.Creator<oj2> CREATOR = new rz6((byte) 28);
+    public final int a;
+    public final String b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    oj2 EF0;
-
-    static {
-        oj2 oj2Var = new oj2("UNKNOWN", 0);
-        oj2 oj2Var2 = new oj2("ANDROID_FIREBASE", 1);
-        a = oj2Var2;
-        b = new oj2[]{oj2Var, oj2Var2};
+    public oj2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public static oj2 valueOf(String str) {
-        return (oj2) Enum.valueOf(oj2.class, str);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof oj2)) {
+            return false;
+        }
+        oj2 oj2Var = (oj2) obj;
+        return oj2Var.a == this.a && nze.a(oj2Var.b, this.b);
     }
 
-    public static oj2[] values() {
-        return (oj2[]) b.clone();
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.l(parcel, 2, this.b);
+        u2f.s(parcel, r);
     }
 }

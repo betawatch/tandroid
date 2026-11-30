@@ -1,17 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ha3 {
-    public final long a;
-    public final long b;
-    public long c;
-    public int d;
+    public final String a;
+    public final ArrayList b;
+    public final String c;
+    public Integer d;
+    public o8f e;
+    public final int f;
+    public final int g;
+    public final byte h;
 
-    public ha3(int i, long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ha3(byte[] bArr, String str, ArrayList arrayList, String str2, int i, int i2, int i3) {
+        this.a = str;
+        this.b = arrayList;
+        this.c = str2;
+        this.f = i2;
+        this.g = i;
+        this.h = i3;
     }
 }

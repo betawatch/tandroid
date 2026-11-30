@@ -1,109 +1,44 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ez4 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ez4 extends sya {
+    public final /* synthetic */ byte y3 = 0;
+    public final /* synthetic */ oy0 z3;
 
-    public ez4(int i) {
-        xk1.p();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        xk1.p();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(yz.m());
-        xk1.p();
-        this.g = new RenderNode("glass-frosted-" + i);
-        xk1.p();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(gz4.v));
-        xk1.p();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ez4(qz4 qz4Var, Context context, int i, long j, trb trbVar) {
+        super(context, i, j, trbVar, null);
+        this.z3 = qz4Var;
     }
 
-    public final RenderNode a(int i) {
-        int F = km8.F(i);
-        if (F == 0) {
-            return this.e;
+    @Override // nx0
+    public final int O() {
+        switch (this.y3) {
+            case 1:
+                return ((sya) this.z3).O();
+            default:
+                return super.O();
         }
-        if (F == 1) {
-            return this.f;
-        }
-        if (F == 2) {
-            return this.g;
-        }
-        if (F == 3) {
-            return this.i;
-        }
-        kr5.i("Unknown source index: ".concat(me4.B(i)));
-        return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i, int i2, int i3) {
-        if (this.o != i) {
-            this.o = i;
-            float O = gl.O(7.0f);
-            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+    @Override // sya, nx0, ag0
+    public final e31 j() {
+        switch (this.y3) {
+            case 0:
+                qz4 qz4Var = (qz4) this.z3;
+                return new e31(qz4Var.c, qz4Var.J0);
+            default:
+                return super.j();
         }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = gl.O(36.0f);
-            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
-            this.t = max2;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        }
-        this.q = i3;
     }
 
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = gz4.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ez4(sya syaVar, Context context, int i, long j, trb trbVar, View view) {
+        super(context, i, j, trbVar, view);
+        this.z3 = syaVar;
     }
 }

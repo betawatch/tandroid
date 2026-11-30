@@ -1,23 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+import android.graphics.PointF;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
 public final class b29 {
     public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
+    public final PointF[] b;
+    public final float c;
+    public final float d;
 
-    public b29(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+    public b29(String str, PointF[] pointFArr) {
         this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+        this.b = pointFArr;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (PointF pointF : pointFArr) {
+            f += pointF.x;
+            f2 += pointF.y;
+        }
+        this.c = f / pointFArr.length;
+        this.d = f2 / pointFArr.length;
     }
 }

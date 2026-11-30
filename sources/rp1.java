@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class rp1 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -12,16 +12,16 @@ public final class rp1 implements View.OnTouchListener {
     public final /* synthetic */ Rect c;
     public final /* synthetic */ Object d;
 
-    public rp1(ha5 ha5Var, Rect rect) {
+    public rp1(lb5 lb5Var, Rect rect) {
         this.a = (byte) 1;
-        this.d = ha5Var;
+        this.d = lb5Var;
         this.c = rect;
         this.b = new int[2];
     }
 
     @Override // android.view.View.OnTouchListener
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        l95 l95Var;
+        pa5 pa5Var;
         byte b = this.a;
         Object obj = this.d;
         int[] iArr = this.b;
@@ -35,9 +35,9 @@ public final class rp1 implements View.OnTouchListener {
                         break;
                     }
                 } else {
-                    m8 m8Var = cv1Var.h9;
+                    m8 m8Var = cv1Var.i9;
                     if (m8Var != null && m8Var.isShowing()) {
-                        View contentView = cv1Var.h9.getContentView();
+                        View contentView = cv1Var.i9.getContentView();
                         contentView.getLocationInWindow(iArr);
                         int i = iArr[0];
                         rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
@@ -49,21 +49,21 @@ public final class rp1 implements View.OnTouchListener {
                 }
                 break;
             default:
-                ha5 ha5Var = (ha5) obj;
+                lb5 lb5Var = (lb5) obj;
                 if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4 && (l95Var = ha5Var.U4) != null && l95Var.isShowing()) {
-                        ha5Var.U4.dismiss();
+                    if (motionEvent.getActionMasked() == 4 && (pa5Var = lb5Var.U4) != null && pa5Var.isShowing()) {
+                        lb5Var.U4.dismiss();
                         break;
                     }
                 } else {
-                    l95 l95Var2 = ha5Var.U4;
-                    if (l95Var2 != null && l95Var2.isShowing()) {
-                        View contentView2 = ha5Var.U4.getContentView();
+                    pa5 pa5Var2 = lb5Var.U4;
+                    if (pa5Var2 != null && pa5Var2.isShowing()) {
+                        View contentView2 = lb5Var.U4.getContentView();
                         contentView2.getLocationInWindow(iArr);
                         int i2 = iArr[0];
                         rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
                         if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            ha5Var.U4.dismiss();
+                            lb5Var.U4.dismiss();
                             break;
                         }
                     }

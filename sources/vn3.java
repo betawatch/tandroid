@@ -1,7 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.icu.util.ULocale;
+import android.os.Build;
+import android.provider.Settings;
+import android.text.TextUtils;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface vn3 {
-    void a(float[] fArr, long j, int i);
+public abstract class vn3 {
+    public static final HashMap a = new HashMap();
+
+    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
+        if (locale != null) {
+            String language = locale.getLanguage();
+            if (TextUtils.isEmpty(language) || "und".equals(language) || linkedHashMap.containsKey(language)) {
+                return;
+            }
+            String country = locale.getCountry();
+            if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
+                country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
+            }
+            if (country == null) {
+                country = "";
+            }
+            linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
+        }
+    }
+
+    public static void b(LinkedHashMap linkedHashMap, Context context) {
+        try {
+            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
+            if (inputMethodManager != null) {
+                a(linkedHashMap, e(inputMethodManager.getCurrentInputMethodSubtype()));
+                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
+                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
+                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
+                        Iterator<InputMethodSubtype> it = inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true).iterator();
+                        while (it.hasNext()) {
+                            a(linkedHashMap, e(it.next()));
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    public static ArrayList c(Context context, long j) {
+        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return new ArrayList(arrayList);
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        b(linkedHashMap, context);
+        return new ArrayList(linkedHashMap.values());
+    }
+
+    public static ArrayList d(long j) {
+        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
+        return arrayList != null ? new ArrayList(arrayList) : new ArrayList();
+    }
+
+    public static Locale e(InputMethodSubtype inputMethodSubtype) {
+        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
+            return null;
+        }
+        String languageTag = Build.VERSION.SDK_INT >= 24 ? inputMethodSubtype.getLanguageTag() : null;
+        if (TextUtils.isEmpty(languageTag)) {
+            String locale = inputMethodSubtype.getLocale();
+            languageTag = locale == null ? null : locale.replace('_', '-');
+        }
+        if (TextUtils.isEmpty(languageTag)) {
+            return null;
+        }
+        return Locale.forLanguageTag(languageTag);
+    }
 }

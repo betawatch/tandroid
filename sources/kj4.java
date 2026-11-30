@@ -1,35 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class kj4 {
-    public final String a;
-    public final String b;
+public final class kj4 implements pd0 {
+    public static final AtomicReference a = new AtomicReference();
 
-    public kj4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // pd0
+    public final void a(boolean z) {
+        synchronized (mj4.k) {
+            ArrayList arrayList = new ArrayList(mj4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                mj4 mj4Var = (mj4) obj;
+                if (mj4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = mj4Var.i.iterator();
+                    while (it.hasNext()) {
+                        mj4 mj4Var2 = ((jj4) it.next()).a;
+                        if (!z) {
+                            ((tb3) mj4Var2.h.get()).c();
+                        }
+                    }
+                }
+            }
         }
-        if (!(obj instanceof kj4)) {
-            return false;
-        }
-        kj4 kj4Var = (kj4) obj;
-        return us5.a(this.a, kj4Var.a) && us5.a(this.b, kj4Var.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str == null ? 0 : str.hashCode()) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

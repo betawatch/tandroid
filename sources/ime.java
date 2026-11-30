@@ -1,47 +1,18 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ime extends gne {
-    public final long a;
+public final class ime implements cu7 {
+    public static final ime a = new ime();
+    public static final ub4 b = new ub4("maxLabels", b00.n(irb.r(qtd.class, new isd(1))));
+    public static final ub4 c = new ub4("confidenceThreshold", b00.n(irb.r(qtd.class, new isd(2))));
+    public static final ub4 d = new ub4("customLocalModelOptions", b00.n(irb.r(qtd.class, new isd(3))));
 
-    public ime(long j) {
-        this.a = j;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        gne gneVar = (gne) obj;
-        if (zza() != gneVar.zza()) {
-            return zza() - gneVar.zza();
-        }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((ime) gneVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && ime.class == obj.getClass() && this.a == ((ime) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // gne
-    public final int zza() {
-        return gne.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+    @Override // x34
+    public final void a(Object obj, Object obj2) {
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, null);
+        du7Var.a(c, ((q6f) obj).a);
+        du7Var.a(d, null);
     }
 }

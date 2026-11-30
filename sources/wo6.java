@@ -1,180 +1,23 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class wo6 implements zhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ y57 c;
-    public final /* synthetic */ MediaController d;
+public final class wo6 {
+    public static final wo6 i = new wo6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final iq d = new iq();
+    public long h = -9223372036854775807L;
 
-    public /* synthetic */ wo6(MediaController mediaController, int i, y57 y57Var, byte b) {
-        this.a = b;
-        this.d = mediaController;
-        this.b = i;
-        this.c = y57Var;
-    }
-
-    @Override // zhc
-    public final void onError(bic bicVar, Exception exc) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                yc4.g(exc, true);
-                break;
-        }
-    }
-
-    @Override // zhc
-    public final void onRenderedFirstFrame() {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                String[] strArr = MediaController.W1;
-                MediaController mediaController = this.d;
-                mediaController.E();
-                ix ixVar = mediaController.M0;
-                if (ixVar != null && !ixVar.d) {
-                    mediaController.N0 = true;
-                    ixVar.setDrawingReady(true);
-                    mediaController.O0.setTag(1);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // zhc
-    public final void onSeekFinished(tj tjVar) {
-        byte b = this.a;
-    }
-
-    @Override // zhc
-    public final void onSeekStarted(tj tjVar) {
-        byte b = this.a;
-    }
-
-    @Override // zhc
-    public final void onStateChanged(boolean z, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                MediaController mediaController = this.d;
-                ArrayList arrayList = mediaController.S0;
-                if (i2 == mediaController.n0) {
-                    y57 y57Var = this.c;
-                    if (i == 4 || ((i == 1 || i == 2) && z && y57Var.b0 >= 0.999f)) {
-                        y57Var.b0 = 1.0f;
-                        ep7.f(y57Var.K1).k(ep7.e2, Integer.valueOf(y57Var.e1()), 0);
-                        if (!mediaController.e0()) {
-                            if (arrayList.isEmpty() || (arrayList.size() <= 1 && y57.Q4(y57Var.k))) {
-                                mediaController.m(true, mediaController.D(), y57.Q4(y57Var.k), false);
-                            } else {
-                                mediaController.Y(true);
-                            }
-                        }
-                    } else {
-                        if (mediaController.j0 != null && mediaController.u0 != 0.0f && (i == 3 || i == 1)) {
-                            mediaController.j0.p0((int) (r8.U() * mediaController.u0), false);
-                            mediaController.u0 = 0.0f;
-                        }
-                    }
-                    if (mediaController.j0 != null && fo.w()) {
-                        mediaController.j0.s0(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                MediaController mediaController2 = this.d;
-                if (i2 == mediaController2.n0) {
-                    mediaController2.M0(this.c, null, true, z, i);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // zhc
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                if (this.d.F0 == null || !PhotoViewer.C0() || PhotoViewer.q0().S2 == null) {
-                    return false;
-                }
-                PhotoViewer.q0().T2 = surfaceTexture;
-                return true;
-        }
-    }
-
-    @Override // zhc
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-    }
-
-    @Override // zhc
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
-                MediaController mediaController = this.d;
-                mediaController.P0 = f2;
-                ix ixVar = mediaController.M0;
-                if (ixVar != null) {
-                    ixVar.a(f2, 0);
-                    break;
-                }
-                break;
-        }
-    }
-
-    private final void b() {
-    }
-
-    private final void c(tj tjVar) {
-    }
-
-    private final void d(tj tjVar) {
-    }
-
-    private final void e(tj tjVar) {
-    }
-
-    private final void f(tj tjVar) {
-    }
-
-    private final void g(tj tjVar) {
-    }
-
-    private final void h(tj tjVar) {
-    }
-
-    private final void i(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void j(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // zhc
-    public final void onRenderedFirstFrame(tj tjVar) {
-        byte b = this.a;
-    }
-
-    private final void a(bic bicVar, Exception exc) {
-    }
-
-    private final void k(int i, int i2, float f, int i3) {
+    public wo6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

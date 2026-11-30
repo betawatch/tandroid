@@ -4,7 +4,7 @@ import android.graphics.SurfaceTexture;
 import org.telegram.messenger.camera.CameraView;
 import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ra1 implements SurfaceTexture.OnFrameAvailableListener {
     public final /* synthetic */ byte a;
@@ -24,13 +24,13 @@ public final /* synthetic */ class ra1 implements SurfaceTexture.OnFrameAvailabl
                 ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((og4) obj).b(false, true, true);
+                ((ug4) obj).b(false, true, true);
                 return;
             case 2:
-                xr9 xr9Var = (xr9) obj;
-                synchronized (xr9Var.b) {
-                    xr9Var.m = true;
-                    xr9Var.b.notifyAll();
+                et9 et9Var = (et9) obj;
+                synchronized (et9Var.b) {
+                    et9Var.m = true;
+                    et9Var.b.notifyAll();
                 }
                 return;
             default:

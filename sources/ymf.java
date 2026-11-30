@@ -1,20 +1,26 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ymf extends s6d {
-    public final gnf Z(ws7 ws7Var, smf smfVar) {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = kod.a;
-        obtain.writeStrongBinder(ws7Var);
-        obtain.writeInt(1);
-        smfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        gnf createFromParcel = T.readInt() == 0 ? null : gnf.CREATOR.createFromParcel(T);
-        T.recycle();
-        return createFromParcel;
+public final class ymf extends cnf {
+    @Override // cnf
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) >= 0) {
+            return this.b[i];
+        }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(se4.o(i, "Index > length: ", ", 47"));
+    }
+
+    @Override // cnf
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // cnf
+    public final int j() {
+        return 47;
     }
 }

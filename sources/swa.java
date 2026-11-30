@@ -1,134 +1,76 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class swa {
-    public final Runnable a;
-    public rwa b;
-    public rwa c;
-    public rwa d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final rwa h;
-    public final rwa i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final lm m;
-    public int n = -1;
+public final /* synthetic */ class swa implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ sya b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public swa(Runnable runnable, ArrayList arrayList, rwa rwaVar, rwa rwaVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = rwaVar;
-        this.i = rwaVar2;
-        this.j = f;
-        this.k = i;
-        lm lmVar = new lm(runnable, 300L, t43.h);
-        this.m = lmVar;
-        lmVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = rwaVar;
-        this.c = d(false);
-        this.d = d(false);
+    public /* synthetic */ swa(sya syaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = syaVar;
+        this.e = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.f = z;
+        this.c = tL_error;
     }
 
-    public final void a() {
-        this.h.a();
-        this.i.a();
-    }
-
-    public final boolean b(float f) {
-        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
-    }
-
-    public final boolean c() {
-        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
-    }
-
-    public final rwa d(boolean z) {
-        ArrayList arrayList;
-        if (z) {
-            rwa rwaVar = this.i;
-            if (rwaVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return rwaVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        boolean z = this.f;
+        TLObject tLObject = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!(tLObject instanceof TL_account.tmpPassword)) {
+                    syaVar.Q1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    wec.h(syaVar.a).y = tmppassword;
+                    wec.h(syaVar.a).u(false);
+                    syaVar.D1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
                 }
-                this.l = i - 1;
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (i2 != this.n && ((rwa) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((rwa) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
+            default:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.J = password;
+                    TwoStepVerificationActivity.e0(password);
+                    TLRPC.TL_inputCheckPasswordSRP d0 = twoStepVerificationActivity.d0();
+                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+                    gettmppassword.password = d0;
+                    gettmppassword.period = 600;
+                    ConnectionsManager.getInstance(syaVar.a).sendRequest(gettmppassword, new mwa(syaVar, twoStepVerificationActivity, z, b2));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.s0();
+                    }
+                    e31.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
                 }
-            }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
         }
-        Typeface typeface = gl.a;
-        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
-        this.n = intValue;
-        return (rwa) arrayList.get(intValue);
     }
 
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        long j;
-        rwa rwaVar;
-        int i = this.l;
-        byte b = this.k;
-        if (i >= b) {
-            j = 450;
-        } else {
-            j = b == 3 ? 4500 : 2500;
-        }
-        lm lmVar = this.m;
-        lmVar.g = j;
-        float S1 = (f * gl.S1(b == 3 ? 0.75f : 2.0f, 7.5f, lmVar.d(i >= b)) * this.j) + this.f;
-        this.f = S1;
-        rwa rwaVar2 = this.i;
-        if (S1 >= 0.0f) {
-            double d = S1;
-            if (Math.floor(d) + 1.0d > this.e && (rwaVar = this.c) != rwaVar2) {
-                this.b = rwaVar;
-                rwa rwaVar3 = this.d;
-                this.c = rwaVar3;
-                this.d = rwaVar3 == rwaVar2 ? null : d(z);
-                this.e = ((int) Math.floor(d)) + 1;
-            }
-        }
-        return this.c == rwaVar2 ? Math.min(S1, this.e + 0.5f) : S1;
+    public /* synthetic */ swa(sya syaVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = syaVar;
+        this.c = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.e = tLObject;
+        this.f = z;
     }
 }

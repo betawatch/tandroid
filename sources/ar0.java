@@ -4,62 +4,62 @@ import android.view.KeyEvent;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ar0 extends r65 {
+public final class ar0 extends u75 {
     public final /* synthetic */ byte Q;
     public final /* synthetic */ KeyEvent.Callback R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar0(i7b i7bVar) {
+    public ar0(p8b p8bVar) {
         super(5);
         this.Q = (byte) 4;
-        this.R = i7bVar;
+        this.R = p8bVar;
     }
 
-    @Override // a66
+    @Override // e76
     public final boolean X0() {
         switch (this.Q) {
             case 4:
-                return ((i7b) this.R).Q1 != null && sc6.a0;
+                return ((p8b) this.R).Q1 != null && xd6.a0;
             default:
                 return super.X0();
         }
     }
 
-    @Override // r65, a66, y99
-    public final void a0(wh2 wh2Var, ka9 ka9Var) {
+    @Override // u75, e76, fb9
+    public final void a0(xh2 xh2Var, rb9 rb9Var) {
         switch (this.Q) {
             case 3:
-                super.a0(wh2Var, ka9Var);
-                tu4 tu4Var = (tu4) this.R;
-                if (tu4Var.V) {
-                    tu4Var.V = false;
-                    tu4Var.a();
+                super.a0(xh2Var, rb9Var);
+                cv4 cv4Var = (cv4) this.R;
+                if (cv4Var.V) {
+                    cv4Var.V = false;
+                    cv4Var.a();
                     break;
                 }
                 break;
             default:
-                super.a0(wh2Var, ka9Var);
+                super.a0(xh2Var, rb9Var);
                 break;
         }
     }
 
-    @Override // r65, a66, y99
-    public final int n0(int i, wh2 wh2Var, ka9 ka9Var) {
+    @Override // u75, e76, fb9
+    public final int n0(int i, xh2 xh2Var, rb9 rb9Var) {
         switch (this.Q) {
             case 0:
                 if (((gr0) this.R).b) {
                     i = 0;
                 }
-                return super.n0(i, wh2Var, ka9Var);
+                return super.n0(i, xh2Var, rb9Var);
             default:
-                return super.n0(i, wh2Var, ka9Var);
+                return super.n0(i, xh2Var, rb9Var);
         }
     }
 
-    @Override // y99
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
+    @Override // fb9
+    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
         switch (this.Q) {
             case 1:
                 p22 p22Var = new p22(this, recyclerView.getContext());
@@ -72,12 +72,12 @@ public final class ar0 extends r65 {
                 v0(u52Var);
                 break;
             default:
-                super.u0(recyclerView, ka9Var, i);
+                super.u0(recyclerView, rb9Var, i);
                 break;
         }
     }
 
-    @Override // r65, a66, y99
+    @Override // u75, e76, fb9
     public final boolean x0() {
         switch (this.Q) {
             case 0:

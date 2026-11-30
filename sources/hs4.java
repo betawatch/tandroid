@@ -1,42 +1,60 @@
 // default package
 
-import android.os.Trace;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hs4 implements ViewTreeObserver.OnDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class hs4 implements r2a {
+    public final SparseArray a;
+    public final SparseArray b;
+    public final long c;
+    public final long d;
+    public final int e;
 
-    public /* synthetic */ hs4(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public hs4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
+        this.a = sparseArray;
+        this.b = sparseArray2;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 
-    @Override // android.view.ViewTreeObserver.OnDrawListener
-    public final void onDraw() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ((js4) view).e.incrementAndGet();
-                return;
-            default:
-                sm4 sm4Var = (sm4) view;
-                Trace.beginSection("OnDraw");
-                try {
-                    Iterator it = ((za9) sm4Var.b).iterator();
-                    while (it.hasNext()) {
-                        ((jz4) it.next()).a();
-                    }
-                    return;
-                } finally {
-                    Trace.endSection();
-                    sm4Var.forceLayout();
-                }
+    @Override // r2a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // r2a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // r2a
+    public final q2a e(long j) {
+        SparseArray sparseArray = this.a;
+        int i = this.e;
+        long[] jArr = (long[]) sparseArray.get(i);
+        SparseArray sparseArray2 = this.b;
+        long[] jArr2 = (long[]) sparseArray2.get(i);
+        if (jArr == null || jArr2 == null) {
+            jArr = (long[]) sparseArray.get(i);
+            jArr2 = (long[]) sparseArray2.get(i);
+            if (jArr == null || jArr2 == null) {
+                jArr = (long[]) sparseArray.valueAt(0);
+                jArr2 = (long[]) sparseArray2.valueAt(0);
+            }
         }
+        if (jArr.length == 0 || j < jArr[0]) {
+            t2a t2aVar = new t2a(0L, this.d);
+            return new q2a(t2aVar, t2aVar);
+        }
+        int f = egc.f(jArr, j, true);
+        t2a t2aVar2 = new t2a(jArr[f], jArr2[f]);
+        return new q2a(t2aVar2, t2aVar2);
+    }
+
+    @Override // r2a
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,103 +1,55 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class kk9 implements zl9 {
-    public final /* synthetic */ t17 a;
-    public final /* synthetic */ mk0 b;
-    public final /* synthetic */ xk9 c;
+public final class kk9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final mm b = new mm(new j99(this, 8), 420, v43.h, 0);
+    public int d = lq7.d4;
 
-    public kk9(xk9 xk9Var, t17 t17Var, mk0 mk0Var) {
-        this.c = xk9Var;
-        this.a = t17Var;
-        this.b = mk0Var;
+    public kk9(int i) {
+        a(i);
     }
 
-    @Override // zl9
-    public final void a() {
-        t17 t17Var = this.a;
-        t17Var.a = (byte) 3;
-        xk9 xk9Var = this.c;
-        xk9Var.h4.remove(t17Var);
-        xk9Var.u4(this.b, t17Var);
-        xk9Var.p3.onContentChanged();
+    public final void a(int i) {
+        this.a.setColor(i);
     }
 
-    @Override // zl9
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            t17 t17Var = this.a;
-            t17Var.j = i;
-            t17Var.k = i2;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
+            return;
         }
-        View F1 = this.c.F1(this.b);
-        if (F1 instanceof ul9) {
-            F1.requestLayout();
-            F1.invalidate();
-        }
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(hl.M(12.0f) * d, 0.0f, hl.M(3.0f), xrb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float M = hl.M(8.0f) * d;
+        float M2 = hl.M(0.0f) * d;
+        float M3 = hl.M(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (hl.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
     }
 
-    @Override // zl9
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        t17 t17Var = this.a;
-        t17Var.g = photo;
-        t17Var.a = (byte) 2;
-        TLRPC.PhotoSize x = tc4.x(photo.sizes, gl.Z0(false), false, null, false);
-        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
-            t17Var.j = i;
-            t17Var.k = i2;
-        }
-        mk0 mk0Var = this.b;
-        TL_iv.PageBlock M3 = xk9.M3(mk0Var, t17Var);
-        if (M3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) M3).photo_id = photo.id;
-        }
-        xk9 xk9Var = this.c;
-        xk9Var.h4.remove(t17Var);
-        xk9Var.r4(mk0Var);
-        xk9Var.p3.onContentChanged();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // zl9
-    public final void d(TLRPC.Document document) {
-        t17 t17Var = this.a;
-        t17Var.h = document;
-        t17Var.a = (byte) 2;
-        mk0 mk0Var = this.b;
-        TL_iv.PageBlock M3 = xk9.M3(mk0Var, t17Var);
-        if (M3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) M3).video_id = document.id;
-        }
-        xk9 xk9Var = this.c;
-        xk9Var.h4.remove(t17Var);
-        xk9Var.r4(mk0Var);
-        xk9Var.p3.onContentChanged();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
     }
 
-    @Override // zl9
-    public final void g(float f) {
-        this.a.f = f;
-        mk0 mk0Var = this.b;
-        xk9 xk9Var = this.c;
-        View F1 = xk9Var.F1(mk0Var);
-        if (F1 instanceof ul9) {
-            F1.requestLayout();
-            F1.invalidate();
-        }
-        xk9Var.p3.onContentChanged();
-    }
-
-    @Override // zl9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // zl9
-    public final void f(TLRPC.Document document) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

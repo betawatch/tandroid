@@ -1,96 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class qe2 implements q12 {
-    public final /* synthetic */ xe2 a;
+public final /* synthetic */ class qe2 implements mub {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ re2 b;
 
-    public qe2(xe2 xe2Var) {
-        this.a = xe2Var;
+    public /* synthetic */ qe2(re2 re2Var, byte b) {
+        this.a = b;
+        this.b = re2Var;
     }
 
-    @Override // q12
-    public final boolean E0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override // q12
-    public final void O0(vq0 vq0Var) {
-        vq0Var.run();
-    }
-
-    @Override // q12
-    public final void e0(Object obj) {
-        ne2 ne2Var = new ne2(obj, null, true, (byte) 3);
-        xe2 xe2Var = this.a;
-        ne2Var.X1 = xe2Var.Y1;
-        ne2Var.g1(xe2Var.u1.a());
-        ne2Var.K1 = new pe2(this, 1 == true ? 1 : 0);
-        xe2Var.R0(ne2Var);
-    }
-
-    @Override // q12
-    public final boolean o() {
-        return false;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // q12
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        xe2 xe2Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = xe2Var.R1.d2.getSelectedPhotos();
-            if (selectedPhotos.isEmpty()) {
-                return;
-            }
-            rp6 rp6Var = (rp6) selectedPhotos.values().iterator().next();
-            String str = rp6Var.h;
-            if (str == null) {
-                str = rp6Var.I;
-            }
-            if (str != null) {
-                File file = new File(tc4.A(4), Utilities.b.nextInt() + ".jpg");
-                Point c1 = gl.c1();
-                Bitmap G = ho5.G(str, null, (float) c1.x, (float) c1.y, true);
-                G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                ne2 ne2Var = new ne2(new vyc(file, file, ""), G, false, (byte) 2);
-                ne2Var.X1 = xe2Var.Y1;
-                ne2Var.H1 = false;
-                ne2Var.G1 = false;
-                ne2Var.p1 = 0.2f;
-                ne2Var.g1(xe2Var.u1.a());
-                ne2Var.K1 = new pe2(this, 0 == true ? 1 : 0);
-                xe2Var.R0(ne2Var);
-            }
-        } catch (Throwable th) {
-            yc4.g(th, true);
+    @Override // mub
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        re2 re2Var = this.b;
+        switch (b) {
+            case 0:
+                ye2 ye2Var = re2Var.a;
+                ye2Var.R1.H();
+                ye2Var.dismiss();
+                break;
+            default:
+                ye2 ye2Var2 = re2Var.a;
+                ye2Var2.R1.H();
+                ye2Var2.dismiss();
+                break;
         }
-    }
-
-    @Override // q12
-    public final void R() {
-    }
-
-    @Override // q12
-    public final void V() {
-    }
-
-    @Override // q12
-    public final void i0(TLRPC.User user) {
-    }
-
-    @Override // q12
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

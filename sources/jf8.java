@@ -1,63 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class jf8 extends l99 {
-    public final Drawable f3;
-    public final Paint g3;
-    public final RectF h3;
+public final /* synthetic */ class jf8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o31 b;
 
-    public jf8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        this.h3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-gl.M(10.0f));
-        if8 if8Var = new if8(this);
-        setItemAnimator(if8Var);
-        if8Var.C = false;
-        if8Var.m = false;
-        setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(6.0f));
-        paint.setColor(2130706432);
-        this.f3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
+    public /* synthetic */ jf8(o31 o31Var, byte b) {
+        this.a = b;
+        this.b = o31Var;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - gl.M(87.0f);
-            Drawable drawable = this.f3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, gl.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
-            }
-            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
-                return;
-            }
-            float M = i2 - gl.M(6.0f);
-            float M2 = gl.M(6.0f);
-            float M3 = gl.M(6.0f) + i;
-            float M4 = gl.M(103.0f);
-            RectF rectF = this.h3;
-            rectF.set(M, M2, M3, M4);
-            canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.g3);
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        lm2 lm2Var;
+        byte b = this.a;
+        o31 o31Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) o31Var.c;
+                hg8 hg8Var = photoViewer.F2;
+                if (hg8Var != null) {
+                    jjc jjcVar = photoViewer.G2;
+                    if (hg8Var.e != jjcVar) {
+                        hg8Var.c = false;
+                        hg8Var.d = false;
+                        if (hg8Var.b) {
+                            hg8Var.a++;
+                            hg8Var.b = false;
+                        }
+                        hg8Var.setImageResource(R.color.transparent);
+                    }
+                    if (jjcVar != null) {
+                        d74 d74Var = jjcVar.d;
+                        if (d74Var != null) {
+                            try {
+                                d74Var.y1();
+                                np4 np4Var = d74Var.S;
+                                if (np4Var != null && (lm2Var = np4Var.L) != null) {
+                                    int i = lm2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = jjcVar.U() - jjcVar.S();
+                        if (!hg8Var.c && !hg8Var.d && !hg8Var.b && U < 5250.0f) {
+                            Uri uri = jjcVar.G;
+                            int i2 = hg8Var.a + 1;
+                            hg8Var.a = i2;
+                            Utilities.e.c(new m85((Object) hg8Var, (Object) uri, i2, (byte) 23));
+                            hg8Var.b = true;
+                        }
+                    }
+                    hg8Var.e = jjcVar;
+                    break;
+                }
+                break;
+            case 1:
+                hg8 hg8Var2 = ((PhotoViewer) o31Var.c).F2;
+                int i3 = hg8.r;
+                hg8Var2.a();
+                break;
+            default:
+                hg8 hg8Var3 = ((PhotoViewer) o31Var.c).F2;
+                int i4 = hg8.r;
+                hg8Var3.a();
+                break;
         }
     }
 }

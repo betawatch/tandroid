@@ -3,7 +3,7 @@ package org.webrtc;
 import java.nio.ByteBuffer;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public class JavaI420Buffer implements VideoFrame.I420Buffer {
     private final ByteBuffer dataU;
@@ -16,7 +16,7 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
     private final int strideY;
     private final int width;
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
     interface Natives {
         void cropAndScaleI420(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, int i4, int i5, int i6, int i7, ByteBuffer byteBuffer4, int i8, ByteBuffer byteBuffer5, int i9, ByteBuffer byteBuffer6, int i10, int i11, int i12);
     }
@@ -48,7 +48,7 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
         ByteBuffer slice2 = nativeAllocateByteBuffer.slice();
         nativeAllocateByteBuffer.position(i7);
         nativeAllocateByteBuffer.limit(i7 + i6);
-        return new JavaI420Buffer(i, i2, slice, i, slice2, i4, nativeAllocateByteBuffer.slice(), i4, new cw5(nativeAllocateByteBuffer, (byte) 0));
+        return new JavaI420Buffer(i, i2, slice, i, slice2, i4, nativeAllocateByteBuffer.slice(), i4, new fx5(nativeAllocateByteBuffer, (byte) 0));
     }
 
     private static void checkCapacity(ByteBuffer byteBuffer, int i, int i2, int i3) {
@@ -56,7 +56,7 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
         if (byteBuffer.capacity() >= h) {
             return;
         }
-        m6d.f(byteBuffer.capacity(), ck9.m(h, "Buffer must be at least ", " bytes, but was "));
+        p4d.h(byteBuffer.capacity(), jl9.l(h, "Buffer must be at least ", " bytes, but was "));
     }
 
     public static VideoFrame.Buffer cropAndScaleI420(VideoFrame.I420Buffer i420Buffer, int i, int i2, int i3, int i4, int i5, int i6) {
@@ -74,16 +74,16 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
         dataU.position((i420Buffer.getStrideU() * i8) + i7);
         dataV.position((i420Buffer.getStrideV() * i8) + i7);
         i420Buffer.retain();
-        return wrap(i5, i6, dataY.slice(), i420Buffer.getStrideY(), dataU.slice(), i420Buffer.getStrideU(), dataV.slice(), i420Buffer.getStrideV(), new ib5(i420Buffer, (byte) 18));
+        return wrap(i5, i6, dataY.slice(), i420Buffer.getStrideY(), dataU.slice(), i420Buffer.getStrideU(), dataV.slice(), i420Buffer.getStrideV(), new ub5(i420Buffer, (byte) 20));
     }
 
     public static JavaI420Buffer wrap(int i, int i2, ByteBuffer byteBuffer, int i3, ByteBuffer byteBuffer2, int i4, ByteBuffer byteBuffer3, int i5, Runnable runnable) {
         if (byteBuffer == null || byteBuffer2 == null || byteBuffer3 == null) {
-            kr5.i("Data buffers cannot be null.");
+            wd6.i("Data buffers cannot be null.");
             return null;
         }
         if (!byteBuffer.isDirect() || !byteBuffer2.isDirect() || !byteBuffer3.isDirect()) {
-            kr5.i("Data buffers must be direct byte buffers.");
+            wd6.i("Data buffers must be direct byte buffers.");
             return null;
         }
         ByteBuffer slice = byteBuffer.slice();

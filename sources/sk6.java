@@ -1,31 +1,110 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sk6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hl6 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public class sk6 {
+    public final byte a;
+    public final yj3 b;
+    public final cj7 c;
+    public int d;
+    public int e;
+    public int f;
 
-    public /* synthetic */ sk6(hl6 hl6Var, byte b) {
-        this.a = b;
-        this.b = hl6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public sk6(int i) {
+        this.a = i;
+        if (i <= 0) {
+            wd6.i("maxSize <= 0");
+            throw null;
+        }
+        this.b = new yj3((byte) 16);
+        this.c = new cj7((byte) 21);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        hl6 hl6Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new c76(hl6Var, tL_error, (byte) 26));
-                break;
-            default:
-                gl.d3(new rk6(hl6Var, tL_error, tLObject, (byte) 1));
-                break;
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
         }
+    }
+
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
+            }
+        }
+        c(this.a);
+        return put;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
+    
+        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i) {
+        while (true) {
+            synchronized (this.c) {
+                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
+                    break;
+                }
+                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
+                    break;
+                }
+                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
+                entrySet.getClass();
+                Object obj = null;
+                if (entrySet instanceof List) {
+                    List list = (List) entrySet;
+                    if (!list.isEmpty()) {
+                        obj = list.get(0);
+                    }
+                } else {
+                    Iterator it = entrySet.iterator();
+                    if (it.hasNext()) {
+                        obj = it.next();
+                    }
+                }
+                Map.Entry entry = (Map.Entry) obj;
+                if (entry == null) {
+                    return;
+                }
+                Object key = entry.getKey();
+                Object value = entry.getValue();
+                yj3 yj3Var = this.b;
+                key.getClass();
+                ((LinkedHashMap) yj3Var.b).remove(key);
+                int i2 = this.d;
+                value.getClass();
+                this.d = i2 - 1;
+            }
+        }
+    }
+
+    public final String toString() {
+        String str;
+        synchronized (this.c) {
+            int i = this.e;
+            int i2 = this.f + i;
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
+        }
+        return str;
     }
 }

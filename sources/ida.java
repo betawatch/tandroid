@@ -1,34 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ida implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jda b;
+import java.io.FileInputStream;
 
-    public /* synthetic */ ida(jda jdaVar, byte b) {
-        this.a = b;
-        this.b = jdaVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ida implements lca {
+    public final sda a;
+
+    public ida(sda sdaVar) {
+        sdaVar.getClass();
+        this.a = sdaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        jda jdaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = jdaVar.b.text;
-                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = sc6.M0(2131751062, null) + "\n" + jdaVar.b.text;
-                } else {
-                    str = sc6.M0(2131754704, null);
-                }
-                ij.r0(jdaVar.c, sc6.M0(2131753879, null), str, null);
-                break;
-            default:
-                ij.r0(jdaVar.c, sc6.M0(2131753879, null), sc6.M0(2131751062, null), null);
-                break;
+    @Override // lca
+    public final Object e() {
+        return new hda(this.a.a(null), null, null);
+    }
+
+    @Override // lca
+    public final void n(Object obj, ncc nccVar) {
+        byte[] bytes = uy5.d.b(hda.Companion.serializer(), (hda) obj).getBytes(mk1.a);
+        bytes.getClass();
+        nccVar.a.write(bytes);
+    }
+
+    @Override // lca
+    public final Object p(FileInputStream fileInputStream) {
+        try {
+            uy5 uy5Var = uy5.d;
+            String str = new String(ozd.b(fileInputStream), mk1.a);
+            hof hofVar = uy5Var.b;
+            return (hda) uy5Var.a(hda.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new ky2("Cannot parse session data", e);
         }
     }
 }

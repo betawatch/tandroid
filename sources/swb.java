@@ -1,315 +1,197 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Map;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class swb {
-    public static final char[] r;
-    public static final int[] s = {8364, ep7.M1, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, ep7.W5, 8249, ep7.I5, ep7.W1, 381, ep7.Y1, ep7.Z1, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, ep7.X5, 8250, ep7.J5, ep7.m2, 382, 376};
-    public final kk1 a;
-    public final c08 b;
-    public jv5 d;
-    public nwb i;
-    public final mwb j;
-    public final lwb k;
-    public final hwb l;
-    public final jwb m;
-    public final iwb n;
-    public String o;
-    public final int[] p;
-    public final int[] q;
-    public izb c = izb.a;
-    public boolean e = false;
-    public String f = null;
-    public final StringBuilder g = new StringBuilder(1024);
-    public final StringBuilder h = new StringBuilder(1024);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class swb extends e implements hq7 {
+    public odc a;
+    public LinearLayout b;
+    public c55 c;
+    public boolean d;
+    public String e;
+    public String f;
+    public boolean h;
+    public String n;
 
-    static {
-        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
-        r = cArr;
-        Arrays.sort(cArr);
-    }
-
-    public swb(kk1 kk1Var, c08 c08Var) {
-        mwb mwbVar = new mwb(2);
-        mwbVar.m = new fy();
-        this.j = mwbVar;
-        this.k = new lwb(3);
-        this.l = new hwb(5, (byte) 2);
-        this.m = new jwb();
-        this.n = new iwb();
-        this.p = new int[1];
-        this.q = new int[2];
-        this.a = kk1Var;
-        this.b = c08Var;
-    }
-
-    public final void a(izb izbVar) {
-        this.a.a();
-        this.c = izbVar;
-    }
-
-    public final void b(String str) {
-        c08 c08Var = this.b;
-        if (c08Var.size() < 0) {
-            kk1 kk1Var = this.a;
-            c08Var.add(new oj5(kk1Var.f + kk1Var.e, "Invalid character reference: %s", new Object[]{str}));
+    public final void Y(ArrayList arrayList, jdc jdcVar) {
+        boolean z = this.d && !TextUtils.isEmpty(this.e);
+        uwb b = uwb.b(this.currentAccount);
+        ArrayList arrayList2 = b.d;
+        if (!z) {
+            jdcVar.V();
+            String M0 = xd6.M0(2131743765, null);
+            acc accVar = new acc(9);
+            accVar.d = -1;
+            accVar.m = M0;
+            accVar.L(this.h);
+            arrayList.add(accVar);
+            jdcVar.U();
+            arrayList.add(acc.C(xd6.a0(null, null, 2131743764, b.d(this.n, true))));
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x002d, code lost:
-    
-        if (java.util.Arrays.binarySearch(swb.r, r3[r1.e]) >= 0) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int[] c(Character ch, boolean z) {
-        int i;
-        char c;
-        int i2;
-        char c2;
-        char c3;
-        char c4;
-        char c5;
-        int[] iArr;
-        int i3;
-        String c6;
-        char c7;
-        int i4;
-        int i5;
-        kk1 kk1Var = this.a;
-        String[] strArr = kk1Var.h;
-        char[] cArr = kk1Var.a;
-        if (!kk1Var.j() && (ch == null || ch.charValue() != kk1Var.i())) {
-            kk1Var.b();
-            if (!kk1Var.j()) {
-            }
-            kk1Var.g = kk1Var.e;
-            boolean k = kk1Var.k("#");
-            int[] iArr2 = this.p;
-            if (k) {
-                boolean l = kk1Var.l("X");
-                if (l) {
-                    kk1Var.b();
-                    int i6 = kk1Var.e;
-                    while (true) {
-                        i5 = kk1Var.e;
-                        iArr = null;
-                        if (i5 >= kk1Var.c) {
-                            c5 = 0;
-                            break;
-                        }
-                        char c8 = cArr[i5];
-                        if (c8 < '0' || c8 > '9') {
-                            c5 = 0;
-                            if (c8 >= 'A') {
-                                if (c8 <= 'F') {
-                                    continue;
-                                }
-                            }
-                            if (c8 < 'a' || c8 > 'f') {
-                                break;
-                            }
-                        }
-                        kk1Var.e = i5 + 1;
-                    }
-                    c6 = kk1.c(cArr, strArr, i6, i5 - i6);
-                } else {
-                    c5 = 0;
-                    iArr = null;
-                    kk1Var.b();
-                    int i7 = kk1Var.e;
-                    while (true) {
-                        i3 = kk1Var.e;
-                        if (i3 >= kk1Var.c || (c7 = cArr[i3]) < '0' || c7 > '9') {
-                            break;
-                        }
-                        kk1Var.e = i3 + 1;
-                    }
-                    c6 = kk1.c(cArr, strArr, i7, i3 - i7);
-                }
-                if (c6.length() == 0) {
-                    b("numeric reference with no numerals");
-                    kk1Var.e = kk1Var.g;
-                    return iArr;
-                }
-                if (!kk1Var.k(";")) {
-                    b("missing semicolon");
-                }
-                try {
-                    i4 = Integer.valueOf(c6, l ? 16 : 10).intValue();
-                } catch (NumberFormatException unused) {
-                    i4 = -1;
-                }
-                if (i4 == -1 || ((i4 >= 55296 && i4 <= 57343) || i4 > 1114111)) {
-                    b("character outside of valid range");
-                    iArr2[c5] = 65533;
-                    return iArr2;
-                }
-                if (i4 >= 128 && i4 < 160) {
-                    b("character is not a valid unicode code point");
-                    i4 = s[i4 - 128];
-                }
-                iArr2[c5] = i4;
-                return iArr2;
-            }
-            kk1Var.b();
-            int i8 = kk1Var.e;
-            while (true) {
-                int i9 = kk1Var.e;
-                if (i9 >= kk1Var.c || (((c4 = cArr[i9]) < 'A' || c4 > 'Z') && ((c4 < 'a' || c4 > 'z') && !Character.isLetter(c4)))) {
-                    break;
-                }
-                kk1Var.e++;
-            }
-            while (true) {
-                i = kk1Var.e;
-                if (i >= kk1Var.c || (c3 = cArr[i]) < '0' || c3 > '9') {
-                    break;
-                }
-                kk1Var.e = i + 1;
-            }
-            String c9 = kk1.c(cArr, strArr, i8, i - i8);
-            boolean m = kk1Var.m(';');
-            Map map = on2.a;
-            if (!map.containsKey(c9) || !m) {
-                kk1Var.e = kk1Var.g;
-                if (!m) {
-                    return null;
-                }
-                b("invalid named referenece '" + c9 + "'");
-                return null;
-            }
-            if (z && (kk1Var.o() || ((!kk1Var.j() && (c2 = cArr[kk1Var.e]) >= '0' && c2 <= '9') || kk1Var.n('=', '-', '_')))) {
-                kk1Var.e = kk1Var.g;
-                return null;
-            }
-            if (!kk1Var.k(";")) {
-                b("missing semicolon");
-            }
-            String str = (String) map.get(c9);
-            int[] iArr3 = this.q;
-            if (str != null) {
-                i2 = str.length();
-                c = 0;
-                if (i2 == 1) {
-                    iArr3[0] = str.charAt(0);
-                } else {
-                    iArr3[0] = str.charAt(0);
-                    iArr3[1] = str.charAt(1);
-                }
-            } else {
-                c = 0;
-                i2 = 0;
-            }
-            if (i2 == 1) {
-                iArr2[c] = iArr3[c];
-                return iArr2;
-            }
-            if (i2 == 2) {
-                return iArr3;
-            }
-            kr5.i("Unexpected characters returned for ".concat(c9));
-            return null;
+        jdcVar.V();
+        if (!z) {
+            dp1.o(2131743763, null, arrayList);
         }
-        return null;
-    }
-
-    public final nwb d(boolean z) {
-        nwb nwbVar;
-        if (z) {
-            nwbVar = this.j;
-            nwbVar.s();
+        boolean z2 = true;
+        int i = 0;
+        while (true) {
+            b.g();
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            b.g();
+            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
+            CharSequence e = uwb.e(tL_timezone, false);
+            if (z) {
+                String replace = hl.J3(tL_timezone.name).toLowerCase().replace("/", " ");
+                String lowerCase = hl.J3(this.e).toLowerCase();
+                if (jl9.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
+                    e = hl.v1(e, this.e, this.resourceProvider);
+                } else {
+                    i++;
+                }
+            }
+            String f = uwb.f(tL_timezone);
+            acc accVar2 = new acc(10);
+            accVar2.d = i;
+            accVar2.m = e;
+            accVar2.o = f;
+            accVar2.L(TextUtils.equals(tL_timezone.id, this.n));
+            accVar2.g = !this.h || z;
+            arrayList.add(accVar2);
+            z2 = false;
+            i++;
+        }
+        jdcVar.U();
+        if (z2) {
+            arrayList.add(acc.m(this.b));
         } else {
-            nwbVar = this.k;
-            nwbVar.s();
+            arrayList.add(acc.C(null));
         }
-        this.i = nwbVar;
-        return nwbVar;
     }
 
-    public final void e() {
-        jv5.t(this.h);
-    }
-
-    public final void f(char c) {
-        h(String.valueOf(c));
-    }
-
-    public final void g(jv5 jv5Var) {
-        if (this.e) {
-            kr5.i("There is an unread token pending!");
+    public final void Z(acc accVar, View view) {
+        if (accVar.d == -1) {
+            boolean z = this.h;
+            this.h = !z;
+            if (!z) {
+                String str = this.f;
+                this.n = str;
+                c55 c55Var = this.c;
+                if (c55Var != null) {
+                    c55Var.a(str);
+                }
+            }
+            ((tob) view).setChecked(this.h);
+            this.a.g3.O(true);
             return;
         }
-        this.d = jv5Var;
-        this.e = true;
-        int i = jv5Var.b;
-        if (i == 2) {
-            this.o = ((mwb) jv5Var).e;
+        if (view.isEnabled()) {
+            uwb b = uwb.b(this.currentAccount);
+            ArrayList arrayList = b.d;
+            int i = accVar.d;
+            if (i >= 0) {
+                b.g();
+                if (i < arrayList.size()) {
+                    b.g();
+                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(accVar.d);
+                    this.h = false;
+                    String str2 = tL_timezone.id;
+                    this.n = str2;
+                    c55 c55Var2 = this.c;
+                    if (c55Var2 != null) {
+                        c55Var2.a(str2);
+                    }
+                    if (this.d) {
+                        this.simpleActionBar.o(true);
+                    }
+                    this.a.g3.O(true);
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(xd6.M0(2131743761, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new fr8(this, (byte) 21));
+        kpa a = this.simpleActionBar.u().a(1, R.drawable.outline_header_search);
+        a.N();
+        a.C0 = new q10(this, (byte) 23);
+        a.setSearchFieldHint(xd6.M0(2131745556, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        odc odcVar = new odc(this, new b8b(this, (byte) 7), new bna(this, (byte) 29), null);
+        this.a = odcVar;
+        odcVar.u1();
+        this.a.setSectionsDrawBackground(true);
+        frameLayout.addView(this.a, rwe.c(-1.0f, -1));
+        this.a.setOnScrollListener(new c8b(this, (byte) 3));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        this.b.setMinimumHeight(hl.M(500.0f));
+        de0 de0Var = new de0(context);
+        de0Var.getImageReceiver().A1 = false;
+        qu6.d0(this.currentAccount).f2(de0Var, "RestrictedEmoji", "🌖", "130_130");
+        this.b.addView(de0Var, rwe.t(lq7.N1, lq7.N1, 49, 0, 42, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setText(xd6.M0(2131743762, null));
+        vsb.X(textView, xrb.y6, this.resourceProvider);
+        textView.setTextSize(1, 15.0f);
+        this.b.addView(textView, rwe.t(-2, -2, 49, 0, 0, 0, 0));
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        odc odcVar;
+        jdc jdcVar;
+        if (i != lq7.s3 || (odcVar = this.a) == null || (jdcVar = odcVar.g3) == null) {
             return;
         }
-        if (i != 3 || ((lwb) jv5Var).m == null) {
-            return;
-        }
-        c08 c08Var = this.b;
-        if (c08Var.size() < 0) {
-            kk1 kk1Var = this.a;
-            int i2 = kk1Var.f + kk1Var.e;
-            oj5 oj5Var = new oj5();
-            oj5Var.b = i2;
-            oj5Var.c = "Attributes incorrectly present on end tag";
-            c08Var.add(oj5Var);
-        }
+        jdcVar.O(true);
     }
 
-    public final void h(String str) {
-        if (this.f == null) {
-            this.f = str;
-            return;
-        }
-        StringBuilder sb = this.g;
-        if (sb.length() == 0) {
-            sb.append(this.f);
-        }
-        sb.append(str);
+    @Override // org.telegram.ui.ActionBar.e
+    public final ra9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    public final void i() {
-        g(this.n);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public final void j() {
-        g(this.m);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        String c = uwb.b(this.currentAccount).c();
+        this.f = c;
+        this.h = TextUtils.equals(c, this.n);
+        getNotificationCenter().b(this, lq7.s3);
+        return super.onFragmentCreate();
     }
 
-    public final void k() {
-        nwb nwbVar = this.i;
-        if (nwbVar.g != null) {
-            nwbVar.A();
-        }
-        g(this.i);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, lq7.s3);
+        super.onFragmentDestroy();
     }
 
-    public final void l(izb izbVar) {
-        c08 c08Var = this.b;
-        if (c08Var.size() < 0) {
-            kk1 kk1Var = this.a;
-            c08Var.add(new oj5(kk1Var.f + kk1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{izbVar}));
-        }
-    }
-
-    public final void m(izb izbVar) {
-        c08 c08Var = this.b;
-        if (c08Var.size() < 0) {
-            kk1 kk1Var = this.a;
-            c08Var.add(new oj5(kk1Var.f + kk1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(kk1Var.i()), izbVar}));
-        }
-    }
-
-    public final boolean n() {
-        return this.o != null && this.i.z().equalsIgnoreCase(this.o);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

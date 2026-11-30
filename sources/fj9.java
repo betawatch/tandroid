@@ -1,147 +1,61 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class fj9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class fj9 implements iqb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ hj9 d;
 
-    public fj9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(pqb.I.o());
+    public fj9(hj9 hj9Var, Layout layout, int i, int i2) {
+        this.d = hj9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void a(boolean z) {
-        this.n = z;
-        this.b.setShadowLayer(gl.M(12.0f), 0.0f, gl.M(4.0f), pqb.p1(z ? 0.3f : 0.1f, -16777216));
+    @Override // iqb
+    public final Layout a() {
+        return this.a;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0042  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float radius;
-        if (this.h && this.n != pqb.I.o()) {
-            a(!this.n);
+    @Override // iqb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // iqb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // iqb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // iqb
+    public final CharSequence getText() {
+        mk0 mk0Var = this.d.f;
+        if (mk0Var == null) {
+            return "";
         }
-        boolean z = this.f;
-        Drawable drawable = this.a;
-        if (z) {
-            Outline outline = this.e;
-            this.c.reset();
-            Rect bounds = getBounds();
-            RectF rectF = this.d;
-            rectF.set(bounds);
-            if (Build.VERSION.SDK_INT >= 24) {
-                try {
-                    drawable.getOutline(outline);
-                    radius = outline.getRadius();
-                } catch (Throwable unused) {
-                }
-                Path path = this.c;
-                if (radius <= 0.0f) {
-                    path.addRoundRect(rectF, radius, radius, Path.Direction.CW);
-                } else {
-                    path.addRect(rectF, Path.Direction.CW);
-                }
-                this.f = false;
-            }
-            radius = -1.0f;
-            Path path2 = this.c;
-            if (radius <= 0.0f) {
-            }
-            this.f = false;
-        }
-        canvas.drawPath(this.c, this.b);
-        drawable.draw(canvas);
+        TL_iv.PageBlock pageBlock = mk0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? cq9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    @Override // iqb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    @Override // iqb
+    public final int getY() {
+        return this.c;
     }
 }

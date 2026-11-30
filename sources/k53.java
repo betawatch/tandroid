@@ -1,37 +1,30 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class k53 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final /* synthetic */ n53 d;
+public final /* synthetic */ class k53 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p53 b;
 
-    public k53(n53 n53Var) {
-        this.d = n53Var;
+    public /* synthetic */ k53(p53 p53Var, byte b) {
+        this.a = b;
+        this.b = p53Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        n53 n53Var = this.d;
-        float S1 = gl.S1(n53Var.e, gl.M(8.0f), n53Var.j);
-        float measuredWidth = view.getMeasuredWidth();
-        float measuredHeight = view.getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        RectF rectF2 = n53Var.f;
-        float f = n53Var.j;
-        RectF rectF3 = this.c;
-        gl.W1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, S1);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p53 p53Var = this.b;
+        switch (b) {
+            case 0:
+                p53Var.getClass();
+                p53Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                p53Var.a.invalidate();
+                break;
+        }
     }
 }

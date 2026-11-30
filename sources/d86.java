@@ -1,29 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class d86 {
-    public final a86 a;
-    public final rfc b = new rfc(0.0f);
-    public final rfc c = new rfc(0.0f);
-    public final rfc d = new rfc(0.0f);
-    public final rfc e = new rfc(0.0f);
-    public final rfc f = new rfc(0.0f);
-    public final rfc g = new rfc(0.0f);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d86 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k86 b;
+    public final /* synthetic */ String c;
 
-    public d86(e86 e86Var, a86 a86Var) {
-        this.a = a86Var;
+    public /* synthetic */ d86(k86 k86Var, String str, byte b) {
+        this.a = b;
+        this.b = k86Var;
+        this.c = str;
     }
 
-    public final void a(int i, boolean z) {
-        rfc rfcVar = this.c;
-        rfc rfcVar2 = this.b;
-        if (z) {
-            rfcVar2.c = i;
-            rfcVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            rfcVar2.d(i);
-            rfcVar.d(i > 0 ? 1.0f : 0.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        k86 k86Var = this.b;
+        switch (b) {
+            case 0:
+                if ("disable".equalsIgnoreCase(str)) {
+                    k86Var.x("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    k86Var.x("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    k86Var.x("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    k86Var.x("fingerprintRow");
+                    break;
+                }
+                break;
+            case 1:
+                k86Var.w(str);
+                break;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    k86Var.x("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    k86Var.x("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    k86Var.x("emailRow");
+                    break;
+                }
+                break;
+            default:
+                if (k86Var.a()) {
+                    k86Var.w(str);
+                    break;
+                }
+                break;
         }
     }
 }

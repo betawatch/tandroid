@@ -4,29 +4,29 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v12 implements zec {
+public final /* synthetic */ class v12 implements ggc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ c22 b;
-    public final /* synthetic */ ce7 c;
+    public final /* synthetic */ ef7 c;
     public final /* synthetic */ int d;
 
-    public /* synthetic */ v12(c22 c22Var, ce7 ce7Var, int i, byte b) {
+    public /* synthetic */ v12(c22 c22Var, ef7 ef7Var, int i, byte b) {
         this.a = b;
         this.b = c22Var;
-        this.c = ce7Var;
+        this.c = ef7Var;
         this.d = i;
     }
 
-    @Override // zec
+    @Override // ggc
     public final void a(Object obj, Object obj2) {
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
         byte b = this.a;
         boolean z = false;
         int i = this.d;
-        ce7 ce7Var = this.c;
+        ef7 ef7Var = this.c;
         c22 c22Var = this.b;
         switch (b) {
             case 0:
@@ -34,7 +34,7 @@ public final /* synthetic */ class v12 implements zec {
                 c22Var.e0 = -1;
                 c22Var.n0 = false;
                 if (messages_botresults != null) {
-                    ce7Var.j4(messages_botresults.users, false);
+                    ef7Var.j4(messages_botresults.users, false);
                     ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
                     int size = arrayList.size();
                     int i2 = 0;
@@ -54,7 +54,7 @@ public final /* synthetic */ class v12 implements zec {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = pdc.h(i).e();
+                                long e = wec.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,10 +64,10 @@ public final /* synthetic */ class v12 implements zec {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
-                                ip6 ip6Var = new ip6();
-                                y57 y57Var = new y57(i, tL_message, false, true);
-                                ip6Var.e = y57Var;
-                                TLRPC.Document F0 = y57Var.F0();
+                                lq6 lq6Var = new lq6();
+                                a77 a77Var = new a77(i, tL_message, false, true);
+                                lq6Var.e = a77Var;
+                                TLRPC.Document F0 = a77Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -80,10 +80,10 @@ public final /* synthetic */ class v12 implements zec {
                                         }
                                     }
                                     if (tL_documentAttributeAudio != null) {
-                                        ip6Var.a = tL_documentAttributeAudio.performer;
-                                        ip6Var.b = tL_documentAttributeAudio.title;
-                                        ip6Var.c = (int) tL_documentAttributeAudio.duration;
-                                        c22Var.N.add(ip6Var);
+                                        lq6Var.a = tL_documentAttributeAudio.performer;
+                                        lq6Var.b = tL_documentAttributeAudio.title;
+                                        lq6Var.c = (int) tL_documentAttributeAudio.duration;
+                                        c22Var.N.add(lq6Var);
                                     }
                                 }
                             }
@@ -101,18 +101,18 @@ public final /* synthetic */ class v12 implements zec {
                 c22Var.V = -1;
                 c22Var.a0 = false;
                 if (messages_messages != null) {
-                    ce7Var.j4(messages_messages.users, false);
-                    ce7Var.c4(messages_messages.chats, false);
+                    ef7Var.j4(messages_messages.users, false);
+                    ef7Var.c4(messages_messages.chats, false);
                     ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                     int size2 = arrayList3.size();
                     int i5 = 0;
                     while (i5 < size2) {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
-                        ip6 ip6Var2 = new ip6();
-                        y57 y57Var2 = new y57(i, message, false, true);
-                        ip6Var2.e = y57Var2;
-                        TLRPC.Document F02 = y57Var2.F0();
+                        lq6 lq6Var2 = new lq6();
+                        a77 a77Var2 = new a77(i, message, false, true);
+                        lq6Var2.e = a77Var2;
+                        TLRPC.Document F02 = a77Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {
@@ -125,10 +125,10 @@ public final /* synthetic */ class v12 implements zec {
                                 }
                             }
                             if (tL_documentAttributeAudio2 != null) {
-                                ip6Var2.a = tL_documentAttributeAudio2.performer;
-                                ip6Var2.b = tL_documentAttributeAudio2.title;
-                                ip6Var2.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(ip6Var2);
+                                lq6Var2.a = tL_documentAttributeAudio2.performer;
+                                lq6Var2.b = tL_documentAttributeAudio2.title;
+                                lq6Var2.c = (int) tL_documentAttributeAudio2.duration;
+                                arrayList2.add(lq6Var2);
                             }
                         }
                     }

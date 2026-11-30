@@ -1,144 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.net.Socket;
+import java.util.ArrayDeque;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class hx3 extends View {
-    public final RectF E;
-    public final RectF F;
-    public float G;
-    public dw3 H;
-    public int I;
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public StaticLayout r;
-    public float s;
-    public float w;
-    public final RectF x;
-    public final RectF y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class hx3 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public hx3(Context context) {
-        super(context);
-        this.a = new TextPaint(1);
-        this.b = new Paint(1);
-        this.x = new RectF();
-        this.y = new RectF();
-        this.E = new RectF();
-        this.F = new RectF();
+    public /* synthetic */ hx3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawColor(-14737633);
-        Paint paint = this.b;
-        paint.setColor(-13224394);
-        float f = this.G;
-        int i = (int) f;
-        RectF rectF = this.E;
-        RectF rectF2 = this.y;
-        RectF rectF3 = this.x;
-        RectF rectF4 = i <= 0 ? rectF3 : i == 1 ? rectF2 : rectF;
-        int ceil = (int) Math.ceil(f);
-        RectF rectF5 = ceil <= 0 ? rectF3 : ceil == 1 ? rectF2 : rectF;
-        float f2 = this.G;
-        RectF rectF6 = this.F;
-        gl.W1(f2 - ((int) f2), rectF4, rectF5, rectF6);
-        canvas.drawRoundRect(rectF6, gl.M(20.0f), gl.M(20.0f), paint);
-        StaticLayout staticLayout = this.c;
-        TextPaint textPaint = this.a;
-        if (staticLayout != null) {
-            canvas.save();
-            canvas.translate((rectF3.left + gl.M(12.0f)) - this.e, dp1.z(rectF3.height(), this.c.getHeight(), 2.0f, rectF3.top));
-            textPaint.setColor(en2.f(Utilities.i(1.0f - Math.abs(this.G - 0.0f), 1.0f, 0.0f), -8158333, -1));
-            this.c.draw(canvas);
-            canvas.restore();
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        BasePendingResult basePendingResult;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new xw3((Object) this, (byte) 2));
+                break;
+            case 1:
+                if (((ci6) obj).O != null) {
+                    hl.d3(new hb6(this, (byte) 8));
+                    break;
+                }
+                break;
+            case 2:
+                hl.d3(new qg7(this, (byte) 26));
+                break;
+            case 3:
+                try {
+                    Socket socket = ((q89) obj).a.a.g;
+                    if (socket != null) {
+                        socket.close();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
+            default:
+                iw6 iw6Var = (iw6) obj;
+                ArrayDeque arrayDeque = iw6Var.h;
+                if (!arrayDeque.isEmpty() && iw6Var.k == null && iw6Var.b != 0) {
+                    kd9 kd9Var = iw6Var.c;
+                    int[] e = sd1.e(arrayDeque);
+                    kd9Var.getClass();
+                    r0f.e("Must be called from the main thread.");
+                    if (kd9Var.w()) {
+                        wid widVar = new wid(kd9Var, e);
+                        kd9.x(widVar);
+                        basePendingResult = widVar;
+                    } else {
+                        basePendingResult = kd9.t();
+                    }
+                    iw6Var.k = basePendingResult;
+                    basePendingResult.i(new qef(iw6Var, (byte) 1));
+                    arrayDeque.clear();
+                    break;
+                }
+                break;
         }
-        if (this.f != null) {
-            canvas.save();
-            canvas.translate((rectF2.left + gl.M(12.0f)) - this.n, dp1.z(rectF2.height(), this.f.getHeight(), 2.0f, rectF2.top));
-            textPaint.setColor(en2.f(Utilities.i(1.0f - Math.abs(this.G - 1.0f), 1.0f, 0.0f), -8158333, -1));
-            this.f.draw(canvas);
-            canvas.restore();
-        }
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate((rectF.left + gl.M(12.0f)) - this.w, dp1.z(rectF.height(), this.r.getHeight(), 2.0f, rectF.top));
-            textPaint.setColor(en2.f(Utilities.i(1.0f - Math.abs(this.G - 2.0f), 1.0f, 0.0f), -8158333, -1));
-            this.r.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(40.0f) + gl.n);
-        if (getMeasuredWidth() != this.I || this.c == null) {
-            float M = gl.M(14.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(M);
-            textPaint.setTypeface(gl.o());
-            String N0 = sc6.N0("Emoji");
-            int measuredWidth = getMeasuredWidth();
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineCount() >= 1 ? this.c.getLineWidth(0) : 0.0f;
-            this.e = this.c.getLineCount() >= 1 ? this.c.getLineLeft(0) : 0.0f;
-            StaticLayout staticLayout2 = new StaticLayout(sc6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.f = staticLayout2;
-            this.h = staticLayout2.getLineCount() >= 1 ? this.f.getLineWidth(0) : 0.0f;
-            this.n = this.f.getLineCount() >= 1 ? this.f.getLineLeft(0) : 0.0f;
-            StaticLayout staticLayout3 = new StaticLayout(sc6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.r = staticLayout3;
-            this.s = staticLayout3.getLineCount() >= 1 ? this.r.getLineWidth(0) : 0.0f;
-            this.w = this.r.getLineCount() >= 1 ? this.r.getLineLeft(0) : 0.0f;
-            float M2 = gl.M(14.0f) / 2.0f;
-            float M3 = gl.M(66.0f) / 2.0f;
-            float measuredWidth2 = (getMeasuredWidth() - ((((((gl.M(12.0f) + this.d) + gl.M(36.0f)) + this.h) + gl.M(36.0f)) + this.s) + gl.M(12.0f))) / 2.0f;
-            this.x.set(measuredWidth2, M2, this.d + measuredWidth2 + gl.M(24.0f), M3);
-            float M4 = this.d + gl.M(36.0f) + measuredWidth2;
-            this.y.set(M4, M2, this.h + M4 + gl.M(24.0f), M3);
-            float M5 = this.h + gl.M(36.0f) + M4;
-            this.E.set(M5, M2, this.s + M5 + gl.M(24.0f), M3);
-            gl.M(36.0f);
-        }
-        this.I = getMeasuredWidth();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            if (motionEvent.getAction() != 1 || this.H == null) {
-                return super.onTouchEvent(motionEvent);
-            }
-            if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.H.a(0);
-                return true;
-            }
-            if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.H.a(1);
-                return true;
-            }
-            if (this.E.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.H.a(2);
-            }
-        }
-        return true;
     }
 }

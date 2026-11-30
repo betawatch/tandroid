@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class e12 extends gb {
+public final class e12 extends hb {
     public final /* synthetic */ f12 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,38 +11,38 @@ public final class e12 extends gb {
         this.x = f12Var;
     }
 
-    @Override // gb
+    @Override // hb
     public final boolean b() {
-        x24 x24Var;
-        s12 s12Var = this.x.l0;
+        a34 a34Var;
+        s12 s12Var = this.x.r0;
         if ((!s12Var.J || s12Var.r2) && s12Var.p3) {
             k12 k12Var = s12Var.v2;
             if (k12Var != s12Var.g2 && k12Var != s12Var.h2 && !s12Var.V0().m()) {
                 return true;
             }
             k12 k12Var2 = s12Var.v2;
-            g72 g72Var = s12Var.g2;
-            if (k12Var2 == g72Var && ((x24Var = g72Var.F) == null || x24Var.getVisibility() != 0)) {
+            h72 h72Var = s12Var.g2;
+            if (k12Var2 == h72Var && ((a34Var = h72Var.F) == null || a34Var.getVisibility() != 0)) {
                 return true;
             }
             k12 k12Var3 = s12Var.v2;
-            g72 g72Var2 = s12Var.h2;
-            if (k12Var3 == g72Var2) {
-                x24 x24Var2 = g72Var2.F;
-                return x24Var2 == null || x24Var2.getVisibility() != 0;
+            h72 h72Var2 = s12Var.h2;
+            if (k12Var3 == h72Var2) {
+                a34 a34Var2 = h72Var2.F;
+                return a34Var2 == null || a34Var2.getVisibility() != 0;
             }
         }
         return false;
     }
 
-    @Override // gb
+    @Override // hb
     public final void e(float f, float f2, boolean z) {
         f12 f12Var = this.x;
-        s12 s12Var = f12Var.l0;
+        s12 s12Var = f12Var.r0;
         s12Var.i4 = f;
         float f3 = s12Var.a4;
         if (f3 > 0.0f) {
-            f = me4.A(f3, s12Var.b4, (s12Var.v2 != s12Var.q2 || z) ? 1.0f - f2 : f2, f);
+            f = se4.A(f3, s12Var.b4, (s12Var.v2 != s12Var.q2 || z) ? 1.0f - f2 : f2, f);
             s12Var.i4 = f;
         }
         s12Var.U2.setTranslationY(f);
@@ -55,9 +55,9 @@ public final class e12 extends gb {
         if (r7Var2 != null) {
             r7Var2.setTranslationY(s12Var.X2.getTranslationY());
         }
-        jh5 jh5Var = s12Var.a3;
-        if (jh5Var != null) {
-            jh5Var.setTranslationY(s12Var.X2.getTranslationY());
+        ni5 ni5Var = s12Var.a3;
+        if (ni5Var != null) {
+            ni5Var.setTranslationY(s12Var.X2.getTranslationY());
         }
         s12Var.c3.setTranslationY(s12Var.i4);
         s12Var.L1(0);
@@ -72,26 +72,26 @@ public final class e12 extends gb {
         }
     }
 
-    @Override // gb
+    @Override // hb
     public final void f() {
-        s12 s12Var = this.x.l0;
+        s12 s12Var = this.x.r0;
         s12Var.I1(s12Var.v2, 0);
         s12Var.Z3 = s12Var.Y3[0];
-        s12Var.v2.z();
+        s12Var.v2.y();
         if (!(s12Var.v2 instanceof o22) || s12Var.A3) {
             return;
         }
-        int M = s12Var.d ? gl.M(84.0f) : 0;
+        int M = s12Var.d ? hl.M(84.0f) : 0;
         for (int i = 0; i < s12Var.u2.size(); i++) {
             ((o22) s12Var.u2.valueAt(i)).setMeasureOffsetY(M);
         }
     }
 
-    @Override // gb
+    @Override // hb
     public final void g(int i, boolean z) {
         int i2;
         f12 f12Var = this.x;
-        s12 s12Var = f12Var.l0;
+        s12 s12Var = f12Var.r0;
         int i3 = s12Var.Z3;
         if (i3 <= 0 || i3 == (i2 = s12Var.Y3[0]) || !(z || s12Var.v2 == s12Var.q2)) {
             s12Var.a4 = -1.0f;
@@ -108,6 +108,6 @@ public final class e12 extends gb {
                 p02Var.setVisibility(0);
             }
         }
-        s12Var.v2.A(i, z);
+        s12Var.v2.z(i, z);
     }
 }

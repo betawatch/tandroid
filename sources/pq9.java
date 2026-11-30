@@ -1,48 +1,50 @@
 // default package
 
-import android.opengl.GLES20;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class pq9 extends rc0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class pq9 implements hq7 {
+    public final int a;
+    public final String b;
+    public boolean c;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pq9(boolean z, boolean z2) {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
-        String replace;
-        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
-        if (z2) {
-            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
-        } else {
-            replace = str.replace("sampleOldMip", "texture2D");
-        }
-        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
-        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
-        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
-        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
-        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
-        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
-        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
-        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
-        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
-        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
-        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
-        GLES20.glUseProgram(this.a);
-        GLES20.glUniform1i(glGetUniformLocation, 1);
-        GLES20.glUniform1i(glGetUniformLocation2, 2);
-        GLES20.glUniform1i(glGetUniformLocation3, 3);
-        if (z) {
-            GLES20.glUniform1i(glGetUniformLocation4, 4);
-            GLES20.glUniform1i(glGetUniformLocation5, 5);
-            GLES20.glUniform1i(glGetUniformLocation6, 6);
+    public pq9(String str, int i) {
+        this.a = i;
+        this.b = str;
+        lq7.f(i).a(this, lq7.U1);
+        lq7.f(i).a(this, lq7.V1);
+        zc4.H(i).i0(false, ConnectionsManager.FileTypeAudio, str, true);
+    }
+
+    public final void a() {
+        int i = this.a;
+        lq7.f(i).n(this, lq7.U1);
+        lq7.f(i).n(this, lq7.V1);
+    }
+
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.U1) {
+            String str = (String) objArr[0];
+            if (this.c || !str.equals(this.b)) {
+                return;
+            }
+            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
+            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
+            uploadringtone.file = inputFile;
+            uploadringtone.file_name = inputFile.name;
+            String E = zc4.E(new File(inputFile.name));
+            uploadringtone.mime_type = E;
+            if ("ogg".equals(E)) {
+                uploadringtone.mime_type = "audio/ogg";
+            } else {
+                uploadringtone.mime_type = "audio/mpeg";
+            }
+            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new o35(this, (byte) 29));
         }
     }
 }

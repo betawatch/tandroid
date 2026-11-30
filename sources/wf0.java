@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class wf0 extends xf0 {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -10,13 +10,13 @@ public final class wf0 extends xf0 {
     public wf0(String str, String str2) {
         super(new uf0(str, r3), (Character) '=');
         char[] charArray = str2.toCharArray();
-        yye.f(charArray.length == 64);
+        u0f.f(charArray.length == 64);
     }
 
     @Override // xf0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        yye.n(0, i, bArr.length);
+        u0f.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);

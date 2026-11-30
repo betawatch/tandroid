@@ -1,23 +1,14 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class zx2 {
-    public static final Collection a;
+public final class zx2 implements wx2 {
+    public final ws4 a;
+    public final wx2 b;
 
-    static {
-        try {
-            byte b = 1;
-            Iterator it = Arrays.asList(new dk()).iterator();
-            it.getClass();
-            a = xaa.a(new ut2(new yaa(it, b)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public zx2(wx2 wx2Var, ws4 ws4Var) {
+        wx2Var.getClass();
+        this.a = ws4Var;
+        this.b = wx2Var instanceof zx2 ? ((zx2) wx2Var).b : wx2Var;
     }
 }

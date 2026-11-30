@@ -1,47 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dr9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tr9 b;
-    public final /* synthetic */ pr9 c;
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
 
-    public /* synthetic */ dr9(tr9 tr9Var, pr9 pr9Var, Exception exc) {
-        this.a = (byte) 2;
-        this.b = tr9Var;
-        this.c = pr9Var;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class dr9 {
+    public final String a;
+    public final ts9 b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final us9 f;
+    public final vs9 g;
+    public final Range h;
+    public final kp i;
+    public final float j;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                tr9 tr9Var = this.b;
-                pr9 pr9Var = this.c;
-                ((wmb) tr9Var.e).c(pr9Var.a);
-                return;
-            case 1:
-                tr9 tr9Var2 = this.b;
-                pr9 pr9Var2 = this.c;
-                ((wmb) tr9Var2.e).c(pr9Var2.a);
-                return;
-            default:
-                tr9 tr9Var3 = this.b;
-                pr9 pr9Var3 = this.c;
-                qr9 qr9Var = tr9Var3.e;
-                long j = pr9Var3.a;
-                wmb wmbVar = (wmb) qr9Var;
-                synchronized (wmbVar) {
-                    wmbVar.c(j);
-                }
-                return;
-        }
-    }
-
-    public /* synthetic */ dr9(tr9 tr9Var, pr9 pr9Var, int i, byte b) {
-        this.a = b;
-        this.b = tr9Var;
-        this.c = pr9Var;
+    public dr9(String str, ts9 ts9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, us9 us9Var, vs9 vs9Var, Range range, kp kpVar, float f) {
+        this.a = str;
+        this.b = ts9Var;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = us9Var;
+        this.g = vs9Var;
+        this.h = range;
+        this.i = kpVar;
+        this.j = f;
     }
 }

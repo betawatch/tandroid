@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class sw implements ag0, ey0 {
     public ValueAnimator E;
@@ -25,7 +25,7 @@ public final class sw implements ag0, ey0 {
     public float J;
     public boolean K;
     public final /* synthetic */ o L;
-    public final on a = new on(null);
+    public final pn a = new pn((int[]) null);
     public e b;
     public final rw c;
     public View d;
@@ -35,7 +35,7 @@ public final class sw implements ag0, ey0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public v78 w;
+    public c98 w;
     public float x;
     public float y;
 
@@ -45,7 +45,7 @@ public final class sw implements ag0, ey0 {
         eVar.getResourceProvider();
         rw rwVar = new rw(this, eVar.getContext());
         this.c = rwVar;
-        new sy5(rwVar, true, new cf2(this, (byte) 4));
+        new vz5(rwVar, true, new df2(this, (byte) 4));
     }
 
     public final void A() {
@@ -69,7 +69,7 @@ public final class sw implements ag0, ey0 {
         } else {
             m(true, new c1(this, (byte) 24));
         }
-        t();
+        u();
         r();
     }
 
@@ -89,9 +89,9 @@ public final class sw implements ag0, ey0 {
         yx0Var.J = oVar;
         m mVar = oVar.v0[0];
         Bitmap bitmap = null;
-        yx0Var.q = (mVar == null || !kha.s0) ? pqb.w0(null, pqb.Gl, false) : mVar.getActionBarColor();
+        yx0Var.q = (mVar == null || !qia.s0) ? xrb.w0(null, xrb.Gl, false) : mVar.getActionBarColor();
         m mVar2 = oVar.v0[0];
-        yx0Var.r = (mVar2 == null || !kha.s0) ? pqb.w0(null, pqb.Gl, false) : mVar2.getBackgroundColor();
+        yx0Var.r = (mVar2 == null || !qia.s0) ? xrb.w0(null, xrb.Gl, false) : mVar2.getBackgroundColor();
         yx0Var.n = true;
         yx0Var.I = !this.G ? 0.0f : oVar.v0[0].getProgress();
         m mVar3 = oVar.v0[0];
@@ -106,7 +106,7 @@ public final class sw implements ag0, ey0 {
             yx0Var.h = yx0Var.c.getHeight();
         }
         yx0Var.i = x();
-        yx0Var.D = pqb.I.o();
+        yx0Var.D = xrb.I.o();
         return yx0Var;
     }
 
@@ -126,9 +126,9 @@ public final class sw implements ag0, ey0 {
         int v = v();
         wt wtVar = this.L.i0;
         if (wtVar != null) {
-            v = en2.f(wtVar.b0, v, wtVar.y);
+            v = fn2.f(wtVar.b0, v, wtVar.y);
         }
-        return en2.f(min, i, v);
+        return fn2.f(min, i, v);
     }
 
     @Override // ag0
@@ -136,27 +136,27 @@ public final class sw implements ag0, ey0 {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
         if (this.G && min > 0.25f) {
-            if (kha.s0) {
+            if (qia.s0) {
                 o oVar = this.L;
-                f = en2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
+                f = fn2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
             } else {
-                f = pqb.w0(null, pqb.Gl, false);
+                f = xrb.w0(null, xrb.Gl, false);
             }
-            if (gl.B(f) >= 0.721f) {
+            if (hl.B(f) >= 0.721f) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // ag0
+    @Override // ey0
     public final boolean h() {
-        return this.H && this.y <= 0.0f && this.x >= 1.0f && this.J <= 0.0f && !this.n && !this.h;
+        return this.f;
     }
 
-    @Override // ey0
+    @Override // ag0
     public final boolean i() {
-        return this.f;
+        return this.H && this.y <= 0.0f && this.x >= 1.0f && this.J <= 0.0f && !this.n && !this.h;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
@@ -208,14 +208,14 @@ public final class sw implements ag0, ey0 {
         this.F = ofFloat;
         ofFloat.addUpdateListener(new pw(this, (byte) 2));
         this.F.addListener(new qw((Object) this, z, (Object) c1Var, (byte) 0));
-        this.F.setInterpolator(t43.h);
+        this.F.setInterpolator(v43.h);
         this.F.setDuration(250L);
         this.F.start();
     }
 
     @Override // ag0
     public final void n(Runnable runnable) {
-        this.w = (v78) runnable;
+        this.w = (c98) runnable;
     }
 
     public final void o() {
@@ -227,7 +227,7 @@ public final class sw implements ag0, ey0 {
         this.E = ofFloat;
         ofFloat.addUpdateListener(new pw(this, (byte) 1));
         this.E.addListener(new h0(this, (byte) 13));
-        this.E.setInterpolator(t43.h);
+        this.E.setInterpolator(v43.h);
         this.E.setDuration(320L);
         this.E.start();
     }
@@ -236,7 +236,7 @@ public final class sw implements ag0, ey0 {
     public final void p() {
         o oVar = this.L;
         if (oVar.p0) {
-            gl.u1(this.c);
+            hl.u1(this.c);
             return;
         }
         wt wtVar = oVar.i0;
@@ -278,7 +278,7 @@ public final class sw implements ag0, ey0 {
         tx0 tx0Var = this.e;
         if (tx0Var == null) {
             rw rwVar = this.c;
-            gl.C2(rwVar);
+            hl.C2(rwVar);
             if (eVar.getLayoutContainer() != null) {
                 eVar.getLayoutContainer().addView(rwVar);
             }
@@ -287,7 +287,7 @@ public final class sw implements ag0, ey0 {
             try {
                 tx0Var.show();
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
         o oVar = this.L;
@@ -309,8 +309,8 @@ public final class sw implements ag0, ey0 {
     }
 
     public final void r() {
-        if (this.s != h()) {
-            this.s = h();
+        if (this.s != i()) {
+            this.s = i();
             if (!(this.b.getParentLayout() instanceof ActionBarLayout)) {
                 rw rwVar = this.c;
                 if (rwVar.getParent() instanceof View) {
@@ -363,11 +363,11 @@ public final class sw implements ag0, ey0 {
         }
         this.b.removeSheet(this);
         if (this.e == null) {
-            gl.C2(this.c);
+            hl.C2(this.c);
         }
-        v78 v78Var = this.w;
-        if (v78Var != null) {
-            v78Var.run();
+        c98 c98Var = this.w;
+        if (c98Var != null) {
+            c98Var.run();
             this.w = null;
         }
         o.d1.remove(oVar);
@@ -377,48 +377,48 @@ public final class sw implements ag0, ey0 {
     public final boolean s() {
         rw rwVar;
         if (!this.h && !this.r && this.x > 0.5f && (rwVar = this.c) != null && rwVar.isAttachedToWindow()) {
-            if (gl.V1(Utilities.l(rwVar.k0.c), rwVar.r0.x() - gl.M(20.0f), 0) < rwVar.getHeight() && this.J < 1.0f) {
+            if (hl.V1(Utilities.l(rwVar.q0.c), rwVar.x0.x() - hl.M(20.0f), 0) < rwVar.getHeight() && this.J < 1.0f) {
                 return true;
             }
         }
         return false;
     }
 
-    public final void t() {
-        tx0 tx0Var = this.e;
-        rw rwVar = this.c;
-        gl.n3(tx0Var != null ? tx0Var.b : rwVar, f());
-        tx0 tx0Var2 = this.e;
-        if (tx0Var2 == null) {
-            LaunchActivity.H1.H(true, true, true);
-            gl.k3(rwVar, gl.B(e(pqb.w0(null, pqb.a7, false))) >= 0.721f);
-            return;
-        }
-        int e = tx0Var2.a.e(pqb.w0(null, pqb.a7, false));
-        tx0Var2.d.setColor(e);
-        tx0Var2.c.invalidate();
-        gl.p3(tx0Var2, e, true, null);
-        gl.j3(tx0Var2, gl.B(e) >= 0.721f);
-        LaunchActivity.H1.H(true, true, true);
-    }
-
     @Override // ag0
-    public final boolean u(Dialog dialog) {
+    public final boolean t(Dialog dialog) {
         return false;
     }
 
+    public final void u() {
+        tx0 tx0Var = this.e;
+        rw rwVar = this.c;
+        hl.n3(tx0Var != null ? tx0Var.b : rwVar, f());
+        tx0 tx0Var2 = this.e;
+        if (tx0Var2 == null) {
+            LaunchActivity.H1.H(true, true, true);
+            hl.k3(rwVar, hl.B(e(xrb.w0(null, xrb.a7, false))) >= 0.721f);
+            return;
+        }
+        int e = tx0Var2.a.e(xrb.w0(null, xrb.a7, false));
+        tx0Var2.d.setColor(e);
+        tx0Var2.c.invalidate();
+        hl.p3(tx0Var2, e, true, null);
+        hl.j3(tx0Var2, hl.B(e) >= 0.721f);
+        LaunchActivity.H1.H(true, true, true);
+    }
+
     public final int v() {
-        if (!kha.s0) {
-            return pqb.w0(null, pqb.Jl, false);
+        if (!qia.s0) {
+            return xrb.w0(null, xrb.Jl, false);
         }
         o oVar = this.L;
-        return en2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
+        return fn2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
     }
 
     public final int w() {
-        int M = gl.M(16.0f);
+        int M = hl.M(16.0f);
         View view = this.d;
-        return ck9.f(20.0f, x(), M + (view == null ? gl.q.y : view.getHeight()));
+        return jl9.f(20.0f, x(), M + (view == null ? hl.q.y : view.getHeight()));
     }
 
     public final int x() {
@@ -438,15 +438,15 @@ public final class sw implements ag0, ey0 {
         return i + ((int) (oVar.v0[1].getAlpha() * oVar.v0[1].getListTop() * f));
     }
 
-    public final void y() {
+    @Override // ag0
+    public final boolean y() {
+        return this.c.isAttachedToWindow();
+    }
+
+    public final void z() {
         o oVar = this.L;
         oVar.v0[0].setLastVisible(this.K);
         oVar.v0[1].setLastVisible(false);
-    }
-
-    @Override // ag0
-    public final boolean z() {
-        return this.c.isAttachedToWindow();
     }
 
     @Override // ag0

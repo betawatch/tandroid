@@ -1,57 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw2 implements View.OnClickListener {
+public final /* synthetic */ class nw2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ax2 b;
+    public final /* synthetic */ cx2 b;
 
-    public /* synthetic */ nw2(ax2 ax2Var, byte b) {
+    public /* synthetic */ nw2(cx2 cx2Var, byte b) {
         this.a = b;
-        this.b = ax2Var;
+        this.b = cx2Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ax2 ax2Var = this.b;
+        cx2 cx2Var = this.b;
         switch (b) {
             case 0:
-                ax2Var.K = false;
-                ax2Var.z.invalidate();
-                ax2Var.b();
+                cx2Var.c0 = null;
                 break;
             case 1:
-                Activity activity = ax2Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
-                        launchActivity.N().getLastFragment().dismissCurrentDialog();
-                    }
-                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.n0(5)));
+                cx2Var.A.g0(null);
+                u08 u08Var = cx2Var.C;
+                if (u08Var != null) {
+                    u08Var.a();
+                    cx2Var.z.removeView(cx2Var.C);
+                    cx2Var.C = null;
+                    break;
                 }
-                ax2Var.K = false;
-                ax2Var.z.invalidate();
-                ax2Var.b();
-                break;
-            case 2:
-                yw2 yw2Var = ax2Var.l;
-                if (yw2Var != null) {
-                    yw2Var.N();
-                }
-                ax2Var.d();
                 break;
             default:
-                yw2 yw2Var2 = ax2Var.l;
-                if (yw2Var2 != null) {
-                    yw2Var2.p();
-                }
-                ax2Var.d();
+                cx2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(v43.h).start();
                 break;
         }
     }

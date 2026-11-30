@@ -1,55 +1,29 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
 import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtcError;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class mv9 extends h2 {
-    public static final /* synthetic */ ui4 f;
-    public static final /* synthetic */ ui4 h;
-    public static final /* synthetic */ ui4 n;
-    public List e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mv9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ List a;
 
-    static {
-        d94 d94Var = new d94(mv9.class, "SampleToChunkBox.java");
-        f = d94Var.e(d94Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = d94Var.e(d94Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = d94Var.e(d94Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        d94Var.e(d94Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    public /* synthetic */ mv9(List list) {
+        this.a = list;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = zxd.a(wse.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new lv9(wse.g(byteBuffer), wse.g(byteBuffer), wse.g(byteBuffer)));
-        }
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtcError lambda$setCodecPreferences$7;
+        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
+        return lambda$setCodecPreferences$7;
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (lv9 lv9Var : this.e) {
-            byteBuffer.putInt((int) lv9Var.a);
-            byteBuffer.putInt((int) lv9Var.b);
-            byteBuffer.putInt((int) lv9Var.c);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
-    }
-
-    public final String toString() {
-        i1d b = d94.b(n, this, this);
-        je9.a().getClass();
-        je9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        RtpSender.lambda$setStreams$2(this.a, j);
     }
 }

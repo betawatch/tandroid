@@ -1,34 +1,32 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zb3 extends x54 implements Executor {
-    public static final zb3 c = new zb3();
-    public static final yx2 d;
+public final /* synthetic */ class zb3 implements an8 {
+    public final /* synthetic */ byte a;
 
-    static {
-        lcc lccVar = lcc.c;
-        int i = sjb.a;
-        if (64 >= i) {
-            i = 64;
+    @Override // an8
+    public final boolean apply(Object obj) {
+        switch (this.a) {
+            case 0:
+                if (((Map.Entry) obj).getKey() != null) {
+                    break;
+                }
+                break;
+            case 1:
+                if (((String) obj) != null) {
+                    break;
+                }
+                break;
+            default:
+                tt5 tt5Var = (tt5) obj;
+                if (tt5Var.b.equals("com.apple.iTunes") && tt5Var.c.equals("iTunSMPB")) {
+                    break;
+                }
+                break;
         }
-        d = lccVar.e(p2f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        c(d34.a, runnable);
-    }
-
-    @Override // yx2
-    public final String toString() {
-        return "Dispatchers.IO";
+        return true;
     }
 }

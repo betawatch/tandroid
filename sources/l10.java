@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class l10 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class l10 implements Runnable {
                 m10Var.w = i;
                 if (i != 1) {
                     if (i == 2) {
-                        gl.e3(this, 2000L);
+                        hl.e3(this, 2000L);
                         break;
                     }
                 } else {
@@ -31,15 +31,15 @@ public final class l10 implements Runnable {
                     i20Var.A2 = -1;
                     i20Var.B2 = MediaController.z().v0.b0;
                     m10Var.x = System.currentTimeMillis();
-                    gl.e3(this, 2000L);
-                    gl.d3(m10Var.F);
+                    hl.e3(this, 2000L);
+                    hl.d3(m10Var.F);
                     break;
                 }
                 break;
             default:
                 i20 i20Var2 = m10Var.I;
-                bic bicVar = MediaController.z().j0;
-                long U = bicVar == null ? 0L : bicVar.U();
+                jjc jjcVar = MediaController.z().j0;
+                long U = jjcVar == null ? 0L : jjcVar.U();
                 if (U != 0 && U != -9223372036854775807L) {
                     float f = i20Var2.B2;
                     long currentTimeMillis = System.currentTimeMillis();
@@ -52,25 +52,25 @@ public final class l10 implements Runnable {
                         f2 = 0.0f;
                     }
                     i20Var2.B2 = f2;
-                    y57 y57Var = MediaController.z().v0;
-                    if (y57Var != null && y57Var.I3()) {
-                        i20Var2.X0(y57Var, false);
+                    a77 a77Var = MediaController.z().v0;
+                    if (a77Var != null && a77Var.I3()) {
+                        i20Var2.X0(a77Var, false);
                     }
                     if (i20Var2.A2 == -1 && m10Var.w > 0) {
                         if (j2 > 200 || i20Var2.B2 == 0.0f) {
                             m10Var.y = currentTimeMillis;
                             if (i20Var2.B2 == 0.0f) {
-                                MediaController.z().l0(MediaController.z().v0, 0.0f);
-                                bic bicVar2 = MediaController.z().j0;
-                                if (bicVar2 != null) {
-                                    bicVar2.f0();
+                                MediaController.z().k0(MediaController.z().v0, 0.0f);
+                                jjc jjcVar2 = MediaController.z().j0;
+                                if (jjcVar2 != null) {
+                                    jjcVar2.f0();
                                 }
                             } else {
-                                MediaController.z().l0(MediaController.z().v0, f2);
+                                MediaController.z().k0(MediaController.z().v0, f2);
                             }
                         }
                         if (m10Var.w > 0 && i20Var2.B2 > 0.0f) {
-                            gl.e3(m10Var.F, 16L);
+                            hl.e3(m10Var.F, 16L);
                             break;
                         }
                     }

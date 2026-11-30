@@ -1,114 +1,55 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.view.View;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class uw9 extends Drawable {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ Paint c;
-    public final Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class uw9 extends h2 {
+    public static final /* synthetic */ yj3 f;
+    public static final /* synthetic */ yj3 h;
+    public static final /* synthetic */ yj3 n;
+    public List e;
 
-    public uw9(View view, View view2, int i, Paint paint) {
-        this.a = (byte) 1;
-        this.e = view;
-        this.f = view2;
-        this.b = i;
-        this.c = paint;
-        this.d = new RectF();
+    static {
+        f94 f94Var = new f94(uw9.class, "SampleToChunkBox.java");
+        f = f94Var.e(f94Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = f94Var.e(f94Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        f94Var.e(f94Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.c;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                i76 i76Var = (i76) obj3;
-                if (this.b > 0) {
-                    RectF rectF = gl.P;
-                    rectF.set(getBounds());
-                    float f = rectF.left;
-                    CornerPathEffect cornerPathEffect = i76.w;
-                    rectF.left = f - (gl.M(5.0f) / 2.0f);
-                    canvas.save();
-                    canvas.saveLayerAlpha(rectF, this.b, 31);
-                    int[] iArr = (int[]) obj2;
-                    canvas.translate(iArr[0], iArr[1]);
-                    canvas.drawPath(i76Var, paint);
-                    canvas.clipPath(i76Var);
-                    ((StaticLayout) obj).draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                Rect bounds = getBounds();
-                RectF rectF2 = (RectF) obj3;
-                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                pqb.s((View) obj2, (View) obj, null);
-                float f2 = this.b;
-                if (paint == null) {
-                    paint = pqb.T0("paintChatActionBackground");
-                }
-                canvas.drawRoundRect(rectF2, f2, f2, paint);
-                if (pqb.b1()) {
-                    canvas.drawRoundRect(rectF2, f2, f2, pqb.T0("paintChatActionBackgroundDarken"));
-                    break;
-                }
-                break;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = zzd.a(tue.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new tw9(tue.g(byteBuffer), tue.g(byteBuffer), tue.g(byteBuffer)));
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b = i;
-                break;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (tw9 tw9Var : this.e) {
+            byteBuffer.putInt((int) tw9Var.a);
+            byteBuffer.putInt((int) tw9Var.b);
+            byteBuffer.putInt((int) tw9Var.c);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
     }
 
-    public uw9(i76 i76Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
-        this.a = (byte) 0;
-        this.d = i76Var;
-        this.e = iArr;
-        this.c = paint;
-        this.f = staticLayout;
-        this.b = ep7.d4;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    public final String toString() {
+        a3d b = f94.b(n, this, this);
+        qf9.a().getClass();
+        qf9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

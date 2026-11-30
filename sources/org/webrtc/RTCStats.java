@@ -2,7 +2,7 @@ package org.webrtc;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public class RTCStats {
     private final String id;
@@ -60,19 +60,19 @@ public class RTCStats {
     }
 
     public String toString() {
-        StringBuilder r = me4.r("{ timestampUs: ");
-        r.append(this.timestampUs);
-        r.append(", type: ");
-        r.append(this.type);
-        r.append(", id: ");
-        r.append(this.id);
+        StringBuilder s = se4.s("{ timestampUs: ");
+        s.append(this.timestampUs);
+        s.append(", type: ");
+        s.append(this.type);
+        s.append(", id: ");
+        s.append(this.id);
         for (Map.Entry<String, Object> entry : this.members.entrySet()) {
-            r.append(", ");
-            r.append(entry.getKey());
-            r.append(": ");
-            appendValue(r, entry.getValue());
+            s.append(", ");
+            s.append(entry.getKey());
+            s.append(": ");
+            appendValue(s, entry.getValue());
         }
-        r.append(" }");
-        return r.toString();
+        s.append(" }");
+        return s.toString();
     }
 }

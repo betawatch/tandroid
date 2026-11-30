@@ -3,9 +3,9 @@
 import android.content.Context;
 import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class zb1 extends ar9 {
+public final class zb1 extends hs9 {
     public final /* synthetic */ bc1 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,9 +14,9 @@ public final class zb1 extends ar9 {
         this.G = bc1Var;
     }
 
-    @Override // ar9
+    @Override // hs9
     public final void c() {
-        gl.r(this.h);
+        hl.r(this.h);
         if (this.c <= 0) {
             a(true);
         } else {

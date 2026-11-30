@@ -1,47 +1,34 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class gfa {
-    public final v01 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+public final class gfa extends zbc {
+    public static final /* synthetic */ int b = 0;
 
-    public gfa(v01 v01Var) {
-        this.a = v01Var;
+    static {
+        zbc.h(new gfa());
     }
 
-    public final void a(RectF rectF) {
-        v01 v01Var = this.a;
-        if (v01Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (v01Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
-        }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        ((hfa) view).set(accVar.A);
+    }
+
+    @Override // zbc
+    public final boolean c(acc accVar, acc accVar2) {
+        return accVar.A == accVar2.A;
+    }
+
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new hfa(context, trbVar);
+    }
+
+    @Override // zbc
+    public final boolean e(acc accVar, acc accVar2) {
+        return accVar.d == accVar2.d;
     }
 }

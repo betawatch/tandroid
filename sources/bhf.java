@@ -1,22 +1,38 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class bhf {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class bhf extends aof {
+    private static final bhf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private kgf zzg;
 
     static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 10) {
-                return;
-            }
-            b.put(strArr[i], Integer.valueOf(i));
-            i++;
+        bhf bhfVar = new bhf();
+        zzb = bhfVar;
+        aof.e(bhf.class, bhfVar);
+    }
+
+    @Override // aof
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new xpf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new bhf();
+        }
+        if (i2 == 4) {
+            return new bie(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

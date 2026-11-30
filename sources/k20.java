@@ -3,16 +3,16 @@
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class k20 {
-    public final rb9 a;
+    public final yc9 a;
     public final ArrayList b = new ArrayList();
     public ByteBuffer[] c = new ByteBuffer[0];
     public boolean d;
 
-    public k20(rb9 rb9Var) {
-        this.a = rb9Var;
+    public k20(yc9 yc9Var) {
+        this.a = yc9Var;
         l20 l20Var = l20.e;
         this.d = false;
     }
@@ -58,11 +58,11 @@ public final class k20 {
             return true;
         }
         if (obj instanceof k20) {
-            rb9 rb9Var = ((k20) obj).a;
-            rb9 rb9Var2 = this.a;
-            if (rb9Var2.d == rb9Var.d) {
-                for (int i = 0; i < rb9Var2.d; i++) {
-                    if (rb9Var2.get(i) == rb9Var.get(i)) {
+            yc9 yc9Var = ((k20) obj).a;
+            yc9 yc9Var2 = this.a;
+            if (yc9Var2.d == yc9Var.d) {
+                for (int i = 0; i < yc9Var2.d; i++) {
+                    if (yc9Var2.get(i) == yc9Var.get(i)) {
                     }
                 }
                 return true;

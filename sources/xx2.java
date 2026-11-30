@@ -1,14 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xx2 implements ux2 {
-    public final rs4 a;
-    public final ux2 b;
+public interface xx2 {
+    Object fold(Object obj, kt4 kt4Var);
 
-    public xx2(ux2 ux2Var, rs4 rs4Var) {
-        ux2Var.getClass();
-        this.a = rs4Var;
-        this.b = ux2Var instanceof xx2 ? ((xx2) ux2Var).b : ux2Var;
-    }
+    vx2 get(wx2 wx2Var);
+
+    xx2 minusKey(wx2 wx2Var);
+
+    xx2 plus(xx2 xx2Var);
 }

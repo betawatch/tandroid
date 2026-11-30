@@ -1,63 +1,65 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nc8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class nc8 implements hb8 {
+    public final /* synthetic */ s20 a;
 
-    public /* synthetic */ nc8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public nc8(s20 s20Var) {
+        this.a = s20Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                this.b.F1(false, 0, 0, true, false, false);
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.d9;
-                photoViewer.i2();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.d9;
-                this.b.F1(false, 0, 0, false, false, false);
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.d9;
-                photoViewer.A(false, false);
-                s12 s12Var = photoViewer.b2;
-                if (s12Var != null) {
-                    s12Var.a(true);
-                }
-                e eVar = photoViewer.l4;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.d9;
-                photoViewer.s7 = null;
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.d9;
-                photoViewer.A(true, false);
-                break;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.d9;
-                photoViewer.F2();
-                break;
+    public final void a() {
+        cv1 cv1Var;
+        TLRPC.Chat chat;
+        qc8 qc8Var = (qc8) this.a.e;
+        if (!qc8Var.J || (cv1Var = qc8Var.V) == null || (chat = cv1Var.e) == null || gd2.N(chat) || !chat.slowmode_enabled || qc8Var.X == 2) {
+            return;
         }
+        jj.r0(qc8Var, xd6.M0(2131745030, null), xd6.M0(2131745023, null), null);
+        if (qc8Var.X == 1) {
+            qc8Var.X = (byte) 2;
+        }
+    }
+
+    @Override // hb8
+    public final void c(ib8 ib8Var) {
+        boolean z;
+        int intValue = ((Integer) ib8Var.getTag()).intValue();
+        qc8 qc8Var = (qc8) this.a.e;
+        kq6 kq6Var = qc8Var.K;
+        int i = -1;
+        if (kq6Var != null) {
+            uq6 uq6Var = (uq6) kq6Var.e.get(intValue);
+            boolean containsKey = qc8Var.b.containsKey(Integer.valueOf(uq6Var.C));
+            z = !containsKey;
+            if (!containsKey && qc8Var.I > 0 && qc8Var.b.size() >= qc8Var.I) {
+                a();
+                return;
+            }
+            if (qc8Var.e && !containsKey) {
+                i = qc8Var.c.size();
+            }
+            ib8Var.b(i, z, true);
+            qc8Var.a0(intValue, uq6Var);
+        } else {
+            hl.u1(qc8Var.getParentActivity().getCurrentFocus());
+            yq6 yq6Var = (yq6) qc8Var.f.get(intValue);
+            boolean containsKey2 = qc8Var.b.containsKey(yq6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && qc8Var.I > 0 && qc8Var.b.size() >= qc8Var.I) {
+                a();
+                return;
+            }
+            if (qc8Var.e && !containsKey2) {
+                i = qc8Var.c.size();
+            }
+            ib8Var.b(i, z, true);
+            qc8Var.a0(intValue, yq6Var);
+        }
+        qc8Var.m0(z ? 1 : 2);
+        qc8Var.t0.k();
     }
 }

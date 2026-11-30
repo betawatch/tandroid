@@ -1,167 +1,406 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yya implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject h;
-    public final /* synthetic */ TLObject n;
-    public final /* synthetic */ Object r;
+public class yya {
+    public boolean B;
+    public Matrix[] C;
+    public float[][] D;
+    public int[] E;
+    public float[] F;
+    public boolean G;
+    public boolean M;
+    public trb O;
+    public long Q;
+    public long R;
+    public boolean g;
+    public boolean h;
+    public ogc l;
+    public boolean m;
+    public final short p;
+    public boolean q;
+    public int z;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public Bitmap[] d = new Bitmap[3];
+    public boolean[] e = new boolean[3];
+    public boolean[] f = new boolean[3];
+    public final Paint i = new Paint();
+    public float j = 0.0f;
+    public float k = 0.0f;
+    public final ArrayList n = new ArrayList();
+    public float o = 1.0f;
+    public byte r = 14;
+    public byte s = 12;
+    public byte t = 10;
+    public float u = 0.85f;
+    public float v = 0.85f;
+    public float w = 0.9f;
+    public short x = 2000;
+    public short y = 1000;
+    public final float A = 1000.0f / hl.r;
+    public boolean H = false;
+    public boolean I = true;
+    public boolean J = false;
+    public boolean K = false;
+    public boolean L = true;
+    public int N = -1;
+    public int P = xrb.Lk;
+    public int S = 0;
 
-    public /* synthetic */ yya(wza wzaVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, a7a a7aVar) {
-        this.e = wzaVar;
-        this.f = zArr;
-        this.h = starGift;
-        this.b = z;
-        this.d = z2;
-        this.c = j;
-        this.n = tL_textWithEntities;
-        this.r = a7aVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public yya(int i) {
+        this.p = i;
+        this.B = i < 50;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008f  */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Removed duplicated region for block: B:110:0x028d  */
+    /* JADX WARN: Removed duplicated region for block: B:122:0x030a  */
+    /* JADX WARN: Removed duplicated region for block: B:124:0x0331 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:130:0x02e8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
+    public final void a() {
         int i;
-        int i2;
-        TL_stories.StoryItem storyItem;
-        TLRPC.InputGroupCall inputGroupCall;
-        byte b = this.a;
-        Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        int i3 = 0;
-        switch (b) {
-            case 0:
-                ((boolean[]) obj2)[0] = true;
-                ((wza) obj3).g((TL_stars.StarGift) tLObject2, this.b, this.d, this.c, (TLRPC.TL_textWithEntities) tLObject, (a7a) obj);
-                break;
-            default:
-                jeb jebVar = (jeb) obj3;
-                TLObject tLObject3 = (TLObject) obj2;
-                TL_stories.TL_startLive tL_startLive = (TL_stories.TL_startLive) tLObject2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) tLObject;
-                ibb ibbVar = (ibb) obj;
-                g63 g63Var = jebVar.a;
-                int i4 = jebVar.c;
-                if (!(tLObject3 instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!tL_error.text.startsWith("STORY_LIVE_ALREADY_")) {
-                            ocb ocbVar = jebVar.r0;
-                            if (ocbVar != null) {
-                                new e31(ocbVar.c, g63Var).g0(tL_error, true);
-                                ibbVar.run();
-                                break;
-                            }
-                        } else {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, g63Var, jebVar.b);
-                            String M0 = sc6.M0(2131748572, null);
-                            hd hdVar = alertDialog$Builder.a;
-                            hdVar.S = M0;
-                            hdVar.U = sc6.M0(2131748573, null);
-                            b00.u(null, 2131747550, alertDialog$Builder, null);
-                            break;
-                        }
+        int M;
+        int i2 = 6;
+        int i3 = 3;
+        if (this.N == 43) {
+            if (this.d.length != 6) {
+                this.d = new Bitmap[6];
+            }
+            if (this.e.length != 6) {
+                this.e = new boolean[6];
+            }
+            if (this.f.length != 6) {
+                this.f = new boolean[6];
+            }
+            i = 6;
+        } else {
+            i = 3;
+        }
+        int i4 = 0;
+        while (i4 < i) {
+            float f = this.u;
+            if (i4 == 0) {
+                M = hl.M(this.r);
+            } else if (i4 == 1) {
+                f = this.v;
+                M = hl.M(this.s);
+            } else {
+                f = this.w;
+                M = hl.M(this.t);
+            }
+            int i5 = this.N;
+            if (i5 == 9) {
+                this.d[i4] = ekb.d(i4 == 0 ? R.raw.premium_object_folder : i4 == 1 ? R.raw.premium_object_bubble : R.raw.premium_object_settings, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                this.e[i4] = true;
+            } else {
+                int i6 = R.raw.premium_object_star2;
+                if (i5 == 27) {
+                    if (i4 == 0) {
+                        i6 = R.raw.filled_messages_paid;
+                    } else if (i4 == 1) {
+                        i6 = R.raw.filled_crown_on;
                     }
+                    this.d[i4] = ekb.d(i6, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                    this.e[i4] = true;
                 } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject3;
-                    ce7.s1(i4).Y3(updates, false);
-                    odb odbVar = jebVar.C0;
-                    if (odbVar != null) {
-                        odbVar.destroy(true, null);
-                    }
-                    ArrayList y0 = ce7.y0(updates, TL_update.TL_updateStoryID.class);
-                    int size = y0.size();
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 < size) {
-                            Object obj4 = y0.get(i5);
-                            i5++;
-                            TL_update.TL_updateStoryID tL_updateStoryID = (TL_update.TL_updateStoryID) obj4;
-                            i = i3;
-                            if (tL_updateStoryID.random_id == tL_startLive.random_id) {
-                                i2 = tL_updateStoryID.id;
+                    int i7 = R.raw.premium_object_like;
+                    if (i5 == 11 || i5 == 4) {
+                        if (i4 == 0) {
+                            i7 = R.raw.premium_object_smile1;
+                        } else if (i4 == 1) {
+                            i7 = R.raw.premium_object_smile2;
+                        }
+                        this.d[i4] = ekb.d(i7, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                        this.e[i4] = true;
+                    } else {
+                        int i8 = R.raw.premium_object_user;
+                        if (i5 == 22) {
+                            if (i4 != 0) {
+                                i8 = i4 == 1 ? R.raw.cache_photos : R.raw.cache_profile_photos;
+                            }
+                            this.d[i4] = ekb.d(i8, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == i3) {
+                            if (i4 == 0) {
+                                i7 = R.raw.premium_object_adsbubble;
+                            } else if (i4 != 1) {
+                                i7 = R.raw.premium_object_noads;
+                            }
+                            this.d[i4] = ekb.d(i7, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == 7) {
+                            if (i4 == 0) {
+                                i8 = R.raw.premium_object_video2;
+                            } else if (i4 == 1) {
+                                i8 = R.raw.premium_object_video;
+                            }
+                            this.d[i4] = ekb.d(i8, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == 43) {
+                            this.d[i4] = ekb.d(i4 == 0 ? R.raw.premium_object_list : i4 == 1 ? R.raw.premium_object_math : i4 == 2 ? R.raw.premium_object_table : i4 == i3 ? R.raw.premium_object_superscript : i4 == 4 ? R.raw.premium_object_bold : R.raw.premium_object_code, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == 1001) {
+                            this.d[i4] = ekb.d(R.raw.premium_object_fire, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == 1002) {
+                            this.d[i4] = ekb.d(R.raw.premium_object_star2, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == 24) {
+                            this.d[i4] = ekb.d(i4 == 0 ? R.raw.premium_object_tag : i4 == 1 ? R.raw.premium_object_check : R.raw.premium_object_star, M, M, fn2.o(xrb.v0(this.P, this.O), 30));
+                            this.e[i4] = true;
+                        } else if (i5 == 28) {
+                            if (i4 == 0) {
+                                this.d[i4] = ekb.d(R.raw.filled_premium_dollar, M, M, fn2.o(xrb.v0(this.P, this.O), lq7.d4));
+                                this.f[i4] = true;
+                            }
+                            Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+                            this.d[i4] = createBitmap;
+                            Canvas canvas = new Canvas(createBitmap);
+                            if (this.N == i2 || !(i4 == 1 || i4 == 2)) {
+                                Path path = new Path();
+                                float f2 = M >> 1;
+                                int i9 = (int) (f * f2);
+                                path.moveTo(0.0f, f2);
+                                float f3 = i9;
+                                path.lineTo(f3, f3);
+                                path.lineTo(f2, 0.0f);
+                                float f4 = M - i9;
+                                path.lineTo(f4, f3);
+                                float f5 = M;
+                                path.lineTo(f5, f2);
+                                path.lineTo(f4, f4);
+                                path.lineTo(f2, f5);
+                                path.lineTo(f3, f4);
+                                path.lineTo(0.0f, f2);
+                                path.close();
+                                Paint paint = new Paint();
+                                if (this.q) {
+                                    paint.setColor(b());
+                                    if (this.L) {
+                                        paint.setPathEffect(new CornerPathEffect(hl.O(this.r / 5.0f)));
+                                    }
+                                    canvas.drawPath(path, paint);
+                                } else {
+                                    if (M >= hl.M(10.0f)) {
+                                        mo8.d().f(M * (-2), 0.0f, M, M);
+                                    } else {
+                                        mo8.d().f(M * (-4), 0.0f, M, M);
+                                    }
+                                    Paint e = mo8.d().e();
+                                    if (this.L) {
+                                        e.setPathEffect(new CornerPathEffect(hl.O(this.r / 5.0f)));
+                                    }
+                                    if (this.K) {
+                                        e.setAlpha(lq7.d4);
+                                    } else if (this.J) {
+                                        e.setAlpha(60);
+                                    } else {
+                                        e.setAlpha(lq7.E1);
+                                    }
+                                    canvas.drawPath(path, e);
+                                    e.setPathEffect(null);
+                                    e.setAlpha(lq7.d4);
+                                }
+                                if (!this.J) {
+                                    Utilities.stackBlurBitmap(createBitmap, 2);
+                                }
                             } else {
-                                i3 = i;
+                                Drawable drawable = a.b.getDrawable(R.drawable.msg_premium_liststar);
+                                drawable.setColorFilter(new PorterDuffColorFilter(xrb.v0(this.P, this.O), PorterDuff.Mode.MULTIPLY));
+                                drawable.setBounds(0, 0, M, M);
+                                drawable.draw(canvas);
                             }
                         } else {
-                            i = i3;
-                            i2 = -1;
-                        }
-                    }
-                    ArrayList y02 = ce7.y0(updates, TL_stories.TL_updateStory.class);
-                    int size2 = y02.size();
-                    int i6 = i;
-                    while (i6 < size2) {
-                        Object obj5 = y02.get(i6);
-                        i6++;
-                        TL_stories.StoryItem storyItem2 = ((TL_stories.TL_updateStory) obj5).story;
-                        if (storyItem2 != null && (storyItem2.id == i2 || i2 == -1)) {
-                            storyItem = storyItem2;
-                            if (storyItem != null) {
-                                TLRPC.MessageMedia messageMedia = storyItem.media;
-                                if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-                                    inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
-                                    if (inputGroupCall != null) {
-                                        ab6 ab6Var = ab6.N;
-                                        if (ab6Var != null) {
-                                            ab6Var.h();
-                                            if (ab6.N != null) {
-                                                ab6.N = null;
-                                                ep7 f = ep7.f(i4);
-                                                Object[] objArr = new Object[1];
-                                                objArr[i] = Long.valueOf(ab6.N.j());
-                                                f.k(ep7.G2, objArr);
-                                            }
-                                        }
-                                        gl.e3(new wh3(jebVar, this.b, storyItem, this.c, inputGroupCall, this.d), 100L);
-                                        break;
-                                    }
-                                }
+                            if (i5 == 105 && i4 == 0) {
+                                this.d[i4] = ekb.d(R.raw.premium_object_star2, M, M, b());
                             }
-                            inputGroupCall = null;
-                            if (inputGroupCall != null) {
+                            Bitmap createBitmap2 = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+                            this.d[i4] = createBitmap2;
+                            Canvas canvas2 = new Canvas(createBitmap2);
+                            if (this.N == i2) {
+                            }
+                            Path path2 = new Path();
+                            float f22 = M >> 1;
+                            int i92 = (int) (f * f22);
+                            path2.moveTo(0.0f, f22);
+                            float f32 = i92;
+                            path2.lineTo(f32, f32);
+                            path2.lineTo(f22, 0.0f);
+                            float f42 = M - i92;
+                            path2.lineTo(f42, f32);
+                            float f52 = M;
+                            path2.lineTo(f52, f22);
+                            path2.lineTo(f42, f42);
+                            path2.lineTo(f22, f52);
+                            path2.lineTo(f32, f42);
+                            path2.lineTo(0.0f, f22);
+                            path2.close();
+                            Paint paint2 = new Paint();
+                            if (this.q) {
+                            }
+                            if (!this.J) {
                             }
                         }
-                    }
-                    storyItem = null;
-                    if (storyItem != null) {
-                    }
-                    inputGroupCall = null;
-                    if (inputGroupCall != null) {
                     }
                 }
-                break;
+            }
+            i4++;
+            i2 = 6;
+            i3 = 3;
         }
     }
 
-    public /* synthetic */ yya(jeb jebVar, TLObject tLObject, TL_stories.TL_startLive tL_startLive, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, ibb ibbVar) {
-        this.e = jebVar;
-        this.f = tLObject;
-        this.h = tL_startLive;
-        this.b = z;
-        this.c = j;
-        this.d = z2;
-        this.n = tL_error;
-        this.r = ibbVar;
+    public int b() {
+        int i = this.N;
+        int i2 = this.P;
+        trb trbVar = this.O;
+        return i == 100 ? fn2.o(xrb.v0(i2, trbVar), lq7.d3) : xrb.v0(i2, trbVar);
+    }
+
+    public final void c() {
+        a();
+        boolean z = this.G;
+        short s = this.p;
+        if (z) {
+            int length = this.d.length;
+            this.C = new Matrix[length];
+            this.D = new float[length][];
+            this.E = new int[length];
+            this.F = new float[length];
+            for (int i = 0; i < length; i++) {
+                this.C[i] = new Matrix();
+                this.D[i] = new float[s << 1];
+            }
+        }
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < s; i2++) {
+                arrayList.add(new xya(this));
+            }
+        }
+    }
+
+    public final void d(Canvas canvas) {
+        e(canvas, 1.0f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
+    
+        if (r5 > 50) goto L6;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void e(Canvas canvas, float f) {
+        int i;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.R;
+        long j2 = j >= 4 ? 50L : 4L;
+        j = j2;
+        boolean z = this.G;
+        ArrayList arrayList = this.n;
+        if (z) {
+            RectF rectF = this.a;
+            float centerX = rectF.centerX() + 0.0f;
+            float centerY = rectF.centerY() + this.k;
+            int i2 = 0;
+            while (true) {
+                Matrix[] matrixArr = this.C;
+                if (i2 >= matrixArr.length) {
+                    break;
+                }
+                float[] fArr = this.F;
+                float f2 = ((j / ((i2 * 10000.0f) + 40000.0f)) * 360.0f) + fArr[i2];
+                fArr[i2] = f2;
+                matrixArr[i2].setRotate(f2, centerX, centerY);
+                this.E[i2] = 0;
+                i2++;
+            }
+            i = 0;
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                xya xyaVar = (xya) arrayList.get(i3);
+                yya yyaVar = xyaVar.t;
+                int[] iArr = yyaVar.E;
+                int i4 = xyaVar.l;
+                int i5 = iArr[i4];
+                float[] fArr2 = yyaVar.D[i4];
+                int i6 = i5 << 1;
+                fArr2[i6] = xyaVar.d;
+                fArr2[i6 + 1] = xyaVar.e;
+                iArr[i4] = i5 + 1;
+            }
+            int i7 = 0;
+            while (true) {
+                Matrix[] matrixArr2 = this.C;
+                if (i7 >= matrixArr2.length) {
+                    break;
+                }
+                Matrix matrix = matrixArr2[i7];
+                float[] fArr3 = this.D[i7];
+                matrix.mapPoints(fArr3, 0, fArr3, 0, this.E[i7]);
+                this.E[i7] = 0;
+                i7++;
+            }
+        } else {
+            i = 0;
+        }
+        for (int i8 = i; i8 < arrayList.size(); i8++) {
+            xya xyaVar2 = (xya) arrayList.get(i8);
+            if (this.g) {
+                xyaVar2.a(canvas, this.Q, f);
+            } else {
+                xyaVar2.a(canvas, currentTimeMillis, f);
+            }
+            if (currentTimeMillis > xyaVar2.a) {
+                xyaVar2.b(currentTimeMillis);
+            }
+            if (this.H) {
+                if (!this.b.contains(xyaVar2.h, xyaVar2.i)) {
+                    xyaVar2.b(currentTimeMillis);
+                }
+            }
+        }
+        this.R = currentTimeMillis;
+    }
+
+    public final void f() {
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((xya) arrayList.get(i)).b(currentTimeMillis);
+            i++;
+        }
+    }
+
+    public final void g() {
+        int v0 = xrb.v0(this.P, this.O);
+        if (this.z != v0) {
+            this.z = v0;
+            a();
+        }
     }
 }

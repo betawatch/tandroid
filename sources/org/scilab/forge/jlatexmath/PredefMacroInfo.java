@@ -1,6 +1,8 @@
 package org.scilab.forge.jlatexmath;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 class PredefMacroInfo extends MacroInfo {
     private int id;
@@ -68,7 +70,7 @@ class PredefMacroInfo extends MacroInfo {
                     return PredefMacros.textstyle_macros(teXParser, strArr);
                 case 29:
                     return PredefMacros.textstyle_macros(teXParser, strArr);
-                case ep7.S /* 30 */:
+                case lq7.S /* 30 */:
                     return PredefMacros.textstyle_macros(teXParser, strArr);
                 case 31:
                     return PredefMacros.mathit_macro(teXParser, strArr);
@@ -100,431 +102,431 @@ class PredefMacroInfo extends MacroInfo {
                 case 48:
                 case 49:
                 case 50:
-                case ep7.n0 /* 51 */:
-                case ep7.o0 /* 52 */:
-                case ep7.p0 /* 53 */:
-                case ep7.q0 /* 54 */:
-                case ep7.r0 /* 55 */:
+                case lq7.n0 /* 51 */:
+                case lq7.o0 /* 52 */:
+                case lq7.p0 /* 53 */:
+                case lq7.q0 /* 54 */:
+                case lq7.r0 /* 55 */:
                 case 56:
-                case ep7.t0 /* 57 */:
+                case lq7.t0 /* 57 */:
                     return PredefMacros.accentbis_macros(teXParser, strArr);
-                case ep7.u0 /* 58 */:
+                case lq7.u0 /* 58 */:
                     return PredefMacros.T_macro(teXParser, strArr);
-                case ep7.v0 /* 59 */:
+                case lq7.v0 /* 59 */:
                     return PredefMacros.accentbis_macros(teXParser, strArr);
-                case ep7.w0 /* 60 */:
+                case lq7.w0 /* 60 */:
                     return PredefMacros.accent_macro(teXParser, strArr);
-                case ep7.x0 /* 61 */:
+                case lq7.x0 /* 61 */:
                     return PredefMacros.grkaccent_macro(teXParser, strArr);
-                case ep7.y0 /* 62 */:
-                case ep7.z0 /* 63 */:
+                case lq7.y0 /* 62 */:
+                case lq7.z0 /* 63 */:
                 case 64:
                 case 65:
-                case ep7.C0 /* 66 */:
-                case ep7.D0 /* 67 */:
-                case ep7.E0 /* 68 */:
-                case ep7.F0 /* 69 */:
-                case ep7.G0 /* 70 */:
-                case ep7.H0 /* 71 */:
-                case ep7.I0 /* 72 */:
-                case ep7.J0 /* 73 */:
-                case ep7.K0 /* 74 */:
-                case ep7.L0 /* 75 */:
+                case lq7.C0 /* 66 */:
+                case lq7.D0 /* 67 */:
+                case lq7.E0 /* 68 */:
+                case lq7.F0 /* 69 */:
+                case lq7.G0 /* 70 */:
+                case lq7.H0 /* 71 */:
+                case lq7.I0 /* 72 */:
+                case lq7.J0 /* 73 */:
+                case lq7.K0 /* 74 */:
+                case lq7.L0 /* 75 */:
                     return PredefMacros.accent_macros(teXParser, strArr);
-                case ep7.M0 /* 76 */:
+                case lq7.M0 /* 76 */:
                     return PredefMacros.nbsp_macro(teXParser, strArr);
-                case ep7.N0 /* 77 */:
+                case lq7.N0 /* 77 */:
                     return PredefMacros.smallmatrixATATenv_macro(teXParser, strArr);
-                case ep7.O0 /* 78 */:
+                case lq7.O0 /* 78 */:
                     return PredefMacros.matrixATATenv_macro(teXParser, strArr);
-                case ep7.P0 /* 79 */:
+                case lq7.P0 /* 79 */:
                     return PredefMacros.overrightarrow_macro(teXParser, strArr);
                 case 80:
                     return PredefMacros.overleftarrow_macro(teXParser, strArr);
-                case ep7.R0 /* 81 */:
+                case lq7.R0 /* 81 */:
                     return PredefMacros.overleftrightarrow_macro(teXParser, strArr);
-                case ep7.S0 /* 82 */:
+                case lq7.S0 /* 82 */:
                     return PredefMacros.underrightarrow_macro(teXParser, strArr);
-                case ep7.T0 /* 83 */:
+                case lq7.T0 /* 83 */:
                     return PredefMacros.underleftarrow_macro(teXParser, strArr);
-                case ep7.U0 /* 84 */:
+                case lq7.U0 /* 84 */:
                     return PredefMacros.underleftrightarrow_macro(teXParser, strArr);
-                case ep7.V0 /* 85 */:
+                case lq7.V0 /* 85 */:
                     return PredefMacros.xleftarrow_macro(teXParser, strArr);
-                case ep7.W0 /* 86 */:
+                case lq7.W0 /* 86 */:
                     return PredefMacros.xrightarrow_macro(teXParser, strArr);
-                case ep7.X0 /* 87 */:
+                case lq7.X0 /* 87 */:
                     return PredefMacros.underbrace_macro(teXParser, strArr);
-                case ep7.Y0 /* 88 */:
+                case lq7.Y0 /* 88 */:
                     return PredefMacros.overbrace_macro(teXParser, strArr);
-                case ep7.Z0 /* 89 */:
+                case lq7.Z0 /* 89 */:
                     return PredefMacros.underbrack_macro(teXParser, strArr);
-                case ep7.a1 /* 90 */:
+                case lq7.a1 /* 90 */:
                     return PredefMacros.overbrack_macro(teXParser, strArr);
-                case ep7.b1 /* 91 */:
+                case lq7.b1 /* 91 */:
                     return PredefMacros.underparen_macro(teXParser, strArr);
-                case ep7.c1 /* 92 */:
+                case lq7.c1 /* 92 */:
                     return PredefMacros.overparen_macro(teXParser, strArr);
-                case ep7.d1 /* 93 */:
-                case ep7.e1 /* 94 */:
+                case lq7.d1 /* 93 */:
+                case lq7.e1 /* 94 */:
                     return PredefMacros.sqrt_macro(teXParser, strArr);
-                case ep7.f1 /* 95 */:
+                case lq7.f1 /* 95 */:
                     return PredefMacros.overline_macro(teXParser, strArr);
                 case 96:
                     return PredefMacros.underline_macro(teXParser, strArr);
-                case ep7.h1 /* 97 */:
+                case lq7.h1 /* 97 */:
                     return PredefMacros.mathop_macro(teXParser, strArr);
-                case ep7.i1 /* 98 */:
+                case lq7.i1 /* 98 */:
                     return PredefMacros.mathpunct_macro(teXParser, strArr);
-                case ep7.j1 /* 99 */:
+                case lq7.j1 /* 99 */:
                     return PredefMacros.mathord_macro(teXParser, strArr);
-                case ep7.k1 /* 100 */:
+                case lq7.k1 /* 100 */:
                     return PredefMacros.mathrel_macro(teXParser, strArr);
                 case 101:
                     return PredefMacros.mathinner_macro(teXParser, strArr);
-                case ep7.m1 /* 102 */:
+                case lq7.m1 /* 102 */:
                     return PredefMacros.mathbin_macro(teXParser, strArr);
-                case ep7.n1 /* 103 */:
+                case lq7.n1 /* 103 */:
                     return PredefMacros.mathopen_macro(teXParser, strArr);
-                case ep7.o1 /* 104 */:
+                case lq7.o1 /* 104 */:
                     return PredefMacros.mathclose_macro(teXParser, strArr);
-                case ep7.p1 /* 105 */:
+                case lq7.p1 /* 105 */:
                     return PredefMacros.joinrel_macro(teXParser, strArr);
-                case ep7.q1 /* 106 */:
+                case lq7.q1 /* 106 */:
                     return PredefMacros.smash_macro(teXParser, strArr);
-                case ep7.r1 /* 107 */:
+                case lq7.r1 /* 107 */:
                     return PredefMacros.vdots_macro(teXParser, strArr);
-                case ep7.s1 /* 108 */:
+                case lq7.s1 /* 108 */:
                     return PredefMacros.ddots_macro(teXParser, strArr);
-                case ep7.t1 /* 109 */:
+                case lq7.t1 /* 109 */:
                     return PredefMacros.iddots_macro(teXParser, strArr);
-                case ep7.u1 /* 110 */:
+                case lq7.u1 /* 110 */:
                     return PredefMacros.nolimits_macro(teXParser, strArr);
-                case ep7.v1 /* 111 */:
+                case lq7.v1 /* 111 */:
                     return PredefMacros.limits_macro(teXParser, strArr);
-                case ep7.w1 /* 112 */:
+                case lq7.w1 /* 112 */:
                     return PredefMacros.normal_macro(teXParser, strArr);
-                case ep7.x1 /* 113 */:
+                case lq7.x1 /* 113 */:
                     return PredefMacros.leftparenthesis_macro(teXParser, strArr);
-                case ep7.y1 /* 114 */:
+                case lq7.y1 /* 114 */:
                     return PredefMacros.leftbracket_macro(teXParser, strArr);
-                case ep7.z1 /* 115 */:
+                case lq7.z1 /* 115 */:
                     return PredefMacros.left_macro(teXParser, strArr);
-                case ep7.A1 /* 116 */:
+                case lq7.A1 /* 116 */:
                     return PredefMacros.middle_macro(teXParser, strArr);
-                case ep7.B1 /* 117 */:
+                case lq7.B1 /* 117 */:
                     return PredefMacros.cr_macro(teXParser, strArr);
-                case ep7.C1 /* 118 */:
+                case lq7.C1 /* 118 */:
                     return PredefMacros.multicolumn_macro(teXParser, strArr);
-                case ep7.D1 /* 119 */:
+                case lq7.D1 /* 119 */:
                     return PredefMacros.hdotsfor_macro(teXParser, strArr);
-                case ep7.E1 /* 120 */:
+                case lq7.E1 /* 120 */:
                     return PredefMacros.arrayATATenv_macro(teXParser, strArr);
                 case 121:
                     return PredefMacros.alignATATenv_macro(teXParser, strArr);
-                case ep7.F1 /* 122 */:
+                case lq7.F1 /* 122 */:
                     return PredefMacros.alignedATATenv_macro(teXParser, strArr);
-                case ep7.G1 /* 123 */:
+                case lq7.G1 /* 123 */:
                     return PredefMacros.flalignATATenv_macro(teXParser, strArr);
-                case ep7.H1 /* 124 */:
+                case lq7.H1 /* 124 */:
                     return PredefMacros.alignatATATenv_macro(teXParser, strArr);
-                case ep7.I1 /* 125 */:
+                case lq7.I1 /* 125 */:
                     return PredefMacros.alignedatATATenv_macro(teXParser, strArr);
-                case ep7.J1 /* 126 */:
+                case lq7.J1 /* 126 */:
                     return PredefMacros.multlineATATenv_macro(teXParser, strArr);
-                case ep7.K1 /* 127 */:
+                case lq7.K1 /* 127 */:
                     return PredefMacros.gatherATATenv_macro(teXParser, strArr);
                 case 128:
                     return PredefMacros.gatheredATATenv_macro(teXParser, strArr);
-                case ep7.M1 /* 129 */:
+                case lq7.M1 /* 129 */:
                     return PredefMacros.shoveright_macro(teXParser, strArr);
-                case ep7.N1 /* 130 */:
+                case lq7.N1 /* 130 */:
                     return PredefMacros.shoveleft_macro(teXParser, strArr);
-                case ep7.O1 /* 131 */:
+                case lq7.O1 /* 131 */:
                     return PredefMacros.backslashcr_macro(teXParser, strArr);
-                case ep7.P1 /* 132 */:
+                case lq7.P1 /* 132 */:
                     return PredefMacros.newenvironment_macro(teXParser, strArr);
-                case ep7.Q1 /* 133 */:
+                case lq7.Q1 /* 133 */:
                     return PredefMacros.renewenvironment_macro(teXParser, strArr);
                 case 134:
                     return PredefMacros.makeatletter_macro(teXParser, strArr);
                 case 135:
                     return PredefMacros.makeatother_macro(teXParser, strArr);
-                case ep7.R1 /* 136 */:
-                case ep7.S1 /* 137 */:
+                case lq7.R1 /* 136 */:
+                case lq7.S1 /* 137 */:
                     return PredefMacros.fbox_macro(teXParser, strArr);
-                case ep7.T1 /* 138 */:
+                case lq7.T1 /* 138 */:
                     return PredefMacros.stackrel_macro(teXParser, strArr);
-                case ep7.U1 /* 139 */:
+                case lq7.U1 /* 139 */:
                     return PredefMacros.stackbin_macro(teXParser, strArr);
-                case ep7.V1 /* 140 */:
+                case lq7.V1 /* 140 */:
                     return PredefMacros.accentset_macro(teXParser, strArr);
-                case ep7.W1 /* 141 */:
+                case lq7.W1 /* 141 */:
                     return PredefMacros.underaccent_macro(teXParser, strArr);
-                case ep7.X1 /* 142 */:
+                case lq7.X1 /* 142 */:
                     return PredefMacros.undertilde_macro(teXParser, strArr);
-                case ep7.Y1 /* 143 */:
+                case lq7.Y1 /* 143 */:
                     return PredefMacros.overset_macro(teXParser, strArr);
-                case ep7.Z1 /* 144 */:
+                case lq7.Z1 /* 144 */:
                     return PredefMacros.Braket_macro(teXParser, strArr);
-                case ep7.a2 /* 145 */:
+                case lq7.a2 /* 145 */:
                     return PredefMacros.Set_macro(teXParser, strArr);
-                case ep7.b2 /* 146 */:
+                case lq7.b2 /* 146 */:
                     return PredefMacros.underset_macro(teXParser, strArr);
-                case ep7.c2 /* 147 */:
+                case lq7.c2 /* 147 */:
                     return PredefMacros.boldsymbol_macro(teXParser, strArr);
-                case ep7.d2 /* 148 */:
+                case lq7.d2 /* 148 */:
                     return PredefMacros.LaTeX_macro(teXParser, strArr);
-                case ep7.e2 /* 149 */:
+                case lq7.e2 /* 149 */:
                     return PredefMacros.GeoGebra_macro(teXParser, strArr);
-                case ep7.f2 /* 150 */:
+                case lq7.f2 /* 150 */:
                     return PredefMacros.big_macro(teXParser, strArr);
-                case ep7.g2 /* 151 */:
+                case lq7.g2 /* 151 */:
                     return PredefMacros.Big_macro(teXParser, strArr);
-                case ep7.h2 /* 152 */:
+                case lq7.h2 /* 152 */:
                     return PredefMacros.bigg_macro(teXParser, strArr);
-                case ep7.i2 /* 153 */:
+                case lq7.i2 /* 153 */:
                     return PredefMacros.Bigg_macro(teXParser, strArr);
-                case ep7.j2 /* 154 */:
+                case lq7.j2 /* 154 */:
                     return PredefMacros.bigl_macro(teXParser, strArr);
-                case ep7.k2 /* 155 */:
+                case lq7.k2 /* 155 */:
                     return PredefMacros.Bigl_macro(teXParser, strArr);
-                case ep7.l2 /* 156 */:
+                case lq7.l2 /* 156 */:
                     return PredefMacros.biggl_macro(teXParser, strArr);
-                case ep7.m2 /* 157 */:
+                case lq7.m2 /* 157 */:
                     return PredefMacros.Biggl_macro(teXParser, strArr);
-                case ep7.n2 /* 158 */:
+                case lq7.n2 /* 158 */:
                     return PredefMacros.bigr_macro(teXParser, strArr);
-                case ep7.o2 /* 159 */:
+                case lq7.o2 /* 159 */:
                     return PredefMacros.Bigr_macro(teXParser, strArr);
-                case ep7.p2 /* 160 */:
+                case lq7.p2 /* 160 */:
                     return PredefMacros.biggr_macro(teXParser, strArr);
-                case ep7.q2 /* 161 */:
+                case lq7.q2 /* 161 */:
                     return PredefMacros.Biggr_macro(teXParser, strArr);
-                case ep7.r2 /* 162 */:
+                case lq7.r2 /* 162 */:
                     return PredefMacros.displaystyle_macro(teXParser, strArr);
-                case ep7.s2 /* 163 */:
+                case lq7.s2 /* 163 */:
                     return PredefMacros.textstyle_macro(teXParser, strArr);
-                case ep7.t2 /* 164 */:
+                case lq7.t2 /* 164 */:
                     return PredefMacros.scriptstyle_macro(teXParser, strArr);
-                case ep7.u2 /* 165 */:
+                case lq7.u2 /* 165 */:
                     return PredefMacros.scriptscriptstyle_macro(teXParser, strArr);
-                case ep7.v2 /* 166 */:
+                case lq7.v2 /* 166 */:
                     return PredefMacros.sideset_macro(teXParser, strArr);
-                case ep7.w2 /* 167 */:
+                case lq7.w2 /* 167 */:
                     return PredefMacros.prescript_macro(teXParser, strArr);
-                case ep7.x2 /* 168 */:
+                case lq7.x2 /* 168 */:
                     return PredefMacros.rotatebox_macro(teXParser, strArr);
-                case ep7.y2 /* 169 */:
+                case lq7.y2 /* 169 */:
                     return PredefMacros.reflectbox_macro(teXParser, strArr);
-                case ep7.z2 /* 170 */:
+                case lq7.z2 /* 170 */:
                     return PredefMacros.scalebox_macro(teXParser, strArr);
-                case ep7.A2 /* 171 */:
+                case lq7.A2 /* 171 */:
                     return PredefMacros.resizebox_macro(teXParser, strArr);
-                case ep7.B2 /* 172 */:
+                case lq7.B2 /* 172 */:
                     return PredefMacros.raisebox_macro(teXParser, strArr);
-                case ep7.C2 /* 173 */:
+                case lq7.C2 /* 173 */:
                     return PredefMacros.shadowbox_macro(teXParser, strArr);
-                case ep7.D2 /* 174 */:
+                case lq7.D2 /* 174 */:
                     return PredefMacros.ovalbox_macro(teXParser, strArr);
-                case ep7.E2 /* 175 */:
+                case lq7.E2 /* 175 */:
                     return PredefMacros.doublebox_macro(teXParser, strArr);
-                case ep7.F2 /* 176 */:
+                case lq7.F2 /* 176 */:
                     return PredefMacros.phantom_macro(teXParser, strArr);
-                case ep7.G2 /* 177 */:
+                case lq7.G2 /* 177 */:
                     return PredefMacros.hphantom_macro(teXParser, strArr);
-                case ep7.H2 /* 178 */:
+                case lq7.H2 /* 178 */:
                     return PredefMacros.vphantom_macro(teXParser, strArr);
-                case ep7.I2 /* 179 */:
+                case lq7.I2 /* 179 */:
                     return PredefMacros.spATbreve_macro(teXParser, strArr);
-                case ep7.J2 /* 180 */:
+                case lq7.J2 /* 180 */:
                     return PredefMacros.spAThat_macro(teXParser, strArr);
-                case ep7.K2 /* 181 */:
+                case lq7.K2 /* 181 */:
                     return PredefMacros.definecolor_macro(teXParser, strArr);
-                case ep7.L2 /* 182 */:
+                case lq7.L2 /* 182 */:
                     return PredefMacros.textcolor_macro(teXParser, strArr);
-                case ep7.M2 /* 183 */:
+                case lq7.M2 /* 183 */:
                     return PredefMacros.fgcolor_macro(teXParser, strArr);
-                case ep7.N2 /* 184 */:
+                case lq7.N2 /* 184 */:
                     return PredefMacros.bgcolor_macro(teXParser, strArr);
-                case ep7.O2 /* 185 */:
+                case lq7.O2 /* 185 */:
                     return PredefMacros.colorbox_macro(teXParser, strArr);
-                case ep7.P2 /* 186 */:
+                case lq7.P2 /* 186 */:
                     return PredefMacros.fcolorbox_macro(teXParser, strArr);
-                case ep7.Q2 /* 187 */:
+                case lq7.Q2 /* 187 */:
                     return PredefMacros.cedilla_macro(teXParser, strArr);
-                case ep7.R2 /* 188 */:
+                case lq7.R2 /* 188 */:
                     return PredefMacros.IJ_macro(teXParser, strArr);
-                case ep7.S2 /* 189 */:
+                case lq7.S2 /* 189 */:
                     return PredefMacros.IJ_macro(teXParser, strArr);
-                case ep7.T2 /* 190 */:
+                case lq7.T2 /* 190 */:
                     return PredefMacros.TStroke_macro(teXParser, strArr);
-                case ep7.U2 /* 191 */:
+                case lq7.U2 /* 191 */:
                     return PredefMacros.TStroke_macro(teXParser, strArr);
-                case ep7.V2 /* 192 */:
+                case lq7.V2 /* 192 */:
                     return PredefMacros.LCaron_macro(teXParser, strArr);
-                case ep7.W2 /* 193 */:
+                case lq7.W2 /* 193 */:
                     return PredefMacros.tcaron_macro(teXParser, strArr);
-                case ep7.X2 /* 194 */:
+                case lq7.X2 /* 194 */:
                     return PredefMacros.LCaron_macro(teXParser, strArr);
-                case ep7.Y2 /* 195 */:
+                case lq7.Y2 /* 195 */:
                     return PredefMacros.ogonek_macro(teXParser, strArr);
-                case ep7.Z2 /* 196 */:
+                case lq7.Z2 /* 196 */:
                     return PredefMacros.cong_macro(teXParser, strArr);
-                case ep7.a3 /* 197 */:
+                case lq7.a3 /* 197 */:
                     return PredefMacros.doteq_macro(teXParser, strArr);
-                case ep7.b3 /* 198 */:
+                case lq7.b3 /* 198 */:
                     return PredefMacros.jlmDynamic_macro(teXParser, strArr);
-                case ep7.c3 /* 199 */:
+                case lq7.c3 /* 199 */:
                     return PredefMacros.jlmExternalFont_macro(teXParser, strArr);
-                case ep7.d3 /* 200 */:
+                case lq7.d3 /* 200 */:
                     return PredefMacros.jlmText_macro(teXParser, strArr);
-                case ep7.e3 /* 201 */:
+                case lq7.e3 /* 201 */:
                     return PredefMacros.jlmTextit_macro(teXParser, strArr);
-                case ep7.f3 /* 202 */:
+                case lq7.f3 /* 202 */:
                     return PredefMacros.jlmTextbf_macro(teXParser, strArr);
                 case 203:
                     return PredefMacros.jlmTextitbf_macro(teXParser, strArr);
-                case ep7.h3 /* 204 */:
+                case lq7.h3 /* 204 */:
                     return PredefMacros.DeclareMathSizes_macro(teXParser, strArr);
-                case ep7.i3 /* 205 */:
+                case lq7.i3 /* 205 */:
                     return PredefMacros.magnification_macro(teXParser, strArr);
-                case ep7.j3 /* 206 */:
+                case lq7.j3 /* 206 */:
                     return PredefMacros.hline_macro(teXParser, strArr);
-                case ep7.k3 /* 207 */:
-                case ep7.l3 /* 208 */:
-                case ep7.m3 /* 209 */:
-                case ep7.n3 /* 210 */:
-                case 211:
-                case ep7.o3 /* 212 */:
-                case ep7.p3 /* 213 */:
-                case ep7.q3 /* 214 */:
-                case ep7.r3 /* 215 */:
-                case ep7.s3 /* 216 */:
+                case lq7.k3 /* 207 */:
+                case lq7.l3 /* 208 */:
+                case lq7.m3 /* 209 */:
+                case 210:
+                case lq7.n3 /* 211 */:
+                case lq7.o3 /* 212 */:
+                case lq7.p3 /* 213 */:
+                case lq7.q3 /* 214 */:
+                case lq7.r3 /* 215 */:
+                case lq7.s3 /* 216 */:
                     return PredefMacros.size_macros(teXParser, strArr);
-                case ep7.t3 /* 217 */:
+                case lq7.t3 /* 217 */:
                     return PredefMacros.jlatexmathcumsup_macro(teXParser, strArr);
-                case ep7.u3 /* 218 */:
+                case lq7.u3 /* 218 */:
                     return PredefMacros.jlatexmathcumsub_macro(teXParser, strArr);
-                case ep7.v3 /* 219 */:
+                case lq7.v3 /* 219 */:
                     return PredefMacros.hstrok_macro(teXParser, strArr);
-                case ep7.w3 /* 220 */:
+                case lq7.w3 /* 220 */:
                     return PredefMacros.Hstrok_macro(teXParser, strArr);
-                case ep7.x3 /* 221 */:
+                case lq7.x3 /* 221 */:
                     return PredefMacros.dstrok_macro(teXParser, strArr);
-                case ep7.y3 /* 222 */:
+                case lq7.y3 /* 222 */:
                     return PredefMacros.Dstrok_macro(teXParser, strArr);
-                case ep7.z3 /* 223 */:
+                case lq7.z3 /* 223 */:
                     return PredefMacros.dotminus_macro(teXParser, strArr);
-                case ep7.A3 /* 224 */:
+                case lq7.A3 /* 224 */:
                     return PredefMacros.ratio_macro(teXParser, strArr);
-                case ep7.B3 /* 225 */:
+                case lq7.B3 /* 225 */:
                     return PredefMacros.smallfrowneq_macro(teXParser, strArr);
-                case ep7.C3 /* 226 */:
+                case lq7.C3 /* 226 */:
                     return PredefMacros.geoprop_macro(teXParser, strArr);
-                case ep7.D3 /* 227 */:
+                case lq7.D3 /* 227 */:
                     return PredefMacros.minuscolon_macro(teXParser, strArr);
-                case ep7.E3 /* 228 */:
+                case lq7.E3 /* 228 */:
                     return PredefMacros.minuscoloncolon_macro(teXParser, strArr);
-                case ep7.F3 /* 229 */:
+                case 229:
                     return PredefMacros.simcolon_macro(teXParser, strArr);
-                case 230:
+                case lq7.F3 /* 230 */:
                     return PredefMacros.simcoloncolon_macro(teXParser, strArr);
-                case ep7.G3 /* 231 */:
+                case lq7.G3 /* 231 */:
                     return PredefMacros.approxcolon_macro(teXParser, strArr);
-                case ep7.H3 /* 232 */:
+                case lq7.H3 /* 232 */:
                     return PredefMacros.approxcoloncolon_macro(teXParser, strArr);
-                case ep7.I3 /* 233 */:
+                case lq7.I3 /* 233 */:
                     return PredefMacros.coloncolon_macro(teXParser, strArr);
-                case ep7.J3 /* 234 */:
+                case lq7.J3 /* 234 */:
                     return PredefMacros.equalscolon_macro(teXParser, strArr);
-                case 235:
+                case lq7.K3 /* 235 */:
                     return PredefMacros.equalscoloncolon_macro(teXParser, strArr);
-                case ep7.L3 /* 236 */:
+                case TLRPC.LAYER /* 236 */:
                     return PredefMacros.colonminus_macro(teXParser, strArr);
-                case 237:
+                case lq7.L3 /* 237 */:
                     return PredefMacros.coloncolonminus_macro(teXParser, strArr);
-                case ep7.M3 /* 238 */:
+                case lq7.M3 /* 238 */:
                     return PredefMacros.colonequals_macro(teXParser, strArr);
-                case ep7.N3 /* 239 */:
+                case lq7.N3 /* 239 */:
                     return PredefMacros.coloncolonequals_macro(teXParser, strArr);
-                case ep7.O3 /* 240 */:
+                case lq7.O3 /* 240 */:
                     return PredefMacros.colonsim_macro(teXParser, strArr);
-                case ep7.P3 /* 241 */:
+                case lq7.P3 /* 241 */:
                     return PredefMacros.coloncolonsim_macro(teXParser, strArr);
-                case ep7.Q3 /* 242 */:
+                case lq7.Q3 /* 242 */:
                     return PredefMacros.colonapprox_macro(teXParser, strArr);
-                case ep7.R3 /* 243 */:
+                case lq7.R3 /* 243 */:
                     return PredefMacros.coloncolonapprox_macro(teXParser, strArr);
-                case ep7.S3 /* 244 */:
+                case lq7.S3 /* 244 */:
                     return PredefMacros.kern_macro(teXParser, strArr);
-                case ep7.T3 /* 245 */:
+                case lq7.T3 /* 245 */:
                     return PredefMacros.char_macro(teXParser, strArr);
-                case ep7.U3 /* 246 */:
-                case ep7.V3 /* 247 */:
+                case lq7.U3 /* 246 */:
+                case lq7.V3 /* 247 */:
                     return PredefMacros.romannumeral_macro(teXParser, strArr);
-                case ep7.W3 /* 248 */:
+                case lq7.W3 /* 248 */:
                     return PredefMacros.textcircled_macro(teXParser, strArr);
-                case ep7.X3 /* 249 */:
+                case lq7.X3 /* 249 */:
                     return PredefMacros.textsc_macro(teXParser, strArr);
-                case ep7.Y3 /* 250 */:
+                case lq7.Y3 /* 250 */:
                     return PredefMacros.sc_macro(teXParser, strArr);
-                case ep7.Z3 /* 251 */:
-                case ep7.a4 /* 252 */:
-                case ep7.b4 /* 253 */:
-                case ep7.c4 /* 254 */:
-                case ep7.d4 /* 255 */:
+                case lq7.Z3 /* 251 */:
+                case lq7.a4 /* 252 */:
+                case lq7.b4 /* 253 */:
+                case lq7.c4 /* 254 */:
+                case lq7.d4 /* 255 */:
                 case 256:
-                case ep7.f4 /* 257 */:
-                case ep7.g4 /* 258 */:
-                case ep7.h4 /* 259 */:
-                case ep7.i4 /* 260 */:
+                case lq7.f4 /* 257 */:
+                case lq7.g4 /* 258 */:
+                case lq7.h4 /* 259 */:
+                case lq7.i4 /* 260 */:
                     return PredefMacros.muskip_macros(teXParser, strArr);
-                case ep7.j4 /* 261 */:
+                case lq7.j4 /* 261 */:
                     return PredefMacros.quad_macro(teXParser, strArr);
-                case ep7.k4 /* 262 */:
+                case lq7.k4 /* 262 */:
                     return PredefMacros.surd_macro(teXParser, strArr);
-                case ep7.l4 /* 263 */:
+                case lq7.l4 /* 263 */:
                     return PredefMacros.iint_macro(teXParser, strArr);
-                case ep7.m4 /* 264 */:
+                case lq7.m4 /* 264 */:
                     return PredefMacros.iiint_macro(teXParser, strArr);
-                case ep7.n4 /* 265 */:
+                case lq7.n4 /* 265 */:
                     return PredefMacros.iiiint_macro(teXParser, strArr);
-                case ep7.o4 /* 266 */:
+                case lq7.o4 /* 266 */:
                     return PredefMacros.idotsint_macro(teXParser, strArr);
-                case ep7.p4 /* 267 */:
+                case lq7.p4 /* 267 */:
                     return PredefMacros.int_macro(teXParser, strArr);
-                case ep7.q4 /* 268 */:
+                case lq7.q4 /* 268 */:
                     return PredefMacros.oint_macro(teXParser, strArr);
-                case ep7.r4 /* 269 */:
+                case lq7.r4 /* 269 */:
                     return PredefMacros.lmoustache_macro(teXParser, strArr);
-                case ep7.s4 /* 270 */:
+                case lq7.s4 /* 270 */:
                     return PredefMacros.rmoustache_macro(teXParser, strArr);
-                case ep7.t4 /* 271 */:
+                case lq7.t4 /* 271 */:
                     return PredefMacros.insertBreakMark_macro(teXParser, strArr);
-                case ep7.u4 /* 272 */:
+                case lq7.u4 /* 272 */:
                     return PredefMacros.jlmXML_macro(teXParser, strArr);
-                case ep7.v4 /* 273 */:
+                case lq7.v4 /* 273 */:
                     return PredefMacros.above_macro(teXParser, strArr);
-                case ep7.w4 /* 274 */:
+                case lq7.w4 /* 274 */:
                     return PredefMacros.abovewithdelims_macro(teXParser, strArr);
-                case ep7.x4 /* 275 */:
+                case lq7.x4 /* 275 */:
                     return PredefMacros.st_macro(teXParser, strArr);
-                case ep7.y4 /* 276 */:
+                case lq7.y4 /* 276 */:
                     return PredefMacros.fcscore_macro(teXParser, strArr);
-                case ep7.z4 /* 277 */:
+                case lq7.z4 /* 277 */:
                     return PredefMacros.textstyle_macros(teXParser, strArr);
-                case ep7.A4 /* 278 */:
+                case lq7.A4 /* 278 */:
                     return PredefMacros.qquad_macro(teXParser, strArr);
-                case ep7.B4 /* 279 */:
+                case lq7.B4 /* 279 */:
                     return PredefMacros.longdiv_macro(teXParser, strArr);
-                case ep7.C4 /* 280 */:
+                case lq7.C4 /* 280 */:
                     return PredefMacros.questeq_macro(teXParser, strArr);
-                case ep7.D4 /* 281 */:
+                case lq7.D4 /* 281 */:
                     return PredefMacros.bangle_macro(teXParser, strArr);
-                case ep7.E4 /* 282 */:
+                case lq7.E4 /* 282 */:
                     return PredefMacros.brace_macro(teXParser, strArr);
-                case ep7.F4 /* 283 */:
+                case lq7.F4 /* 283 */:
                     return PredefMacros.brack_macro(teXParser, strArr);
                 default:
                     return null;

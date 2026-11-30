@@ -3,7 +3,7 @@
 import android.graphics.Canvas;
 import android.graphics.drawable.RippleDrawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class hf0 extends RippleDrawable {
     @Override // android.graphics.drawable.RippleDrawable, android.graphics.drawable.LayerDrawable, android.graphics.drawable.Drawable
@@ -13,7 +13,7 @@ public final class hf0 extends RippleDrawable {
             try {
                 super.draw(canvas);
             } catch (Exception e) {
-                yc4.e("probably forgot to put setCallback", e);
+                ed4.e("probably forgot to put setCallback", e);
             }
         } finally {
             canvas.restoreToCount(save);

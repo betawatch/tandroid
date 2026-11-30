@@ -1,27 +1,27 @@
 // default package
 
 import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class jzd extends c4 {
-    public static final Parcelable.Creator<jzd> CREATOR = new exd((byte) 8);
+    public static final Parcelable.Creator<jzd> CREATOR = new xyd((byte) 1);
     public final int a;
-    public final ParcelFileDescriptor b;
+    public final int b;
 
-    public jzd(int i, ParcelFileDescriptor parcelFileDescriptor) {
+    public jzd(int i, int i2) {
         this.a = i;
-        this.b = parcelFileDescriptor;
+        this.b = i2;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        a1f.k(parcel, 3, this.b, i);
-        a1f.s(parcel, r);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u2f.s(parcel, r);
     }
 }

@@ -1,58 +1,13 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ts2 extends hs2 {
-    public final String d;
-    public final int e;
-    public volatile String f;
-
-    public ts2(int i, String str, String str2) {
-        super(str);
-        this.d = str2;
-        this.e = i;
-        this.f = str2;
-    }
-
-    @Override // hs2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
-            return false;
-        }
-        String str = ((TLRPC.TL_jsonString) jSONValue).value;
-        if (TextUtils.equals(str, this.f)) {
-            return false;
-        }
-        this.f = str;
-        editor.putString(e(), str);
-        return true;
-    }
-
-    @Override // hs2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || TextUtils.equals(this.f, this.d)) {
-            return false;
-        }
-        this.f = this.d;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // hs2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getString(e(), this.d);
-        } catch (ClassCastException e) {
-            yc4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ts2 {
+    public final HashMap a = new HashMap();
+    public final HashSet b = new HashSet();
+    public final ArrayList c = new ArrayList();
 }

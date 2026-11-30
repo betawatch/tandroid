@@ -11,7 +11,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class s10 implements s11 {
     public final /* synthetic */ byte a;
@@ -61,19 +61,19 @@ public final class s10 implements s11 {
             case 3:
                 k91 k91Var = (k91) obj;
                 k91Var.R = Math.max(0.0f, (f - k91Var.S) - k91Var.Q);
-                k91Var.Z();
+                k91Var.a0();
                 break;
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 contactsActivity.k0 = Math.max(0.0f, (f - contactsActivity.l0) - contactsActivity.j0);
-                contactsActivity.c0();
+                contactsActivity.d0();
                 break;
             case 9:
-                dk3 dk3Var = (dk3) obj;
-                UndoView undoView = dk3Var.z0[0];
+                gk3 gk3Var = (gk3) obj;
+                UndoView undoView = gk3Var.z0[0];
                 if (undoView == null || undoView.getVisibility() != 0) {
-                    dk3Var.w1 = Math.max(0.0f, (f - dk3Var.m4) - dk3Var.p4);
-                    dk3Var.t5();
+                    gk3Var.w1 = Math.max(0.0f, (f - gk3Var.m4) - gk3Var.p4);
+                    gk3Var.t5();
                     break;
                 }
                 break;
@@ -82,13 +82,13 @@ public final class s10 implements s11 {
 
     @Override // s11
     public final void c(w21 w21Var) {
-        i88 i88Var;
+        p98 p98Var;
         switch (this.a) {
             case 14:
-                if (w21Var.a == 2 && (i88Var = ((s78) this.b).y.A1) != null) {
-                    cfb cfbVar = ((teb) i88Var).d;
-                    cfbVar.Y0 = false;
-                    cfbVar.U();
+                if (w21Var.a == 2 && (p98Var = ((z88) this.b).y.G1) != null) {
+                    jgb jgbVar = ((agb) p98Var).d;
+                    jgbVar.Y0 = false;
+                    jgbVar.U();
                     break;
                 }
                 break;
@@ -110,8 +110,8 @@ public final class s10 implements s11 {
     public final int e(int i) {
         int i2;
         int i3;
-        lr5 lr5Var;
-        ef8 ef8Var;
+        os5 os5Var;
+        mg8 mg8Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -137,103 +137,103 @@ public final class s10 implements s11 {
                 cv1 cv1Var = (cv1) obj;
                 tq1 tq1Var = cv1Var.w;
                 if (i != 1) {
-                    return (i != 1313167187 || cv1Var.d1 == null) ? Math.round(cv1Var.U.getInputBubbleHeight() + gl.M(16.0f) + cv1Var.t7(y3c.c) + tq1Var.d()) : Math.round(tq1Var.d() + gl.M(62.0f));
+                    return (i != 1313167187 || cv1Var.d1 == null) ? Math.round(cv1Var.U.getInputBubbleHeight() + hl.M(16.0f) + cv1Var.s7(f5c.c) + tq1Var.d()) : Math.round(tq1Var.d() + hl.M(62.0f));
                 }
                 return 0;
             case 6:
-                return ((x52) obj).c.b.O() + gl.M(126.0f);
+                return ((x52) obj).c.b.O() + hl.M(126.0f);
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 i2 = contactsActivity.l0;
                 i3 = contactsActivity.j0;
                 break;
             case 8:
-                return (int) ((n53) ((st) obj).c).v;
+                return (int) ((p53) ((st) obj).c).v;
             case 9:
-                dk3 dk3Var = (dk3) obj;
-                return dk3Var.a3 != 0 ? gl.M(60.0f) + dk3Var.m4 : dk3Var.E2();
+                gk3 gk3Var = (gk3) obj;
+                return gk3Var.a3 != 0 ? hl.M(60.0f) + gk3Var.m4 : gk3Var.E2();
             case 10:
                 return 0;
             case 11:
-                i3 = ((kk6) obj).P;
-                i2 = gl.M(64.0f);
+                i3 = ((ol6) obj).P;
+                i2 = hl.M(64.0f);
                 break;
             case 12:
-                lr5Var = ((e) ((jn6) obj)).mSystemInsets;
-                i3 = lr5Var.d;
-                i2 = gl.M(72.0f);
+                os5Var = ((e) ((lo6) obj)).mSystemInsets;
+                i3 = os5Var.d;
+                i2 = hl.M(72.0f);
                 break;
             case 13:
-                zn7 zn7Var = (zn7) obj;
-                return gl.M((zn7Var.u0() ? 60 : 0) + 72) + zn7Var.G;
+                ep7 ep7Var = (ep7) obj;
+                return hl.M((ep7Var.y0() ? 60 : 0) + 72) + ep7Var.G;
             case 14:
-                if (((s78) obj).y.h2) {
+                if (((z88) obj).y.n2) {
                     return 0;
                 }
-                return gl.M(64.0f);
+                return hl.M(64.0f);
             case 15:
-                PhotoViewer photoViewer = ((af8) obj).o0;
+                PhotoViewer photoViewer = ((ig8) obj).u0;
                 if (!photoViewer.Q4) {
                     b6 b6Var = photoViewer.j0;
                     if (b6Var != null && b6Var.getVisibility() == 0) {
                         r6 = (int) ((photoViewer.j0.getAlpha() * photoViewer.j0.getHeight()) + 0.0f);
                     }
-                    ue5 ue5Var = photoViewer.m1;
-                    return (ue5Var == null || !ue5Var.c()) ? r6 : (gl.P1() || photoViewer.f0.getMeasuredHeight() > photoViewer.f0.getMeasuredWidth()) ? (int) ((photoViewer.m1.getAlpha() * photoViewer.m1.getHeight()) + r6) : r6;
+                    yf5 yf5Var = photoViewer.m1;
+                    return (yf5Var == null || !yf5Var.c()) ? r6 : (hl.P1() || photoViewer.f0.getMeasuredHeight() > photoViewer.f0.getMeasuredWidth()) ? (int) ((photoViewer.m1.getAlpha() * photoViewer.m1.getHeight()) + r6) : r6;
                 }
-                od8 od8Var = photoViewer.V1;
-                if (od8Var != null) {
-                    r6 = od8Var.M.l;
-                    if (od8Var.getVisibility() == 0 && ((ef8Var = photoViewer.d) == null || !ef8Var.z())) {
-                        r6 = ck9.w(12.0f, photoViewer.V1.getEditTextHeight(), r6);
+                we8 we8Var = photoViewer.V1;
+                if (we8Var != null) {
+                    r6 = we8Var.M.l;
+                    if (we8Var.getVisibility() == 0 && ((mg8Var = photoViewer.d) == null || !mg8Var.z())) {
+                        r6 = jl9.v(12.0f, photoViewer.V1.getEditTextHeight(), r6);
                     }
                 }
                 jo0 jo0Var = photoViewer.Q0;
                 if (jo0Var == null || jo0Var.getVisibility() != 0) {
                     return r6;
                 }
-                od8 od8Var2 = photoViewer.V1;
-                return (od8Var2 == null || !od8Var2.M.c()) ? r6 + photoViewer.Q0.getHeight() : r6;
+                we8 we8Var2 = photoViewer.V1;
+                return (we8Var2 == null || !we8Var2.M.c()) ? r6 + photoViewer.Q0.getHeight() : r6;
             case 16:
                 return ((PremiumPreviewFragment) obj).p0.d;
             case 17:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
-                int M = profileActivity.y5 == null ? profileActivity.P6 + profileActivity.O6 : ((int) (((gl.M(52.0f) - profileActivity.y5.getTranslationY()) - (((1.0f - profileActivity.z5[1].getAlpha()) * gl.M(72.0f)) * profileActivity.O.b0(9, false))) - (((1.0f - profileActivity.z5[0].getAlpha()) * gl.M(72.0f)) * profileActivity.O.b0(8, true)))) + profileActivity.P6 + profileActivity.O6;
-                mt8 mt8Var = profileActivity.O;
-                float b0 = (mt8Var == null || mt8Var.b0 == null) ? 0.0f : mt8Var.b0(14, false);
+                int M = profileActivity.y5 == null ? profileActivity.P6 + profileActivity.O6 : ((int) (((hl.M(52.0f) - profileActivity.y5.getTranslationY()) - (((1.0f - profileActivity.z5[1].getAlpha()) * hl.M(72.0f)) * profileActivity.O.b0(9, false))) - (((1.0f - profileActivity.z5[0].getAlpha()) * hl.M(72.0f)) * profileActivity.O.b0(8, true)))) + profileActivity.P6 + profileActivity.O6;
+                vu8 vu8Var = profileActivity.O;
+                float b0 = (vu8Var == null || vu8Var.b0 == null) ? 0.0f : vu8Var.b0(14, false);
                 if (b0 <= 0.0f) {
                     return M;
                 }
-                pia piaVar = profileActivity.O.b0;
+                wja wjaVar = profileActivity.O.b0;
                 View view = profileActivity.fragmentView;
-                FrameLayout frameLayout = piaVar.r;
+                FrameLayout frameLayout = wjaVar.r;
                 if (view != null && frameLayout != null && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
                     view.getLocationInWindow(new int[2]);
                     frameLayout.getLocationInWindow(new int[2]);
                     r6 = Math.max(0, (int) (frameLayout.getAlpha() * ((view.getHeight() + r5[1]) - r3[1])));
                 }
-                return gl.V1(Math.min(1.0f, b0), M, Math.max(M, r6));
+                return hl.V1(Math.min(1.0f, b0), M, Math.max(M, r6));
             case 18:
-                return ((k6a) obj).r.getPaddingBottom();
+                return ((r7a) obj).r.getPaddingBottom();
             case 19:
                 return 0;
             case 20:
-                FrameLayout frameLayout2 = ((i7b) obj).v1;
+                FrameLayout frameLayout2 = ((p8b) obj).v1;
                 if (frameLayout2 != null) {
                     return frameLayout2.getHeight();
                 }
                 return 0;
             case 21:
-                i3 = ((jeb) obj).d1.getEditTextHeight();
-                i2 = gl.M(12.0f);
+                i3 = ((qfb) obj).d1.getEditTextHeight();
+                i2 = hl.M(12.0f);
                 break;
             default:
-                k2c k2cVar = (k2c) obj;
-                ot8 ot8Var = k2cVar.p0;
-                if (ot8Var == null || ot8Var.getVisibility() != 0) {
+                r3c r3cVar = (r3c) obj;
+                xu8 xu8Var = r3cVar.p0;
+                if (xu8Var == null || xu8Var.getVisibility() != 0) {
                     return 0;
                 }
-                return k2cVar.p0.getMeasuredHeight();
+                return r3cVar.p0.getMeasuredHeight();
         }
         return i2 + i3;
     }
@@ -273,7 +273,7 @@ public final class s10 implements s11 {
     @Override // s11
     public final void g(w21 w21Var) {
         ol0 c;
-        i88 i88Var;
+        p98 p98Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -282,30 +282,30 @@ public final class s10 implements s11 {
                 cv1 cv1Var = (cv1) obj;
                 jl0 c2 = cv1Var.L.c(a21Var, null, true);
                 boolean z = w21Var.l;
-                av1 av1Var = cv1Var.Ca;
+                av1 av1Var = cv1Var.Da;
                 if (z) {
                     c = new ol0(av1Var);
                     c.e = new rm0((byte) 25);
                     c.f(536870911, 536870911);
                     c.e(536870911, 536870911);
-                    float O = gl.O(0.66f);
-                    float O2 = gl.O(0.66f);
+                    float O = hl.O(0.66f);
+                    float O2 = hl.O(0.66f);
                     c.f = O;
                     c.h = O2;
                     c.d(TLObject.FLAG_29, TLObject.FLAG_29);
-                    float M = gl.M(6.0f);
-                    float M2 = gl.M(2.0f);
+                    float M = hl.M(6.0f);
+                    float M2 = hl.M(2.0f);
                     c.n = M;
                     c.r = M2;
                 } else {
-                    c = awd.c(av1Var);
+                    c = cyd.c(av1Var);
                 }
                 c2.q(c);
-                c2.s(gl.M(w21Var.l ? 24.0f : 16.0f));
+                c2.s(hl.M(w21Var.l ? 24.0f : 16.0f));
                 a21Var.setCustomBackground(c2);
                 break;
             case 9:
-                UndoView[] undoViewArr = ((dk3) obj).z0;
+                UndoView[] undoViewArr = ((gk3) obj).z0;
                 UndoView undoView = undoViewArr[0];
                 if (undoView != null && undoView.getVisibility() == 0) {
                     undoViewArr[0].d(2, true);
@@ -314,17 +314,17 @@ public final class s10 implements s11 {
                 break;
             case 10:
                 a21 a21Var2 = w21Var.e;
-                ex4 ex4Var = (ex4) obj;
-                jl0 c3 = ex4Var.o1.c(a21Var2, null, true);
-                c3.q(awd.c(ex4Var.J0));
-                c3.s(gl.M(16.0f));
+                zx4 zx4Var = (zx4) obj;
+                jl0 c3 = zx4Var.o1.c(a21Var2, null, true);
+                c3.q(cyd.c(zx4Var.J0));
+                c3.s(hl.M(16.0f));
                 a21Var2.setCustomBackground(c3);
                 break;
             case 14:
-                if (w21Var.a == 2 && (i88Var = ((s78) obj).y.A1) != null) {
-                    cfb cfbVar = ((teb) i88Var).d;
-                    cfbVar.Y0 = true;
-                    cfbVar.U();
+                if (w21Var.a == 2 && (p98Var = ((z88) obj).y.G1) != null) {
+                    jgb jgbVar = ((agb) p98Var).d;
+                    jgbVar.Y0 = true;
+                    jgbVar.U();
                     break;
                 }
                 break;
@@ -350,14 +350,14 @@ public final class s10 implements s11 {
                 return 0;
             case 2:
                 if (((oy) obj) == null) {
-                    return gl.m;
+                    return hl.m;
                 }
                 return 0;
             case 3:
             case 4:
                 return 0;
             case 5:
-                int currentActionBarHeight = a.getCurrentActionBarHeight() + gl.m;
+                int currentActionBarHeight = a.getCurrentActionBarHeight() + hl.m;
                 cv1 cv1Var = (cv1) obj;
                 aVar = ((e) cv1Var).actionBar;
                 if (aVar != null) {
@@ -367,50 +367,50 @@ public final class s10 implements s11 {
                     i3 = aVar3.getTop() + measuredHeight;
                 }
                 max = Math.max(currentActionBarHeight, i3);
-                max2 = (int) Math.max(0.0f, cv1Var.R9);
+                max2 = (int) Math.max(0.0f, cv1Var.S9);
                 break;
             case 6:
             case 7:
             case 8:
                 return 0;
             case 9:
-                dk3 dk3Var = (dk3) obj;
-                aVar4 = ((e) dk3Var).actionBar;
+                gk3 gk3Var = (gk3) obj;
+                aVar4 = ((e) gk3Var).actionBar;
                 if (aVar4 != null) {
-                    aVar5 = ((e) dk3Var).actionBar;
+                    aVar5 = ((e) gk3Var).actionBar;
                     i2 = aVar5.getMeasuredHeight();
                 } else {
                     i2 = 0;
                 }
-                rj3 rj3Var = dk3Var.A0;
-                int measuredHeight2 = i2 + ((rj3Var == null || rj3Var.getVisibility() != 0) ? 0 : dk3Var.A0.getMeasuredHeight());
-                gk3 gk3Var = dk3Var.L1;
-                int height = measuredHeight2 + (gk3Var != null ? gk3Var.getHeight() : 0);
-                ri3 ri3Var = dk3Var.F0;
-                if (ri3Var != null && dk3Var.H0) {
-                    i3 = (int) ((1.0f - ri3Var.getCollapsedProgress()) * gl.M(81.0f));
+                tj3 tj3Var = gk3Var.A0;
+                int measuredHeight2 = i2 + ((tj3Var == null || tj3Var.getVisibility() != 0) ? 0 : gk3Var.A0.getMeasuredHeight());
+                jk3 jk3Var = gk3Var.L1;
+                int height = measuredHeight2 + (jk3Var != null ? jk3Var.getHeight() : 0);
+                ui3 ui3Var = gk3Var.F0;
+                if (ui3Var != null && gk3Var.H0) {
+                    i3 = (int) ((1.0f - ui3Var.getCollapsedProgress()) * hl.M(81.0f));
                 }
-                return gl.M(48.0f) + height + i3;
+                return hl.M(48.0f) + height + i3;
             case 10:
-                return gl.m;
+                return hl.m;
             case 11:
             case 12:
             case 13:
                 return 0;
             case 14:
-                return gl.M(58.0f);
+                return hl.M(58.0f);
             case 15:
-                return a.getCurrentActionBarHeight() + gl.m + ((int) (((af8) obj).o0.W1.getAlpha() * r2.W1.getEditTextHeight()));
+                return a.getCurrentActionBarHeight() + hl.m + ((int) (((ig8) obj).u0.W1.getAlpha() * r2.W1.getEditTextHeight()));
             case 16:
                 return 0;
             case 17:
-                max2 = gl.m;
+                max2 = hl.m;
                 max = a.getCurrentActionBarHeight();
                 break;
             case 18:
                 return 0;
             case 19:
-                return (int) (((t4b) obj).a + gl.M(58.0f));
+                return (int) (((z5b) obj).a + hl.M(58.0f));
             case 20:
             case 21:
             default:

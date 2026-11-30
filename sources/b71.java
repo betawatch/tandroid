@@ -3,9 +3,9 @@
 import android.util.Pair;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b71 implements dfc {
+public final /* synthetic */ class b71 implements kgc {
     public final /* synthetic */ c71 a;
     public final /* synthetic */ Pair b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class b71 implements dfc {
         this.e = obj2;
     }
 
-    @Override // dfc
+    @Override // kgc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         Boolean bool = (Boolean) obj;
         Long l = (Long) obj3;
@@ -34,7 +34,7 @@ public final /* synthetic */ class b71 implements dfc {
             }
             long currentTimeMillis = System.currentTimeMillis();
             c71Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (c71Var instanceof cd7) {
+            if (c71Var instanceof ee7) {
                 c71Var.h(pair.hashCode(), currentTimeMillis);
             }
         }
@@ -42,14 +42,14 @@ public final /* synthetic */ class b71 implements dfc {
         if (bool.booleanValue()) {
             Object obj5 = this.c;
             c71Var.a(pair, obj5);
-            gl.d3(new kg((Object) c71Var, (Object) pair, obj5, z, (byte) 2));
+            hl.d3(new lg((Object) c71Var, (Object) pair, obj5, z, (byte) 2));
         } else {
             if (obj2 != null) {
                 l.getClass();
                 c71Var.g(this.d, this.e, obj2);
                 c71Var.a(pair, obj2);
             }
-            gl.d3(new kg((Object) c71Var, (Object) pair, obj2, z, (byte) 2));
+            hl.d3(new lg((Object) c71Var, (Object) pair, obj2, z, (byte) 2));
         }
     }
 }

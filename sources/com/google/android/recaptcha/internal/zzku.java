@@ -5,10 +5,10 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class zzku {
-    private List zza = g34.a;
+    private List zza = j34.a;
 
     public final long zza(long[] jArr) {
         ArrayList arrayList;
@@ -22,11 +22,11 @@ public final class zzku {
             arrayList.addAll(list2);
         } else {
             arrayList = new ArrayList(list);
-            hm2.d(g, arrayList);
+            im2.d(g, arrayList);
         }
         Iterator it = arrayList.iterator();
         if (!it.hasNext()) {
-            n1d.c("Empty collection can't be reduced.");
+            fhc.f("Empty collection can't be reduced.");
             return 0L;
         }
         Object next = it.next();

@@ -1,118 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class bu8 extends tea {
-    public final /* synthetic */ cu8 h;
+public final class bu8 extends nh8 {
+    public final /* synthetic */ ProfileActivity T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bu8(cu8 cu8Var, Context context, kqb kqbVar) {
-        super(context);
-        this.h = cu8Var;
-        this.f = pdc.t0;
-        final byte b = 1;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ks2.t(textView, 1, 15.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((sc6.a0 ? 5 : 3) | 16);
-        nrb.X(textView, pqb.L6, kqbVar);
-        addView(textView, que.t(-1, -2, (sc6.a0 ? 5 : 3) | 48, 21, 15, 21, 0));
-        s76 s76Var = new s76(context, kqbVar);
-        this.b = s76Var;
-        nrb.X(s76Var, pqb.G6, kqbVar);
-        s76Var.setTextSize(1, 14.0f);
-        nrb.G(s76Var, pqb.J6, kqbVar);
-        nrb.C(s76Var, pqb.K6, kqbVar);
-        final byte b2 = 0;
-        s76Var.setMovementMethod(new cl((byte) 0));
-        s76Var.setGravity(sc6.a0 ? 5 : 3);
-        addView(s76Var, que.t(-2, -2, sc6.a0 ? 5 : 3, 21, 14, 21, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, que.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
-        int i = 0;
-        while (i < 2) {
-            TextView textView2 = new TextView(context);
-            textView2.setBackground(gqb.f(pqb.Fi, 8.0f));
-            g1f.b(textView2, 0.02f, 1.5f);
-            textView2.setLines(1);
-            textView2.setSingleLine(true);
-            textView2.setGravity(1);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setGravity(17);
-            me4.w(textView2, pqb.Ji, kqbVar, 1, 14.0f);
-            linearLayout.addView(textView2, que.m(0.5f, 0, 44, i == 0 ? 0 : 4, i == 0 ? 4 : 0, 0));
-            if (i == 0) {
-                this.c = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: sea
-                    public final /* synthetic */ bu8 b;
+    public bu8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
+    }
 
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b2;
-                        bu8 bu8Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                gl.d3(new vf7(bu8Var, bu8Var.e, (byte) 10));
-                                break;
-                            default:
-                                int i2 = bu8Var.e;
-                                ProfileActivity profileActivity = bu8Var.h.e;
-                                if (i2 != 0) {
-                                    profileActivity.presentFragment(new gac(8, null));
-                                    break;
-                                } else {
-                                    profileActivity.presentFragment(new u8(3));
-                                    break;
-                                }
-                        }
-                    }
-                });
-            } else {
-                this.d = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: sea
-                    public final /* synthetic */ bu8 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        bu8 bu8Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                gl.d3(new vf7(bu8Var, bu8Var.e, (byte) 10));
-                                break;
-                            default:
-                                int i2 = bu8Var.e;
-                                ProfileActivity profileActivity = bu8Var.h.e;
-                                if (i2 != 0) {
-                                    profileActivity.presentFragment(new gac(8, null));
-                                    break;
-                                } else {
-                                    profileActivity.presentFragment(new u8(3));
-                                    break;
-                                }
-                        }
-                    }
-                });
+    @Override // nh8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = hl.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), hl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.Z.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            s59 s59Var = profileActivity.s;
+            if (s59Var != null && s59Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
             }
-            i++;
+            canvas.restore();
         }
+    }
+
+    @Override // nh8
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
+            profileActivity.o0.getChildAt(i).invalidate();
+        }
+        s59 s59Var = profileActivity.s;
+        if (s59Var != null) {
+            s59Var.invalidate();
+        }
+    }
+
+    @Override // nh8
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
     }
 }

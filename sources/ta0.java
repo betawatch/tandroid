@@ -3,35 +3,35 @@
 import android.util.Base64;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ta0 {
     public final String a;
     public final byte[] b;
-    public final uo8 c;
+    public final cq8 c;
 
-    public ta0(String str, byte[] bArr, uo8 uo8Var) {
+    public ta0(String str, byte[] bArr, cq8 cq8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = uo8Var;
+        this.c = cq8Var;
     }
 
-    public static vy6 a() {
-        vy6 vy6Var = new vy6((byte) 8);
-        vy6Var.d = uo8.a;
-        return vy6Var;
+    public static wz6 a() {
+        wz6 wz6Var = new wz6((byte) 8);
+        wz6Var.d = cq8.a;
+        return wz6Var;
     }
 
-    public final ta0 b(uo8 uo8Var) {
-        vy6 a = a();
-        a.o0(this.a);
-        if (uo8Var == null) {
-            m6d.h("Null priority");
+    public final ta0 b(cq8 cq8Var) {
+        wz6 a = a();
+        a.k0(this.a);
+        if (cq8Var == null) {
+            p4d.j("Null priority");
             return null;
         }
-        a.d = uo8Var;
+        a.d = cq8Var;
         a.c = this.b;
-        return a.t();
+        return a.u();
     }
 
     public final boolean equals(Object obj) {

@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class cf0 {
     public int a;
@@ -13,34 +13,34 @@ public final class cf0 {
     public int c;
     public Object d;
 
-    public cf0(el2 el2Var) {
+    public cf0(fl2 fl2Var) {
         this.c = 0;
-        Charset charset = ps5.a;
-        this.d = el2Var;
-        el2Var.b = this;
+        Charset charset = st5.a;
+        this.d = fl2Var;
+        fl2Var.b = this;
     }
 
     public static void F(int i) {
         if ((i & 3) != 0) {
-            throw new bt5("Failed to parse the message.");
+            throw new eu5("Failed to parse the message.");
         }
     }
 
     public static void G(int i) {
         if ((i & 7) != 0) {
-            throw new bt5("Failed to parse the message.");
+            throw new eu5("Failed to parse the message.");
         }
     }
 
     public final void A(int i) {
-        if (((el2) this.d).b() != i) {
-            throw bt5.e();
+        if (((fl2) this.d).b() != i) {
+            throw eu5.e();
         }
     }
 
     public final void B(int i) {
         if ((this.a & 7) != i) {
-            throw bt5.b();
+            throw eu5.b();
         }
     }
 
@@ -54,44 +54,44 @@ public final class cf0 {
 
     public final boolean D() {
         int i;
-        el2 el2Var = (el2) this.d;
-        if (el2Var.c() || (i = this.a) == this.b) {
+        fl2 fl2Var = (fl2) this.d;
+        if (fl2Var.c() || (i = this.a) == this.b) {
             return false;
         }
-        return el2Var.x(i);
+        return fl2Var.x(i);
     }
 
     public final synchronized void E() {
-        int max = Math.max(0, xec.g(this.a, 65536) - this.b);
+        int max = Math.max(0, egc.g(this.a, 65536) - this.b);
         int i = this.c;
         if (max >= i) {
             return;
         }
-        Arrays.fill((mj[]) this.d, max, i, (Object) null);
+        Arrays.fill((nj[]) this.d, max, i, (Object) null);
         this.c = max;
     }
 
-    public final synchronized mj a() {
-        mj mjVar;
+    public final synchronized nj a() {
+        nj njVar;
         int i = this.b + 1;
         this.b = i;
         int i2 = this.c;
         if (i2 > 0) {
-            mj[] mjVarArr = (mj[]) this.d;
+            nj[] njVarArr = (nj[]) this.d;
             int i3 = i2 - 1;
             this.c = i3;
-            mjVar = mjVarArr[i3];
-            mjVar.getClass();
-            ((mj[]) this.d)[this.c] = null;
+            njVar = njVarArr[i3];
+            njVar.getClass();
+            ((nj[]) this.d)[this.c] = null;
         } else {
-            mj mjVar2 = new mj(0, new byte[65536]);
-            mj[] mjVarArr2 = (mj[]) this.d;
-            if (i > mjVarArr2.length) {
-                this.d = (mj[]) Arrays.copyOf(mjVarArr2, mjVarArr2.length << 1);
+            nj njVar2 = new nj(0, new byte[65536]);
+            nj[] njVarArr2 = (nj[]) this.d;
+            if (i > njVarArr2.length) {
+                this.d = (nj[]) Arrays.copyOf(njVarArr2, njVarArr2.length << 1);
             }
-            mjVar = mjVar2;
+            njVar = njVar2;
         }
-        return mjVar;
+        return njVar;
     }
 
     public final df0 b() {
@@ -104,7 +104,7 @@ public final class cf0 {
             this.a = i;
             this.c = 0;
         } else {
-            i = ((el2) this.d).u();
+            i = ((fl2) this.d).u();
             this.a = i;
         }
         return (i == 0 || i == this.b) ? ConnectionsManager.DEFAULT_DATACENTER_ID : i >>> 3;
@@ -126,534 +126,534 @@ public final class cf0 {
         return bArr;
     }
 
-    public final void e(Object obj, ow9 ow9Var, e84 e84Var) {
+    public final void e(Object obj, wx9 wx9Var, g84 g84Var) {
         int i = this.b;
         this.b = ((this.a >>> 3) << 3) | 4;
         try {
-            ow9Var.i(obj, this, e84Var);
+            wx9Var.i(obj, this, g84Var);
             if (this.a == this.b) {
             } else {
-                throw new bt5("Failed to parse the message.");
+                throw new eu5("Failed to parse the message.");
             }
         } finally {
             this.b = i;
         }
     }
 
-    public final void f(Object obj, ow9 ow9Var, e84 e84Var) {
-        el2 el2Var = (el2) this.d;
-        int v = el2Var.v();
-        if (el2Var.a >= 100) {
-            throw new bt5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+    public final void f(Object obj, wx9 wx9Var, g84 g84Var) {
+        fl2 fl2Var = (fl2) this.d;
+        int v = fl2Var.v();
+        if (fl2Var.a >= 100) {
+            throw new eu5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
         }
-        int e = el2Var.e(v);
-        el2Var.a++;
-        ow9Var.i(obj, this, e84Var);
-        el2Var.a(0);
-        el2Var.a--;
-        el2Var.d(e);
+        int e = fl2Var.e(v);
+        fl2Var.a++;
+        wx9Var.i(obj, this, g84Var);
+        fl2Var.a(0);
+        fl2Var.a--;
+        fl2Var.d(e);
     }
 
-    public final void g(os5 os5Var) {
+    public final void g(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Boolean.valueOf(el2Var.f()));
-                if (el2Var.c()) {
+                rt5Var.add(Boolean.valueOf(fl2Var.f()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Boolean.valueOf(el2Var.f()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Boolean.valueOf(fl2Var.f()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
     public final o51 h() {
         B(2);
-        return ((el2) this.d).g();
+        return ((fl2) this.d).g();
     }
 
-    public final void i(os5 os5Var) {
+    public final void i(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         if ((this.a & 7) != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
         do {
-            os5Var.add(h());
-            if (el2Var.c()) {
+            rt5Var.add(h());
+            if (fl2Var.c()) {
                 return;
             } else {
-                u = el2Var.u();
+                u = fl2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void j(os5 os5Var) {
+    public final void j(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 1) {
             do {
-                os5Var.add(Double.valueOf(el2Var.h()));
-                if (el2Var.c()) {
+                rt5Var.add(Double.valueOf(fl2Var.h()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int v = el2Var.v();
+        int v = fl2Var.v();
         G(v);
-        int b = el2Var.b() + v;
+        int b = fl2Var.b() + v;
         do {
-            os5Var.add(Double.valueOf(el2Var.h()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Double.valueOf(fl2Var.h()));
+        } while (fl2Var.b() < b);
     }
 
-    public final void k(os5 os5Var) {
+    public final void k(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Integer.valueOf(el2Var.i()));
-                if (el2Var.c()) {
+                rt5Var.add(Integer.valueOf(fl2Var.i()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Integer.valueOf(el2Var.i()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Integer.valueOf(fl2Var.i()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final Object l(x5d x5dVar, Class cls, e84 e84Var) {
-        el2 el2Var = (el2) this.d;
-        switch (x5dVar.ordinal()) {
+    public final Object l(p7d p7dVar, Class cls, g84 g84Var) {
+        fl2 fl2Var = (fl2) this.d;
+        switch (p7dVar.ordinal()) {
             case 0:
                 B(1);
-                return Double.valueOf(el2Var.h());
+                return Double.valueOf(fl2Var.h());
             case 1:
                 B(5);
-                return Float.valueOf(el2Var.l());
+                return Float.valueOf(fl2Var.l());
             case 2:
                 B(0);
-                return Long.valueOf(el2Var.n());
+                return Long.valueOf(fl2Var.n());
             case 3:
                 B(0);
-                return Long.valueOf(el2Var.w());
+                return Long.valueOf(fl2Var.w());
             case 4:
                 B(0);
-                return Integer.valueOf(el2Var.m());
+                return Integer.valueOf(fl2Var.m());
             case 5:
                 B(1);
-                return Long.valueOf(el2Var.k());
+                return Long.valueOf(fl2Var.k());
             case 6:
                 B(5);
-                return Integer.valueOf(el2Var.j());
+                return Integer.valueOf(fl2Var.j());
             case 7:
                 B(0);
-                return Boolean.valueOf(el2Var.f());
+                return Boolean.valueOf(fl2Var.f());
             case 8:
                 B(2);
-                return el2Var.t();
+                return fl2Var.t();
             case 9:
             default:
-                kr5.i("unsupported field type.");
+                wd6.i("unsupported field type.");
                 return null;
             case 10:
                 B(2);
-                ow9 a = uy8.c.a(cls);
-                gv4 a2 = a.a();
-                f(a2, a, e84Var);
+                wx9 a = d09.c.a(cls);
+                bw4 a2 = a.a();
+                f(a2, a, g84Var);
                 a.c(a2);
                 return a2;
             case 11:
                 return h();
             case 12:
                 B(0);
-                return Integer.valueOf(el2Var.v());
+                return Integer.valueOf(fl2Var.v());
             case 13:
                 B(0);
-                return Integer.valueOf(el2Var.i());
+                return Integer.valueOf(fl2Var.i());
             case 14:
                 B(5);
-                return Integer.valueOf(el2Var.o());
+                return Integer.valueOf(fl2Var.o());
             case 15:
                 B(1);
-                return Long.valueOf(el2Var.p());
+                return Long.valueOf(fl2Var.p());
             case 16:
                 B(0);
-                return Integer.valueOf(el2Var.q());
+                return Integer.valueOf(fl2Var.q());
             case 17:
                 B(0);
-                return Long.valueOf(el2Var.r());
+                return Long.valueOf(fl2Var.r());
         }
     }
 
-    public final void m(os5 os5Var) {
+    public final void m(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 2) {
-            int v = el2Var.v();
+            int v = fl2Var.v();
             F(v);
-            int b = el2Var.b() + v;
+            int b = fl2Var.b() + v;
             do {
-                os5Var.add(Integer.valueOf(el2Var.j()));
-            } while (el2Var.b() < b);
+                rt5Var.add(Integer.valueOf(fl2Var.j()));
+            } while (fl2Var.b() < b);
             return;
         }
         if (i != 5) {
-            throw bt5.b();
+            throw eu5.b();
         }
         do {
-            os5Var.add(Integer.valueOf(el2Var.j()));
-            if (el2Var.c()) {
+            rt5Var.add(Integer.valueOf(fl2Var.j()));
+            if (fl2Var.c()) {
                 return;
             } else {
-                u = el2Var.u();
+                u = fl2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void n(os5 os5Var) {
+    public final void n(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 1) {
             do {
-                os5Var.add(Long.valueOf(el2Var.k()));
-                if (el2Var.c()) {
+                rt5Var.add(Long.valueOf(fl2Var.k()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int v = el2Var.v();
+        int v = fl2Var.v();
         G(v);
-        int b = el2Var.b() + v;
+        int b = fl2Var.b() + v;
         do {
-            os5Var.add(Long.valueOf(el2Var.k()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Long.valueOf(fl2Var.k()));
+        } while (fl2Var.b() < b);
     }
 
-    public final void o(os5 os5Var) {
+    public final void o(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 2) {
-            int v = el2Var.v();
+            int v = fl2Var.v();
             F(v);
-            int b = el2Var.b() + v;
+            int b = fl2Var.b() + v;
             do {
-                os5Var.add(Float.valueOf(el2Var.l()));
-            } while (el2Var.b() < b);
+                rt5Var.add(Float.valueOf(fl2Var.l()));
+            } while (fl2Var.b() < b);
             return;
         }
         if (i != 5) {
-            throw bt5.b();
+            throw eu5.b();
         }
         do {
-            os5Var.add(Float.valueOf(el2Var.l()));
-            if (el2Var.c()) {
+            rt5Var.add(Float.valueOf(fl2Var.l()));
+            if (fl2Var.c()) {
                 return;
             } else {
-                u = el2Var.u();
+                u = fl2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void p(os5 os5Var) {
+    public final void p(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Integer.valueOf(el2Var.m()));
-                if (el2Var.c()) {
+                rt5Var.add(Integer.valueOf(fl2Var.m()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Integer.valueOf(el2Var.m()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Integer.valueOf(fl2Var.m()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final void q(os5 os5Var) {
+    public final void q(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Long.valueOf(el2Var.n()));
-                if (el2Var.c()) {
+                rt5Var.add(Long.valueOf(fl2Var.n()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Long.valueOf(el2Var.n()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Long.valueOf(fl2Var.n()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final void r(os5 os5Var) {
+    public final void r(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 2) {
-            int v = el2Var.v();
+            int v = fl2Var.v();
             F(v);
-            int b = el2Var.b() + v;
+            int b = fl2Var.b() + v;
             do {
-                os5Var.add(Integer.valueOf(el2Var.o()));
-            } while (el2Var.b() < b);
+                rt5Var.add(Integer.valueOf(fl2Var.o()));
+            } while (fl2Var.b() < b);
             return;
         }
         if (i != 5) {
-            throw bt5.b();
+            throw eu5.b();
         }
         do {
-            os5Var.add(Integer.valueOf(el2Var.o()));
-            if (el2Var.c()) {
+            rt5Var.add(Integer.valueOf(fl2Var.o()));
+            if (fl2Var.c()) {
                 return;
             } else {
-                u = el2Var.u();
+                u = fl2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void s(os5 os5Var) {
+    public final void s(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 1) {
             do {
-                os5Var.add(Long.valueOf(el2Var.p()));
-                if (el2Var.c()) {
+                rt5Var.add(Long.valueOf(fl2Var.p()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int v = el2Var.v();
+        int v = fl2Var.v();
         G(v);
-        int b = el2Var.b() + v;
+        int b = fl2Var.b() + v;
         do {
-            os5Var.add(Long.valueOf(el2Var.p()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Long.valueOf(fl2Var.p()));
+        } while (fl2Var.b() < b);
     }
 
-    public final void t(os5 os5Var) {
+    public final void t(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Integer.valueOf(el2Var.q()));
-                if (el2Var.c()) {
+                rt5Var.add(Integer.valueOf(fl2Var.q()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Integer.valueOf(el2Var.q()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Integer.valueOf(fl2Var.q()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final void u(os5 os5Var) {
+    public final void u(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Long.valueOf(el2Var.r()));
-                if (el2Var.c()) {
+                rt5Var.add(Long.valueOf(fl2Var.r()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Long.valueOf(el2Var.r()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Long.valueOf(fl2Var.r()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final void v(os5 os5Var, boolean z) {
+    public final void v(rt5 rt5Var, boolean z) {
         String s;
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         if ((this.a & 7) != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
         do {
             if (z) {
                 B(2);
-                s = el2Var.t();
+                s = fl2Var.t();
             } else {
                 B(2);
-                s = el2Var.s();
+                s = fl2Var.s();
             }
-            os5Var.add(s);
-            if (el2Var.c()) {
+            rt5Var.add(s);
+            if (fl2Var.c()) {
                 return;
             } else {
-                u = el2Var.u();
+                u = fl2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void w(os5 os5Var) {
+    public final void w(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Integer.valueOf(el2Var.v()));
-                if (el2Var.c()) {
+                rt5Var.add(Integer.valueOf(fl2Var.v()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Integer.valueOf(el2Var.v()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Integer.valueOf(fl2Var.v()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final void x(os5 os5Var) {
+    public final void x(rt5 rt5Var) {
         int u;
-        el2 el2Var = (el2) this.d;
+        fl2 fl2Var = (fl2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                os5Var.add(Long.valueOf(el2Var.w()));
-                if (el2Var.c()) {
+                rt5Var.add(Long.valueOf(fl2Var.w()));
+                if (fl2Var.c()) {
                     return;
                 } else {
-                    u = el2Var.u();
+                    u = fl2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw bt5.b();
+            throw eu5.b();
         }
-        int b = el2Var.b() + el2Var.v();
+        int b = fl2Var.b() + fl2Var.v();
         do {
-            os5Var.add(Long.valueOf(el2Var.w()));
-        } while (el2Var.b() < b);
+            rt5Var.add(Long.valueOf(fl2Var.w()));
+        } while (fl2Var.b() < b);
         A(b);
     }
 
-    public final synchronized void y(mj mjVar) {
-        mj[] mjVarArr = (mj[]) this.d;
+    public final synchronized void y(nj njVar) {
+        nj[] njVarArr = (nj[]) this.d;
         int i = this.c;
         this.c = i + 1;
-        mjVarArr[i] = mjVar;
+        njVarArr[i] = njVar;
         this.b--;
     }
 
     public final synchronized void z(uy0 uy0Var) {
         while (uy0Var != null) {
-            mj[] mjVarArr = (mj[]) this.d;
+            nj[] njVarArr = (nj[]) this.d;
             int i = this.c;
             this.c = i + 1;
-            mj mjVar = (mj) uy0Var.c;
-            mjVar.getClass();
-            mjVarArr[i] = mjVar;
+            nj njVar = (nj) uy0Var.c;
+            njVar.getClass();
+            njVarArr[i] = njVar;
             this.b--;
             uy0Var = (uy0) uy0Var.d;
-            if (uy0Var == null || ((mj) uy0Var.c) == null) {
+            if (uy0Var == null || ((nj) uy0Var.c) == null) {
                 uy0Var = null;
             }
         }
@@ -661,6 +661,6 @@ public final class cf0 {
 
     public cf0() {
         this.c = 0;
-        this.d = new mj[100];
+        this.d = new nj[100];
     }
 }

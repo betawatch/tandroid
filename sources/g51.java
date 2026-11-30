@@ -2,7 +2,7 @@
 
 import android.net.Uri;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class g51 extends sf0 {
     public final f51 a;
@@ -17,10 +17,10 @@ public final class g51 extends sf0 {
         super(false);
         f51 f51Var = new f51(bArr);
         this.a = f51Var;
-        yye.f(bArr.length > 0);
+        u0f.f(bArr.length > 0);
     }
 
-    @Override // q73
+    @Override // t73
     public final void close() {
         if (this.f) {
             this.f = false;
@@ -30,22 +30,22 @@ public final class g51 extends sf0 {
         this.c = null;
     }
 
-    @Override // q73
+    @Override // t73
     public final Uri getUri() {
         return this.b;
     }
 
-    @Override // q73
-    public final long open(w73 w73Var) {
-        transferInitializing(w73Var);
-        Uri uri = w73Var.a;
-        long j = w73Var.f;
+    @Override // t73
+    public final long open(z73 z73Var) {
+        transferInitializing(z73Var);
+        Uri uri = z73Var.a;
+        long j = z73Var.f;
         this.b = uri;
         byte[] bArr = this.a.a;
         this.c = bArr;
-        long j2 = w73Var.e;
+        long j2 = z73Var.e;
         if (j2 > bArr.length) {
-            throw new t73(2008);
+            throw new w73(2008);
         }
         int i = (int) j2;
         this.d = i;
@@ -55,11 +55,11 @@ public final class g51 extends sf0 {
             this.e = (int) Math.min(length, j);
         }
         this.f = true;
-        transferStarted(w73Var);
+        transferStarted(z73Var);
         return j != -1 ? j : this.e;
     }
 
-    @Override // i73
+    @Override // l73
     public final int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;

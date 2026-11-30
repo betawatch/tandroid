@@ -1,434 +1,163 @@
 // default package
 
-import android.content.ContentValues;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class l98 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ p98 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class l98 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o98 b;
+    public final /* synthetic */ j63 c;
+    public final /* synthetic */ jgb d;
 
-    public l98(p98 p98Var) {
-        this.a = p98Var;
+    public /* synthetic */ l98(o98 o98Var, jgb jgbVar, j63 j63Var) {
+        this.a = (byte) 2;
+        this.b = o98Var;
+        this.d = jgbVar;
+        this.c = j63Var;
     }
 
-    public static void a(String str, ContentValues contentValues) {
-        if (str.startsWith("X-")) {
-            contentValues.put("data2", (Integer) 0);
-            contentValues.put("data3", str.substring(2));
-            return;
-        }
-        if ("PREF".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 12);
-            return;
-        }
-        if ("HOME".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 1);
-            return;
-        }
-        if ("MOBILE".equalsIgnoreCase(str) || "CELL".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 2);
-            return;
-        }
-        if ("OTHER".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 7);
-            return;
-        }
-        if ("WORK".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 3);
-            return;
-        }
-        if ("RADIO".equalsIgnoreCase(str) || "VOICE".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 14);
-            return;
-        }
-        if ("PAGER".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 6);
-            return;
-        }
-        if ("CALLBACK".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 8);
-            return;
-        }
-        if ("CAR".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 9);
-            return;
-        }
-        if ("ASSISTANT".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 19);
-            return;
-        }
-        if ("MMS".equalsIgnoreCase(str)) {
-            contentValues.put("data2", (Integer) 20);
-        } else if (str.startsWith("FAX")) {
-            contentValues.put("data2", (Integer) 4);
-        } else {
-            contentValues.put("data2", (Integer) 0);
-            contentValues.put("data3", str);
-        }
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        Intent intent;
-        String str;
-        p98 p98Var;
-        String str2;
-        Intent intent2;
-        Integer num;
-        ArrayList<? extends Parcelable> arrayList;
-        Integer num2;
-        Integer num3;
-        Integer num4;
-        Integer num5;
-        String str3;
-        String str4;
-        ArrayList arrayList2;
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0133  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0140  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x011a  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
         boolean z;
-        Integer num6;
-        String str5;
-        Integer num7;
-        Integer num8;
-        Integer num9 = 7;
-        Integer num10 = 5;
-        Integer num11 = 4;
-        Integer num12 = 6;
-        p98 p98Var2 = this.a;
-        ArrayList arrayList3 = p98Var2.G1;
-        ArrayList arrayList4 = p98Var2.F1;
-        Integer num13 = 0;
-        if (i == 0) {
-            intent = new Intent("android.intent.action.INSERT");
-            intent.setType("vnd.android.cursor.dir/raw_contact");
-        } else if (i == 1) {
-            intent = new Intent("android.intent.action.INSERT_OR_EDIT");
-            intent.setType("vnd.android.cursor.item/contact");
-        } else {
-            intent = null;
-        }
-        TLRPC.TL_userContact_old2 tL_userContact_old2 = p98Var2.H1;
-        intent.putExtra("name", uv2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
-        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        int i2 = 0;
-        while (true) {
-            str = "data1";
-            p98Var = p98Var2;
-            str2 = "mimetype";
-            if (i2 >= arrayList3.size()) {
-                break;
-            }
-            fl flVar = (fl) arrayList3.get(i2);
-            int i3 = i2;
-            ContentValues contentValues = new ContentValues();
-            contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
-            contentValues.put("data1", flVar.c(false));
-            a(flVar.a(false), contentValues);
-            arrayList5.add(contentValues);
-            i2 = i3 + 1;
-            p98Var2 = p98Var;
-            arrayList3 = arrayList3;
-        }
-        boolean z2 = false;
-        int i4 = 0;
-        while (i4 < arrayList4.size()) {
-            fl flVar2 = (fl) arrayList4.get(i4);
-            boolean z3 = z2;
-            int i5 = flVar2.c;
-            int i6 = i4;
-            if (i5 == 1) {
-                ContentValues contentValues2 = new ContentValues();
-                contentValues2.put(str2, "vnd.android.cursor.item/email_v2");
-                intent2 = intent;
-                contentValues2.put(str, flVar2.c(false));
-                a(flVar2.a(false), contentValues2);
-                arrayList5.add(contentValues2);
-                num = num9;
-                num3 = num10;
-                num4 = num11;
-                num5 = num13;
-                num2 = num12;
-                str3 = str2;
-                arrayList2 = arrayList4;
-                str4 = str;
-                arrayList = arrayList5;
-            } else {
-                intent2 = intent;
-                ArrayList arrayList6 = arrayList4;
-                ArrayList<? extends Parcelable> arrayList7 = arrayList5;
-                num = num9;
-                if (i5 == 3) {
-                    ContentValues contentValues3 = new ContentValues();
-                    contentValues3.put(str2, "vnd.android.cursor.item/website");
-                    String str6 = str2;
-                    contentValues3.put(str, flVar2.c(false));
-                    String a = flVar2.a(false);
-                    if (a.startsWith("X-")) {
-                        contentValues3.put("data2", num13);
-                        contentValues3.put("data3", a.substring(2));
-                    } else if ("HOMEPAGE".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", (Integer) 1);
-                    } else if ("BLOG".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", (Integer) 2);
-                    } else if ("PROFILE".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", (Integer) 3);
-                    } else if ("HOME".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", num11);
-                    } else if ("WORK".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", num10);
-                    } else if ("FTP".equalsIgnoreCase(a)) {
-                        contentValues3.put("data2", num12);
-                    } else {
-                        if ("OTHER".equalsIgnoreCase(a)) {
-                            num8 = num;
-                            contentValues3.put("data2", num8);
-                        } else {
-                            num8 = num;
-                            contentValues3.put("data2", num13);
-                            contentValues3.put("data3", a);
+        View view2;
+        View view3;
+        byte b = this.a;
+        j63 j63Var = this.c;
+        jgb jgbVar = this.d;
+        o98 o98Var = this.b;
+        switch (b) {
+            case 0:
+                t98 t98Var = o98Var.x;
+                o98 o98Var2 = t98Var.j1;
+                s98 s98Var = t98Var.E1;
+                if (o98Var2 != null) {
+                    o98Var2.a();
+                }
+                udb udbVar = new udb(t98Var.getContext(), 86400, j63Var);
+                udbVar.Q0();
+                udbVar.R0(ef7.s1(t98Var.s2).j1(t98Var.r1));
+                udbVar.F1 = true;
+                View[] viewPages = udbVar.l1.getViewPages();
+                View view4 = viewPages[0];
+                if (view4 instanceof pdb) {
+                    pdb pdbVar = (pdb) view4;
+                    pdbVar.b(pdbVar.a);
+                }
+                View view5 = viewPages[1];
+                if (view5 instanceof pdb) {
+                    pdb pdbVar2 = (pdb) view5;
+                    pdbVar2.b(pdbVar2.a);
+                }
+                udbVar.F0(false);
+                udbVar.O0(1);
+                udbVar.M0(false);
+                fc6 fc6Var = jgbVar.B0;
+                if (fc6Var != null) {
+                    TLRPC.GroupCall groupCall = fc6Var.s;
+                    if (groupCall == null ? true : groupCall.messages_enabled) {
+                        z = true;
+                        boolean a = s98Var.a();
+                        TL_stories.StoryItem storyItem = s98Var.a;
+                        boolean z2 = storyItem == null && storyItem.pinned;
+                        fc6 fc6Var2 = jgbVar.B0;
+                        int m = fc6Var2 != null ? 0 : (int) fc6Var2.m();
+                        udbVar.v1 = z;
+                        udbVar.w1 = a;
+                        udbVar.x1 = z2;
+                        udbVar.B1 = m;
+                        View[] viewPages2 = udbVar.l1.getViewPages();
+                        view2 = viewPages2[0];
+                        if (view2 instanceof pdb) {
+                            pdb pdbVar3 = (pdb) view2;
+                            pdbVar3.b(pdbVar3.a);
                         }
-                        arrayList = arrayList7;
-                        arrayList.add(contentValues3);
-                        num = num8;
-                        num4 = num11;
-                        num5 = num13;
-                        num2 = num12;
-                        str4 = str;
-                        arrayList2 = arrayList6;
-                        str3 = str6;
-                        num3 = num10;
-                    }
-                    arrayList = arrayList7;
-                    num8 = num;
-                    arrayList.add(contentValues3);
-                    num = num8;
-                    num4 = num11;
-                    num5 = num13;
-                    num2 = num12;
-                    str4 = str;
-                    arrayList2 = arrayList6;
-                    str3 = str6;
-                    num3 = num10;
-                } else {
-                    String str7 = str2;
-                    arrayList = arrayList7;
-                    if (i5 == 4) {
-                        ContentValues contentValues4 = new ContentValues();
-                        contentValues4.put(str7, "vnd.android.cursor.item/note");
-                        contentValues4.put(str, flVar2.c(false));
-                        arrayList.add(contentValues4);
-                        str3 = str7;
-                        num3 = num10;
-                        num4 = num11;
-                        num5 = num13;
-                        num2 = num12;
-                        arrayList2 = arrayList6;
-                        str4 = str;
-                    } else {
-                        num2 = num12;
-                        if (i5 == 5) {
-                            ContentValues contentValues5 = new ContentValues();
-                            contentValues5.put(str7, "vnd.android.cursor.item/contact_event");
-                            contentValues5.put(str, flVar2.c(false));
-                            contentValues5.put("data2", (Integer) 3);
-                            arrayList.add(contentValues5);
-                            num3 = num10;
-                            num4 = num11;
-                            num5 = num13;
-                            str3 = str7;
-                            str4 = str;
-                        } else {
-                            num3 = num10;
-                            num4 = num11;
-                            num5 = num13;
-                            if (i5 == 2) {
-                                ContentValues contentValues6 = new ContentValues();
-                                contentValues6.put(str7, "vnd.android.cursor.item/postal-address_v2");
-                                String[] b = flVar2.b();
-                                str5 = str;
-                                if (b.length > 0) {
-                                    contentValues6.put("data5", b[0]);
-                                }
-                                if (b.length > 1) {
-                                    contentValues6.put("data6", b[1]);
-                                }
-                                if (b.length > 2) {
-                                    contentValues6.put("data4", b[2]);
-                                }
-                                if (b.length > 3) {
-                                    contentValues6.put("data7", b[3]);
-                                }
-                                if (b.length > 4) {
-                                    contentValues6.put("data8", b[4]);
-                                }
-                                if (b.length > 5) {
-                                    contentValues6.put("data9", b[5]);
-                                }
-                                if (b.length > 6) {
-                                    contentValues6.put("data10", b[6]);
-                                }
-                                String a2 = flVar2.a(false);
-                                if ("HOME".equalsIgnoreCase(a2)) {
-                                    contentValues6.put("data2", (Integer) 1);
-                                } else if ("WORK".equalsIgnoreCase(a2)) {
-                                    contentValues6.put("data2", (Integer) 2);
-                                } else if ("OTHER".equalsIgnoreCase(a2)) {
-                                    contentValues6.put("data2", (Integer) 3);
-                                }
-                                arrayList.add(contentValues6);
-                                str3 = str7;
-                            } else {
-                                String str8 = str;
-                                if (i5 == 20) {
-                                    ContentValues contentValues7 = new ContentValues();
-                                    contentValues7.put(str7, "vnd.android.cursor.item/im");
-                                    String a3 = flVar2.a(true);
-                                    String a4 = flVar2.a(false);
-                                    str3 = str7;
-                                    contentValues7.put(str8, flVar2.c(false));
-                                    if ("AIM".equalsIgnoreCase(a3)) {
-                                        num7 = num5;
-                                        contentValues7.put("data5", num7);
-                                        str5 = str8;
-                                    } else {
-                                        str5 = str8;
-                                        num7 = num5;
-                                        if ("MSN".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 1);
-                                        } else if ("YAHOO".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 2);
-                                        } else if ("SKYPE".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 3);
-                                        } else if ("QQ".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num4);
-                                        } else if ("GOOGLE-TALK".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num3);
-                                        } else if ("ICQ".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num2);
-                                        } else if ("JABBER".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", num);
-                                        } else if ("NETMEETING".equalsIgnoreCase(a3)) {
-                                            contentValues7.put("data5", (Integer) 8);
-                                        } else {
-                                            contentValues7.put("data5", (Integer) (-1));
-                                            contentValues7.put("data6", flVar2.a(true));
-                                        }
-                                    }
-                                    if ("HOME".equalsIgnoreCase(a4)) {
-                                        contentValues7.put("data2", (Integer) 1);
-                                    } else if ("WORK".equalsIgnoreCase(a4)) {
-                                        contentValues7.put("data2", (Integer) 2);
-                                    } else if ("OTHER".equalsIgnoreCase(a4)) {
-                                        contentValues7.put("data2", (Integer) 3);
-                                    }
-                                    arrayList.add(contentValues7);
-                                    num5 = num7;
-                                } else {
-                                    str3 = str7;
-                                    Integer num14 = num5;
-                                    str4 = str8;
-                                    if (i5 != 6 || z3) {
-                                        num5 = num14;
-                                    } else {
-                                        ContentValues contentValues8 = new ContentValues();
-                                        String str9 = str3;
-                                        contentValues8.put(str9, "vnd.android.cursor.item/organization");
-                                        int i7 = i6;
-                                        while (i7 < arrayList6.size()) {
-                                            ArrayList arrayList8 = arrayList6;
-                                            fl flVar3 = (fl) arrayList8.get(i7);
-                                            int i8 = i7;
-                                            String str10 = str9;
-                                            if (flVar3.c == 6) {
-                                                String a5 = flVar3.a(true);
-                                                if ("ORG".equalsIgnoreCase(a5)) {
-                                                    String[] b2 = flVar3.b();
-                                                    if (b2.length != 0) {
-                                                        num6 = num14;
-                                                        if (b2.length >= 1) {
-                                                            contentValues8.put(str4, b2[0]);
-                                                        }
-                                                        if (b2.length >= 2) {
-                                                            contentValues8.put("data5", b2[1]);
-                                                        }
-                                                    }
-                                                } else {
-                                                    num6 = num14;
-                                                    if ("TITLE".equalsIgnoreCase(a5)) {
-                                                        contentValues8.put("data4", flVar3.c(false));
-                                                    } else if ("ROLE".equalsIgnoreCase(a5)) {
-                                                        contentValues8.put("data4", flVar3.c(false));
-                                                    }
-                                                }
-                                                String a6 = flVar3.a(true);
-                                                if ("WORK".equalsIgnoreCase(a6)) {
-                                                    contentValues8.put("data2", (Integer) 1);
-                                                } else if ("OTHER".equalsIgnoreCase(a6)) {
-                                                    contentValues8.put("data2", (Integer) 2);
-                                                }
-                                                i7 = i8 + 1;
-                                                arrayList6 = arrayList8;
-                                                num14 = num6;
-                                                str9 = str10;
-                                            }
-                                            num6 = num14;
-                                            i7 = i8 + 1;
-                                            arrayList6 = arrayList8;
-                                            num14 = num6;
-                                            str9 = str10;
-                                        }
-                                        str3 = str9;
-                                        num5 = num14;
-                                        arrayList2 = arrayList6;
-                                        arrayList.add(contentValues8);
-                                        z = true;
-                                        i4 = i6 + 1;
-                                        z2 = z;
-                                        str = str4;
-                                        arrayList5 = arrayList;
-                                        arrayList4 = arrayList2;
-                                        intent = intent2;
-                                        num12 = num2;
-                                        num9 = num;
-                                        num10 = num3;
-                                        num11 = num4;
-                                        num13 = num5;
-                                        str2 = str3;
-                                    }
-                                }
-                            }
-                            arrayList2 = arrayList6;
-                            str4 = str5;
+                        view3 = viewPages2[1];
+                        if (view3 instanceof pdb) {
+                            pdb pdbVar4 = (pdb) view3;
+                            pdbVar4.b(pdbVar4.a);
                         }
-                        arrayList2 = arrayList6;
+                        udbVar.N1 = new yo6(o98Var, udbVar, (byte) 28);
+                        udbVar.show();
+                        break;
                     }
                 }
-            }
-            z = z3;
-            i4 = i6 + 1;
-            z2 = z;
-            str = str4;
-            arrayList5 = arrayList;
-            arrayList4 = arrayList2;
-            intent = intent2;
-            num12 = num2;
-            num9 = num;
-            num10 = num3;
-            num11 = num4;
-            num13 = num5;
-            str2 = str3;
+                z = false;
+                boolean a2 = s98Var.a();
+                TL_stories.StoryItem storyItem2 = s98Var.a;
+                if (storyItem2 == null) {
+                }
+                fc6 fc6Var22 = jgbVar.B0;
+                if (fc6Var22 != null) {
+                }
+                udbVar.v1 = z;
+                udbVar.w1 = a2;
+                udbVar.x1 = z2;
+                udbVar.B1 = m;
+                View[] viewPages22 = udbVar.l1.getViewPages();
+                view2 = viewPages22[0];
+                if (view2 instanceof pdb) {
+                }
+                view3 = viewPages22[1];
+                if (view3 instanceof pdb) {
+                }
+                udbVar.N1 = new yo6(o98Var, udbVar, (byte) 28);
+                udbVar.show();
+            case 1:
+                t98 t98Var2 = o98Var.x;
+                o98 o98Var3 = t98Var2.j1;
+                if (o98Var3 != null) {
+                    o98Var3.a();
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, j63Var, t98Var2.getContext());
+                String M0 = xd6.M0(2131748563, null);
+                id idVar = alertDialog$Builder.a;
+                idVar.S = M0;
+                idVar.U = xd6.M0(2131748564, null);
+                alertDialog$Builder.j(xd6.M0(2131748565, null), new yo6(o98Var, jgbVar, (byte) 29));
+                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                alertDialog$Builder.c(-1);
+                alertDialog$Builder.o();
+                break;
+            default:
+                t98 t98Var3 = o98Var.x;
+                jgbVar.k1 = true;
+                jgbVar.U();
+                int i = t98Var3.s2;
+                Context context = t98Var3.getContext();
+                TL_stories.StoryItem storyItem3 = t98Var3.E1.a;
+                z88 z88Var = t98Var3.S0;
+                j63 j63Var2 = this.c;
+                e31 e31Var = new e31(z88Var, j63Var2);
+                uk7 uk7Var = new uk7(jgbVar, (byte) 13);
+                int i2 = ef9.v1;
+                ef9.E0(i, context, storyItem3.dialogId, true, false, new ArrayList(Collections.singleton(Integer.valueOf(storyItem3.id))), e31Var, j63Var2, new byte[0], null, uk7Var);
+                o98 o98Var4 = t98Var3.j1;
+                if (o98Var4 != null) {
+                    o98Var4.a();
+                    break;
+                }
+                break;
         }
-        Intent intent3 = intent;
-        intent3.putExtra("finishActivityOnSaveCompleted", true);
-        intent3.putParcelableArrayListExtra("data", arrayList5);
-        try {
-            p98Var.s1.getParentActivity().startActivity(intent3);
-            p98Var.dismiss();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    }
+
+    public /* synthetic */ l98(o98 o98Var, j63 j63Var, jgb jgbVar, byte b) {
+        this.a = b;
+        this.b = o98Var;
+        this.c = j63Var;
+        this.d = jgbVar;
     }
 }

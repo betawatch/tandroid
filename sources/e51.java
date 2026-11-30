@@ -3,21 +3,21 @@
 import java.io.Serializable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class e51 extends aw7 implements Serializable {
-    public final bt4 a;
-    public final aw7 b;
+public final class e51 extends hx7 implements Serializable {
+    public final gt4 a;
+    public final hx7 b;
 
-    public e51(bt4 bt4Var, aw7 aw7Var) {
-        this.a = bt4Var;
-        this.b = aw7Var;
+    public e51(gt4 gt4Var, hx7 hx7Var) {
+        this.a = gt4Var;
+        this.b = hx7Var;
     }
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        bt4 bt4Var = this.a;
-        return this.b.compare(bt4Var.apply(obj), bt4Var.apply(obj2));
+        gt4 gt4Var = this.a;
+        return this.b.compare(gt4Var.apply(obj), gt4Var.apply(obj2));
     }
 
     @Override // java.util.Comparator

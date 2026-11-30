@@ -3,7 +3,7 @@
 import android.text.style.CharacterStyle;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class dt1 extends m01 {
     public final /* synthetic */ byte d = 0;
@@ -22,13 +22,13 @@ public final class dt1 extends m01 {
         switch (b) {
             case 0:
                 if (!z) {
-                    gl.e3(new lj1(this, (fl1) view, (byte) 21), 250L);
+                    hl.e3(new lj1(this, (fl1) view, (byte) 21), 250L);
                     break;
                 }
                 break;
             default:
                 if (!z) {
-                    gl.e3(new vi7((s76) view, (byte) 9), 240L);
+                    hl.e3(new qg7((v86) view, (byte) 10), 240L);
                     break;
                 }
                 break;
@@ -44,21 +44,21 @@ public final class dt1 extends m01 {
             case 0:
                 lt1 lt1Var = ((gt1) obj).a;
                 fl1 fl1Var = (fl1) view;
-                lt1Var.R.mc = fl1Var.getMessageObject().e1();
+                lt1Var.R.pc = fl1Var.getMessageObject().e1();
                 cv1 cv1Var = lt1Var.R;
-                cv1Var.nc = 4;
-                cv1Var.oc = null;
+                cv1Var.qc = 4;
+                cv1Var.rc = null;
                 fl1Var.getMessageObject().r = true;
                 fl1Var.invalidate();
                 break;
             default:
-                ((s76) view).setLoading((CharacterStyle) obj);
+                ((v86) view).setLoading((CharacterStyle) obj);
                 break;
         }
     }
 
-    public dt1(s76 s76Var, CharacterStyle characterStyle) {
-        this.e = s76Var;
+    public dt1(v86 v86Var, CharacterStyle characterStyle) {
+        this.e = v86Var;
         this.f = characterStyle;
     }
 }

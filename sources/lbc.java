@@ -1,85 +1,56 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class lbc extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final /* synthetic */ mbc i;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class lbc extends ViewGroup {
+    public final /* synthetic */ t18 a;
+    public final /* synthetic */ nbc b;
 
-    public lbc(mbc mbcVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = mbcVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-            return;
-        }
-        if (readInt32 != 2058772877) {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
-            return;
-        }
-        this.c = nativeByteBuffer.readInt64(true);
-        this.d = nativeByteBuffer.readInt32(true);
-        this.e = nativeByteBuffer.readString(true);
-        this.f = nativeByteBuffer.readString(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lbc(nbc nbcVar, Context context, t18 t18Var) {
+        super(context);
+        this.b = nbcVar;
+        this.a = t18Var;
     }
 
-    public final long a() {
-        return (ce7.s1(this.i.a).l4.q3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        nbc nbcVar = this.b;
+        aVar = ((e) nbcVar).actionBar;
+        aVar2 = ((e) nbcVar).actionBar;
+        int measuredWidth = aVar2.getMeasuredWidth();
+        aVar3 = ((e) nbcVar).actionBar;
+        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+        b81 b81Var = nbcVar.E;
+        b81Var.layout(0, 0, b81Var.getMeasuredWidth(), nbcVar.E.getMeasuredHeight());
+        t18 t18Var = this.a;
+        t18Var.layout(0, 0, t18Var.getMeasuredWidth(), t18Var.getMeasuredHeight());
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
-        }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public lbc(mbc mbcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = mbcVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public lbc(mbc mbcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = mbcVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        nbc nbcVar = this.b;
+        aVar = ((e) nbcVar).actionBar;
+        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        b81 b81Var = nbcVar.E;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        aVar2 = ((e) nbcVar).actionBar;
+        b81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(hl.M(3.0f) + aVar2.getMeasuredHeight(), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        setMeasuredDimension(size, size2);
     }
 }

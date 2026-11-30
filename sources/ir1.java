@@ -3,46 +3,46 @@
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ir1 implements yw2 {
+public final class ir1 implements ax2 {
     public final /* synthetic */ cv1 a;
 
     public ir1(cv1 cv1Var) {
         this.a = cv1Var;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean A() {
         return false;
     }
 
-    @Override // yw2
-    public final boolean C(TLRPC.Document document) {
+    @Override // ax2
+    public final boolean B(TLRPC.Document document) {
         return false;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final String E(boolean z) {
         return null;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean H() {
         return false;
     }
 
-    @Override // yw2
-    public final gv5 J(ViewGroup viewGroup) {
+    @Override // ax2
+    public final jw5 J(ViewGroup viewGroup) {
         return null;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean M() {
         return false;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
         if (inputStickerSet != null) {
             cv1 cv1Var = this.a;
@@ -50,175 +50,175 @@ public final class ir1 implements yw2 {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                i7b i7bVar = new i7b(cv1Var.getParentActivity(), cv1Var, tL_inputStickerSetID, null, cv1Var.a0, cv1Var.Ca);
-                boolean X7 = cv1Var.X7();
-                i7bVar.i0 = X7;
-                i7bVar.n = X7;
-                i7bVar.c2 = z;
-                cv1Var.showDialog(i7bVar);
+                p8b p8bVar = new p8b(cv1Var.getParentActivity(), cv1Var, tL_inputStickerSetID, null, cv1Var.a0, cv1Var.Da);
+                boolean W7 = cv1Var.W7();
+                p8bVar.i0 = W7;
+                p8bVar.n = W7;
+                p8bVar.c2 = z;
+                cv1Var.showDialog(p8bVar);
             }
         }
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean Q(TLRPC.Document document) {
         return false;
     }
 
-    @Override // yw2
-    public final Boolean S(TLRPC.Document document) {
+    @Override // ax2
+    public final Boolean T(TLRPC.Document document) {
         return null;
     }
 
-    @Override // yw2
-    public final boolean T() {
+    @Override // ax2
+    public final boolean U() {
         return true;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final long a() {
         return this.a.l6;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean b() {
         return this.a.L4();
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean c() {
         return this.a.g4 == 1;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final TLRPC.TL_messageMediaPoll d() {
         return null;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean e(TLRPC.Document document) {
         return false;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean f() {
         return false;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final TLRPC.PollAnswer g() {
         return null;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean h() {
         return true;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean i() {
         return false;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean j(int i) {
         return true;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
         this.a.a0.e(document, str, obj, null, true, z, i, i2);
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean n() {
         return false;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean u() {
         return true;
     }
 
-    @Override // yw2
-    public final y57 x() {
+    @Override // ax2
+    public final a77 x() {
         return null;
     }
 
-    @Override // yw2
+    @Override // ax2
     public final boolean y() {
         return false;
     }
 
-    @Override // yw2
-    public final void N() {
-    }
-
-    @Override // yw2
-    public final void O() {
-    }
-
-    @Override // yw2
-    public final void p() {
-    }
-
-    @Override // yw2
-    public final void r() {
-    }
-
-    @Override // yw2
+    @Override // ax2
     public final void D(TLRPC.Document document) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void G(TLRPC.Document document) {
     }
 
-    @Override // yw2
-    public final void K(w9a w9aVar) {
+    @Override // ax2
+    public final void K(dba dbaVar) {
     }
 
-    @Override // yw2
-    public final void R(String str) {
+    @Override // ax2
+    public final void N() {
     }
 
-    @Override // yw2
+    @Override // ax2
+    public final void O() {
+    }
+
+    @Override // ax2
+    public final void S(String str) {
+    }
+
+    @Override // ax2
     public final void l(String str) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void m(TLRPC.Document document) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void o(TLRPC.Document document) {
     }
 
-    @Override // yw2
-    public final void s(TLRPC.Document document) {
+    @Override // ax2
+    public final void p() {
     }
 
-    @Override // yw2
+    @Override // ax2
+    public final void q() {
+    }
+
+    @Override // ax2
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override // ax2
     public final void w(String str) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void z(TLRPC.Document document) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void L(Object obj, Object obj2) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void t(TLRPC.StickerSet stickerSet, String str) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void F(CharSequence charSequence, String str, ux1 ux1Var) {
     }
 
-    @Override // yw2
+    @Override // ax2
     public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

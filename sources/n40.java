@@ -6,13 +6,13 @@ import android.os.SystemClock;
 import java.lang.reflect.Method;
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class n40 {
     public boolean A;
     public long B;
-    public final t05 a;
-    public final ljb b;
+    public final o15 a;
+    public final skb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -38,9 +38,9 @@ public final class n40 {
     public long y;
     public long z;
 
-    public n40(t05 t05Var, ljb ljbVar, AudioTrack audioTrack, int i, int i2, int i3) {
-        this.a = t05Var;
-        this.b = ljbVar;
+    public n40(o15 o15Var, skb skbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        this.a = o15Var;
+        this.b = skbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -49,12 +49,12 @@ public final class n40 {
         this.c = new long[10];
         this.z = -9223372036854775807L;
         this.y = -9223372036854775807L;
-        this.h = new b40(audioTrack, t05Var);
+        this.h = new b40(audioTrack, o15Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean N = xec.N(i);
+        boolean N = egc.N(i);
         this.g = N;
-        this.f = N ? xec.Z(sampleRate, i3 / i2) : -9223372036854775807L;
+        this.f = N ? egc.Z(sampleRate, i3 / i2) : -9223372036854775807L;
         this.q = 0L;
         this.r = 0L;
         this.A = false;
@@ -103,8 +103,8 @@ public final class n40 {
     public final long b(long j) {
         int i = this.t;
         int i2 = this.e;
-        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? xec.Z(i2, c()) : xec.Z(i2, a()) : xec.D(j + this.k, this.i)) - this.n);
-        return this.u != -9223372036854775807L ? Math.min(xec.Z(i2, this.x), max) : max;
+        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? egc.Z(i2, c()) : egc.Z(i2, a()) : egc.D(j + this.k, this.i)) - this.n);
+        return this.u != -9223372036854775807L ? Math.min(egc.Z(i2, this.x), max) : max;
     }
 
     public final long c() {
@@ -112,7 +112,7 @@ public final class n40 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + xec.b0(xec.D(xec.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+        return this.w + egc.b0(egc.D(egc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
     }
 
     public final void d(long j) {
@@ -120,14 +120,14 @@ public final class n40 {
         if (j2 == -9223372036854775807L || j < j2) {
             return;
         }
-        long H = xec.H(j - j2, this.i);
+        long H = egc.H(j - j2, this.i);
         this.b.getClass();
-        long currentTimeMillis = System.currentTimeMillis() - xec.i0(H);
+        long currentTimeMillis = System.currentTimeMillis() - egc.i0(H);
         this.j = -9223372036854775807L;
-        h96 h96Var = ((k40) this.a.a).i;
-        h96Var.getClass();
-        if (Thread.currentThread() == h96Var.a) {
-            h96Var.e(-1, new g40((byte) 0, currentTimeMillis));
+        ka6 ka6Var = ((k40) this.a.a).i;
+        ka6Var.getClass();
+        if (Thread.currentThread() == ka6Var.a) {
+            ka6Var.e(-1, new g40((byte) 0, currentTimeMillis));
         }
     }
 

@@ -1,89 +1,33 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pwc implements bfc {
+public final /* synthetic */ class pwc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zwc b;
-    public final /* synthetic */ c c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
 
-    public /* synthetic */ pwc(zwc zwcVar, c cVar, long j, byte b) {
+    public /* synthetic */ pwc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
         this.a = b;
-        this.b = zwcVar;
-        this.c = cVar;
-        this.d = j;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
-    @Override // bfc
-    public final void a(Object obj, Object obj2, Object obj3) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final zwc zwcVar = this.b;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                final gfc gfcVar = (gfc) obj3;
-                final byte b2 = 0;
-                this.c.n0(zwcVar.f, zwcVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? zwcVar.l0() : null, null, zwcVar.n, new gfc() { // from class: rwc
-                    @Override // gfc
-                    public final void a(Object obj4) {
-                        byte b3 = b2;
-                        byte b4 = 4;
-                        gfc gfcVar2 = gfcVar;
-                        zwc zwcVar2 = zwcVar;
-                        String str = (String) obj4;
-                        zwcVar2.getClass();
-                        switch (b3) {
-                            case 0:
-                                gfcVar2.a(str);
-                                if (!c.K(str) && str == null) {
-                                    zwcVar2.fragmentView.postDelayed(new lwc(zwcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                gfcVar2.a(str);
-                                if (!c.K(str) && str == null) {
-                                    zwcVar2.fragmentView.postDelayed(new lwc(zwcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new owc(zwcVar, (byte) 2));
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
                 break;
             default:
-                String str = (String) obj;
-                final gfc gfcVar2 = (gfc) obj3;
-                final byte b3 = 1;
-                this.c.n0(zwcVar.f, zwcVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? zwcVar.l0() : null, null, zwcVar.n, new gfc() { // from class: rwc
-                    @Override // gfc
-                    public final void a(Object obj4) {
-                        byte b32 = b3;
-                        byte b4 = 4;
-                        gfc gfcVar22 = gfcVar2;
-                        zwc zwcVar2 = zwcVar;
-                        String str2 = (String) obj4;
-                        zwcVar2.getClass();
-                        switch (b32) {
-                            case 0:
-                                gfcVar22.a(str2);
-                                if (!c.K(str2) && str2 == null) {
-                                    zwcVar2.fragmentView.postDelayed(new lwc(zwcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                gfcVar22.a(str2);
-                                if (!c.K(str2) && str2 == null) {
-                                    zwcVar2.fragmentView.postDelayed(new lwc(zwcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new owc(zwcVar, (byte) 3));
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
                 break;
         }
     }

@@ -1,31 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class vxa {
-    public sd7 a;
-    public kqb b;
-    public int c;
-    public int d;
-    public float e;
+    public final pj a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final oj c;
 
-    public final void a(sd7 sd7Var) {
-        this.a = sd7Var;
-        if (sd7Var == null) {
-            this.c = pqb.v0(pqb.A8, this.b);
-            this.d = pqb.v0(pqb.s8, this.b);
-            this.c = en2.f(this.e, this.c, 603979776);
-            this.d = en2.f(this.e, this.d, -1);
+    public vxa(pj pjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = pjVar;
+        this.b = tL_payments_paymentFormStarGift;
+        e1b[][] e1bVarArr = e1b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        pj pjVar2 = pj.a;
+        if (pjVar == pjVar2) {
+            this.c = oj.h(j, pjVar2);
             return;
         }
-        int c = sd7Var.c(pqb.I.o());
-        int d = sd7Var.d(pqb.I.o());
-        kqb kqbVar = this.b;
-        int f = en2.f(0.75f, d, c);
-        int v0 = gl.B(f) > 0.721f ? pqb.v0(pqb.v6, kqbVar) : pqb.a(0.08f, -0.08f, f);
-        this.c = v0;
-        this.d = gl.B(v0) > 0.721f ? -16777216 : -1;
-        this.c = en2.f(this.e, this.c, 603979776);
-        this.d = en2.f(this.e, this.d, -1);
+        pj pjVar3 = pj.b;
+        if (pjVar == pjVar3) {
+            this.c = oj.j(j, pjVar3);
+        } else {
+            this.c = oj.j(0L, pjVar2);
+        }
     }
 }

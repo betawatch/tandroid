@@ -1,77 +1,89 @@
 // default package
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class kz3 implements TextWatcher {
-    public final EditText a;
-    public jz3 b;
+public final class kz3 extends uoe {
+    public final TextView a;
+    public final zx3 b;
     public boolean c = true;
 
-    public kz3(EditText editText) {
-        this.a = editText;
+    public kz3(TextView textView) {
+        this.a = textView;
+        this.b = new zx3(textView);
     }
 
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            px3 a = px3.a();
-            if (editableText == null) {
-                length = 0;
-            } else {
-                a.getClass();
-                length = editableText.length();
-            }
-            a.e(0, length, editableText);
-            if (selectionStart < 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionEnd);
+    @Override // uoe
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof zx3) {
+                    sparseArray.put(i, inputFilter);
                 }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionStart, selectionEnd);
-            } else {
-                Selection.setSelection(editableText, selectionStart);
             }
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (editText.isInEditMode() || !this.c || px3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
-            return;
-        }
-        int b = px3.a().b();
-        if (b != 0) {
-            if (b == 1) {
-                px3.a().e(i, i3 + i, (Spannable) charSequence);
-                return;
-            } else if (b != 3) {
-                return;
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
             }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
         }
-        px3 a = px3.a();
-        jz3 jz3Var = this.b;
-        if (jz3Var == null) {
-            jz3Var = new jz3(editText);
-            this.b = jz3Var;
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            zx3 zx3Var = this.b;
+            if (i4 >= length2) {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = zx3Var;
+                return inputFilterArr3;
+            }
+            if (inputFilterArr[i4] == zx3Var) {
+                return inputFilterArr;
+            }
+            i4++;
         }
-        a.f(jz3Var);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // uoe
+    public final void b(boolean z) {
+        if (z) {
+            d();
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // uoe
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof rz3) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new rz3(transformationMethod);
+            }
+        } else if (transformationMethod instanceof rz3) {
+            transformationMethod = ((rz3) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

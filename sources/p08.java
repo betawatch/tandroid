@@ -1,49 +1,30 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class p08 implements ActionMode.Callback {
+public final /* synthetic */ class p08 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ r08 b;
+    public final /* synthetic */ qx c;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+    public /* synthetic */ p08(r08 r08Var, qx qxVar, byte b) {
+        this.a = b;
+        this.b = r08Var;
+        this.c = qxVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+        qx qxVar = this.c;
+        r08 r08Var = this.b;
+        switch (b) {
+            case 0:
+                r08Var.p(qxVar, true);
+                break;
+            default:
+                r08Var.f.f(new p08(r08Var, qxVar, (byte) 0));
+                break;
+        }
     }
 }

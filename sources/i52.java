@@ -1,113 +1,76 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i52 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
+public final /* synthetic */ class i52 implements ngc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ w52 e;
 
-    public /* synthetic */ i52(ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = arrayList;
+    public /* synthetic */ i52(o52 o52Var, boolean z, boolean z2, int i) {
+        this.e = o52Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
-    
-        if (r8.a != 0) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
-    
-        if (r8.a != 0) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x008c, code lost:
-    
-        if (r8.a != 0) goto L48;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x0091, code lost:
-    
-        if (r8.a != 0) goto L44;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
+    @Override // ngc
+    public final void a(Object obj) {
         byte b = this.a;
-        ArrayList arrayList = this.b;
+        w52 w52Var = this.e;
         switch (b) {
             case 0:
-                hp6 hp6Var = (hp6) obj;
-                hp6 hp6Var2 = (hp6) obj2;
-                boolean z = ChatAttachAlertPhotoLayout.t1;
-                if (hp6Var.a != 0) {
-                    break;
-                } else {
-                    break;
+                Long l = (Long) obj;
+                s12 s12Var = ((q52) w52Var).b.b;
+                if (s12Var != null) {
+                    s12Var.F3 = true;
                 }
-                int indexOf = arrayList.indexOf(hp6Var);
-                int indexOf2 = arrayList.indexOf(hp6Var2);
-                if (indexOf <= indexOf2) {
-                    if (indexOf >= indexOf2) {
-                        return 0;
-                    }
-                    return -1;
-                }
-                return 1;
-            case 1:
-                hp6 hp6Var3 = (hp6) obj;
-                hp6 hp6Var4 = (hp6) obj2;
-                if (hp6Var3.a != 0) {
-                    break;
-                } else {
-                    break;
-                }
-                int indexOf3 = arrayList.indexOf(hp6Var3);
-                int indexOf4 = arrayList.indexOf(hp6Var4);
-                if (indexOf3 <= indexOf4) {
-                    if (indexOf3 >= indexOf4) {
-                        return 0;
-                    }
-                    return -1;
-                }
-                return 1;
-            case 2:
-                int indexOf5 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
-                int indexOf6 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
-                if (indexOf5 > indexOf6) {
-                    return 1;
-                }
-                return indexOf5 < indexOf6 ? -1 : 0;
+                s12Var.W3.H0(7, true, this.b, this.d, 0, 0L, s12Var.b1(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.z1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.y1.clear();
+                ChatAttachAlertPhotoLayout.A1.clear();
+                hashMap.clear();
+                PhotoViewer.r0();
+                PhotoViewer.r0().z(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
+                break;
             default:
-                kt6 kt6Var = (kt6) obj;
-                kt6 kt6Var2 = (kt6) obj2;
-                int indexOf7 = arrayList.indexOf(kt6Var.a);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (indexOf7 < 0) {
-                    indexOf7 = Integer.MAX_VALUE;
-                }
-                int indexOf8 = arrayList.indexOf(kt6Var2.a);
-                if (indexOf8 >= 0) {
-                    i = indexOf8;
-                }
-                if (indexOf7 >= i) {
-                    if (indexOf7 <= i) {
-                        int length = kt6Var.b.length();
-                        int length2 = kt6Var2.b.length();
-                        if (length >= length2) {
-                            if (length <= length2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
+                Long l2 = (Long) obj;
+                PhotoViewer.r0();
+                PhotoViewer.r0().P = false;
+                PhotoViewer.r0().v2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((o52) w52Var).c;
+                s12 s12Var2 = chatAttachAlertPhotoLayout.b;
+                s12Var2.s4 = true;
+                s12Var2.F3 = true;
+                chatAttachAlertPhotoLayout.c0(false);
+                q12 q12Var = s12Var2.W3;
+                boolean z = this.b;
+                q12Var.H0(z ? 4 : 8, true, this.c, this.d, 0, 0L, s12Var2.b1(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.y1.clear();
+                ChatAttachAlertPhotoLayout.A1.clear();
+                ChatAttachAlertPhotoLayout.z1.clear();
+                chatAttachAlertPhotoLayout.H.f();
+                chatAttachAlertPhotoLayout.w.f();
+                s12Var2.a(true);
+                PhotoViewer.r0();
+                PhotoViewer.r0().z(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
+                break;
         }
+    }
+
+    public /* synthetic */ i52(q52 q52Var, boolean z, int i, boolean z2) {
+        this.e = q52Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

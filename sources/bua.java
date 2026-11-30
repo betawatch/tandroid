@@ -1,72 +1,32 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class bua implements kx2, hy2 {
+    public final kx2 a;
+    public final xx2 b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bua implements gfc {
-    public final /* synthetic */ kxa a;
-    public final /* synthetic */ ex4 b;
-    public final /* synthetic */ oj c;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_textWithEntities f;
-    public final /* synthetic */ boolean g;
-
-    public /* synthetic */ bua(kxa kxaVar, ex4 ex4Var, oj ojVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.a = kxaVar;
-        this.b = ex4Var;
-        this.c = ojVar;
-        this.d = tL_starGiftUnique;
-        this.e = j;
-        this.f = tL_textWithEntities;
-        this.g = z;
+    public bua(kx2 kx2Var, xx2 xx2Var) {
+        this.a = kx2Var;
+        this.b = xx2Var;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        final kxa kxaVar = this.a;
-        final ex4 ex4Var = this.b;
-        oj ojVar = this.c;
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-        final long j = this.e;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
-        final boolean z = this.g;
-        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-        kxaVar.f2.setLoading(false);
-        if (ex4Var != null) {
-            ex4Var.G0(false);
+    @Override // hy2
+    public final hy2 getCallerFrame() {
+        kx2 kx2Var = this.a;
+        if (kx2Var instanceof hy2) {
+            return (hy2) kx2Var;
         }
-        if (tL_payments_paymentFormStarGift == null) {
-            return;
-        }
-        pwa pwaVar = new pwa(kxaVar.getContext(), kxaVar.J0, tL_starGiftUnique, new nwa(ojVar, tL_payments_paymentFormStarGift), kxaVar.a, j, kxaVar.t1(), false, new zec() { // from class: mua
-            @Override // zec
-            public final void a(Object obj2, Object obj3) {
-                nwa nwaVar = (nwa) obj2;
-                m01 m01Var = (m01) obj3;
-                m01Var.d();
-                kxa kxaVar2 = kxa.this;
-                wza u = wza.u(kxaVar2.a, nwaVar.a);
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = nwaVar.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                long j2 = j;
-                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new f58(kxaVar2, m01Var, tL_starGiftUnique2, j2, ex4Var, (byte) 1));
-            }
-        });
-        pwaVar.p = tL_textWithEntities;
-        pwaVar.q = z;
-        int i = kxaVar.a;
-        HashMap hashMap = ev7.a;
-        if (!TextUtils.isEmpty(tL_starGiftUnique.slug) && !tL_starGiftUnique.resale_ton_only && !ev7.n(tL_starGiftUnique) && !tL_starGiftUnique.onchain_sale && !tL_starGiftUnique.fixed_sale && j >= 0) {
-            gr grVar = ce7.s1(i).l4;
-            if (grVar.x.f && grVar.v0.f && tL_starGiftUnique.getResellAmount(oj.a).a() > 0) {
-                pwaVar.k = new us0(kxaVar, tL_starGiftUnique, j, tL_textWithEntities, z, ex4Var, (byte) 7);
-            }
-        }
-        pwaVar.b();
+        return null;
+    }
+
+    @Override // kx2
+    public final xx2 getContext() {
+        return this.b;
+    }
+
+    @Override // kx2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

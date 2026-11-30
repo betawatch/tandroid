@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.xmlpull.v1.XmlPullParser;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class a8f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = b8f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    kr5.i(ck9.k(i2, "negative size: "));
-                    return;
-                }
-                a = b8f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
             }
-            throw new IndexOutOfBoundsException(a);
         }
-    }
-
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : b8f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return b8f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return b8f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        kr5.i(ck9.k(i2, "negative size: "));
         return null;
+    }
+
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
     }
 }

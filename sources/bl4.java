@@ -1,56 +1,40 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class bl4 extends lfb {
-    public cl4 n;
-    public uy0 o;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bl4 extends View {
+    public final /* synthetic */ byte a;
+    public final byte b;
 
-    @Override // lfb
-    public final boolean c(b08 b08Var, long j, z9b z9bVar) {
-        byte[] bArr = b08Var.a;
-        cl4 cl4Var = this.n;
-        if (cl4Var == null) {
-            cl4 cl4Var2 = new cl4(17, bArr);
-            this.n = cl4Var2;
-            hp4 a = cl4Var2.c(Arrays.copyOfRange(bArr, 9, b08Var.c), null).a();
-            a.r = lh7.n("audio/ogg");
-            z9bVar.b = new ip4(a);
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public bl4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                break;
+            default:
+                this.b = i;
+                break;
         }
-        byte b = bArr[0];
-        if ((b & Byte.MAX_VALUE) != 3) {
-            if (b != -1) {
-                return true;
-            }
-            uy0 uy0Var = this.o;
-            if (uy0Var != null) {
-                uy0Var.a = j;
-                z9bVar.c = uy0Var;
-            }
-            ((ip4) z9bVar.b).getClass();
-            return false;
-        }
-        th2 b2 = ioe.b(b08Var);
-        cl4 cl4Var3 = new cl4(cl4Var.a, cl4Var.b, cl4Var.c, cl4Var.d, cl4Var.e, cl4Var.g, cl4Var.h, cl4Var.j, b2, cl4Var.l);
-        this.n = cl4Var3;
-        uy0 uy0Var2 = new uy0();
-        uy0Var2.c = cl4Var3;
-        uy0Var2.d = b2;
-        uy0Var2.a = -1L;
-        uy0Var2.b = -1L;
-        this.o = uy0Var2;
-        return true;
     }
 
-    @Override // lfb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.o = null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(this.b), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(this.b), TLObject.FLAG_30));
+                break;
         }
     }
 }

@@ -1,46 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ci9 extends View implements hqb {
-    public final kqb a;
-    public final Paint b;
-    public mk0 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ci9 extends Binder implements fn5 {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ di9 a;
 
-    public ci9(Context context, kqb kqbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = kqbVar;
-        updateColors();
+    public ci9(di9 di9Var) {
+        this.a = di9Var;
+        attachInterface(this, fn5.h);
     }
 
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.wl));
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        String str = fn5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        }
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
+        return true;
     }
 
-    public mk0 getRow() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, gl.M(6.0f), getMeasuredWidth(), gl.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(6.0f) + 1);
-    }
-
-    @Override // hqb
-    public final void updateColors() {
-        this.b.setColor(pqb.v0(pqb.wl, this.a));
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

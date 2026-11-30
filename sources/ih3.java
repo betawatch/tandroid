@@ -1,350 +1,198 @@
 // default package
 
 import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import android.view.Choreographer;
-import android.widget.ImageView;
+import android.view.View;
 import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.EglBase;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
-import org.webrtc.EglRenderer;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ih3 implements Runnable {
+public final /* synthetic */ class ih3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ gk3 b;
 
-    public /* synthetic */ ih3(Object obj, byte b) {
+    public /* synthetic */ ih3(gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gk3Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x01de, code lost:
-    
-        r8 = org.telegram.ui.Dictation.DictationAsr.nativeFileNext(r2);
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        boolean z;
-        long nativeSessionNew;
-        String nativeSessionPush;
-        String nativeSessionFinish;
-        long nativeFileNew;
-        String nativeFileNext;
-        byte b = this.a;
-        long j = 0;
-        Object[] objArr = 0;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ui3 ui3Var;
+        ui3 ui3Var2;
+        ArrayList arrayList;
+        int i = 0;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                nx0[] nx0VarArr = (nx0[]) obj;
-                nx0 nx0Var = nx0VarArr[0];
-                if (nx0Var != null) {
-                    nx0Var.dismiss();
-                    nx0VarArr[0] = null;
-                    return;
-                }
-                return;
+                gk3 gk3Var = this.b;
+                gk3Var.j5(true, false, true, false);
+                gk3Var.Z.b(true);
+                hl.e3(new dh3(gk3Var, (byte) 24), 100L);
+                break;
             case 1:
-                vq3 q = vq3.q(((k5) obj).a);
-                q.getMessagesStorage().a.c(new rq3(q, objArr == true ? 1 : 0));
-                return;
+                gk3 gk3Var2 = this.b;
+                if (gk3Var2.H0 && (ui3Var = gk3Var2.F0) != null && !ui3Var.g()) {
+                    gk3Var2.Q4(true, true);
+                    break;
+                } else {
+                    gk3Var2.k5();
+                    break;
+                }
+                break;
             case 2:
-                ((dl3) obj).updateColors();
-                return;
+                gk3 gk3Var3 = this.b;
+                if (gk3Var3.H0 && (ui3Var2 = gk3Var3.F0) != null && !ui3Var2.g()) {
+                    gk3Var3.Q4(true, true);
+                    break;
+                } else {
+                    gk3Var3.k5();
+                    break;
+                }
+                break;
             case 3:
-                ((obc) obj).updateColors();
-                return;
-            case 4:
-                ((l9) obj).updateColors();
-                return;
-            case 5:
-                ((dk3) ((tg2) obj).b).g0.setAlpha(1.0f);
-                return;
-            case 6:
+                gk3 gk3Var4 = this.b;
                 Bundle bundle = new Bundle();
-                dk3 dk3Var = ((oj3) obj).a;
-                i = ((e) dk3Var).currentAccount;
-                bundle.putLong("user_id", pdc.h(i).e());
-                bundle.putBoolean("my_profile", true);
-                dk3Var.presentFragment(new ProfileActivity(bundle, null));
-                return;
+                bundle.putLong("community_id", gk3Var4.a3);
+                gk3Var4.presentFragment(new so2(bundle));
+                break;
+            case 4:
+                gk3 gk3Var5 = this.b;
+                ArrayList arrayList2 = gk3Var5.K2;
+                if (gk3Var5.E2 != null && !arrayList2.isEmpty()) {
+                    gk3Var5.O2 = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        arrayList3.add(th7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        i++;
+                    }
+                    gk3Var5.E2.q(gk3Var5, arrayList3, gk3Var5.D1.getFieldText(), false, gk3Var5.L2, gk3Var5.M2, gk3Var5.N2, null);
+                    break;
+                }
+                break;
+            case 5:
+                this.b.z3(true);
+                break;
+            case 6:
+                this.b.finishPreviewFragment();
+                break;
             case 7:
-                dk3 dk3Var2 = ((rj3) obj).I0;
-                dk3Var2.showDialog(new an8((e) dk3Var2, 9, true));
-                dk3Var2.A0.setIsEditing(false);
-                dk3Var2.c5(false);
-                return;
+                gk3 gk3Var6 = this.b;
+                gk3Var6.A0.setIsEditing(false);
+                gk3Var6.c5(false);
+                break;
             case 8:
-                dk3 dk3Var3 = ((uj3) obj).b;
-                dk3Var3.A0.setIsEditing(true);
-                dk3Var3.c5(true);
-                return;
+                gk3 gk3Var7 = this.b;
+                gk3Var7.showDialog(new io8((e) gk3Var7, 2, true));
+                break;
             case 9:
-                ek3 ek3Var = (ek3) obj;
-                ek3Var.a.a(!r1.f, true);
-                gl.e3(ek3Var.f, 3000L);
-                return;
+                gk3 gk3Var8 = this.b;
+                gk3Var8.getContactsController().B();
+                gk3Var8.e5();
+                break;
             case 10:
-                ((uz9) obj).W(false);
-                return;
+                this.b.D4(view);
+                break;
             case 11:
-                sz9 sz9Var = (sz9) obj;
-                lh4 lh4Var = sz9Var.B0;
-                if (lh4Var != null) {
-                    ((gh3) lh4Var).i(false, null, sz9Var.z0, sz9Var.A0);
-                    return;
+                gk3 gk3Var9 = this.b;
+                if (gk3Var9.y3() && (arrayList = gk3Var9.F2) != null && !arrayList.isEmpty() && gk3Var9.getParentActivity() != null) {
+                    uq6 uq6Var = (uq6) gk3Var9.F2.get(0);
+                    ni3 ni3Var = gk3Var9.D1;
+                    CharSequence fieldText = ni3Var != null ? ni3Var.getFieldText() : uq6Var.a;
+                    ArrayList arrayList4 = gk3Var9.F2;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj = arrayList4.get(i);
+                        i++;
+                        ((uq6) obj).a = fieldText;
+                    }
+                    PhotoViewer.r0().T1(null, gk3Var9, gk3Var9.getResourceProvider());
+                    PhotoViewer.r0().v7 = true;
+                    PhotoViewer.r0().w7 = fieldText;
+                    ArrayList arrayList5 = new ArrayList(gk3Var9.F2);
+                    boolean[] zArr = new boolean[gk3Var9.F2.size()];
+                    Arrays.fill(zArr, true);
+                    PhotoViewer.r0().o1(arrayList5, 0, 0, false, new ij3(gk3Var9, zArr), null);
+                    PhotoViewer r0 = PhotoViewer.r0();
+                    r0.f4 = true;
+                    CheckBox checkBox = r0.O0;
+                    if (checkBox != null) {
+                        checkBox.setVisibility(8);
+                    }
+                    PhotoViewer.CounterView counterView = r0.P0;
+                    if (counterView != null) {
+                        counterView.setVisibility(8);
+                        break;
+                    }
                 }
-                return;
+                break;
             case 12:
-                dm3 dm3Var = (dm3) obj;
-                dm3Var.c = am3.d;
-                dm3Var.J.clear();
-                int i2 = dm3Var.G0;
-                if (i2 >= 0 && i2 < dm3Var.b()) {
-                    dm3Var.g(dm3Var.G0);
-                }
-                dm3Var.P();
-                return;
+                this.b.g4();
+                break;
             case 13:
-                jm3 jm3Var = ((hm3) obj).d;
-                jm3Var.s = false;
-                jm3Var.w = null;
-                Choreographer.getInstance().removeFrameCallback(jm3Var);
-                jm3Var.G = 0L;
-                tuc tucVar = (tuc) jm3Var;
-                uuc uucVar = tucVar.M;
-                if (uucVar.d == tucVar) {
-                    uucVar.h();
-                    return;
-                }
-                return;
+                this.b.l4();
+                break;
             case 14:
-                ((lm3) obj).c(null, null);
-                return;
+                this.b.n4();
+                break;
             case 15:
-                an3 an3Var = (an3) obj;
-                long h = DictationAsr.h(an3Var.b);
-                if (h == 0) {
-                    an3Var.b(an3Var.o);
-                    return;
-                }
-                DictationAsr.Q();
-                cn3 cn3Var = an3Var.a;
-                synchronized (cn3Var.a) {
-                    z = cn3Var.d;
-                }
-                if (!z) {
-                    String a = an3Var.b.a(an3Var.c);
-                    String str = a.split(",")[0];
-                    nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, kha.o() == 0 ? 2 : 4);
-                    StringBuilder sb = new StringBuilder("tinyasr: session ");
-                    uv6.u(sb, an3Var.b.a, " in ", a, " (from ");
-                    sb.append(str);
-                    sb.append("), audio from 0 ms");
-                    Log.d("Dictation", sb.toString());
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    int i3 = 0;
-                    while (true) {
-                        try {
-                            if (!an3Var.l) {
-                                boolean z2 = an3Var.k;
-                                int c = an3Var.a.c() - i3;
-                                if (c >= 2) {
-                                    int min = Math.min(10240, c & (-2)) + i3;
-                                    byte[] b2 = an3Var.a.b(i3, min);
-                                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                                    nativeSessionPush = DictationAsr.nativeSessionPush(nativeSessionNew, b2, 0, b2.length);
-                                    an3Var.a(nativeSessionPush);
-                                    j += SystemClock.elapsedRealtime() - elapsedRealtime2;
-                                    an3Var.m = min;
-                                    i3 = min;
-                                } else if (z2) {
-                                    nativeSessionFinish = DictationAsr.nativeSessionFinish(nativeSessionNew);
-                                    an3Var.a(nativeSessionFinish);
-                                    Log.d("Dictation", "tinyasr: finished, " + (i3 / 32) + " ms of audio, " + j + " ms busy, " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms in all");
-                                } else {
-                                    Thread.sleep(40L);
-                                }
-                            }
-                        } catch (InterruptedException unused) {
-                        } catch (Throwable th) {
-                            DictationAsr.nativeSessionFree(nativeSessionNew);
-                            DictationAsr.U(an3Var.b);
-                            throw th;
-                        }
-                    }
-                    DictationAsr.nativeSessionFree(nativeSessionNew);
-                    DictationAsr.U(an3Var.b);
-                    an3Var.b(an3Var.o);
-                    return;
-                }
-                long elapsedRealtime3 = SystemClock.elapsedRealtime();
-                cn3 cn3Var2 = an3Var.a;
-                byte[] b3 = cn3Var2.b(0, cn3Var2.c());
-                an3Var.m = b3.length;
-                int length = b3.length / 2;
-                float[] fArr = new float[length];
-                for (int i4 = 0; i4 < length; i4++) {
-                    int i5 = i4 << 1;
-                    fArr[i4] = ((short) ((b3[i5] & 255) | (b3[i5 + 1] << 8))) / 32768.0f;
-                }
-                nativeFileNew = DictationAsr.nativeFileNew(h, fArr, an3Var.b.a(an3Var.c), kha.o() == 0 ? 2 : 4);
-                try {
-                    if (nativeFileNew == 0) {
-                        if (nativeFileNew != 0) {
-                            DictationAsr.nativeFileFree(nativeFileNew);
-                        }
-                        DictationAsr.U(an3Var.b);
-                        while (!an3Var.k && !an3Var.l) {
-                            Thread.sleep(10L);
-                        }
-                    } else {
-                        while (!an3Var.l && nativeFileNext != null) {
-                            try {
-                                try {
-                                    DictationAsr.m(an3Var.e, new JSONArray(nativeFileNext), null);
-                                } catch (Exception e) {
-                                    Log.e("Dictation", "tinyasr: words " + nativeFileNext, e);
-                                }
-                                an3Var.b(null);
-                            } catch (Throwable th2) {
-                                if (nativeFileNew != 0) {
-                                    DictationAsr.nativeFileFree(nativeFileNew);
-                                }
-                                DictationAsr.U(an3Var.b);
-                                while (!an3Var.k && !an3Var.l) {
-                                    try {
-                                        Thread.sleep(10L);
-                                    } catch (InterruptedException unused2) {
-                                    }
-                                }
-                                an3Var.b(an3Var.o);
-                                throw th2;
-                            }
-                        }
-                        Log.d("Dictation", "tinyasr: file pass in " + an3Var.c + ", " + (length / 16) + " ms of audio in " + (SystemClock.elapsedRealtime() - elapsedRealtime3) + " ms");
-                        if (nativeFileNew != 0) {
-                            DictationAsr.nativeFileFree(nativeFileNew);
-                        }
-                        DictationAsr.U(an3Var.b);
-                        while (!an3Var.k && !an3Var.l) {
-                            Thread.sleep(10L);
-                        }
-                    }
-                } catch (InterruptedException unused3) {
-                }
-                an3Var.b(an3Var.o);
-                return;
+                gk3 gk3Var10 = this.b;
+                gk3Var10.showDialog((nx0) jj.l(gk3Var10.getParentActivity(), xd6.M0(2131751195, null), xd6.M0(2131751200, null), null, new eh3(gk3Var10, (byte) 1), new dh3(gk3Var10, (byte) 6), false, false, gk3Var10.getResourceProvider()).b);
+                break;
             case 16:
-                gl.F3((wx1) obj);
-                return;
+                this.b.q4();
+                break;
             case 17:
-                ((fr3) obj).a(false);
-                return;
+                this.b.r4();
+                break;
             case 18:
-                ((rt3) obj).a();
-                return;
+                gk3 gk3Var11 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment.k0 = true;
+                gk3Var11.presentFragment(premiumPreviewFragment);
+                hl.e3(new dh3(gk3Var11, (byte) 20), 250L);
+                break;
             case 19:
-                gl.u1(((g7a) obj).b.getEditText());
-                return;
+                this.b.h4();
+                break;
             case 20:
-                ((av3) obj).removeSelfFromStack();
-                return;
+                this.b.F4();
+                break;
             case 21:
-                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
-                return;
+                gk3 gk3Var12 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment2.k0 = true;
+                gk3Var12.presentFragment(premiumPreviewFragment2);
+                hl.e3(new dh3(gk3Var12, (byte) 3), 250L);
+                break;
             case 22:
-                ((EglBase14Impl.EglConnection) obj).lambda$new$0();
-                return;
+                gk3 gk3Var13 = this.b;
+                gk3Var13.presentFragment(new a71());
+                hl.e3(new dh3(gk3Var13, b), 250L);
+                break;
             case 23:
-                ((EglRenderer) obj).renderFrameOnRenderThread();
-                return;
+                this.b.E4();
+                break;
             case 24:
-                ((EglBase.EglConnection) obj).release();
-                return;
+                this.b.u4();
+                break;
             case 25:
-                n01.u(((rv3) ((su) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
+                this.b.i4();
+                break;
             case 26:
-                rv3 rv3Var = ((qv3) obj).a;
-                rv3Var.r1.setVisibility(4);
-                rv3Var.q1.setVisibility(4);
-                ImageView imageView = rv3Var.w1;
-                imageView.setEnabled(true);
-                imageView.setAlpha(1.0f);
-                return;
+                gk3 gk3Var14 = this.b;
+                n01.u(gk3Var14.getParentActivity(), gk3Var14.getMessagesController().l4.x2.f);
+                break;
             case 27:
-                cw3 cw3Var = (cw3) obj;
-                ArrayList arrayList = cw3Var.y;
-                ArrayList arrayList2 = cw3Var.x;
-                if (cw3Var.r != 0) {
-                    TLRPC.TL_sendMessageEmojiInteraction tL_sendMessageEmojiInteraction = new TLRPC.TL_sendMessageEmojiInteraction();
-                    tL_sendMessageEmojiInteraction.msg_id = cw3Var.r;
-                    tL_sendMessageEmojiInteraction.emoticon = cw3Var.w;
-                    tL_sendMessageEmojiInteraction.interaction = new TLRPC.TL_dataJSON();
-                    JSONObject jSONObject = new JSONObject();
-                    try {
-                        jSONObject.put("v", 1);
-                        JSONArray jSONArray = new JSONArray();
-                        for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                            JSONObject jSONObject2 = new JSONObject();
-                            jSONObject2.put("i", ((Integer) arrayList.get(i6)).intValue() + 1);
-                            jSONObject2.put("t", ((Long) arrayList2.get(i6)).longValue() / 1000.0f);
-                            jSONArray.put(i6, jSONObject2);
-                        }
-                        jSONObject.put("a", jSONArray);
-                        tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
-                        TLRPC.TL_messages_setTyping tL_messages_setTyping = new TLRPC.TL_messages_setTyping();
-                        long j2 = cw3Var.K;
-                        if (j2 != 0) {
-                            tL_messages_setTyping.top_msg_id = (int) j2;
-                            tL_messages_setTyping.flags |= 1;
-                        }
-                        tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
-                        tL_messages_setTyping.peer = ce7.s1(cw3Var.b).j1(cw3Var.J);
-                        ConnectionsManager.getInstance(cw3Var.b).sendRequest(tL_messages_setTyping, null);
-                        cw3Var.r = 0;
-                        cw3Var.w = null;
-                        cw3Var.s = 0L;
-                        arrayList2.clear();
-                        arrayList.clear();
-                    } catch (JSONException e2) {
-                        cw3Var.r = 0;
-                        cw3Var.w = null;
-                        cw3Var.s = 0L;
-                        arrayList2.clear();
-                        arrayList.clear();
-                        yc4.g(e2, true);
-                    }
-                }
-                cw3Var.E = null;
-                return;
-            case 28:
-                w21.e();
-                an8 an8Var = new an8((e) new qu0((py7) obj), 14, false);
-                an8Var.setOnDismissListener(new h5((byte) 6));
-                an8Var.show();
-                return;
+                this.b.j4();
+                break;
             default:
-                ((ow3) obj).F();
-                return;
+                this.b.O3();
+                break;
         }
     }
 }

@@ -1,35 +1,20 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class r46 {
+    public static final /* synthetic */ r46[] a = {new r46("SYNCHRONIZED", 0), new r46("PUBLICATION", 1), new r46("NONE", 2)};
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r46 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u46 b;
-    public final /* synthetic */ t46 c;
+    /* JADX INFO: Fake field, exist only in values array */
+    r46 EF5;
 
-    public /* synthetic */ r46(u46 u46Var, t46 t46Var, byte b) {
-        this.a = b;
-        this.b = u46Var;
-        this.c = t46Var;
+    public static r46 valueOf(String str) {
+        return (r46) Enum.valueOf(r46.class, str);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t46 t46Var = this.c;
-        u46 u46Var = this.b;
-        switch (b) {
-            case 0:
-                t46Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u46Var.invalidate();
-                break;
-            default:
-                u46Var.getClass();
-                t46Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u46Var.invalidate();
-                break;
-        }
+    public static r46[] values() {
+        return (r46[]) a.clone();
     }
 }

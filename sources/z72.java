@@ -1,53 +1,83 @@
 // default package
 
-import android.content.Intent;
+import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class z72 implements p32 {
+public final class z72 implements q12 {
     public final /* synthetic */ s12 a;
-    public final /* synthetic */ b82 b;
+    public final /* synthetic */ c82 b;
 
-    public z72(b82 b82Var, s12 s12Var) {
-        this.b = b82Var;
+    public z72(c82 c82Var, s12 s12Var) {
+        this.b = c82Var;
         this.a = s12Var;
     }
 
-    @Override // p32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        xk9 xk9Var = this.b.r;
-        if (!arrayList.isEmpty()) {
-            xk9Var.a2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            y57 y57Var = (y57) arrayList3.get(0);
-            xk9Var.getClass();
-            if (y57Var != null && y57Var.F0() != null) {
-                TLRPC.Document F0 = y57Var.F0();
-                TLRPC.Message message = y57Var.k;
-                xk9Var.b2(F0, message != null ? message.attachPath : null);
+    @Override // q12
+    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        em9 em9Var = this.b.r;
+        s12 s12Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            mk0 mk0Var = em9Var.j4;
+            em9Var.j4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (!(obj instanceof uq6)) {
+                    i4++;
+                } else if (mk0Var != null) {
+                    em9Var.S1(mk0Var, (uq6) obj);
+                } else {
+                    em9Var.d2((uq6) obj);
+                }
             }
         }
-        this.a.a(true);
+        em9Var.j4 = null;
+        s12Var.a(true);
     }
 
-    @Override // p32
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.b.Z1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    @Override // q12
+    public final boolean J() {
+        return false;
     }
 
-    @Override // p32
-    public final void R() {
+    @Override // q12
+    public final boolean O0() {
+        return false;
     }
 
-    @Override // p32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
+    @Override // q12
+    public final void b1(vq0 vq0Var) {
+        lq7.f(this.b.n).d(vq0Var);
+    }
+
+    @Override // q12
+    public final void f0() {
+    }
+
+    @Override // q12
+    public final void m0() {
+    }
+
+    @Override // q12
+    public final void E0(TLRPC.User user) {
+    }
+
+    @Override // q12
+    public final void v0(Object obj) {
+    }
+
+    @Override // q12
+    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

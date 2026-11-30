@@ -2,16 +2,16 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lu2 b;
+    public final /* synthetic */ mu2 b;
     public final /* synthetic */ TLRPC.User c;
 
-    public /* synthetic */ bu2(lu2 lu2Var, TLRPC.User user, byte b) {
+    public /* synthetic */ bu2(mu2 mu2Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = lu2Var;
+        this.b = mu2Var;
         this.c = user;
     }
 
@@ -20,36 +20,36 @@ public final /* synthetic */ class bu2 implements Runnable {
         String str;
         byte b = this.a;
         TLRPC.User user = this.c;
-        lu2 lu2Var = this.b;
+        mu2 mu2Var = this.b;
         switch (b) {
             case 0:
-                if (user != null && lu2Var.N == null && lu2Var.O == null) {
-                    if (user.phone == null && (str = lu2Var.M) != null) {
-                        user.phone = d98.h(str, false);
+                if (user != null && mu2Var.N == null && mu2Var.O == null) {
+                    if (user.phone == null && (str = mu2Var.M) != null) {
+                        user.phone = ka8.h(str, false);
                     }
-                    lu2Var.b.setText(user.first_name);
-                    iu3 iu3Var = lu2Var.b.d;
-                    iu3Var.setSelection(iu3Var.length());
-                    lu2Var.c.setText(user.last_name);
+                    mu2Var.b.setText(user.first_name);
+                    mu3 mu3Var = mu2Var.b.d;
+                    mu3Var.setSelection(mu3Var.length());
+                    mu2Var.c.setText(user.last_name);
                 }
-                TLRPC.UserFull Y1 = lu2Var.getMessagesController().Y1(lu2Var.I);
+                TLRPC.UserFull Y1 = mu2Var.getMessagesController().Y1(mu2Var.I);
                 if (Y1 != null) {
                     TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    ju3 ju3Var = lu2Var.d;
+                    nu3 nu3Var = mu2Var.d;
                     if (tL_textWithEntities != null) {
-                        ju3Var.setText(tL_textWithEntities);
+                        nu3Var.setText(tL_textWithEntities);
                     } else {
-                        ju3Var.setText("");
+                        nu3Var.setText("");
                     }
                 }
-                if (lu2Var.K) {
-                    lu2Var.d.d.requestFocus();
-                    gl.F3(lu2Var.d.d);
+                if (mu2Var.K) {
+                    mu2Var.d.d.requestFocus();
+                    hl.F3(mu2Var.d.d);
                     break;
                 }
                 break;
             default:
-                lu2Var.b0(user);
+                mu2Var.c0(user);
                 break;
         }
     }

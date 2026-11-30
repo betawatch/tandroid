@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class f5f implements us7 {
-    public static final f5f a = new f5f();
-
-    static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class f5f {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            j1c.a(view, charSequence);
+            return;
         }
-        throw null;
+        l1c l1cVar = l1c.w;
+        if (l1cVar != null && l1cVar.a == view) {
+            l1c.b(null);
+        }
+        if (!TextUtils.isEmpty(charSequence)) {
+            new l1c(view, charSequence);
+            return;
+        }
+        l1c l1cVar2 = l1c.x;
+        if (l1cVar2 != null && l1cVar2.a == view) {
+            l1cVar2.a();
+        }
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
     }
 }

@@ -1,30 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class nh4 {
-    public long a;
-    public int b;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-    public nh4(int i, long j) {
-        this.a = j;
-        this.b = i;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class nh4 extends gg8 {
+    public final /* synthetic */ ci4 a;
+
+    public nh4(ci4 ci4Var) {
+        this.a = ci4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && nh4.class == obj.getClass()) {
-            nh4 nh4Var = (nh4) obj;
-            if (this.a == nh4Var.a && this.b == nh4Var.b) {
-                return true;
+    @Override // gg8, mg8
+    public final CharSequence B(int i) {
+        return xd6.s(((a77) this.a.f.get(i)).k.date, false);
+    }
+
+    @Override // gg8, mg8
+    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver photoImage;
+        View pinnedHeader;
+        if (a77Var != null) {
+            fu fuVar = this.a.b;
+            int childCount = fuVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = fuVar.getChildAt(i2);
+                int[] iArr = new int[2];
+                if (childAt instanceof dna) {
+                    dna dnaVar = (dna) childAt;
+                    photoImage = null;
+                    int i3 = 0;
+                    while (i3 < 6) {
+                        a77 a77Var2 = i3 >= dnaVar.e ? null : dnaVar.b[i3];
+                        if (a77Var2 == null) {
+                            break;
+                        }
+                        if (a77Var2.e1() == a77Var.e1()) {
+                            de0 de0Var = i3 >= dnaVar.e ? null : dnaVar.a[i3].a;
+                            ImageReceiver imageReceiver = de0Var.getImageReceiver();
+                            de0Var.getLocationInWindow(iArr);
+                            photoImage = imageReceiver;
+                        }
+                        i3++;
+                    }
+                } else if (childAt instanceof sia) {
+                    sia siaVar = (sia) childAt;
+                    if (siaVar.getMessage().e1() == a77Var.e1()) {
+                        de0 imageView = siaVar.getImageView();
+                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
+                        imageView.getLocationInWindow(iArr);
+                        photoImage = imageReceiver2;
+                    }
+                    photoImage = null;
+                } else {
+                    if (childAt instanceof gx2) {
+                        gx2 gx2Var = (gx2) childAt;
+                        a77 a77Var3 = (a77) gx2Var.getParentObject();
+                        if (a77Var3 != null && a77Var3.e1() == a77Var.e1()) {
+                            photoImage = gx2Var.getPhotoImage();
+                            gx2Var.getLocationInWindow(iArr);
+                        }
+                    }
+                    photoImage = null;
+                }
+                if (photoImage != null) {
+                    ng8 ng8Var = new ng8();
+                    ng8Var.b = iArr[0];
+                    ng8Var.c = iArr[1];
+                    ng8Var.d = fuVar;
+                    fuVar.getLocationInWindow(iArr);
+                    ng8Var.n = -iArr[1];
+                    ng8Var.a = photoImage;
+                    ng8Var.o = false;
+                    ng8Var.h = photoImage.z();
+                    ng8Var.e = ng8Var.a.p();
+                    ng8Var.d.getLocationInWindow(iArr);
+                    ng8Var.j = 0;
+                    if (PhotoViewer.P0(a77Var) && (pinnedHeader = fuVar.getPinnedHeader()) != null) {
+                        int M = (childAt instanceof sia ? hl.M(8.0f) : 0) - ng8Var.c;
+                        if (M > childAt.getHeight()) {
+                            fuVar.scrollBy(0, -(pinnedHeader.getHeight() + M));
+                            return ng8Var;
+                        }
+                        int height = ng8Var.c - fuVar.getHeight();
+                        if (childAt instanceof sia) {
+                            height -= hl.M(8.0f);
+                        }
+                        if (height >= 0) {
+                            fuVar.scrollBy(0, childAt.getHeight() + height);
+                        }
+                    }
+                    return ng8Var;
+                }
             }
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        return this.b;
+    @Override // gg8, mg8
+    public final boolean a0() {
+        ci4 ci4Var = this.a;
+        if (ci4Var.O) {
+            return true;
+        }
+        ci4Var.h(ci4Var.F, ci4Var.G, ci4Var.I, ci4Var.H, ci4Var.E, ci4Var.K, ci4Var.x, false);
+        return true;
+    }
+
+    @Override // gg8, mg8
+    public final CharSequence d0(int i) {
+        return ci4.c((a77) this.a.f.get(i), true, 0, null);
+    }
+
+    @Override // gg8, mg8
+    public final int x() {
+        return this.a.P;
     }
 }

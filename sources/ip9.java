@@ -1,50 +1,62 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ip9 implements ap7 {
-    public final int a;
-    public final String b;
-    public boolean c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class ip9 implements iqb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ np9 d;
 
-    public ip9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        ep7.f(i).a(this, ep7.U1);
-        ep7.f(i).a(this, ep7.V1);
-        tc4.H(i).i0(false, ConnectionsManager.FileTypeAudio, str, true);
+    public ip9(np9 np9Var, Layout layout, int i, int i2) {
+        this.d = np9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void a() {
-        int i = this.a;
-        ep7.f(i).n(this, ep7.U1);
-        ep7.f(i).n(this, ep7.V1);
+    @Override // iqb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.U1) {
-            String str = (String) objArr[0];
-            if (this.c || !str.equals(this.b)) {
-                return;
-            }
-            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-            uploadringtone.file = inputFile;
-            uploadringtone.file_name = inputFile.name;
-            String E = tc4.E(new File(inputFile.name));
-            uploadringtone.mime_type = E;
-            if ("ogg".equals(E)) {
-                uploadringtone.mime_type = "audio/ogg";
-            } else {
-                uploadringtone.mime_type = "audio/mpeg";
-            }
-            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new t25(this, (byte) 29));
+    @Override // iqb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // iqb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // iqb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // iqb
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        mk0 mk0Var = this.d.a;
+        if (mk0Var == null) {
+            return "";
         }
+        TL_iv.PageBlock pageBlock = mk0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : cq9.r(richText, null, true);
+    }
+
+    @Override // iqb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // iqb
+    public final int getY() {
+        return this.c;
     }
 }

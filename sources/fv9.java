@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fv9 {
-    public final ip4 a;
-    public final yr3 b;
-
-    public fv9(ip4 ip4Var, yr3 yr3Var) {
-        this.a = ip4Var;
-        this.b = yr3Var;
+public final class fv9 extends ro6 {
+    @Override // ro6, xo6
+    public final ia3 M(uo6 uo6Var, np4 np4Var, np4 np4Var2, boolean z) {
+        ia3 M = super.M(uo6Var, np4Var, np4Var2, z);
+        return M.d == 1 ? new ia3(uo6Var.a, np4Var, np4Var2, 3, 0) : M;
     }
 }

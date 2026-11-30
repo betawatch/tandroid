@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z22 implements e32 {
     public final /* synthetic */ byte a;
@@ -15,23 +15,23 @@ public final /* synthetic */ class z22 implements e32 {
 
     @Override // e32
     public final String run() {
-        d98 f;
+        ka8 f;
         StringBuilder sb;
         String str;
         byte b = this.a;
         TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                f = d98.f();
+                f = ka8.f();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
             default:
-                f = d98.f();
+                f = ka8.f();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
         }
-        return mqb.k(sb, str, f);
+        return irb.l(sb, str, f);
     }
 }

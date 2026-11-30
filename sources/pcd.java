@@ -1,40 +1,35 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pcd implements cr2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ byte a;
+public final class pcd extends c4 {
+    public static final Parcelable.Creator<pcd> CREATOR = new had((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    public /* synthetic */ pcd(kd1 kd1Var) {
-        this.a = (byte) 3;
+    public pcd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
-    @Override // cr2
-    public final Object b0(jm2 jm2Var) {
-        switch (this.a) {
-            case 0:
-                return new zh7((byte) 0);
-            default:
-                return new gc9(jm2Var.G(fc9.class));
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        t6f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public /* synthetic */ pcd(byte b) {
-        this.a = b;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.k(parcel, 2, this.b, i);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u2f.k(parcel, 4, this.d, i);
+        u2f.s(parcel, r);
     }
 }

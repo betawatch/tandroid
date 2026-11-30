@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d52 implements yt2 {
     public final /* synthetic */ byte a;
@@ -27,28 +27,28 @@ public final /* synthetic */ class d52 implements yt2 {
             case 0:
                 ArrayList arrayList = (ArrayList) obj2;
                 View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.t1;
-                if (view instanceof ba8) {
-                    ba8 ba8Var = (ba8) view;
-                    rp6 photoEntry = ba8Var.getPhotoEntry();
+                boolean z3 = ChatAttachAlertPhotoLayout.x1;
+                if (view instanceof ib8) {
+                    ib8 ib8Var = (ib8) view;
+                    uq6 photoEntry = ib8Var.getPhotoEntry();
                     if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
                         z = true;
                     }
-                    ba8Var.setHasSpoiler(z);
+                    ib8Var.setHasSpoiler(z);
                     break;
                 }
                 break;
             case 1:
                 ArrayList arrayList2 = (ArrayList) obj2;
                 View view2 = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.t1;
-                if (view2 instanceof ba8) {
-                    ba8 ba8Var2 = (ba8) view2;
-                    rp6 photoEntry2 = ba8Var2.getPhotoEntry();
+                boolean z4 = ChatAttachAlertPhotoLayout.x1;
+                if (view2 instanceof ib8) {
+                    ib8 ib8Var2 = (ib8) view2;
+                    uq6 photoEntry2 = ib8Var2.getPhotoEntry();
                     if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
                         z = true;
                     }
-                    ba8Var2.setHighQuality(z);
+                    ib8Var2.setHighQuality(z);
                     break;
                 }
                 break;

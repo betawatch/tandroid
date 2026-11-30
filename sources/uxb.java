@@ -1,61 +1,159 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum uxb extends izb {
-    public uxb() {
-        super("AttributeName", 34);
+public abstract class uxb extends mw5 {
+    public String e;
+    public String f;
+    public String g;
+    public final StringBuilder h;
+    public String i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public fy m;
+
+    public uxb(int i) {
+        super(i, (byte) 2);
+        this.h = new StringBuilder();
+        this.j = false;
+        this.k = false;
+        this.l = false;
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        String h = kk1Var.h(izb.H0);
-        nwb nwbVar = swbVar.i;
-        String str = nwbVar.g;
+    public final void A() {
+        if (this.m == null) {
+            this.m = new fy();
+        }
+        String str = this.g;
+        StringBuilder sb = this.h;
         if (str != null) {
-            h = str.concat(h);
-        }
-        nwbVar.g = h;
-        char d = kk1Var.d();
-        if (d == 0) {
-            swbVar.m(this);
-            swbVar.i.u((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    swbVar.c = izb.f0;
-                    return;
-                }
-                dxb dxbVar = izb.a;
-                if (d == 65535) {
-                    swbVar.l(this);
-                    swbVar.c = dxbVar;
-                    return;
-                }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    switch (d) {
-                        case ep7.w0 /* 60 */:
-                            break;
-                        case ep7.x0 /* 61 */:
-                            swbVar.c = izb.a0;
-                            break;
-                        case ep7.y0 /* 62 */:
-                            swbVar.k();
-                            swbVar.c = dxbVar;
-                            break;
-                        default:
-                            swbVar.i.u(d);
-                            break;
+            String trim = str.trim();
+            this.g = trim;
+            if (trim.length() > 0) {
+                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
+                fy fyVar = this.m;
+                String str2 = this.g;
+                int h = fyVar.h(str2);
+                if (h != -1) {
+                    fyVar.c[h] = sb2;
+                } else {
+                    int i = fyVar.a;
+                    int i2 = i + 1;
+                    if (i2 < i) {
+                        wd6.i("Must be true");
+                        return;
                     }
-                    return;
+                    String[] strArr = fyVar.b;
+                    int length = strArr.length;
+                    if (length < i2) {
+                        int i3 = length >= 4 ? i << 1 : 4;
+                        if (i2 <= i3) {
+                            i2 = i3;
+                        }
+                        String[] strArr2 = new String[i2];
+                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
+                        fyVar.b = strArr2;
+                        String[] strArr3 = fyVar.c;
+                        String[] strArr4 = new String[i2];
+                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+                        fyVar.c = strArr4;
+                    }
+                    String[] strArr5 = fyVar.b;
+                    int i4 = fyVar.a;
+                    strArr5[i4] = str2;
+                    fyVar.c[i4] = sb2;
+                    fyVar.a = i4 + 1;
                 }
             }
-            swbVar.m(this);
-            swbVar.i.u(d);
-            return;
         }
-        swbVar.c = izb.Z;
+        this.g = null;
+        this.j = false;
+        this.k = false;
+        mw5.t(sb);
+        this.i = null;
+    }
+
+    @Override // mw5
+    /* renamed from: B, reason: merged with bridge method [inline-methods] */
+    public uxb s() {
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        mw5.t(this.h);
+        this.i = null;
+        this.j = false;
+        this.k = false;
+        this.l = false;
+        this.m = null;
+        return this;
+    }
+
+    public final void u(char c) {
+        String valueOf = String.valueOf(c);
+        String str = this.g;
+        if (str != null) {
+            valueOf = str.concat(valueOf);
+        }
+        this.g = valueOf;
+    }
+
+    public final void v(char c) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        sb.append(c);
+    }
+
+    public final void w(String str) {
+        this.k = true;
+        String str2 = this.i;
+        StringBuilder sb = this.h;
+        if (str2 != null) {
+            sb.append(str2);
+            this.i = null;
+        }
+        if (sb.length() == 0) {
+            this.i = str;
+        } else {
+            sb.append(str);
+        }
+    }
+
+    public final void x(int[] iArr) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        for (int i : iArr) {
+            sb.appendCodePoint(i);
+        }
+    }
+
+    public final void y(String str) {
+        String str2 = this.e;
+        if (str2 != null) {
+            str = str2.concat(str);
+        }
+        this.e = str;
+        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+    }
+
+    public final String z() {
+        String str = this.e;
+        if (str != null && str.length() != 0) {
+            return this.e;
+        }
+        wd6.i("Must be false");
+        return null;
     }
 }

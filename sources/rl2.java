@@ -1,85 +1,88 @@
 // default package
 
+import android.view.KeyEvent;
 import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class rl2 extends VideoPlayerHolderBase {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rl2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ rl2(Object obj, byte b) {
+    public /* synthetic */ rl2(Object obj, int i, int i2, int i3, byte b) {
         this.a = b;
-        this.b = obj;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((sl2) this.b).p.o0;
-            default:
-                return super.needRepeat();
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                sl2 sl2Var = (sl2) obj;
-                sl2Var.f = true;
-                sl2Var.p.invalidate();
-                break;
-            default:
-                pic picVar = (pic) obj;
-                TextureView textureView = picVar.K;
-                if (textureView != null && !picVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new epb(this, (byte) 15)).setDuration(200L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                pic picVar = (pic) this.b;
-                rl2 rl2Var = picVar.I;
-                if (rl2Var != null) {
-                    if (i != 4) {
-                        if (i == 1) {
-                            rl2Var.play();
-                            break;
-                        }
-                    } else {
-                        rl2Var.seekTo(0L);
-                        picVar.I.play();
-                        break;
+                tl2 tl2Var = (tl2) ((sl2) obj).b;
+                zbb zbbVar = tl2Var.n;
+                if (zbbVar != null) {
+                    if (zbbVar.k0 == i3 && zbbVar.l0 == i2 && zbbVar.Q == i) {
+                        return;
                     }
+                    zbbVar.k0 = i3;
+                    zbbVar.l0 = i2;
+                    zbbVar.Q = i;
+                    TextureView textureView = tl2Var.e;
+                    if (textureView != null) {
+                        textureView.requestLayout();
+                        return;
+                    }
+                    return;
                 }
-                break;
+                return;
+            case 1:
+                uh7 uh7Var = (uh7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = uh7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        uh7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                em9 em9Var = (em9) obj;
+                KeyEvent.Callback F4 = em9Var.F4(i3);
+                if (F4 instanceof xpb) {
+                    em9Var.v3.a0(i2, i, (xpb) F4);
+                    return;
+                }
+                return;
             default:
-                super.onStateChanged(z, i);
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                gl.d3(new ql2(this, i, i2, i3, (byte) 0));
-                break;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                break;
+                ((ul9) obj).b.B4(i3, i2, i);
+                return;
         }
     }
 }

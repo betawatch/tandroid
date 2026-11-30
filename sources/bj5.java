@@ -1,6 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bj5 extends p1d {
+public final class bj5 {
+    public final String a;
+    public Uri c;
+    public Uri d;
+    public boolean j;
+    public Boolean o;
+    public String p;
+    public String q;
+    public String t;
+    public final HashMap b = new HashMap();
+    public long e = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public ArrayList i = new ArrayList();
+    public long k = -9223372036854775807L;
+    public long l = -9223372036854775807L;
+    public ArrayList m = new ArrayList();
+    public ArrayList n = new ArrayList();
+    public long r = -9223372036854775807L;
+    public long s = -9223372036854775807L;
+
+    public bj5(String str) {
+        this.a = str;
+    }
 }

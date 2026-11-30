@@ -1,112 +1,79 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class x94 extends sac {
-    public static final /* synthetic */ int b = 0;
+public final class x94 extends lg0 {
+    public final ArrayList d;
+    public final Bitmap e;
+    public final boolean f;
 
-    static {
-        sac.h(new x94());
-    }
-
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        Drawable drawable;
-        aa4 aa4Var = (aa4) view;
-        y94 y94Var = (y94) tacVar.H;
-        int i = aa4.e;
-        ArrayList arrayList = aa4Var.d;
-        int i2 = 0;
-        if (arrayList != null) {
-            ArrayList arrayList2 = y94Var.a;
-            if (arrayList.equals(arrayList2)) {
-                while (i2 < arrayList2.size()) {
-                    int i3 = i2 + 1;
-                    z94 z94Var = (z94) aa4Var.getChildAt(i3);
-                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
-                    z94Var.a(y94Var.b.contains(Integer.valueOf(i4)), true);
-                    z94Var.setOnClickListener(new w0(y94Var, i4, (byte) 7));
-                    i2 = i3;
-                }
-                return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public x94(int i, trb trbVar, Context context) {
+        super(context, trbVar);
+        SparseIntArray sparseIntArray;
+        ArrayList arrayList = new ArrayList();
+        this.d = arrayList;
+        this.f = i;
+        ArrayList arrayList2 = new ArrayList();
+        ef7 s1 = ef7.s1(wec.t0);
+        if (i == 0) {
+            arrayList2.add(new v94(R.drawable.msg_stories_order, 20, xd6.M0(2131746660, null), xd6.M0(2131746659, null)));
+            arrayList2.add(new v94(R.drawable.msg_stories_stealth, 15, xd6.M0(2131746654, null), xd6.M0(2131746653, null)));
+            arrayList2.add(new v94(R.drawable.menu_quality_hd, 25, xd6.M0(2131746658, null), xd6.M0(2131746657, null)));
+            arrayList2.add(new v94(R.drawable.msg_stories_views, 16, xd6.M0(2131746652, null), xd6.M0(2131746651, null)));
+            arrayList2.add(new v94(R.drawable.msg_stories_timer, 17, xd6.M0(2131746664, null), xd6.M0(2131746663, null)));
+            arrayList2.add(new v94(R.drawable.msg_stories_save, 18, xd6.M0(2131746656, null), xd6.M0(2131746655, null)));
+            arrayList2.add(new v94(R.drawable.msg_stories_caption, 21, xd6.M0(2131746666, null), xd6.M0(2131746665, null)));
+            arrayList2.add(new v94(R.drawable.msg_stories_link, 19, xd6.M0(2131746662, null), xd6.M0(2131746661, null)));
+        } else if (i == 1) {
+            sparseIntArray = s1.F0;
+            arrayList2.add(new v94(R.drawable.menu_premium_location, 29, xd6.M0(2131746774, null), xd6.M0(2131746773, null)));
+            arrayList2.add(new v94(R.drawable.menu_premium_clock, 30, xd6.M0(2131746772, null), xd6.M0(2131746771, null)));
+            arrayList2.add(new v94(R.drawable.menu_quickreply, 31, xd6.M0(2131746770, null), xd6.M0(2131746769, null)));
+            arrayList2.add(new v94(R.drawable.menu_feature_status, 32, xd6.M0(2131746778, null), xd6.M0(2131746777, null)));
+            arrayList2.add(new v94(R.drawable.menu_premium_away, 33, xd6.M0(2131746785, null), xd6.M0(2131746784, null)));
+            arrayList2.add(new v94(R.drawable.menu_premium_chatbot, 34, xd6.M0(2131746780, null), xd6.M0(2131746779, null)));
+            arrayList2.add(new v94(R.drawable.menu_feature_intro, 36, xd6.M0(2131746776, null), xd6.M0(2131746775, null)));
+            arrayList2.add(new v94(R.drawable.menu_premium_chatlink, 37, xd6.M0(2131746783, null), xd6.M0(2131746782, null)));
+            if (sparseIntArray != null) {
+                Collections.sort(arrayList2, new kz0(sparseIntArray, (byte) 4));
             }
+            arrayList.add(new v94(0));
+            arrayList.addAll(arrayList2);
+            arrayList.add(new v94(2));
+            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
+            this.e = createBitmap;
+            Canvas canvas = new Canvas(createBitmap);
+            Paint paint = new Paint();
+            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{xrb.w0(null, xrb.Ck, false), xrb.w0(null, xrb.Dk, false), xrb.w0(null, xrb.Ek, false), xrb.w0(null, xrb.Fk, false)}, (float[]) null, Shader.TileMode.CLAMP));
+            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
         }
-        aa4Var.d = new ArrayList(y94Var.a);
-        while (aa4Var.getChildCount() > 1) {
-            aa4Var.removeViewAt(aa4Var.getChildCount() - 1);
+        sparseIntArray = null;
+        if (sparseIntArray != null) {
         }
-        ArrayList arrayList3 = y94Var.a;
-        int size = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList3.get(i5);
-            i5++;
-            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
-            z94 z94Var2 = new z94(aa4Var, aa4Var.getContext());
-            z94Var2.setTextSize(13.0f);
-            z94Var2.setTypeface(gl.o());
-            z94Var2.setIncludeFontPadding(false);
-            z94Var2.setGravity(17);
-            z94Var2.setText(interestCategory.title);
-            z94Var2.setPadding(gl.M(8.0f), 0, gl.M(11.0f), 0);
-            if (interestCategory.emoji_document_id != 0) {
-                tl tlVar = new tl(gl.M(19.0f), z94Var2);
-                z94Var2.a = tlVar;
-                tlVar.y = Integer.valueOf(aa4Var.c);
-                z94Var2.a.j(interestCategory.emoji_document_id, false);
-                drawable = z94Var2.a;
-            } else {
-                String str = interestCategory.emoji;
-                if (str != null) {
-                    drawable = yv3.g(str);
-                    if (drawable == null) {
-                        drawable = yv3.g(interestCategory.emoji.replace("️", ""));
-                    }
-                    if (drawable == null) {
-                        z94Var2.setText(interestCategory.emoji + " " + interestCategory.title);
-                    }
-                } else {
-                    drawable = null;
-                }
-            }
-            if (drawable != null) {
-                drawable.setBounds(0, 0, gl.M(19.0f), gl.M(19.0f));
-                z94Var2.setCompoundDrawablesRelative(drawable, null, null, null);
-                z94Var2.setCompoundDrawablePadding(gl.M(5.0f));
-            }
-            z94Var2.a(y94Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            g1f.a(z94Var2);
-            z94Var2.setContentDescription(interestCategory.title);
-            z94Var2.setOnClickListener(new se3(y94Var, interestCategory, (byte) 11));
-            aa4Var.addView(z94Var2);
-        }
-    }
-
-    @Override // sac
-    public final boolean c(tac tacVar, tac tacVar2) {
-        y94 y94Var = (y94) tacVar.H;
-        y94 y94Var2 = (y94) tacVar2.H;
-        return y94Var.a.equals(y94Var2.a) && y94Var.b.equals(y94Var2.b);
-    }
-
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new aa4(i, kqbVar, context);
-    }
-
-    @Override // sac
-    public final boolean e(tac tacVar, tac tacVar2) {
-        return true;
-    }
-
-    @Override // sac
-    public final boolean f() {
-        return false;
+        arrayList.add(new v94(0));
+        arrayList.addAll(arrayList2);
+        arrayList.add(new v94(2));
+        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
+        this.e = createBitmap2;
+        Canvas canvas2 = new Canvas(createBitmap2);
+        Paint paint2 = new Paint();
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{xrb.w0(null, xrb.Ck, false), xrb.w0(null, xrb.Dk, false), xrb.w0(null, xrb.Ek, false), xrb.w0(null, xrb.Fk, false)}, (float[]) null, Shader.TileMode.CLAMP));
+        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
     }
 }

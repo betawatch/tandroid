@@ -1,136 +1,121 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class rs8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final /* synthetic */ class rs8 implements ngc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ hq7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public /* synthetic */ rs8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public /* synthetic */ rs8(f5a f5aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
+        this.d = f5aVar;
+        this.b = z;
+        this.e = linkedHashSet;
+        this.c = str;
+        this.f = hashMap;
+        this.g = arrayList;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    @Override // ngc
+    public final void a(Object obj) {
+        ArrayList<TLRPC.Document> arrayList;
+        ArrayList<TLRPC.Document> arrayList2;
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                profileActivity.U5 = null;
-                break;
-            case 4:
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        sz4 sz4Var;
-        a aVar;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        Object obj2 = this.c;
+        Object obj3 = this.g;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        hq7 hq7Var = this.d;
         switch (b) {
             case 0:
-                sz4Var = ((e) profileActivity).glassEngine;
-                sz4Var.g();
-                aVar = ((e) profileActivity).actionBar;
-                aVar.G(profileActivity.q2 ? 1090519039 : profileActivity.n6 != null ? 553648127 : pqb.v0(pqb.f8, profileActivity.A0), false);
-                ns8 ns8Var = profileActivity.f0;
-                ImageReceiver imageReceiver = ns8Var.V;
-                km m = imageReceiver.m();
-                if (m != null) {
-                    m.w(ns8Var);
-                }
-                imageReceiver.f();
-                lo5 lo5Var = ns8Var.a0;
-                if (lo5Var != null) {
-                    lo5Var.a();
-                    ns8Var.a0 = null;
-                }
-                ns8Var.W = 0.0f;
-                ns8Var.invalidate();
-                profileActivity.I0 = false;
-                profileActivity.h4(false);
-                break;
-            case 1:
-                if (profileActivity.U5 != null && !profileActivity.X5) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    profileActivity.V5 = animatorSet;
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.p5, 1.0f));
-                    profileActivity.V5.setDuration(100L);
-                    profileActivity.V5.addListener(new la8(this, (byte) 20));
-                    profileActivity.V5.start();
-                }
-                profileActivity.h4(false);
-                profileActivity.U5 = null;
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
+                ProfileActivity profileActivity = (ProfileActivity) hq7Var;
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
+                TLRPC.User user = (TLRPC.User) obj4;
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
+                String str = (String) obj2;
+                Integer num = (Integer) obj;
                 RectF rectF = ProfileActivity.Z6;
-                profileActivity.N2(true);
-                break;
-            case 3:
-                AnimatorSet animatorSet2 = profileActivity.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    profileActivity.w = null;
+                boolean z = this.b;
+                if (channelParticipant != null) {
+                    profileActivity.d3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
+                    break;
+                } else {
+                    profileActivity.d3(num.intValue(), user, chatParticipant, null, null, str, z);
+                    break;
+                }
+            case 1:
+                f5a f5aVar = (f5a) hq7Var;
+                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
+                String str2 = (String) obj2;
+                HashMap hashMap = (HashMap) obj4;
+                ArrayList arrayList3 = (ArrayList) obj3;
+                Runnable runnable = (Runnable) obj;
+                int i = f5aVar.W;
+                if (this.b) {
+                    ArrayList t0 = qu6.d0(i).t0(5);
+                    for (int i2 = 0; i2 < t0.size(); i2++) {
+                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
+                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                                String V = a77.V(arrayList2.get(i3), null, null);
+                                long j = arrayList2.get(i3).id;
+                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
+                                    linkedHashSet.add(Long.valueOf(j));
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList4 = qu6.d0(i).t0[1];
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
+                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                                String V2 = a77.V(arrayList.get(i5), null, null);
+                                long j2 = arrayList.get(i5).id;
+                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
+                                    linkedHashSet.add(Long.valueOf(j2));
+                                }
+                            }
+                        }
+                    }
+                    runnable.run();
+                    break;
+                } else {
+                    qu6.d0(i).X(f5a.c2, str2, false, new xg(f5aVar, linkedHashSet, hashMap, arrayList3, runnable), true, f5aVar.a0 == 3, false, false, 30);
                     break;
                 }
                 break;
-            case 4:
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-                profileActivity.k2.removeListener(this);
-                profileActivity.d1.setBackgroundColor(-16777216);
-                profileActivity.Y.setVisibility(8);
-                profileActivity.o0.setVisibility(0);
-                profileActivity.o0.setAlpha(1.0f);
-                break;
-            case 5:
-                profileActivity.k2.removeListener(this);
-                profileActivity.o0.setVisibility(8);
-                profileActivity.o0.setAlpha(1.0f);
-                break;
             default:
-                profileActivity.x0 = null;
-                profileActivity.fragmentView.invalidate();
+                ((kba) hq7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (vaa) obj2, this.b);
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                ProfileActivity profileActivity = this.b;
-                profileActivity.s3(false);
-                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().m());
-                profileActivity.o0.L();
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    public /* synthetic */ rs8(kba kbaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, vaa vaaVar, boolean z) {
+        this.d = kbaVar;
+        this.e = arrayList;
+        this.f = arrayList2;
+        this.g = arrayList3;
+        this.c = vaaVar;
+        this.b = z;
     }
 
-    private final void a(Animator animator) {
+    public /* synthetic */ rs8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
+        this.d = profileActivity;
+        this.e = channelParticipant;
+        this.f = user;
+        this.g = chatParticipant;
+        this.b = z;
+        this.c = str;
     }
 }

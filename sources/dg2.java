@@ -1,16 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface dg2 {
-    void a(TLRPC.User user);
+public final class dg2 extends tz4 {
+    public final /* synthetic */ lg2 m1;
 
-    void b(long j);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dg2(lg2 lg2Var, Activity activity, lg2 lg2Var2) {
+        super(activity, lg2Var2);
+        this.m1 = lg2Var;
+    }
 
-    void c(long j, TLObject tLObject);
-
-    void d(long j);
+    @Override // tz4
+    public final void F0() {
+        lg2 lg2Var = this.m1;
+        lg2Var.getMessagesController().Q(lg2Var.getParentActivity(), lg2Var.n, lg2Var, new ce1(this, (byte) 26));
+    }
 }

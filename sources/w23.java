@@ -1,33 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w23 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x23 b;
-    public final /* synthetic */ vv4 c;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ w23(x23 x23Var, vv4 vv4Var, byte b) {
-        this.a = b;
-        this.b = x23Var;
-        this.c = vv4Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class w23 {
+    public static g13 a(String str, String str2) {
+        return xt5.a(str, "CREATE_CANCELED") ? new e13(str2) : xt5.a(str, "CREATE_INTERRUPTED") ? new i13(str2) : new f13(str2, (byte) 2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vv4 vv4Var = this.c;
-        x23 x23Var = this.b;
-        switch (b) {
-            case 0:
-                x23Var.e().B(vv4Var);
-                break;
-            case 1:
-                x23Var.e().B(vv4Var);
-                break;
-            default:
-                x23Var.e().B(vv4Var);
-                break;
+    public static qw4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new qp7(str2);
+                    }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new rw4(str2);
+                }
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new nw4(str2);
+            }
         }
+        return new pw4(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
     }
 }

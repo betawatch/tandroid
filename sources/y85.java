@@ -1,31 +1,30 @@
 // default package
 
-import android.view.TextureView;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class y85 implements cg8 {
-    public final /* synthetic */ ha5 a;
+public final class y85 extends c20 {
+    public final /* synthetic */ LaunchActivity E;
+    public final /* synthetic */ lb5 F;
 
-    public y85(ha5 ha5Var) {
-        this.a = ha5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y85(lb5 lb5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+        super(launchActivity);
+        this.F = lb5Var;
+        this.E = launchActivity2;
     }
 
-    @Override // cg8
-    public final TextureView D() {
-        return null;
-    }
-
-    @Override // cg8
-    public final void J(y57 y57Var) {
-        this.a.b.invalidate();
-    }
-
-    @Override // cg8
-    public final void k(y57 y57Var) {
-        ha5 ha5Var = this.a;
-        ha5Var.J1.L0(true);
-        ha5Var.V3.f.r0(gl.M(13.0f), gl.M(13.0f), 0, 0);
-        ha5Var.b.invalidate();
+    @Override // c20
+    public final TextView a() {
+        TextView textView = new TextView(this.E);
+        se4.x(textView, xrb.Yg, null, 1, 20.0f);
+        textView.setGravity(51);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setOnClickListener(new ve3(this, textView, (byte) 23));
+        return textView;
     }
 }

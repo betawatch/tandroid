@@ -2,31 +2,31 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzlk extends oib implements ft4 {
+final class zzlk extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzly zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlk(zzly zzlyVar, String str, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzlk(zzly zzlyVar, String str, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzlyVar;
         this.zzc = str;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzlk zzlkVar = new zzlk(this.zzb, this.zzc, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzlk zzlkVar = new zzlk(this.zzb, this.zzc, kx2Var);
         zzlkVar.zzd = obj;
         return zzlkVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlk) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzlk) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0107, code lost:
@@ -39,7 +39,7 @@ final class zzlk extends oib implements ft4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:21:0x00c4, code lost:
     
-        if (((eq2) r0).h(r16) == r8) goto L43;
+        if (((fq2) r0).h(r16) == r8) goto L43;
      */
     /* JADX WARN: Code restructure failed: missing block: B:24:0x00b2, code lost:
     
@@ -72,21 +72,21 @@ final class zzlk extends oib implements ft4 {
         zzcr zzD;
         Object h;
         int i = this.zza;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
         } catch (Exception e) {
             zzcg zza3 = zzh.zza(e, new zzcg(zzce.zzb, zzcd.zzW, e.getMessage(), null, 8, null));
             zzly zzlyVar = this.zzb;
             String str = this.zzc;
             map = zzlyVar.zzd;
-            dq2 dq2Var = (dq2) map.remove(str);
-            if (dq2Var != null) {
-                ((eq2) dq2Var).P(zza3);
+            eq2 eq2Var = (eq2) map.remove(str);
+            if (eq2Var != null) {
+                ((fq2) eq2Var).P(zza3);
             }
-            a = k0f.a(zza3);
+            a = e2f.a(zza3);
         }
         if (i == 0) {
-            k0f.b(obj);
+            e2f.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzdj zzn = this.zzb.zzn();
             zzmc zzmcVar = zzmc.zzd;
@@ -95,11 +95,11 @@ final class zzlk extends oib implements ft4 {
             zza = zzn.zza(zzmcVar, this);
         } else if (i == 1) {
             zzhkVar = (zzhk) this.zzd;
-            k0f.b(obj);
+            e2f.b(obj);
             zza = obj;
         } else if (i == 2) {
             zzhkVar = (zzhk) this.zzd;
-            k0f.b(obj);
+            e2f.b(obj);
             zza2 = obj;
             if (!((Boolean) zza2).booleanValue()) {
                 zzly zzlyVar2 = this.zzb;
@@ -107,23 +107,23 @@ final class zzlk extends oib implements ft4 {
                 this.zza = 3;
                 zzu = zzly.zzu(zzlyVar2, this);
             }
-            dq2 zzz = this.zzb.zzz();
+            eq2 zzz = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else if (i == 3) {
             zzhkVar = (zzhk) this.zzd;
-            k0f.b(obj);
+            e2f.b(obj);
             zzu = obj;
             this.zzd = null;
             this.zza = 4;
         } else if (i == 4) {
-            k0f.b(obj);
-            dq2 zzz2 = this.zzb.zzz();
+            e2f.b(obj);
+            eq2 zzz2 = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else {
             if (i != 5) {
-                k0f.b(obj);
+                e2f.b(obj);
                 h = obj;
                 zzxx zzxxVar = (zzxx) h;
                 zzxw zzf = zzxx.zzf();
@@ -136,10 +136,10 @@ final class zzlk extends oib implements ft4 {
                 zzf3.zzf(zzxxVar.zzM());
                 zzf.zzs(zzf3);
                 a = zzf.zzk();
-                return new rg9(a);
+                return new yh9(a);
             }
-            k0f.b(obj);
-            eq2 a2 = uzd.a();
+            e2f.b(obj);
+            fq2 a2 = x2e.a();
             zzly zzlyVar3 = this.zzb;
             map2 = zzlyVar3.zzd;
             String str2 = this.zzc;
@@ -149,12 +149,12 @@ final class zzlk extends oib implements ft4 {
             byte[] zzd = ((zzzf) zzf4.zzk()).zzd();
             String zzi = zzpp.zzh().zzi(zzd, 0, zzd.length);
             zzD = zzlyVar3.zzD();
-            cxd.b(zzD.zzb(), new zzlj(zzlyVar3, zzi, null));
+            czd.b(zzD.zzb(), new zzlj(zzlyVar3, zzi, null));
             this.zza = 6;
             h = a2.h(this);
         }
         if (((Boolean) zza).booleanValue()) {
-            return new rg9(new qg9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null)));
+            return new yh9(new xh9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null)));
         }
         zzdj zzn2 = this.zzb.zzn();
         zzmc zzmcVar2 = zzmc.zzc;

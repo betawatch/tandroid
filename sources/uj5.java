@@ -1,174 +1,177 @@
 // default package
 
-import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class uj5 extends vy6 {
-    public rj0 F;
+public final class uj5 implements rw9 {
+    public final int a;
+    public final yj5 b;
+    public int c = -1;
 
-    @Override // vy6
-    public final rj0 I() {
-        byte[] bArr;
-        rj0 rj0Var = this.F;
-        if (rj0Var != null) {
-            return rj0Var;
-        }
-        pj6 pj6Var = (pj6) this.b;
-        int i = pj6Var.a;
-        int i2 = pj6Var.b;
-        if (i < 40 || i2 < 40) {
-            rj0 I = super.I();
-            this.F = I;
-            return I;
-        }
-        byte[] a = pj6Var.a();
-        int i3 = i >> 3;
-        if ((i & 7) != 0) {
-            i3++;
-        }
-        int i4 = i2 >> 3;
-        if ((i2 & 7) != 0) {
-            i4++;
-        }
-        int i5 = i2 - 8;
-        int i6 = i - 8;
-        boolean z = true;
-        int i7 = 0;
-        int[][] iArr = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, i4, i3);
-        int i8 = 0;
-        while (true) {
-            int i9 = 8;
-            if (i8 >= i4) {
-                break;
+    public uj5(yj5 yj5Var, int i) {
+        this.b = yj5Var;
+        this.a = i;
+    }
+
+    @Override // rw9
+    public final int a() {
+        return 0;
+    }
+
+    public final void b() {
+        u0f.f(this.c == -1);
+        yj5 yj5Var = this.b;
+        yj5Var.g();
+        yj5Var.b0.getClass();
+        int[] iArr = yj5Var.b0;
+        int i = this.a;
+        int i2 = iArr[i];
+        if (i2 == -1) {
+            if (yj5Var.a0.contains(yj5Var.Z.a(i))) {
+                i2 = -3;
             }
-            int i10 = i8 << 3;
-            if (i10 > i5) {
-                i10 = i5;
+            i2 = -2;
+        } else {
+            boolean[] zArr = yj5Var.e0;
+            if (!zArr[i2]) {
+                zArr[i2] = true;
             }
-            boolean z2 = z;
-            int i11 = i7;
-            while (i11 < i3) {
-                int i12 = i11 << 3;
-                if (i12 > i6) {
-                    i12 = i6;
-                }
-                int i13 = (i10 * i) + i12;
-                int i14 = ep7.d4;
-                int i15 = 0;
-                int i16 = 0;
-                int i17 = 0;
-                while (true) {
-                    bArr = a;
-                    if (i15 >= i9) {
-                        break;
-                    }
-                    int i18 = i17;
-                    int i19 = 0;
-                    while (i19 < i9) {
-                        int i20 = i19;
-                        int i21 = bArr[i13 + i19] & 255;
-                        i16 += i21;
-                        if (i21 < i14) {
-                            i14 = i21;
-                        }
-                        if (i21 > i18) {
-                            i18 = i21;
-                        }
-                        i19 = i20 + 1;
-                        i9 = 8;
-                    }
-                    if (i18 - i14 > 24) {
-                        while (true) {
-                            i15++;
-                            i13 += i;
-                            if (i15 < 8) {
-                                int i22 = 0;
-                                for (int i23 = 8; i22 < i23; i23 = 8) {
-                                    i16 += bArr[i13 + i22] & 255;
-                                    i22++;
-                                    i14 = i14;
-                                }
+            i2 = -2;
+        }
+        this.c = i2;
+    }
+
+    public final boolean c() {
+        int i = this.c;
+        return (i == -1 || i == -3 || i == -2) ? false : true;
+    }
+
+    @Override // rw9
+    public final void g() {
+        int i = this.c;
+        yj5 yj5Var = this.b;
+        if (i == -2) {
+            yj5Var.g();
+            throw new gl2(uv6.o("Unable to bind a sample queue to TrackGroup with MIME type ", yj5Var.Z.a(this.a).d[0].t, "."));
+        }
+        if (i == -1) {
+            yj5Var.B();
+        } else if (i != -3) {
+            yj5Var.B();
+            yj5Var.M[i].C();
+        }
+    }
+
+    @Override // rw9
+    public final int h(ao4 ao4Var, ea3 ea3Var, int i) {
+        np4 np4Var;
+        if (this.c == -3) {
+            ea3Var.addFlag(4);
+            return -4;
+        }
+        if (c()) {
+            int i2 = this.c;
+            yj5 yj5Var = this.b;
+            ArrayList arrayList = yj5Var.E;
+            if (!yj5Var.z()) {
+                int i3 = 0;
+                if (!arrayList.isEmpty()) {
+                    int i4 = 0;
+                    loop0: while (i4 < arrayList.size() - 1) {
+                        int i5 = ((yi5) arrayList.get(i4)).w;
+                        int length = yj5Var.M.length;
+                        for (int i6 = 0; i6 < length; i6++) {
+                            if (yj5Var.e0[i6] && yj5Var.M[i6].E() == i5) {
+                                break loop0;
                             }
                         }
+                        i4++;
                     }
-                    i15++;
-                    i13 += i;
-                    i14 = i14;
-                    a = bArr;
-                    i9 = 8;
-                    i17 = i18;
-                }
-                int i24 = i16 >> 6;
-                if (i17 - i14 <= 24) {
-                    i24 = i14 / 2;
-                    if (i8 > 0 && i11 > 0) {
-                        int[] iArr2 = iArr[i8 - 1];
-                        int i25 = i11 - 1;
-                        int i26 = ((iArr2[i11] + (iArr[i8][i25] << 1)) + iArr2[i25]) / 4;
-                        if (i14 < i26) {
-                            i24 = i26;
-                        }
+                    egc.Y(0, i4, arrayList);
+                    yi5 yi5Var = (yi5) arrayList.get(0);
+                    np4 np4Var2 = yi5Var.d;
+                    if (!np4Var2.equals(yj5Var.X)) {
+                        yj5Var.w.i(yj5Var.b, np4Var2, yi5Var.e, yi5Var.f, yi5Var.h);
                     }
+                    yj5Var.X = np4Var2;
                 }
-                iArr[i8][i11] = i24;
-                i11++;
-                a = bArr;
-                i9 = 8;
-            }
-            i8++;
-            z = z2;
-            i7 = 0;
-        }
-        byte[] bArr2 = a;
-        rj0 rj0Var2 = new rj0(i, i2);
-        int i27 = 0;
-        while (i27 < i4) {
-            int i28 = i27 << 3;
-            if (i28 > i5) {
-                i28 = i5;
-            }
-            int min = i27 < 2 ? 2 : Math.min(i27, i4 - 3);
-            int i29 = 0;
-            while (i29 < i3) {
-                int i30 = i29 << 3;
-                if (i30 > i6) {
-                    i30 = i6;
-                }
-                int min2 = i29 < 2 ? 2 : Math.min(i29, i3 - 3);
-                int i31 = -2;
-                int i32 = 0;
-                for (int i33 = 2; i31 <= i33; i33 = 2) {
-                    int[] iArr3 = iArr[min + i31];
-                    i32 = iArr3[min2 - 2] + iArr3[min2 - 1] + iArr3[min2] + iArr3[min2 + 1] + iArr3[min2 + 2] + i32;
-                    i31++;
-                }
-                int i34 = i32 / 25;
-                int i35 = (i28 * i) + i30;
-                int i36 = i;
-                int i37 = 0;
-                while (true) {
-                    if (i37 < 8) {
-                        int i38 = i27;
-                        int i39 = 0;
-                        for (int i40 = 8; i39 < i40; i40 = 8) {
-                            int i41 = i39;
-                            if ((bArr2[i35 + i39] & 255) <= i34) {
-                                rj0Var2.c(i30 + i41, i28 + i37);
+                if (arrayList.isEmpty() || ((yi5) arrayList.get(0)).h()) {
+                    int F = yj5Var.M[i2].F(ao4Var, ea3Var, i, yj5Var.k0);
+                    if (F == -5) {
+                        np4 np4Var3 = (np4) ao4Var.c;
+                        np4Var3.getClass();
+                        if (i2 == yj5Var.S) {
+                            int b = que.b(yj5Var.M[i2].E());
+                            while (i3 < arrayList.size() && ((yi5) arrayList.get(i3)).w != b) {
+                                i3++;
                             }
-                            i39 = i41 + 1;
+                            if (i3 < arrayList.size()) {
+                                np4Var = ((yi5) arrayList.get(i3)).d;
+                            } else {
+                                np4Var = yj5Var.W;
+                                np4Var.getClass();
+                            }
+                            np4Var3 = np4Var3.d(np4Var);
                         }
-                        i37++;
-                        i35 += i36;
-                        i27 = i38;
+                        ao4Var.c = np4Var3;
                     }
+                    return F;
                 }
-                i29++;
-                i = i36;
             }
-            i27++;
         }
-        this.F = rj0Var2;
-        return rj0Var2;
+        return -3;
+    }
+
+    @Override // rw9
+    public final boolean j() {
+        if (this.c == -3) {
+            return true;
+        }
+        if (!c()) {
+            return false;
+        }
+        int i = this.c;
+        yj5 yj5Var = this.b;
+        return !yj5Var.z() && yj5Var.M[i].A(yj5Var.k0);
+    }
+
+    @Override // rw9
+    public final int n(long j) {
+        Object next;
+        Object obj;
+        if (!c()) {
+            return 0;
+        }
+        int i = this.c;
+        yj5 yj5Var = this.b;
+        if (yj5Var.z()) {
+            return 0;
+        }
+        xj5 xj5Var = yj5Var.M[i];
+        int x = xj5Var.x(j, yj5Var.k0);
+        ArrayList arrayList = yj5Var.E;
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                obj = b00.g(1, arrayList);
+            }
+            obj = null;
+        } else {
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                do {
+                    next = it.next();
+                } while (it.hasNext());
+                obj = next;
+            }
+            obj = null;
+        }
+        yi5 yi5Var = (yi5) obj;
+        if (yi5Var != null && !yi5Var.h()) {
+            x = Math.min(x, yi5Var.g(i) - xj5Var.v());
+        }
+        xj5Var.L(x);
+        return x;
     }
 }

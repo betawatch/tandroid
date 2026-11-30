@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class dyd implements us7 {
-    public static final dyd a = new dyd();
+public final class dyd implements vzd {
+    public vzd[] a;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    @Override // vzd
+    public final boolean zza(Class cls) {
+        for (vzd vzdVar : this.a) {
+            if (vzdVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // vzd
+    public final l3e zzb(Class cls) {
+        for (vzd vzdVar : this.a) {
+            if (vzdVar.zza(cls)) {
+                return vzdVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

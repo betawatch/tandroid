@@ -1,63 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class gca {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+public final class gca implements Executor {
+    public static final Logger f = Logger.getLogger(gca.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final zt4 e = new zt4(this);
 
-    static {
-        String str = xec.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public gca(Executor executor) {
+        r0f.h(executor);
+        this.a = executor;
     }
 
-    public gca(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        r0f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i == 4 || i == 3) {
+                this.b.add(runnable);
+                return;
+            }
+            long j = this.d;
+            gw9 gw9Var = new gw9(runnable, (byte) 1);
+            this.b.add(gw9Var);
+            this.c = 2;
+            try {
+                this.a.execute(this.e);
+                if (this.c == 2) {
+                    synchronized (this.b) {
+                        if (this.d == j && this.c == 2) {
+                            this.c = 3;
+                        }
+                    }
+                }
+            } catch (Error | RuntimeException e) {
+                synchronized (this.b) {
+                    int i2 = this.c;
+                    boolean z = (i2 == 1 || i2 == 2) && this.b.removeLastOccurrence(gw9Var);
+                    if (!(e instanceof RejectedExecutionException) || z) {
+                        throw e;
+                    }
+                }
+            }
         }
-        yye.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof gca)) {
-            return false;
-        }
-        gca gcaVar = (gca) obj;
-        return this.a == gcaVar.a && Objects.equals(this.b, gcaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public gca(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final String toString() {
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

@@ -1,40 +1,73 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class qp6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rp6 b;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ id c;
 
-    public /* synthetic */ qp6(rp6 rp6Var, byte b) {
+    public /* synthetic */ qp6(id idVar, boolean[] zArr, byte b) {
         this.a = b;
-        this.b = rp6Var;
+        this.c = idVar;
+        this.b = zArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        rp6 rp6Var = this.b;
+        boolean[] zArr = this.b;
+        id idVar = this.c;
         switch (b) {
             case 0:
-                rp6Var.d();
-                gl.d3(new qp6(rp6Var, (byte) 1));
-                break;
-            default:
-                rp6Var.X = false;
-                rp6Var.Y = false;
-                rp6Var.Z = null;
-                ArrayList arrayList = rp6Var.a0;
-                rp6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (!zArr[0]) {
+                    idVar.show();
                     break;
                 }
                 break;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                if (!zArr[0]) {
+                    idVar.show();
+                    break;
+                }
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                try {
+                    if (idVar.isShowing()) {
+                        idVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                try {
+                    if (idVar.isShowing()) {
+                        idVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e2) {
+                    ed4.g(e2, true);
+                    return;
+                }
         }
+    }
+
+    public /* synthetic */ qp6(boolean[] zArr, id idVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = idVar;
     }
 }

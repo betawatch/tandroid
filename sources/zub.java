@@ -1,213 +1,77 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.R;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public class zub extends Path {
-    public final int a = gl.M(10.0f);
-    public final float[] b;
-    public ArrayList c;
-    public ArrayList d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class zub {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final int[] b = {-16842910};
+    public static final int[] c = {R.attr.state_focused};
+    public static final int[] d = {R.attr.state_pressed};
+    public static final int[] e = {R.attr.state_checked};
+    public static final int[] f = new int[0];
+    public static final int[] g = new int[1];
 
-    public zub() {
-        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
-        float M = gl.M(2.0f);
-    }
-
-    public static int c(ArrayList arrayList) {
-        if (arrayList == null) {
-            return 0;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) != null) {
-                i += ((tub) arrayList.get(i2)).e;
+    public static void a(Context context, View view) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(k59.j);
+        try {
+            if (!obtainStyledAttributes.hasValue(lq7.B1)) {
+                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
             }
-        }
-        return i;
-    }
-
-    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
-        float f7;
-        float f8 = f;
-        float f9 = f3;
-        if (arrayList == null || arrayList.isEmpty()) {
-            rewind();
-            return;
-        }
-        float f10 = 0.0f;
-        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
-            ArrayList arrayList2 = this.c;
-            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((tub) arrayList.get(i)).b)) {
-                    }
-                }
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
-                return;
-            }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((tub) arrayList.get(i2)).a.e(false, ((tub) arrayList.get(i2)).c))) {
-                    return;
-                }
-            }
-        }
-        ArrayList arrayList4 = this.c;
-        if (arrayList4 == null) {
-            this.c = new ArrayList();
-        } else {
-            arrayList4.clear();
-        }
-        int i3 = 0;
-        while (i3 < arrayList.size()) {
-            i3 = me4.g(arrayList.get(i3) == null ? 0 : ((tub) arrayList.get(i3)).b, i3, 1, this.c);
-        }
-        ArrayList arrayList5 = this.d;
-        if (arrayList5 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList5.clear();
-        }
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((tub) arrayList.get(i4)).a.e(false, ((tub) arrayList.get(i4)).c)));
-        }
-        this.i = f8;
-        this.j = f2;
-        this.k = f9;
-        this.g = 0.0f;
-        this.f = f5;
-        this.e = f4;
-        this.h = f6;
-        ArrayList arrayList6 = this.d;
-        rewind();
-        float round = Math.round(gl.O(3.3333f));
-        int i5 = 0;
-        for (int i6 = 0; i6 < arrayList.size(); i6++) {
-            if (arrayList.get(i6) != null) {
-                i5 = Math.max(i5, ((tub) arrayList.get(i6)).b);
-            }
-        }
-        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
-        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
-        while (max <= min) {
-            float f11 = max;
-            float M = (f11 * round) + f8 + gl.M(2.0f);
-            float f12 = f10;
-            int i7 = 0;
-            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                short s = (arrayList.get(i8) == null || max >= ((tub) arrayList.get(i8)).b) ? (short) 0 : ((tub) arrayList.get(i8)).d[max];
-                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
-                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
-                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
-                    s = 0;
-                }
-                i7 += s;
-            }
-            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
-            if (M < f2 || M > f9) {
-                f13 *= f12;
-                if (f13 <= f12) {
-                    f7 = f12;
-                    max++;
-                    f8 = f;
-                    f9 = f3;
-                    f10 = f7;
-                }
-            }
-            f7 = f12;
-            float max2 = Math.max(f13, gl.S1(gl.O(0.66f), gl.O(1.5f), f7));
-            RectF rectF = gl.P;
-            rectF.set(M, gl.S1(f6 - max2, f6 - ((f4 + max2) / 2.0f), f7), gl.O(1.66f) + M, gl.S1(f6, me4.x(f4, max2, 2.0f, f6), f7));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f8 = f;
-            f9 = f3;
-            f10 = f7;
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 
-    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, tub tubVar) {
-        ArrayList arrayList;
-        float f8 = f;
-        float f9 = f2;
-        float f10 = f3;
-        if (tubVar == null) {
-            rewind();
-            return;
+    public static int b(Context context, int i) {
+        ColorStateList d2 = d(context, i);
+        if (d2 != null && d2.isStateful()) {
+            return d2.getColorForState(b, d2.getDefaultColor());
         }
-        int i = tubVar.b;
-        lm lmVar = tubVar.a;
-        float e = lmVar.e(false, tubVar.c);
-        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
-            ArrayList arrayList2 = this.d;
-            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
-                return;
+        ThreadLocal threadLocal = a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
+        }
+        context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
+        float f2 = typedValue.getFloat();
+        return fn2.o(c(context, i), Math.round(Color.alpha(r4) * f2));
+    }
+
+    public static int c(Context context, int i) {
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            return obtainStyledAttributes.getColor(0, 0);
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
+    }
+
+    public static ColorStateList d(Context context, int i) {
+        ColorStateList colorStateList;
+        int resourceId;
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = rr.e(context, resourceId)) == null) {
+                colorStateList = obtainStyledAttributes.getColorStateList(0);
             }
-        }
-        ArrayList arrayList3 = this.c;
-        if (arrayList3 == null) {
-            this.c = new ArrayList();
-        } else {
-            arrayList3.clear();
-        }
-        this.c.add(Integer.valueOf(i));
-        ArrayList arrayList4 = this.d;
-        if (arrayList4 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList4.clear();
-        }
-        this.d.add(Float.valueOf(e));
-        this.i = f8;
-        this.j = f9;
-        this.k = f10;
-        this.g = f4;
-        this.f = f6;
-        this.e = f5;
-        this.h = f7;
-        float e2 = lmVar.e(false, tubVar.c);
-        rewind();
-        float round = Math.round(gl.O(3.3333f));
-        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
-        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
-        while (max <= min) {
-            float f11 = max;
-            float M = (f11 * round) + f8 + gl.M(2.0f);
-            float f12 = f6 <= 0.0f ? 0.0f : (tubVar.d[max] / f6) * f5 * 0.6f;
-            if (f11 < e2 && max + 1 > e2) {
-                f12 *= e2 - f11;
-            } else if (f11 > e2) {
-                f12 = 0.0f;
-            }
-            if (M < f9 || M > f10) {
-                f12 *= f4;
-                if (f12 <= 0.0f) {
-                    max++;
-                    f8 = f;
-                    f9 = f2;
-                    f10 = f3;
-                }
-            }
-            float max2 = Math.max(f12, gl.S1(gl.O(0.66f), gl.O(1.5f), f4));
-            RectF rectF = gl.P;
-            rectF.set(M, gl.S1(f7 - max2, f7 - ((f5 + max2) / 2.0f), f4), gl.O(1.66f) + M, gl.S1(f7, me4.x(f5, max2, 2.0f, f7), f4));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f8 = f;
-            f9 = f2;
-            f10 = f3;
+            return colorStateList;
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 }

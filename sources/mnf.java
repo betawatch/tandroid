@@ -1,209 +1,270 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class mnf extends ykf implements RandomAccess, omf, cof {
-    public static final mnf d = new mnf(new long[0], 0, false);
-    public long[] b;
-    public int c;
+public final class mnf {
+    public static final Logger e = Logger.getLogger(mnf.class.getName());
+    public static final boolean f = lqf.e;
+    public fge a;
+    public final byte[] b;
+    public final int c;
+    public int d;
 
-    public mnf(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
+    public mnf(int i, byte[] bArr) {
+        int length = bArr.length;
+        if (((length - i) | i) < 0) {
+            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
+        }
+        this.b = bArr;
+        this.d = 0;
         this.c = i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            bv3.g(b00.h(i, this.c, "Index:", ", Size:"));
-            return;
+    public static int m(int i) {
+        if (i >= 0) {
+            return o(i);
         }
-        int i3 = i + 1;
-        long[] jArr = this.b;
-        if (i2 < jArr.length) {
-            System.arraycopy(jArr, i, jArr, i3, i2 - i);
+        return 10;
+    }
+
+    public static int n(String str) {
+        int length;
+        try {
+            length = nqf.c(str);
+        } catch (mqf unused) {
+            length = str.getBytes(jof.a).length;
+        }
+        return o(length) + length;
+    }
+
+    public static int o(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        return (i & (-268435456)) == 0 ? 4 : 5;
+    }
+
+    public static int p(long j) {
+        int i;
+        if (((-128) & j) == 0) {
+            return 1;
+        }
+        if (j < 0) {
+            return 10;
+        }
+        if (((-34359738368L) & j) != 0) {
+            j >>>= 28;
+            i = 6;
         } else {
-            long[] jArr2 = new long[uv6.y(i2, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-            this.b = jArr2;
+            i = 2;
         }
-        this.b[i] = longValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
+        if (((-2097152) & j) != 0) {
+            j >>>= 14;
+            i += 2;
+        }
+        return (j & (-16384)) != 0 ? i + 1 : i;
     }
 
-    @Override // ykf, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = rmf.a;
-        collection.getClass();
-        if (!(collection instanceof mnf)) {
-            return super.addAll(collection);
+    public final void a(byte b) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            this.d = i + 1;
+            bArr[i] = b;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new gl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
-        mnf mnfVar = (mnf) collection;
-        int i = mnfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        long[] jArr = this.b;
-        if (i3 > jArr.length) {
-            jArr = Arrays.copyOf(jArr, i3);
-            this.b = jArr;
-        }
-        System.arraycopy(mnfVar.b, 0, jArr, this.c, mnfVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
+    public final void b(int i, byte[] bArr) {
+        try {
+            System.arraycopy(bArr, 0, this.b, this.d, i);
+            this.d += i;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new gl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
+        }
     }
 
-    @Override // ykf, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void c(int i, cnf cnfVar) {
+        j((i << 3) | 2);
+        j(cnfVar.j());
+        b(cnfVar.j(), cnfVar.b);
+    }
+
+    public final void d(int i, int i2) {
+        j((i << 3) | 5);
+        e(i2);
+    }
+
+    public final void e(int i) {
+        try {
+            byte[] bArr = this.b;
+            int i2 = this.d;
+            int i3 = i2 + 1;
+            this.d = i3;
+            bArr[i2] = (byte) (i & lq7.d4);
+            int i4 = i2 + 2;
+            this.d = i4;
+            bArr[i3] = (byte) ((i >> 8) & lq7.d4);
+            int i5 = i2 + 3;
+            this.d = i5;
+            bArr[i4] = (byte) ((i >> 16) & lq7.d4);
+            this.d = i2 + 4;
+            bArr[i5] = (byte) ((i >> 24) & lq7.d4);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new gl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
-        if (!(obj instanceof mnf)) {
-            return super.equals(obj);
+    }
+
+    public final void f(int i, long j) {
+        j((i << 3) | 1);
+        g(j);
+    }
+
+    public final void g(long j) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            int i2 = i + 1;
+            this.d = i2;
+            bArr[i] = (byte) (((int) j) & lq7.d4);
+            int i3 = i + 2;
+            this.d = i3;
+            bArr[i2] = (byte) (((int) (j >> 8)) & lq7.d4);
+            int i4 = i + 3;
+            this.d = i4;
+            bArr[i3] = (byte) (((int) (j >> 16)) & lq7.d4);
+            int i5 = i + 4;
+            this.d = i5;
+            bArr[i4] = (byte) (((int) (j >> 24)) & lq7.d4);
+            int i6 = i + 5;
+            this.d = i6;
+            bArr[i5] = (byte) (((int) (j >> 32)) & lq7.d4);
+            int i7 = i + 6;
+            this.d = i7;
+            bArr[i6] = (byte) (((int) (j >> 40)) & lq7.d4);
+            int i8 = i + 7;
+            this.d = i8;
+            bArr[i7] = (byte) (((int) (j >> 48)) & lq7.d4);
+            this.d = i + 8;
+            bArr[i8] = (byte) (((int) (j >> 56)) & lq7.d4);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new gl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
-        mnf mnfVar = (mnf) obj;
-        if (this.c != mnfVar.c) {
-            return false;
-        }
-        long[] jArr = mnfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
+    }
+
+    public final void h(int i, String str) {
+        j((i << 3) | 2);
+        int i2 = this.d;
+        try {
+            int o = o(str.length() * 3);
+            int o2 = o(str.length());
+            int i3 = this.c;
+            byte[] bArr = this.b;
+            if (o2 != o) {
+                j(nqf.c(str));
+                int i4 = this.d;
+                this.d = nqf.b(str, bArr, i4, i3 - i4);
+            } else {
+                int i5 = i2 + o2;
+                this.d = i5;
+                int b = nqf.b(str, bArr, i5, i3 - i5);
+                this.d = i2;
+                j((b - i2) - o2);
+                this.d = b;
+            }
+        } catch (IndexOutOfBoundsException e2) {
+            throw new gl2(e2);
+        } catch (mqf e3) {
+            this.d = i2;
+            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
+            byte[] bytes = str.getBytes(jof.a);
+            try {
+                int length = bytes.length;
+                j(length);
+                b(length, bytes);
+            } catch (IndexOutOfBoundsException e4) {
+                throw new gl2(e4);
             }
         }
-        return true;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        i(i);
-        return Long.valueOf(this.b[i]);
+    public final void i(int i, int i2) {
+        j((i << 3) | i2);
     }
 
-    @Override // ykf, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = rmf.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            bv3.g(b00.h(i, this.c, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
-            return -1;
-        }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
+    public final void j(int i) {
+        while (true) {
+            int i2 = i & (-128);
+            try {
+                byte[] bArr = this.b;
+                int i3 = this.d;
+                if (i2 == 0) {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) i;
+                    return;
+                } else {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) ((i & lq7.K1) | 128);
+                    i >>>= 7;
+                }
+            } catch (IndexOutOfBoundsException e2) {
+                throw new gl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
             }
         }
-        return -1;
     }
 
-    @Override // ykf, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        h();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (r3 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
+    public final void k(int i, long j) {
+        j(i << 3);
+        l(j);
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 < i) {
-            bv3.g("toIndex < fromIndex");
-            return;
-        }
-        long[] jArr = this.b;
-        System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        h();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // qmf
-    public final /* bridge */ /* synthetic */ qmf zzg(int i) {
-        if (i >= this.c) {
-            return new mnf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        q09.c();
-        return null;
-    }
-
-    @Override // ykf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        h();
+    public final void l(long j) {
+        boolean z = f;
+        byte[] bArr = this.b;
         int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[uv6.y(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
+        if (!z || i - this.d < 10) {
+            while (true) {
+                long j2 = j & (-128);
+                try {
+                    int i2 = this.d;
+                    if (j2 == 0) {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) j;
+                        return;
+                    } else {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) ((((int) j) & lq7.K1) | 128);
+                        j >>>= 7;
+                    }
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new gl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
+                }
+            }
+        } else {
+            while (true) {
+                long j3 = j & (-128);
+                int i3 = (int) j;
+                int i4 = this.d;
+                if (j3 == 0) {
+                    this.d = i4 + 1;
+                    lqf.c.u(bArr, lqf.f + i4, (byte) i3);
+                    return;
+                } else {
+                    this.d = i4 + 1;
+                    lqf.c.u(bArr, lqf.f + i4, (byte) ((i3 & lq7.K1) | 128));
+                    j >>>= 7;
+                }
+            }
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
-        return true;
     }
 }

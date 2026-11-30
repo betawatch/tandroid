@@ -1,79 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaMetadataRetriever;
-import java.io.File;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class dw7 extends g00 {
-    public final MediaMetadataRetriever r;
-    public final boolean s;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dw7 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ lq7 b;
+    public final /* synthetic */ hq7[] c;
 
-    public dw7(File file) {
-        long j;
-        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-        this.r = mediaMetadataRetriever;
-        try {
-            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
-            this.a = "OTHER";
-            try {
-                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-            } catch (Exception unused) {
-                j = 0;
-            }
-            this.b = j;
-            this.c = c(7);
-            this.d = c(2);
-            this.e = c(13);
-            this.f = c(1);
-            this.g = b(8);
-            this.h = c(6);
-            this.j = b(0);
-            b(10);
-            this.k = b(14);
-            this.m = c(4);
-            byte[] embeddedPicture = this.r.getEmbeddedPicture();
-            if (embeddedPicture != null) {
-                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
-            }
-            if (this.o != null) {
-                float max = Math.max(r5.getWidth(), this.o.getHeight()) / 120.0f;
-                Bitmap bitmap = this.o;
-                if (max > 0.0f) {
-                    this.p = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max), (int) (this.o.getHeight() / max), true);
-                } else {
-                    this.p = bitmap;
+    public /* synthetic */ dw7(lq7 lq7Var, hq7[] hq7VarArr) {
+        this.b = lq7Var;
+        this.c = hq7VarArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hq7[] hq7VarArr = this.c;
+        lq7 lq7Var = this.b;
+        switch (b) {
+            case 0:
+                hq7 hq7Var = hq7VarArr[0];
+                if (hq7Var != null) {
+                    lq7Var.n(hq7Var, 1);
+                    hq7VarArr[0] = null;
+                    break;
                 }
-            }
-        } catch (Exception e) {
-            this.s = true;
-            yc4.g(e, true);
-        }
-        try {
-            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
-            if (mediaMetadataRetriever2 != null) {
-                uv6.r(mediaMetadataRetriever2);
-            }
-        } catch (Exception e2) {
-            yc4.g(e2, true);
+                break;
+            default:
+                OpusDred.lambda$loadDocument$12(lq7Var, hq7VarArr);
+                break;
         }
     }
 
-    public final short b(int i) {
-        try {
-            return Short.parseShort(this.r.extractMetadata(i));
-        } catch (Exception unused) {
-            return (short) 0;
-        }
-    }
-
-    public final String c(int i) {
-        try {
-            return this.r.extractMetadata(i);
-        } catch (Exception unused) {
-            return null;
-        }
+    public /* synthetic */ dw7(hq7[] hq7VarArr, lq7 lq7Var) {
+        this.c = hq7VarArr;
+        this.b = lq7Var;
     }
 }

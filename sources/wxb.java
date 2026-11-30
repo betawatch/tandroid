@@ -1,66 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum wxb extends izb {
-    public wxb() {
-        super("BeforeAttributeValue", 36);
+public enum wxb implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<wxb> CREATOR = new rid((byte) 8);
+    public final String a;
+
+    wxb(String str) {
+        this.a = str;
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        ayb aybVar = izb.d0;
-        if (d == 0) {
-            swbVar.m(this);
-            swbVar.i.v((char) 65533);
-            swbVar.c = aybVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d == '\"') {
-                swbVar.c = izb.b0;
-                return;
+    public static wxb a(String str) {
+        for (wxb wxbVar : values()) {
+            if (str.equals(wxbVar.a)) {
+                return wxbVar;
             }
-            if (d != '`') {
-                dxb dxbVar = izb.a;
-                if (d == 65535) {
-                    swbVar.l(this);
-                    swbVar.k();
-                    swbVar.c = dxbVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                if (d == '&') {
-                    kk1Var.q();
-                    swbVar.c = aybVar;
-                    return;
-                }
-                if (d == '\'') {
-                    swbVar.c = izb.c0;
-                    return;
-                }
-                switch (d) {
-                    case ep7.w0 /* 60 */:
-                    case ep7.x0 /* 61 */:
-                        break;
-                    case ep7.y0 /* 62 */:
-                        swbVar.m(this);
-                        swbVar.k();
-                        swbVar.c = dxbVar;
-                        break;
-                    default:
-                        kk1Var.q();
-                        swbVar.c = aybVar;
-                        break;
-                }
-                return;
-            }
-            swbVar.m(this);
-            swbVar.i.v(d);
-            swbVar.c = aybVar;
         }
+        throw new xxb(uv6.o("TokenBindingStatus ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

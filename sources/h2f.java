@@ -1,17 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class h2f implements us7 {
-    public static final h2f a = new h2f();
-    public static final ob4 b = new ob4("errorCode", b00.n(mqb.p(upd.class, new pnd(1))));
-    public static final ob4 c = new ob4("subjectSegmenterOptions", b00.n(mqb.p(upd.class, new pnd(2))));
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-    @Override // u34
-    public final void a(Object obj, Object obj2) {
-        lif lifVar = (lif) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, lifVar.a);
-        vs7Var.a(c, lifVar.b);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class h2f extends LinkedHashMap {
+    public static final h2f b;
+    public boolean a = true;
+
+    static {
+        h2f h2fVar = new h2f();
+        b = h2fVar;
+        h2fVar.a = false;
+    }
+
+    public static int b(Object obj) {
+        if (!(obj instanceof byte[])) {
+            if (!(obj instanceof ixe)) {
+                return obj.hashCode();
+            }
+            p4d.b();
+            return 0;
+        }
+        byte[] bArr = (byte[]) obj;
+        int length = bArr.length;
+        Charset charset = nxe.a;
+        int i = length;
+        for (byte b2 : bArr) {
+            i = (i * 31) + b2;
+        }
+        if (i == 0) {
+            return 1;
+        }
+        return i;
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        p4d.b();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
+        }
+        Map map = (Map) obj;
+        if (this == map) {
+            return true;
+        }
+        if (size() != map.size()) {
+            return false;
+        }
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += b(entry.getKey()) ^ b(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        c();
+        Charset charset = nxe.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        c();
+        for (Object obj : map.keySet()) {
+            Charset charset = nxe.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        c();
+        return super.remove(obj);
     }
 }

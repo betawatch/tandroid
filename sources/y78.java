@@ -1,99 +1,194 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y78 implements dfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h88 b;
-    public final /* synthetic */ k88 c;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public /* synthetic */ y78(h88 h88Var, k88 k88Var, byte b) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y78 implements fd, x41 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t98 b;
+
+    public /* synthetic */ y78(t98 t98Var, byte b) {
         this.a = b;
-        this.b = h88Var;
-        this.c = k88Var;
+        this.b = t98Var;
     }
 
-    @Override // dfc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // x41
+    public final void h(int i) {
+        if (i == 0) {
+            this.b.J0();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v10 */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    /* JADX WARN: Type inference failed for: r14v4 */
+    /* JADX WARN: Type inference failed for: r14v6 */
+    /* JADX WARN: Type inference failed for: r14v7, types: [org.telegram.tgnet.TLRPC$UserFull] */
+    /* JADX WARN: Type inference failed for: r14v9 */
+    /* JADX WARN: Type inference failed for: r5v20, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r5v21, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r5v8, types: [uh7] */
+    /* JADX WARN: Type inference failed for: r8v10 */
+    /* JADX WARN: Type inference failed for: r8v11 */
+    /* JADX WARN: Type inference failed for: r8v12, types: [java.lang.Object, org.telegram.tgnet.tl.TL_stories$PeerStories] */
+    /* JADX WARN: Type inference failed for: r8v17 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    /* JADX WARN: Type inference failed for: r8v7 */
+    @Override // fd
+    public final void u(id idVar, int i) {
+        TLRPC.ChatFull chatFull;
+        ?? r8;
+        ?? r14;
+        TL_stories.StoryItem storyItem;
         byte b = this.a;
-        k88 k88Var = this.c;
-        h88 h88Var = this.b;
+        t98 t98Var = this.b;
         switch (b) {
             case 0:
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                long currentTimeMillis = System.currentTimeMillis();
-                m88 m88Var = h88Var.x;
-                c30 c30Var = m88Var.w2;
-                bfb bfbVar = (bfb) c30Var.c;
-                if (bfbVar != null) {
-                    bfbVar.firstFrameRendered = false;
-                    c30Var.a = false;
-                    bfbVar.setOnReadyListener(new y68(runnable, currentTimeMillis, (byte) 1));
-                    ((teb) m88Var.A1).g(false);
-                    m49 m49Var = m88Var.j0;
-                    if (m49Var != null) {
-                        m49Var.setAnimation(k88Var.u);
+                s98 s98Var = t98Var.E1;
+                TLRPC.ChatFull chatFull2 = null;
+                if (s98Var.f && (storyItem = s98Var.a) != null) {
+                    TLRPC.MessageMedia messageMedia = storyItem.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                        fc6 fc6Var = fc6.N;
+                        if (fc6Var != null && fc6Var.i(inputGroupCall)) {
+                            fc6.N.h();
+                            if (fc6.N != null) {
+                                fc6.N = null;
+                                lq7.f(t98Var.s2).k(lq7.F2, Long.valueOf(fc6.N.j()));
+                            }
+                        }
                     }
-                    if (m88Var.B2 > 0 && l.longValue() > m88Var.B2 - 1400) {
-                        l = 0L;
+                }
+                TL_stories.StoryItem storyItem2 = s98Var.a;
+                if (storyItem2 instanceof l9b) {
+                    m9b m9bVar = ((l9b) storyItem2).a;
+                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
+                    m9bVar.getClass();
+                    m9bVar.F(new ArrayList(Arrays.asList(messageMedia2)));
+                } else if (storyItem2 != null) {
+                    t98 t98Var2 = s98Var.k;
+                    z9b z9bVar = t98Var2.I1;
+                    long j = t98Var2.r1;
+                    ik6 ik6Var = z9bVar.i;
+                    int i2 = z9bVar.a;
+                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
+                        int i3 = 0;
+                        while (i3 < 2) {
+                            if (i3 == 0) {
+                                TLRPC.ChatFull chatFull3 = chatFull2;
+                                chatFull = chatFull3;
+                                r8 = (TL_stories.PeerStories) ik6Var.f(j);
+                                r14 = chatFull3;
+                            } else if (j >= 0) {
+                                TLRPC.UserFull Y1 = ef7.s1(i2).Y1(j);
+                                if (Y1 != null) {
+                                    r14 = Y1;
+                                    r8 = Y1.stories;
+                                    chatFull = chatFull2;
+                                } else {
+                                    chatFull = chatFull2;
+                                    r14 = Y1;
+                                    r8 = chatFull;
+                                }
+                            } else {
+                                TLRPC.ChatFull N0 = ef7.s1(i2).N0(-j);
+                                if (N0 != null) {
+                                    chatFull = N0;
+                                    r8 = N0.stories;
+                                    r14 = chatFull2;
+                                } else {
+                                    TLRPC.ChatFull chatFull4 = chatFull2;
+                                    chatFull = N0;
+                                    r8 = chatFull4;
+                                    r14 = chatFull4;
+                                }
+                            }
+                            if (r8 != 0) {
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 < r8.stories.size()) {
+                                        if (r8.stories.get(i4).id == storyItem2.id) {
+                                            r8.stories.remove(i4);
+                                            if (r8.stories.size() == 0) {
+                                                if (!z9bVar.L(j)) {
+                                                    ik6Var.l(j);
+                                                    z9bVar.g.remove(r8);
+                                                    z9bVar.h.remove(r8);
+                                                }
+                                                if (j > 0) {
+                                                    TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(j));
+                                                    if (X1 != null) {
+                                                        X1.stories_unavailable = true;
+                                                    }
+                                                } else {
+                                                    TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(-j));
+                                                    if (M0 != null) {
+                                                        M0.stories_unavailable = true;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            i4++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (chatFull != null) {
+                                uh7.a0(i2).P1(chatFull, false);
+                            }
+                            if (r14 != 0) {
+                                uh7.a0(i2).l2(r14, false);
+                            }
+                            i3++;
+                            chatFull2 = null;
+                        }
+                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
+                        tL_stories_deleteStories.peer = ef7.s1(i2).j1(j);
+                        tL_stories_deleteStories.id.add(Integer.valueOf(storyItem2.id));
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_deleteStories, new d9b(z9bVar, (byte) 3));
+                        kab kabVar = z9bVar.k;
+                        kabVar.b.a.c(new iab(kabVar, j, storyItem2.id, (byte) 0));
+                        lq7.f(i2).k(lq7.y5, new Object[0]);
+                        ef7.s1(i2).B();
+                        z9bVar.n0(j, Arrays.asList(storyItem2));
                     }
-                    m88Var.O0(l.longValue(), true);
-                    m88Var.D3 = false;
-                    gl.e3(runnable, 400L);
-                    if (bool.booleanValue()) {
-                        m88Var.c1(false);
+                } else {
+                    y9b y9bVar = s98Var.b;
+                    if (y9bVar != null) {
+                        y9bVar.a();
+                    }
+                }
+                t98Var.h1();
+                if (!t98Var.A1 || t98Var.q1 != 0) {
+                    int i5 = t98Var.z1;
+                    int i6 = t98Var.q1;
+                    if (i5 >= i6) {
+                        t98Var.z1 = i6 - 1;
+                    } else if (i5 < 0) {
+                        t98Var.z1 = 0;
+                    }
+                    t98Var.c1(false);
+                    jgb jgbVar = t98Var.z0;
+                    if (jgbVar != null) {
+                        jgbVar.m();
                         break;
                     }
                 } else {
-                    ((teb) m88Var.A1).g(false);
-                    m88Var.setActive(true);
-                    m88Var.D3 = false;
-                    m88Var.S0 = new mt2(runnable, (byte) 6);
-                    if (bool.booleanValue()) {
-                        m88Var.c1(false);
-                    }
-                    gl.e3(runnable, 400L);
+                    ((agb) t98Var.G1).j();
                     break;
                 }
                 break;
             default:
-                Long l2 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Boolean bool2 = (Boolean) obj3;
-                long currentTimeMillis2 = System.currentTimeMillis();
-                m88 m88Var2 = h88Var.x;
-                c30 c30Var2 = m88Var2.w2;
-                bfb bfbVar2 = (bfb) c30Var2.c;
-                if (bfbVar2 != null) {
-                    bfbVar2.firstFrameRendered = false;
-                    c30Var2.a = false;
-                    bfbVar2.setOnReadyListener(new y68(runnable2, currentTimeMillis2, (byte) 2));
-                    ((teb) m88Var2.A1).g(false);
-                    m49 m49Var2 = m88Var2.j0;
-                    if (m49Var2 != null) {
-                        m49Var2.setAnimation(k88Var.u);
-                    }
-                    if (m88Var2.B2 > 0 && l2.longValue() > m88Var2.B2 - 1400) {
-                        l2 = 0L;
-                    }
-                    m88Var2.O0(l2.longValue(), true);
-                    m88Var2.D3 = false;
-                    gl.e3(runnable2, 400L);
-                    if (bool2.booleanValue()) {
-                        m88Var2.c1(false);
-                        break;
-                    }
-                } else {
-                    ((teb) m88Var2.A1).g(false);
-                    m88Var2.setActive(true);
-                    m88Var2.D3 = false;
-                    m88Var2.S0 = new mt2(runnable2, (byte) 7);
-                    if (bool2.booleanValue()) {
-                        m88Var2.c1(false);
-                    }
-                    gl.e3(runnable2, 400L);
+                m88 m88Var = t98Var.R1;
+                if (m88Var != null) {
+                    m88Var.G();
                     break;
                 }
                 break;

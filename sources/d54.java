@@ -1,46 +1,47 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 d54, still in use, count: 1, list:
+  (r4v1 d54) from 0x0033: FILLED_NEW_ARRAY (r1v1 d54), (r0v0 d54), (r5v1 d54), (r4v1 d54) A[WRAPPED] (LINE:52) elemType: d54
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class d54 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final pde d;
+public final class d54 {
+    b(1),
+    c(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(3),
+    d(2);
+
+    public static final d54[] e;
+    public final byte a;
 
     static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new pde();
+        d54 d54Var = b;
+        d54 d54Var2 = c;
+        d54 d54Var3 = d;
+        e = new d54[]{d54Var2, d54Var, d54Var3, r4};
     }
 
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
-        }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(cj5.a(group));
-            }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
-        }
-        return sb.toString();
+    /* JADX WARN: Multi-variable type inference failed */
+    public d54(int i) {
+        this.a = i;
+    }
+
+    public static d54 valueOf(String str) {
+        return (d54) Enum.valueOf(d54.class, str);
+    }
+
+    public static d54[] values() {
+        return (d54[]) f.clone();
     }
 }

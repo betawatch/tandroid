@@ -2,171 +2,126 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class nxa extends View {
-    public final mxa a;
-    public final kqb b;
-    public float c;
-    public float d;
-    public Drawable e;
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final mm f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
-    public nxa(int i, kqb kqbVar, Context context) {
+    public nxa(Context context) {
         super(context);
-        this.b = kqbVar;
-        mxa mxaVar = new mxa(i, kqbVar, this);
-        this.a = mxaVar;
-        mxaVar.y.setCallback(this);
-        ep7.i(this);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new mm(1.0f, this, 0L, 420L, v43.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
-        mxa mxaVar = this.a;
-        tl tlVar = mxaVar.e;
-        sy4 sy4Var = mxaVar.j;
-        ImageReceiver imageReceiver = mxaVar.d;
-        mxaVar.N = false;
-        mxaVar.Q = null;
-        mxaVar.R = null;
-        mxaVar.p = false;
-        mxaVar.k = (TL_stars.starGiftAttributeBackdrop) wza.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        mxaVar.l = (TL_stars.starGiftAttributePattern) wza.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeModel stargiftattributemodel = mxaVar.m;
-        mxaVar.m = (TL_stars.starGiftAttributeModel) wza.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
-        Paint paint = mxaVar.f;
-        mxaVar.h = null;
-        paint.setShader(null);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = mxaVar.l;
-        if (stargiftattributepattern != null) {
-            tlVar.i(stargiftattributepattern.document, false);
-        } else {
-            tlVar.g(null, false);
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
+            return;
         }
-        TL_stars.starGiftAttributeModel stargiftattributemodel2 = mxaVar.m;
-        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
-            imageReceiver.N(0);
-            imageReceiver.e();
-            imageReceiver.M(0);
-            b2b.d1(imageReceiver, mxaVar.m.document, ep7.u1);
-        }
-        boolean z2 = tL_starGiftUnique.burned;
-        mxaVar.L = z2;
-        if (z2) {
-            sy4Var.f(pqb.v0(pqb.q7, mxaVar.c));
-            mxaVar.M = nrb.b;
-            sy4Var.h(11, sc6.M0(2131749831, null), true);
-        } else {
-            sy4Var.e(mxaVar.k, true, false);
-            sy4Var.h(11, sc6.M0(2131749832, null), true);
-        }
-        if (mxaVar.S) {
-            imageReceiver.I();
-            tlVar.a();
-            mxaVar.y.d.I();
-        }
-        mxaVar.O = b00.y(64.0f, (gl.q.y - a.getCurrentActionBarHeight()) - gl.m, (int) (gl.P1() ? gl.Q0() * 0.6f : (gl.q.x * 0.62f) - gl.M(34.0f)));
-        if (!gl.P1()) {
-            mxaVar.O = (int) (mxaVar.O * 1.2f);
-        }
-        mxaVar.O -= gl.M(8.0f);
-        mxaVar.h(tL_starGiftUnique, j, tL_textWithEntities, str);
-        c94 c94Var = mxaVar.T;
-        if (z) {
-            int round = Math.round(c94Var.h ? c94Var.g : c94Var.f);
-            int i = mxaVar.O;
-            if (round != i) {
-                c94Var.a(i);
-            }
-        } else {
-            c94Var.c(mxaVar.O);
-        }
-        requestLayout();
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.e(true, 0.0f);
         invalidate();
-    }
-
-    public mxa getLayout() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        mxa mxaVar = this.a;
-        mxaVar.S = false;
-        mxaVar.d.K();
-        mxaVar.e.b();
-        fx4 fx4Var = mxaVar.y;
-        fx4Var.d.K();
-        gm.release((View) null, fx4Var.q);
-        fx4Var.q = null;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
-        kqb kqbVar = this.b;
-        if (kqbVar != null) {
-            kqbVar.b(0.0f, getY(), getMeasuredWidth(), height);
-        } else {
-            pqb.q(0.0f, getY(), getMeasuredWidth(), height);
+        float f;
+        float f2 = 1.0f;
+        float e = this.f.e(false, 1.0f);
+        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
         }
-        mxa mxaVar = this.a;
-        this.c = (getWidth() - ((int) mxaVar.T.f)) / 2.0f;
-        float M = mxaVar.T.f + gl.M(8.0f);
-        float width = (getWidth() - M) / 2.0f;
-        float M2 = this.d - gl.M(4.0f);
-        RectF rectF = gl.P;
-        rectF.set(width, M2, M + width, mxaVar.P + M2 + gl.M(8.0f));
-        Rect rect = gl.Q;
-        rectF.round(rect);
-        this.e.setBounds(rect);
-        this.e.draw(canvas);
-        canvas.save();
-        canvas.translate(this.c, this.d);
-        mxaVar.b(canvas);
-        mxaVar.c(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = (int) this.a.T.f;
-        this.c = (size - i3) / 2.0f;
-        float paddingTop = getPaddingTop();
-        this.d = paddingTop;
-        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + r4.P);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.e(this.c, this.d, motionEvent);
-    }
-
-    public void setLayoutBackground(Drawable drawable) {
-        this.e = drawable;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a.y;
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(hl.M(2.0f));
+        this.n.rewind();
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float i2 = ls2.i(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((i2 - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((i2 + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
+        int i3 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i3 >= length) {
+                matrix.reset();
+                float f3 = min / 100.0f;
+                matrix.postScale(f3, f3);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient = this.h;
+                radialGradient.setLocalMatrix(matrix);
+                Paint paint2 = this.c;
+                paint2.setShader(radialGradient);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+                canvas.restore();
+                return;
+            }
+            if (radialGradientArr[i3] == null) {
+                f = e;
+            } else {
+                f = e;
+                float pow = (float) Math.pow(f2 - Math.abs(i3 - e), 0.5d);
+                if (pow > 0.0f) {
+                    matrix.reset();
+                    float f4 = min / 100.0f;
+                    matrix.postScale(f4, f4);
+                    matrix.postTranslate(width, height);
+                    radialGradientArr[i3].setLocalMatrix(matrix);
+                    RadialGradient radialGradient2 = radialGradientArr[i3];
+                    Paint paint3 = this.a;
+                    paint3.setShader(radialGradient2);
+                    float f5 = pow * 255.0f;
+                    paint3.setAlpha((int) (0.3f * f5));
+                    paint.setShader(radialGradientArr[i3]);
+                    paint.setAlpha((int) f5);
+                    canvas.drawPath(this.n, paint3);
+                    canvas.drawPath(this.n, paint);
+                }
+            }
+            i3++;
+            e = f;
+            f2 = 1.0f;
+        }
     }
 }

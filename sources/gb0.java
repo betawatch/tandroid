@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gb0 extends FrameLayout {
     private Path a;
@@ -25,13 +25,13 @@ public final class gb0 extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Paint paint = this.b;
-        pqb.m(paint);
-        paint.setColor(pqb.v0(pqb.G8, this.c.getResourceProvider()));
+        xrb.m(paint);
+        paint.setColor(xrb.v0(xrb.G8, this.c.getResourceProvider()));
         paint.setAlpha((int) (getAlpha() * 255.0f));
-        RectF rectF = gl.P;
+        RectF rectF = hl.P;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         this.a.rewind();
-        this.a.addRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
+        this.a.addRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), Path.Direction.CW);
         canvas.drawPath(this.a, paint);
         super.dispatchDraw(canvas);
     }

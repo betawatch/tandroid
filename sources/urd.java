@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class urd extends mcc {
-    public static final Object c = new Object();
-    public Object b;
+public final class urd implements cu7 {
+    public static final urd a = new urd();
 
-    public urd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        kr5.n();
-        return null;
+        throw null;
     }
 }

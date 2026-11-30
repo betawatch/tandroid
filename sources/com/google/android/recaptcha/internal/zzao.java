@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzao extends oib implements ft4 {
+final class zzao extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzar zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzao(zzar zzarVar, String str, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzao(zzar zzarVar, String str, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzarVar;
         this.zzc = str;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzao zzaoVar = new zzao(this.zzb, this.zzc, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzao zzaoVar = new zzao(this.zzb, this.zzc, kx2Var);
         zzaoVar.zzd = obj;
         return zzaoVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzao) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzao) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0038, code lost:
@@ -45,7 +45,7 @@ final class zzao extends oib implements ft4 {
     */
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
         } catch (Exception e) {
             zzar zzarVar = this.zzb;
@@ -53,7 +53,7 @@ final class zzao extends oib implements ft4 {
             obj = zzarVar.zzg(e, this);
         }
         if (i == 0) {
-            k0f.b(obj);
+            e2f.b(obj);
             zzhk zzhkVar = (zzhk) this.zzd;
             zzar zzarVar2 = this.zzb;
             int zza = zzarVar2.zza();
@@ -62,10 +62,10 @@ final class zzao extends oib implements ft4 {
             obj = new zzhf(37, zzanVar, new Integer(zza)).zza(zzhkVar, this);
         } else {
             if (i != 1) {
-                k0f.b(obj);
+                e2f.b(obj);
                 return (zzat) obj;
             }
-            k0f.b(obj);
+            e2f.b(obj);
         }
         return (zzat) obj;
     }

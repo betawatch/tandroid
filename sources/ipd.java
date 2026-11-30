@@ -1,37 +1,23 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ipd extends smd {
-    public final /* synthetic */ ppd c;
+public final class ipd extends c4 {
+    public static final Parcelable.Creator<ipd> CREATOR = new opd((byte) 0);
+    public final int a;
 
-    public ipd(ppd ppdVar) {
-        this.c = ppdVar;
+    public ipd(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        ppd ppdVar = this.c;
-        j7f.a(i, ppdVar.e);
-        Object[] objArr = ppdVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // bmd
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.e;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.s(parcel, r);
     }
 }

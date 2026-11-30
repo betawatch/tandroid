@@ -1,98 +1,142 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class ej9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+public final class ej9 implements sj9 {
+    public final /* synthetic */ hj9 a;
 
-    public ej9(Context context, int i) {
-        Drawable e = b00.e(context, i);
-        this.d = pqb.d6;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public ej9(hj9 hj9Var) {
+        this.a = hj9Var;
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
+    @Override // sj9
+    public final boolean E(tj9 tj9Var) {
+        hj9 hj9Var = this.a;
+        if (hj9Var.h == null || hj9Var.f == null || tj9Var.length() != 0) {
+            return false;
+        }
+        hj9Var.h.a(hj9Var.f);
+        return true;
+    }
+
+    @Override // sj9
+    public final void F() {
+        mk0 mk0Var;
+        hj9 hj9Var = this.a;
+        nl9 nl9Var = hj9Var.h;
+        if (nl9Var == null || (mk0Var = hj9Var.f) == null) {
             return;
         }
-        this.g = z;
-        invalidateSelf();
+        nl9Var.a(mk0Var);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(dp1.A(2, centerX, drawable), dp1.y(2, centerY, drawable), dp1.w(2, centerX, drawable), dp1.i(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = gl.M(9.0f) + centerX;
-            int M2 = gl.M(9.0f) + centerY;
-            int w0 = pqb.w0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = b00.e(context, R.drawable.star_premium_cutout);
-                this.c = e;
-                this.e = w0;
-                e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+    @Override // sj9
+    public final void K(CharSequence charSequence) {
+        nl9 nl9Var = this.a.h;
+        if (nl9Var == null || charSequence == null || charSequence.length() <= 0) {
+            return;
+        }
+        nl9Var.a.x4(charSequence.toString());
+    }
+
+    @Override // sj9
+    public final void M(Editable editable) {
+        hj9 hj9Var = this.a;
+        mk0 mk0Var = hj9Var.f;
+        if (mk0Var != null) {
+            mk0Var.s = true;
+            mk0Var.r = hj9Var.d.r2;
+        }
+        if (mk0Var != null) {
+            TL_iv.PageBlock pageBlock = mk0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                ((TL_iv.pageBlockDetails) pageBlock).title = cq9.f(editable);
             }
-            if (w0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = w0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = b00.e(context, R.drawable.star_premium);
-            }
-            this.c.setBounds(M - gl.M(9.0f), M2 - gl.M(9.0f), gl.M(9.0f) + M, gl.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - gl.M(9.0f), M2 - gl.M(9.0f), gl.M(9.0f) + M, gl.M(9.0f) + M2);
-            this.f.draw(canvas);
+        }
+        nl9 nl9Var = hj9Var.h;
+        if (nl9Var == null || hj9Var.f == null) {
+            return;
+        }
+        em9 em9Var = nl9Var.a;
+        rk9 rk9Var = em9Var.R3;
+        if (rk9Var != null) {
+            rk9Var.g();
+        }
+        em9Var.p3.onContentChanged();
+    }
+
+    @Override // sj9
+    public final void Q(tj9 tj9Var) {
+        mk0 mk0Var;
+        em9 em9Var;
+        ArrayList arrayList;
+        int indexOf;
+        hj9 hj9Var = this.a;
+        nl9 nl9Var = hj9Var.h;
+        if (nl9Var == null || (mk0Var = hj9Var.f) == null || (indexOf = (arrayList = (em9Var = nl9Var.a).t3).indexOf(mk0Var)) < 0) {
+            return;
+        }
+        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) mk0Var.b;
+        if (!pageblockdetails.open) {
+            pageblockdetails.open = true;
+            em9Var.g3.O(true);
+        }
+        int i = indexOf + 1;
+        if (i >= arrayList.size() || ((mk0) arrayList.get(i)).i || em9.w3((mk0) arrayList.get(i))) {
+            return;
+        }
+        em9Var.post(new yk9(em9Var, (mk0) arrayList.get(i), (byte) 25));
+    }
+
+    @Override // sj9
+    public final boolean S(boolean z) {
+        return false;
+    }
+
+    @Override // sj9
+    public final void e(tj9 tj9Var) {
+        nl9 nl9Var = this.a.h;
+        if (nl9Var != null) {
+            em9 em9Var = nl9Var.a;
+            em9Var.l4(tj9Var);
+            em9Var.p3.u(tj9Var, true);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return Math.max(gl.M(38.0f), this.b.getIntrinsicHeight());
+    @Override // sj9
+    public final boolean h() {
+        hj9 hj9Var = this.a;
+        nl9 nl9Var = hj9Var.h;
+        if (nl9Var == null || hj9Var.f == null) {
+            return false;
+        }
+        return nl9Var.a.Y4();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return Math.max(gl.M(38.0f), this.b.getIntrinsicWidth());
+    @Override // sj9
+    public final void q(tj9 tj9Var, int i, int i2) {
+        nl9 nl9Var;
+        ypb textSelectionHelper;
+        hj9 hj9Var = this.a;
+        if (hj9Var.n || i == i2 || (nl9Var = hj9Var.h) == null || (textSelectionHelper = nl9Var.a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        if (textSelectionHelper.w() && textSelectionHelper.W == hj9Var) {
+            return;
+        }
+        hj9Var.post(new iz0((Object) this, (Object) tj9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
+    @Override // sj9
+    public final boolean v(tj9 tj9Var) {
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    @Override // sj9
+    public final void m(int i, int i2) {
     }
 }

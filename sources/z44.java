@@ -1,50 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum z44 implements Parcelable {
-    b(9),
-    c(11),
-    d(18),
-    e(19),
-    f(20),
-    h(23),
-    n(27),
-    r(28),
-    s(29),
-    w(30),
-    x(35),
-    y(36);
+public final class z44 {
+    public final x44 a = new x44();
+    public final x44 b = new x44();
+    public final y44 c = new y44();
+    public final y44 d = new y44();
+    public final y44 e = new y44();
 
-    public static final Parcelable.Creator<z44> CREATOR = new knf(7);
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    z44(int i) {
-        this.a = i;
-    }
-
-    public static z44 a(int i) {
-        for (z44 z44Var : values()) {
-            if (i == z44Var.a) {
-                return z44Var;
-            }
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+            return;
         }
-        Locale locale = Locale.US;
-        throw new y44(me4.n(i, "Error code ", " is not supported"));
+        if (!ephemeralMessage.welcome) {
+            this.d.a.add(ephemeralMessage);
+            return;
+        }
+        TLRPC.TL_message b = a54.b(ephemeralMessage);
+        a77 a77Var = new a77(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+        b.flags |= 32768;
+        this.b.a(ephemeralMessage, b, a77Var);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else {
+            if (!ephemeralMessage.welcome) {
+                this.c.a.add(ephemeralMessage);
+                return;
+            }
+            TLRPC.TL_message b = a54.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new a77(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+        }
     }
 }

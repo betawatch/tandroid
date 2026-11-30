@@ -11,9 +11,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class gv1 extends FrameLayout implements hqb {
+public final class gv1 extends FrameLayout implements qrb {
     private Path a;
     public float b;
     public int c;
@@ -26,52 +26,52 @@ public final class gv1 extends FrameLayout implements hqb {
     public gv1(Context context) {
         super(context);
         this.a = new Path();
-        this.c = pqb.w0(null, pqb.Fi, false);
+        this.c = xrb.w0(null, xrb.Fi, false);
         this.d = true;
         TextView textView = new TextView(context);
         textView.setTextSize(1, 14.0f);
         textView.setSingleLine();
         textView.setAlpha(0.0f);
         textView.setGravity(17);
-        textView.setTypeface(gl.o());
-        addView(textView, que.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        textView.setTypeface(hl.o());
+        addView(textView, rwe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(gl.M(18.0f));
+        radialProgressView.setSize(hl.M(18.0f));
         radialProgressView.setAlpha(0.0f);
         radialProgressView.setScaleX(0.0f);
         radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, que.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(radialProgressView, rwe.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         View view = new View(context);
         this.h = view;
-        int i = pqb.Hi;
-        Drawable f0 = pqb.f0(pqb.w0(null, i, false), 2, -1);
-        jrb M = nrb.M(i);
+        int i = xrb.Hi;
+        Drawable f0 = xrb.f0(xrb.w0(null, i, false), 2, -1);
+        rsb M = vsb.M(i);
         view.setBackground(f0);
-        nrb.j(view, f0, null, M, null);
-        addView(view, que.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        vsb.j(view, f0, null, M, null);
+        addView(view, rwe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         setWillNotDraw(false);
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.Uf));
-        hashSet.add(Integer.valueOf(pqb.Fi));
+        hashSet.add(Integer.valueOf(xrb.Uf));
+        hashSet.add(Integer.valueOf(xrb.Fi));
     }
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
         canvas.save();
-        float height = (getHeight() - gl.M(32.0f)) / 2.0f;
-        float max = Math.max((getWidth() - this.f) - gl.M(4.0f), getHeight()) * this.b;
-        float M = gl.M(16.0f) + max;
-        RectF rectF = gl.P;
-        rectF.set(gl.M(14.0f) - max, (gl.M(4.0f) + height) - max, gl.M(6.0f) + this.f + max, (getHeight() - gl.M(12.0f)) + max);
+        float height = (getHeight() - hl.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - hl.M(4.0f), getHeight()) * this.b;
+        float M = hl.M(16.0f) + max;
+        RectF rectF = hl.P;
+        rectF.set(hl.M(14.0f) - max, (hl.M(4.0f) + height) - max, hl.M(6.0f) + this.f + max, (getHeight() - hl.M(12.0f)) + max);
         this.a.rewind();
         this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
         canvas.clipPath(this.a);
         canvas.drawColor(this.e);
         canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
-        canvas.translate(gl.M(10.0f), height);
+        canvas.translate(hl.M(10.0f), height);
         ep0 ep0Var = this.n;
         if (ep0Var != null) {
             ep0Var.setDrawBackgroundDrawable(false);
@@ -79,7 +79,7 @@ public final class gv1 extends FrameLayout implements hqb {
             this.n.setDrawBackgroundDrawable(true);
         }
         canvas.restore();
-        canvas.translate((1.0f - this.b) * (-gl.M(8.0f)), 0.0f);
+        canvas.translate((1.0f - this.b) * (-hl.M(8.0f)), 0.0f);
         super.draw(canvas);
         canvas.restore();
     }
@@ -106,25 +106,25 @@ public final class gv1 extends FrameLayout implements hqb {
 
     public void setProgress(float f) {
         this.b = f;
-        this.e = en2.f(f, pqb.w0(null, pqb.Uf, false), this.c);
+        this.e = fn2.f(f, xrb.w0(null, xrb.Uf, false), this.c);
         for (int i = 0; i < getChildCount(); i++) {
             getChildAt(i).setAlpha(f);
         }
         invalidate();
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         try {
             if (this.d) {
-                this.c = pqb.w0(null, pqb.Fi, false);
+                this.c = xrb.w0(null, xrb.Fi, false);
             }
             if (this.e != 0) {
-                this.e = en2.f(this.b, pqb.w0(null, pqb.Uf, false), this.c);
+                this.e = fn2.f(this.b, xrb.w0(null, xrb.Uf, false), this.c);
                 invalidate();
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 }

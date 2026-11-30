@@ -5,20 +5,20 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o81 implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ k91 b;
-    public final /* synthetic */ hd c;
+    public final /* synthetic */ id c;
     public final /* synthetic */ HashSet d;
     public final /* synthetic */ TLRPC.TL_inputGroupCallInviteMessage e;
     public final /* synthetic */ boolean f;
 
-    public /* synthetic */ o81(k91 k91Var, hd hdVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
+    public /* synthetic */ o81(k91 k91Var, id idVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
         this.a = b;
         this.b = k91Var;
-        this.c = hdVar;
+        this.c = idVar;
         this.d = hashSet;
         this.e = tL_inputGroupCallInviteMessage;
         this.f = z;
@@ -31,19 +31,19 @@ public final /* synthetic */ class o81 implements RequestDelegate {
                 final k91 k91Var = this.b;
                 k91Var.getClass();
                 final byte b = 0;
-                final hd hdVar = this.c;
+                final id idVar = this.c;
                 final HashSet hashSet = this.d;
                 final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
                 final boolean z = this.f;
-                gl.d3(new Runnable() { // from class: q81
+                hl.d3(new Runnable() { // from class: q81
                     @Override // java.lang.Runnable
                     public final void run() {
                         switch (b) {
                             case 0:
-                                k91Var.g0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                k91Var.h0(idVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
                                 break;
                             default:
-                                k91Var.f0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                k91Var.g0(idVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
                                 break;
                         }
                     }
@@ -52,19 +52,19 @@ public final /* synthetic */ class o81 implements RequestDelegate {
             default:
                 final byte b2 = 1;
                 final k91 k91Var2 = this.b;
-                final hd hdVar2 = this.c;
+                final id idVar2 = this.c;
                 final HashSet hashSet2 = this.d;
                 final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
                 final boolean z2 = this.f;
-                gl.d3(new Runnable() { // from class: q81
+                hl.d3(new Runnable() { // from class: q81
                     @Override // java.lang.Runnable
                     public final void run() {
                         switch (b2) {
                             case 0:
-                                k91Var2.g0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                k91Var2.h0(idVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
                                 break;
                             default:
-                                k91Var2.f0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                k91Var2.g0(idVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
                                 break;
                         }
                     }

@@ -1,6 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface cnb {
+public final class cnb extends FrameLayout {
+    public final fnb a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+
+    public cnb(fnb fnbVar, View view, boolean z) {
+        super(fnbVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = fnbVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(hl.M(12.66f), hl.M(9.33f), hl.M(12.66f), hl.M(9.33f));
+        }
+        addView(view, rwe.c(-1.0f, -1));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        fnb fnbVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = hl.M(10.0f);
+            float[] fArr = fnbVar.c;
+            float f = fnbVar.h;
+            boolean z2 = this.b;
+            float f2 = (z2 && this.d) ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            float f3 = (z2 && this.e) ? M : 0.0f;
+            fArr[3] = f3;
+            fArr[2] = f3;
+            boolean z3 = this.c;
+            float f4 = (z3 && this.e) ? M : 0.0f;
+            fArr[5] = f4;
+            fArr[4] = f4;
+            if (!z3 || !this.d) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = fnbVar.b;
+            path.rewind();
+            RectF rectF = hl.P;
+            rectF.set(f, f, getWidth() - f, ((this.c ? -1.0f : 1.0f) * f) + getHeight());
+            if (!this.e) {
+                rectF.right += fnbVar.f;
+            }
+            path2 = fnbVar.b;
+            path2.addRoundRect(rectF, fnbVar.c, Path.Direction.CW);
+            path3 = fnbVar.b;
+            canvas2.drawPath(path3, fnbVar.e);
+        } else {
+            float f5 = fnbVar.h;
+            float f6 = fnbVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, fnbVar.e);
+        }
+        super.onDraw(canvas2);
+    }
 }

@@ -1,71 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qb9 extends ep5 {
-    public static final qb9 r = new qb9();
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-    public final transient qb9 n;
-
-    public qb9(int i, Object[] objArr) {
-        this.e = objArr;
-        this.h = i;
-        this.f = false;
-        int o = i >= 2 ? aq5.o(i) : 0;
-        Object h = wb9.h(objArr, i, o, 0);
-        if (h instanceof Object[]) {
-            throw ((rp5) ((Object[]) h)[2]).a();
-        }
-        this.d = h;
-        Object h2 = wb9.h(objArr, i, o, 1);
-        if (h2 instanceof Object[]) {
-            throw ((rp5) ((Object[]) h2)[2]).a();
-        }
-        this.n = new qb9(h2, objArr, i, this);
-    }
-
-    @Override // sp5
-    public final tb9 c() {
-        boolean z = this.f;
-        return new tb9(this, this.e, z ? 1 : 0, this.h);
-    }
-
-    @Override // sp5
-    public final ub9 d() {
-        boolean z = this.f;
-        return new ub9(this, new vb9(z ? 1 : 0, this.h, this.e));
-    }
-
-    @Override // sp5, java.util.Map
-    public final Object get(Object obj) {
-        Object i = wb9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
-        if (i == null) {
-            return null;
-        }
-        return i;
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return this.h;
-    }
+public abstract class qb9 {
+    public int a = -1;
+    public RecyclerView b;
+    public fb9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final pb9 g;
+    public boolean h;
 
     public qb9() {
-        this.d = null;
-        this.e = new Object[0];
-        this.f = false;
-        this.h = 0;
-        this.n = this;
+        pb9 pb9Var = new pb9();
+        pb9Var.d = -1;
+        pb9Var.f = false;
+        pb9Var.g = 0;
+        pb9Var.a = 0;
+        pb9Var.b = 0;
+        pb9Var.c = TLObject.FLAG_31;
+        pb9Var.e = null;
+        this.g = pb9Var;
     }
 
-    public qb9(Object obj, Object[] objArr, int i, qb9 qb9Var) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = true;
-        this.h = i;
-        this.n = qb9Var;
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
+    }
+
+    public PointF a(int i) {
+        fb9 fb9Var = this.c;
+        if (fb9Var instanceof e76) {
+            return ((e76) fb9Var).D0(i);
+        }
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + e76.class.getCanonicalName());
+        return null;
+    }
+
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
+        }
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.x0((int) Math.signum(f), (int) Math.signum(a.y), null);
+            }
+        }
+        this.d = false;
+        View view = this.f;
+        pb9 pb9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.T(view) == this.a) {
+                View view2 = this.f;
+                rb9 rb9Var = recyclerView.v0;
+                g(view2, pb9Var);
+                pb9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            rb9 rb9Var2 = recyclerView.v0;
+            d(i, i2, pb9Var);
+            boolean z = pb9Var.d >= 0;
+            pb9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.s0.a();
+            }
+        }
+    }
+
+    public abstract void d(int i, int i2, pb9 pb9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, pb9 pb9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.v0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            fb9 fb9Var = this.c;
+            if (fb9Var.e == this) {
+                fb9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
+        }
+    }
+
+    public void e() {
     }
 }

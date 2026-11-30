@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class jv extends View implements pob, dw {
-    public final wj5 a;
+public final class jv extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public jv(Activity activity, wj5 wj5Var, dx dxVar) {
+    public jv(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.d = gl.M(18.0f);
-        this.a = wj5Var;
+        this.d = hl.M(18.0f);
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -33,7 +33,7 @@ public final class jv extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.h(this.a, 18.0f, bwVar.k() + bwVar.s);
+        return tn8.h(this.a, 18.0f, bwVar.m() + bwVar.s);
     }
 
     @Override // dw
@@ -42,7 +42,7 @@ public final class jv extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, bwVar.l() + bwVar.s);
+        return tn8.C(this.a, 18.0f, bwVar.n() + bwVar.s);
     }
 
     @Override // dw
@@ -51,14 +51,14 @@ public final class jv extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, bwVar.m() + bwVar.s);
+        return tn8.C(this.a, 18.0f, bwVar.o() + bwVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
-    @Override // pob
+    @Override // xpb
     public final void k(ArrayList arrayList) {
         bw bwVar = this.c;
         if (bwVar != null) {
@@ -71,7 +71,7 @@ public final class jv extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -80,7 +80,7 @@ public final class jv extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -117,10 +117,10 @@ public final class jv extends View implements pob, dw {
         TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
         if (pageblockrelatedarticles != null) {
             jvVar = this;
-            bw n = o.n(this.a, jvVar, null, pageblockrelatedarticles.title, size - gl.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
+            bw n = o.n(this.a, jvVar, null, pageblockrelatedarticles.title, size - hl.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
             jvVar.c = n;
             if (n != null) {
-                jvVar.e = ((gl.M(32.0f) - jvVar.c.d.getHeight()) / 2) + gl.M(6.0f);
+                jvVar.e = ((hl.M(32.0f) - jvVar.c.d.getHeight()) / 2) + hl.M(6.0f);
             }
         } else {
             jvVar = this;
@@ -129,7 +129,7 @@ public final class jv extends View implements pob, dw {
             jvVar.setMeasuredDimension(size, 1);
             return;
         }
-        jvVar.setMeasuredDimension(size, gl.M(38.0f));
+        jvVar.setMeasuredDimension(size, hl.M(38.0f));
         bw bwVar = jvVar.c;
         bwVar.s = jvVar.d;
         bwVar.w = jvVar.e;

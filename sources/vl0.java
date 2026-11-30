@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class vl0 implements View.OnAttachStateChangeListener {
     public final /* synthetic */ byte a;
@@ -32,22 +32,22 @@ public final class vl0 implements View.OnAttachStateChangeListener {
                 }
                 break;
             case 1:
-                enb enbVar = (enb) obj2;
-                enbVar.k = gm.update(enbVar.l, (View) obj, enbVar.k, enbVar.b);
+                mob mobVar = (mob) obj2;
+                mobVar.k = hm.update(mobVar.l, (View) obj, mobVar.k, mobVar.b);
                 break;
             default:
-                trc trcVar = (trc) obj2;
-                src srcVar = trcVar.m;
-                if (srcVar != null) {
-                    srcVar.setPaused(!trcVar.n);
+                dtc dtcVar = (dtc) obj2;
+                ctc ctcVar = dtcVar.m;
+                if (ctcVar != null) {
+                    ctcVar.setPaused(!dtcVar.n);
                 }
-                trcVar.a.isAttachedToWindow();
-                int i = trcVar.v0;
+                dtcVar.a.isAttachedToWindow();
+                int i = dtcVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        ep7.f(i).n(trcVar.x0, 68);
+                        lq7.f(i).n(dtcVar.x0, 68);
                     }
-                    trcVar.v0 = -1;
+                    dtcVar.v0 = -1;
                     break;
                 }
                 break;
@@ -76,46 +76,46 @@ public final class vl0 implements View.OnAttachStateChangeListener {
                 paint.setShader(null);
                 break;
             case 1:
-                gm.release((View) obj, ((enb) obj2).k);
+                hm.release((View) obj, ((mob) obj2).k);
                 break;
             default:
-                trc trcVar = (trc) obj2;
-                fl1 fl1Var = trcVar.a;
-                trcVar.f();
-                trcVar.M = false;
-                trcVar.N = 0L;
-                trcVar.k();
-                hsa hsaVar = trcVar.Z;
-                if (hsaVar != null) {
-                    hsaVar.d();
-                    trcVar.Z = null;
+                dtc dtcVar = (dtc) obj2;
+                fl1 fl1Var = dtcVar.a;
+                dtcVar.f();
+                dtcVar.M = false;
+                dtcVar.N = 0L;
+                dtcVar.k();
+                pta ptaVar = dtcVar.Z;
+                if (ptaVar != null) {
+                    ptaVar.d();
+                    dtcVar.Z = null;
                 }
-                trcVar.a0 = 1.0f;
+                dtcVar.a0 = 1.0f;
                 fl1Var.invalidate();
                 if (fl1Var.getParent() instanceof View) {
                     ((View) fl1Var.getParent()).invalidate();
                 }
-                trcVar.l();
-                cuc cucVar = trcVar.k;
-                WeakHashMap weakHashMap = cucVar.e;
+                dtcVar.l();
+                nvc nvcVar = dtcVar.k;
+                WeakHashMap weakHashMap = nvcVar.e;
                 weakHashMap.remove((fl1) obj);
                 if (weakHashMap.isEmpty()) {
-                    cucVar.a();
+                    nvcVar.a();
                 }
                 fl1Var.isAttachedToWindow();
-                int i = trcVar.v0;
+                int i = dtcVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        ep7.f(i).n(trcVar.x0, 68);
+                        lq7.f(i).n(dtcVar.x0, 68);
                     }
-                    trcVar.v0 = -1;
+                    dtcVar.v0 = -1;
                 }
-                src srcVar = trcVar.m;
-                if (srcVar != null) {
-                    srcVar.setPaused(true);
+                ctc ctcVar = dtcVar.m;
+                if (ctcVar != null) {
+                    ctcVar.setPaused(true);
                 }
-                trcVar.l.stop();
-                trcVar.H = false;
+                dtcVar.l.stop();
+                dtcVar.H = false;
                 break;
         }
     }

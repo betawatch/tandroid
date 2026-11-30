@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class t71 extends iha {
+public final class t71 extends oia {
     public final /* synthetic */ o71 m0;
     public final /* synthetic */ u71 n0;
 
@@ -15,7 +15,7 @@ public final class t71 extends iha {
         this.m0 = o71Var;
     }
 
-    @Override // iha
+    @Override // oia
     public final void a() {
         x71 x71Var = this.n0.n;
         o71 o71Var = this.m0;

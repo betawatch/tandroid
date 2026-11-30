@@ -1,25 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xt9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class xt9 extends xc3 {
-    @Override // xc3
-    public final void a(Context context, int i, x30 x30Var, Handler handler, w64 w64Var, ArrayList arrayList) {
-        arrayList.add(new wt9(context, this.b, handler, w64Var, x30Var));
+    public /* synthetic */ xt9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
-    @Override // xc3
-    public final void c(Context context, int i, Handler handler, w64 w64Var, ArrayList arrayList) {
-        eo6 eo6Var = new eo6(context);
-        eo6Var.c = this.b;
-        eo6Var.d = (short) 5000;
-        eo6Var.e = handler;
-        eo6Var.f = w64Var;
-        eo6Var.g = (byte) 50;
-        arrayList.add(new yt9(eo6Var));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new xt9(iArr, runnable, b2));
+                break;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

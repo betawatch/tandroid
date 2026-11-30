@@ -1,119 +1,132 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class tzc extends q44 {
-    public final pe6 s0;
-    public boolean t0;
-    public int u0;
-    public int v0;
-    public final qzc w0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class tzc {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    public tzc(Context context, PointF pointF, int i, qzc qzcVar, float f, int i2) {
-        super(context, pointF);
-        pe6 pe6Var = new pe6(context, f);
-        this.s0 = pe6Var;
-        pe6Var.setMaxWidth(i2);
-        pe6Var.e(0, this.u0);
-        this.w0 = qzcVar;
-        String str = qzcVar.c;
-        String a = qzcVar.a();
-        pe6Var.d(i, str);
-        pe6Var.setText(a);
-        m();
-        addView(pe6Var, que.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
-    }
-
-    @Override // q44
-    public final p44 a() {
-        return new szc(this, getContext());
-    }
-
-    public int getColor() {
-        return this.u0;
-    }
-
-    @Override // q44
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override // q44
-    public i89 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new i89();
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
+    
+        if (r1 == false) goto L36;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(File file, File file2) {
+        boolean z = false;
+        if (file == null) {
+            return false;
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = ck9.e(M, 2.0f, getPositionX(), scaleX);
-        return new i89(e, ck9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        if (file.equals(file2)) {
+            return true;
+        }
+        synchronized (b) {
+            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
+            try {
+                FileInputStream fileInputStream = new FileInputStream(file);
+                try {
+                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
+                    try {
+                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                        fileOutputStream.getFD().sync();
+                        fileOutputStream.close();
+                        fileInputStream.close();
+                        z = file3.renameTo(file2);
+                    } finally {
+                    }
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
+        return z;
     }
 
-    @Override // q44
-    public float getStickyPaddingBottom() {
-        return this.s0.K;
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (file2.exists()) {
+            return file2;
+        }
+        synchronized (b) {
+            File file3 = new File(a.h(), str);
+            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
+        }
     }
 
-    @Override // q44
-    public float getStickyPaddingLeft() {
-        return this.s0.J;
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
+    
+        if (r0 == false) goto L28;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        boolean z = false;
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                try {
+                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                        fileOutputStream.close();
+                        return false;
+                    }
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    z = file2.renameTo(file);
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
     }
 
-    @Override // q44
-    public float getStickyPaddingRight() {
-        return this.s0.J;
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
+        } else {
+            str2 = Utilities.a(str) + ".wp";
+        }
+        return b(str2);
     }
 
-    @Override // q44
-    public float getStickyPaddingTop() {
-        return this.s0.K;
-    }
-
-    public int getType() {
-        return this.v0;
-    }
-
-    public int getTypesCount() {
-        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.t0 = true;
-        this.u0 = i;
-    }
-
-    @Override // q44
-    public void setIsVideo(boolean z) {
-        this.s0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.v0 = i;
-        this.s0.e(i, this.u0);
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        return b(str);
     }
 }

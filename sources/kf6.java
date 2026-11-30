@@ -1,41 +1,43 @@
 // default package
 
-import android.util.Log;
-import java.io.Writer;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class kf6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
+public final /* synthetic */ class kf6 implements yt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rf6 b;
 
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
+    public /* synthetic */ kf6(rf6 rf6Var, byte b) {
+        this.a = b;
+        this.b = rf6Var;
     }
 
-    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        a();
-    }
-
-    @Override // java.io.Writer, java.io.Flushable
-    public final void flush() {
-        a();
-    }
-
-    @Override // java.io.Writer
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
+    @Override // yt2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        rf6 rf6Var = this.b;
+        switch (b) {
+            case 0:
+                rf6Var.m((Location) obj);
+                break;
+            default:
+                Integer num = (Integer) obj;
+                rf6Var.getClass();
+                int intValue = num.intValue();
+                boolean z = true;
+                if (intValue == 0) {
+                    Utilities.d.c(new vec((byte) 25, rf6Var, z));
+                    break;
+                } else if (intValue == 1) {
+                    Utilities.d.c(new lf6(rf6Var, num, (byte) 0));
+                    break;
+                } else if (intValue == 2) {
+                    Utilities.d.c(new if6(rf6Var, (byte) 3));
+                    break;
+                }
+                break;
         }
     }
 }

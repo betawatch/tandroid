@@ -1,104 +1,41 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
+import java.io.BufferedOutputStream;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class k3d implements ServiceConnection, IBinder.DeathRecipient {
-    public final /* synthetic */ x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile im5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final snc y = new snc(this, (byte) 26);
-
-    public k3d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.E.q(this, "died");
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.q(this, "died");
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.q(this, "no binding");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v7, types: [im5] */
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        hm5 hm5Var;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof im5)) {
-                    hm5 hm5Var2 = new hm5();
-                    hm5Var2.a = iBinder;
-                    hm5Var = hm5Var2;
-                } else {
-                    hm5Var = (im5) queryLocalInterface;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class k3d extends BufferedOutputStream {
+    public final void a(j3d j3dVar) {
+        byte[] bArr;
+        write((j3dVar.a ? 128 : 0) | (j3dVar.b ? 64 : 0) | (j3dVar.c ? 32 : 0) | (j3dVar.d ? 16 : 0) | (j3dVar.e & 15));
+        byte[] bArr2 = j3dVar.g;
+        int length = bArr2 == null ? 0 : bArr2.length;
+        write(length <= 125 ? length | 128 : length <= 65535 ? lq7.c4 : 255);
+        byte[] bArr3 = j3dVar.g;
+        int length2 = bArr3 == null ? 0 : bArr3.length;
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & lq7.d4), (byte) (length2 & lq7.d4)};
+            } else {
+                bArr = new byte[8];
+                for (int i = 7; i >= 0; i--) {
+                    bArr[i] = (byte) (length2 & lq7.d4);
+                    length2 >>>= 8;
                 }
-                try {
-                    hm5Var.v(o.b());
-                    this.d = hm5Var;
-                    if (g11.a) {
-                        StringBuilder sb = new StringBuilder("process ");
-                        sb.append(this.a);
-                        sb.append(" up in ");
-                        sb.append(SystemClock.uptimeMillis() - this.x);
-                        sb.append(" ms");
-                        sb.append(this.b ? " (app zygote)" : "");
-                        Log.d("WidgetEngine", sb.toString());
-                    }
-                    if (this.r) {
-                        try {
-                            hm5Var.L();
-                        } catch (RemoteException unused) {
-                        }
-                    }
-                    this.E.a.notifyAll();
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
             }
+            write(bArr);
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.q(this, "died");
+        byte[] bArr4 = new byte[4];
+        si7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = j3dVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i2 = 0; i2 < bArr5.length; i2++) {
+            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & lq7.d4);
+        }
+        write(bArr6);
     }
 }

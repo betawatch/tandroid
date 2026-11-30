@@ -1,24 +1,13 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l2c implements ed {
-    public final /* synthetic */ n2c a;
-
-    public /* synthetic */ l2c(n2c n2cVar) {
-        this.a = n2cVar;
-    }
-
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        q2c q2cVar = this.a.a;
-        Iterator it = q2cVar.e.iterator();
-        while (it.hasNext()) {
-            q2cVar.X(((Integer) it.next()).intValue());
-        }
-        q2cVar.e.clear();
-        q2cVar.Y();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class l2c implements RequestDelegate {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

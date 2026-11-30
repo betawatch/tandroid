@@ -1,61 +1,46 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class phc extends nhc implements Choreographer$VsyncCallback {
-    public final Handler e;
+public final class phc extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    public phc(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = xec.q(null);
+    public phc(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    @Override // nhc
-    public final void a() {
-        this.b.registerDisplayListener(this, xec.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
-    @Override // nhc
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
-    public final /* synthetic */ void c() {
-        this.a.postVsyncCallback(this);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        qhc qhcVar = new qhc();
+        qhcVar.b = (VectorDrawable) this.a.newDrawable();
+        return qhcVar;
     }
 
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        qhc qhcVar = new qhc();
+        qhcVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return qhcVar;
     }
 
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new l1c(this, (byte) 15), 500L);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        qhc qhcVar = new qhc();
+        qhcVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return qhcVar;
     }
 }

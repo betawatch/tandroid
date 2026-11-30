@@ -1,47 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.LruCache;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ikf extends c4 {
-    public static final Parcelable.Creator<ikf> CREATOR = new knf((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+public final class ikf extends LruCache {
+    public final /* synthetic */ iw6 a;
 
-    public static ikf b(zm3 zm3Var) {
-        ikf ikfVar = new ikf();
-        rc0 rc0Var = (rc0) zm3Var.b;
-        ikfVar.a = rc0Var.a;
-        ikfVar.b = rc0Var.b;
-        ikfVar.e = rc0Var.c;
-        ikfVar.c = 0;
-        ikfVar.d = 0L;
-        return ikfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ikf(iw6 iw6Var) {
+        super(20);
+        this.a = iw6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        int i2 = this.a;
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        a1f.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        a1f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        a1f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        a1f.s(parcel, r);
+    @Override // android.util.LruCache
+    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = this.a.g;
+        Integer num = (Integer) obj;
+        if (z) {
+            r0f.h(arrayList);
+            arrayList.add(num);
+        }
     }
 }

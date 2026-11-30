@@ -30,7 +30,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ys implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -43,191 +43,186 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
 
     private final boolean a(View view) {
         cv1 cv1Var;
-        final xga xgaVar = (xga) this.b;
-        mi3 mi3Var = xgaVar.o1;
-        boolean z = xgaVar.c2;
-        Activity activity = xgaVar.b2;
+        final dia diaVar = (dia) this.b;
+        pi3 pi3Var = diaVar.o1;
+        boolean z = diaVar.c2;
+        Activity activity = diaVar.b2;
         final byte b = 0;
         if (activity == null) {
             return false;
         }
-        LinearLayout linearLayout = new LinearLayout(xgaVar.getContext());
+        LinearLayout linearLayout = new LinearLayout(diaVar.getContext());
         final byte b2 = 1;
         linearLayout.setOrientation(1);
         byte b3 = 2;
-        if (xgaVar.I1 != null) {
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, xgaVar.J0);
+        if (diaVar.I1 != null) {
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, diaVar.J0);
             if (z) {
-                nrb.h(pqb.Wg, xgaVar.J0, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                vsb.h(xrb.Wg, diaVar.J0, actionBarPopupWindow$ActionBarPopupWindowLayout);
             }
             actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new gga(xgaVar, (byte) 0));
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new sfa(xgaVar, b3));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new mha(diaVar, (byte) 0));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new yga(diaVar, b3));
             actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
-            final a8 a8Var = new a8(1, xgaVar.J0, xgaVar.getContext(), true, false);
+            final a8 a8Var = new a8(1, diaVar.J0, diaVar.getContext(), true, false);
             if (z) {
-                a8Var.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
+                a8Var.setTextColor(xrb.v0(xrb.eh, diaVar.J0));
             }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var, que.o(-1, 48));
-            a8Var.j(sc6.M0(2131745051, null), 0, null);
-            xgaVar.D2 = true;
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var, rwe.o(-1, 48));
+            a8Var.j(xd6.M0(2131745051, null), 0, null);
+            diaVar.D2 = true;
             a8Var.setChecked(true);
-            final a8 a8Var2 = new a8(1, xgaVar.J0, xgaVar.getContext(), false, true);
+            final a8 a8Var2 = new a8(1, diaVar.J0, diaVar.getContext(), false, true);
             if (z) {
-                a8Var2.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
+                a8Var2.setTextColor(xrb.v0(xrb.eh, diaVar.J0));
             }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var2, que.o(-1, 48));
-            a8Var2.j(sc6.M0(2131749054, null), 0, null);
-            a8Var2.setChecked(!xgaVar.D2);
-            a8Var.setOnClickListener(new View.OnClickListener() { // from class: vfa
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var2, rwe.o(-1, 48));
+            a8Var2.j(xd6.M0(2131749054, null), 0, null);
+            a8Var2.setChecked(!diaVar.D2);
+            a8Var.setOnClickListener(new View.OnClickListener() { // from class: bha
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view2) {
                     byte b4 = b;
                     a8 a8Var3 = a8Var2;
                     a8 a8Var4 = a8Var;
-                    xga xgaVar2 = xgaVar;
+                    dia diaVar2 = diaVar;
                     switch (b4) {
                         case 0:
-                            xgaVar2.D2 = true;
+                            diaVar2.D2 = true;
                             a8Var4.setChecked(true);
-                            a8Var3.setChecked(!xgaVar2.D2);
+                            a8Var3.setChecked(!diaVar2.D2);
                             break;
                         default:
-                            xgaVar2.D2 = false;
+                            diaVar2.D2 = false;
                             a8Var4.setChecked(false);
-                            a8Var3.setChecked(!xgaVar2.D2);
+                            a8Var3.setChecked(!diaVar2.D2);
                             break;
                     }
                 }
             });
-            a8Var2.setOnClickListener(new View.OnClickListener() { // from class: vfa
+            a8Var2.setOnClickListener(new View.OnClickListener() { // from class: bha
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view2) {
                     byte b4 = b2;
                     a8 a8Var3 = a8Var2;
                     a8 a8Var4 = a8Var;
-                    xga xgaVar2 = xgaVar;
+                    dia diaVar2 = diaVar;
                     switch (b4) {
                         case 0:
-                            xgaVar2.D2 = true;
+                            diaVar2.D2 = true;
                             a8Var4.setChecked(true);
-                            a8Var3.setChecked(!xgaVar2.D2);
+                            a8Var3.setChecked(!diaVar2.D2);
                             break;
                         default:
-                            xgaVar2.D2 = false;
+                            diaVar2.D2 = false;
                             a8Var4.setChecked(false);
-                            a8Var3.setChecked(!xgaVar2.D2);
+                            a8Var3.setChecked(!diaVar2.D2);
                             break;
                     }
                 }
             });
-            xga.R0(actionBarPopupWindow$ActionBarPopupWindowLayout, pqb.I5, xgaVar.J0);
-            linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, que.k(0.0f, 0.0f, 0.0f, -8.0f, -1, -2));
+            dia.R0(actionBarPopupWindow$ActionBarPopupWindowLayout, xrb.I5, diaVar.J0);
+            linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, rwe.k(0.0f, 0.0f, 0.0f, -8.0f, -1, -2));
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, xgaVar.J0);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, diaVar.J0);
         if (z) {
-            nrb.h(pqb.Wg, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+            vsb.h(xrb.Wg, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
         }
         actionBarPopupWindow$ActionBarPopupWindowLayout2.setAnimationEnabled(false);
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.setOnTouchListener(new gga(xgaVar, (byte) 1));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setOnTouchListener(new mha(diaVar, (byte) 1));
         byte b4 = 3;
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.setDispatchKeyEventListener(new sfa(xgaVar, b4));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setDispatchKeyEventListener(new yga(diaVar, b4));
         actionBarPopupWindow$ActionBarPopupWindowLayout2.setShownFromBottom(false);
-        a8 a8Var3 = new a8(0, xgaVar.J0, xgaVar.getContext(), true, true);
+        a8 a8Var3 = new a8(0, diaVar.J0, diaVar.getContext(), true, true);
         if (z) {
-            a8Var3.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
-            a8Var3.setIconColor(pqb.v0(pqb.H6, xgaVar.J0));
+            a8Var3.setTextColor(xrb.v0(xrb.eh, diaVar.J0));
+            a8Var3.setIconColor(xrb.v0(xrb.H6, diaVar.J0));
         }
-        a8Var3.j(sc6.M0(2131745303, null), R.drawable.input_notify_off, null);
-        a8Var3.setMinimumWidth(gl.M(196.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var3, que.o(-1, 48));
-        a8Var3.setOnClickListener(new rfa(xgaVar, b3));
-        a8 a8Var4 = new a8(0, xgaVar.J0, xgaVar.getContext(), true, true);
+        a8Var3.j(xd6.M0(2131745303, null), R.drawable.input_notify_off, null);
+        a8Var3.setMinimumWidth(hl.M(196.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var3, rwe.o(-1, 48));
+        a8Var3.setOnClickListener(new xga(diaVar, b3));
+        a8 a8Var4 = new a8(0, diaVar.J0, diaVar.getContext(), true, true);
         if (z) {
-            a8Var4.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
-            a8Var4.setIconColor(pqb.v0(pqb.H6, xgaVar.J0));
+            a8Var4.setTextColor(xrb.v0(xrb.eh, diaVar.J0));
+            a8Var4.setIconColor(xrb.v0(xrb.H6, diaVar.J0));
         }
-        a8Var4.j(sc6.M0(2131745321, null), R.drawable.msg_send, null);
-        a8Var4.setMinimumWidth(gl.M(196.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var4, que.o(-1, 48));
-        a8Var4.setOnClickListener(new rfa(xgaVar, b4));
-        xga.R0(actionBarPopupWindow$ActionBarPopupWindowLayout2, pqb.I5, xgaVar.J0);
-        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, que.o(-1, -2));
+        a8Var4.j(xd6.M0(2131745321, null), R.drawable.msg_send, null);
+        a8Var4.setMinimumWidth(hl.M(196.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var4, rwe.o(-1, 48));
+        a8Var4.setOnClickListener(new xga(diaVar, b4));
+        dia.R0(actionBarPopupWindow$ActionBarPopupWindowLayout2, xrb.I5, diaVar.J0);
+        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, rwe.o(-1, -2));
         m8 m8Var = new m8(linearLayout, -2, -2);
-        xgaVar.E2 = m8Var;
+        diaVar.E2 = m8Var;
         m8Var.b = false;
         m8Var.setAnimationStyle(R.style.PopupContextAnimation2);
-        xgaVar.E2.setOutsideTouchable(true);
-        xgaVar.E2.setClippingEnabled(true);
-        xgaVar.E2.setInputMethodMode(2);
-        xgaVar.E2.setSoftInputMode(0);
-        xgaVar.E2.getContentView().setFocusableInTouchMode(true);
-        boolean z2 = kha.a;
-        SharedPreferences.Editor edit = ce7.e1().edit();
+        diaVar.E2.setOutsideTouchable(true);
+        diaVar.E2.setClippingEnabled(true);
+        diaVar.E2.setInputMethodMode(2);
+        diaVar.E2.setSoftInputMode(0);
+        diaVar.E2.getContentView().setFocusableInTouchMode(true);
+        boolean z2 = qia.a;
+        SharedPreferences.Editor edit = ef7.e1().edit();
         edit.putInt("scheduledOrNoSoundHintShows", 3);
         edit.apply();
-        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
-        xgaVar.E2.setFocusable(true);
+        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31));
+        diaVar.E2.setFocusable(true);
         int[] iArr = new int[2];
-        mi3Var.getLocationInWindow(iArr);
-        xgaVar.E2.showAtLocation(mi3Var, 51, gl.M(8.0f) + ((mi3Var.getMeasuredWidth() + iArr[0]) - linearLayout.getMeasuredWidth()), (!xgaVar.d || (cv1Var = xgaVar.a2) == null || cv1Var.m1.getMeasuredHeight() <= gl.M(58.0f)) ? (iArr[1] - linearLayout.getMeasuredHeight()) - gl.M(2.0f) : mi3Var.getMeasuredHeight() + iArr[1]);
-        xgaVar.E2.b();
+        pi3Var.getLocationInWindow(iArr);
+        diaVar.E2.showAtLocation(pi3Var, 51, hl.M(8.0f) + ((pi3Var.getMeasuredWidth() + iArr[0]) - linearLayout.getMeasuredWidth()), (!diaVar.d || (cv1Var = diaVar.a2) == null || cv1Var.m1.getMeasuredHeight() <= hl.M(58.0f)) ? (iArr[1] - linearLayout.getMeasuredHeight()) - hl.M(2.0f) : pi3Var.getMeasuredHeight() + iArr[1]);
+        diaVar.E2.b();
         try {
-            mi3Var.performHapticFeedback(3, 2);
+            pi3Var.performHapticFeedback(3, 2);
         } catch (Exception unused) {
         }
         return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:192:0x043e, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:190:0x0439, code lost:
     
-        if (((kp6) r7).g == null) goto L193;
+        if (((nq6) r8).g == null) goto L192;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:197:0x044a, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:195:0x0445, code lost:
     
-        if (r12.b() != false) goto L198;
+        if (r11.b() != false) goto L197;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:205:0x045c, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:203:0x0457, code lost:
     
-        if (r10.isEmpty() != false) goto L206;
+        if (r10.isEmpty() != false) goto L205;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:168:0x03f4  */
-    /* JADX WARN: Removed duplicated region for block: B:230:0x0490 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:234:0x0499 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:238:0x04a4  */
-    /* JADX WARN: Removed duplicated region for block: B:243:0x04ba  */
-    /* JADX WARN: Removed duplicated region for block: B:247:0x04fb  */
-    /* JADX WARN: Removed duplicated region for block: B:250:0x052a  */
-    /* JADX WARN: Removed duplicated region for block: B:252:0x04ff  */
-    /* JADX WARN: Removed duplicated region for block: B:253:0x04bf  */
-    /* JADX WARN: Type inference failed for: r1v66, types: [gv5] */
-    /* JADX WARN: Type inference failed for: r6v20, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r6v21, types: [java.util.Collection] */
-    /* JADX WARN: Type inference failed for: r6v24, types: [java.util.Collection] */
-    /* JADX WARN: Type inference failed for: r8v1 */
-    /* JADX WARN: Type inference failed for: r8v11 */
-    /* JADX WARN: Type inference failed for: r8v2, types: [boolean] */
+    /* JADX WARN: Removed duplicated region for block: B:166:0x03ed  */
+    /* JADX WARN: Removed duplicated region for block: B:228:0x048e A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:232:0x0497 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:236:0x04a2  */
+    /* JADX WARN: Removed duplicated region for block: B:241:0x04b9  */
+    /* JADX WARN: Removed duplicated region for block: B:244:0x04f9  */
+    /* JADX WARN: Removed duplicated region for block: B:247:0x0529  */
+    /* JADX WARN: Removed duplicated region for block: B:249:0x04fd  */
+    /* JADX WARN: Removed duplicated region for block: B:250:0x04bd  */
+    /* JADX WARN: Type inference failed for: r15v0 */
+    /* JADX WARN: Type inference failed for: r15v2, types: [boolean, byte, int] */
+    /* JADX WARN: Type inference failed for: r15v3 */
     @Override // android.view.View.OnLongClickListener
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onLongClick(View view) {
-        ?? r8;
-        int backgroundColor;
         WebBackForwardList webBackForwardList;
-        TLRPC.User X1;
-        boolean b;
         boolean z;
         boolean z2;
-        gv5 I;
-        ef8 ef8Var;
+        TLRPC.User X1;
+        boolean b;
         boolean z3;
+        boolean z4;
+        jw5 I;
+        mg8 mg8Var;
         boolean lambda$show$8;
         byte b2 = this.a;
-        byte b3 = 29;
         Object obj = this.b;
-        byte b4 = 1;
+        byte b3 = 1;
+        ?? r15 = 0;
         switch (b2) {
             case 0:
                 final o oVar = (o) obj;
@@ -235,17 +230,11 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                 if (oVar.v0[0] != null) {
                     float f = oVar.i0.N.d;
                     sw swVar = oVar.L;
-                    gv5 I2 = gv5.I(swVar != null ? swVar.c : oVar.g0, null, view);
-                    if (kha.s0) {
-                        r8 = 0;
-                        backgroundColor = pqb.w0(null, pqb.Gl, false);
-                    } else {
-                        r8 = 0;
-                        backgroundColor = oVar.v0[0].getBackgroundColor();
-                    }
-                    int w0 = kha.s0 ? pqb.w0(null, pqb.G6, r8) : gl.B(oVar.v0[r8].getBackgroundColor()) >= 0.721f ? -16777216 : -1;
-                    int p1 = pqb.p1(0.65f, w0);
-                    nv0 webView = oVar.v0[r8].getWebView();
+                    jw5 I2 = jw5.I(swVar != null ? swVar.c : oVar.g0, null, view);
+                    int w0 = qia.s0 ? xrb.w0(null, xrb.Gl, false) : oVar.v0[0].getBackgroundColor();
+                    int w02 = qia.s0 ? xrb.w0(null, xrb.G6, false) : hl.B(oVar.v0[0].getBackgroundColor()) >= 0.721f ? -16777216 : -1;
+                    int p1 = xrb.p1(0.65f, w02);
+                    nv0 webView = oVar.v0[0].getWebView();
                     if (webView != null) {
                         WebBackForwardList copyBackForwardList = webView.copyBackForwardList();
                         int currentIndex = copyBackForwardList.getCurrentIndex();
@@ -253,7 +242,7 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                             int i = 0;
                             while (i < currentIndex) {
                                 WebHistoryItem itemAtIndex = copyBackForwardList.getItemAtIndex(i);
-                                I2.b(0, itemAtIndex.getTitle(), new at(currentIndex, i, (Object) webView, (byte) 0), false);
+                                I2.b(r15, itemAtIndex.getTitle(), new at(currentIndex, i, webView, (byte) r15), r15);
                                 a8 B = I2.B();
                                 if (B != null) {
                                     B.setSubtext(itemAtIndex.getUrl());
@@ -263,13 +252,14 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                                     }
                                     webBackForwardList = copyBackForwardList;
                                     B.j(itemAtIndex.getTitle(), 0, new xt(bitmap, new Paint(3), (byte) 0));
-                                    B.setTextColor(w0);
+                                    B.setTextColor(w02);
                                     B.setSubtextColor(p1);
                                 } else {
                                     webBackForwardList = copyBackForwardList;
                                 }
                                 i++;
                                 copyBackForwardList = webBackForwardList;
+                                r15 = 0;
                             }
                         }
                     }
@@ -277,14 +267,14 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                         Object obj2 = arrayList.get(size);
                         if (obj2 instanceof zv) {
                             zv zvVar = (zv) obj2;
-                            final byte b5 = 0;
+                            final byte b4 = 0;
                             I2.b(0, zvVar.b(), new Runnable() { // from class: bt
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    byte b6 = b5;
+                                    byte b5 = b4;
                                     int i2 = size;
                                     o oVar2 = oVar;
-                                    switch (b6) {
+                                    switch (b5) {
                                         case 0:
                                             oVar2.E(i2);
                                             break;
@@ -302,20 +292,20 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                                     bitmap2 = zvVar.F;
                                 }
                                 B2.j(zvVar.b(), 0, new xt(bitmap2, new Paint(3), (byte) 1));
-                                B2.setTextColor(w0);
+                                B2.setTextColor(w02);
                                 B2.setSubtextColor(p1);
-                                B2.d(w0, w0);
+                                B2.d(w02, w02);
                             }
                         } else if (obj2 instanceof TLRPC.WebPage) {
                             TLRPC.WebPage webPage = (TLRPC.WebPage) obj2;
-                            final byte b6 = 1;
+                            final byte b5 = 1;
                             I2.b(0, webPage.title, new Runnable() { // from class: bt
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    byte b62 = b6;
+                                    byte b52 = b5;
                                     int i2 = size;
                                     o oVar2 = oVar;
-                                    switch (b62) {
+                                    switch (b52) {
                                         case 0:
                                             oVar2.E(i2);
                                             break;
@@ -327,22 +317,22 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                             }, false);
                             a8 B3 = I2.B();
                             if (B3 != null) {
-                                m49 m49Var = B3.c;
+                                s59 s59Var = B3.c;
                                 B3.j(webPage.title, R.drawable.msg_instant, null);
-                                B3.setTextColor(w0);
+                                B3.setTextColor(w02);
                                 if (!TextUtils.isEmpty(webPage.site_name)) {
                                     B3.setSubtext(webPage.site_name);
                                 }
                                 B3.setSubtextColor(p1);
-                                m49Var.getLayoutParams().width = gl.M(24.0f);
-                                m49Var.setScaleX(1.45f);
-                                m49Var.setScaleY(1.45f);
-                                B3.d(w0, w0);
+                                s59Var.getLayoutParams().width = hl.M(24.0f);
+                                s59Var.setScaleX(1.45f);
+                                s59Var.setScaleY(1.45f);
+                                B3.d(w02, w02);
                             }
                         }
                     }
-                    I2.Z(pqb.K(gl.M(40.0f), oVar.i0.getBackgroundColor()));
-                    I2.S(backgroundColor);
+                    I2.Z(xrb.K(hl.M(40.0f), oVar.i0.getBackgroundColor()));
+                    I2.S(w0);
                     if (I2.A() > 0) {
                         oVar.j(new ct(oVar, I2, f, (byte) 0));
                         return true;
@@ -352,40 +342,38 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
             case 1:
                 i81 i81Var = (i81) obj;
                 l81 l81Var = i81Var.y;
-                if (i81Var.n == null) {
-                    return false;
-                }
-                int i2 = -1;
-                int i3 = -1;
-                for (int i4 = 0; i4 < i81Var.d; i4++) {
-                    j81 j81Var = (j81) i81Var.n.get(i4, null);
-                    if (j81Var != null) {
-                        if (i3 == -1) {
-                            i3 = j81Var.h;
+                if (i81Var.n != null) {
+                    int i2 = -1;
+                    int i3 = -1;
+                    for (int i4 = 0; i4 < i81Var.d; i4++) {
+                        j81 j81Var = (j81) i81Var.n.get(i4, null);
+                        if (j81Var != null) {
+                            if (i3 == -1) {
+                                i3 = j81Var.h;
+                            }
+                            i2 = j81Var.h;
                         }
-                        i2 = j81Var.h;
+                    }
+                    if (i3 >= 0 && i2 >= 0) {
+                        l81Var.H = true;
+                        l81Var.Q = i3;
+                        l81Var.R = i2;
+                        l81Var.B0();
+                        l81Var.s0();
                     }
                 }
-                if (i3 < 0 || i2 < 0) {
-                    return false;
-                }
-                l81Var.H = true;
-                l81Var.Q = i3;
-                l81Var.R = i2;
-                l81Var.B0();
-                l81Var.r0();
                 return false;
             case 2:
                 os1 os1Var = (os1) obj;
                 cv1 cv1Var = os1Var.c;
-                if (gl.P1() || (cv1Var.j8() && !cec.v(cv1Var.f))) {
+                if (hl.P1() || (cv1Var.i8() && !jfc.v(cv1Var.f))) {
                     return false;
                 }
                 os1Var.b = os1Var.a;
-                cv1Var.xa(true);
+                cv1Var.wa(true);
                 return true;
             case 3:
-                ((c43) obj).c.callOnClick();
+                ((e43) obj).c.callOnClick();
                 return true;
             case 4:
                 final FragmentContextView fragmentContextView = (FragmentContextView) obj;
@@ -393,8 +381,8 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                 final float A = MediaController.z().A(fragmentContextView.W);
                 fragmentContextView.I.e(false, A);
                 v7 v7Var = fragmentContextView.I;
-                int i5 = pqb.G8;
-                nrb.h(i5, fragmentContextView.q0, v7Var);
+                int i5 = xrb.G8;
+                vsb.h(i5, fragmentContextView.q0, v7Var);
                 v7 v7Var2 = fragmentContextView.I;
                 v7Var2.O = fragmentContextView.h instanceof cv1;
                 v7Var2.G.setShader(null);
@@ -404,237 +392,245 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                     bitmap3.recycle();
                     v7Var2.f = null;
                 }
-                fragmentContextView.G.I(pqb.w0(null, i5, false));
+                fragmentContextView.G.I(xrb.w0(null, i5, false));
                 fragmentContextView.G.V();
                 fragmentContextView.q(false);
                 fragmentContextView.G.setDimMenu(0.3f);
                 fragmentContextView.G.U(fragmentContextView.I, null);
-                fragmentContextView.G.setOnMenuDismiss(new gfc() { // from class: lq4
-                    @Override // gfc
+                fragmentContextView.G.setOnMenuDismiss(new ngc() { // from class: qq4
+                    @Override // ngc
                     public final void a(Object obj3) {
                         float[] fArr2 = FragmentContextView.W0;
                         if (((Boolean) obj3).booleanValue()) {
                             return;
                         }
-                        MediaController z4 = MediaController.z();
+                        MediaController z5 = MediaController.z();
                         FragmentContextView fragmentContextView2 = FragmentContextView.this;
-                        fragmentContextView2.l(A, z4.A(fragmentContextView2.W), false);
+                        fragmentContextView2.l(A, z5.A(fragmentContextView2.W), false);
                     }
                 });
-                ce7.f1().edit().putInt("speedhint", -15).apply();
+                ef7.f1().edit().putInt("speedhint", -15).apply();
                 return true;
             case 5:
-                yz5 yz5Var = (yz5) obj;
-                int i6 = yz5Var.z1;
-                if (yz5Var.C1 != null) {
-                    y88 e = y88.e(i6);
-                    e.k = !e.k;
-                    e.a.edit().putBoolean("fill_shapes", e.k).apply();
-                    boolean z4 = y88.e(i6).k;
-                    for (int i7 = 0; i7 < yz5Var.C1.getItemsCount(); i7++) {
-                        View childAt = yz5Var.C1.M.getChildAt(i7);
-                        if (childAt instanceof wz5) {
-                            v01 v01Var = (v01) v01.c.get(i7);
-                            ((wz5) childAt).a(z4 ? v01Var.l() : v01Var.d(), z4, true);
-                        }
+                b16 b16Var = (b16) obj;
+                int i6 = b16Var.F1;
+                if (b16Var.I1 == null) {
+                    return true;
+                }
+                fa8 e = fa8.e(i6);
+                e.k = !e.k;
+                e.a.edit().putBoolean("fill_shapes", e.k).apply();
+                boolean z5 = fa8.e(i6).k;
+                for (int i7 = 0; i7 < b16Var.I1.getItemsCount(); i7++) {
+                    View childAt = b16Var.I1.M.getChildAt(i7);
+                    if (childAt instanceof z06) {
+                        v01 v01Var = (v01) v01.c.get(i7);
+                        ((z06) childAt).a(z5 ? v01Var.l() : v01Var.d(), z5, true);
                     }
                 }
                 return true;
             case 6:
-                az7 az7Var = (az7) obj;
-                int i8 = az7Var.p1;
-                if (az7Var.s1 != null) {
-                    y88 e2 = y88.e(i8);
-                    e2.k = !e2.k;
-                    e2.a.edit().putBoolean("fill_shapes", e2.k).apply();
-                    boolean z5 = y88.e(i8).k;
-                    for (int i9 = 0; i9 < az7Var.s1.getItemsCount(); i9++) {
-                        View childAt2 = az7Var.s1.M.getChildAt(i9);
-                        if (childAt2 instanceof yy7) {
-                            v01 v01Var2 = (v01) v01.c.get(i9);
-                            ((yy7) childAt2).a(z5 ? v01Var2.l() : v01Var2.d(), z5, true);
-                        }
+                h08 h08Var = (h08) obj;
+                int i8 = h08Var.v1;
+                if (h08Var.y1 == null) {
+                    return true;
+                }
+                fa8 e2 = fa8.e(i8);
+                e2.k = !e2.k;
+                e2.a.edit().putBoolean("fill_shapes", e2.k).apply();
+                boolean z6 = fa8.e(i8).k;
+                for (int i9 = 0; i9 < h08Var.y1.getItemsCount(); i9++) {
+                    View childAt2 = h08Var.y1.M.getChildAt(i9);
+                    if (childAt2 instanceof f08) {
+                        v01 v01Var2 = (v01) v01.c.get(i9);
+                        ((f08) childAt2).a(z6 ? v01Var2.l() : v01Var2.d(), z6, true);
                     }
                 }
                 return true;
             case 7:
-                e18 e18Var = (e18) obj;
-                e18Var.r.setText("");
-                e18Var.s.b(true);
-                Drawable drawable = e18Var.a;
-                if (drawable instanceof pi7) {
-                    ((pi7) drawable).w();
+                k28 k28Var = (k28) obj;
+                k28Var.r.setText("");
+                k28Var.s.b(true);
+                Drawable drawable = k28Var.a;
+                if (drawable instanceof sj7) {
+                    ((sj7) drawable).w();
                 }
                 return true;
             case 8:
-                u98 u98Var = (u98) obj;
-                cv1 cv1Var2 = u98Var.G;
-                if (cv1Var2 == null || u98Var.H == 1) {
-                    return false;
-                }
-                TLRPC.User h = cv1Var2.h();
-                if (u98Var.K == null) {
-                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(u98Var.getParentActivity(), null);
-                    u98Var.K = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
-                    u98Var.K.setOnTouchListener(new px1(u98Var));
-                    u98Var.K.setDispatchKeyEventListener(new q98(u98Var, b4));
-                    u98Var.K.setShownFromBottom(false);
-                    u98Var.L = new a8[2];
-                    int i10 = 0;
-                    for (int i11 = 2; i10 < i11; i11 = 2) {
-                        if ((i10 != 0 || cv1Var2.L4()) && (i10 != 1 || !cec.D(h))) {
-                            u98Var.L[i10] = new a8(u98Var.getParentActivity(), i10 == 0, i10 == 1);
-                            a8[] a8VarArr = u98Var.L;
-                            if (i10 != 0) {
-                                a8VarArr[i10].j(sc6.M0(2131745303, null), R.drawable.input_notify_off, null);
-                            } else if (cec.D(h)) {
-                                a8VarArr[i10].j(sc6.M0(2131745234, null), R.drawable.msg_calendar2, null);
-                            } else {
-                                a8VarArr[i10].j(sc6.M0(2131745579, null), R.drawable.msg_calendar2, null);
+                bb8 bb8Var = (bb8) obj;
+                cv1 cv1Var2 = bb8Var.I;
+                if (cv1Var2 != null && bb8Var.J != 1) {
+                    TLRPC.User i10 = cv1Var2.i();
+                    if (bb8Var.M == null) {
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(bb8Var.getParentActivity(), null);
+                        bb8Var.M = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
+                        bb8Var.M.setOnTouchListener(new px1(bb8Var));
+                        byte b6 = 2;
+                        bb8Var.M.setDispatchKeyEventListener(new xa8(bb8Var, b6));
+                        bb8Var.M.setShownFromBottom(false);
+                        bb8Var.N = new a8[2];
+                        int i11 = 0;
+                        while (i11 < b6) {
+                            if ((i11 != 0 || cv1Var2.L4()) && (i11 != 1 || !jfc.D(i10))) {
+                                bb8Var.N[i11] = new a8(bb8Var.getParentActivity(), i11 == 0, i11 == 1);
+                                a8[] a8VarArr = bb8Var.N;
+                                if (i11 != 0) {
+                                    a8VarArr[i11].j(xd6.M0(2131745303, null), R.drawable.input_notify_off, null);
+                                } else if (jfc.D(i10)) {
+                                    a8VarArr[i11].j(xd6.M0(2131745234, null), R.drawable.msg_calendar2, null);
+                                } else {
+                                    a8VarArr[i11].j(xd6.M0(2131745579, null), R.drawable.msg_calendar2, null);
+                                }
+                                bb8Var.N[i11].setMinimumWidth(hl.M(196.0f));
+                                bb8Var.M.a(bb8Var.N[i11], rwe.o(-1, 48));
+                                bb8Var.N[i11].setOnClickListener(new w0(bb8Var, i11, (byte) 14));
                             }
-                            u98Var.L[i10].setMinimumWidth(gl.M(196.0f));
-                            u98Var.K.a(u98Var.L[i10], que.o(-1, 48));
-                            u98Var.L[i10].setOnClickListener(new w0(u98Var, i10, (byte) 14));
+                            i11++;
+                            b6 = 2;
                         }
-                        i10++;
+                        bb8Var.M.setupRadialSelectors(xrb.w0(null, xrb.I5, false));
+                        m8 m8Var = new m8(bb8Var.M, -2, -2);
+                        bb8Var.L = m8Var;
+                        m8Var.b = false;
+                        m8Var.setAnimationStyle(R.style.PopupContextAnimation2);
+                        z = true;
+                        bb8Var.L.setOutsideTouchable(true);
+                        bb8Var.L.setClippingEnabled(true);
+                        bb8Var.L.setInputMethodMode(2);
+                        bb8Var.L.setSoftInputMode(0);
+                        bb8Var.L.getContentView().setFocusableInTouchMode(true);
+                    } else {
+                        z = true;
                     }
-                    u98Var.K.setupRadialSelectors(pqb.w0(null, pqb.I5, false));
-                    m8 m8Var = new m8(u98Var.K, -2, -2);
-                    u98Var.J = m8Var;
-                    m8Var.b = false;
-                    m8Var.setAnimationStyle(R.style.PopupContextAnimation2);
-                    u98Var.J.setOutsideTouchable(true);
-                    u98Var.J.setClippingEnabled(true);
-                    u98Var.J.setInputMethodMode(2);
-                    u98Var.J.setSoftInputMode(0);
-                    u98Var.J.getContentView().setFocusableInTouchMode(true);
+                    bb8Var.M.measure(View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31));
+                    bb8Var.L.setFocusable(z);
+                    int[] iArr = new int[2];
+                    view.getLocationInWindow(iArr);
+                    bb8Var.L.showAtLocation(view, 51, hl.M(8.0f) + ((view.getMeasuredWidth() + iArr[0]) - bb8Var.M.getMeasuredWidth()), (iArr[1] - bb8Var.M.getMeasuredHeight()) - hl.M(2.0f));
+                    bb8Var.L.b();
+                    try {
+                        view.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
                 }
-                u98Var.K.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
-                u98Var.J.setFocusable(true);
-                int[] iArr = new int[2];
-                view.getLocationInWindow(iArr);
-                u98Var.J.showAtLocation(view, 51, gl.M(8.0f) + ((view.getMeasuredWidth() + iArr[0]) - u98Var.K.getMeasuredWidth()), (iArr[1] - u98Var.K.getMeasuredHeight()) - gl.M(2.0f));
-                u98Var.J.b();
-                try {
-                    view.performHapticFeedback(3, 2);
-                    return false;
-                } catch (Exception unused) {
-                    return false;
-                }
+                return false;
             case 9:
-                jb8 jb8Var = (jb8) obj;
-                cv1 cv1Var3 = jb8Var.V;
-                if (cv1Var3 == null || jb8Var.I == 1) {
-                    return false;
-                }
-                TLRPC.User h2 = cv1Var3.h();
-                if (jb8Var.o0 == null) {
-                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(jb8Var.getParentActivity(), null);
-                    jb8Var.o0 = actionBarPopupWindow$ActionBarPopupWindowLayout2;
-                    actionBarPopupWindow$ActionBarPopupWindowLayout2.setAnimationEnabled(false);
-                    jb8Var.o0.setOnTouchListener(new px1(jb8Var));
-                    jb8Var.o0.setDispatchKeyEventListener(new bb8(jb8Var, (byte) 4));
-                    jb8Var.o0.setShownFromBottom(false);
-                    jb8Var.p0 = new a8[2];
-                    int i12 = 0;
-                    for (int i13 = 2; i12 < i13; i13 = 2) {
-                        if ((i12 != 0 || cv1Var3.L4()) && (i12 != 1 || !cec.D(h2))) {
-                            jb8Var.p0[i12] = new a8(jb8Var.getParentActivity(), i12 == 0, i12 == 1);
-                            a8[] a8VarArr2 = jb8Var.p0;
-                            if (i12 != 0) {
-                                a8VarArr2[i12].j(sc6.M0(2131745303, null), R.drawable.input_notify_off, null);
-                            } else if (cec.D(h2)) {
-                                a8VarArr2[i12].j(sc6.M0(2131745234, null), R.drawable.msg_calendar2, null);
-                            } else {
-                                a8VarArr2[i12].j(sc6.M0(2131745579, null), R.drawable.msg_calendar2, null);
+                qc8 qc8Var = (qc8) obj;
+                cv1 cv1Var3 = qc8Var.V;
+                if (cv1Var3 != null && qc8Var.I != 1) {
+                    TLRPC.User i12 = cv1Var3.i();
+                    if (qc8Var.o0 == null) {
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(qc8Var.getParentActivity(), null);
+                        qc8Var.o0 = actionBarPopupWindow$ActionBarPopupWindowLayout2;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout2.setAnimationEnabled(false);
+                        qc8Var.o0.setOnTouchListener(new px1(qc8Var));
+                        qc8Var.o0.setDispatchKeyEventListener(new ic8(qc8Var, (byte) 4));
+                        qc8Var.o0.setShownFromBottom(false);
+                        qc8Var.p0 = new a8[2];
+                        int i13 = 0;
+                        for (int i14 = 2; i13 < i14; i14 = 2) {
+                            if ((i13 != 0 || cv1Var3.L4()) && (i13 != 1 || !jfc.D(i12))) {
+                                qc8Var.p0[i13] = new a8(qc8Var.getParentActivity(), i13 == 0, i13 == 1);
+                                a8[] a8VarArr2 = qc8Var.p0;
+                                if (i13 != 0) {
+                                    a8VarArr2[i13].j(xd6.M0(2131745303, null), R.drawable.input_notify_off, null);
+                                } else if (jfc.D(i12)) {
+                                    a8VarArr2[i13].j(xd6.M0(2131745234, null), R.drawable.msg_calendar2, null);
+                                } else {
+                                    a8VarArr2[i13].j(xd6.M0(2131745579, null), R.drawable.msg_calendar2, null);
+                                }
+                                qc8Var.p0[i13].setMinimumWidth(hl.M(196.0f));
+                                qc8Var.o0.a(qc8Var.p0[i13], rwe.o(-1, 48));
+                                qc8Var.p0[i13].setOnClickListener(new w0(qc8Var, i13, (byte) 15));
                             }
-                            jb8Var.p0[i12].setMinimumWidth(gl.M(196.0f));
-                            jb8Var.o0.a(jb8Var.p0[i12], que.o(-1, 48));
-                            jb8Var.p0[i12].setOnClickListener(new w0(jb8Var, i12, (byte) 15));
+                            i13++;
                         }
-                        i12++;
+                        qc8Var.o0.setupRadialSelectors(xrb.w0(null, qc8Var.x0, false));
+                        m8 m8Var2 = new m8(qc8Var.o0, -2, -2);
+                        qc8Var.n0 = m8Var2;
+                        m8Var2.b = false;
+                        m8Var2.setAnimationStyle(R.style.PopupContextAnimation2);
+                        z2 = true;
+                        qc8Var.n0.setOutsideTouchable(true);
+                        qc8Var.n0.setClippingEnabled(true);
+                        qc8Var.n0.setInputMethodMode(2);
+                        qc8Var.n0.setSoftInputMode(0);
+                        qc8Var.n0.getContentView().setFocusableInTouchMode(true);
+                    } else {
+                        z2 = true;
                     }
-                    jb8Var.o0.setupRadialSelectors(pqb.w0(null, jb8Var.x0, false));
-                    m8 m8Var2 = new m8(jb8Var.o0, -2, -2);
-                    jb8Var.n0 = m8Var2;
-                    m8Var2.b = false;
-                    m8Var2.setAnimationStyle(R.style.PopupContextAnimation2);
-                    jb8Var.n0.setOutsideTouchable(true);
-                    jb8Var.n0.setClippingEnabled(true);
-                    jb8Var.n0.setInputMethodMode(2);
-                    jb8Var.n0.setSoftInputMode(0);
-                    jb8Var.n0.getContentView().setFocusableInTouchMode(true);
+                    qc8Var.o0.measure(View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31));
+                    qc8Var.n0.setFocusable(z2);
+                    int[] iArr2 = new int[2];
+                    view.getLocationInWindow(iArr2);
+                    qc8Var.n0.showAtLocation(view, 51, hl.M(8.0f) + ((view.getMeasuredWidth() + iArr2[0]) - qc8Var.o0.getMeasuredWidth()), (iArr2[1] - qc8Var.o0.getMeasuredHeight()) - hl.M(2.0f));
+                    qc8Var.n0.b();
+                    try {
+                        view.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
                 }
-                jb8Var.o0.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
-                jb8Var.n0.setFocusable(true);
-                int[] iArr2 = new int[2];
-                view.getLocationInWindow(iArr2);
-                jb8Var.n0.showAtLocation(view, 51, gl.M(8.0f) + ((view.getMeasuredWidth() + iArr2[0]) - jb8Var.o0.getMeasuredWidth()), (iArr2[1] - jb8Var.o0.getMeasuredHeight()) - gl.M(2.0f));
-                jb8Var.n0.b();
-                try {
-                    view.performHapticFeedback(3, 2);
-                    return false;
-                } catch (Exception unused2) {
-                    return false;
-                }
+                return false;
             case 10:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                ef8 ef8Var2 = photoViewer.d;
-                if ((ef8Var2 == null || ef8Var2.U()) && photoViewer.d2 != 11) {
+                Drawable[] drawableArr = PhotoViewer.e9;
+                mg8 mg8Var2 = photoViewer.d;
+                if ((mg8Var2 == null || mg8Var2.U()) && photoViewer.d2 != 11) {
                     e eVar = photoViewer.l4;
-                    boolean z6 = (eVar == null || eVar.getLastStoryViewer() == null) ? false : true;
+                    boolean z7 = (eVar == null || eVar.getLastStoryViewer() == null) ? false : true;
                     cv1 cv1Var4 = photoViewer.k4;
-                    if ((cv1Var4 == null || !cv1Var4.W7()) && ((photoViewer.k4 != null || z6 || photoViewer.d != null) && !photoViewer.V1.o())) {
+                    if ((cv1Var4 == null || !cv1Var4.V7()) && ((photoViewer.k4 != null || z7 || photoViewer.d != null) && !photoViewer.V1.o())) {
                         cv1 cv1Var5 = photoViewer.k4;
                         if (cv1Var5 != null) {
-                            X1 = cv1Var5.h();
+                            X1 = cv1Var5.i();
                             b = photoViewer.k4.L4();
                         } else {
-                            ef8 ef8Var3 = photoViewer.d;
-                            if (ef8Var3 != null) {
-                                long a = ef8Var3.a();
-                                X1 = a != 0 ? ce7.s1(photoViewer.U).X1(Long.valueOf(a)) : null;
+                            mg8 mg8Var3 = photoViewer.d;
+                            if (mg8Var3 != null) {
+                                long a = mg8Var3.a();
+                                X1 = a != 0 ? ef7.s1(photoViewer.U).X1(Long.valueOf(a)) : null;
                                 b = photoViewer.d.b();
                             }
                         }
-                        ef8 ef8Var4 = photoViewer.d;
-                        boolean z7 = ef8Var4 != null && ef8Var4.o();
-                        ef8 ef8Var5 = photoViewer.d;
-                        boolean z8 = ef8Var5 != null && ef8Var5.q();
-                        boolean D = cec.D(X1);
-                        ef8 ef8Var6 = photoViewer.d;
-                        if (ef8Var6 != null && ef8Var6.u() != null) {
+                        mg8 mg8Var4 = photoViewer.d;
+                        boolean z8 = mg8Var4 != null && mg8Var4.o();
+                        mg8 mg8Var5 = photoViewer.d;
+                        boolean z9 = mg8Var5 != null && mg8Var5.q();
+                        boolean D = jfc.D(X1);
+                        mg8 mg8Var6 = photoViewer.d;
+                        if (mg8Var6 != null && mg8Var6.u() != null) {
                             Iterator it = photoViewer.d.u().entrySet().iterator();
                             while (it.hasNext()) {
                                 Object value = ((Map.Entry) it.next()).getValue();
-                                if (!(value instanceof rp6)) {
-                                    z = (value instanceof vp6) && ((vp6) value).x != 0;
-                                } else if (((rp6) value).x != 0) {
+                                if (value instanceof uq6) {
+                                    if (((uq6) value).x != 0) {
+                                        z3 = true;
+                                    }
+                                } else if ((value instanceof yq6) && ((yq6) value).x != 0) {
+                                    z3 = true;
                                 }
-                                if (!z7) {
-                                    od8 od8Var = photoViewer.V1;
-                                    if ((!od8Var.U0 || od8Var.b1 <= 0) && ((ef8Var = photoViewer.d) == null || ef8Var.H())) {
-                                        ?? r6 = photoViewer.f7;
-                                        int i14 = photoViewer.O4;
-                                        Object obj3 = (i14 < 0 || i14 >= r6.size()) ? null : r6.get(photoViewer.O4);
+                                if (!z8) {
+                                    we8 we8Var = photoViewer.V1;
+                                    if ((!we8Var.U0 || we8Var.b1 <= 0) && ((mg8Var = photoViewer.d) == null || mg8Var.H())) {
+                                        int i15 = photoViewer.O4;
+                                        Object obj3 = (i15 < 0 || i15 >= photoViewer.g7.size()) ? null : photoViewer.g7.get(photoViewer.O4);
                                         if (photoViewer.s1) {
-                                            xe8 xe8Var = photoViewer.W4;
+                                            fg8 fg8Var = photoViewer.W4;
                                             if (!photoViewer.r) {
-                                                if (photoViewer.t8 <= 0.0f) {
-                                                    if (photoViewer.u8 >= 1.0f) {
-                                                        if (obj3 instanceof kp6) {
+                                                if (photoViewer.u8 <= 0.0f) {
+                                                    if (photoViewer.v8 >= 1.0f) {
+                                                        if (obj3 instanceof nq6) {
                                                             break;
                                                         }
-                                                        if (xe8Var != null) {
-                                                            jp6 jp6Var = xe8Var.c;
-                                                            if (jp6Var != null) {
+                                                        if (fg8Var != null) {
+                                                            mq6 mq6Var = fg8Var.c;
+                                                            if (mq6Var != null) {
                                                                 break;
                                                             }
-                                                            if (xe8Var.d == null) {
-                                                                if (xe8Var.a == null) {
-                                                                    ArrayList arrayList2 = xe8Var.e;
+                                                            if (fg8Var.d == null) {
+                                                                if (fg8Var.a == null) {
+                                                                    ArrayList arrayList2 = fg8Var.e;
                                                                     if (arrayList2 != null) {
                                                                         break;
                                                                     }
@@ -645,26 +641,23 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                                                 }
                                             }
                                         }
-                                        ef8 ef8Var7 = photoViewer.d;
-                                        HashMap u = ef8Var7 != null ? ef8Var7.u() : null;
-                                        if (u != null) {
-                                            r6 = u.values();
-                                        }
-                                        for (Object obj4 : r6) {
-                                            if (obj4 == obj3 || !(obj4 instanceof kp6) || !((kp6) obj4).b()) {
+                                        mg8 mg8Var7 = photoViewer.d;
+                                        HashMap u = mg8Var7 != null ? mg8Var7.u() : null;
+                                        for (Object obj4 : u != null ? u.values() : photoViewer.g7) {
+                                            if (obj4 == obj3 || !(obj4 instanceof nq6) || !((nq6) obj4).b()) {
                                             }
                                         }
-                                        z2 = true;
-                                        boolean z9 = z7 && b && !z;
-                                        boolean z10 = (z7 || !z8) && !D;
-                                        ef8 ef8Var8 = photoViewer.d;
-                                        boolean z11 = ef8Var8 == null && ef8Var8.G() > 1;
-                                        I = gv5.I(photoViewer.f0, new g63(), view);
-                                        I.l(R.drawable.msg_sendfile, sc6.M0(z11 ? 2131745355 : 2131745356, null), new yb8(photoViewer, (byte) 28), z2);
-                                        I.l(R.drawable.msg_send, sc6.M0(2131745354, null), new yb8(photoViewer, b3), z8);
-                                        I.l(R.drawable.msg_replace, sc6.M0(2131745988, null), new nc8(photoViewer, (byte) 0), z8);
-                                        I.l(R.drawable.msg_calendar2, sc6.M0(D ? 2131745234 : 2131745579, null), new nc8(photoViewer, b4), z9);
-                                        I.l(R.drawable.input_notify_off, sc6.M0(2131745303, null), new nc8(photoViewer, (byte) 2), z10);
+                                        z4 = true;
+                                        boolean z10 = z8 && b && !z3;
+                                        boolean z11 = (z8 || !z9) && !D;
+                                        mg8 mg8Var8 = photoViewer.d;
+                                        boolean z12 = mg8Var8 == null && mg8Var8.G() > 1;
+                                        I = jw5.I(photoViewer.f0, new j63(), view);
+                                        I.l(R.drawable.msg_sendfile, xd6.M0(z12 ? 2131745355 : 2131745356, null), new fd8(photoViewer, (byte) 28), z4);
+                                        I.l(R.drawable.msg_send, xd6.M0(2131745354, null), new fd8(photoViewer, (byte) 29), z9);
+                                        I.l(R.drawable.msg_replace, xd6.M0(2131745988, null), new ud8(photoViewer, r15 == true ? (byte) 1 : (byte) 0), z9);
+                                        I.l(R.drawable.msg_calendar2, xd6.M0(D ? 2131745234 : 2131745579, null), new ud8(photoViewer, (byte) 1), z10);
+                                        I.l(R.drawable.input_notify_off, xd6.M0(2131745303, null), new ud8(photoViewer, (byte) 2), z11);
                                         if (I.A() != 0) {
                                             I.Y(5);
                                             I.c0();
@@ -672,40 +665,41 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
                                         }
                                     }
                                 }
-                                z2 = false;
-                                if (z7) {
+                                z4 = false;
+                                if (z8) {
                                 }
-                                if (z7) {
+                                if (z8) {
                                 }
-                                ef8 ef8Var82 = photoViewer.d;
-                                if (ef8Var82 == null) {
+                                mg8 mg8Var82 = photoViewer.d;
+                                if (mg8Var82 == null) {
                                 }
-                                I = gv5.I(photoViewer.f0, new g63(), view);
-                                I.l(R.drawable.msg_sendfile, sc6.M0(z11 ? 2131745355 : 2131745356, null), new yb8(photoViewer, (byte) 28), z2);
-                                I.l(R.drawable.msg_send, sc6.M0(2131745354, null), new yb8(photoViewer, b3), z8);
-                                I.l(R.drawable.msg_replace, sc6.M0(2131745988, null), new nc8(photoViewer, (byte) 0), z8);
-                                I.l(R.drawable.msg_calendar2, sc6.M0(D ? 2131745234 : 2131745579, null), new nc8(photoViewer, b4), z9);
-                                I.l(R.drawable.input_notify_off, sc6.M0(2131745303, null), new nc8(photoViewer, (byte) 2), z10);
+                                I = jw5.I(photoViewer.f0, new j63(), view);
+                                I.l(R.drawable.msg_sendfile, xd6.M0(z12 ? 2131745355 : 2131745356, null), new fd8(photoViewer, (byte) 28), z4);
+                                I.l(R.drawable.msg_send, xd6.M0(2131745354, null), new fd8(photoViewer, (byte) 29), z9);
+                                I.l(R.drawable.msg_replace, xd6.M0(2131745988, null), new ud8(photoViewer, r15 == true ? (byte) 1 : (byte) 0), z9);
+                                I.l(R.drawable.msg_calendar2, xd6.M0(D ? 2131745234 : 2131745579, null), new ud8(photoViewer, (byte) 1), z10);
+                                I.l(R.drawable.input_notify_off, xd6.M0(2131745303, null), new ud8(photoViewer, (byte) 2), z11);
                                 if (I.A() != 0) {
                                 }
                             }
                         }
-                        if (!z7) {
+                        z3 = false;
+                        if (!z8) {
                         }
-                        z2 = false;
-                        if (z7) {
+                        z4 = false;
+                        if (z8) {
                         }
-                        if (z7) {
+                        if (z8) {
                         }
-                        ef8 ef8Var822 = photoViewer.d;
-                        if (ef8Var822 == null) {
+                        mg8 mg8Var822 = photoViewer.d;
+                        if (mg8Var822 == null) {
                         }
-                        I = gv5.I(photoViewer.f0, new g63(), view);
-                        I.l(R.drawable.msg_sendfile, sc6.M0(z11 ? 2131745355 : 2131745356, null), new yb8(photoViewer, (byte) 28), z2);
-                        I.l(R.drawable.msg_send, sc6.M0(2131745354, null), new yb8(photoViewer, b3), z8);
-                        I.l(R.drawable.msg_replace, sc6.M0(2131745988, null), new nc8(photoViewer, (byte) 0), z8);
-                        I.l(R.drawable.msg_calendar2, sc6.M0(D ? 2131745234 : 2131745579, null), new nc8(photoViewer, b4), z9);
-                        I.l(R.drawable.input_notify_off, sc6.M0(2131745303, null), new nc8(photoViewer, (byte) 2), z10);
+                        I = jw5.I(photoViewer.f0, new j63(), view);
+                        I.l(R.drawable.msg_sendfile, xd6.M0(z12 ? 2131745355 : 2131745356, null), new fd8(photoViewer, (byte) 28), z4);
+                        I.l(R.drawable.msg_send, xd6.M0(2131745354, null), new fd8(photoViewer, (byte) 29), z9);
+                        I.l(R.drawable.msg_replace, xd6.M0(2131745988, null), new ud8(photoViewer, r15 == true ? (byte) 1 : (byte) 0), z9);
+                        I.l(R.drawable.msg_calendar2, xd6.M0(D ? 2131745234 : 2131745579, null), new ud8(photoViewer, (byte) 1), z10);
+                        I.l(R.drawable.input_notify_off, xd6.M0(2131745303, null), new ud8(photoViewer, (byte) 2), z11);
                         if (I.A() != 0) {
                         }
                     }
@@ -714,175 +708,169 @@ public final /* synthetic */ class ys implements View.OnLongClickListener {
             case 11:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
                 RectF rectF = ProfileActivity.Z6;
-                if (profileActivity.K2 != null || profileActivity.q1) {
-                    return false;
+                if (profileActivity.K2 == null && !profileActivity.q1) {
+                    profileActivity.Z2(false);
                 }
-                profileActivity.Z2(false);
                 return false;
             case 12:
-                return ((mi9) obj).length() != 0;
+                return ((tj9) obj).length() != 0;
             case 13:
-                return ((gj9) obj).n0(view);
+                return ((nk9) obj).o0(view);
             case 14:
-                b82 b82Var = ((x72) obj).a;
-                cl9 cl9Var = b82Var.s;
-                kqb kqbVar = b82Var.a;
-                s12 s12Var = b82Var.b;
-                xk9 xk9Var = b82Var.r;
-                int i15 = b82Var.n;
-                if (!pdc.h(i15).p()) {
-                    new an8(s12Var.Z1, b82Var.getContext(), b82Var.n, 43, true).show();
+                c82 c82Var = ((y72) obj).a;
+                jm9 jm9Var = c82Var.s;
+                trb trbVar = c82Var.a;
+                s12 s12Var = c82Var.b;
+                em9 em9Var = c82Var.r;
+                int i16 = c82Var.n;
+                if (!wec.h(i16).p()) {
+                    new io8(s12Var.Z1, c82Var.getContext(), c82Var.n, 43, true).show();
                     return true;
                 }
-                if (xk9Var.j3() && !xk9Var.l3()) {
-                    if (xk9Var.L3()) {
-                        ArrayList<TL_iv.PageBlock> Y2 = xk9Var.Y2();
+                if (em9Var.j3() && !em9Var.l3()) {
+                    if (em9Var.L3()) {
+                        ArrayList<TL_iv.PageBlock> Y2 = em9Var.Y2();
                         if (!Y2.isEmpty()) {
                             e eVar2 = s12Var.Z1;
                             cv1 cv1Var6 = eVar2 instanceof cv1 ? (cv1) eVar2 : null;
-                            x77 x77Var = b82Var.P;
-                            if (x77Var != null) {
-                                x77Var.f(false);
-                                b82Var.P = null;
+                            z87 z87Var = c82Var.P;
+                            if (z87Var != null) {
+                                z87Var.f(false);
+                                c82Var.P = null;
                             }
-                            x77 x77Var2 = new x77(b82Var.getContext(), kqbVar);
-                            b82Var.P = x77Var2;
-                            x77Var2.setOnDismissListener(new o1(b82Var, (byte) 16));
+                            z87 z87Var2 = new z87(c82Var.getContext(), trbVar);
+                            c82Var.P = z87Var2;
+                            z87Var2.setOnDismissListener(new o1(c82Var, (byte) 16));
                             long W0 = s12Var.W0();
-                            y57 y57Var = cv1Var6 != null ? cv1Var6.F5 : null;
+                            a77 a77Var = cv1Var6 != null ? cv1Var6.F5 : null;
                             TLRPC.TL_message tL_message = new TLRPC.TL_message();
                             tL_message.id = 0;
                             tL_message.out = true;
-                            tL_message.peer_id = ce7.s1(i15).y1(W0);
-                            tL_message.from_id = ce7.s1(i15).y1(pdc.h(i15).e());
+                            tL_message.peer_id = ef7.s1(i16).y1(W0);
+                            cv1 cv1Var7 = cv1Var6;
+                            tL_message.from_id = ef7.s1(i16).y1(wec.h(i16).e());
                             tL_message.flags2 |= TLObject.FLAG_13;
                             TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
                             tL_message.rich_message = richMessage;
                             richMessage.blocks = Y2;
-                            richMessage.photos = xk9Var.A2();
-                            tL_message.rich_message.documents = xk9Var.x2();
-                            if (y57Var != null && !y57Var.p) {
+                            richMessage.photos = em9Var.A2();
+                            tL_message.rich_message.documents = em9Var.x2();
+                            if (a77Var != null && !a77Var.p) {
                                 TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
                                 tL_messageReplyHeader.flags |= 16;
-                                tL_messageReplyHeader.reply_to_msg_id = y57Var.e1();
+                                tL_messageReplyHeader.reply_to_msg_id = a77Var.e1();
                                 tL_message.reply_to = tL_messageReplyHeader;
                             }
-                            y57 y57Var2 = new y57(i15, tL_message, false, false);
-                            if (y57Var != null && !y57Var.p) {
-                                y57Var2.C = y57Var;
+                            a77 a77Var2 = new a77(i16, tL_message, false, false);
+                            if (a77Var != null && !a77Var.p) {
+                                a77Var2.C = a77Var;
                             }
-                            y57Var2.B0 = true;
-                            y57Var2.W2 = Boolean.TRUE;
-                            y57Var2.n0(null);
-                            y57Var2.w1 = true;
-                            b82Var.P.r(me4.t(y57Var2));
-                            ez1 sendButton = cl9Var.getSendButton();
+                            a77Var2.B0 = true;
+                            a77Var2.W2 = Boolean.TRUE;
+                            a77Var2.n0(null);
+                            a77Var2.w1 = true;
+                            c82Var.P.r(se4.u(a77Var2));
+                            ez1 sendButton = jm9Var.getSendButton();
                             sendButton.setScaleX(1.0f);
                             sendButton.setScaleY(1.0f);
-                            ez1 s = b82Var.P.s(sendButton, true, new t81(b82Var, (byte) 12));
+                            ez1 s = c82Var.P.s(sendButton, true, new t81(c82Var, (byte) 12));
                             if (s != null) {
-                                s.setBackground(new fj9(pqb.b0(gl.M(22.0f), pqb.v0(pqb.Fi, kqbVar))));
-                                x77 x77Var3 = b82Var.P;
-                                int M = gl.M(44.0f);
-                                x77Var3.p0 = true;
-                                x77Var3.Y = M;
+                                s.setBackground(new mk9(xrb.b0(hl.M(22.0f), xrb.v0(xrb.Fi, trbVar))));
+                                z87 z87Var3 = c82Var.P;
+                                int M = hl.M(44.0f);
+                                z87Var3.p0 = true;
+                                z87Var3.Y = M;
                             }
-                            gv5 I3 = gv5.I(b82Var, kqbVar, sendButton);
-                            boolean z12 = cv1Var6 != null && cec.D(cv1Var6.h());
-                            if (cv1Var6 == null || !cv1Var6.L4()) {
-                                z3 = false;
-                            } else {
-                                z3 = false;
-                                z3 = false;
-                                z3 = false;
-                                I3.b(R.drawable.msg_calendar2, sc6.M0(z12 ? 2131745234 : 2131745579, null), new jt((Object) b82Var, W0, (byte) 8), false);
-                                if (!z12 && W0 > 0) {
-                                    I3.b(R.drawable.msg_online, sc6.M0(2131745306, null), new q72(b82Var, z3 ? (byte) 1 : (byte) 0), false);
+                            jw5 I3 = jw5.I(c82Var, trbVar, sendButton);
+                            boolean z13 = cv1Var7 != null && jfc.D(cv1Var7.i());
+                            if (cv1Var7 != null && cv1Var7.L4()) {
+                                I3.b(R.drawable.msg_calendar2, xd6.M0(z13 ? 2131745234 : 2131745579, null), new jt((Object) c82Var, W0, (byte) 8), false);
+                                if (!z13 && W0 > 0) {
+                                    I3.b(R.drawable.msg_online, xd6.M0(2131745306, null), new r72(c82Var, r15 == true ? (byte) 1 : (byte) 0), false);
                                 }
                             }
-                            if (!z12) {
-                                I3.b(R.drawable.input_notify_off, sc6.M0(2131745303, null), new q72(b82Var, b4), z3);
+                            if (!z13) {
+                                I3.b(R.drawable.input_notify_off, xd6.M0(2131745303, null), new r72(c82Var, (byte) 1), false);
                             }
                             I3.b0();
-                            b82Var.P.q(I3);
-                            b82Var.P.show();
+                            c82Var.P.q(I3);
+                            c82Var.P.show();
                             try {
                                 view.performHapticFeedback(3, 2);
-                                return true;
                             } catch (Exception unused3) {
-                                return true;
                             }
+                            return true;
                         }
-                    } else if (cl9Var != null) {
-                        cl9Var.setSendEnabled(xk9Var.L3());
+                    } else if (jm9Var != null) {
+                        jm9Var.setSendEnabled(em9Var.L3());
                     }
                 }
                 return false;
             case 15:
-                y3a y3aVar = (y3a) obj;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, y3aVar.getContext());
-                String M0 = sc6.M0(2131752027, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                hdVar.U = sc6.M0(2131752028, null);
-                alertDialog$Builder.j(sc6.M0(2131752058, null), new c2a(y3aVar));
-                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-                hdVar.Q0 = false;
-                alertDialog$Builder.i(new gn8(y3aVar, (byte) 6));
+                f5a f5aVar = (f5a) obj;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, f5aVar.getContext());
+                String M0 = xd6.M0(2131752027, null);
+                id idVar = alertDialog$Builder.a;
+                idVar.S = M0;
+                idVar.U = xd6.M0(2131752028, null);
+                alertDialog$Builder.j(xd6.M0(2131752058, null), new j3a(f5aVar));
+                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                idVar.Q0 = false;
+                alertDialog$Builder.i(new oo8(f5aVar, (byte) 6));
                 alertDialog$Builder.o();
-                y3aVar.w(1.0f);
+                f5aVar.w(1.0f);
                 try {
-                    y3aVar.performHapticFeedback(0, 1);
+                    f5aVar.performHapticFeedback(0, 1);
                 } catch (Exception unused4) {
                 }
                 return true;
             case 16:
                 return a(view);
             case 17:
-                wla wlaVar = (wla) obj;
-                if (wlaVar.d == null) {
+                dna dnaVar = (dna) obj;
+                if (dnaVar.d == null) {
                     return false;
                 }
                 int intValue = ((Integer) view.getTag()).intValue();
-                ula ulaVar = wlaVar.d;
-                int i16 = wlaVar.c[intValue];
-                y57 y57Var3 = wlaVar.b[intValue];
-                t05 t05Var = (t05) ulaVar;
-                vh4 vh4Var = ((th4) t05Var.a).d;
-                if (!vh4Var.p0.u()) {
-                    vh4Var.f(y57Var3, wlaVar, intValue);
+                ana anaVar = dnaVar.d;
+                int i17 = dnaVar.c[intValue];
+                a77 a77Var3 = dnaVar.b[intValue];
+                zh4 zh4Var = (zh4) anaVar;
+                ci4 ci4Var = ((ai4) zh4Var.b).d;
+                if (!ci4Var.p0.u()) {
+                    ci4Var.f(a77Var3, dnaVar, intValue);
                     return true;
                 }
-                vh4 vh4Var2 = ((th4) t05Var.a).d;
-                SpannableStringBuilder[] spannableStringBuilderArr = vh4.t0;
-                vh4Var2.e(i16, wlaVar, y57Var3, intValue);
+                ci4 ci4Var2 = ((ai4) zh4Var.b).d;
+                SpannableStringBuilder[] spannableStringBuilderArr = ci4.t0;
+                ci4Var2.e(i17, dnaVar, a77Var3, intValue);
                 return true;
             case 18:
-                jeb jebVar = (jeb) obj;
-                Activity activity = jebVar.b;
-                odb odbVar = jebVar.C0;
-                if (odbVar == null || !odbVar.isFrontface()) {
+                qfb qfbVar = (qfb) obj;
+                Activity activity = qfbVar.b;
+                veb vebVar = qfbVar.C0;
+                if (vebVar == null || !vebVar.isFrontface()) {
                     return false;
                 }
-                jebVar.n();
-                jebVar.F0.setSelected(true);
-                jebVar.s.e(0.85f, 240L, null);
-                ?? I4 = gv5.I(jebVar.r, jebVar.a, jebVar.F0);
-                rpa rpaVar = new rpa(activity, 1);
-                rpaVar.c(jebVar.s.o);
-                rpaVar.h = new vcb(jebVar, (byte) 20);
-                I4.q(rpaVar);
+                qfbVar.n();
+                qfbVar.F0.setSelected(true);
+                qfbVar.s.e(0.85f, 240L, null);
+                jw5 I4 = jw5.I(qfbVar.r, qfbVar.a, qfbVar.F0);
+                zqa zqaVar = new zqa(activity, 1);
+                zqaVar.c(qfbVar.s.o);
+                zqaVar.h = new aeb(qfbVar, r15 == true ? (byte) 1 : (byte) 0);
+                I4.q(zqaVar);
                 I4.o(true);
-                rpa rpaVar2 = new rpa(activity, 2);
-                rpaVar2.b = 0.65f;
-                rpaVar2.c = 1.0f;
-                rpaVar2.c(jebVar.s.p);
-                rpaVar2.h = new vcb(jebVar, (byte) 21);
-                I4.q(rpaVar2);
-                I4.p = new tcb(jebVar, b3);
+                zqa zqaVar2 = new zqa(activity, 2);
+                zqaVar2.b = 0.65f;
+                zqaVar2.c = 1.0f;
+                zqaVar2.c(qfbVar.s.p);
+                zqaVar2.h = new aeb(qfbVar, b3);
+                I4.q(zqaVar2);
+                I4.p = new zdb(qfbVar, b3);
                 I4.s = (short) 0;
                 I4.Y(5);
-                I4.d0(gl.M(46.0f), -gl.M(4.0f));
+                I4.d0(hl.M(46.0f), -hl.M(4.0f));
                 I4.S(-1155851493);
                 I4.c0();
                 return true;

@@ -1,29 +1,28 @@
 // default package
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class i95 extends xga {
-    public final /* synthetic */ ha5 U2;
+public final class i95 extends sb0 {
+    public final /* synthetic */ lb5 V;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i95(ha5 ha5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.U2 = ha5Var;
+    public i95(lb5 lb5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.V = lb5Var;
     }
 
-    @Override // xga
-    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = ej6Var.m();
-            ha5 ha5Var = this.U2;
-            if (m == 1) {
-                ha5Var.d1().m(((TLRPC.Dialog) ej6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                ha5Var.d1().k(0L, 41, Integer.valueOf(i), Integer.valueOf(ej6Var.m()), null, null);
-            }
+    @Override // sb0, pw8
+    public final void c() {
+        lb5 lb5Var = this.V;
+        k5 k5Var = lb5Var.n1;
+        j95 j95Var = lb5Var.l1;
+        long dialogId = j95Var.getDialogId();
+        if (dialogId > 0) {
+            TLRPC.User X1 = ef7.s1(k5Var.a).X1(Long.valueOf(dialogId));
+            j95Var.H(null, mp5.m(k5Var.a, 0, X1), mp5.m(k5Var.a, 1, X1), false);
         }
     }
 }

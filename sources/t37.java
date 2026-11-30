@@ -1,82 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class t37 implements ana, d47, AdapterView.OnItemClickListener {
-    public Rect a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class t37 implements Runnable {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ik6 e;
+    public final /* synthetic */ ef7 f;
+    public final /* synthetic */ x37 h;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
+    public t37(x37 x37Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, ik6 ik6Var, ef7 ef7Var) {
+        this.h = x37Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = ik6Var;
+        this.f = ef7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        x37 x37Var = this.h;
+        if (x37Var.F != this) {
+            return;
         }
-        return i2;
-    }
-
-    @Override // d47
-    public final boolean e(n37 n37Var) {
-        return false;
-    }
-
-    @Override // d47
-    public final boolean i(n37 n37Var) {
-        return false;
-    }
-
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        (listAdapter instanceof HeaderViewListAdapter ? (g37) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (g37) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof hd1) ? 0 : 4);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(j37 j37Var) {
-    }
-
-    @Override // d47
-    public final void k(Context context, j37 j37Var) {
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = ef7.i1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
+        }
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = x37Var.j0 + 1;
+        x37Var.j0 = i2;
+        x37Var.k0 = ConnectionsManager.getInstance(x37Var.f).sendRequest(tL_channels_getParticipants, new eu0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
     }
 }

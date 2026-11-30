@@ -1,121 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wm2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public byte c;
-    public int d;
-    public final /* synthetic */ bn2 e;
+public final class wm2 extends mmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wm2(bn2 bn2Var, Context context) {
-        super(context);
-        this.e = bn2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
+    public /* synthetic */ wm2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        int argb;
-        int argb2;
-        byte b = this.c;
-        bn2 bn2Var = this.e;
-        if (b != 1) {
-            int i = bn2Var.p1;
-            if (b != 2) {
-                argb = Color.argb(ep7.d4, 0, Color.green(i), Color.blue(bn2Var.p1));
-                argb2 = Color.argb(ep7.d4, ep7.d4, Color.green(bn2Var.p1), Color.blue(bn2Var.p1));
-            } else {
-                argb = Color.argb(ep7.d4, Color.red(i), Color.green(bn2Var.p1), 0);
-                argb2 = Color.argb(ep7.d4, Color.red(bn2Var.p1), Color.green(bn2Var.p1), ep7.d4);
-            }
-        } else {
-            argb = Color.argb(ep7.d4, Color.red(bn2Var.p1), 0, Color.blue(bn2Var.p1));
-            argb2 = Color.argb(ep7.d4, Color.red(bn2Var.p1), ep7.d4, Color.blue(bn2Var.p1));
+    @Override // mmc
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((fp2) view).getClass();
+                break;
+            case 2:
+                j93 j93Var = (j93) view;
+                j93Var.g3 = i;
+                j93Var.n3.clear();
+                j93Var.u3 = j93Var.C1(6) + j93Var.E1(6) <= 0;
+                j93Var.F1();
+                j93Var.G1(false);
+                j93Var.y0(0);
+                break;
         }
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    public final void b(float f) {
-        int argb;
-        float M = gl.M(6.0f);
-        float a = bwe.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        byte b = this.c;
-        bn2 bn2Var = this.e;
-        if (b != 1) {
-            int i = bn2Var.p1;
-            argb = b != 2 ? Color.argb(ep7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(bn2Var.p1)) : Color.argb(ep7.d4, Color.red(i), Color.green(bn2Var.p1), (int) (a * 255.0f));
-        } else {
-            argb = Color.argb(ep7.d4, Color.red(bn2Var.p1), (int) (a * 255.0f), Color.blue(bn2Var.p1));
-        }
-        bn2Var.F0(en2.o(argb, Color.alpha(bn2Var.p1)), 4);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int green;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = gl.M(6.0f);
-        RectF rectF = gl.P;
-        rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), this.a);
-        byte b = this.c;
-        bn2 bn2Var = this.e;
-        if (b != 1) {
-            int i = bn2Var.p1;
-            green = b != 2 ? Color.red(i) : Color.blue(i);
-        } else {
-            green = Color.green(bn2Var.p1);
-        }
-        float f = green / 255.0f;
-        float M2 = gl.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        cx7.D1(max, height, strokeWidth, this.d, canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            } else if (actionMasked != 2) {
-                if (actionMasked == 3) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
+    @Override // mmc
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                bh2 bh2Var = (bh2) obj;
+                return i != 1 ? i != 2 ? (zm2) bh2Var.b : (bn2) bh2Var.d : (ym2) bh2Var.c;
+            case 1:
+                hp2 hp2Var = (hp2) obj;
+                return i == 2 ? hp2Var.w1 : i == 0 ? hp2Var.u1 : hp2Var.v1;
+            case 2:
+                m93 m93Var = (m93) obj;
+                j93 j93Var = new j93(m93Var, m93Var.getParentActivity());
+                m93Var.e.add(j93Var);
+                return j93Var;
+            case 3:
+                return (View) ((fn7) obj).m1.get(i);
+            default:
+                n78 n78Var = (n78) obj;
+                if (i == 1) {
+                    return n78Var.h;
                 }
-            }
-            return true;
+                if (i == 0) {
+                    return n78Var.n;
+                }
+                return null;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+    }
+
+    @Override // mmc
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                return ((hp2) obj).H1 ? 1 : 3;
+            case 2:
+                return 4;
+            case 3:
+                return ((fn7) obj).m1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override // mmc
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                return i != 1 ? i != 2 ? xd6.M0(2131747388, null).toUpperCase() : xd6.M0(2131747387, null).toUpperCase() : xd6.M0(2131747382, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : xd6.M0(2131748041, null) : xd6.M0(2131748039, null) : xd6.M0(2131748042, null) : xd6.M0(2131748043, null);
+        }
+    }
+
+    @Override // mmc
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((hp2) this.b).H1 || i == 2) {
+                    return 2;
+                }
+                return i == 0 ? 0 : 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
+    }
+
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

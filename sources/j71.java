@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class j71 extends ka {
+public abstract class j71 extends la {
     public final byte d;
     public final ArrayList e = new ArrayList();
 
@@ -15,12 +15,12 @@ public abstract class j71 extends ka {
 
     public abstract void F();
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         return this.e.size();
     }
 
-    @Override // r99
+    @Override // xa9
     public final int d(int i) {
         return ((q71) this.e.get(i)).a;
     }

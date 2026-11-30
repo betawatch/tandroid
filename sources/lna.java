@@ -1,21 +1,17 @@
 // default package
 
-import java.util.Arrays;
+import android.content.SharedPreferences;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class lna implements vn {
-    public static final lna a = new lna();
+public final class lna {
+    public final SharedPreferences a;
+    public final LinkedHashSet b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return (obj instanceof lna) && txe.a(null, null) && txe.a(null, null) && txe.a(null, null) && txe.a(null, null) && txe.a(null, null);
-    }
-
-    public final int hashCode() {
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
+    public lna(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
+        sharedPreferences.getClass();
+        this.a = sharedPreferences;
+        this.b = linkedHashSet;
     }
 }

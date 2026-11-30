@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class eib implements cib {
-    public static final l40 d = new l40(7);
-    public final Object a = new Object();
-    public volatile cib b;
-    public Object c;
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public eib(cib cibVar) {
-        this.b = cibVar;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class eib {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
 
-    @Override // cib
-    public final Object get() {
-        cib cibVar = this.b;
-        l40 l40Var = d;
-        if (cibVar != l40Var) {
-            synchronized (this.a) {
-                if (this.b != l40Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = l40Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
-    }
-
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public eib(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 }

@@ -1,29 +1,91 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pj8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yj8 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class pj8 implements v5c {
+    public final pw9 a;
+    public final ao4 b = new ao4((byte) 1, false);
+    public final hi7 c = new hi7();
+    public long d = -9223372036854775807L;
+    public final /* synthetic */ qj8 e;
 
-    public /* synthetic */ pj8(yj8 yj8Var, byte b) {
-        this.a = b;
-        this.b = yj8Var;
+    public pj8(qj8 qj8Var, wz6 wz6Var) {
+        this.e = qj8Var;
+        this.a = new pw9(wz6Var, null, null);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yj8 yj8Var = this.b;
-        switch (b) {
-            case 0:
-                yj8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                yj8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // v5c
+    public final void a(long j, int i, int i2, int i3, u5c u5cVar) {
+        long j2;
+        long j3;
+        this.a.a(j, i, i2, i3, u5cVar);
+        while (this.a.A(false)) {
+            hi7 hi7Var = this.c;
+            hi7Var.clear();
+            if (this.a.F(this.b, hi7Var, 0, false) == -4) {
+                hi7Var.d();
+            } else {
+                hi7Var = null;
+            }
+            if (hi7Var != null) {
+                long j4 = hi7Var.e;
+                fi7 a = this.e.c.a(hi7Var);
+                if (a != null) {
+                    q54 q54Var = (q54) a.a[0];
+                    String str = q54Var.a;
+                    String str2 = q54Var.b;
+                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
+                        try {
+                            j3 = egc.W(egc.r(q54Var.e));
+                        } catch (l18 unused) {
+                            j3 = -9223372036854775807L;
+                        }
+                        if (j3 != -9223372036854775807L) {
+                            oj8 oj8Var = new oj8(j4, j3);
+                            Handler handler = this.e.d;
+                            handler.sendMessage(handler.obtainMessage(1, oj8Var));
+                        }
+                    }
+                }
+            }
         }
+        pw9 pw9Var = this.a;
+        lw9 lw9Var = pw9Var.a;
+        synchronized (pw9Var) {
+            int i4 = pw9Var.s;
+            j2 = i4 == 0 ? -1L : pw9Var.j(i4);
+        }
+        lw9Var.b(j2);
+    }
+
+    @Override // v5c
+    public final void b(i18 i18Var, int i, int i2) {
+        this.a.b(i18Var, i, 0);
+    }
+
+    @Override // v5c
+    public final int c(l73 l73Var, int i, boolean z) {
+        return this.a.c(l73Var, i, z);
+    }
+
+    @Override // v5c
+    public final void e(int i, i18 i18Var) {
+        b(i18Var, i, 0);
+    }
+
+    @Override // v5c
+    public final int f(l73 l73Var, int i, boolean z) {
+        return c(l73Var, i, z);
+    }
+
+    @Override // v5c
+    public final void g(np4 np4Var) {
+        this.a.g(np4Var);
+    }
+
+    @Override // v5c
+    public final void d(long j) {
     }
 }

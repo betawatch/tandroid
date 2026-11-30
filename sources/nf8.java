@@ -1,43 +1,49 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nf8 implements Runnable {
+public final class nf8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pf8 b;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public /* synthetic */ nf8(pf8 pf8Var, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nf8(PhotoViewer photoViewer, int i, byte b) {
         this.a = b;
-        this.b = pf8Var;
+        this.c = photoViewer;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        pf8 pf8Var = this.b;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
         switch (b) {
             case 0:
-                ne8 ne8Var = pf8Var.a;
-                RadialProgressView radialProgressView = ne8Var.n;
-                a8 a8Var = ne8Var.r;
-                radialProgressView.setVisibility(4);
-                if (ne8Var.G) {
-                    ne8Var.G = false;
-                    ne8Var.setPlaybackSpeed(ne8Var.F);
-                }
-                a8Var.setEnabled(true);
-                a8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = ne8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.s();
-                    break;
-                }
+                of8 of8Var = photoViewer.O1;
+                of8Var.e.setVisibility(0);
+                FrameLayout frameLayout = of8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(hl.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                v43 v43Var = v43.h;
+                tn8.t(translationY, v43Var, 320L);
+                of8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(v43Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 break;
             default:
-                pf8Var.a.h.setVisibility(4);
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 break;
         }
     }

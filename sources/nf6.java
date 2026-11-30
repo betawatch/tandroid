@@ -1,41 +1,43 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nf6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vi6 b;
+    public final /* synthetic */ rf6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ nf6(vi6 vi6Var, byte b) {
+    public /* synthetic */ nf6(rf6 rf6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = vi6Var;
+        this.b = rf6Var;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        vi6 vi6Var = this.b;
+        ArrayList arrayList = this.c;
+        rf6 rf6Var = this.b;
         switch (b) {
             case 0:
-                vi6Var.d0 = false;
-                break;
-            case 1:
-                vi6Var.y0 = false;
-                vi6Var.M1(true, true);
+                ArrayList arrayList2 = rf6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    qf6 qf6Var = (qf6) arrayList2.get(i);
+                    rf6Var.a.k(qf6Var.a, qf6Var);
+                }
+                hl.d3(new nf6(rf6Var, arrayList, (byte) 1));
                 break;
             default:
-                if (vi6Var.getParentActivity() != null && !vi6Var.getParentActivity().isFinishing() && vi6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vi6Var.getParentActivity());
-                    String M0 = sc6.M0(2131745790, null);
-                    hd hdVar = alertDialog$Builder.a;
-                    hdVar.S = M0;
-                    hdVar.U = sc6.M0(2131745669, null);
-                    alertDialog$Builder.j(sc6.M0(2131747550, null), new pf6(vi6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
+                rf6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    qf6 qf6Var2 = (qf6) arrayList.get(i2);
+                    rf6Var.K.k(qf6Var2.a, qf6Var2);
                 }
+                rf6.q();
+                lq7.e().k(lq7.G4, new Object[0]);
                 break;
         }
     }

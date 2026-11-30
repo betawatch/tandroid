@@ -1,118 +1,152 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ae5 extends k99 {
-    public final Context c;
-    public final /* synthetic */ be5 d;
+public final class ae5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final gk0 f;
+    public final gk0 g;
+    public boolean h;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
 
-    public ae5(be5 be5Var, Context context) {
-        this.d = be5Var;
-        this.c = context;
+    public ae5(int i, int i2) {
+        gk0 gk0Var = new gk0(6);
+        this.f = gk0Var;
+        gk0 gk0Var2 = new gk0(8);
+        this.g = gk0Var2;
+        float f = i;
+        gk0Var.a = f;
+        float f2 = i2;
+        gk0Var.b = f2;
+        gk0Var2.a = f;
+        gk0Var2.b = f2;
+        gk0Var.b();
+        gk0Var2.b();
+        int i3 = xrb.hh;
+        gk0Var.d.setColor(fn2.o(xrb.w0(null, i3, false), 38));
+        gk0Var2.d.setColor(fn2.o(xrb.w0(null, i3, false), 38));
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        int b = na9Var.b();
-        be5 be5Var = this.d;
-        return b == be5Var.r || b == be5Var.n || b == be5Var.s || b == 0;
-    }
-
-    @Override // r99
-    public final int b() {
-        be5 be5Var = this.d;
-        if (be5Var.e) {
-            return 0;
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        gk0 gk0Var = this.f;
+        Paint paint = gk0Var.d;
+        if (oa6.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = v43.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    paint.setColor(fn2.o(fn2.f(this.j, xrb.w0(null, xrb.hh, false), xrb.w0(null, this.i == 2 ? xrb.jh : xrb.gh, false)), 38));
+                }
+                gk0Var.e(this.a, 1.0f);
+                gk0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                gk0 gk0Var2 = this.g;
+                gk0Var2.e(f7, 1.0f);
+                gk0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
+            }
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
         }
-        return be5Var.x;
     }
 
-    @Override // r99
-    public final int d(int i) {
-        be5 be5Var = this.d;
-        if (i == be5Var.n || i == be5Var.s || i == be5Var.r) {
-            return 0;
-        }
-        if (i == be5Var.w || i == be5Var.h) {
-            return 1;
-        }
-        return i == 0 ? 2 : 0;
+    public final float b() {
+        float f = (this.a * 0.2f) + 0.9f;
+        float interpolation = v43.g.getInterpolation(this.d);
+        return se4.A(1.0f, interpolation, 1.0f, f * interpolation);
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        int i2 = na9Var.f;
-        View view = na9Var.a;
-        be5 be5Var = this.d;
-        if (i2 == 0) {
-            gpb gpbVar = (gpb) view;
-            if (i == be5Var.n) {
-                gpbVar.b(sc6.M0(2131751719, null), true);
-                return;
-            } else if (i == be5Var.s) {
-                gpbVar.b(sc6.M0(2131745178, null), false);
-                return;
-            } else {
-                if (i == be5Var.r) {
-                    gpbVar.b(sc6.M0(2131745742, null), true);
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void d(int i) {
+        this.h = true;
+        this.f.d.setColor(i);
+    }
+
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
+        }
+        this.e = z;
+    }
+
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        float f5 = this.d;
+        if (z) {
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
                     return;
                 }
                 return;
             }
-        }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                gnb gnbVar = (gnb) view;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = be5Var.f;
-                gnbVar.a.setText(tL_chatInviteExported != null ? tL_chatInviteExported.link : "error");
-                gnbVar.setWillNotDraw(true);
-                return;
-            }
             return;
         }
-        xnb xnbVar = (xnb) view;
-        if (i == be5Var.w) {
-            xnbVar.setText("");
-            return;
-        }
-        if (i == be5Var.h) {
-            TLRPC.Chat M0 = be5Var.getMessagesController().M0(Long.valueOf(be5Var.d));
-            if (!fd2.T(M0) || M0.megagroup) {
-                xnbVar.setText(sc6.M0(2131748657, null));
-            } else {
-                xnbVar.setText(sc6.M0(2131752350, null));
+        if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
             }
         }
-    }
-
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = this.c;
-        if (i == 0) {
-            FrameLayout gpbVar = new gpb(context);
-            nrb.h(pqb.d6, null, gpbVar);
-            frameLayout = gpbVar;
-        } else if (i != 1) {
-            gnb gnbVar = new gnb(context);
-            TextView textView = new TextView(context);
-            gnbVar.a = textView;
-            nrb.X(textView, pqb.G6, null);
-            textView.setTextSize(1, 16.0f);
-            textView.setGravity((sc6.a0 ? 5 : 3) | 16);
-            gnbVar.addView(textView, que.d(-1, -2.0f, (sc6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
-            nrb.h(pqb.d6, null, gnbVar);
-            frameLayout = gnbVar;
-        } else {
-            frameLayout = new xnb(context);
-        }
-        return new v89(frameLayout);
     }
 }

@@ -2,7 +2,7 @@
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class rc0 {
     public int a;
@@ -10,9 +10,9 @@ public class rc0 {
     public int c;
 
     public rc0(String str, String str2) {
-        int l = rq9.l(35633, str);
+        int l = zr9.l(35633, str);
         this.b = l;
-        int l2 = rq9.l(35632, str2);
+        int l2 = zr9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -25,7 +25,7 @@ public class rc0 {
         if (iArr[0] == 0) {
             String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
             GLES20.glDeleteProgram(glCreateProgram);
-            wtb.i(b00.i("Unable to link program: ", glGetProgramInfoLog));
+            llb.g(b00.i("Unable to link program: ", glGetProgramInfoLog));
             throw null;
         }
         this.a = glCreateProgram;
@@ -35,26 +35,26 @@ public class rc0 {
     }
 
     public static rc0 a(int i, byte[] bArr) {
-        we5 we5Var = new we5();
-        we5Var.a = bArr;
-        we5Var.b = Math.min(i, bArr.length);
-        if (we5Var.b() != -1590787827) {
+        ag5 ag5Var = new ag5();
+        ag5Var.a = bArr;
+        ag5Var.b = Math.min(i, bArr.length);
+        if (ag5Var.b() != -1590787827) {
             return null;
         }
-        we5Var.c();
-        we5Var.b();
-        int b = we5Var.b();
-        if (we5Var.d || b <= 0) {
+        ag5Var.c();
+        ag5Var.b();
+        int b = ag5Var.b();
+        if (ag5Var.d || b <= 0) {
             return null;
         }
-        int b2 = we5Var.b();
-        we5Var.c();
-        int b3 = we5Var.b();
-        we5Var.b();
-        if (we5Var.d || b2 < 0) {
+        int b2 = ag5Var.b();
+        ag5Var.c();
+        int b3 = ag5Var.b();
+        ag5Var.b();
+        if (ag5Var.d || b2 < 0) {
             return null;
         }
-        long j = we5Var.c + b2;
+        long j = ag5Var.c + b2;
         if (j > i) {
             return null;
         }

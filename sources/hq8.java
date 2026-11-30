@@ -1,45 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class hq8 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class hq8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lq8 b;
-
-    public /* synthetic */ hq8(lq8 lq8Var, byte b) {
-        this.a = b;
-        this.b = lq8Var;
+    public hq8(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.hashCode() + (str.hashCode() * 31);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lq8 lq8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (lq8Var.getParent() != null) {
-                    ((ViewGroup) lq8Var.getParent()).removeView(lq8Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (lq8Var.getParent() != null) {
-                    ((ViewGroup) lq8Var.getParent()).removeView(lq8Var);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                if (lq8Var.getParent() != null) {
-                    ((ViewGroup) lq8Var.getParent()).removeView(lq8Var);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hq8)) {
+            return false;
         }
+        hq8 hq8Var = (hq8) obj;
+        return this.a.equals(hq8Var.a) && this.b.equals(hq8Var.b);
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

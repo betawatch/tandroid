@@ -1,24 +1,34 @@
 // default package
 
-import android.os.Build;
-import java.lang.reflect.Method;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class gi7 {
-    public Method a;
-    public Method b;
-    public Method c;
+    public final ao4 a;
+    public final wz6 b;
+    public final HashMap c;
 
-    public gi7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public gi7(Context context, wz6 wz6Var) {
+        ao4 ao4Var = new ao4(context, (byte) 9);
+        this.c = new HashMap();
+        this.a = ao4Var;
+        this.b = wz6Var;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+    public final synchronized b9c a(String str) {
+        if (this.c.containsKey(str)) {
+            return (b9c) this.c.get(str);
         }
+        CctBackendFactory x = this.a.x(str);
+        if (x == null) {
+            return null;
+        }
+        wz6 wz6Var = this.b;
+        b9c create = x.create(new o90((Context) wz6Var.b, (yj2) wz6Var.c, (yj2) wz6Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

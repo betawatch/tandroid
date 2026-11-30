@@ -1,62 +1,208 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.os.AsyncTask;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Locale;
+import java.util.Scanner;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class x58 extends LinearLayout implements hqb {
-    public final s76 a;
-    public final s76 b;
-    public final /* synthetic */ z58 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class x58 extends AsyncTask {
+    public final /* synthetic */ bd1 a;
+    public final /* synthetic */ p b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x58(z58 z58Var, Context context) {
-        super(context);
-        kqb kqbVar;
-        kqb kqbVar2;
-        this.c = z58Var;
-        setOrientation(1);
-        int i = pqb.d6;
-        g68 g68Var = z58Var.q0;
-        nrb.h(i, g68Var.getResourceProvider(), this);
-        de0 de0Var = new de0(getContext());
-        de0Var.setImageDrawable(new j49(R.raw.utyan_draw, gl.M(120.0f), gl.M(120.0f)));
-        addView(de0Var, que.t(ep7.E1, ep7.E1, 1, 0, 6, 0, 0));
-        Context context2 = getContext();
-        int i2 = pqb.y6;
-        kqbVar = ((e) g68Var).resourceProvider;
-        s76 a = y2f.a(context2, 14.0f, i2, false, kqbVar);
-        this.a = a;
-        a.setGravity(17);
-        a.setText(sc6.M0(!z58Var.n0 ? 2131750033 : 2131750032, null));
-        addView(a, que.t(-1, -2, 1, 64, 8, 64, 8));
-        Context context3 = getContext();
-        int i3 = pqb.Xc;
-        kqbVar2 = ((e) g68Var).resourceProvider;
-        s76 a2 = y2f.a(context3, 14.0f, i3, false, kqbVar2);
-        this.b = a2;
-        a2.setGravity(17);
-        a2.setText(gl.G2(gl.O2(sc6.M0(2131750034, null), -1, 0, new h58(this, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        addView(a2, que.t(-1, -2, 1, 32, 4, 32, 24));
+    public x58(p pVar, bd1 bd1Var) {
+        this.b = pVar;
+        this.a = bd1Var;
     }
 
-    @Override // hqb
-    public final void updateColors() {
-        g68 g68Var = this.c.q0;
-        setBackgroundColor(g68Var.getThemedColor(pqb.d6));
-        this.a.setTextColor(g68Var.getThemedColor(pqb.y6));
-        int i = pqb.Xc;
-        int themedColor = g68Var.getThemedColor(i);
-        s76 s76Var = this.b;
-        s76Var.setTextColor(themedColor);
-        s76Var.setLinkTextColor(g68Var.getThemedColor(i));
+    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
+    
+        r15 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
+    
+        r15 = r14;
+        r14 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
+    
+        ed4.g(r14, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
+    
+        if (r15 != null) goto L50;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
+    
+        r15.disconnect();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
+    
+        r14 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
+    
+        r4 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
+    
+        if (r4 != null) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
+    
+        r4.disconnect();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
+    
+        throw r14;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
+    
+        r15 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
+    
+        r4 = r14;
+        r14 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
+    
+        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
+    @Override // android.os.AsyncTask
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object doInBackground(Object[] objArr) {
+        JSONObject jSONObject;
+        String string;
+        HttpURLConnection httpURLConnection;
+        OutputStream outputStream;
+        int responseCode;
+        p pVar = this.b;
+        bd1 bd1Var = this.a;
+        HttpURLConnection httpURLConnection2 = null;
+        r4 = null;
+        r4 = null;
+        String str = null;
+        try {
+            try {
+                jSONObject = new JSONObject();
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("number", (String) bd1Var.a);
+                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) bd1Var.m));
+                jSONObject2.put("expiration_year", String.valueOf((Integer) bd1Var.n));
+                jSONObject2.put("security_code", String.valueOf((String) bd1Var.b));
+                jSONObject.put("card", jSONObject2);
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+            HttpURLConnection httpURLConnection3 = null;
+        }
+        try {
+            if (pVar.D0.native_params != null) {
+                try {
+                    string = new JSONObject(pVar.D0.native_params.data).getString("tokenize_url");
+                    if (string != null) {
+                        try {
+                            if (string.startsWith("https://")) {
+                            }
+                        } catch (Exception unused) {
+                        }
+                    }
+                } catch (Exception unused2) {
+                }
+                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
+                httpURLConnection.setConnectTimeout(30000);
+                httpURLConnection.setReadTimeout(80000);
+                httpURLConnection.setUseCaches(false);
+                httpURLConnection.setDoOutput(true);
+                httpURLConnection.setRequestMethod("POST");
+                httpURLConnection.setRequestProperty("Content-Type", "application/json");
+                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
+                outputStream = httpURLConnection.getOutputStream();
+                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
+                outputStream.close();
+                responseCode = httpURLConnection.getResponseCode();
+                if (responseCode >= 200 || responseCode >= 300) {
+                    boolean z = g11.a;
+                    InputStream errorStream = httpURLConnection.getErrorStream();
+                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
+                    errorStream.close();
+                    ed4.d(String.valueOf(next));
+                } else {
+                    JSONObject jSONObject3 = new JSONObject();
+                    InputStream inputStream = httpURLConnection.getInputStream();
+                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
+                    inputStream.close();
+                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
+                    str = jSONObject3.toString();
+                }
+                httpURLConnection.disconnect();
+                return str;
+            }
+            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
+            outputStream.close();
+            responseCode = httpURLConnection.getResponseCode();
+            if (responseCode >= 200) {
+            }
+            boolean z2 = g11.a;
+            InputStream errorStream2 = httpURLConnection.getErrorStream();
+            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
+            errorStream2.close();
+            ed4.d(String.valueOf(next3));
+            httpURLConnection.disconnect();
+            return str;
+        } catch (Throwable th2) {
+            if (outputStream != null) {
+                try {
+                    outputStream.close();
+                } catch (Throwable th3) {
+                    th2.addSuppressed(th3);
+                }
+            }
+            throw th2;
+        }
+        string = null;
+        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
+        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setReadTimeout(80000);
+        httpURLConnection.setUseCaches(false);
+        httpURLConnection.setDoOutput(true);
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("Content-Type", "application/json");
+        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
+        outputStream = httpURLConnection.getOutputStream();
     }
 
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        p pVar = this.b;
+        if (pVar.R0) {
+            return;
+        }
+        if (str == null) {
+            jj.t0(xd6.M0(2131747123, null), pVar);
+        } else {
+            pVar.x0 = str;
+            pVar.h0();
+        }
+        pVar.M0(true, false);
+        pVar.I0(false);
     }
 }

@@ -4,26 +4,26 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm1 implements v59 {
+public final /* synthetic */ class mm1 implements b79 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cv1 b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ y57 d;
+    public final /* synthetic */ a77 d;
 
-    public /* synthetic */ mm1(cv1 cv1Var, boolean z, y57 y57Var, byte b) {
+    public /* synthetic */ mm1(cv1 cv1Var, boolean z, a77 a77Var, byte b) {
         this.a = b;
         this.b = cv1Var;
         this.c = z;
-        this.d = y57Var;
+        this.d = a77Var;
     }
 
-    @Override // v59
+    @Override // b79
     public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
         byte b2 = 0;
-        y57 y57Var = this.d;
+        a77 a77Var = this.d;
         boolean z = this.c;
         switch (b) {
             case 0:
@@ -31,17 +31,17 @@ public final /* synthetic */ class mm1 implements v59 {
                 cv1Var.getClass();
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != cv1Var.getUserConfig().e() && z) {
                     final ArrayList arrayList = new ArrayList(1);
-                    arrayList.add(y57Var);
+                    arrayList.add(a77Var);
                     TLObject b22 = cv1Var.getMessagesController().b2(j);
                     final ArrayList arrayList2 = new ArrayList(1);
                     arrayList2.add(b22);
                     final TLRPC.ChannelParticipant[] channelParticipantArr = new TLRPC.ChannelParticipant[1];
                     TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
-                    tL_channels_getParticipant.channel = ce7.i1(cv1Var.e);
-                    tL_channels_getParticipant.participant = ce7.k1(b22);
+                    tL_channels_getParticipant.channel = ef7.i1(cv1Var.e);
+                    tL_channels_getParticipant.participant = ef7.k1(b22);
                     final byte b3 = 0;
-                    cv1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new hc(b2), new zec() { // from class: jo1
-                        @Override // zec
+                    cv1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new ic(b2), new ggc() { // from class: jo1
+                        @Override // ggc
                         public final void a(Object obj, Object obj2) {
                             switch (b3) {
                                 case 0:
@@ -55,7 +55,7 @@ public final /* synthetic */ class mm1 implements v59 {
                                     } else {
                                         cv1Var2.getClass();
                                     }
-                                    new ve3(cv1Var2, cv1Var2.e, arrayList, arrayList2, channelParticipantArr2, cv1Var2.d7, (int) cv1Var2.c(), cv1Var2.g4, true, new jc((byte) 10)).show();
+                                    new ye3(cv1Var2, cv1Var2.e, arrayList, arrayList2, channelParticipantArr2, cv1Var2.d7, (int) cv1Var2.c(), cv1Var2.g4, true, new kc((byte) 10)).show();
                                     break;
                                 default:
                                     TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
@@ -66,7 +66,7 @@ public final /* synthetic */ class mm1 implements v59 {
                                         cv1Var3.getMessagesController().c4(tL_channels_channelParticipant2.chats, false);
                                         channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
                                     }
-                                    new ve3(cv1Var3, cv1Var3.e, arrayList, arrayList2, channelParticipantArr3, cv1Var3.d7, (int) cv1Var3.c(), cv1Var3.g4, true, new jc((byte) 10)).show();
+                                    new ye3(cv1Var3, cv1Var3.e, arrayList, arrayList2, channelParticipantArr3, cv1Var3.d7, (int) cv1Var3.c(), cv1Var3.g4, true, new kc((byte) 10)).show();
                                     break;
                             }
                         }
@@ -80,17 +80,17 @@ public final /* synthetic */ class mm1 implements v59 {
                     final cv1 cv1Var2 = this.b;
                     if (j != cv1Var2.getUserConfig().e() && z) {
                         final ArrayList arrayList3 = new ArrayList(1);
-                        arrayList3.add(y57Var);
+                        arrayList3.add(a77Var);
                         TLObject b23 = cv1Var2.getMessagesController().b2(j);
                         final ArrayList arrayList4 = new ArrayList(1);
                         arrayList4.add(b23);
                         final TLRPC.ChannelParticipant[] channelParticipantArr2 = new TLRPC.ChannelParticipant[1];
                         TLRPC.TL_channels_getParticipant tL_channels_getParticipant2 = new TLRPC.TL_channels_getParticipant();
-                        tL_channels_getParticipant2.channel = ce7.i1(cv1Var2.e);
-                        tL_channels_getParticipant2.participant = ce7.k1(b23);
+                        tL_channels_getParticipant2.channel = ef7.i1(cv1Var2.e);
+                        tL_channels_getParticipant2.participant = ef7.k1(b23);
                         final byte b4 = 1;
-                        cv1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new hc(b2), new zec() { // from class: jo1
-                            @Override // zec
+                        cv1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new ic(b2), new ggc() { // from class: jo1
+                            @Override // ggc
                             public final void a(Object obj, Object obj2) {
                                 switch (b4) {
                                     case 0:
@@ -104,7 +104,7 @@ public final /* synthetic */ class mm1 implements v59 {
                                         } else {
                                             cv1Var22.getClass();
                                         }
-                                        new ve3(cv1Var22, cv1Var22.e, arrayList3, arrayList4, channelParticipantArr22, cv1Var22.d7, (int) cv1Var22.c(), cv1Var22.g4, true, new jc((byte) 10)).show();
+                                        new ye3(cv1Var22, cv1Var22.e, arrayList3, arrayList4, channelParticipantArr22, cv1Var22.d7, (int) cv1Var22.c(), cv1Var22.g4, true, new kc((byte) 10)).show();
                                         break;
                                     default:
                                         TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
@@ -115,7 +115,7 @@ public final /* synthetic */ class mm1 implements v59 {
                                             cv1Var3.getMessagesController().c4(tL_channels_channelParticipant2.chats, false);
                                             channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
                                         }
-                                        new ve3(cv1Var3, cv1Var3.e, arrayList3, arrayList4, channelParticipantArr3, cv1Var3.d7, (int) cv1Var3.c(), cv1Var3.g4, true, new jc((byte) 10)).show();
+                                        new ye3(cv1Var3, cv1Var3.e, arrayList3, arrayList4, channelParticipantArr3, cv1Var3.d7, (int) cv1Var3.c(), cv1Var3.g4, true, new kc((byte) 10)).show();
                                         break;
                                 }
                             }

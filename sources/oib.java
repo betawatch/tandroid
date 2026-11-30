@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class oib extends jx2 implements pt4 {
-    private final int arity;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class oib {
+    public static final oib c = new oib(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-    public oib(int i, ix2 ix2Var) {
-        super(ix2Var);
-        this.arity = i;
+    public oib(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 
-    @Override // pt4
-    public int getArity() {
-        return this.arity;
+    public final void a(long j) {
+        this.a = qu6.r(this.a, j);
     }
 
-    @Override // qf0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
-        }
-        ab9.a.getClass();
-        return bb9.a(this);
+    public final void b(boolean z) {
+        a(z ? 1L : 0L);
+    }
+
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
     }
 }

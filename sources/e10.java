@@ -11,7 +11,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e10 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -23,10 +23,10 @@ public final /* synthetic */ class e10 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ e10(i20 i20Var, boolean z, y57 y57Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
+    public /* synthetic */ e10(i20 i20Var, boolean z, a77 a77Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
         this.e = i20Var;
         this.b = z;
-        this.f = y57Var;
+        this.f = a77Var;
         this.c = z2;
         this.g = runnable;
         this.d = j;
@@ -43,18 +43,18 @@ public final /* synthetic */ class e10 implements RequestDelegate {
         switch (b) {
             case 0:
                 final i20 i20Var = (i20) callback;
-                y57 y57Var = (y57) obj3;
+                a77 a77Var = (a77) obj3;
                 final Runnable runnable = (Runnable) obj2;
                 TLRPC.Document document = (TLRPC.Document) obj;
                 final boolean z = this.c;
                 if (tL_error != null) {
-                    if (!td4.r(tL_error.text)) {
-                        gl.d3(new f10(i20Var, tL_error, (byte) 1));
-                    } else if (!this.b && y57Var.e1() >= 0) {
-                        if (y57.B0(y57Var.k) < 0) {
-                            final int e1 = y57Var.e1();
+                    if (!zd4.r(tL_error.text)) {
+                        hl.d3(new f10(i20Var, tL_error, (byte) 1));
+                    } else if (!this.b && a77Var.e1() >= 0) {
+                        if (a77.B0(a77Var.k) < 0) {
+                            final int e1 = a77Var.e1();
                             TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-                            tL_channels_getMessages.channel = ce7.s1(i20Var.a).h1(-y57.B0(y57Var.k));
+                            tL_channels_getMessages.channel = ef7.s1(i20Var.a).h1(-a77.B0(a77Var.k));
                             tL_channels_getMessages.id.add(Integer.valueOf(e1));
                             final byte b2 = 1;
                             ConnectionsManager.getInstance(i20Var.a).sendRequest(tL_channels_getMessages, new RequestDelegate() { // from class: g10
@@ -72,7 +72,7 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                         case 0:
                                             if (!(tLObject2 instanceof TLRPC.messages_Messages)) {
                                                 if (tL_error2 != null) {
-                                                    gl.d3(new f10(i20Var2, tL_error2, (byte) 3));
+                                                    hl.d3(new f10(i20Var2, tL_error2, (byte) 3));
                                                     break;
                                                 }
                                             } else {
@@ -88,24 +88,24 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                                     }
                                                 }
                                                 if (message == null) {
-                                                    gl.d3(new Runnable() { // from class: i10
+                                                    hl.d3(new Runnable() { // from class: i10
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             byte b6 = b4;
                                                             i20 i20Var3 = i20Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
                                                     });
                                                     break;
                                                 } else {
-                                                    i20Var2.M0(new y57(i20Var2.a, message, false, true), z2, runnable2, true);
+                                                    i20Var2.M0(new a77(i20Var2.a, message, false, true), z2, runnable2, true);
                                                     break;
                                                 }
                                             }
@@ -113,7 +113,7 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                         default:
                                             if (!(tLObject2 instanceof TLRPC.messages_Messages)) {
                                                 if (tL_error2 != null) {
-                                                    gl.d3(new f10(i20Var2, tL_error2, (byte) 2));
+                                                    hl.d3(new f10(i20Var2, tL_error2, (byte) 2));
                                                     break;
                                                 }
                                             } else {
@@ -129,24 +129,24 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                                     }
                                                 }
                                                 if (message == null) {
-                                                    gl.d3(new Runnable() { // from class: i10
+                                                    hl.d3(new Runnable() { // from class: i10
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             byte b6 = b5;
                                                             i20 i20Var3 = i20Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
                                                     });
                                                     break;
                                                 } else {
-                                                    i20Var2.M0(new y57(i20Var2.a, message, false, true), z2, runnable2, true);
+                                                    i20Var2.M0(new a77(i20Var2.a, message, false, true), z2, runnable2, true);
                                                     break;
                                                 }
                                             }
@@ -156,7 +156,7 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                             });
                             break;
                         } else {
-                            final int e12 = y57Var.e1();
+                            final int e12 = a77Var.e1();
                             TLRPC.TL_messages_getMessages tL_messages_getMessages = new TLRPC.TL_messages_getMessages();
                             tL_messages_getMessages.id.add(Integer.valueOf(e12));
                             final byte b3 = 0;
@@ -175,7 +175,7 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                         case 0:
                                             if (!(tLObject2 instanceof TLRPC.messages_Messages)) {
                                                 if (tL_error2 != null) {
-                                                    gl.d3(new f10(i20Var2, tL_error2, (byte) 3));
+                                                    hl.d3(new f10(i20Var2, tL_error2, (byte) 3));
                                                     break;
                                                 }
                                             } else {
@@ -191,24 +191,24 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                                     }
                                                 }
                                                 if (message == null) {
-                                                    gl.d3(new Runnable() { // from class: i10
+                                                    hl.d3(new Runnable() { // from class: i10
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             byte b6 = b4;
                                                             i20 i20Var3 = i20Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
                                                     });
                                                     break;
                                                 } else {
-                                                    i20Var2.M0(new y57(i20Var2.a, message, false, true), z2, runnable2, true);
+                                                    i20Var2.M0(new a77(i20Var2.a, message, false, true), z2, runnable2, true);
                                                     break;
                                                 }
                                             }
@@ -216,7 +216,7 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                         default:
                                             if (!(tLObject2 instanceof TLRPC.messages_Messages)) {
                                                 if (tL_error2 != null) {
-                                                    gl.d3(new f10(i20Var2, tL_error2, (byte) 2));
+                                                    hl.d3(new f10(i20Var2, tL_error2, (byte) 2));
                                                     break;
                                                 }
                                             } else {
@@ -232,24 +232,24 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                                                     }
                                                 }
                                                 if (message == null) {
-                                                    gl.d3(new Runnable() { // from class: i10
+                                                    hl.d3(new Runnable() { // from class: i10
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             byte b6 = b5;
                                                             i20 i20Var3 = i20Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(sc6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new e31((FrameLayout) i20Var3.b, i20Var3.J0).t(xd6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
                                                     });
                                                     break;
                                                 } else {
-                                                    i20Var2.M0(new y57(i20Var2.a, message, false, true), z2, runnable2, true);
+                                                    i20Var2.M0(new a77(i20Var2.a, message, false, true), z2, runnable2, true);
                                                     break;
                                                 }
                                             }
@@ -260,21 +260,21 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                             break;
                         }
                     } else {
-                        gl.d3(new f10(i20Var, tL_error, (byte) 0));
+                        hl.d3(new f10(i20Var, tL_error, (byte) 0));
                         break;
                     }
                 }
-                gl.d3(new af2(i20Var, this.d, z, document, runnable));
+                hl.d3(new bf2(i20Var, this.d, z, document, runnable));
                 break;
             default:
-                final ol8 ol8Var = (ol8) callback;
-                final ce7 ce7Var = (ce7) obj3;
+                final xm8 xm8Var = (xm8) callback;
+                final ef7 ef7Var = (ef7) obj3;
                 final TLRPC.TL_channels_searchPosts tL_channels_searchPosts = (TLRPC.TL_channels_searchPosts) obj2;
                 final ConnectionsManager connectionsManager = (ConnectionsManager) obj;
                 final boolean z2 = this.b;
                 final boolean z3 = this.c;
                 final long j = this.d;
-                gl.d3(new Runnable() { // from class: nl8
+                hl.d3(new Runnable() { // from class: wm8
                     /* JADX WARN: Removed duplicated region for block: B:29:0x00b7  */
                     /* JADX WARN: Removed duplicated region for block: B:32:0x00c5 A[ADDED_TO_REGION] */
                     /* JADX WARN: Removed duplicated region for block: B:40:0x00de  */
@@ -285,13 +285,13 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                     */
                     public final void run() {
                         int i;
-                        ol8 ol8Var2 = ol8.this;
-                        int i2 = ol8Var2.b;
-                        hcc hccVar = ol8Var2.c;
-                        ol8Var2.L = -1;
+                        xm8 xm8Var2 = xm8.this;
+                        int i2 = xm8Var2.b;
+                        odc odcVar = xm8Var2.c;
+                        xm8Var2.L = -1;
                         boolean z4 = false;
-                        ol8Var2.w = false;
-                        ol8Var2.I.setLoading(false);
+                        xm8Var2.w = false;
+                        xm8Var2.I.setLoading(false);
                         TLObject tLObject2 = tLObject;
                         boolean z5 = tLObject2 instanceof TLRPC.messages_Messages;
                         long j2 = j;
@@ -300,14 +300,14 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                             if (tL_error2 == null || !tL_error2.text.startsWith("FLOOD_WAIT_") || !tL_error2.text.contains("_OR_STARS_")) {
                                 if (tL_error2 != null) {
                                     if ("PREMIUM_ACCOUNT_REQUIRED".equalsIgnoreCase(tL_error2.text)) {
-                                        ol8Var2.d();
-                                        hccVar.g3.O(true);
+                                        xm8Var2.d();
+                                        odcVar.g3.O(true);
                                         return;
                                     } else {
                                         if ("BALANCE_TOO_LOW".equalsIgnoreCase(tL_error2.text)) {
-                                            ol8Var2.d();
-                                            hccVar.g3.O(true);
-                                            wza.v(i2, false).n(new jt(ol8Var2, j2, (byte) 27), true, true);
+                                            xm8Var2.d();
+                                            odcVar.g3.O(true);
+                                            e1b.v(i2, false).n(new jt(xm8Var2, j2, (byte) 27), true, true);
                                             return;
                                         }
                                         return;
@@ -321,27 +321,27 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                             }
                             int parseInt = Integer.parseInt(matcher.group(1));
                             int parseInt2 = Integer.parseInt(matcher.group(2));
-                            TLRPC.SearchPostsFlood searchPostsFlood = ol8Var2.d;
+                            TLRPC.SearchPostsFlood searchPostsFlood = xm8Var2.d;
                             if (searchPostsFlood != null) {
                                 searchPostsFlood.flags |= 2;
                                 searchPostsFlood.wait_till = connectionsManager.getCurrentTime() + parseInt;
-                                ol8Var2.d.stars_amount = parseInt2;
+                                xm8Var2.d.stars_amount = parseInt2;
                             }
-                            ol8Var2.d();
-                            hccVar.g3.O(true);
+                            xm8Var2.d();
+                            odcVar.g3.O(true);
                             return;
                         }
                         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
                         ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                        ce7 ce7Var2 = ce7Var;
-                        ce7Var2.j4(arrayList, false);
-                        ce7Var2.c4(messages_messages.chats, false);
+                        ef7 ef7Var2 = ef7Var;
+                        ef7Var2.j4(arrayList, false);
+                        ef7Var2.c4(messages_messages.chats, false);
                         TLRPC.SearchPostsFlood searchPostsFlood2 = messages_messages.search_flood;
                         if (searchPostsFlood2 != null) {
-                            ol8Var2.d = searchPostsFlood2;
+                            xm8Var2.d = searchPostsFlood2;
                         }
                         boolean z6 = z2;
-                        ArrayList arrayList2 = z6 ? ol8Var2.e : ol8Var2.n;
+                        ArrayList arrayList2 = z6 ? xm8Var2.e : xm8Var2.n;
                         boolean isEmpty = arrayList2.isEmpty();
                         ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                         int size = arrayList3.size();
@@ -349,49 +349,49 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                         while (i3 < size) {
                             TLRPC.Message message = arrayList3.get(i3);
                             i3++;
-                            y57 y57Var2 = new y57(i2, message, z4, z4);
+                            a77 a77Var2 = new a77(i2, message, z4, z4);
                             if (!z6) {
-                                y57Var2.J5(tL_channels_searchPosts.query, true);
+                                a77Var2.J5(tL_channels_searchPosts.query, true);
                             }
-                            arrayList2.add(y57Var2);
+                            arrayList2.add(a77Var2);
                             z4 = false;
                         }
                         if (!z6) {
                             if (!(messages_messages instanceof TLRPC.TL_messages_messagesSlice)) {
                                 if (messages_messages instanceof TLRPC.TL_messages_messages) {
                                     i = 0;
-                                    ol8Var2.r = 0;
-                                    ol8Var2.s = true;
+                                    xm8Var2.r = 0;
+                                    xm8Var2.s = true;
                                 } else {
                                     i = 0;
                                     if (messages_messages instanceof TLRPC.TL_messages_channelMessages) {
-                                        ol8Var2.r = 0;
-                                        ol8Var2.s = true;
+                                        xm8Var2.r = 0;
+                                        xm8Var2.s = true;
                                     }
                                 }
-                                ol8Var2.d();
+                                xm8Var2.d();
                                 if (isEmpty) {
-                                    hccVar.y0(i);
+                                    odcVar.y0(i);
                                 }
-                                hccVar.g3.O(true);
-                                if (!arrayList2.isEmpty() && (!z6 ? !ol8Var2.s : !ol8Var2.h)) {
-                                    gl.d3(new zs6(ol8Var2, z6, arrayList2, (byte) 14));
+                                odcVar.g3.O(true);
+                                if (!arrayList2.isEmpty() && (!z6 ? !xm8Var2.s : !xm8Var2.h)) {
+                                    hl.d3(new bu6(xm8Var2, z6, arrayList2, (byte) 14));
                                 }
                                 if (z3 || j2 <= 0 || z6) {
                                     return;
                                 }
-                                b00.v(sc6.H(',', "SearchPaidStars", (int) j2), e31.b0(ol8Var2.a), R.raw.stars_topup, 36);
+                                b00.v(xd6.H(',', "SearchPaidStars", (int) j2), e31.b0(xm8Var2.a), R.raw.stars_topup, 36);
                                 return;
                             }
-                            ol8Var2.r = messages_messages.next_rate;
-                            ol8Var2.s = (messages_messages.flags & 1) == 0;
+                            xm8Var2.r = messages_messages.next_rate;
+                            xm8Var2.s = (messages_messages.flags & 1) == 0;
                             i = 0;
-                            ol8Var2.d();
+                            xm8Var2.d();
                             if (isEmpty) {
                             }
-                            hccVar.g3.O(true);
+                            odcVar.g3.O(true);
                             if (!arrayList2.isEmpty()) {
-                                gl.d3(new zs6(ol8Var2, z6, arrayList2, (byte) 14));
+                                hl.d3(new bu6(xm8Var2, z6, arrayList2, (byte) 14));
                             }
                             if (z3) {
                                 return;
@@ -400,13 +400,13 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                             }
                         }
                         if (messages_messages instanceof TLRPC.TL_messages_messagesSlice) {
-                            ol8Var2.f = messages_messages.next_rate;
-                            ol8Var2.h = (messages_messages.flags & 1) == 0;
+                            xm8Var2.f = messages_messages.next_rate;
+                            xm8Var2.h = (messages_messages.flags & 1) == 0;
                             i = 0;
-                            ol8Var2.d();
+                            xm8Var2.d();
                             if (isEmpty) {
                             }
-                            hccVar.g3.O(true);
+                            odcVar.g3.O(true);
                             if (!arrayList2.isEmpty()) {
                             }
                             if (z3) {
@@ -414,19 +414,19 @@ public final /* synthetic */ class e10 implements RequestDelegate {
                         } else {
                             if (messages_messages instanceof TLRPC.TL_messages_messages) {
                                 i = 0;
-                                ol8Var2.f = 0;
-                                ol8Var2.h = true;
+                                xm8Var2.f = 0;
+                                xm8Var2.h = true;
                             } else {
                                 i = 0;
                                 if (messages_messages instanceof TLRPC.TL_messages_channelMessages) {
-                                    ol8Var2.f = 0;
-                                    ol8Var2.h = true;
+                                    xm8Var2.f = 0;
+                                    xm8Var2.h = true;
                                 }
                             }
-                            ol8Var2.d();
+                            xm8Var2.d();
                             if (isEmpty) {
                             }
-                            hccVar.g3.O(true);
+                            odcVar.g3.O(true);
                             if (!arrayList2.isEmpty()) {
                             }
                             if (z3) {
@@ -438,9 +438,9 @@ public final /* synthetic */ class e10 implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ e10(ol8 ol8Var, ce7 ce7Var, boolean z, TLRPC.TL_channels_searchPosts tL_channels_searchPosts, boolean z2, long j, ConnectionsManager connectionsManager) {
-        this.e = ol8Var;
-        this.f = ce7Var;
+    public /* synthetic */ e10(xm8 xm8Var, ef7 ef7Var, boolean z, TLRPC.TL_channels_searchPosts tL_channels_searchPosts, boolean z2, long j, ConnectionsManager connectionsManager) {
+        this.e = xm8Var;
+        this.f = ef7Var;
         this.b = z;
         this.g = tL_channels_searchPosts;
         this.c = z2;

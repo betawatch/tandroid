@@ -1,41 +1,19 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class gne implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class gne implements cu7 {
+    public static final gne a = new gne();
+
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
     }
 
-    public static gne d(byte... bArr) {
-        bArr.getClass();
-        vne vneVar = new vne(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return aaf.a(vneVar);
-        } finally {
-            try {
-                vneVar.close();
-            } catch (IOException unused) {
-            }
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final gne b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (gne) cls.cast(this);
-        }
-        throw new wme(me4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw null;
     }
 }

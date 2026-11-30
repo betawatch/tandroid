@@ -1,56 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class pva extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ kqb d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+public final /* synthetic */ class pva implements ngc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sya b;
+    public final /* synthetic */ zx4 c;
 
-    public pva(boolean[] zArr, int i, Context context, kqb kqbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = kqbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public /* synthetic */ pva(sya syaVar, zx4 zx4Var, byte b) {
+        this.a = b;
+        this.b = syaVar;
+        this.c = zx4Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // ngc
+    public final void a(Object obj) {
+        byte b = this.a;
+        zx4 zx4Var = this.c;
+        sya syaVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                syaVar.f2.setLoading(bool.booleanValue());
+                if (zx4Var != null) {
+                    zx4Var.G0(bool.booleanValue());
+                    break;
+                }
+                break;
+            default:
+                syaVar.f2.setLoading(bool.booleanValue());
+                if (zx4Var != null) {
+                    zx4Var.G0(bool.booleanValue());
+                    break;
+                }
+                break;
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new tua(fVar, str, (byte) 1));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
     }
 }

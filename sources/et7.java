@@ -1,82 +1,47 @@
 // default package
 
-import java.io.EOFException;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class et7 {
-    public final ft7 a = new ft7();
-    public final b08 b = new b08(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+public final class et7 implements lz5 {
+    public final lz5 a;
+    public final ica b;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            ft7 ft7Var = this.a;
-            if (i5 >= ft7Var.c) {
-                break;
-            }
-            int[] iArr = ft7Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+    public et7(lz5 lz5Var) {
+        lz5Var.getClass();
+        this.a = lz5Var;
+        this.b = new ica(lz5Var.d());
     }
 
-    public final boolean b(lb3 lb3Var) {
-        int i;
-        yye.p(lb3Var != null);
-        boolean z = this.e;
-        b08 b08Var = this.b;
-        if (z) {
-            this.e = false;
-            b08Var.K(0);
+    @Override // lz5
+    public final void b(c30 c30Var, Object obj) {
+        if (obj != null) {
+            c30Var.j(this.a, obj);
+        } else {
+            c30Var.g();
         }
-        while (!this.e) {
-            int i2 = this.c;
-            ft7 ft7Var = this.a;
-            if (i2 < 0) {
-                if (ft7Var.b(lb3Var, -1L) && ft7Var.a(lb3Var, true)) {
-                    int i3 = ft7Var.d;
-                    if ((ft7Var.a & 1) == 1 && b08Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        lb3Var.m(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                b08Var.c(b08Var.c + a);
-                try {
-                    lb3Var.c(b08Var.a, b08Var.c, a, false);
-                    b08Var.M(b08Var.c + a);
-                    this.e = ft7Var.f[i4 + (-1)] != 255;
-                } catch (EOFException unused2) {
-                }
-            }
-            if (i4 == ft7Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
+    }
+
+    @Override // lz5
+    public final Object c(npf npfVar) {
+        if (npfVar.i()) {
+            return npfVar.l(this.a);
         }
-        return true;
+        return null;
+    }
+
+    @Override // lz5
+    public final hca d() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && et7.class == obj.getClass() && xt5.a(this.a, ((et7) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

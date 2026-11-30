@@ -16,25 +16,25 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class uh1 extends k99 {
+public final class uh1 extends qa9 {
     public final /* synthetic */ int c;
-    public final /* synthetic */ kqb d;
+    public final /* synthetic */ trb d;
     public final /* synthetic */ wh1 e;
 
-    public uh1(wh1 wh1Var, int i, kqb kqbVar) {
+    public uh1(wh1 wh1Var, int i, trb trbVar) {
         this.e = wh1Var;
         this.c = i;
-        this.d = kqbVar;
+        this.d = trbVar;
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
         return true;
     }
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         return this.e.c.size();
     }
@@ -44,11 +44,11 @@ public final class uh1 extends k99 {
     /* JADX WARN: Removed duplicated region for block: B:71:0x0166 A[Catch: Exception -> 0x0170, all -> 0x0247, TRY_LEAVE, TryCatch #0 {Exception -> 0x0170, blocks: (B:69:0x015a, B:71:0x0166), top: B:68:0x015a }] */
     /* JADX WARN: Removed duplicated region for block: B:74:0x017c A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
     /* JADX WARN: Removed duplicated region for block: B:77:0x018a A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
-    @Override // r99
+    @Override // xa9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(na9 na9Var, int i) {
+    public final void t(ub9 ub9Var, int i) {
         boolean z;
         FileInputStream fileInputStream;
         boolean z2;
@@ -58,10 +58,10 @@ public final class uh1 extends k99 {
         String queryParameter2;
         String queryParameter3;
         String[] split;
-        ptb ptbVar = (ptb) na9Var.a;
+        xub xubVar = (xub) ub9Var.a;
         wh1 wh1Var = this.e;
         ArrayList arrayList = wh1Var.c;
-        oqb i2 = ((we2) arrayList.get(i)).a.i(((we2) arrayList.get(i)).c);
+        wrb i2 = ((xe2) arrayList.get(i)).a.i(((xe2) arrayList.get(i)).c);
         if (i2 != null && i2.b != null && !i2.U && new File(i2.b).exists()) {
             HashMap hashMap = wh1Var.y;
             if (i2.b != null) {
@@ -95,7 +95,7 @@ public final class uh1 extends k99 {
                                             String substring = str.substring(4);
                                             Uri parse = Uri.parse(substring);
                                             i2.e = parse.getQueryParameter("slug");
-                                            i2.c = byc.d(substring).getAbsolutePath();
+                                            i2.c = tzc.d(substring).getAbsolutePath();
                                             String queryParameter4 = parse.getQueryParameter("mode");
                                             if (queryParameter4 != null && (split = queryParameter4.toLowerCase().split(" ")) != null && split.length > 0) {
                                                 int i9 = 0;
@@ -124,13 +124,13 @@ public final class uh1 extends k99 {
                                                     z2 = z3;
                                                     try {
                                                         i2.r = Integer.parseInt(queryParameter3.substring(0, 6), 16) | (-16777216);
-                                                        if (queryParameter3.length() >= 13 && gl.R1(queryParameter3.charAt(6))) {
+                                                        if (queryParameter3.length() >= 13 && hl.R1(queryParameter3.charAt(6))) {
                                                             i2.s = Integer.parseInt(queryParameter3.substring(7, 13), 16) | (-16777216);
                                                         }
-                                                        if (queryParameter3.length() >= 20 && gl.R1(queryParameter3.charAt(13))) {
+                                                        if (queryParameter3.length() >= 20 && hl.R1(queryParameter3.charAt(13))) {
                                                             i2.w = Integer.parseInt(queryParameter3.substring(14, 20), 16) | (-16777216);
                                                         }
-                                                        if (queryParameter3.length() == 27 && gl.R1(queryParameter3.charAt(20))) {
+                                                        if (queryParameter3.length() == 27 && hl.R1(queryParameter3.charAt(20))) {
                                                             i2.x = Integer.parseInt(queryParameter3.substring(21), 16) | (-16777216);
                                                         }
                                                     } catch (Exception unused2) {
@@ -165,7 +165,7 @@ public final class uh1 extends k99 {
                                                 break;
                                             }
                                             int indexOf = str.indexOf(61);
-                                            if (indexOf != -1 && ((d = b3f.d(str.substring(0, indexOf))) == pqb.ra || d == pqb.rb || d == pqb.Ee || d == pqb.Fe || d == pqb.Ge || d == pqb.He)) {
+                                            if (indexOf != -1 && ((d = w4f.d(str.substring(0, indexOf))) == xrb.ra || d == xrb.rb || d == xrb.Ee || d == xrb.Fe || d == xrb.Ge || d == xrb.He)) {
                                                 String substring2 = str.substring(indexOf + 1);
                                                 if (substring2.length() <= 0 || substring2.charAt(0) != '#') {
                                                     intValue = Utilities.z(substring2).intValue();
@@ -176,17 +176,17 @@ public final class uh1 extends k99 {
                                                         intValue = Utilities.z(substring2).intValue();
                                                     }
                                                 }
-                                                if (d == pqb.ra) {
+                                                if (d == xrb.ra) {
                                                     i2.R = intValue;
-                                                } else if (d == pqb.rb) {
+                                                } else if (d == xrb.rb) {
                                                     i2.S = intValue;
-                                                } else if (d == pqb.Ee) {
+                                                } else if (d == xrb.Ee) {
                                                     i2.M = intValue;
-                                                } else if (d == pqb.Fe) {
+                                                } else if (d == xrb.Fe) {
                                                     i2.N = intValue;
-                                                } else if (d == pqb.Ge) {
+                                                } else if (d == xrb.Ge) {
                                                     i2.O = intValue;
-                                                } else if (d == pqb.He) {
+                                                } else if (d == xrb.He) {
                                                     i2.P = intValue;
                                                 }
                                             }
@@ -225,17 +225,17 @@ public final class uh1 extends k99 {
                     }
                     fileInputStream.close();
                 } catch (Throwable th5) {
-                    yc4.g(th5, true);
+                    ed4.g(th5, true);
                 }
                 if (i2.c == null || i2.f || new File(i2.c).exists()) {
                     z = true;
                     i2.U = true;
-                    we2 we2Var = (we2) arrayList.get(i);
-                    ptbVar.setEnabled(z);
-                    nrb.h(pqb.i5, null, ptbVar);
-                    ptbVar.g(we2Var, 0L, false);
-                    ptbVar.h(we2Var.d, false);
-                    ptbVar.setFallbackWallpaper(we2Var.a.b ? null : wh1Var.w);
+                    xe2 xe2Var = (xe2) arrayList.get(i);
+                    xubVar.setEnabled(z);
+                    vsb.h(xrb.i5, null, xubVar);
+                    xubVar.g(xe2Var, 0L, false);
+                    xubVar.h(xe2Var.d, false);
+                    xubVar.setFallbackWallpaper(xe2Var.a.b ? null : wh1Var.w);
                 }
                 if (!hashMap.containsKey(i2)) {
                     hashMap.put(i2, i2.e);
@@ -243,37 +243,37 @@ public final class uh1 extends k99 {
                     TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
                     tL_inputWallPaperSlug.slug = i2.e;
                     getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                    ConnectionsManager.getInstance(i2.F).sendRequest(getwallpaper, new pl(wh1Var, i2, (byte) 11));
+                    ConnectionsManager.getInstance(i2.F).sendRequest(getwallpaper, new ql(wh1Var, i2, (byte) 11));
                 }
             }
         }
         z = true;
-        we2 we2Var2 = (we2) arrayList.get(i);
-        ptbVar.setEnabled(z);
-        nrb.h(pqb.i5, null, ptbVar);
-        ptbVar.g(we2Var2, 0L, false);
-        ptbVar.h(we2Var2.d, false);
-        ptbVar.setFallbackWallpaper(we2Var2.a.b ? null : wh1Var.w);
+        xe2 xe2Var2 = (xe2) arrayList.get(i);
+        xubVar.setEnabled(z);
+        vsb.h(xrb.i5, null, xubVar);
+        xubVar.g(xe2Var2, 0L, false);
+        xubVar.h(xe2Var2.d, false);
+        xubVar.setFallbackWallpaper(xe2Var2.a.b ? null : wh1Var.w);
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
         Context context = viewGroup.getContext();
-        return new v89(new th1(this.c, 3, this.d, context));
+        return new ba9(new th1(this.c, 3, this.d, context));
     }
 
-    @Override // r99
-    public final void y(na9 na9Var) {
+    @Override // xa9
+    public final void y(ub9 ub9Var) {
         wh1 wh1Var = this.e;
         ArrayList arrayList = wh1Var.c;
-        int b = na9Var.b();
-        View view = na9Var.a;
+        int b = ub9Var.b();
+        View view = ub9Var.a;
         if (b < 0 || b >= arrayList.size()) {
             return;
         }
-        we2 we2Var = (we2) arrayList.get(b);
-        ptb ptbVar = (ptb) view;
-        ptbVar.h(we2Var.d, false);
-        ptbVar.setFallbackWallpaper(we2Var.a.b ? null : wh1Var.w);
+        xe2 xe2Var = (xe2) arrayList.get(b);
+        xub xubVar = (xub) view;
+        xubVar.h(xe2Var.d, false);
+        xubVar.setFallbackWallpaper(xe2Var.a.b ? null : wh1Var.w);
     }
 }

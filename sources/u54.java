@@ -1,36 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class u54 {
-    public final double a;
-    public final t54 b = new t54(9.0d);
-    public final t54 c = new t54(3.0d);
-    public final t54 d = new t54(9.0d);
+public enum u54 implements mt7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1);
 
-    public u54(double d) {
-        this.a = d;
+    public final boolean a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    u54(int i) {
+        this.a = i;
     }
 
-    public final double a() {
-        t54 t54Var = this.c;
-        return t54Var.c >= 0.001d ? Math.min(t54Var.a(), this.b.a()) : this.a;
-    }
-
-    public final double b() {
-        t54 t54Var = this.d;
-        if (t54Var.c >= 0.001d) {
-            return t54Var.a();
-        }
-        return 100.0d;
-    }
-
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    @Override // mt7
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

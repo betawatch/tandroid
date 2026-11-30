@@ -1,96 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wd9 extends FrameLayout implements hqb {
-    public int a;
-    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
-    public TLRPC.TL_reportResultChooseOption c;
-    public TLRPC.TL_reportResultAddComment d;
-    public final FrameLayout e;
-    public final hcc f;
-    public final jo0 h;
-    public vd9 n;
-    public FrameLayout r;
-    public d51 s;
-    public final /* synthetic */ xd9 w;
+public final class wd9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public double g;
+    public int h;
+    public int i;
+    public ByteBuffer j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wd9(xd9 xd9Var, Context context) {
-        super(context);
-        this.w = xd9Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        byte b = 0;
-        frameLayout.setPadding(0, gl.m, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, que.e(-1, -1, ep7.D1));
-        int i = xd9.v1;
-        jo0 jo0Var = new jo0(context, xd9Var.J0);
-        TextView textView = (TextView) jo0Var.b;
-        this.h = jo0Var;
-        jo0Var.e = new td9(this, b);
-        if (xd9Var.o1) {
-            textView.setText(sc6.M0(2131745953, null));
-        } else if (xd9Var.p1) {
-            textView.setText(sc6.M0(2131745914, null));
-        } else {
-            textView.setText(sc6.M0(2131745962, null));
+    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
+        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
+            d();
+            return false;
         }
-        ((gd0) jo0Var.d).a(pqb.v0(pqb.G6, xd9Var.J0));
-        nrb.h(pqb.h5, xd9Var.J0, jo0Var);
-        addView(jo0Var, que.e(-1, -2, 55));
-        hcc hccVar = new hcc(context, xd9Var.a, 0, true, new jl8(this, (byte) 7), new ud9(this, b), null, xd9Var.J0);
-        this.f = hccVar;
-        hccVar.setClipToPadding(false);
-        hccVar.f3.j1(true);
-        hccVar.setOnScrollListener(new cb8(this, (byte) 10));
-        frameLayout.addView(hccVar, que.c(-1.0f, -1));
+        if (i != -1) {
+            this.j.position(i * 20);
+        }
+        this.j.putFloat(pointF.x);
+        this.j.putFloat(pointF.y);
+        this.j.putFloat(f);
+        this.j.putFloat(f2);
+        this.j.putFloat(f3);
+        return true;
     }
 
-    public final void a(int i) {
-        this.a = i;
-        this.h.a(i != 0);
-        hcc hccVar = this.f;
-        if (hccVar != null) {
-            hccVar.g3.O(true);
+    public final void b(int i) {
+        int i2 = this.h + i;
+        if (i2 > this.i || this.j == null) {
+            d();
         }
+        this.h = i2;
     }
 
-    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
-        this.b = null;
-        this.c = null;
-        this.d = tL_reportResultAddComment;
-        this.f.g3.O(false);
-        if (this.n != null) {
-            gl.e3(new td9(this, (byte) 1), 120L);
+    public final void c() {
+        this.h = 0;
+        if (this.j != null) {
+            return;
         }
+        this.i = 256;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 
-    @Override // hqb
-    public final void updateColors() {
-        gd0 gd0Var;
-        try {
-            jo0 jo0Var = this.h;
-            if (jo0Var == null || (gd0Var = (gd0) jo0Var.d) == null) {
-                return;
-            }
-            int i = pqb.G6;
-            xd9 xd9Var = this.w;
-            int i2 = xd9.v1;
-            gd0Var.a(pqb.v0(i, xd9Var.J0));
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void d() {
+        if (this.j != null) {
+            this.j = null;
         }
-    }
-
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
+        int max = Math.max(this.i << 1, 256);
+        this.i = max;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 }

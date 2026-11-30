@@ -1,45 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public final class dpa {
-    public static final dpa c = new dpa(-1, -1);
-    public final int a;
-    public final int b;
+    public static final dpa a;
+    public static final dpa b;
+    public static final /* synthetic */ dpa[] c;
 
     static {
-        new dpa(0, 0);
-        String str = xec.a;
+        dpa dpaVar = new dpa("ICON", 0);
+        a = dpaVar;
+        dpa dpaVar2 = new dpa("TEXT", 1);
+        b = dpaVar2;
+        c = new dpa[]{dpaVar, dpaVar2};
     }
 
-    public dpa(int i, int i2) {
-        yye.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
-        this.a = i;
-        this.b = i2;
+    public static dpa valueOf(String str) {
+        return (dpa) Enum.valueOf(dpa.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof dpa) {
-            dpa dpaVar = (dpa) obj;
-            if (this.a == dpaVar.a && this.b == dpaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
-    }
-
-    public final String toString() {
-        return this.a + "x" + this.b;
+    public static dpa[] values() {
+        return (dpa[]) c.clone();
     }
 }

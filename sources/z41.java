@@ -10,9 +10,9 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public class z41 extends s76 {
+public class z41 extends v86 {
     private final Path M;
     public final RectF N;
     public a51 O;
@@ -32,13 +32,13 @@ public class z41 extends s76 {
         }
         SpannableString spannableString = new SpannableString(" btn");
         spannableString.setSpan(this.P, 1, spannableString.length(), 33);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - gl.M(4.0f), TextUtils.TruncateAt.END));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - hl.M(4.0f), TextUtils.TruncateAt.END));
         spannableStringBuilder.append((CharSequence) spannableString);
         setText(spannableStringBuilder);
         this.P = null;
     }
 
-    @Override // s76, android.widget.TextView, android.view.View
+    @Override // v86, android.widget.TextView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         a51 a51Var;
         Runnable runnable;
@@ -100,8 +100,8 @@ public class z41 extends s76 {
         return this.O != null || super.onTouchEvent(motionEvent);
     }
 
-    public z41(Context context, kqb kqbVar) {
-        super(context, kqbVar);
+    public z41(Context context, trb trbVar) {
+        super(context, trbVar);
         this.M = new Path();
         this.N = new RectF();
     }

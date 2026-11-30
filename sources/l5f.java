@@ -1,40 +1,62 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class l5f {
-    public static kkc a(View view, mkc mkcVar) {
-        kkc kkcVar = mkcVar.b;
-        if (kkcVar != null) {
-            return kkcVar;
-        }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            kr5.i("Cannot add OnPostDrawListener to root view");
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class l5f {
+    public static final l5f c = new l5f();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final al6 a = new al6((byte) 1);
+
+    public final d6f a(Class cls) {
+        d6f l;
+        Class cls2;
+        Charset charset = nxe.a;
+        if (cls == null) {
+            p4d.j("messageType");
             return null;
         }
-        if (!(rootView instanceof ViewGroup)) {
+        ConcurrentHashMap concurrentHashMap = this.b;
+        d6f d6fVar = (d6f) concurrentHashMap.get(cls);
+        if (d6fVar != null) {
+            return d6fVar;
+        }
+        Class cls3 = l6f.a;
+        if (!uwe.class.isAssignableFrom(cls) && (cls2 = l6f.a) != null && !cls2.isAssignableFrom(cls)) {
+            wd6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
             return null;
         }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        kkc kkcVar2 = (kkc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (kkcVar2 == null) {
-            sm4 sm4Var = new sm4(viewGroup.getContext());
-            kkc kkcVar3 = new kkc(sm4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, kkcVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(sm4Var, new FrameLayout.LayoutParams(1, 1, 17));
+        y5f zzb = ((c2f) this.a.b).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (uwe.class.isAssignableFrom(cls)) {
+                l = new e4f(l6f.d, mue.a, zzb.a);
             } else {
-                viewGroup.addView(sm4Var, new ViewGroup.LayoutParams(1, 1));
+                s8f s8fVar = l6f.b;
+                due dueVar = mue.b;
+                if (dueVar == null) {
+                    llb.g("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                l = new e4f(s8fVar, dueVar, zzb.a);
             }
-            kkcVar2 = kkcVar3;
+        } else if (uwe.class.isAssignableFrom(cls)) {
+            l = (zzb.d & 1) == 1 ? x3f.l(zzb, v4f.b, g0f.b, l6f.d, mue.a, b3f.b) : x3f.l(zzb, v4f.b, g0f.b, l6f.d, null, b3f.b);
+        } else if ((zzb.d & 1) == 1) {
+            z4f z4fVar = v4f.a;
+            q0f q0fVar = g0f.a;
+            s8f s8fVar2 = l6f.b;
+            due dueVar2 = mue.b;
+            if (dueVar2 == null) {
+                llb.g("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            l = x3f.l(zzb, z4fVar, q0fVar, s8fVar2, dueVar2, b3f.a);
+        } else {
+            l = x3f.l(zzb, v4f.a, g0f.a, l6f.c, null, b3f.a);
         }
-        mkcVar.b = kkcVar2;
-        return kkcVar2;
+        d6f d6fVar2 = (d6f) concurrentHashMap.putIfAbsent(cls, l);
+        return d6fVar2 != null ? d6fVar2 : l;
     }
 }

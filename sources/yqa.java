@@ -1,22 +1,29 @@
 // default package
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class yqa implements Spatializer$OnSpatializerStateChangedListener {
-    public final /* synthetic */ Runnable a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class yqa extends FrameLayout {
+    public final uqa a;
+    public final View b;
 
-    public yqa(Runnable runnable) {
-        this.a = runnable;
+    public yqa(Context context, trb trbVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, rwe.o(-1, -1));
+        vsb.h(xrb.h5, trbVar, view);
+        uqa uqaVar = new uqa(context, trbVar);
+        this.a = uqaVar;
+        addView(uqaVar, rwe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        vsb.Z(this, getContext(), R.drawable.greydivider_top, xrb.b7);
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
-
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    public void setCallBack(tqa tqaVar) {
+        this.a.setCallback(tqaVar);
     }
 }

@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e42 implements zec {
+public final /* synthetic */ class e42 implements ggc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ m42 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class e42 implements zec {
         this.b = m42Var;
     }
 
-    @Override // zec
+    @Override // ggc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         m42 m42Var = this.b;
@@ -34,8 +34,8 @@ public final /* synthetic */ class e42 implements zec {
                         m42Var.I = walletuseraddress.public_key;
                     }
                     m42Var.w.a(m42Var.H, user);
-                    m42Var.h0();
-                    m42Var.X();
+                    m42Var.i0();
+                    m42Var.Y();
                     break;
                 }
                 break;
@@ -43,7 +43,7 @@ public final /* synthetic */ class e42 implements zec {
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 if (!m42Var.L && wallettransaction != null) {
                     m42Var.h0 = wallettransaction.fee;
-                    m42Var.i0();
+                    m42Var.j0();
                     break;
                 }
                 break;

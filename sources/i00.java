@@ -34,7 +34,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class i00 {
     public static AudioManager a;
@@ -504,9 +504,9 @@ public abstract class i00 {
                 audioManager2.getClass();
                 return audioManager2;
             }
-            xr2 xr2Var = new xr2();
-            rd0.a().execute(new ef2(applicationContext, xr2Var, (byte) 28));
-            xr2Var.b();
+            yr2 yr2Var = new yr2();
+            rd0.a().execute(new ff2(applicationContext, yr2Var, (byte) 28));
+            yr2Var.b();
             AudioManager audioManager3 = a;
             audioManager3.getClass();
             return audioManager3;

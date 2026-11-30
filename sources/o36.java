@@ -1,20 +1,60 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class o36 {
-    public static final /* synthetic */ o36[] a = {new o36("SYNCHRONIZED", 0), new o36("PUBLICATION", 1), new o36("NONE", 2)};
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    o36 EF5;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o36 implements ngc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public static o36 valueOf(String str) {
-        return (o36) Enum.valueOf(o36.class, str);
+    public /* synthetic */ o36(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public static o36[] values() {
-        return (o36[]) a.clone();
+    @Override // ngc
+    public final void a(Object obj) {
+        e lastFragment;
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.User user = (TLRPC.User) obj;
+                String str = LaunchActivity.C1;
+                ef7.s1(launchActivity.P).G3(null, user, null, 0, null, false, false);
+                break;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.C1;
+                if (launchActivity.p0 != null && booleanValue && oa6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof wa6)) {
+                    int b2 = oa6.b();
+                    e31 b0 = e31.b0(lastFragment);
+                    dh0 dh0Var = new dh0(b2 / 100.0f, lastFragment.getThemedColor(xrb.Y5));
+                    String M0 = xd6.M0(2131748461, null);
+                    String a0 = xd6.a0("LowPowerEnabledSubtitle", null, 2131748462, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = xd6.M0(2131751392, null);
+                    x16 x16Var = new x16(launchActivity, (byte) 9);
+                    b0.getClass();
+                    Context X = b0.X();
+                    trb trbVar = b0.c;
+                    t21 t21Var = new t21(X, trbVar);
+                    t21Var.a.setImageDrawable(dh0Var);
+                    t21Var.b.setText(M0);
+                    t21Var.c.setText(a0);
+                    u21 u21Var = new u21(trbVar, b0.X(), true);
+                    u21Var.e(M02);
+                    u21Var.b = x16Var;
+                    t21Var.setButton(u21Var);
+                    w21 b3 = b0.b(t21Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
+                    break;
+                }
+                break;
+        }
     }
 }

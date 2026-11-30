@@ -1,22 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class b23 extends f13 {
-    public static final /* synthetic */ int b = 0;
-    public static final /* synthetic */ int c = 0;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public b23(i1 i1Var, String str) {
-        super(str, r2);
-        String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
-        if (concat.length() > 0) {
-            return;
-        }
-        kr5.i("type must not be empty");
-        throw null;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class b23 extends b33 {
+    public final Context e;
+    public s23 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final a23 i;
+
+    public b23(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new a23(this, new Handler(Looper.getMainLooper()), (byte) 0);
     }
 }

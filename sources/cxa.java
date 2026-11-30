@@ -1,42 +1,48 @@
 // default package
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cxa implements View.OnClickListener {
+public final class cxa extends LinearLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gxa b;
+    public final /* synthetic */ sya b;
 
-    public /* synthetic */ cxa(gxa gxaVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cxa(sya syaVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = gxaVar;
+        this.b = syaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         byte b = this.a;
-        gxa gxaVar = this.b;
+        sya syaVar = this.b;
         switch (b) {
             case 0:
-                CharSequence text = gxaVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        break;
-                    }
+                if (syaVar.W2.c(0)) {
+                    break;
+                }
+                break;
+            case 1:
+                if (syaVar.W2.c(1)) {
+                    break;
+                }
+                break;
+            case 2:
+                if (syaVar.W2.c(2)) {
+                    break;
                 }
                 break;
             default:
-                if (gxaVar.P.getVisibility() == 0 && (onClickListener = gxaVar.a0) != null) {
-                    onClickListener.onClick(view);
+                if (syaVar.W2.c(3)) {
                     break;
                 }
                 break;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

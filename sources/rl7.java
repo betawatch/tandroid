@@ -1,69 +1,76 @@
 // default package
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
-import java.util.logging.Level;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.RandomAccess;
+import java.util.Set;
+import java.util.SortedMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rl7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final /* synthetic */ yl7 c;
+public final class rl7 extends r3 implements Serializable {
+    public final transient Map e;
+    public transient int f;
+    public transient ql7 h;
 
-    public rl7(yl7 yl7Var, InputStream inputStream, Socket socket) {
-        this.c = yl7Var;
-        this.a = inputStream;
-        this.b = socket;
+    public rl7(Map map) {
+        u0f.f(map.isEmpty());
+        this.e = map;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        yl7 yl7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
+    @Override // r3
+    public final void b() {
+        Map map = this.e;
+        Iterator it = map.values().iterator();
+        while (it.hasNext()) {
+            ((Collection) it.next()).clear();
         }
-        try {
-            ul7 ul7Var = new ul7(yl7Var, new fl4((byte) 1), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                ul7Var.c();
-            }
-            yl7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                yl7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            yl7.c(outputStream2);
-            yl7.c(inputStream);
-            yl7.c(socket);
-            ((List) yl7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            yl7.c(outputStream2);
-            yl7.c(inputStream);
-            yl7.c(socket);
-            ((List) yl7Var.c.c).remove(this);
-            throw th;
+        map.clear();
+        this.f = 0;
+    }
+
+    @Override // r3
+    public final Map d() {
+        Map map = this.e;
+        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
+    }
+
+    @Override // r3
+    public final Set f() {
+        Map map = this.e;
+        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new b3(this, (byte) 1);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        Collection collection = (Collection) this.e.get(obj);
+        if (collection == null) {
+            collection = m();
         }
-        yl7.c(inputStream);
-        yl7.c(socket);
-        ((List) yl7Var.c.c).remove(this);
+        List list = (List) collection;
+        return list instanceof RandomAccess ? new i3(this, obj, list, null) : new m3(this, obj, list, (m3) null);
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    public final Collection m() {
+        return (List) this.h.get();
     }
 }

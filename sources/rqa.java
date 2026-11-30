@@ -1,241 +1,632 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.nio.ShortBuffer;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class rqa implements qqa {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public class rqa extends FrameLayout implements qrb {
+    public static boolean l0;
+    public float E;
+    public int F;
+    public boolean G;
+    public final zm5 H;
+    public hb I;
+    public int J;
+    public boolean K;
+    public rra L;
+    public eu8 M;
+    public boolean N;
+    public final ArrayList O;
+    public final ArrayList P;
+    public final Matrix Q;
+    public final Matrix R;
+    public final Paint S;
+    public final Paint T;
+    public final Paint U;
+    public final Paint V;
+    public Paint W;
+    public final Rect a;
+    public Paint a0;
+    public Drawable b;
+    public int b0;
+    public boolean c;
+    public int c0;
+    public Drawable d;
+    public float d0;
+    public boolean e;
+    public float e0;
+    public int f;
+    public float f0;
+    public RenderNode[] g0;
+    public int h;
+    public final boolean[] h0;
+    public final boolean[] i0;
+    public final ArrayList j0;
+    public final ArrayList k0;
+    public qqa n;
+    public final ArrayList r;
+    public boolean s;
+    public c0d w;
+    public float x;
+    public float y;
 
-    public rqa(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
+    public rqa(Context context, zm5 zm5Var) {
+        super(context);
+        this.a = new Rect();
+        this.r = new ArrayList();
+        this.s = true;
+        this.E = 1.0f;
+        this.G = true;
+        this.O = new ArrayList(10);
+        this.P = new ArrayList();
+        this.Q = new Matrix();
+        this.R = new Matrix();
+        this.S = new Paint();
+        this.T = new Paint();
+        this.U = new Paint();
+        this.V = new Paint();
+        this.d0 = 1.0f;
+        new mqa((Object) this, (byte) 0);
+        this.h0 = new boolean[2];
+        this.i0 = new boolean[2];
+        this.j0 = new ArrayList();
+        this.k0 = new ArrayList();
+        setWillNotDraw(false);
+        this.H = zm5Var;
+        this.I = null;
     }
 
-    @Override // qqa
-    public final void a(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.e;
-        sqa sqaVar = (sqa) this.h;
-        asShortBuffer.get(sArr, sqaVar.j * sqaVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
+    public static boolean E() {
+        return Build.VERSION.SDK_INT >= 31 && qia.X;
     }
 
-    @Override // qqa
-    public final void b(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.f;
-        int i2 = ((sqa) this.h).b;
-        asShortBuffer.put(sArr, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override // qqa
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < ((sqa) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+    public static float getBlurRadius() {
+        int o = qia.o();
+        if (o != 1) {
+            return o != 2 ? 3.0f : 60.0f;
         }
+        return 4.0f;
     }
 
-    @Override // qqa
-    public final void d(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        sqa sqaVar = (sqa) this.h;
-        int i3 = sqaVar.h / i2;
-        int i4 = sqaVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
+    public static float getRenderNodeScale() {
+        int M;
+        int o = qia.o();
+        if (o == 1) {
+            M = hl.M(12.0f);
+        } else {
+            if (o == 2) {
+                return hl.p;
             }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+            M = hl.M(15.0f);
         }
+        return M;
     }
 
-    @Override // qqa
-    public final int e(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override // qqa
-    public final void f() {
-        this.c = this.a;
-    }
-
-    @Override // qqa
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override // qqa
-    public final Object g() {
-        return (short[]) this.e;
-    }
-
-    @Override // qqa
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override // qqa
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((sqa) this.h).k, i);
-    }
-
-    @Override // qqa
-    public final boolean j() {
-        int i = this.a;
-        return i != 0 && ((sqa) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
-    }
-
-    @Override // qqa
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            sqa sqaVar = (sqa) this.h;
-            int i3 = sqaVar.b;
-            if (i2 >= i3) {
+    public final void F() {
+        if (!this.e && !this.c) {
+            c0d c0dVar = this.w;
+            if (c0dVar != null) {
+                c0dVar.b(false);
+                this.w = null;
+                this.E = 1.0f;
+                this.x = 0.0f;
+                this.y = 0.0f;
                 return;
             }
-            short[] sArr = (short[]) this.f;
-            int i4 = (sqaVar.k * i3) + i2;
-            short[] sArr2 = (short[]) this.g;
-            int i5 = (i * i3) + i2;
-            short s = sArr2[i5];
-            short s2 = sArr2[i5 + i3];
-            long j3 = sqaVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            long j6 = j4 - (sqaVar.m * j2);
-            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
-            i2++;
+            return;
+        }
+        byte b = 1;
+        if (this.w == null) {
+            c0d c0dVar2 = new c0d(getContext());
+            this.w = c0dVar2;
+            c0dVar2.n = new bna(this, b);
+            if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
+                c0d c0dVar3 = this.w;
+                int measuredWidth = getMeasuredWidth();
+                int measuredHeight = getMeasuredHeight();
+                c0dVar3.getClass();
+                this.E = c0d.a(measuredWidth, measuredHeight);
+            }
+        }
+        if (this.G) {
+            return;
+        }
+        this.w.b(true);
+    }
+
+    public final void G(Canvas canvas) {
+        if (this.M != null && xrb.G1 && oa6.e(32)) {
+            if (this.L == null) {
+                rra rraVar = new rra(1);
+                this.L = rraVar;
+                rraVar.g = -1;
+                rraVar.c();
+            }
+            this.L.b(canvas, this.M);
         }
     }
 
-    @Override // qqa
-    public final Object l() {
-        return (short[]) this.g;
+    public void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
+        I(canvas, f, rect, paint, z, Color.alpha(xrb.v0((E() && qia.o() == 2) ? xrb.og : xrb.pg, getResourceProvider())));
     }
 
-    @Override // qqa
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0170  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0193  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x019e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void I(Canvas canvas, float f, Rect rect, Paint paint, boolean z, int i) {
+        int i2;
+        boolean z2;
+        float f2;
+        RenderNode renderNode;
+        float f3;
+        Shader.TileMode tileMode;
+        if (!qia.f()) {
+            canvas.drawRect(rect, paint);
+            return;
+        }
+        if (!E()) {
+            canvas.drawRect(rect, paint);
+            return;
+        }
+        if (!canvas.isHardwareAccelerated()) {
+            canvas.drawRect(rect, paint);
+            return;
+        }
+        if (this.g0 == null) {
+            this.g0 = new RenderNode[2];
+        }
+        float renderNodeScale = getRenderNodeScale();
+        int i3 = !z ? 1 : 0;
+        boolean[] zArr = this.i0;
+        if (!z && !zArr[i3] && Math.abs(getBottomOffset() - this.e0) > 0.1f) {
+            zArr[i3] = true;
+        }
+        int M = hl.M(36.0f);
+        if (i < 255 && zArr[i3]) {
+            boolean[] zArr2 = this.h0;
+            if (!zArr2[i3]) {
+                RenderNode[] renderNodeArr = this.g0;
+                if (renderNodeArr[i3] == null) {
+                    xk1.p();
+                    z2 = true;
+                    f2 = 1.0f;
+                    renderNodeArr[i3] = new RenderNode("blurNode" + i3);
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    colorMatrix.setSaturation(2.0f);
+                    RenderNode renderNode2 = this.g0[i3];
+                    float blurRadiusInternal = getBlurRadiusInternal();
+                    float blurRadiusInternal2 = getBlurRadiusInternal();
+                    tileMode = Shader.TileMode.DECAL;
+                    renderNode2.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(blurRadiusInternal, blurRadiusInternal2, tileMode), RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix))));
+                } else {
+                    z2 = true;
+                    f2 = 1.0f;
+                }
+                int measuredWidth = getMeasuredWidth();
+                int M2 = hl.M(100.0f) + a.getCurrentActionBarHeight() + hl.m;
+                int i4 = 0;
+                boolean z3 = false;
+                this.g0[i3].setPosition(0, 0, (int) (measuredWidth / renderNodeScale), (int) (((M << 1) + M2) / renderNodeScale));
+                RecordingCanvas beginRecording = this.g0[i3].beginRecording();
+                l0 = z2;
+                float f4 = f2 / renderNodeScale;
+                beginRecording.scale(f4, f4);
+                beginRecording.drawPaint(paint);
+                beginRecording.translate(0.0f, M);
+                if (!z) {
+                    float bottomOffset = getBottomOffset();
+                    this.e0 = bottomOffset;
+                    float f5 = bottomOffset - M2;
+                    this.f0 = f5;
+                    beginRecording.translate(0.0f, -f5);
+                }
+                if (N()) {
+                    ArrayList arrayList = this.j0;
+                    arrayList.clear();
+                    ArrayList arrayList2 = this.k0;
+                    arrayList.addAll(arrayList2);
+                    arrayList2.clear();
+                    J(beginRecording, arrayList2);
+                    int size = arrayList.size();
+                    while (i4 < size) {
+                        Object obj = arrayList.get(i4);
+                        i4++;
+                        ((oqa) obj).d(null);
+                        i3 = i3;
+                    }
+                    i2 = i3;
+                    int size2 = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size2) {
+                        Object obj2 = arrayList2.get(i5);
+                        i5++;
+                        ((oqa) obj2).d(new lqa((Object) this, (byte) 0));
+                    }
+                    z3 = false;
+                } else {
+                    J(beginRecording, null);
+                    i2 = i3;
+                }
+                l0 = z3;
+                this.g0[i2].endRecording();
+                zArr2[i2] = z2;
+                zArr[i2] = z3;
+                if (!N()) {
+                    zArr[i2] = z2;
+                    M();
+                }
+                canvas.save();
+                canvas.drawRect(rect, paint);
+                canvas.clipRect(rect);
+                renderNode = this.g0[i2];
+                if (renderNode != null && i < 255) {
+                    renderNode.setAlpha(f2 - (i / 255.0f));
+                    if (z) {
+                        f3 = 0.0f;
+                        canvas.translate(0.0f, ((-f) + this.f0) - (this.e0 - (getListTranslationY() + getBottomOffset())));
+                    } else {
+                        f3 = 0.0f;
+                        canvas.translate(0.0f, (-f) - getTranslationY());
+                    }
+                    canvas.translate(f3, -M);
+                    canvas.scale(renderNodeScale, renderNodeScale);
+                    canvas.drawRenderNode(this.g0[i2]);
+                }
+                canvas.restore();
+            }
+        }
+        i2 = i3;
+        z2 = true;
+        f2 = 1.0f;
+        if (!N()) {
+        }
+        canvas.save();
+        canvas.drawRect(rect, paint);
+        canvas.clipRect(rect);
+        renderNode = this.g0[i2];
+        if (renderNode != null) {
+            renderNode.setAlpha(f2 - (i / 255.0f));
+            if (z) {
+            }
+            canvas.translate(f3, -M);
+            canvas.scale(renderNodeScale, renderNodeScale);
+            canvas.drawRenderNode(this.g0[i2]);
+        }
+        canvas.restore();
+    }
+
+    public void L() {
+        qia.f();
+    }
+
+    public final void M() {
+        boolean[] zArr = this.i0;
+        int i = 0;
+        zArr[0] = true;
+        zArr[1] = true;
+        while (true) {
+            ArrayList arrayList = this.P;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((View) arrayList.get(i)).invalidate();
+            i++;
+        }
+    }
+
+    public boolean N() {
+        return this instanceof qt1;
+    }
+
+    public boolean O() {
+        return !(this instanceof of1);
+    }
+
+    public boolean P() {
+        return !(this instanceof of1);
+    }
+
+    public int Q() {
+        View rootView = getRootView();
+        Rect rect = this.a;
+        getWindowVisibleDisplayFrame(rect);
+        if (rect.bottom == 0 && rect.top == 0) {
+            return 0;
+        }
+        int max = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? hl.m : 0)) - hl.p1(rootView)) - (rect.bottom - rect.top));
+        this.f = max;
+        return max;
+    }
+
+    public void R() {
+        if (this.w != null) {
+            this.E = c0d.a(getMeasuredWidth(), getMeasuredHeight());
+        }
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.f = Q();
+        Point point = hl.q;
+        post(new x68((byte) 15, (Object) this, point.x > point.y));
+    }
+
+    public final void U(Drawable drawable) {
+        if (this.b == drawable) {
+            return;
+        }
+        if (this.M == null) {
+            eu8 eu8Var = new eu8((byte) 9, getContext(), this);
+            this.M = eu8Var;
+            addView(eu8Var, 0, rwe.c(-1.0f, -1));
+        }
+        if (drawable instanceof sj7) {
+            ((sj7) drawable).p(this.M);
+        }
+        if (this.N) {
+            Drawable drawable2 = this.b;
+            if (drawable2 instanceof n82) {
+                ((n82) drawable2).g(this.M);
+            }
+        }
+        this.b = drawable;
+        if (this.N && (drawable instanceof n82)) {
+            ((n82) drawable).f(this.M);
+        }
+        if (this.N) {
+            Drawable drawable3 = this.b;
+            if (drawable3 instanceof sj7) {
+                ((sj7) drawable3).l();
+            }
+        }
+        if (this.N) {
+            Drawable drawable4 = this.b;
+            if (drawable4 instanceof sj7) {
+                ((sj7) drawable4).k();
+            }
+        }
+        T(this.b);
+        F();
+        this.M.invalidate();
+    }
+
+    public void V() {
+        if (E()) {
+            M();
+        }
+    }
+
+    public boolean W() {
+        return !(this instanceof m8a);
+    }
+
+    public void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.pg));
+        hashSet.add(Integer.valueOf(xrb.og));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        boolean[] zArr = this.h0;
+        zArr[0] = false;
+        zArr[1] = false;
+        super.dispatchDraw(canvas);
+    }
+
+    public Drawable getBackgroundImage() {
+        return this.b;
+    }
+
+    public int getBackgroundSizeY() {
+        return getMeasuredHeight() - (this.b instanceof n82 ? this.F : 0);
+    }
+
+    public int getBackgroundTranslationY() {
+        Drawable drawable = this.b;
+        if (drawable instanceof sj7) {
+            return this.F;
+        }
+        if (drawable instanceof n82) {
+            return this.F;
+        }
+        return 0;
+    }
+
+    public float getBlurRadiusInternal() {
+        return getBlurRadius();
+    }
+
+    public float getBottomOffset() {
+        return getMeasuredHeight();
+    }
+
+    public int getBottomPadding() {
+        return 0;
+    }
+
+    public float getBottomTranslation() {
+        return 0.0f;
+    }
+
+    public int getHeightWithKeyboard() {
+        return getMeasuredHeight() + this.f;
+    }
+
+    public int getKeyboardHeight() {
+        return this.f;
+    }
+
+    public float getListTranslationY() {
+        return 0.0f;
+    }
+
+    public Drawable getNewDrawable() {
+        return xrb.s0();
+    }
+
+    public boolean getNewDrawableMotion() {
+        return xrb.h0;
+    }
+
+    public trb getResourceProvider() {
+        return null;
+    }
+
+    public int getScrollOffset() {
+        return 0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.N = true;
+        Drawable drawable = this.b;
+        if (drawable instanceof n82) {
+            ((n82) drawable).f(this.M);
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof sj7) {
+            ((sj7) drawable2).k();
+        }
+        Drawable drawable3 = this.d;
+        if (drawable3 instanceof n82) {
+            ((n82) drawable3).f(this.M);
+        }
+        Drawable drawable4 = this.d;
+        if (drawable4 instanceof sj7) {
+            ((sj7) drawable4).k();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = 0;
+        this.N = false;
+        this.S.setShader(null);
+        this.T.setShader(null);
+        this.U.setShader(null);
+        this.V.setShader(null);
+        while (true) {
+            ArrayList arrayList = this.O;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                Drawable drawable = this.b;
+                if (drawable instanceof n82) {
+                    ((n82) drawable).g(this.M);
+                }
+                Drawable drawable2 = this.d;
+                if (drawable2 instanceof n82) {
+                    ((n82) drawable2).g(this.M);
+                }
+                Drawable drawable3 = this.b;
+                if (drawable3 instanceof sj7) {
+                    ((sj7) drawable3).l();
+                }
+                Drawable drawable4 = this.d;
+                if (drawable4 instanceof sj7) {
+                    ((sj7) drawable4).l();
+                    return;
+                }
+                return;
+            }
+            if (arrayList.get(i) != null) {
+                ((nqa) arrayList.get(i)).getClass();
+                throw null;
+            }
+            i++;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        R();
+    }
+
+    public void setBackgroundTranslation(int i) {
+        if (i != this.F) {
+            this.F = i;
+            eu8 eu8Var = this.M;
+            if (eu8Var != null) {
+                eu8Var.invalidate();
             }
         }
     }
 
-    @Override // qqa
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((sqa) this.h).l, i);
-    }
-
-    @Override // qqa
-    public final int o() {
-        return 2;
-    }
-
-    @Override // qqa
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((sqa) this.h).j, i);
-    }
-
-    @Override // qqa
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((sqa) this.h).b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((sqa) this.h).b;
-        int i5 = ep7.d4;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+    public void setBottomClip(int i) {
+        if (i != this.h) {
+            this.h = i;
+            eu8 eu8Var = this.M;
+            if (eu8Var != null) {
+                eu8Var.invalidate();
             }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
+        }
+    }
+
+    public void setDelegate(qqa qqaVar) {
+        this.n = qqaVar;
+    }
+
+    public void setEmojiKeyboardHeight(int i) {
+        if (this.J != i) {
+            this.J = i;
+            eu8 eu8Var = this.M;
+            if (eu8Var != null) {
+                eu8Var.invalidate();
             }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
+        }
+    }
+
+    public void setOccupyStatusBar(boolean z) {
+        this.s = z;
+    }
+
+    public void setSkipBackgroundDrawing(boolean z) {
+        if (this.K != z) {
+            this.K = z;
+            eu8 eu8Var = this.M;
+            if (eu8Var != null) {
+                eu8Var.invalidate();
             }
-            i2++;
         }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
     }
 
-    public final void t() {
-        ((Canvas) this.d).restore();
-        Matrix matrix = (Matrix) this.f;
-        ArrayList arrayList = (ArrayList) this.g;
-        matrix.set((Matrix) me4.l(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == getBackgroundImage() || super.verifyDrawable(drawable);
     }
 
-    public final void u(boolean z) {
-        BitSet bitSet = (BitSet) this.e;
-        ArrayList arrayList = (ArrayList) this.g;
-        bitSet.set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
+    public void S() {
     }
 
-    public rqa(sqa sqaVar) {
-        this.h = sqaVar;
-        int i = sqaVar.h;
-        this.d = new short[i];
-        int i2 = i * sqaVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+    public void T(Drawable drawable) {
+    }
+
+    public void updateColors() {
+    }
+
+    public void J(Canvas canvas, ArrayList arrayList) {
     }
 }

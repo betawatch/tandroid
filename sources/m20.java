@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class m20 implements dmf {
+public final class m20 implements vnf {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class m20 implements dmf {
 
     public final n20 a() {
         Object obj;
-        if (!((qub) this.b).p() && (obj = this.c) != null) {
-            yye.f(((qub) this.b).b(obj) != -1);
+        if (!((xvb) this.b).p() && (obj = this.c) != null) {
+            u0f.f(((xvb) this.b).b(obj) != -1);
         }
         return new n20(this);
     }
 
-    @Override // dmf
+    @Override // vnf
     public final qx zza() {
-        jue jueVar = (jue) this.b;
-        adf adfVar = (adf) this.c;
+        cwe cweVar = (cwe) this.b;
+        sef sefVar = (sef) this.c;
         long j = this.a;
-        f0c f0cVar = new f0c();
-        f0cVar.c = jcf.b;
-        ewd ewdVar = new ewd((byte) 10);
-        ewdVar.d = jueVar.e.a();
-        ewdVar.b = adfVar;
-        ewdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        f0cVar.e = new zif(ewdVar);
-        return new qx(f0cVar, 0);
+        ie4 ie4Var = new ie4();
+        ie4Var.c = bef.b;
+        jwd jwdVar = new jwd((byte) 11);
+        jwdVar.d = cweVar.e.a();
+        jwdVar.b = sefVar;
+        jwdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        ie4Var.e = new rkf(jwdVar);
+        return new qx(ie4Var, 0);
     }
 
     public m20() {
         this.a = 0L;
-        this.b = qub.a;
+        this.b = xvb.a;
         this.c = null;
     }
 

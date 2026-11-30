@@ -1,17 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class oo7 extends j79 {
-    public static final oo7 c;
+import java.util.ArrayList;
 
-    static {
-        oo7 oo7Var = new oo7();
-        c = oo7Var;
-        oo7Var.setStackTrace(j79.b);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oo7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ep7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ a77 d;
+    public final /* synthetic */ ArrayList e;
+
+    public /* synthetic */ oo7(ep7 ep7Var, int i, a77 a77Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = i;
+        this.d = a77Var;
+        this.e = arrayList;
     }
 
-    public static oo7 a() {
-        return j79.a ? new oo7() : c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.r0(this.c, this.d, this.e);
+                break;
+            default:
+                this.b.r0(this.c, this.d, this.e);
+                break;
+        }
     }
 }

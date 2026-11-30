@@ -1,18 +1,23 @@
 // default package
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ax9 {
-    public final zw9 a;
+public abstract class ax9 {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    public ax9(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new yw9(nestedScrollView);
+    public final boolean a() {
+        return this.a || this.b;
+    }
+
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
         } else {
-            this.a = new cdf((byte) 25);
+            this.a = true;
+            this.b = true;
         }
     }
 }

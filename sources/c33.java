@@ -1,39 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.json.JSONException;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class c33 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e33 b;
+    public final /* synthetic */ g33 b;
+    public final /* synthetic */ JSONException c;
 
-    public /* synthetic */ c33(e33 e33Var, byte b) {
+    public /* synthetic */ c33(g33 g33Var, JSONException jSONException, byte b) {
         this.a = b;
-        this.b = e33Var;
+        this.b = g33Var;
+        this.c = jSONException;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        e33 e33Var = this.b;
+        JSONException jSONException = this.c;
+        g33 g33Var = this.b;
         switch (b) {
             case 0:
-                q23 q23Var = e33Var.f;
-                if (q23Var != null) {
-                    q23Var.B(new e13("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                s23 s23Var = g33Var.f;
+                if (s23Var != null) {
+                    s23Var.a(new c23(new i1((byte) 4), jSONException.getMessage()));
                     return;
                 } else {
-                    us5.e("callback");
+                    xt5.e("callback");
                     throw null;
                 }
             default:
-                q23 q23Var2 = e33Var.f;
-                if (q23Var2 != null) {
-                    q23Var2.B(new b23(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    us5.e("callback");
+                s23 s23Var2 = g33Var.f;
+                if (s23Var2 == null) {
+                    xt5.e("callback");
                     throw null;
                 }
+                String message = jSONException.getMessage();
+                s23Var2.a((message == null || message.length() <= 0) ? new c23(new i1((byte) 4), "Unknown error") : new c23(new i1((byte) 4), message));
+                return;
         }
     }
 }

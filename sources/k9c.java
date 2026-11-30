@@ -1,45 +1,30 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k9c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TwoStepVerificationActivity b;
+public final class k9c implements qqa {
+    public int a;
+    public boolean b;
+    public final /* synthetic */ l9c c;
 
-    public /* synthetic */ k9c(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    public k9c(l9c l9cVar) {
+        this.c = l9cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
-                    editTextBoldCursor.requestFocus();
-                    gl.F3(twoStepVerificationActivity.s);
-                    break;
-                }
-                break;
-            case 1:
-                k9c k9cVar = twoStepVerificationActivity.W;
-                gl.r(k9cVar);
-                gl.e3(k9cVar, 1500L);
-                twoStepVerificationActivity.V = true;
-                break;
-            case 2:
-                twoStepVerificationActivity.V = false;
-                twoStepVerificationActivity.w.a(0.0f);
-                break;
-            default:
-                twoStepVerificationActivity.C0();
-                break;
+    @Override // qqa
+    public final void K(int i, boolean z) {
+        if (this.a == i && this.b == z) {
+            return;
+        }
+        this.a = i;
+        this.b = z;
+        if (i > hl.M(20.0f)) {
+            l9c l9cVar = this.c;
+            if (l9cVar.n0) {
+                return;
+            }
+            l9cVar.u0.r0 = false;
+            l9cVar.n0 = true;
         }
     }
 }

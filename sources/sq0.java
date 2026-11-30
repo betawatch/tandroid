@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class sq0 extends Drawable implements yx {
     public final Paint a;
@@ -35,29 +35,29 @@ public final class sq0 extends Drawable implements yx {
         this.e = imageReceiver2;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint2.setColor(-1);
         Drawable mutate = context.getResources().getDrawable(R.drawable.filled_location).mutate();
         this.f = mutate;
-        int w0 = pqb.w0(null, pqb.L5, false);
+        int w0 = xrb.w0(null, xrb.L5, false);
         this.h = w0;
         mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        rb0 rb0Var = new rb0((kqb) null);
+        rb0 rb0Var = new rb0((trb) null);
         rb0Var.q(user);
         imageReceiver.U(user, rb0Var, null);
-        imageReceiver.q0(gl.M(25.0f));
-        rb0 rb0Var2 = new rb0((kqb) null);
+        imageReceiver.q0(hl.M(25.0f));
+        rb0 rb0Var2 = new rb0((trb) null);
         rb0Var2.q(user2);
         imageReceiver2.U(user2, rb0Var2, null);
-        imageReceiver2.q0(gl.M(25.0f));
+        imageReceiver2.q0(hl.M(25.0f));
     }
 
     @Override // yx
-    public final void a(m49 m49Var) {
-        this.e.p0(m49Var);
-        this.d.p0(m49Var);
+    public final void a(s59 s59Var) {
+        this.e.p0(s59Var);
+        this.d.p0(s59Var);
     }
 
     @Override // yx
@@ -75,42 +75,42 @@ public final class sq0 extends Drawable implements yx {
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        int i = pqb.L5;
-        int w0 = pqb.w0(null, i, false);
+        int i = xrb.L5;
+        int w0 = xrb.w0(null, i, false);
         Paint paint = this.b;
         paint.setColor(w0);
-        float M = gl.M(136.0f) / 2.0f;
-        float centerY = bounds.centerY() - gl.M(25.0f);
-        float M2 = gl.M(50.0f);
-        float M3 = gl.M(50.0f);
+        float M = hl.M(136.0f) / 2.0f;
+        float centerY = bounds.centerY() - hl.M(25.0f);
+        float M2 = hl.M(50.0f);
+        float M3 = hl.M(50.0f);
         ImageReceiver imageReceiver = this.d;
         imageReceiver.i0(bounds.centerX() - M, centerY, M2, M3);
         imageReceiver.h(canvas, null);
-        float centerX = (bounds.centerX() - M) + gl.M(41.0f);
-        float M4 = gl.M(16.0f) + bounds.centerY();
-        canvas.drawCircle(centerX, M4, gl.M(14.0f), paint);
-        canvas.drawCircle(centerX, M4, gl.M(12.0f), this.c);
-        int w02 = pqb.w0(null, i, false);
+        float centerX = (bounds.centerX() - M) + hl.M(41.0f);
+        float M4 = hl.M(16.0f) + bounds.centerY();
+        canvas.drawCircle(centerX, M4, hl.M(14.0f), paint);
+        canvas.drawCircle(centerX, M4, hl.M(12.0f), this.c);
+        int w02 = xrb.w0(null, i, false);
         int i2 = this.h;
         Drawable drawable = this.f;
         if (w02 != i2) {
             this.h = w02;
             drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
         }
-        drawable.setBounds((int) (centerX - gl.M(9.0f)), (int) (M4 - gl.M(9.0f)), (int) (centerX + gl.M(9.0f)), (int) (M4 + gl.M(9.0f)));
+        drawable.setBounds((int) (centerX - hl.M(9.0f)), (int) (M4 - hl.M(9.0f)), (int) (centerX + hl.M(9.0f)), (int) (M4 + hl.M(9.0f)));
         drawable.draw(canvas);
-        float centerX2 = bounds.centerX() - gl.M(3.33f);
-        float centerY2 = bounds.centerY() - gl.M(7.0f);
-        float M5 = gl.M(3.33f) + bounds.centerX();
+        float centerX2 = bounds.centerX() - hl.M(3.33f);
+        float centerY2 = bounds.centerY() - hl.M(7.0f);
+        float M5 = hl.M(3.33f) + bounds.centerX();
         float centerY3 = bounds.centerY();
         Paint paint2 = this.a;
         canvas.drawLine(centerX2, centerY2, M5, centerY3, paint2);
-        canvas.drawLine(bounds.centerX() - gl.M(3.33f), gl.M(7.0f) + bounds.centerY(), gl.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
-        float centerY4 = bounds.centerY() - gl.M(25.0f);
-        float M6 = gl.M(50.0f);
-        float M7 = gl.M(50.0f);
+        canvas.drawLine(bounds.centerX() - hl.M(3.33f), hl.M(7.0f) + bounds.centerY(), hl.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
+        float centerY4 = bounds.centerY() - hl.M(25.0f);
+        float M6 = hl.M(50.0f);
+        float M7 = hl.M(50.0f);
         ImageReceiver imageReceiver2 = this.e;
-        imageReceiver2.i0((bounds.centerX() + M) - gl.M(50.0f), centerY4, M6, M7);
+        imageReceiver2.i0((bounds.centerX() + M) - hl.M(50.0f), centerY4, M6, M7);
         imageReceiver2.h(canvas, null);
     }
 

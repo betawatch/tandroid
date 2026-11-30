@@ -1,254 +1,244 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.BitmapFactory;
-import android.os.Binder;
-import android.os.DeadObjectException;
-import android.os.Parcel;
-import android.os.PersistableBundle;
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import android.util.Log;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.concurrent.Callable;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bi7 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class bi7 {
+    public static final Charset b = Charset.forName("UTF-8");
+    public final ie4 a;
 
-    public /* synthetic */ bi7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bi7(ie4 ie4Var) {
+        this.a = ie4Var;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        ufd ufdVar;
-        int i;
-        switch (this.a) {
-            case 0:
-                nx nxVar = (nx) this.b;
-                nxVar.d.set(true);
+    public static HashMap a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        HashMap hashMap = new HashMap();
+        Iterator<String> keys = jSONObject.keys();
+        while (keys.hasNext()) {
+            String next = keys.next();
+            String str2 = null;
+            if (!jSONObject.isNull(next)) {
+                str2 = jSONObject.optString(next, null);
+            }
+            hashMap.put(next, str2);
+        }
+        return hashMap;
+    }
+
+    public static ArrayList b(String str) {
+        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            String string = jSONArray.getString(i);
+            try {
+                arrayList.add(qq9.a(string));
+            } catch (Exception e) {
+                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
+            }
+        }
+        return arrayList;
+    }
+
+    public static String e(List list) {
+        HashMap hashMap = new HashMap();
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < list.size(); i++) {
+            try {
+                jSONArray.put(new JSONObject(qq9.a.R(list.get(i))));
+            } catch (JSONException e) {
+                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
+            }
+        }
+        hashMap.put("rolloutsState", jSONArray);
+        return new JSONObject(hashMap).toString();
+    }
+
+    public static void f(File file) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
+        }
+    }
+
+    public static void g(File file, String str) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", se4.r("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
+        }
+    }
+
+    public final Map c(String str, boolean z) {
+        FileInputStream fileInputStream;
+        Exception e;
+        ie4 ie4Var = this.a;
+        File b2 = z ? ie4Var.b(str, "internal-keys") : ie4Var.b(str, "keys");
+        if (!b2.exists() || b2.length() == 0) {
+            g(b2, "The file has a length of zero for session: " + str);
+            return Collections.EMPTY_MAP;
+        }
+        FileInputStream fileInputStream2 = null;
+        try {
+            fileInputStream = new FileInputStream(b2);
+            try {
                 try {
-                    Process.setThreadPriority(10);
-                    nxVar.a();
-                    Binder.flushPendingCommands();
-                    return null;
-                } catch (Throwable th) {
+                    HashMap a = a(tn2.l(fileInputStream));
+                    tn2.b(fileInputStream, "Failed to close user metadata file.");
+                    return a;
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                    f(b2);
+                    tn2.b(fileInputStream, "Failed to close user metadata file.");
+                    return Collections.EMPTY_MAP;
+                }
+            } catch (Throwable th) {
+                th = th;
+                fileInputStream2 = fileInputStream;
+                tn2.b(fileInputStream2, "Failed to close user metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            fileInputStream = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            tn2.b(fileInputStream2, "Failed to close user metadata file.");
+            throw th;
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r2v2, types: [int] */
+    public final String d(String str) {
+        FileInputStream fileInputStream;
+        File b2 = this.a.b(str, "user-data");
+        Closeable closeable = null;
+        if (b2.exists()) {
+            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
+            try {
+                if (r2 != 0) {
                     try {
-                        nxVar.c.set(true);
+                        fileInputStream = new FileInputStream(b2);
+                        try {
+                            JSONObject jSONObject = new JSONObject(tn2.l(fileInputStream));
+                            String optString = !jSONObject.isNull("userId") ? jSONObject.optString("userId", null) : null;
+                            String str2 = "Loaded userId " + optString + " for session " + str;
+                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                                Log.d("FirebaseCrashlytics", str2, null);
+                            }
+                            tn2.b(fileInputStream, "Failed to close user metadata file.");
+                            return optString;
+                        } catch (Exception e) {
+                            e = e;
+                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                            f(b2);
+                            tn2.b(fileInputStream, "Failed to close user metadata file.");
+                            return null;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        fileInputStream = null;
+                    } catch (Throwable th) {
+                        th = th;
+                        tn2.b(closeable, "Failed to close user metadata file.");
                         throw th;
-                    } finally {
-                        nxVar.b(null);
                     }
                 }
-            case 1:
-                ArrayList arrayList = new ArrayList();
-                Iterator it = ((js) ((ShortcutInfoCompatSaverImpl) this.b).b.values()).iterator();
-                while (true) {
-                    ms msVar = (ms) it;
-                    if (!msVar.hasNext()) {
-                        return arrayList;
-                    }
-                    tma tmaVar = ((zma) msVar.next()).c;
-                    tma tmaVar2 = new tma();
-                    tmaVar2.a = tmaVar.a;
-                    tmaVar2.b = tmaVar.b;
-                    Intent[] intentArr = tmaVar.c;
-                    tmaVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                    tmaVar2.d = tmaVar.d;
-                    tmaVar2.e = tmaVar.e;
-                    tmaVar2.f = tmaVar.f;
-                    tmaVar2.g = tmaVar.g;
-                    tmaVar2.h = tmaVar.h;
-                    tmaVar2.k = tmaVar.k;
-                    tmaVar2.l = tmaVar.l;
-                    tmaVar2.m = tmaVar.m;
-                    z88[] z88VarArr = tmaVar.i;
-                    if (z88VarArr != null) {
-                        tmaVar2.i = (z88[]) Arrays.copyOf(z88VarArr, z88VarArr.length);
-                    }
-                    if (tmaVar.j != null) {
-                        tmaVar2.j = new HashSet(tmaVar.j);
-                    }
-                    PersistableBundle persistableBundle = tmaVar.n;
-                    if (persistableBundle != null) {
-                        tmaVar2.n = persistableBundle;
-                    }
-                    if (TextUtils.isEmpty(tmaVar2.e)) {
-                        kr5.i("Shortcut must have a non-empty label");
-                        return null;
-                    }
-                    Intent[] intentArr2 = tmaVar2.c;
-                    if (intentArr2 != null && intentArr2.length != 0) {
-                        arrayList.add(tmaVar2);
-                    }
+            } catch (Throwable th2) {
+                th = th2;
+                closeable = r2;
+            }
+        }
+        String i = b00.i("No userId set for session ", str);
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", i, null);
+        }
+        f(b2);
+        return null;
+    }
+
+    public final void h(String str, Map map, boolean z) {
+        BufferedWriter bufferedWriter;
+        Exception e;
+        ie4 ie4Var = this.a;
+        File b2 = z ? ie4Var.b(str, "internal-keys") : ie4Var.b(str, "keys");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            String jSONObject = new JSONObject(map).toString();
+            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            try {
+                try {
+                    bufferedWriter.write(jSONObject);
+                    bufferedWriter.flush();
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
+                    f(b2);
+                    tn2.b(bufferedWriter, "Failed to close key/value metadata file.");
                 }
-                kr5.i("Shortcut must have an intent");
-                return null;
-            case 2:
-                return BitmapFactory.decodeFile(((zma) this.b).b);
-            case 3:
-                kkd kkdVar = (kkd) this.b;
-                vh0 vh0Var = kkdVar.d;
-                synchronized (vh0Var.a) {
-                    if (vh0Var.b != 3) {
-                        boolean z = vh0Var.b == 1;
-                        synchronized (vh0Var.a) {
-                            ufdVar = vh0Var.i;
-                        }
-                        vh0 vh0Var2 = kkdVar.d;
-                        if (ufdVar == null) {
-                            vh0Var2.k(0);
-                            gi0 gi0Var = erd.h;
-                            vh0Var2.j(ep7.r1, gi0Var);
-                            kkdVar.c(gi0Var);
-                        } else {
-                            String packageName = vh0Var2.g.getPackageName();
-                            int i2 = 25;
-                            int i3 = 3;
-                            int i4 = 25;
-                            while (true) {
-                                if (i4 >= 3) {
-                                    try {
-                                        jfd jfdVar = (jfd) ufdVar;
-                                        Parcel X = jfdVar.X();
-                                        X.writeInt(i4);
-                                        X.writeString(packageName);
-                                        X.writeString("subs");
-                                        Parcel Y = jfdVar.Y(X, 1);
-                                        int readInt = Y.readInt();
-                                        Y.recycle();
-                                        if (readInt == 0) {
-                                            lod.g("BillingClient", "highestLevelSupportedForSubs: " + i4);
-                                            i3 = readInt;
-                                        } else {
-                                            i4--;
-                                            i3 = readInt;
-                                        }
-                                    } catch (Exception e) {
-                                        lod.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
-                                        boolean z2 = e instanceof DeadObjectException;
-                                        int i5 = z2 ? 91 : e instanceof RemoteException ? 90 : e instanceof SecurityException ? 92 : 42;
-                                        String a = km8.c(i5, 42) ? mqd.a(e) : null;
-                                        kkdVar.d.k(0);
-                                        kkdVar.b(z2 ? erd.h : erd.f, i5, a, z);
-                                        kkdVar.c(z2 ? erd.h : erd.f);
-                                    }
-                                } else {
-                                    i4 = 0;
-                                }
-                            }
-                            vh0Var2.k = i4 >= 3;
-                            if (i4 < 3) {
-                                lod.g("BillingClient", "In-app billing API does not support subscription on this device.");
-                                i = 9;
-                            } else {
-                                i = 1;
-                            }
-                            while (true) {
-                                if (i2 >= 3) {
-                                    jfd jfdVar2 = (jfd) ufdVar;
-                                    Parcel X2 = jfdVar2.X();
-                                    X2.writeInt(i2);
-                                    X2.writeString(packageName);
-                                    X2.writeString("inapp");
-                                    Parcel Y2 = jfdVar2.Y(X2, 1);
-                                    int readInt2 = Y2.readInt();
-                                    Y2.recycle();
-                                    if (readInt2 == 0) {
-                                        vh0Var2.l = i2;
-                                        lod.g("BillingClient", "mHighestLevelSupportedForInApp: " + i2);
-                                        i3 = readInt2;
-                                    } else {
-                                        i2--;
-                                        i3 = readInt2;
-                                    }
-                                }
-                            }
-                            int i6 = vh0Var2.l;
-                            vh0Var2.l = i6;
-                            vh0Var2.w = i6 >= 26;
-                            vh0Var2.v = i6 >= 24;
-                            vh0Var2.u = i6 >= 21;
-                            vh0Var2.t = i6 >= 20;
-                            vh0Var2.s = i6 >= 19;
-                            vh0Var2.r = i6 >= 17;
-                            vh0Var2.q = i6 >= 16;
-                            vh0Var2.p = i6 >= 15;
-                            vh0Var2.o = i6 >= 14;
-                            vh0Var2.n = i6 >= 9;
-                            vh0Var2.m = i6 >= 6;
-                            if (i6 < 3) {
-                                lod.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
-                                i = 36;
-                            }
-                            vh0.p(vh0Var2, i3);
-                            if (i3 != 0) {
-                                gi0 gi0Var2 = erd.a;
-                                kkdVar.b(gi0Var2, i, null, z);
-                                kkdVar.c(gi0Var2);
-                            } else {
-                                try {
-                                    Long a2 = kkdVar.a(z);
-                                    if (z) {
-                                        bpe s = tpe.s();
-                                        s.b();
-                                        tpe.r((tpe) s.b, 6);
-                                        jye r = rye.r();
-                                        r.c(false);
-                                        r.d();
-                                        if (a2 != null) {
-                                            long longValue = a2.longValue();
-                                            r.b();
-                                            rye.p((rye) r.b, longValue);
-                                        }
-                                        vh0 vh0Var3 = kkdVar.d;
-                                        s.b();
-                                        tpe.q((tpe) s.b, (rye) r.a());
-                                        vh0Var3.i((tpe) s.a());
-                                    } else {
-                                        cxe p = nxe.p();
-                                        aqe s2 = tqe.s();
-                                        s2.b();
-                                        tqe.r((tqe) s2.b, 0);
-                                        p.b();
-                                        nxe.n((nxe) p.b, (tqe) s2.a());
-                                        if (a2 != null) {
-                                            long longValue2 = a2.longValue();
-                                            p.b();
-                                            nxe.o((nxe) p.b, longValue2);
-                                        }
-                                        kkdVar.d.h.o((nxe) p.a());
-                                    }
-                                } catch (Throwable th2) {
-                                    lod.i("BillingClient", "Unable to log.", th2);
-                                }
-                                kkdVar.c(erd.g);
-                            }
-                        }
-                    }
-                }
-                return null;
-            case 4:
-                return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
-            case 5:
-                return x36.c.a(((g5f) this.b).g);
-            case 6:
-                return x36.c.a(((t8f) this.b).g);
-            case 7:
-                return x36.c.a(((nbf) this.b).g);
-            case 8:
-                return x36.c.a(((ukf) this.b).a);
-            default:
-                return x36.c.a(((fmf) this.b).g);
+            } catch (Throwable th) {
+                th = th;
+                bufferedWriter2 = bufferedWriter;
+                tn2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            bufferedWriter = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            tn2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+            throw th;
+        }
+        tn2.b(bufferedWriter, "Failed to close key/value metadata file.");
+    }
+
+    public final void i(String str, String str2) {
+        String obj;
+        BufferedWriter bufferedWriter;
+        File b2 = this.a.b(str, "user-data");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            try {
+                ai7 ai7Var = new ai7();
+                ai7Var.put("userId", str2);
+                obj = ai7Var.toString();
+                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            bufferedWriter.write(obj);
+            bufferedWriter.flush();
+            tn2.b(bufferedWriter, "Failed to close user metadata file.");
+        } catch (Exception e2) {
+            e = e2;
+            bufferedWriter2 = bufferedWriter;
+            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
+            tn2.b(bufferedWriter2, "Failed to close user metadata file.");
+        } catch (Throwable th2) {
+            th = th2;
+            bufferedWriter2 = bufferedWriter;
+            tn2.b(bufferedWriter2, "Failed to close user metadata file.");
+            throw th;
         }
     }
 }

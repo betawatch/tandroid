@@ -1,177 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class lw3 extends View {
-    public in2 a;
-    public boolean b;
-    public final int c;
-    public vl d;
-    public final mw3 e;
-    public ImageReceiver f;
-    public long h;
-    public final ko5[] n;
-    public ImageReceiver r;
-    public final w41 s;
-    public boolean w;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class lw3 extends v1f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public lw3(Context context, mw3 mw3Var) {
-        super(context);
-        this.c = pdc.t0;
-        this.n = new ko5[2];
-        this.s = new w41(this);
-        setPadding(gl.M(2.0f), gl.M(2.0f), gl.M(2.0f), gl.M(2.0f));
-        this.e = mw3Var;
+    public /* synthetic */ lw3(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    public final void a(TLRPC.Document document, boolean z) {
-        if (this.h != (document == null ? 0L : document.id)) {
-            vl vlVar = this.d;
-            if (vlVar != null) {
-                vlVar.o(this);
-            }
-            if (document == null) {
-                this.b = false;
-                this.h = 0L;
-                this.d = null;
-                return;
-            }
-            this.b = true;
-            this.h = document.id;
-            int i = ix3.C1;
-            vl l = vl.l(this.c, l96.e(z ? 1 : 16388) ? 3 : 13, document);
-            this.d = l;
-            if (this.w) {
-                l.b(this);
-            }
+    @Override // v1f
+    public final void a() {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                ((pw3) viewGroup).j3 = false;
+                break;
+            case 1:
+                ((f39) viewGroup).w = false;
+                break;
+            default:
+                ((f5a) viewGroup).y1 = false;
+                break;
         }
     }
 
-    public float getScale() {
-        return this.s.a(0.15f);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        this.e.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w = true;
-        vl vlVar = this.d;
-        if (vlVar != null) {
-            vlVar.b(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.I();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.w = false;
-        vl vlVar = this.d;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.f.h(canvas, null);
-            return;
-        }
-        vl vlVar = this.d;
-        if (vlVar != null) {
-            vlVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.d.draw(canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    public void setDrawable(Drawable drawable) {
-        vl vlVar = this.d;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        this.d = null;
-        this.h = 0L;
-        this.b = false;
-        if (this.f == null) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            this.f = imageReceiver;
-            imageReceiver.m0(7);
-            ImageReceiver imageReceiver2 = this.f;
-            imageReceiver2.S0 = true;
-            if (this.w) {
-                imageReceiver2.I();
-            }
-        }
-        this.f.g0(drawable);
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.s.c(z);
-    }
-
-    public void setSticker(TLRPC.Document document) {
-        this.b = false;
-        if (document == null) {
-            ImageReceiver imageReceiver = this.f;
-            if (imageReceiver != null) {
-                this.h = 0L;
-                imageReceiver.f();
-                return;
-            }
-            return;
-        }
-        long j = this.h;
-        long j2 = document.id;
-        if (j != j2) {
-            this.h = j2;
-            if (this.f == null) {
-                ImageReceiver imageReceiver2 = new ImageReceiver(null);
-                this.f = imageReceiver2;
-                imageReceiver2.m0(7);
-                ImageReceiver imageReceiver3 = this.f;
-                imageReceiver3.S0 = true;
-                if (this.w) {
-                    imageReceiver3.I();
-                }
-            }
-            this.f.p0(!this.b ? this : this.e);
-            TLRPC.PhotoSize x = tc4.x(document.thumbs, 90, false, null, false);
-            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
-            if (!l96.e(1)) {
-                str = str.concat("_firstframe");
-            }
-            this.f.Z(io5.b(document), str, io5.c(x, document), "80_80", null, 0L, null, document, 0);
+    @Override // v1f
+    public final void b() {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                ((pw3) viewGroup).j3 = true;
+                break;
+            case 2:
+                ((f5a) viewGroup).y1 = true;
+                break;
         }
     }
 }

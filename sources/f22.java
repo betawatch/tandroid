@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f22 implements ed, m22, kv4 {
+public final /* synthetic */ class f22 implements fd, m22, fw4 {
     public final /* synthetic */ o22 a;
 
     public /* synthetic */ f22(o22 o22Var) {
@@ -10,7 +10,7 @@ public final /* synthetic */ class f22 implements ed, m22, kv4 {
     }
 
     @Override // m22
-    public final void e(boolean z) {
+    public final void d(boolean z) {
         o22 o22Var = this.a;
         if (o22Var.O()) {
             return;
@@ -18,13 +18,13 @@ public final /* synthetic */ class f22 implements ed, m22, kv4 {
         o22Var.K.d(0.0f);
     }
 
-    @Override // kv4
-    public final Object j(Object obj) {
-        return Boolean.valueOf(this.a.b.o3.getKeyboardHeight() >= gl.M(20.0f));
+    @Override // fw4
+    public final Object k(Object obj) {
+        return Boolean.valueOf(this.a.b.o3.getKeyboardHeight() >= hl.M(20.0f));
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // fd
+    public final void u(id idVar, int i) {
         this.a.b.dismiss();
     }
 }

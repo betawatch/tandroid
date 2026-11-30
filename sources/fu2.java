@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fu2 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -18,8 +18,8 @@ public final /* synthetic */ class fu2 implements Runnable {
     public final /* synthetic */ Object h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fu2(lu2 lu2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = lu2Var;
+    public /* synthetic */ fu2(mu2 mu2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = mu2Var;
         this.d = fileLocation;
         this.f = inputFile;
         this.h = tLObject;
@@ -37,10 +37,10 @@ public final /* synthetic */ class fu2 implements Runnable {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                ((lu2) obj5).e0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                ((mu2) obj5).f0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 break;
             default:
-                ot6 ot6Var = (ot6) obj5;
+                qu6 qu6Var = (qu6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -48,7 +48,7 @@ public final /* synthetic */ class fu2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        ot6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        qu6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     break;
                 }
@@ -57,8 +57,8 @@ public final /* synthetic */ class fu2 implements Runnable {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fu2(ot6 ot6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = ot6Var;
+    public /* synthetic */ fu2(qu6 qu6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = qu6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

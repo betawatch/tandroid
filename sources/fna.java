@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public interface fna {
-    float e0();
+import android.content.Context;
 
-    int j0();
-
-    void t(boolean z);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class fna {
+    public static final boolean a(Context context, String str) {
+        context.getClass();
+        str.getClass();
+        return context.deleteSharedPreferences(str);
+    }
 }

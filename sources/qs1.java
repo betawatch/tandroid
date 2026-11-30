@@ -5,16 +5,16 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class qs1 extends de0 {
-    public final zra H;
+    public final hta H;
     private Path I;
     public final float[] J;
 
     public qs1(Activity activity) {
         super(activity);
-        this.H = new zra();
+        this.H = new hta();
         this.I = new Path();
         this.J = new float[8];
     }
@@ -24,7 +24,7 @@ public final class qs1 extends de0 {
         super.onDraw(canvas);
         if (this.r) {
             canvas.save();
-            RectF rectF = gl.P;
+            RectF rectF = hl.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
             int[] iArr = this.a.X0;
             float f = iArr[0];
@@ -43,11 +43,11 @@ public final class qs1 extends de0 {
             this.I.rewind();
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
-            int o = en2.o(-1, 82);
-            zra zraVar = this.H;
-            zraVar.i(o);
-            zraVar.setBounds(0, 0, getWidth(), getHeight());
-            zraVar.draw(canvas);
+            int o = fn2.o(-1, 82);
+            hta htaVar = this.H;
+            htaVar.i(o);
+            htaVar.setBounds(0, 0, getWidth(), getHeight());
+            htaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

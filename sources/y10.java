@@ -6,7 +6,7 @@ import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class y10 extends FrameLayout {
     public final de0[] a;
@@ -22,12 +22,12 @@ public final class y10 extends FrameLayout {
         this.a = new de0[2];
         for (int i = 0; i < 2; i++) {
             this.a[i] = new de0(activity);
-            this.a[i].getImageReceiver().h1 = new vg((Object) this, i, (byte) 1);
-            this.a[i].setRoundRadius(gl.M(4.0f));
+            this.a[i].getImageReceiver().h1 = new wg((Object) this, i, (byte) 1);
+            this.a[i].setRoundRadius(hl.M(4.0f));
             if (i == 1) {
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], que.c(-1.0f, -1));
+            addView(this.a[i], rwe.c(-1.0f, -1));
         }
     }
 

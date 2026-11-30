@@ -1,164 +1,62 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class wcc extends ay9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class wcc extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final TextPaint c;
-    public final TextPaint d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF g;
-    public final w41 h;
-    public final lj2 i;
-    public Runnable j;
-    public StaticLayout k;
-    public StaticLayout l;
-    public StaticLayout m;
-    public String n;
-    public String o;
-    public String p;
-    public int q;
-    public int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
-
-    public wcc() {
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.d = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        this.e = textPaint3;
-        this.f = new Paint(1);
-        this.g = new RectF();
-        w41 w41Var = new w41((View) null);
-        this.h = w41Var;
-        this.i = new lj2(new t29(this, (byte) 18));
-        this.s = gl.M(62.33f);
-        this.t = gl.M(12.0f);
-        this.u = gl.M(30.0f);
-        this.v = gl.M(15.0f);
-        this.w = gl.M(7.0f);
-        this.x = gl.M(12.0f);
-        this.y = gl.M(2.0f);
-        this.a = a.b.getDrawable(R.drawable.send_plane_26).mutate();
-        this.b = a.b.getDrawable(R.drawable.large_unsupported).mutate();
-        w41Var.f = new l1c(this, (byte) 10);
-        textPaint.setTypeface(gl.o());
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint2.setTextSize(gl.M(12.0f));
-        textPaint3.setTypeface(gl.o());
-        textPaint3.setTextSize(gl.M(14.0f));
-        b();
-    }
-
-    public final int a(int i) {
-        this.q = i;
-        String str = this.p;
-        int length = str.length();
-        TextPaint textPaint = this.e;
-        float measureText = textPaint.measureText((CharSequence) str, 0, length);
-        String str2 = this.p;
-        int ceil = (int) Math.ceil(measureText);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.m = new StaticLayout(str2, textPaint, ceil, alignment, 1.0f, 0.0f, false);
-        int M = (((i - this.s) - ((int) ((this.t << 1) + measureText))) - this.x) - gl.M(11.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        TextPaint textPaint2 = this.c;
-        this.k = new StaticLayout(TextUtils.ellipsize(this.n, textPaint2, M, truncateAt), textPaint2, M, alignment, 1.0f, 0.0f, false);
-        this.l = new StaticLayout(this.o, this.d, M, alignment, 1.0f, 0.0f, false);
-        int max = Math.max(this.l.getHeight() + this.k.getHeight() + this.y, this.u) + (this.w << 1);
-        this.r = max;
-        setBounds(0, 0, this.q, max);
-        return this.r;
-    }
-
-    public final void b() {
-        int w0 = pqb.w0(null, pqb.Zc, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        this.a.setColorFilter(new PorterDuffColorFilter(w0, mode));
-        this.b.setColorFilter(new PorterDuffColorFilter(pqb.p1(0.11f, -16777216), mode));
-        this.c.setColor(w0);
-        this.d.setColor(en2.o(w0, ep7.I2));
-        this.e.setColor(w0);
-        this.f.setColor(pqb.p1(0.11f, -16777216));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k == null || this.l == null || this.m == null) {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public wcc(kx2 kx2Var, xx2 xx2Var) {
+        super(kx2Var, xx2Var.get(r0) == null ? xx2Var.plus(r0) : xx2Var);
+        xcc xccVar = xcc.a;
+        this.f = new ThreadLocal();
+        if (kx2Var.getContext().get(ak2.b) instanceof ay2) {
             return;
         }
-        int i = getBounds().left;
-        int i2 = getBounds().right;
-        int centerY = getBounds().centerY();
-        int height = centerY - ((this.l.getHeight() + (this.k.getHeight() + this.y)) / 2);
-        canvas.save();
-        canvas.translate(this.s + i, height);
-        this.k.draw(canvas);
-        canvas.translate(0.0f, this.k.getHeight() + r4);
-        this.l.draw(canvas);
-        canvas.restore();
-        float width = this.m.getWidth();
-        int i3 = this.t;
-        int M = i2 - gl.M(11.0f);
-        float f = centerY - (this.u / 2);
-        RectF rectF = this.g;
-        rectF.set(M - ((int) (width + (i3 << 1))), f, M, r6 + r5);
-        float a = this.h.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        pqb.p1(0.18f, -1);
-        int i4 = this.v;
-        canvas.drawRoundRect(rectF, i4, i4, this.f);
-        canvas.save();
-        canvas.translate(r3 + i3, ((r5 - this.m.getHeight()) / 2.0f) + f);
-        this.m.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-        float M2 = gl.M(29.66f) + i;
-        float f2 = centerY + 1;
-        Drawable drawable = this.b;
-        lr3.d(drawable, M2, f2, 17);
-        drawable.draw(canvas);
-        float M3 = gl.M(29.66f) + i;
-        Drawable drawable2 = this.a;
-        lr3.d(drawable2, M3, f2, 17);
-        drawable2.draw(canvas);
+        Object c = smd.c(xx2Var, null);
+        smd.a(xx2Var, c);
+        T(xx2Var, c);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public final void T(xx2 xx2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new v08(xx2Var, obj));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // ay9, wx5
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            v08 v08Var = (v08) this.f.get();
+            if (v08Var != null) {
+                smd.a((xx2) v08Var.a, v08Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = d3e.a(obj);
+        kx2 kx2Var = this.e;
+        xx2 context = kx2Var.getContext();
+        Object c = smd.c(context, null);
+        wcc c2 = c != smd.a ? iie.c(kx2Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                smd.a(context, c);
+            }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                smd.a(context, c);
+            }
+            throw th;
+        }
     }
 }

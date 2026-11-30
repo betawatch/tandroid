@@ -6,7 +6,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.utils.twidget.WidgetEngineService;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class x20 implements ThreadFactory {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class x20 implements ThreadFactory {
                 return new Thread(runnable, "AudioRecorderOutput");
             case 2:
                 ExecutorService executorService = DictationLid.a;
-                return new Thread(new mt2(runnable, (byte) 2), "DictationLid");
+                return new Thread(new nt2(runnable, (byte) 2), "DictationLid");
             case 3:
                 return new Thread(runnable, "GramWalletStorage");
             case 4:
@@ -33,9 +33,9 @@ public final /* synthetic */ class x20 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + j49.Q0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + p59.Q0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + j49.R0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + p59.R0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:

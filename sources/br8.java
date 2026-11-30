@@ -1,60 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class br8 {
-    public final String a;
-    public final gx6 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class br8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public br8(JSONObject jSONObject) {
-        jSONObject.optString("basePlanId");
-        jSONObject.optString("offerId").getClass();
-        this.a = jSONObject.getString("offerIdToken");
-        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
-        gx6 gx6Var = new gx6();
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new ar8(optJSONObject));
+    public /* synthetic */ br8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                break;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                break;
+            default:
+                privacySettingsActivity.getClass();
+                d21 d21Var = new d21(privacySettingsActivity.getParentActivity(), null);
+                d21Var.h(R.raw.email_check_inbox, new String[0]);
+                d21Var.b.setText(xd6.M0(2131742361, null));
+                w21.g(privacySettingsActivity, d21Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-            }
-        }
-        gx6Var.a = arrayList;
-        this.b = gx6Var;
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
-        if (optJSONObject2 != null) {
-            optJSONObject2.getInt("commitmentPaymentsCount");
-            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
-        if (optJSONObject3 != null) {
-            optJSONObject3.getString("productId");
-            optJSONObject3.optString("title");
-            optJSONObject3.optString("name");
-            optJSONObject3.optString("description");
-            optJSONObject3.optString("basePlanId");
-            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
-            if (optJSONObject4 != null) {
-                optJSONObject4.optString("billingPeriod");
-                optJSONObject4.optString("priceCurrencyCode");
-                optJSONObject4.optString("formattedPrice");
-                optJSONObject4.optLong("priceAmountMicros");
-                optJSONObject4.optInt("recurrenceMode");
-                optJSONObject4.optInt("billingCycleCount");
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        if (optJSONArray != null) {
-            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
-                arrayList2.add(optJSONArray.getString(i2));
-            }
+                privacySettingsActivity.D0();
+                break;
         }
     }
 }

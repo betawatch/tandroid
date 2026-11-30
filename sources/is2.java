@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class is2 extends es2 {
-    public float d;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public final js2 u(ss2 ss2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        js2 js2Var = new js2(s(), this.a, this.d);
-        q(ss2Var, js2Var);
-        return js2Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class is2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+
+    public is2(String str) {
+        this.a = str;
+    }
+
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        return str != null ? str : this.a;
     }
 }

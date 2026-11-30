@@ -4,18 +4,19 @@ import android.os.Binder;
 import android.os.Bundle;
 import android.os.Trace;
 import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class sv implements Runnable {
     public static final /* synthetic */ sv b = new sv(14);
     public final /* synthetic */ byte a;
 
-    public sv(gh9 gh9Var, int i) {
+    public sv(es8 es8Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -30,66 +31,66 @@ public final class sv implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = fp3.j;
+                ArrayList arrayList = ip3.j;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    fp3.j = null;
+                    ip3.j = null;
                     return;
                 }
-                ArrayList arrayList2 = fp3.j;
-                fp3.j = null;
-                if (fp3.k == null) {
+                ArrayList arrayList2 = ip3.j;
+                ip3.j = null;
+                if (ip3.k == null) {
                     int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    fp3 fp3Var = new fp3();
-                    fp3Var.a = new ArrayList(10);
-                    fp3Var.b = new SparseIntArray();
-                    fp3Var.c = new ArrayList(10);
-                    fp3Var.i = new p1(fp3Var, (byte) 24);
-                    fp3Var.d = max;
-                    fp3Var.f = Utilities.b.nextInt();
-                    fp3.k = fp3Var;
+                    ip3 ip3Var = new ip3();
+                    ip3Var.a = new ArrayList(10);
+                    ip3Var.b = new SparseIntArray();
+                    ip3Var.c = new ArrayList(10);
+                    ip3Var.i = new p1(ip3Var, (byte) 24);
+                    ip3Var.d = max;
+                    ip3Var.f = Utilities.b.nextInt();
+                    ip3.k = ip3Var;
                 }
-                Utilities.e.c(new re(arrayList2, (byte) 4));
+                Utilities.e.c(new se(arrayList2, (byte) 4));
                 return;
             case 7:
                 try {
-                    int i = e4c.a;
+                    int i = l5c.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (px3.j != null) {
-                        px3.a().c();
+                    if (sx3.j != null) {
+                        sx3.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = e4c.a;
+                    int i2 = l5c.a;
                     Trace.endSection();
                     throw th;
                 }
             case 8:
                 return;
             case 9:
-                String[] strArr = MediaController.W1;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
                 return;
             case 10:
                 Utilities.b.nextInt();
-                l25[] l25VarArr = i9b.a;
-                ep7.f(pdc.t0).k(2, 0);
-                gl.e3(i9b.o, 1000L);
+                g35[] g35VarArr = pab.a;
+                lq7.f(wec.t0).k(2, 0);
+                hl.e3(pab.o, 1000L);
                 LaunchActivity.Q().getFragmentView();
                 return;
             case 11:
-                pqb.j = false;
-                pqb.l(false);
+                xrb.j = false;
+                xrb.l(false);
                 return;
             case 12:
-                pqb.k = false;
-                pqb.l(true);
+                xrb.k = false;
+                xrb.l(true);
                 return;
             case 13:
-                wnc wncVar = wnc.U;
-                if (wncVar != null) {
-                    vnc vncVar = wncVar.b;
-                    int i3 = vnc.h;
-                    gl.r(vncVar.f.O);
+                fpc fpcVar = fpc.U;
+                if (fpcVar != null) {
+                    epc epcVar = fpcVar.b;
+                    int i3 = epc.h;
+                    hl.r(epcVar.f.O);
                     return;
                 }
                 return;
@@ -106,7 +107,7 @@ public final class sv implements Runnable {
         }
     }
 
-    public /* synthetic */ sv(y53 y53Var, String str, Bundle bundle, byte b2) {
+    public /* synthetic */ sv(a63 a63Var, String str, Bundle bundle, byte b2) {
         this.a = b2;
     }
 
@@ -122,7 +123,7 @@ public final class sv implements Runnable {
         this.a = b2;
     }
 
-    public sv(y53 y53Var, int i, Bundle bundle) {
+    public sv(a63 a63Var, int i, Bundle bundle) {
         this.a = (byte) 2;
     }
 

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzgc extends oib implements ft4 {
+final class zzgc extends vjb implements kt4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,8 +15,8 @@ final class zzgc extends oib implements ft4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgc(zzge zzgeVar, long j, String str, RecaptchaAction recaptchaAction, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzgc(zzge zzgeVar, long j, String str, RecaptchaAction recaptchaAction, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzd = zzgeVar;
         this.zze = j;
         this.zzf = str;
@@ -24,15 +24,15 @@ final class zzgc extends oib implements ft4 {
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzgc zzgcVar = new zzgc(this.zzd, this.zze, this.zzf, this.zzg, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzgc zzgcVar = new zzgc(this.zzd, this.zze, this.zzf, this.zzg, kx2Var);
         zzgcVar.zzh = obj;
         return zzgcVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgc) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzgc) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0101, code lost:
@@ -70,15 +70,15 @@ final class zzgc extends oib implements ft4 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
             if (i == 0) {
-                k0f.b(obj);
+                e2f.b(obj);
                 zzhkVar = (zzhk) this.zzh;
                 zzge zzgeVar = this.zzd;
                 zzdvVar = zzgeVar.zzb;
                 zzdsVar = zzdv.zzb;
-                if (!us5.a(zzdvVar, zzdsVar)) {
+                if (!xt5.a(zzdvVar, zzdsVar)) {
                     throw new zzcg(zzce.zzb, zzcd.zzas, null, null, 12, null);
                 }
                 double d3 = this.zze;
@@ -91,24 +91,24 @@ final class zzgc extends oib implements ft4 {
                 this.zzb = d5;
                 this.zzc = 1;
                 zzl = zzfpVar.zzl(str, (long) d4, this);
-                if (zzl != ey2Var) {
+                if (zzl != gy2Var) {
                     d = d5;
                     zzhkVar2 = zzhkVar;
                 }
-                return ey2Var;
+                return gy2Var;
             }
             if (i == 1) {
                 d = this.zzb;
                 zzhkVar = (zzhk) this.zza;
                 zzhk zzhkVar4 = (zzhk) this.zzh;
-                k0f.b(obj);
+                e2f.b(obj);
                 zzhkVar2 = zzhkVar4;
                 zzl = obj;
             } else {
                 if (i == 2) {
                     d2 = this.zzb;
                     zzhk zzhkVar5 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzhkVar2 = zzhkVar5;
                     zza = obj;
                     zzxx zzxxVar = (zzxx) zza;
@@ -125,19 +125,19 @@ final class zzgc extends oib implements ft4 {
                     this.zza = zzhkVar2;
                     this.zzc = 3;
                     zzm = zzfpVar3.zzm(zzk, (long) d2, this);
-                    if (zzm != ey2Var) {
+                    if (zzm != gy2Var) {
                         zzhkVar3 = zzhkVar2;
                         this.zzh = zzhkVar3;
                         this.zza = null;
                         this.zzc = 4;
                         zza2 = ((zzhf) zzm).zza(zzhkVar2, this);
                     }
-                    return ey2Var;
+                    return gy2Var;
                 }
                 if (i == 3) {
                     zzhk zzhkVar6 = (zzhk) this.zza;
                     zzhkVar3 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzhkVar2 = zzhkVar6;
                     zzm = obj;
                     this.zzh = zzhkVar3;
@@ -148,26 +148,26 @@ final class zzgc extends oib implements ft4 {
                     if (i != 4) {
                         if (i != 5) {
                             zzygVar2 = (zzyg) this.zzh;
-                            k0f.b(obj);
+                            e2f.b(obj);
                             return zzygVar2.zzj();
                         }
                         zzhk zzhkVar7 = (zzhk) this.zza;
                         zzyg zzygVar3 = (zzyg) this.zzh;
-                        k0f.b(obj);
+                        e2f.b(obj);
                         zzhkVar3 = zzhkVar7;
                         zzygVar = zzygVar3;
                         zzo = obj;
                         this.zzh = zzygVar;
                         this.zza = null;
                         this.zzc = 6;
-                        if (zzhj.zzb(zzhkVar3, (zzhf) zzo, this) != ey2Var) {
+                        if (zzhj.zzb(zzhkVar3, (zzhf) zzo, this) != gy2Var) {
                             zzygVar2 = zzygVar;
                             return zzygVar2.zzj();
                         }
-                        return ey2Var;
+                        return gy2Var;
                     }
                     zzhk zzhkVar8 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzhkVar3 = zzhkVar8;
                     zza2 = obj;
                     zzygVar = (zzyg) zza2;
@@ -183,7 +183,7 @@ final class zzgc extends oib implements ft4 {
             this.zzb = d;
             this.zzc = 2;
             zza = ((zzhf) zzl).zza(zzhkVar, this);
-            if (zza != ey2Var) {
+            if (zza != gy2Var) {
                 d2 = d;
                 zzxx zzxxVar2 = (zzxx) zza;
                 zzge zzgeVar22 = this.zzd;
@@ -198,10 +198,10 @@ final class zzgc extends oib implements ft4 {
                 this.zza = zzhkVar2;
                 this.zzc = 3;
                 zzm = zzfpVar3.zzm(zzk2, (long) d2, this);
-                if (zzm != ey2Var) {
+                if (zzm != gy2Var) {
                 }
             }
-            return ey2Var;
+            return gy2Var;
         } catch (zzcg e) {
             throw e;
         } catch (Exception e2) {

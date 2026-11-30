@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ht0 {
     public final int a;
@@ -43,7 +43,7 @@ public final class ht0 {
         this.g = true;
         TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
         int i = this.a;
-        getconnectedstarrefbots.peer = ce7.s1(i).j1(this.b);
+        getconnectedstarrefbots.peer = ef7.s1(i).j1(this.b);
         getconnectedstarrefbots.limit = 20;
         ArrayList arrayList = this.e;
         if (!arrayList.isEmpty()) {
@@ -52,6 +52,6 @@ public final class ht0 {
             getconnectedstarrefbots.offset_date = connectedbotstarref.date;
             getconnectedstarrefbots.offset_link = connectedbotstarref.url;
         }
-        this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new xe(this, (byte) 6));
+        this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new ye(this, (byte) 6));
     }
 }

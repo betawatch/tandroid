@@ -1,120 +1,36 @@
 // default package
 
-import android.app.Activity;
-import java.io.IOException;
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rf implements ed, xt2 {
-    public final /* synthetic */ byte a = 3;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class rf implements it7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kt7 b;
+    public final /* synthetic */ kt7 c;
+    public final /* synthetic */ kt7 d;
 
-    public /* synthetic */ rf(kp kpVar, nb6 nb6Var, nu6 nu6Var, IOException iOException, boolean z) {
-        this.c = kpVar;
-        this.d = nb6Var;
-        this.e = nu6Var;
-        this.f = iOException;
-        this.b = z;
+    public /* synthetic */ rf(kt7 kt7Var, kt7 kt7Var2, kt7 kt7Var3, byte b) {
+        this.a = b;
+        this.b = kt7Var;
+        this.c = kt7Var2;
+        this.d = kt7Var3;
     }
 
-    @Override // xt2
-    public final void accept(Object obj) {
-        kp kpVar = (kp) this.c;
-        ((d17) obj).w(kpVar.b, (z07) kpVar.c, (nb6) this.d, (nu6) this.e, (IOException) this.f, this.b);
-    }
-
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        int i2;
+    @Override // it7
+    public final void e(kt7 kt7Var, int i) {
         byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
+        kt7 kt7Var2 = this.d;
+        kt7 kt7Var3 = this.c;
+        kt7 kt7Var4 = this.b;
         switch (b) {
             case 0:
-                cs7 cs7Var = (cs7) obj4;
-                cs7 cs7Var2 = (cs7) obj3;
-                cs7 cs7Var3 = (cs7) obj2;
-                af afVar = (af) obj;
-                if (z) {
-                    ij.d(cs7Var, cs7Var2, cs7Var3);
-                }
-                int value = cs7Var3.getValue();
-                int value2 = cs7Var2.getValue();
-                int value3 = cs7Var.getValue();
-                z28 z28Var = (z28) afVar.c;
-                int i3 = afVar.b;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) afVar.d;
-                if (i3 == 8) {
-                    int[] iArr = z28Var.y;
-                    iArr[0] = value;
-                    iArr[1] = value2 + 1;
-                    iArr[2] = value3;
-                }
-                editTextBoldCursor.setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(value3), Integer.valueOf(value2 + 1), Integer.valueOf(value)));
+                jj.v0(kt7Var4, kt7Var3, kt7Var2);
                 break;
             case 1:
-                mu1 mu1Var = (mu1) obj4;
-                TL_account.contentSettings contentsettings = (TL_account.contentSettings) obj;
-                cv1 cv1Var = mu1Var.a;
-                y0 y0Var = new y0(mu1Var, (ec2) obj3, (byte) 26);
-                if (!((boolean[]) obj2)[0]) {
-                    y0Var.a(Boolean.FALSE);
-                    break;
-                } else if (!z && (contentsettings == null || !contentsettings.sensitive_can_change)) {
-                    y0Var.a(Boolean.TRUE);
-                    break;
-                } else {
-                    Activity parentActivity = cv1Var.getParentActivity();
-                    i2 = ((e) cv1Var).currentAccount;
-                    ThemeActivity.G0(i2, cv1Var.getResourceProvider(), new y0(mu1Var, y0Var, (byte) 27), parentActivity);
-                    break;
-                }
+                jj.v0(kt7Var4, kt7Var3, kt7Var2);
+                break;
             default:
-                cv1 cv1Var2 = (cv1) obj;
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                pw1 pw1Var = new pw1(cv1Var2, (y57) obj3, (eaa) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
-                twoStepVerificationActivity.a0 = (byte) 0;
-                twoStepVerificationActivity.c0 = pw1Var;
-                cv1Var2.presentFragment(twoStepVerificationActivity);
+                jj.b(kt7Var4, kt7Var3, kt7Var2);
                 break;
         }
-    }
-
-    public /* synthetic */ rf(mu1 mu1Var, ec2 ec2Var, boolean[] zArr, boolean z, TL_account.contentSettings contentsettings) {
-        this.c = mu1Var;
-        this.d = ec2Var;
-        this.e = zArr;
-        this.b = z;
-        this.f = contentsettings;
-    }
-
-    public /* synthetic */ rf(eaa eaaVar, boolean z, y57 y57Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, cv1 cv1Var) {
-        this.c = eaaVar;
-        this.b = z;
-        this.d = y57Var;
-        this.e = keyboardButtonProto;
-        this.f = cv1Var;
-    }
-
-    public /* synthetic */ rf(boolean z, cs7 cs7Var, cs7 cs7Var2, cs7 cs7Var3, af afVar) {
-        this.b = z;
-        this.c = cs7Var;
-        this.d = cs7Var2;
-        this.e = cs7Var3;
-        this.f = afVar;
     }
 }

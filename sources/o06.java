@@ -1,28 +1,51 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class o06 extends ic3 {
-    public final /* synthetic */ LanguageSelectActivity F;
+public final class o06 implements j08 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final float c;
 
-    public o06(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
+    public /* synthetic */ o06(Object obj, float f, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = f;
     }
 
-    @Override // ic3
-    public final void P(na9 na9Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        l99 l99Var = languageSelectActivity.b;
-        int i = l99Var.D1;
-        if (i == -1 || (view = l99Var.E1) == null) {
-            return;
+    @Override // j08
+    public final void E(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ppb ppbVar = (ppb) obj;
+                ppbVar.B0 = true;
+                ppbVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                ppb ppbVar2 = (ppb) obj;
+                ppbVar2.B0 = true;
+                ppbVar2.setBaseFontSize((int) (f2 * f));
+                break;
         }
-        l99Var.o1(i, view);
-        l99Var.invalidate();
+    }
+
+    @Override // j08
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = ((ppb) this.b).getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = ((ppb) this.b).getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

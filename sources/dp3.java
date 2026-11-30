@@ -1,100 +1,64 @@
 // default package
 
 import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import android.os.Message;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class dp3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+public final /* synthetic */ class dp3 implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public dp3(String str) {
-        setName(str);
-        start();
+    public /* synthetic */ dp3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                this.a.removeCallbacks(runnable);
-                return;
-            }
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                if (((cp3) this.c.get(size)).b == runnable) {
-                    this.c.remove(size);
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((hp3) obj).handleMessage(message);
+                return true;
+            case 1:
+                ka6 ka6Var = (ka6) obj;
+                ia6 ia6Var = ka6Var.c;
+                ia6Var.getClass();
+                Iterator it = ka6Var.d.iterator();
+                while (it.hasNext()) {
+                    ja6 ja6Var = (ja6) it.next();
+                    if (!ja6Var.d && ja6Var.c) {
+                        ml4 g = ja6Var.b.g();
+                        ja6Var.b = new o31();
+                        ja6Var.c = false;
+                        ia6Var.a(ja6Var.a, g);
+                    }
+                    ukb ukbVar = ka6Var.b;
+                    ukbVar.getClass();
+                    if (ukbVar.a.hasMessages(1)) {
+                        return true;
+                    }
                 }
-            }
-        }
-    }
-
-    public final Handler b() {
-        try {
-            this.d.await();
-        } catch (Exception e) {
-            yc4.g(e, false);
-        }
-        return this.a;
-    }
-
-    public final void c(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        d(runnable, 0L);
-    }
-
-    public final boolean d(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                return this.a.postAtTime(runnable, max);
-            }
-            arrayList.add(new cp3(0, max, runnable));
-            return true;
-        }
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new bp3());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                cp3 cp3Var = (cp3) this.c.get(i);
-                boolean z = cp3Var.a;
-                if (!z) {
-                    handler.postAtTime(cp3Var.b, cp3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(cp3Var.b);
+                return true;
+            default:
+                q90 q90Var = (q90) obj;
+                int i = message.what;
+                if (i == 1) {
+                    ((shb) q90Var.g).a();
+                } else if (i == 2) {
+                    ((thb) q90Var.h).a();
+                } else if (i == 3) {
+                    ((uhb) q90Var.i).a();
                 } else {
-                    handler.sendMessageAtTime(null, cp3Var.c);
+                    if (i != 4) {
+                        return false;
+                    }
+                    ((vhb) q90Var.j).a();
                 }
-            }
-            this.c = null;
-            this.a = handler;
+                return true;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
     }
 }

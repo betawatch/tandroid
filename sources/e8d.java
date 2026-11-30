@@ -1,48 +1,73 @@
 // default package
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
+import java.util.Random;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class e8d {
-    public final String a;
+public final class e8d extends Random {
+    public long a;
+    public long b;
 
-    public e8d(String str) {
-        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
+    @Override // java.util.Random
+    public final int next(int i) {
+        return ((int) nextLong()) >>> (32 - i);
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = me4.q(str2, " [", TextUtils.join(", ", objArr), "]");
+    @Override // java.util.Random
+    public final boolean nextBoolean() {
+        return nextLong() >= 0;
+    }
+
+    @Override // java.util.Random
+    public final void nextBytes(byte[] bArr) {
+        int length = bArr.length;
+        int i = 0;
+        while (i < length) {
+            long nextLong = (int) nextLong();
+            int min = Math.min(length - i, 8);
+            while (true) {
+                int i2 = min - 1;
+                if (min > 0) {
+                    bArr[i] = (byte) nextLong;
+                    nextLong >>>= 8;
+                    i++;
+                    min = i2;
+                }
             }
         }
-        return me4.y(str, " : ", str2);
     }
 
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
+    @Override // java.util.Random
+    public final double nextDouble() {
+        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
+    @Override // java.util.Random
+    public final float nextFloat() {
+        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
     }
 
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
+    @Override // java.util.Random
+    public final int nextInt() {
+        return (int) nextLong();
+    }
+
+    @Override // java.util.Random
+    public final long nextLong() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = j + j2;
+        long j4 = j2 ^ j;
+        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
+        this.b = Long.rotateLeft(j4, 36);
+        return j3;
+    }
+
+    @Override // java.util.Random
+    public final void setSeed(long j) {
+        if (this.a == 0 && this.b == 0) {
+            return;
         }
+        oj4.i("No seed set");
     }
 }

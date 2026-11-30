@@ -1,35 +1,27 @@
 // default package
 
-import android.view.Surface;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ts9 {
+    public static final ts9 a;
+    public static final ts9 b;
+    public static final /* synthetic */ ts9[] c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ts9 implements zt9 {
-    public final us9 a;
-    public final zt9 b;
-
-    public ts9(us9 us9Var, zt9 zt9Var) {
-        this.a = us9Var;
-        this.b = zt9Var;
+    static {
+        ts9 ts9Var = new ts9("FRONT", 0);
+        a = ts9Var;
+        ts9 ts9Var2 = new ts9("BACK", 1);
+        b = ts9Var2;
+        c = new ts9[]{ts9Var, ts9Var2};
     }
 
-    @Override // zt9
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            gl.d3(new d89(this, (byte) 22));
-        }
-        this.b.a(i, i2);
+    public static ts9 valueOf(String str) {
+        return (ts9) Enum.valueOf(ts9.class, str);
     }
 
-    @Override // zt9
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override // zt9
-    public final Surface getSurface() {
-        return this.b.getSurface();
+    public static ts9[] values() {
+        return (ts9[]) c.clone();
     }
 }

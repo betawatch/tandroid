@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzio extends oib implements ft4 {
+final class zzio extends vjb implements kt4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -14,21 +14,21 @@ final class zzio extends oib implements ft4 {
     final /* synthetic */ String zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzio(zziz zzizVar, zzip zzipVar, String str, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzio(zziz zzizVar, zzip zzipVar, String str, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzd = zzizVar;
         this.zze = zzipVar;
         this.zzf = str;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        return new zzio(this.zzd, this.zze, this.zzf, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        return new zzio(this.zzd, this.zze, this.zzf, kx2Var);
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzio) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzio) create((fy2) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0079, code lost:
@@ -46,7 +46,7 @@ final class zzio extends oib implements ft4 {
         zzzq zzzqVar;
         zzmf zzmfVar;
         int i = this.zzc;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
         } catch (Exception e) {
             zzip zzipVar = this.zze;
@@ -57,7 +57,7 @@ final class zzio extends oib implements ft4 {
             zzh = zzipVar.zzh(e, zzizVar, this);
         }
         if (i == 0) {
-            k0f.b(obj);
+            e2f.b(obj);
             zziz zzizVar2 = this.zzd;
             zzizVar2.zza = new zzcs();
             zzzq zzi = zzzq.zzi(zzpp.zzh().zzj(this.zzf));
@@ -71,22 +71,22 @@ final class zzio extends oib implements ft4 {
             this.zzb = zzb;
             this.zzc = 1;
             zzg = zzipVar2.zzg(zzi2, zzizVar2, this);
-            if (zzg != ey2Var) {
+            if (zzg != gy2Var) {
                 zzzqVar = zzi;
                 zzmfVar = zzb;
             }
-            return ey2Var;
+            return gy2Var;
         }
         if (i != 1) {
-            k0f.b(obj);
-            return xbc.a;
+            e2f.b(obj);
+            return edc.a;
         }
         zzmfVar = (zzmf) this.zzb;
         zzzqVar = (zzzq) this.zza;
-        k0f.b(obj);
+        e2f.b(obj);
         zzmfVar.zzf();
         new Long(zzmfVar.zza(TimeUnit.MICROSECONDS));
         zzzqVar.zzf();
-        return xbc.a;
+        return edc.a;
     }
 }

@@ -1,35 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ka9 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ka9 extends lw4 {
+    public View a;
+    public final /* synthetic */ kw5 b;
+
+    public ka9(kw5 kw5Var) {
+        this.b = kw5Var;
+    }
+
+    @Override // lw4
+    public final boolean a() {
+        return ((ra9) this.b.b).X0 != null;
+    }
+
+    public final void b(View view, MotionEvent motionEvent) {
+        ra9 ra9Var = (ra9) this.b.b;
+        if (view != null) {
+            if (ra9Var.U0 == null && ra9Var.V0 == null) {
+                return;
+            }
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            ra9Var.n1(view, x, y, true);
+            int i = ra9Var.N1;
+            if (ra9Var.Q1 && i != -1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                fa9 fa9Var = ra9Var.U0;
+                if (fa9Var != null) {
+                    fa9Var.d(i, view);
+                } else {
+                    ga9 ga9Var = ra9Var.V0;
+                    if (ga9Var != null) {
+                        ga9Var.h(x - view.getX(), y - view.getY(), i, view);
+                    }
+                }
+            }
+            ja9 ja9Var = new ja9(this, view, i, x, y);
+            ra9Var.R1 = ja9Var;
+            hl.e3(ja9Var, ViewConfiguration.getPressedStateDuration());
+            eu4 eu4Var = ra9Var.d1;
+            if (eu4Var != null) {
+                hl.r(eu4Var);
+                ra9Var.d1 = null;
+                ra9Var.M1 = null;
+                ra9Var.O1 = false;
+                ra9Var.q1(view, motionEvent);
+            }
+        }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        ga9 ga9Var;
+        ra9 ra9Var = (ra9) this.b.b;
+        View view = this.a;
+        if (view == null || (ga9Var = ra9Var.V0) == null || !ga9Var.r(view)) {
+            return false;
+        }
+        ra9Var.V0.m(this.a, motionEvent.getX(), motionEvent.getY());
+        this.a = null;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        int i;
+        ra9 ra9Var = (ra9) this.b.b;
+        View view = ra9Var.M1;
+        if (view == null || (i = ra9Var.N1) == -1) {
             return;
         }
-        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
+        ha9 ha9Var = ra9Var.W0;
+        if (ha9Var != null) {
+            if (ha9Var.d(i, view)) {
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(2);
+                return;
+            }
+            return;
+        }
+        ia9 ia9Var = ra9Var.X0;
+        if (ia9Var == null || !ia9Var.h(motionEvent.getX() - ra9Var.M1.getX(), motionEvent.getY() - ra9Var.M1.getY(), i, view)) {
+            return;
+        }
+        try {
+            view.performHapticFeedback(0);
+        } catch (Exception unused2) {
+        }
+        view.sendAccessibilityEvent(2);
+        ra9Var.Y0 = true;
     }
 
-    public final int b() {
-        return this.g ? this.b - this.c : this.e;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        ga9 ga9Var;
+        View view = this.a;
+        if (view == null || (ga9Var = ((ra9) this.b.b).V0) == null || !ga9Var.r(view)) {
+            return false;
+        }
+        b(this.a, motionEvent);
+        this.a = null;
+        return true;
     }
 
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        ra9 ra9Var = (ra9) this.b.b;
+        View view = ra9Var.M1;
+        if (view != null) {
+            ga9 ga9Var = ra9Var.V0;
+            if (ga9Var != null && ga9Var.r(view)) {
+                this.a = ra9Var.M1;
+                return false;
+            }
+            b(ra9Var.M1, motionEvent);
+        }
+        return false;
     }
 }

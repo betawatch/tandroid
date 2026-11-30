@@ -1,84 +1,54 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dv8 implements ukc {
-    public final /* synthetic */ kv8 a;
+public final class dv8 extends ClickableSpan {
+    public final /* synthetic */ TLRPC.TL_username a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ lv8 c;
 
-    public dv8(kv8 kv8Var) {
-        this.a = kv8Var;
+    public dv8(lv8 lv8Var, TLRPC.TL_username tL_username, String str) {
+        this.c = lv8Var;
+        this.a = tL_username;
+        this.b = str;
     }
 
-    @Override // ukc
-    public final void a(int i) {
-        kv8 kv8Var = this.a;
-        int i2 = kv8Var.p1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            kv8Var.p1 = i;
-        }
-        ld7 ld7Var = kv8Var.T0;
-        if (ld7Var != null) {
-            jv8 jv8Var = kv8Var.E0;
-            ld7Var.b(i - (jv8Var != null ? jv8Var.j() : 0), z);
-        }
-    }
-
-    @Override // ukc
-    public final void b(float f, int i, int i2) {
-        io5 io5Var;
-        kv8 kv8Var = this.a;
-        kv8Var.B(f, i);
-        if (i2 == 0) {
-            int k = kv8Var.E0.k(i);
-            if (kv8Var.j1) {
-                k--;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        TLRPC.TL_username tL_username = this.a;
+        boolean z = tL_username.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.o5 != this) {
+                profileActivity.v3(this);
+                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
+                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                tL_inputCollectibleUsername.username = tL_username.username;
+                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new bo7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
+                return;
             }
-            kv8Var.getCurrentItemView();
-            int childCount = kv8Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = kv8Var.getChildAt(i3);
-                if (childAt instanceof de0) {
-                    jv8 jv8Var = kv8Var.E0;
-                    int k2 = jv8Var.k(jv8Var.d.indexOf(childAt));
-                    if (kv8Var.j1) {
-                        k2--;
-                    }
-                    ImageReceiver imageReceiver = ((de0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < kv8Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            io5 io5Var2 = (io5) kv8Var.X0.get(k2);
-                            if (io5Var2 != null) {
-                                tc4 H = tc4.H(kv8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = io5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    tc4.K.c(new ey3(H, tL_fileLocationToBeDeprecated, (byte) 18));
-                                }
-                            }
-                        } else if (z) {
-                            km m = imageReceiver.m();
-                            if (m != null && (io5Var = (io5) kv8Var.X0.get(k2)) != null) {
-                                m.y(io5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
-                }
-            }
+            return;
+        }
+        profileActivity.v3(null);
+        String str = profileActivity.getMessagesController().N2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat == null || !chat.noforwards) {
+            hl.g(str);
+            profileActivity.M.j(56, 0L, null);
         }
     }
 
-    @Override // ukc
-    public final void c(int i) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

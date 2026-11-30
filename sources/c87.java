@@ -2,48 +2,31 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class c87 extends l82 {
-    public final /* synthetic */ g87 B0;
+public final class c87 extends xpa {
+    public final Paint N0;
+    public final /* synthetic */ trb O0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c87(g87 g87Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = g87Var;
+    public c87(Context context, trb trbVar) {
+        super(context);
+        this.O0 = trbVar;
+        this.N0 = new Paint(1);
     }
 
-    @Override // l82, android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
+        int v0 = xrb.v0(xrb.K5, this.O0);
+        Paint paint = this.N0;
+        paint.setColor(v0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - hl.M(8.0f), height, paint);
+        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + hl.M(8.0f), height, getWidth(), height, paint);
         super.dispatchDraw(canvas);
-        g87 g87Var = this.B0;
-        g87Var.X.i0(g87Var.c0.getAvatarImageView().getX(), g87Var.c0.getAvatarImageView().getY(), g87Var.c0.getAvatarImageView().getWidth(), g87Var.c0.getAvatarImageView().getHeight());
-        if (g87Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, g87Var.X.r(), g87Var.X.s());
-            g87Var.X.h(canvas, null);
-            canvas.restore();
-        }
-        if (g87Var.Y) {
-            int r = (int) (g87Var.X.r() - (pqb.T0.getIntrinsicWidth() / 2));
-            int s = (int) (g87Var.X.s() - (pqb.T0.getIntrinsicHeight() / 2));
-            Drawable drawable = pqb.T0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, pqb.T0.getIntrinsicHeight() + s);
-            pqb.T0.draw(canvas);
-        }
-    }
-
-    @Override // l82, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override // l82, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
     }
 }

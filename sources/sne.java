@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class sne {
-    public static cb4 a(long j, int i, long j2, float f, float f2, float f3, float f4, bb4 bb4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 <= 0.0f || max >= min) {
-            return null;
-        }
-        float f6 = f2 - f;
-        if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new cb4(j, i, j2, max - f, min - f, f6, f5, bb4Var);
-        }
-        return null;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class sne implements cu7 {
+    public static final sne a = new sne();
+
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)));
     }
 
-    public static String b(String str, boolean z) {
-        if (str == null) {
-            return null;
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
-        String lowerCase2 = str.toLowerCase();
-        if (str.startsWith("@") || lowerCase.equals("tg")) {
-            return "in_app";
-        }
-        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
-            return null;
-        }
-        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
+        throw null;
     }
 }

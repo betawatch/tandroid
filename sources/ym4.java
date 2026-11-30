@@ -1,76 +1,65 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-import android.widget.RelativeLayout;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ym4 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ gn4 e;
+public final class ym4 extends ViewGroup {
+    public final /* synthetic */ zm4 a;
 
-    public /* synthetic */ ym4(gn4 gn4Var, int i, int i2, float f, byte b) {
-        this.a = b;
-        this.e = gn4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ym4(zm4 zm4Var, Activity activity) {
+        super(activity);
+        this.a = zm4Var;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        float f2 = this.d;
-        gn4 gn4Var = this.e;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                int i3 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout = gn4Var.f;
-                gn4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
-                if (gn4Var.M) {
-                    gn4Var.f.setY(f2 - r4.getHeight());
-                    gn4Var.g();
-                    break;
-                }
-                break;
-            case 1:
-                RelativeLayout relativeLayout2 = gn4Var.f;
-                gn4.l(relativeLayout2, ((int) (f * (i2 - i))) + i, relativeLayout2.getLayoutParams().height);
-                gn4Var.f.setX(f2 - r5.getWidth());
-                gn4Var.g.setX(r5.getWidth() - i);
-                gn4Var.h.setX(r5.getWidth() - i2);
-                break;
-            case 2:
-                int i4 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout3 = gn4Var.f;
-                gn4.l(relativeLayout3, relativeLayout3.getLayoutParams().width, i4 + i);
-                if (gn4Var.M) {
-                    gn4Var.f.setY(f2 - (r4.getHeight() - i));
-                    gn4Var.g();
-                    break;
-                }
-                break;
-            default:
-                RelativeLayout relativeLayout4 = gn4Var.f;
-                gn4.l(relativeLayout4, ((int) (f * (i2 - i))) + i, relativeLayout4.getLayoutParams().height);
-                gn4Var.f.setX(f2 - r5.getWidth());
-                gn4Var.g.setX(r5.getWidth() - i2);
-                gn4Var.h.setX(r5.getWidth() - i);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        zm4 zm4Var = this.a;
+        boolean z = zm4Var.d;
+        if (z && xrb.k3 != null) {
+            int M = z ? hl.M(3.0f) : 0;
+            xrb.k3.setAlpha(lq7.d4);
+            xrb.k3.setBounds(M - hl.M(2.0f), M - hl.M(1.0f), hl.M(2.0f) + (zm4Var.A - M), hl.M(2.0f) + (zm4Var.B - M));
+            xrb.k3.draw(canvas);
+            Paint paint = xrb.S1;
+            if (paint != null) {
+                paint.setColor(xrb.w0(null, xrb.ra, false));
+                canvas.drawCircle(zm4Var.A / 2.0f, zm4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - hl.M(0.5f), xrb.S1);
+            }
         }
+        super.dispatchDraw(canvas);
     }
 
-    public /* synthetic */ ym4(gn4 gn4Var, int i, int i2, float f, float f2, byte b) {
-        this.a = b;
-        this.e = gn4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f2;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (this.a.d) {
+            super.draw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        zm4 zm4Var = this.a;
+        int M = zm4Var.d ? hl.M(3.0f) : 0;
+        zm4Var.k.layout(M, M, zm4Var.A - M, zm4Var.B - M);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        zm4 zm4Var = this.a;
+        int M = (zm4Var.d ? hl.M(3.0f) : 0) << 1;
+        zm4Var.k.measure(View.MeasureSpec.makeMeasureSpec(zm4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(zm4Var.B - M, TLObject.FLAG_30));
     }
 }

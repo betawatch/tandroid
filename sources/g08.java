@@ -1,59 +1,48 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class g08 implements sb6 {
-    public final long a;
-    public final w73 b;
-    public final byte c;
-    public final p4b d;
-    public final f08 e;
-    public volatile Object f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class g08 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final w41 W;
+    public boolean a0;
 
-    public g08(i1d i1dVar) {
-        this.d = new p4b((q73) i1dVar.b);
-        this.b = (w73) i1dVar.c;
-        this.c = (byte) 4;
-        this.e = (f08) i1dVar.d;
-        this.a = nb6.h.getAndIncrement();
+    public g08(h08 h08Var, Context context) {
+        super(context, h08Var.w1);
+        this.W = new w41(this);
+        this.a0 = true;
     }
 
-    @Override // sb6
-    public final void a() {
-        this.d.b = 0L;
-        u73 u73Var = new u73(this.d, this.b);
-        try {
-            u73Var.a.open(u73Var.b);
-            u73Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.I(uri, u73Var);
-            try {
-                u73Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = xec.a;
-            try {
-                u73Var.close();
-            } catch (IOException unused2) {
-            }
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
+        }
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
         }
     }
 
-    @Override // sb6
-    public final void c() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public g08(q73 q73Var, w73 w73Var, int i, f08 f08Var) {
-        this.d = new p4b(q73Var);
-        this.b = w73Var;
-        this.c = i;
-        this.e = f08Var;
-        this.a = nb6.h.getAndIncrement();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        w41 w41Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            w41Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            w41Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

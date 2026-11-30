@@ -1,94 +1,209 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import android.view.View;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class v8b extends View {
-    public final String a;
-    public final String b;
-    public final j49 c;
-    public final Paint d;
-    public final TextPaint e;
-    public final TextPaint f;
-    public final RectF h;
-    public float n;
-    public final Rect r;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class v8b implements Runnable {
+    public final /* synthetic */ w8b a;
 
-    public v8b(Context context, int i, String str, String str2) {
-        super(context);
-        this.r = new Rect();
-        this.a = str;
-        this.b = str2;
-        j49 j49Var = new j49(i, gl.M(36.0f), gl.M(36.0f), true, null);
-        this.c = j49Var;
-        j49Var.F(1);
-        j49Var.M(this);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setColor(383310040);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
-        textPaint.setTypeface(gl.o());
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        textPaint2.setColor(-1761607681);
-        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
-        this.h = new RectF();
+    public v8b(w8b w8bVar) {
+        this.a = w8bVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int M = gl.M(40.0f);
-        int measuredHeight = getMeasuredHeight() / 2;
-        int M2 = (int) ((gl.M(8.0f) * this.n) + gl.M(36.0f));
-        int i = M2 / 2;
-        int i2 = M - i;
-        int i3 = measuredHeight - i;
-        j49 j49Var = this.c;
-        j49Var.setBounds(i2, i3, i2 + M2, M2 + i3);
-        j49Var.draw(canvas);
-        if (this.n > 0.0f) {
-            float O = (1.0f - this.n) * gl.O(4.0f);
-            float f = O * 2.0f;
-            float measuredWidth = getMeasuredWidth() - f;
-            float measuredHeight2 = getMeasuredHeight() - f;
-            RectF rectF = this.h;
-            rectF.set(O, O, measuredWidth, measuredHeight2);
-            int i4 = (int) (this.n * 30.0f);
-            Paint paint = this.d;
-            paint.setAlpha(i4);
-            canvas.drawRoundRect(rectF, gl.O(12.0f), gl.O(12.0f), paint);
-            canvas.save();
-            float f2 = this.n;
-            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+    public final void a() {
+        w8b w8bVar = this.a;
+        if (w8bVar.R) {
+            return;
         }
-        canvas.drawText(this.a, gl.O(80.0f), (getMeasuredHeight() / 2.0f) - gl.O(4.0f), this.e);
-        canvas.drawText(this.b, gl.O(80.0f), gl.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
-        if (this.n > 0.0f) {
-            canvas.restore();
-        }
+        w8bVar.R = true;
+        w8bVar.J.clear();
+        w8bVar.K.clear();
+        w8bVar.G.clear();
+        w8bVar.F.clear();
+        w8bVar.H.clear();
+        w8bVar.I.clear();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int M = gl.M(40.0f);
-        int measuredHeight = getMeasuredHeight() / 2;
-        int M2 = gl.M(36.0f);
-        int i3 = M2 / 2;
-        int i4 = M - i3;
-        int i5 = measuredHeight - i3;
-        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
+    
+        if (r14.charAt(r7) <= 57343) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
+    
+        if (r14.charAt(r7) != 9794) goto L28;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        int z1;
+        HashMap hashMap;
+        int z12;
+        int i3;
+        String str;
+        w8b w8bVar = this.a;
+        HashMap hashMap2 = w8bVar.H;
+        HashMap hashMap3 = w8bVar.I;
+        HashMap hashMap4 = w8bVar.J;
+        ArrayList arrayList = w8bVar.G;
+        o9c o9cVar = w8bVar.e;
+        int i4 = w8bVar.c;
+        if (TextUtils.isEmpty(w8bVar.S)) {
+            return;
+        }
+        bk2 progressDrawable = o9cVar.b.h.getProgressDrawable();
+        progressDrawable.e = true;
+        progressDrawable.b = System.currentTimeMillis();
+        progressDrawable.invalidateSelf();
+        w8bVar.R = false;
+        int i5 = w8bVar.Q + 1;
+        w8bVar.Q = i5;
+        ArrayList arrayList2 = new ArrayList(0);
+        LongSparseArray longSparseArray = new LongSparseArray(0);
+        HashMap hashMap5 = qu6.d0(i4).e0;
+        if (w8bVar.S.length() <= 14) {
+            String str2 = w8bVar.S;
+            int length = str2.length();
+            i2 = 1;
+            int i6 = 0;
+            while (i6 < length) {
+                int i7 = i4;
+                if (i6 < length - 1) {
+                    if (str2.charAt(i6) == 55356) {
+                        int i8 = i6 + 1;
+                        i3 = length;
+                        if (str2.charAt(i8) >= 57339) {
+                        }
+                    } else {
+                        i3 = length;
+                    }
+                    if (str2.charAt(i6) == 8205) {
+                        int i9 = i6 + 1;
+                        if (str2.charAt(i9) != 9792) {
+                        }
+                        length = i3 - 2;
+                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
+                        i6--;
+                        str2 = str;
+                        i6++;
+                        i4 = i7;
+                    }
+                } else {
+                    i3 = length;
+                }
+                if (str2.charAt(i6) == 65039) {
+                    length = i3 - 1;
+                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
+                    i6--;
+                    str2 = str;
+                    i6++;
+                    i4 = i7;
+                } else {
+                    length = i3;
+                    i6++;
+                    i4 = i7;
+                }
+            }
+            i = i4;
+            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                a();
+                arrayList2.addAll(arrayList3);
+                int i10 = 0;
+                for (int size = arrayList3.size(); i10 < size; size = size) {
+                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
+                    longSparseArray.put(document.id, document);
+                    i10++;
+                    arrayList3 = arrayList3;
+                }
+                hashMap4.put(arrayList2, w8bVar.S);
+                w8bVar.K.add(arrayList2);
+            }
+        } else {
+            i = i4;
+            i2 = 1;
+        }
+        if (hashMap5 != null && !hashMap5.isEmpty() && w8bVar.S.length() > i2) {
+            String[] G0 = hl.G0();
+            if (!Arrays.equals(o9cVar.a.b(), G0)) {
+                qu6.d0(i).O(G0, false);
+            }
+            o9cVar.a.i(G0);
+            qu6.d0(i).W(o9cVar.a.b(), w8bVar.S, false, new bf(this, i5, hashMap5, (byte) 19), false);
+        }
+        ArrayList t0 = qu6.d0(i).t0(0);
+        int size2 = t0.size();
+        int i11 = 0;
+        while (i11 < size2) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
+            int z13 = hl.z1(tL_messages_stickerSet.set.title, w8bVar.S);
+            if (z13 >= 0) {
+                if (z13 != 0) {
+                    hashMap = hashMap4;
+                    if (tL_messages_stickerSet.set.title.charAt(z13 - 1) != ' ') {
+                    }
+                } else {
+                    hashMap = hashMap4;
+                }
+                a();
+                arrayList.add(tL_messages_stickerSet);
+                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(z13));
+            } else {
+                hashMap = hashMap4;
+                String str3 = tL_messages_stickerSet.set.short_name;
+                if (str3 != null && (z12 = hl.z1(str3, w8bVar.S)) >= 0 && (z12 == 0 || tL_messages_stickerSet.set.short_name.charAt(z12 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet);
+                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
+                }
+            }
+            i11++;
+            hashMap4 = hashMap;
+        }
+        HashMap hashMap6 = hashMap4;
+        ArrayList t02 = qu6.d0(i).t0(3);
+        int size3 = t02.size();
+        for (int i12 = 0; i12 < size3; i12++) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
+            int z14 = hl.z1(tL_messages_stickerSet2.set.title, w8bVar.S);
+            if (z14 < 0) {
+                String str4 = tL_messages_stickerSet2.set.short_name;
+                if (str4 != null && (z1 = hl.z1(str4, w8bVar.S)) >= 0 && (z1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(z1 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet2);
+                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
+                }
+            } else if (z14 == 0 || tL_messages_stickerSet2.set.title.charAt(z14 - 1) == ' ') {
+                a();
+                arrayList.add(tL_messages_stickerSet2);
+                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(z14));
+            }
+        }
+        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
+            o9cVar.b(true);
+        }
+        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
+        tL_messages_searchStickerSets.q = w8bVar.S;
+        w8bVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new bwa(this, tL_messages_searchStickerSets, (byte) 8));
+        if (bw3.h(w8bVar.S)) {
+            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
+            tL_messages_getStickers.emoticon = w8bVar.S;
+            tL_messages_getStickers.hash = 0L;
+            w8bVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new au0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 25));
+        }
+        w8bVar.f();
     }
 }

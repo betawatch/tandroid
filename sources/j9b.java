@@ -1,39 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class j9b extends m88 {
-    public final /* synthetic */ k9b P3;
+public final class j9b implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ b26 b;
+    public final /* synthetic */ z9b c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j9b(k9b k9bVar, Context context, cfb cfbVar, k88 k88Var, g63 g63Var) {
-        super(context, cfbVar, k88Var, g63Var);
-        this.P3 = k9bVar;
+    public j9b(z9b z9bVar, long j, b26 b26Var) {
+        this.c = z9bVar;
+        this.a = j;
+        this.b = b26Var;
     }
 
-    @Override // m88
-    public final boolean C0() {
-        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.P3.f.getCurrentItem();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (rj5.c) {
-            rj5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rj5.c) {
-            rj5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hl.d3(new n49(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

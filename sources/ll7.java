@@ -1,21 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ll7 {
-    public final op5 a;
-    public final int[] b;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+import org.telegram.tgnet.TLObject;
 
-    public ll7(rb9 rb9Var, int[] iArr, byte b) {
-        switch (b) {
-            case 1:
-                this.a = op5.q(rb9Var);
-                this.b = iArr;
-                break;
-            default:
-                this.a = op5.q(rb9Var);
-                this.b = iArr;
-                break;
-        }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ll7 extends lx2 {
+    public jm7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ ml7 f;
+    public int h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ll7(ml7 ml7Var, kx2 kx2Var) {
+        super(kx2Var);
+        this.f = ml7Var;
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.e(null, this);
     }
 }

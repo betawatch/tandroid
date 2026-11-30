@@ -1,53 +1,19 @@
 // default package
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class qlc {
-    public final WeakReference a;
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    public qlc(View view) {
-        this.a = new WeakReference(view);
-    }
-
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        Iterator it = linkedHashMap.values().iterator();
+        while (it.hasNext()) {
+            ((mlc) it.next()).a();
         }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(tlc tlcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (tlcVar != null) {
-                view.animate().setListener(new xf8((Object) tlcVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+        linkedHashMap.clear();
     }
 }

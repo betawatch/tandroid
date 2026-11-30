@@ -1,70 +1,41 @@
 // default package
 
-import j$.util.Objects;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class qx8 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class qx8 extends zbc {
+    public static final /* synthetic */ int b = 0;
 
-    public qx8(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    static {
+        zbc.h(new qx8());
     }
 
-    public static qx8 a(File file) {
-        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-        try {
-            qx8 qx8Var = new qx8(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
-            dataInputStream.close();
-            return qx8Var;
-        } finally {
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        v86 v86Var = (v86) view;
+        v86Var.setGravity(accVar.A);
+        Object obj = accVar.I;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = accVar.H;
+            vsb.X(v86Var, intValue, obj2 instanceof trb ? (trb) obj2 : null);
+        } else {
+            usb usbVar = vsb.a;
+            v86Var.setTag(R.id.theme_bind, null);
+            v86Var.setTextColor((int) accVar.C);
         }
+        v86Var.setTextSize(1, accVar.B);
+        v86Var.setTypeface(accVar.r ? hl.o() : null);
+        int i = accVar.i;
+        v86Var.setPadding(i, 0, i, accVar.k);
+        v86Var.setText(accVar.m);
     }
 
-    public final void b(File file) {
-        file.delete();
-        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
-        try {
-            dataOutputStream.writeInt(this.a);
-            dataOutputStream.writeInt(this.b);
-            dataOutputStream.writeLong(this.c);
-            dataOutputStream.writeLong(this.d);
-            dataOutputStream.close();
-        } catch (Throwable th) {
-            try {
-                dataOutputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof qx8)) {
-            qx8 qx8Var = (qx8) obj;
-            if (this.b == qx8Var.b && this.c == qx8Var.c && this.a == qx8Var.a && this.d == qx8Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new c21(context, null, (byte) 7);
     }
 }

@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ss3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+import androidx.car.app.model.DurationSpan;
+import j$.time.Duration;
+import j$.util.Objects;
 
-    public ss3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class ss3 {
+    public static DurationSpan a(Duration duration) {
+        Objects.requireNonNull(duration);
+        return new DurationSpan(duration.getSeconds());
     }
 }

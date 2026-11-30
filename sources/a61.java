@@ -25,9 +25,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class a61 extends View implements hqb {
+public abstract class a61 extends View implements qrb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -42,11 +42,11 @@ public abstract class a61 extends View implements hqb {
     public final LinearGradient K;
     public final Matrix L;
     public final Matrix M;
-    public final gn N;
-    public final gn O;
-    public final gn P;
-    public final gn Q;
-    public rxa R;
+    public final hn N;
+    public final hn O;
+    public final hn P;
+    public final hn Q;
+    public yya R;
     public boolean S;
     public boolean T;
     public int U;
@@ -59,23 +59,23 @@ public abstract class a61 extends View implements hqb {
     public final boolean e;
     public final int[] f;
     public boolean h;
-    public final lm n;
+    public final mm n;
     public boolean r;
-    public final lm s;
+    public final mm s;
     public final y51[] w;
     public final float[] x;
     public final RectF y;
 
     static {
-        int i = pqb.ck;
-        int i2 = pqb.Yj;
-        int i3 = pqb.Zj;
-        int i4 = pqb.gk;
-        int i5 = pqb.dk;
-        int i6 = pqb.ak;
-        int i7 = pqb.ek;
-        int i8 = pqb.hk;
-        int i9 = pqb.bk;
+        int i = xrb.ck;
+        int i2 = xrb.Yj;
+        int i3 = xrb.Zj;
+        int i4 = xrb.gk;
+        int i5 = xrb.dk;
+        int i6 = xrb.ak;
+        int i7 = xrb.ek;
+        int i8 = xrb.hk;
+        int i9 = xrb.bk;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{R.raw.cache_photos, R.raw.cache_videos, R.raw.cache_documents, R.raw.cache_music, R.raw.cache_videos, R.raw.cache_music, R.raw.cache_stickers, R.raw.cache_profile_photos, R.raw.cache_other, R.raw.cache_other, R.raw.cache_documents};
         c0 = -1L;
@@ -88,10 +88,10 @@ public abstract class a61 extends View implements hqb {
         this.b = new RectF();
         this.c = new RectF();
         this.h = true;
-        t43 t43Var = t43.h;
-        this.n = new lm(750L, this, t43Var);
+        v43 v43Var = v43.h;
+        this.n = new mm(750L, this, v43Var);
         this.r = false;
-        this.s = new lm(650L, this, t43Var);
+        this.s = new mm(650L, this, v43Var);
         this.x = new float[2];
         this.y = new RectF();
         Paint paint = new Paint(1);
@@ -101,14 +101,14 @@ public abstract class a61 extends View implements hqb {
         this.H = paint2;
         Paint paint3 = new Paint(1);
         this.I = paint3;
-        gn gnVar = new gn(false, true, true);
-        this.N = gnVar;
-        gn gnVar2 = new gn(false, true, true);
-        this.O = gnVar2;
-        gn gnVar3 = new gn(false, true, true);
-        this.P = gnVar3;
-        gn gnVar4 = new gn(false, true, true);
-        this.Q = gnVar4;
+        hn hnVar = new hn(false, true, true);
+        this.N = hnVar;
+        hn hnVar2 = new hn(false, true, true);
+        this.O = hnVar2;
+        hn hnVar3 = new hn(false, true, true);
+        this.P = hnVar3;
+        hn hnVar4 = new hn(false, true, true);
+        this.Q = hnVar4;
         this.S = true;
         this.U = -1;
         setLayerType(2, null);
@@ -118,12 +118,12 @@ public abstract class a61 extends View implements hqb {
         this.w = new y51[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(pqb.w0(null, pqb.i6, false));
+        paint.setColor(xrb.w0(null, xrb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
         this.J = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
         this.K = linearGradient2;
         this.L = new Matrix();
         this.M = new Matrix();
@@ -132,29 +132,29 @@ public abstract class a61 extends View implements hqb {
         paint2.setStyle(style);
         paint2.setStrokeCap(Paint.Cap.ROUND);
         paint2.setStrokeJoin(Paint.Join.ROUND);
-        gnVar.n(0.2f, 450L, t43Var);
-        gnVar.B = 0.6f;
-        gnVar.u(pqb.w0(null, pqb.G6, false));
-        gnVar.x(gl.o());
-        gnVar.w(gl.M(32.0f));
-        gnVar.b = 17;
-        gnVar2.n(0.6f, 450L, t43Var);
-        gnVar2.B = 0.6f;
-        gnVar2.u(pqb.w0(null, pqb.y6, false));
-        gnVar2.w(gl.M(12.0f));
-        gnVar2.b = 17;
-        gnVar3.n(0.2f, 450L, t43Var);
-        gnVar3.B = 0.6f;
-        gnVar3.a.setShader(linearGradient2);
-        gnVar3.x(gl.o());
-        gnVar3.w(gl.M(32.0f));
-        gnVar3.b = 17;
-        gnVar4.n(0.6f, 450L, t43Var);
-        gnVar4.B = 0.6f;
-        gnVar4.a.setShader(linearGradient2);
-        gnVar4.x(gl.o());
-        gnVar4.w(gl.M(12.0f));
-        gnVar4.b = 17;
+        hnVar.n(0.2f, 450L, v43Var);
+        hnVar.B = 0.6f;
+        hnVar.u(xrb.w0(null, xrb.G6, false));
+        hnVar.x(hl.o());
+        hnVar.w(hl.M(32.0f));
+        hnVar.b = 17;
+        hnVar2.n(0.6f, 450L, v43Var);
+        hnVar2.B = 0.6f;
+        hnVar2.u(xrb.w0(null, xrb.y6, false));
+        hnVar2.w(hl.M(12.0f));
+        hnVar2.b = 17;
+        hnVar3.n(0.2f, 450L, v43Var);
+        hnVar3.B = 0.6f;
+        hnVar3.a.setShader(linearGradient2);
+        hnVar3.x(hl.o());
+        hnVar3.w(hl.M(32.0f));
+        hnVar3.b = 17;
+        hnVar4.n(0.6f, 450L, v43Var);
+        hnVar4.B = 0.6f;
+        hnVar4.a.setShader(linearGradient2);
+        hnVar4.x(hl.o());
+        hnVar4.w(hl.M(12.0f));
+        hnVar4.b = 17;
         int i3 = 0;
         while (true) {
             y51[] y51VarArr = this.w;
@@ -163,10 +163,10 @@ public abstract class a61 extends View implements hqb {
             }
             y51 y51Var = new y51(this);
             y51VarArr[i3] = y51Var;
-            int v = pqb.v(pqb.w0(null, iArr[i3], false), ConnectionsManager.FileTypeAudio);
-            int v2 = pqb.v(pqb.w0(null, iArr[i3], false), 822083583);
-            Typeface typeface = gl.a;
-            RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, gl.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
+            int v = xrb.v(xrb.w0(null, iArr[i3], false), ConnectionsManager.FileTypeAudio);
+            int v2 = xrb.v(xrb.w0(null, iArr[i3], false), 822083583);
+            Typeface typeface = hl.a;
+            RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, hl.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
             y51Var.v = radialGradient;
             Matrix matrix = new Matrix();
             y51Var.w = matrix;
@@ -176,18 +176,18 @@ public abstract class a61 extends View implements hqb {
         }
     }
 
-    public static void a(Canvas canvas, gn gnVar, float f, float f2, float f3, float f4) {
+    public static void a(Canvas canvas, hn hnVar, float f, float f2, float f3, float f4) {
         if (f4 <= 0.0f) {
             return;
         }
-        gnVar.C = (int) (f4 * 255.0f);
-        gnVar.setBounds(0, 0, 0, 0);
+        hnVar.C = (int) (f4 * 255.0f);
+        hnVar.setBounds(0, 0, 0, 0);
         canvas.save();
         canvas.translate(f, f2);
         canvas.scale(f3, f3);
-        gnVar.draw(canvas);
+        hnVar.draw(canvas);
         canvas.restore();
-        gnVar.h();
+        hnVar.h();
     }
 
     public static float f(float f) {
@@ -195,7 +195,7 @@ public abstract class a61 extends View implements hqb {
     }
 
     public int b() {
-        return ep7.d3;
+        return lq7.d3;
     }
 
     public abstract void c(int i, boolean z);
@@ -253,7 +253,7 @@ public abstract class a61 extends View implements hqb {
         float f15;
         char c3;
         float f16;
-        gn gnVar;
+        hn hnVar;
         float f17;
         float f18;
         RectF rectF7;
@@ -264,13 +264,13 @@ public abstract class a61 extends View implements hqb {
         RectF rectF8 = this.b;
         RectF rectF9 = this.a;
         rectF8.set(rectF9);
-        float S1 = gl.S1(0.0f, gl.O(d()), e2);
+        float S1 = hl.S1(0.0f, hl.O(d()), e2);
         rectF8.inset(S1, S1);
         RectF rectF10 = this.c;
         rectF10.set(rectF8);
-        float S12 = gl.S1(gl.O(38.0f), gl.O(10.0f), Math.max(e, e2));
+        float S12 = hl.S1(hl.O(38.0f), hl.O(10.0f), Math.max(e, e2));
         rectF10.inset(S12, S12);
-        float V1 = gl.V1(e, 0, gl.M(60.0f));
+        float V1 = hl.V1(e, 0, hl.M(60.0f));
         if (d0 == null) {
             d0 = Long.valueOf(System.currentTimeMillis());
         }
@@ -285,7 +285,7 @@ public abstract class a61 extends View implements hqb {
         }
         float currentTimeMillis = ((e0 == null ? System.currentTimeMillis() : r9.longValue()) - d0.longValue()) * 0.6f;
         float[] fArr2 = this.x;
-        li2.a(currentTimeMillis % 5400.0f, fArr2);
+        mi2.a(currentTimeMillis % 5400.0f, fArr2);
         float f19 = fArr2[0];
         float f20 = fArr2[1];
         if (e > 0.0f) {
@@ -315,7 +315,7 @@ public abstract class a61 extends View implements hqb {
                         break;
                     }
                     y51 y51Var2 = y51VarArr[i2];
-                    li2.a((currentTimeMillis + (i2 * 80)) % 5400.0f, fArr2);
+                    mi2.a((currentTimeMillis + (i2 * 80)) % 5400.0f, fArr2);
                     float min = Math.min(Math.max(fArr2[i], f19), f20);
                     float min2 = Math.min(Math.max(fArr2[c], f19), f20);
                     if (e < f3 || min < min2) {
@@ -334,8 +334,8 @@ public abstract class a61 extends View implements hqb {
                             rectF2 = rectF9;
                             if (e < f3) {
                                 rectF3 = rectF10;
-                                f21 = gl.S1((((float) Math.floor(f20 / 360.0f)) * 360.0f) + y51Var2.e.e(z5, y51Var2.c), f21, e);
-                                abs = gl.S1(y51Var2.f.e(z5, y51Var2.d), abs, e);
+                                f21 = hl.S1((((float) Math.floor(f20 / 360.0f)) * 360.0f) + y51Var2.e.e(z5, y51Var2.c), f21, e);
+                                abs = hl.S1(y51Var2.f.e(z5, y51Var2.d), abs, e);
                             } else {
                                 rectF3 = rectF10;
                             }
@@ -344,7 +344,7 @@ public abstract class a61 extends View implements hqb {
                         float f22 = f3 - f;
                         float f23 = f3 - e;
                         f5 = S12;
-                        gn gnVar2 = y51Var2.k;
+                        hn hnVar2 = y51Var2.k;
                         f6 = e;
                         Paint paint2 = y51Var2.s;
                         Paint paint3 = y51Var2.q;
@@ -354,7 +354,7 @@ public abstract class a61 extends View implements hqb {
                         f8 = f19;
                         float e4 = y51Var2.o.e(false, y51Var2.n ? f3 : f2);
                         rectF12.set(rectF8);
-                        rectF12.inset((-gl.M(9.0f)) * e4, e4 * (-gl.M(9.0f)));
+                        rectF12.inset((-hl.M(9.0f)) * e4, e4 * (-hl.M(9.0f)));
                         float width = (float) ((((rectF3.width() + rectF12.width()) * Math.cos(f(f21))) / 4.0d) + rectF12.centerX());
                         RectF rectF13 = rectF8;
                         float width2 = (float) ((((rectF3.width() + rectF12.width()) * Math.sin(f(f21))) / 4.0d) + rectF12.centerY());
@@ -362,7 +362,7 @@ public abstract class a61 extends View implements hqb {
                         float e6 = y51Var2.m.e(false, y51Var2.l);
                         paint3.setAlpha((int) (f22 * 255.0f));
                         if (abs * 2.0f >= 359.0f) {
-                            canvas2.saveLayerAlpha(rectF12, ep7.d4, 31);
+                            canvas2.saveLayerAlpha(rectF12, lq7.d4, 31);
                             canvas2.drawCircle(rectF12.centerX(), rectF12.centerY(), rectF12.width() / 2.0f, paint2);
                             canvas2.drawRect(rectF12, paint3);
                             f9 = e5;
@@ -381,7 +381,7 @@ public abstract class a61 extends View implements hqb {
                             c3 = c5;
                             f16 = f;
                             rectF7 = rectF11;
-                            gnVar = gnVar2;
+                            hnVar = hnVar2;
                             f18 = width2;
                             f15 = 0.0f;
                         } else {
@@ -418,7 +418,7 @@ public abstract class a61 extends View implements hqb {
                                         f12 = f25;
                                         f13 = f7;
                                         double d = width6;
-                                        double d2 = km8.d(f(r3), d, rectF12.centerX());
+                                        double d2 = tn8.d(f(r3), d, rectF12.centerX());
                                         i3 = i2;
                                         f14 = abs;
                                         double sin = (Math.sin(f(r3)) * d) + rectF12.centerY();
@@ -436,12 +436,12 @@ public abstract class a61 extends View implements hqb {
                                     if (z6) {
                                         double d3 = width6;
                                         float f30 = f12 - width4;
-                                        float d4 = (float) km8.d(f(f30), d3, rectF12.centerX());
+                                        float d4 = (float) tn8.d(f(f30), d3, rectF12.centerX());
                                         float sin2 = (float) ((Math.sin(f(f30)) * d3) + rectF12.centerY());
                                         rectF11.set(d4 - min3, sin2 - min3, d4 + min3, sin2 + min3);
                                         y51Var2.p.arcTo(rectF11, f30, 90.0f);
                                         double d5 = width7;
-                                        float d6 = (float) km8.d(f(r3), d5, rectF3.centerX());
+                                        float d6 = (float) tn8.d(f(r3), d5, rectF3.centerX());
                                         float sin3 = (float) ((Math.sin(f(r3)) * d5) + rectF3.centerY());
                                         rectF11.set(d6 - min3, sin3 - min3, d6 + min3, sin3 + min3);
                                         y51Var2.p.arcTo(rectF11, (f12 - width5) + 90.0f, 90.0f);
@@ -451,7 +451,7 @@ public abstract class a61 extends View implements hqb {
                                     if (z6) {
                                         double d7 = width7;
                                         float f31 = f24 + width5;
-                                        double d8 = km8.d(f(f31), d7, rectF6.centerX());
+                                        double d8 = tn8.d(f(f31), d7, rectF6.centerX());
                                         double sin4 = (Math.sin(f(f31)) * d7) + rectF6.centerY();
                                         float f32 = (float) d8;
                                         float f33 = (float) sin4;
@@ -466,7 +466,7 @@ public abstract class a61 extends View implements hqb {
                                     y51Var2.w.reset();
                                     y51Var2.w.setTranslate(centerX, centerY);
                                     y51Var2.v.setLocalMatrix(y51Var2.w);
-                                    canvas2.saveLayerAlpha(rectF12, ep7.d4, 31);
+                                    canvas2.saveLayerAlpha(rectF12, lq7.d4, 31);
                                     canvas2.drawPath(y51Var2.p, paint2);
                                     canvas2.drawRect(rectF12, paint3);
                                     float width8 = rectF6.width() / 2.0f;
@@ -476,7 +476,7 @@ public abstract class a61 extends View implements hqb {
                                     f15 = 0.0f;
                                     c3 = c5;
                                     f16 = f;
-                                    gnVar = gnVar2;
+                                    hnVar = hnVar2;
                                     f17 = width;
                                     f18 = width2;
                                     f7 = f13;
@@ -497,7 +497,7 @@ public abstract class a61 extends View implements hqb {
                             y51Var2.w.reset();
                             y51Var2.w.setTranslate(centerX2, centerY2);
                             y51Var2.v.setLocalMatrix(y51Var2.w);
-                            canvas2.saveLayerAlpha(rectF12, ep7.d4, 31);
+                            canvas2.saveLayerAlpha(rectF12, lq7.d4, 31);
                             canvas2.drawPath(y51Var2.p, paint2);
                             canvas2.drawRect(rectF12, paint3);
                             float width82 = rectF6.width() / 2.0f;
@@ -507,7 +507,7 @@ public abstract class a61 extends View implements hqb {
                             f15 = 0.0f;
                             c3 = c5;
                             f16 = f;
-                            gnVar = gnVar2;
+                            hnVar = hnVar2;
                             f17 = width;
                             f18 = width2;
                             f7 = f13;
@@ -523,9 +523,9 @@ public abstract class a61 extends View implements hqb {
                             canvas2.save();
                             canvas2.scale(e7, e7, rectF7.centerX(), rectF7.centerY());
                         }
-                        gnVar.C = (int) (f9 * 255.0f);
-                        gnVar.setBounds((int) rectF7.left, (int) rectF7.top, (int) rectF7.right, (int) rectF7.bottom);
-                        gnVar.draw(canvas2);
+                        hnVar.C = (int) (f9 * 255.0f);
+                        hnVar.setBounds((int) rectF7.left, (int) rectF7.top, (int) rectF7.right, (int) rectF7.bottom);
+                        hnVar.draw(canvas2);
                         if (e7 != f3) {
                             canvas2.restore();
                         }
@@ -563,50 +563,50 @@ public abstract class a61 extends View implements hqb {
                 RectF rectF16 = rectF9;
                 float f35 = S12;
                 f4 = f;
-                gn gnVar3 = this.O;
-                gn gnVar4 = this.N;
+                hn hnVar3 = this.O;
+                hn hnVar4 = this.N;
                 z = this.d;
                 if (z) {
                     float f36 = (f3 - f4) * (f3 - f34);
-                    a(canvas2, gnVar4, rectF15.centerX(), rectF15.centerY() - gl.O(5.0f), 1.0f, f36);
-                    a(canvas, gnVar3, rectF15.centerX(), gl.O(22.0f) + rectF15.centerY(), 1.0f, f36);
+                    a(canvas2, hnVar4, rectF15.centerX(), rectF15.centerY() - hl.O(5.0f), 1.0f, f36);
+                    a(canvas, hnVar3, rectF15.centerX(), hl.O(22.0f) + rectF15.centerY(), 1.0f, f36);
                     z2 = true;
                 } else {
                     z2 = true;
                     if (z) {
                         float f37 = f3 - f34;
-                        float centerX3 = rectF15.centerX() - gl.S1(0.0f, gl.O(4.0f), f4);
-                        float centerY3 = rectF15.centerY() - gl.S1(gl.O(5.0f), 0.0f, f4);
+                        float centerX3 = rectF15.centerX() - hl.S1(0.0f, hl.O(4.0f), f4);
+                        float centerY3 = rectF15.centerY() - hl.S1(hl.O(5.0f), 0.0f, f4);
                         float f38 = f3;
-                        float S13 = gl.S1(f38, 2.25f, f4);
+                        float S13 = hl.S1(f38, 2.25f, f4);
                         float f39 = f37 * f4;
                         a(canvas, this.P, centerX3, centerY3, S13, f39);
                         float f40 = (f38 - f4) * f37;
-                        a(canvas, gnVar4, centerX3, centerY3, S13, f40);
-                        float S14 = gl.S1(0.0f, gl.O(26.0f), f4) + rectF15.centerX();
-                        float S15 = gl.S1(gl.O(22.0f), -gl.O(18.0f), f4) + rectF15.centerY();
-                        float S16 = gl.S1(1.0f, 1.4f, f4);
+                        a(canvas, hnVar4, centerX3, centerY3, S13, f40);
+                        float S14 = hl.S1(0.0f, hl.O(26.0f), f4) + rectF15.centerX();
+                        float S15 = hl.S1(hl.O(22.0f), -hl.O(18.0f), f4) + rectF15.centerY();
+                        float S16 = hl.S1(1.0f, 1.4f, f4);
                         a(canvas, this.Q, S14, S15, S16, f39);
-                        a(canvas, gnVar3, S14, S15, S16, f40);
+                        a(canvas, hnVar3, S14, S15, S16, f40);
                     }
                 }
                 if (f4 > 0.0f) {
                     if (this.R == null) {
-                        rxa rxaVar = new rxa(25);
-                        this.R = rxaVar;
-                        rxaVar.N = 100;
-                        rxaVar.L = z2;
-                        rxaVar.G = z2;
-                        rxaVar.J = false;
-                        rxaVar.H = z2;
-                        rxaVar.r = (byte) 18;
-                        rxaVar.B = false;
-                        rxaVar.j = gl.M(80.0f);
-                        rxa rxaVar2 = this.R;
-                        rxaVar2.w = 0.85f;
-                        rxaVar2.v = 0.85f;
-                        rxaVar2.u = 0.85f;
-                        rxaVar2.c();
+                        yya yyaVar = new yya(25);
+                        this.R = yyaVar;
+                        yyaVar.N = 100;
+                        yyaVar.L = z2;
+                        yyaVar.G = z2;
+                        yyaVar.J = false;
+                        yyaVar.H = z2;
+                        yyaVar.r = (byte) 18;
+                        yyaVar.B = false;
+                        yyaVar.j = hl.M(80.0f);
+                        yya yyaVar2 = this.R;
+                        yyaVar2.w = 0.85f;
+                        yyaVar2.v = 0.85f;
+                        yyaVar2.u = 0.85f;
+                        yyaVar2.c();
                         rectF = rectF16;
                     } else {
                         RectF rectF17 = this.F;
@@ -614,12 +614,12 @@ public abstract class a61 extends View implements hqb {
                         if (rectF17 != null) {
                         }
                     }
-                    float min4 = Math.min(getMeasuredHeight(), Math.min(getMeasuredWidth(), gl.M(150.0f)));
+                    float min4 = Math.min(getMeasuredHeight(), Math.min(getMeasuredWidth(), hl.M(150.0f)));
                     this.R.a.set(0.0f, 0.0f, min4, min4);
                     this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
                     this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
                     this.R.f();
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ep7.d4, 31);
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
                     this.R.e(canvas, f4);
                     int i4 = (int) (f4 * 255.0f);
                     Paint paint4 = this.I;
@@ -658,7 +658,7 @@ public abstract class a61 extends View implements hqb {
                         this.G.offset(rectF15.left, rectF15.top);
                     }
                     if (!z) {
-                        paint5.setStrokeWidth(gl.O(10.0f));
+                        paint5.setStrokeWidth(hl.O(10.0f));
                         canvas.drawPath(this.G, paint5);
                     }
                 }
@@ -695,8 +695,8 @@ public abstract class a61 extends View implements hqb {
         RectF rectF162 = rectF9;
         float f352 = S12;
         f4 = f;
-        gn gnVar32 = this.O;
-        gn gnVar42 = this.N;
+        hn hnVar32 = this.O;
+        hn hnVar42 = this.N;
         z = this.d;
         if (z) {
         }
@@ -723,12 +723,12 @@ public abstract class a61 extends View implements hqb {
         float x = motionEvent.getX();
         float y = motionEvent.getY();
         RectF rectF = this.b;
-        float a = awe.a(rectF.centerX(), rectF.centerY(), x, y);
+        float a = vxe.a(rectF.centerX(), rectF.centerY(), x, y);
         float atan2 = (float) ((Math.atan2(y - rectF.centerY(), x - rectF.centerX()) / 3.141592653589793d) * 180.0d);
         if (atan2 < 0.0f) {
             atan2 += 360.0f;
         }
-        if (a > this.c.width() / 2.0f && a < (rectF.width() / 2.0f) + gl.M(14.0f)) {
+        if (a > this.c.width() / 2.0f && a < (rectF.width() / 2.0f) + hl.M(14.0f)) {
             i = 0;
             while (true) {
                 y51[] y51VarArr = this.w;
@@ -798,12 +798,12 @@ public abstract class a61 extends View implements hqb {
         boolean z4;
         long j3;
         z51[] z51VarArr2 = z51VarArr;
-        lm lmVar = this.n;
-        lm lmVar2 = this.s;
-        gn gnVar = this.Q;
-        gn gnVar2 = this.P;
-        gn gnVar3 = this.O;
-        gn gnVar4 = this.N;
+        mm mmVar = this.n;
+        mm mmVar2 = this.s;
+        hn hnVar = this.Q;
+        hn hnVar2 = this.P;
+        hn hnVar3 = this.O;
+        hn hnVar4 = this.N;
         y51[] y51VarArr2 = this.w;
         float f8 = 1.0f;
         if (z51VarArr2 == null || z51VarArr2.length == 0) {
@@ -813,15 +813,15 @@ public abstract class a61 extends View implements hqb {
                 z2 = true;
             } else {
                 z2 = true;
-                lmVar.e(true, 0.0f);
-                lmVar2.e(true, this.r ? 1.0f : 0.0f);
+                mmVar.e(true, 0.0f);
+                mmVar2.e(true, this.r ? 1.0f : 0.0f);
             }
-            gnVar2.t(gnVar4.i, false, z2);
-            gnVar4.t("0", z, z2);
-            gnVar2.t("0", z, z2);
-            gnVar.t(gnVar3.i, false, z2);
-            gnVar3.t("KB", z, z2);
-            gnVar.t("KB", z, z2);
+            hnVar2.t(hnVar4.i, false, z2);
+            hnVar4.t("0", z, z2);
+            hnVar2.t("0", z, z2);
+            hnVar.t(hnVar3.i, false, z2);
+            hnVar3.t("KB", z, z2);
+            hnVar.t("KB", z, z2);
             for (y51 y51Var2 : y51VarArr2) {
                 y51Var2.g = 0.0f;
                 if (!z) {
@@ -833,7 +833,7 @@ public abstract class a61 extends View implements hqb {
         }
         this.h = false;
         if (!z) {
-            lmVar.e(true, 0.0f);
+            mmVar.e(true, 0.0f);
         }
         SpannableString spannableString = new SpannableString("%");
         int length = z51VarArr2.length;
@@ -869,15 +869,15 @@ public abstract class a61 extends View implements hqb {
                 z4 = true;
             } else {
                 z4 = true;
-                lmVar.e(true, 0.0f);
-                lmVar2.e(true, this.r ? 1.0f : 0.0f);
+                mmVar.e(true, 0.0f);
+                mmVar2.e(true, this.r ? 1.0f : 0.0f);
             }
-            gnVar2.t(gnVar4.i, false, z4);
-            gnVar4.t("0", z, z4);
-            gnVar2.t("0", z, z4);
-            gnVar.t(gnVar3.i, false, z4);
-            gnVar3.t("KB", z, z4);
-            gnVar.t("KB", z, z4);
+            hnVar2.t(hnVar4.i, false, z4);
+            hnVar4.t("0", z, z4);
+            hnVar2.t("0", z, z4);
+            hnVar.t(hnVar3.i, false, z4);
+            hnVar3.t("KB", z, z4);
+            hnVar.t("KB", z, z4);
             int i3 = 0;
             while (i3 < y51VarArr2.length) {
                 y51 y51Var3 = y51VarArr2[i3];
@@ -954,9 +954,9 @@ public abstract class a61 extends View implements hqb {
             y51VarArr3 = y51VarArr;
         }
         y51[] y51VarArr4 = y51VarArr3;
-        gl.b3(fArr, this.V);
+        hl.b3(fArr, this.V);
         if (!this.d) {
-            Arrays.sort(z51VarArr2, new sa((byte) 11));
+            Arrays.sort(z51VarArr2, new ta((byte) 11));
             int i8 = 0;
             while (true) {
                 if (i8 > z51VarArr2.length) {
@@ -990,8 +990,8 @@ public abstract class a61 extends View implements hqb {
             SpannableString spannableString3 = spannableString2;
             spannableStringBuilder.append((CharSequence) spannableString3);
             y51 y51Var4 = y51VarArr4[i11];
-            gn gnVar5 = gnVar;
-            gn gnVar6 = gnVar2;
+            hn hnVar5 = hnVar;
+            hn hnVar6 = hnVar2;
             float f14 = (((double) f12) <= 0.05d || f12 >= f8) ? 0.0f : f8;
             y51Var4.g = f14;
             if (f12 >= 0.08f) {
@@ -1001,9 +1001,9 @@ public abstract class a61 extends View implements hqb {
                     y51Var4.i = f3;
                     y51Var4.l = f8;
                     if (z) {
-                        lm lmVar3 = y51Var4.h;
+                        mm mmVar3 = y51Var4.h;
                         z3 = true;
-                        lmVar3.e(true, f14);
+                        mmVar3.e(true, f14);
                         y51 y51Var5 = y51VarArr4[i11];
                         y51Var5.j.e(true, y51Var5.i);
                         y51 y51Var6 = y51VarArr4[i11];
@@ -1052,8 +1052,8 @@ public abstract class a61 extends View implements hqb {
                     }
                     i9 = i12 + 1;
                     z51VarArr2 = z51VarArr;
-                    gnVar2 = gnVar6;
-                    gnVar = gnVar5;
+                    hnVar2 = hnVar6;
+                    hnVar = hnVar5;
                     f10 = f13;
                     spannableString2 = spannableString3;
                 }
@@ -1078,27 +1078,27 @@ public abstract class a61 extends View implements hqb {
             }
             i9 = i12 + 1;
             z51VarArr2 = z51VarArr;
-            gnVar2 = gnVar6;
-            gnVar = gnVar5;
+            hnVar2 = hnVar6;
+            hnVar = hnVar5;
             f10 = f13;
             spannableString2 = spannableString3;
         }
-        gn gnVar7 = gnVar;
-        gn gnVar8 = gnVar2;
-        String[] split = gl.j0(j6, true, true).split(" ");
+        hn hnVar7 = hnVar;
+        hn hnVar8 = hnVar2;
+        String[] split = hl.j0(j6, true, true).split(" ");
         String str = split.length > 0 ? split[0] : "";
         if (str.length() >= 4 && j6 < 1073741824) {
             str = str.split("\\.")[0];
         }
-        gnVar4.t(str, z, true);
-        gnVar3.t(split.length > 1 ? split[1] : "", z, true);
-        if (lmVar2.c > 0.0f) {
-            gnVar8.t(gnVar4.i, z, true);
-            gnVar7.t(gnVar3.i, z, true);
+        hnVar4.t(str, z, true);
+        hnVar3.t(split.length > 1 ? split[1] : "", z, true);
+        if (mmVar2.c > 0.0f) {
+            hnVar8.t(hnVar4.i, z, true);
+            hnVar7.t(hnVar3.i, z, true);
         }
         this.r = false;
         if (!z) {
-            lmVar2.e(true, 0.0f);
+            mmVar2.e(true, 0.0f);
         }
         invalidate();
     }
@@ -1118,7 +1118,7 @@ public abstract class a61 extends View implements hqb {
                 boolean z = this.e;
                 int[] iArr = this.f;
                 if (z) {
-                    y51Var.b = xib.d(iArr[i], gl.M(16.0f), gl.M(16.0f), -1);
+                    y51Var.b = ekb.d(iArr[i], hl.M(16.0f), hl.M(16.0f), -1);
                 } else {
                     y51Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                 }
@@ -1155,8 +1155,8 @@ public abstract class a61 extends View implements hqb {
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(b());
-        int M2 = gl.M(172.0f);
+        int M = hl.M(b());
+        int M2 = hl.M(172.0f);
         RectF rectF = this.a;
         rectF.set((size - M2) / 2.0f, (M - M2) / 2.0f, (size + M2) / 2.0f, (M2 + M) / 2.0f);
         Matrix matrix = this.L;
@@ -1167,9 +1167,9 @@ public abstract class a61 extends View implements hqb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        rxa rxaVar = this.R;
-        if (rxaVar != null) {
-            rxaVar.a.set(0.0f, 0.0f, gl.M(140.0f), gl.M(140.0f));
+        yya yyaVar = this.R;
+        if (yyaVar != null) {
+            yyaVar.a.set(0.0f, 0.0f, hl.M(140.0f), hl.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -1201,29 +1201,29 @@ public abstract class a61 extends View implements hqb {
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         try {
-            this.E.setColor(pqb.w0(null, pqb.i6, false));
+            this.E.setColor(xrb.w0(null, xrb.i6, false));
             try {
-                gn gnVar = this.N;
-                if (gnVar != null) {
-                    gnVar.u(pqb.w0(null, pqb.G6, false));
+                hn hnVar = this.N;
+                if (hnVar != null) {
+                    hnVar.u(xrb.w0(null, xrb.G6, false));
                 }
-                gn gnVar2 = this.O;
-                if (gnVar2 != null) {
-                    gnVar2.u(pqb.w0(null, pqb.y6, false));
+                hn hnVar2 = this.O;
+                if (hnVar2 != null) {
+                    hnVar2.u(xrb.w0(null, xrb.y6, false));
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

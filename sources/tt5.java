@@ -1,31 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class tt5 extends zn5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tt5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vt5 b;
-
-    public /* synthetic */ tt5(vt5 vt5Var, byte b) {
-        this.a = b;
-        this.b = vt5Var;
+    public tt5(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        vt5 vt5Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new lt5(vt5Var, tL_error, tLObject, (byte) 1));
-                break;
-            default:
-                gl.d3(new sh5(vt5Var, tL_error, (byte) 11));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || tt5.class != obj.getClass()) {
+            return false;
+        }
+        tt5 tt5Var = (tt5) obj;
+        return this.c.equals(tt5Var.c) && this.b.equals(tt5Var.b) && this.d.equals(tt5Var.d);
+    }
+
+    public final int hashCode() {
+        return this.d.hashCode() + ls2.j(ls2.j(527, 31, this.b), 31, this.c);
+    }
+
+    @Override // zn5
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

@@ -1,34 +1,44 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class n9f {
-    public static l6f a;
-
-    public static int a(int i, int i2) {
-        if (i2 < 0) {
-            l07.e("cannot store more than MAX_VALUE elements");
-            return 0;
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = o9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    wd6.i(jl9.j(i2, "negative size: "));
+                    return;
+                }
+                a = o9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        int i3 = i + (i >> 1) + 1;
-        if (i3 < i2) {
-            i3 = Integer.highestOneBit(i2 - 1) << 1;
-        }
-        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
     }
 
-    public static synchronized t8f b(y7f y7fVar) {
-        t8f t8fVar;
-        synchronized (n9f.class) {
-            l6f l6fVar = a;
-            if (l6fVar == null) {
-                l6fVar = new l6f((byte) 1);
-                a = l6fVar;
-            }
-            t8fVar = (t8f) l6fVar.c(y7fVar);
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            js3.g(d(i, i2, "index"));
         }
-        return t8fVar;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : o9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return o9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return o9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        wd6.i(jl9.j(i2, "negative size: "));
+        return null;
     }
 }

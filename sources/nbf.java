@@ -1,60 +1,39 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nbf {
-    public static vmd k;
-    public static final und l;
-    public final String a;
-    public final String b;
-    public final bbf c;
-    public final xla d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class nbf extends aof {
+    private static final eof zzb = new old();
+    private static final nbf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private dof zzh = bof.d;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new und(objArr);
+        nbf nbfVar = new nbf();
+        zzd = nbfVar;
+        aof.e(nbf.class, nbfVar);
     }
 
-    public nbf(Context context, xla xlaVar, bbf bbfVar) {
-        this.a = context.getPackageName();
-        this.b = rn2.a(context);
-        this.d = xlaVar;
-        this.c = bbfVar;
-        cdf.D0();
-        this.g = "play-services-mlkit-image-labeling";
-        wj6.v();
-        this.e = wj6.G(new bi7(this, (byte) 7));
-        wj6.v();
-        xlaVar.getClass();
-        this.f = wj6.G(new w4f(xlaVar, (byte) 2));
-        und undVar = l;
-        this.h = undVar.containsKey("play-services-mlkit-image-labeling") ? ft3.d(context, (String) undVar.get("play-services-mlkit-image-labeling"), false) : -1;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final String b() {
-        Task task = this.e;
-        return task.isSuccessful() ? (String) task.getResult() : x36.c.a(this.g);
-    }
-
-    public final boolean c(s0f s0fVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(s0fVar) == null || j - ((Long) hashMap.get(s0fVar)).longValue() > 30000;
+    @Override // aof
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xpf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", o8f.E});
+        }
+        if (i2 == 3) {
+            return new nbf();
+        }
+        if (i2 == 4) {
+            return new bie(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

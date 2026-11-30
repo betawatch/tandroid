@@ -6,7 +6,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class m11 extends FrameLayout {
     public final /* synthetic */ w21 E;
@@ -86,7 +86,7 @@ public final class m11 extends FrameLayout {
                 if (Math.abs(this.f) > a21Var.getWidth() / 3.0f) {
                     float signum = Math.signum(this.f) * a21Var.getWidth();
                     float f = this.f;
-                    a21Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(gl.G).withEndAction(new ht(this, signum, b)).start();
+                    a21Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(hl.G).withEndAction(new ht(this, signum, b)).start();
                     this.e = false;
                     w21Var.i(true);
                     if (frameLayout.getParent() != null) {

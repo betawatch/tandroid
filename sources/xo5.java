@@ -1,23 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xo5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yo5 b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public interface xo5 {
-    void G(float f);
+    public /* synthetic */ xo5(yo5 yo5Var, byte b) {
+        this.a = b;
+        this.b = yo5Var;
+    }
 
-    void N(boolean z, boolean z2);
-
-    void S();
-
-    void T(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean f();
-
-    ff8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean x();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yo5 yo5Var = this.b;
+        switch (b) {
+            case 0:
+                yo5Var.e.P(true);
+                break;
+            default:
+                yo5Var.e.P(true);
+                break;
+        }
+    }
 }

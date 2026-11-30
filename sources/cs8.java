@@ -1,40 +1,14 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.app.Activity;
+import android.app.Application;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cs8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-
-    public /* synthetic */ cs8(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                gl.g("@" + cec.p(user));
-                break;
-            case 1:
-                eo8.h1(new ArrayList(Arrays.asList(user)));
-                break;
-            case 2:
-                eo8.h1(new ArrayList(Arrays.asList(user)));
-                break;
-            default:
-                eo8.h1(new ArrayList(Arrays.asList(user)));
-                break;
-        }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class cs8 {
+    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
+        activity.getClass();
+        activityLifecycleCallbacks.getClass();
+        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
     }
 }

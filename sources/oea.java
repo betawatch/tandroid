@@ -1,28 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class oea {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final xm5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oea implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pea b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public oea(String str, String str2, String str3, String str4, xm5 xm5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = xm5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+    public /* synthetic */ oea(pea peaVar, byte b) {
+        this.a = b;
+        this.b = peaVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        byte b = this.a;
+        pea peaVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = peaVar.b.text;
+                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
+                    str = xd6.M0(2131751062, null) + "\n" + peaVar.b.text;
+                } else {
+                    str = xd6.M0(2131754704, null);
+                }
+                jj.r0(peaVar.c, xd6.M0(2131753879, null), str, null);
+                break;
+            default:
+                jj.r0(peaVar.c, xd6.M0(2131753879, null), xd6.M0(2131751062, null), null);
+                break;
+        }
     }
 }

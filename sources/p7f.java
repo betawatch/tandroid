@@ -1,17 +1,37 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class p7f implements ServiceConnection {
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
+public final /* synthetic */ class p7f implements k09 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d9c b;
+
+    public /* synthetic */ p7f(d9c d9cVar, byte b) {
+        this.a = b;
+        this.b = d9cVar;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+    @Override // k09
+    public final Object get() {
+        byte b = this.a;
+        d9c d9cVar = this.b;
+        switch (b) {
+            case 0:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), o8f.y);
+            case 1:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), cj7.x);
+            case 2:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), jnf.y);
+            case 3:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), obf.E);
+            case 4:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), sh5.E);
+            case 5:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), ak2.E);
+            case 6:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), jfe.y);
+            default:
+                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), cj7.E);
+        }
     }
 }

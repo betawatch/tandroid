@@ -1,26 +1,16 @@
 // default package
 
-import android.net.Uri;
-import java.net.URL;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class kc9 {
-    public final sr a;
-    public final vx2 b;
+public final class kc9 extends c4 {
+    public static final Parcelable.Creator<kc9> CREATOR = new rz6((byte) 14);
 
-    public kc9(sr srVar, vx2 vx2Var) {
-        srVar.getClass();
-        vx2Var.getClass();
-        this.a = srVar;
-        this.b = vx2Var;
-    }
-
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        sr srVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(srVar.a).appendPath("settings");
-        xj xjVar = srVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", xjVar.c).appendQueryParameter("display_version", xjVar.b).build().toString());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        u2f.s(parcel, u2f.r(parcel, 20293));
     }
 }

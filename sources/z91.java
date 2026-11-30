@@ -2,7 +2,7 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class z91 {
     public final float a;
@@ -22,32 +22,32 @@ public final class z91 {
     }
 
     public static z91 a(int i) {
-        xlc xlcVar = xlc.k;
-        float b = rz2.b(Color.red(i));
-        float b2 = rz2.b(Color.green(i));
-        float b3 = rz2.b(Color.blue(i));
-        float[][] fArr = rz2.d;
+        fnc fncVar = fnc.k;
+        float b = sz2.b(Color.red(i));
+        float b2 = sz2.b(Color.green(i));
+        float b3 = sz2.b(Color.blue(i));
+        float[][] fArr = sz2.d;
         float[] fArr2 = fArr[0];
         float f = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
         float[] fArr3 = fArr[1];
         float f2 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
         float[] fArr4 = fArr[2];
         float f3 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
-        float[][] fArr5 = rz2.a;
+        float[][] fArr5 = sz2.a;
         float[] fArr6 = fArr5[0];
         float f4 = (fArr6[2] * f3) + (fArr6[1] * f2) + (fArr6[0] * f);
         float[] fArr7 = fArr5[1];
         float f5 = (fArr7[2] * f3) + (fArr7[1] * f2) + (fArr7[0] * f);
         float[] fArr8 = fArr5[2];
         float f6 = (f3 * fArr8[2]) + (f2 * fArr8[1]) + (f * fArr8[0]);
-        float[] fArr9 = xlcVar.g;
-        float f7 = xlcVar.i;
-        float f8 = xlcVar.d;
-        float f9 = xlcVar.a;
+        float[] fArr9 = fncVar.g;
+        float f7 = fncVar.i;
+        float f8 = fncVar.d;
+        float f9 = fncVar.a;
         float f10 = fArr9[0] * f4;
         float f11 = fArr9[1] * f5;
         float f12 = fArr9[2] * f6;
-        float f13 = xlcVar.h;
+        float f13 = fncVar.h;
         float pow = (float) Math.pow((Math.abs(f10) * f13) / 100.0d, 0.42d);
         float pow2 = (float) Math.pow((Math.abs(f11) * f13) / 100.0d, 0.42d);
         float pow3 = (float) Math.pow((Math.abs(f12) * f13) / 100.0d, 0.42d);
@@ -67,8 +67,8 @@ public final class z91 {
             atan2 -= 360.0f;
         }
         float f18 = (3.1415927f * atan2) / 180.0f;
-        float pow4 = ((float) Math.pow((f17 * xlcVar.b) / f9, f8 * xlcVar.j)) * 100.0f;
-        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, xlcVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * xlcVar.e) * xlcVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (z + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
+        float pow4 = ((float) Math.pow((f17 * fncVar.b) / f9, f8 * fncVar.j)) * 100.0f;
+        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, fncVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * fncVar.e) * fncVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (z + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
         float f19 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
         float log = ((float) Math.log((f7 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
         double d2 = f18;
@@ -76,14 +76,14 @@ public final class z91 {
     }
 
     public static z91 b(float f, float f2, float f3) {
-        float f4 = xlc.k.d;
+        float f4 = fnc.k.d;
         float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
         float log = ((float) Math.log((r0.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
         double d = (3.1415927f * f3) / 180.0f;
         return new z91(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
     }
 
-    public final int c(xlc xlcVar) {
+    public final int c(fnc fncVar) {
         float f;
         float f2 = this.b;
         double d = f2;
@@ -92,14 +92,14 @@ public final class z91 {
             double d2 = f3;
             if (d2 != 0.0d) {
                 f = f2 / ((float) Math.sqrt(d2 / 100.0d));
-                float f4 = xlcVar.f;
-                float f5 = xlcVar.h;
+                float f4 = fncVar.f;
+                float f5 = fncVar.h;
                 float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
                 double d3 = (this.a * 3.1415927f) / 180.0f;
                 float cos = ((float) (Math.cos(2.0d + d3) + 3.8d)) * 0.25f;
-                float pow2 = xlcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / xlcVar.d) / xlcVar.j));
-                float f6 = cos * 3846.1538f * xlcVar.e * xlcVar.c;
-                float f7 = pow2 / xlcVar.b;
+                float pow2 = fncVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / fncVar.d) / fncVar.j));
+                float f6 = cos * 3846.1538f * fncVar.e * fncVar.c;
+                float f7 = pow2 / fncVar.b;
                 float sin = (float) Math.sin(d3);
                 float cos2 = (float) Math.cos(d3);
                 float x = (((0.305f + f7) * 23.0f) * pow) / (((pow * 108.0f) * sin) + b00.x(pow, 11.0f, cos2, f6 * 23.0f));
@@ -113,28 +113,28 @@ public final class z91 {
                 float signum = Math.signum(z) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z) * 27.13d) / (400.0d - Math.abs(z))), 2.380952380952381d));
                 float signum2 = Math.signum(c) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
                 float signum3 = Math.signum(c2) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d));
-                float[] fArr = xlcVar.g;
+                float[] fArr = fncVar.g;
                 float f12 = signum / fArr[0];
                 float f13 = signum2 / fArr[1];
                 float f14 = signum3 / fArr[2];
-                float[][] fArr2 = rz2.b;
+                float[][] fArr2 = sz2.b;
                 float[] fArr3 = fArr2[0];
                 float f15 = (fArr3[2] * f14) + (fArr3[1] * f13) + (fArr3[0] * f12);
                 float[] fArr4 = fArr2[1];
                 float f16 = (fArr4[2] * f14) + (fArr4[1] * f13) + (fArr4[0] * f12);
                 float[] fArr5 = fArr2[2];
-                return en2.e(f15, f16, (f14 * fArr5[2]) + (f13 * fArr5[1]) + (f12 * fArr5[0]));
+                return fn2.e(f15, f16, (f14 * fArr5[2]) + (f13 * fArr5[1]) + (f12 * fArr5[0]));
             }
         }
         f = 0.0f;
-        float f42 = xlcVar.f;
-        float f52 = xlcVar.h;
+        float f42 = fncVar.f;
+        float f52 = fncVar.h;
         float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
         double d32 = (this.a * 3.1415927f) / 180.0f;
         float cos3 = ((float) (Math.cos(2.0d + d32) + 3.8d)) * 0.25f;
-        float pow22 = xlcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / xlcVar.d) / xlcVar.j));
-        float f62 = cos3 * 3846.1538f * xlcVar.e * xlcVar.c;
-        float f72 = pow22 / xlcVar.b;
+        float pow22 = fncVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / fncVar.d) / fncVar.j));
+        float f62 = cos3 * 3846.1538f * fncVar.e * fncVar.c;
+        float f72 = pow22 / fncVar.b;
         float sin2 = (float) Math.sin(d32);
         float cos22 = (float) Math.cos(d32);
         float x2 = (((0.305f + f72) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + b00.x(pow3, 11.0f, cos22, f62 * 23.0f));
@@ -148,16 +148,16 @@ public final class z91 {
         float signum4 = Math.signum(z2) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z2) * 27.13d) / (400.0d - Math.abs(z2))), 2.380952380952381d));
         float signum22 = Math.signum(c3) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
         float signum32 = Math.signum(c22) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d));
-        float[] fArr6 = xlcVar.g;
+        float[] fArr6 = fncVar.g;
         float f122 = signum4 / fArr6[0];
         float f132 = signum22 / fArr6[1];
         float f142 = signum32 / fArr6[2];
-        float[][] fArr22 = rz2.b;
+        float[][] fArr22 = sz2.b;
         float[] fArr32 = fArr22[0];
         float f152 = (fArr32[2] * f142) + (fArr32[1] * f132) + (fArr32[0] * f122);
         float[] fArr42 = fArr22[1];
         float f162 = (fArr42[2] * f142) + (fArr42[1] * f132) + (fArr42[0] * f122);
         float[] fArr52 = fArr22[2];
-        return en2.e(f152, f162, (f142 * fArr52[2]) + (f132 * fArr52[1]) + (f122 * fArr52[0]));
+        return fn2.e(f152, f162, (f142 * fArr52[2]) + (f132 * fArr52[1]) + (f122 * fArr52[0]));
     }
 }

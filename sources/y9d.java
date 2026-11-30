@@ -1,11 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class y9d {
-    public final /* synthetic */ uy6 a;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    public y9d(uy6 uy6Var) {
-        this.a = uy6Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class y9d implements Runnable {
+    private final TaskCompletionSource a;
+
+    public y9d() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public y9d(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

@@ -1,43 +1,295 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.UnsupportedEncodingException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.security.Security;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class nhb extends l99 {
-    public boolean f3;
-    public boolean g3;
-    public final /* synthetic */ qhb h3;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class nhb {
+    public static final phb a = new phb();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nhb(qhb qhbVar, Context context) {
-        super(context, null);
-        this.h3 = qhbVar;
+    public static HttpURLConnection a(String str, ed3 ed3Var) {
+        Throwable th;
+        OutputStream outputStream;
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.stripe.com/v1/tokens").openConnection();
+        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setReadTimeout(80000);
+        httpURLConnection.setUseCaches(false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Accept-Charset", "UTF-8");
+        hashMap.put("Accept", "application/json");
+        hashMap.put("User-Agent", "Stripe/v1 JavaBindings/3.5.0");
+        hashMap.put("Authorization", "Bearer " + ed3Var.a);
+        String[] strArr = {"os.name", "os.version", "os.arch", "java.version", "java.vendor", "java.vm.version", "java.vm.vendor"};
+        HashMap hashMap2 = new HashMap();
+        for (int i = 0; i < 7; i++) {
+            String str2 = strArr[i];
+            hashMap2.put(str2, System.getProperty(str2));
+        }
+        hashMap2.put("bindings.version", "3.5.0");
+        hashMap2.put("lang", "Java");
+        hashMap2.put("publisher", "Stripe");
+        hashMap.put("X-Stripe-Client-User-Agent", new JSONObject(hashMap2).toString());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+        }
+        if (httpURLConnection instanceof HttpsURLConnection) {
+            ((HttpsURLConnection) httpURLConnection).setSSLSocketFactory(a);
+        }
+        httpURLConnection.setDoOutput(true);
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
+        try {
+            outputStream = httpURLConnection.getOutputStream();
+            try {
+                outputStream.write(str.getBytes("UTF-8"));
+                outputStream.close();
+                return httpURLConnection;
+            } catch (Throwable th2) {
+                th = th2;
+                if (outputStream == null) {
+                    throw th;
+                }
+                outputStream.close();
+                throw th;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            outputStream = null;
+        }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
-            return;
+    public static String b(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (mhb mhbVar : d(null, hashMap)) {
+            if (sb.length() > 0) {
+                sb.append("&");
+            }
+            String str = mhbVar.a;
+            String str2 = mhbVar.b;
+            sb.append((str == null ? null : URLEncoder.encode(str, "UTF-8")) + "=" + (str2 == null ? null : URLEncoder.encode(str2, "UTF-8")));
         }
-        wab wabVar = this.h3.d;
-        if (wabVar != null) {
-            wabVar.invalidate();
-        }
-        this.f3 = canScrollHorizontally;
-        this.g3 = canScrollHorizontally2;
+        return sb.toString();
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        yw2 previewDelegate;
-        ax2 e = ax2.e();
-        qhb qhbVar = this.h3;
-        nhb nhbVar = qhbVar.e;
-        previewDelegate = qhbVar.getPreviewDelegate();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, nhbVar, previewDelegate, this.o2);
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x005d, code lost:
+    
+        if (r4 == null) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0081, code lost:
+    
+        java.security.Security.setProperty("networkaddress.cache.ttl", r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x007d, code lost:
+    
+        java.security.Security.setProperty("networkaddress.cache.ttl", "-1");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x007b, code lost:
+    
+        if (r4 == null) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0020 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0085  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static er9 c(HashMap hashMap, ed3 ed3Var) {
+        String str;
+        int i;
+        String str2;
+        String str3;
+        Boolean bool = Boolean.TRUE;
+        er9 er9Var = null;
+        try {
+            str = Security.getProperty("networkaddress.cache.ttl");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        try {
+            Security.setProperty("networkaddress.cache.ttl", "0");
+        } catch (SecurityException unused2) {
+            bool = Boolean.FALSE;
+            if (!ed3Var.a.trim().isEmpty()) {
+            }
+        }
+        if (!ed3Var.a.trim().isEmpty()) {
+            throw new w40("No API key provided. (HINT: set your API key using 'Stripe.apiKey = <API-KEY>'. You can generate API keys from the Stripe web interface. See https://stripe.com/api for details or email support@stripe.com if you have questions.", null);
+        }
+        try {
+            kp f = f(hashMap, ed3Var);
+            i = f.b;
+            str2 = (String) f.c;
+            Map map = (Map) f.d;
+            List list = map == null ? null : (List) map.get("Request-Id");
+            str3 = (list == null || list.size() <= 0) ? null : (String) list.get(0);
+        } catch (JSONException unused3) {
+            if (bool.booleanValue()) {
+            }
+        } catch (Throwable th) {
+            if (bool.booleanValue()) {
+                if (str == null) {
+                    Security.setProperty("networkaddress.cache.ttl", "-1");
+                } else {
+                    Security.setProperty("networkaddress.cache.ttl", str);
+                }
+            }
+            throw th;
+        }
+        if (i < 200 || i >= 300) {
+            g(i, str2, str3);
+            throw null;
+        }
+        er9Var = b5f.a(str2);
+        if (bool.booleanValue()) {
+        }
+        return er9Var;
+    }
+
+    public static LinkedList d(String str, Map map) {
+        LinkedList linkedList = new LinkedList();
+        for (Map.Entry entry : map.entrySet()) {
+            String str2 = (String) entry.getKey();
+            Object value = entry.getValue();
+            if (str != null) {
+                str2 = se4.r(str, "[", str2, "]");
+            }
+            linkedList.addAll(e(value, str2));
+        }
+        return linkedList;
+    }
+
+    public static List e(Object obj, String str) {
+        if (obj instanceof Map) {
+            return d(str, (Map) obj);
+        }
+        if (!(obj instanceof List)) {
+            if ("".equals(obj)) {
+                throw new cd1(b00.j("You cannot set '", str, "' to an empty string. We interpret empty strings as null in requests. You may set '", str, "' to null to delete the property."), null, null);
+            }
+            if (obj == null) {
+                LinkedList linkedList = new LinkedList();
+                linkedList.add(new mhb(str, ""));
+                return linkedList;
+            }
+            LinkedList linkedList2 = new LinkedList();
+            linkedList2.add(new mhb(str, obj.toString()));
+            return linkedList2;
+        }
+        List list = (List) obj;
+        LinkedList linkedList3 = new LinkedList();
+        Iterator it = list.iterator();
+        String p = se4.p(str, "[]");
+        if (list.isEmpty()) {
+            linkedList3.add(new mhb(str, ""));
+            return linkedList3;
+        }
+        while (it.hasNext()) {
+            linkedList3.addAll(e(it.next(), p));
+        }
+        return linkedList3;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static kp f(HashMap hashMap, ed3 ed3Var) {
+        HttpURLConnection httpURLConnection;
+        String next;
+        HttpURLConnection httpURLConnection2 = null;
+        try {
+            try {
+                httpURLConnection = a(b(hashMap), ed3Var);
+                try {
+                    try {
+                        int responseCode = httpURLConnection.getResponseCode();
+                        if (responseCode < 200 || responseCode >= 300) {
+                            InputStream errorStream = httpURLConnection.getErrorStream();
+                            next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
+                            errorStream.close();
+                        } else {
+                            InputStream inputStream = httpURLConnection.getInputStream();
+                            next = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
+                            inputStream.close();
+                        }
+                        Map<String, List<String>> headerFields = httpURLConnection.getHeaderFields();
+                        kp kpVar = new kp((byte) 16, false);
+                        kpVar.b = responseCode;
+                        kpVar.c = next;
+                        kpVar.d = headerFields;
+                        httpURLConnection.disconnect();
+                        return kpVar;
+                    } catch (IOException e) {
+                        e = e;
+                        throw new f1("IOException during API request to Stripe (https://api.stripe.com/v1/tokens): " + e.getMessage() + " Please check your internet connection and try again. If this problem persists, you should check Stripe's service status at https://twitter.com/stripestatus, or let us know at support@stripe.com.", null, e);
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    httpURLConnection2 = httpURLConnection;
+                    if (httpURLConnection2 != null) {
+                        httpURLConnection2.disconnect();
+                    }
+                    throw th;
+                }
+            } catch (IOException e2) {
+                e = e2;
+                httpURLConnection = null;
+            } catch (Throwable th2) {
+                th = th2;
+                if (httpURLConnection2 != null) {
+                }
+                throw th;
+            }
+        } catch (UnsupportedEncodingException e3) {
+            throw new cd1("Unable to encode parameters to UTF-8. Please contact support@stripe.com for assistance.", null, e3);
+        }
+    }
+
+    public static void g(int i, String str, String str2) {
+        String str3;
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
+            a4f.a(jSONObject.optString("charge"));
+            a4f.a(jSONObject.optString("code"));
+            a4f.a(jSONObject.optString("decline_code"));
+            str3 = a4f.a(jSONObject.optString("message"));
+            a4f.a(jSONObject.optString("param"));
+            a4f.a(jSONObject.optString(TeXSymbolParser.TYPE_ATTR));
+        } catch (JSONException unused) {
+            str3 = "An improperly formatted error response was found.";
+        }
+        if (i == 429) {
+            throw new f69(str3, str2, null);
+        }
+        switch (i) {
+            case 400:
+                throw new cd1(str3, str2, null);
+            case 401:
+                throw new w40(str3, str2);
+            case 402:
+                throw new cd1(str3, str2, null);
+            case 403:
+                throw new ca8(str3, str2);
+            case 404:
+                throw new cd1(str3, str2, null);
+            default:
+                throw new g1(str3, str2, null);
+        }
     }
 }

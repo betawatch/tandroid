@@ -1,31 +1,379 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class md3 extends sd3 implements Comparable {
-    public final int e;
-    public final int f;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.util.LongSparseArray;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public md3(int i, k4c k4cVar, int i2, pd3 pd3Var, int i3) {
-        super(i, k4cVar, i2);
-        int i4;
-        this.e = uv6.c(i3, pd3Var.B0) ? 1 : 0;
-        ip4 ip4Var = this.d;
-        int i5 = ip4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = ip4Var.B) != -1) {
-            i6 = i5 * i4;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class md3 extends LinearLayout implements qrb {
+    public int E;
+    public final nsb a;
+    public e76 b;
+    public final we2 c;
+    public final p59 d;
+    public final pob e;
+    public final pob f;
+    public int h;
+    public final byte n;
+    public byte r;
+    public Boolean s;
+    public wrb w;
+    public boolean x;
+    public hf0 y;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public md3(Context context, e eVar, int i) {
+        super(context);
+        e76 e76Var;
+        trb trbVar = null;
+        this.b = null;
+        this.h = -1;
+        this.s = null;
+        this.n = i;
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, rwe.c(-2.0f, -1));
+        we2 we2Var = new we2(eVar.getCurrentAccount(), 0L, null, (i == 0 || i == -1) ? 0 : 1);
+        this.c = we2Var;
+        nsb nsbVar = new nsb(getContext(), trbVar, (byte) 5);
+        this.a = nsbVar;
+        nsbVar.setAdapter(we2Var);
+        nsbVar.setSelectorDrawableColor(0);
+        nsbVar.setClipChildren(false);
+        nsbVar.setClipToPadding(false);
+        nsbVar.setHasFixedSize(true);
+        nsbVar.setItemAnimator(null);
+        nsbVar.setNestedScrollingEnabled(false);
+        b();
+        nsbVar.setFocusable(false);
+        nsbVar.setPadding(hl.M(12.0f), 0, hl.M(12.0f), 0);
+        nsbVar.setOnItemClickListener(new l0(this, eVar, (byte) 11));
+        ul4 ul4Var = new ul4(getContext(), null);
+        ul4Var.setViewType(14);
+        ul4Var.setVisibility(0);
+        if (i == 0 || i == -1) {
+            frameLayout.addView(ul4Var, rwe.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(nsbVar, rwe.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+        } else {
+            frameLayout.addView(ul4Var, rwe.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(nsbVar, rwe.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         }
-        this.f = i6;
+        nsbVar.setEmptyView(ul4Var);
+        nsbVar.X1 = true;
+        nsbVar.Y1 = false;
+        if (i == 0) {
+            p59 p59Var = new p59(R.raw.sun_outline, hl.M(28.0f), hl.M(28.0f), true, null);
+            this.d = p59Var;
+            p59Var.h = true;
+            p59Var.a0 = true;
+            p59Var.j();
+            pob pobVar = new pob(context);
+            this.e = pobVar;
+            int i2 = xrb.i6;
+            hf0 f0 = xrb.f0(xrb.w0(null, i2, false), 2, -1);
+            rsb M = vsb.M(i2);
+            pobVar.setBackground(f0);
+            vsb.j(pobVar, f0, null, M, null);
+            addView(pobVar, rwe.c(-2.0f, -1));
+            pob pobVar2 = new pob(context);
+            this.f = pobVar2;
+            pobVar2.o(R.drawable.msg_colors, xd6.M0(2131745211, null), false);
+            addView(pobVar2, rwe.c(-2.0f, -1));
+            pobVar.setOnClickListener(new kd3(this, eVar, r9));
+            p59Var.h = true;
+            pobVar2.setOnClickListener(new t81(eVar, (byte) 27));
+            if (xrb.i1()) {
+                pobVar.p(xd6.M0(2131745186, null), p59Var, true);
+                pobVar.x += 2;
+            } else {
+                p59Var.H(p59Var.e[0] - 1);
+                pobVar.p(xd6.M0(2131745187, null), p59Var, true);
+                pobVar.x += 2;
+            }
+        }
+        if (!qu6.d0(eVar.getCurrentAccount()).B0.isEmpty()) {
+            ArrayList arrayList = new ArrayList(qu6.d0(eVar.getCurrentAccount()).B0);
+            if (i == 0) {
+                qz3 qz3Var = new qz3(eVar.getCurrentAccount());
+                qz3Var.e = "🎨";
+                qz3Var.c = atb.d("🎨");
+                qz3Var.d = TLRPC.ChatTheme.ofEmoticon(qz3Var.e);
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String string = sharedPreferences.getString("lastDayCustomTheme", null);
+                int i3 = sharedPreferences.getInt("lastDayCustomThemeAccentId", -1);
+                int i4 = 99;
+                String str = "Blue";
+                if (string == null || xrb.O0(string) == null) {
+                    string = sharedPreferences.getString("lastDayTheme", "Blue");
+                    wrb O0 = xrb.O0(string);
+                    if (O0 == null) {
+                        i3 = 99;
+                        string = "Blue";
+                    } else {
+                        i3 = O0.Z;
+                    }
+                    sharedPreferences.edit().putString("lastDayCustomTheme", string).apply();
+                } else if (i3 == -1) {
+                    i3 = xrb.O0(string).g0;
+                }
+                if (i3 != -1) {
+                    str = string;
+                    i4 = i3;
+                }
+                String string2 = sharedPreferences.getString("lastDarkCustomTheme", null);
+                int i5 = sharedPreferences.getInt("lastDarkCustomThemeAccentId", -1);
+                String str2 = "Dark Blue";
+                if (string2 == null || xrb.O0(string2) == null) {
+                    string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                    wrb O02 = xrb.O0(string2);
+                    if (O02 == null) {
+                        i5 = 0;
+                        string2 = "Dark Blue";
+                    } else {
+                        i5 = O02.Z;
+                    }
+                    sharedPreferences.edit().putString("lastDarkCustomTheme", string2).apply();
+                } else if (i5 == -1) {
+                    i5 = xrb.O0(str).g0;
+                }
+                if (i5 == -1) {
+                    i5 = 0;
+                } else {
+                    str2 = string2;
+                }
+                pz3 pz3Var = new pz3();
+                pz3Var.a = xrb.O0(str);
+                pz3Var.e = i4;
+                qz3Var.f.add(pz3Var);
+                qz3Var.f.add(null);
+                pz3 pz3Var2 = new pz3();
+                pz3Var2.a = xrb.O0(str2);
+                pz3Var2.e = i5;
+                qz3Var.f.add(pz3Var2);
+                qz3Var.f.add(null);
+                qz3Var.m(eVar.getCurrentAccount());
+                xe2 xe2Var = new xe2(qz3Var);
+                xe2Var.c = xrb.i1() ? (byte) 0 : (byte) 2;
+                arrayList.add(xe2Var);
+            }
+            we2Var.d = arrayList;
+            we2Var.f();
+        }
+        a();
+        c();
+        updateColors();
+        int i6 = this.h;
+        if (i6 < 0 || (e76Var = this.b) == null) {
+            return;
+        }
+        e76Var.g1(i6, hl.M(16.0f));
     }
 
-    @Override // sd3
-    public final int a() {
-        return this.e;
+    public final void a() {
+        ArrayList arrayList;
+        byte b;
+        byte b2;
+        this.w = xrb.I;
+        this.x = xrb.i1();
+        byte b3 = this.n;
+        if (b3 == 0 || b3 == -1) {
+            this.r = xrb.i1() ? (byte) 0 : (byte) 2;
+        } else if (xrb.I.k().equals("Blue")) {
+            this.r = (byte) 0;
+        } else if (xrb.I.k().equals("Day")) {
+            this.r = (byte) 1;
+        } else if (xrb.I.k().equals("Night")) {
+            this.r = (byte) 2;
+        } else if (xrb.I.k().equals("Dark Blue")) {
+            this.r = (byte) 3;
+        } else {
+            if (xrb.i1() && ((b2 = this.r) == 2 || b2 == 3)) {
+                this.r = (byte) 0;
+            }
+            if (!xrb.i1() && ((b = this.r) == 0 || b == 1)) {
+                this.r = (byte) 2;
+            }
+        }
+        we2 we2Var = this.c;
+        if (we2Var.d != null) {
+            int i = 0;
+            while (true) {
+                int size = we2Var.d.size();
+                arrayList = we2Var.d;
+                if (i >= size) {
+                    break;
+                }
+                ((xe2) arrayList.get(i)).c = this.r;
+                i++;
+            }
+            we2Var.l(0, arrayList.size());
+        }
+        c();
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((md3) obj).f);
+    public final void b() {
+        Point point = hl.q;
+        boolean z = point.y > point.x;
+        Boolean bool = this.s;
+        if (bool == null || bool.booleanValue() != z) {
+            nsb nsbVar = this.a;
+            byte b = this.n;
+            if (b != 0 && b != -1) {
+                int i = z ? 3 : 9;
+                e76 e76Var = this.b;
+                if (e76Var instanceof u75) {
+                    ((u75) e76Var).x1(i);
+                } else {
+                    nsbVar.setHasFixedSize(false);
+                    getContext();
+                    u75 u75Var = new u75(i);
+                    u75Var.O = new ld3((byte) 0);
+                    this.b = u75Var;
+                    nsbVar.setLayoutManager(u75Var);
+                }
+            } else if (this.b == null) {
+                getContext();
+                e76 e76Var2 = new e76(0, false);
+                this.b = e76Var2;
+                nsbVar.setLayoutManager(e76Var2);
+            }
+            this.s = Boolean.valueOf(z);
+        }
+    }
+
+    public final void c() {
+        we2 we2Var = this.c;
+        if (we2Var.d == null) {
+            return;
+        }
+        this.h = -1;
+        int i = 0;
+        while (true) {
+            if (i >= we2Var.d.size()) {
+                break;
+            }
+            TLRPC.TL_theme tL_theme = ((pz3) ((xe2) we2Var.d.get(i)).a.f.get(this.r)).b;
+            wrb i2 = ((xe2) we2Var.d.get(i)).a.i(this.r);
+            if (tL_theme != null) {
+                if (xrb.I.a.equals(xrb.q0(tL_theme.settings.get(((pz3) ((xe2) we2Var.d.get(i)).a.f.get(this.r)).d)))) {
+                    LongSparseArray longSparseArray = xrb.I.d0;
+                    if (longSparseArray != null) {
+                        vrb vrbVar = (vrb) longSparseArray.get(tL_theme.id);
+                        if (vrbVar != null && vrbVar.a == xrb.I.Z) {
+                            this.h = i;
+                            break;
+                        }
+                    } else {
+                        this.h = i;
+                        break;
+                    }
+                } else {
+                    continue;
+                }
+                i++;
+            } else {
+                if (i2 != null) {
+                    if (xrb.I.a.equals(i2.k())) {
+                        if (((pz3) ((xe2) we2Var.d.get(i)).a.f.get(this.r)).e == xrb.I.Z) {
+                            this.h = i;
+                            break;
+                        }
+                    } else {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+                i++;
+            }
+        }
+        if (this.h == -1 && this.n != 3) {
+            this.h = we2Var.d.size() - 1;
+        }
+        int i3 = 0;
+        while (i3 < we2Var.d.size()) {
+            ((xe2) we2Var.d.get(i3)).d = i3 == this.h;
+            i3++;
+        }
+        we2Var.E(this.h);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        b();
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        super.setBackgroundColor(i);
+        updateColors();
+    }
+
+    @Override // qrb
+    public final void updateColors() {
+        wrb wrbVar;
+        p59 p59Var;
+        if (this.c != null && (wrbVar = this.w) != null && (wrbVar != xrb.I || this.x != xrb.i1())) {
+            a();
+            if (this.e != null && (p59Var = this.d) != null) {
+                if (!p59Var.l0) {
+                    this.d.H(xrb.i1() ? 0 : this.d.e[0] - 1);
+                }
+                this.e.p(xd6.M0(xrb.i1() ? 2131745186 : 2131745187, null), this.d, true);
+                this.e.x += 2;
+            }
+        }
+        byte b = this.n;
+        if (b == 0 || b == -1) {
+            p59 p59Var2 = this.d;
+            if (p59Var2 != null) {
+                p59Var2.setColorFilter(new PorterDuffColorFilter(xrb.w0(null, xrb.q6, false), PorterDuff.Mode.SRC_IN));
+            }
+            pob pobVar = this.e;
+            if (pobVar != null) {
+                xrb.F1(pobVar.getBackground(), xrb.w0(null, xrb.i6, false), true);
+                this.e.g(-1, xrb.q6);
+            }
+            if (this.f != null) {
+                int w0 = xrb.w0(null, xrb.d6, false);
+                int w02 = xrb.w0(null, xrb.i6, false);
+                hf0 hf0Var = this.y;
+                if (tn8.A(hf0Var) && this.f.getBackground() == hf0Var && hf0Var.getNumberOfLayers() > 0 && (hf0Var.getDrawable(0) instanceof ColorDrawable)) {
+                    ((ColorDrawable) hf0Var.getDrawable(0)).setColor(w0);
+                    if (w02 != this.E) {
+                        this.E = w02;
+                        hf0Var.setColor(ColorStateList.valueOf(w02));
+                    }
+                } else {
+                    pob pobVar2 = this.f;
+                    hf0 g0 = xrb.g0(w0, w02);
+                    this.y = g0;
+                    pobVar2.setBackground(g0);
+                    this.E = w02;
+                }
+                pob pobVar3 = this.f;
+                int i = xrb.q6;
+                pobVar3.g(i, i);
+            }
+        }
+    }
+
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

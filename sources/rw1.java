@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.graphics.Bitmap;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class rw1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -47,7 +47,7 @@ public final class rw1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
                 py1 py1Var = chatActivityEnterView.V0;
                 if (py1Var != null) {
-                    py1Var.Y();
+                    py1Var.Z();
                     break;
                 }
                 break;
@@ -74,9 +74,9 @@ public final class rw1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                aya ayaVar = chatActivityEnterView.L5;
-                if (ayaVar != null) {
-                    ayaVar.a();
+                hza hzaVar = chatActivityEnterView.L5;
+                if (hzaVar != null) {
+                    hzaVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

@@ -1,16 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class dvd extends tid implements o0e {
-    public static o0e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class dvd implements cu7 {
+    public static final dvd a = new dvd();
+
+    static {
+        irb.z(irb.o(ogd.class, new lfd(1)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof o0e ? (o0e) queryLocalInterface : new wod(iBinder);
+        throw null;
     }
 }

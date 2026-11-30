@@ -1,47 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xic {
-    public static final xic d = new xic(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public final class xic extends vic implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    static {
-        String str = xec.a;
-        e = "0";
-        f = "1";
-        g = "3";
+    public xic(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = egc.q(null);
     }
 
-    public xic(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
+    @Override // vic
+    public final void a() {
+        this.b.registerDisplayListener(this, egc.q(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // vic
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final /* synthetic */ void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
         }
-        if (obj instanceof xic) {
-            xic xicVar = (xic) obj;
-            if (this.a == xicVar.a && this.b == xicVar.b && this.c == xicVar.c) {
-                return true;
-            }
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
+        } else {
+            this.d = -9223372036854775807L;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((ep7.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public xic(int i, int i2) {
-        this(1.0f, i, i2);
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new y1c(this, (byte) 17), 500L);
     }
 }

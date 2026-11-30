@@ -1,98 +1,119 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class yb9 extends aq5 {
-    public static final Object[] r;
-    public static final yb9 s;
-    public final transient Object[] d;
-    public final transient int e;
-    public final transient Object[] f;
-    public final transient int h;
-    public final transient int n;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    static {
-        Object[] objArr = new Object[0];
-        r = objArr;
-        s = new yb9(0, 0, 0, objArr, objArr);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class yb9 implements jb9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final xb9 k;
+    public int b = -1;
+    public final int j = hl.M(80.0f);
+    public final wk7 l = new wk7(this, (byte) 14);
+
+    public yb9(xb9 xb9Var) {
+        this.k = xb9Var;
     }
 
-    public yb9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        this.d = objArr;
-        this.e = i;
-        this.f = objArr2;
-        this.h = i2;
-        this.n = i3;
-    }
-
-    @Override // ip5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.f;
-            if (objArr.length != 0) {
-                int b = vqe.b(obj);
-                while (true) {
-                    int i = b & this.h;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
+    @Override // jb9
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        View F = recyclerView.F(motionEvent.getX(), motionEvent.getY());
+        int S = F != null ? RecyclerView.S(F) : -1;
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        xb9 xb9Var = this.k;
+        wk7 wk7Var = this.l;
+        if (action == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            hl.r(wk7Var);
+            xb9Var.s(false);
+            return;
+        }
+        if (action == 2) {
+            if (this.j > -1) {
+                if (y >= 0.0f && y <= this.d) {
+                    this.h = false;
+                    if (!this.g) {
+                        this.g = true;
+                        hl.r(wk7Var);
+                        hl.d3(wk7Var);
                     }
-                    if (obj2.equals(obj)) {
-                        return true;
+                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                } else if (y >= this.e && y <= this.f) {
+                    this.g = false;
+                    if (!this.h) {
+                        this.h = true;
+                        hl.r(wk7Var);
+                        hl.d3(wk7Var);
                     }
-                    b = i + 1;
+                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
+                } else if (this.g || this.h) {
+                    hl.r(wk7Var);
+                    this.g = false;
+                    this.h = false;
                 }
             }
+            if (S == -1 || this.b == S) {
+                return;
+            }
+            this.b = S;
+            xb9Var.k0(F, !xb9Var.q0(S));
         }
-        return false;
     }
 
-    @Override // aq5, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.e;
+    @Override // jb9
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
+        if (z) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            hl.r(this.l);
+            this.k.s(false);
+        }
+        return z;
     }
 
-    @Override // ip5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.d;
-        int i2 = this.n;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        hl.r(this.l);
+        this.g = false;
+        this.h = false;
+        xb9 xb9Var = this.k;
+        if (!xb9Var.w(i)) {
+            this.c = false;
+            return;
+        }
+        xb9Var.s(true);
+        xb9Var.k0(view, z);
+        this.c = true;
+        this.b = i;
     }
 
-    @Override // ip5
-    public final Object[] j() {
-        return this.d;
-    }
-
-    @Override // ip5
-    public final int k() {
-        return this.n;
-    }
-
-    @Override // ip5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // ip5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final mcc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // aq5
-    public final op5 r() {
-        return op5.o(this.n, this.d);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.n;
+    @Override // jb9
+    public final void c(boolean z) {
     }
 }

@@ -1,34 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class zfa extends yo {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ xga d;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ zfa(xga xgaVar, byte b) {
-        this.c = b;
-        this.d = xgaVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class zfa extends LinearLayout {
+    public TextView a;
+    public v86 b;
+    public TextView c;
+    public TextView d;
+    public int e;
+    public int f;
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // yo
-    public final int i(int i) {
-        byte b = this.c;
-        xga xgaVar = this.d;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    return xgaVar.C1.J;
-                }
-                return 1;
-            case 1:
-                uga ugaVar = xgaVar.H1;
-                return (i == ugaVar.x || i == ugaVar.y || i == ugaVar.E || i == ugaVar.G || ugaVar.d(i) == 0) ? 4 : 1;
-            default:
-                if (i == 0) {
-                    return xgaVar.D1.J;
-                }
-                return 1;
+    public void setType(int i) {
+        int i2 = this.f;
+        TextView textView = this.c;
+        v86 v86Var = this.b;
+        TextView textView2 = this.a;
+        TextView textView3 = this.d;
+        this.e = i;
+        if (i != 0) {
+            if (i == 1) {
+                textView2.setText(xd6.M0(2131742353, null));
+                v86Var.setText(xd6.M0(2131742352, null));
+                textView.setText(xd6.M0(2131742350, null));
+                textView3.setVisibility(0);
+                textView3.setText(xd6.M0(2131742351, null));
+                return;
+            }
+            if (i == 2) {
+                textView2.setText(xd6.M0(2131749289, null));
+                v86Var.setText(xd6.M0(2131749290, null));
+                textView.setText(xd6.M0(2131749291, null));
+                textView3.setVisibility(8);
+                return;
+            }
+            return;
         }
+        textView2.setText(xd6.a0(null, null, 2131752113, irb.l(new StringBuilder("+"), ef7.s1(i2).X1(Long.valueOf(wec.h(i2).n)).phone, ka8.f())));
+        String M0 = xd6.M0(2131752112, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+        int indexOf = M0.indexOf("**");
+        int lastIndexOf = M0.lastIndexOf("**");
+        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
+            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
+            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
+            try {
+                spannableStringBuilder.setSpan(new ecc(xd6.M0(2131752111, null), (pqb) null), indexOf, lastIndexOf - 2, 33);
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+        }
+        v86Var.setText(spannableStringBuilder);
+        textView.setText(xd6.M0(2131752109, null));
+        textView3.setVisibility(0);
+        textView3.setText(xd6.M0(2131752110, null));
     }
 }

@@ -1,76 +1,113 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ze8 extends ImageView {
-    public static final /* synthetic */ int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public bic e;
-    public final t43 f;
-    public ValueAnimator h;
-    public final /* synthetic */ PhotoViewer n;
+public final class ze8 extends qb9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ze8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = t43.i;
-        setAlpha(0.0f);
+    public ze8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        bic bicVar = photoViewer.G2;
-        if (bicVar == null || bicVar.U() == -9223372036854775807L) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
+    @Override // qb9
+    public final PointF a(int i) {
+        fb9 fb9Var = this.c;
+        if (fb9Var instanceof e76) {
+            return ((e76) fb9Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override // qb9
+    public final void d(int i, int i2, pb9 pb9Var) {
+        if (this.b.y.r() == 0) {
+            h();
             return;
         }
-        long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
-        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
-        if (max2 <= 0.0f) {
-            ValueAnimator valueAnimator2 = this.h;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                pb9Var.d = this.a;
+                h();
+            } else {
+                qb9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                pb9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
             }
-            setAlpha(0.0f);
-            return;
         }
-        boolean c0 = photoViewer.G2.c0();
-        ValueAnimator valueAnimator3 = this.h;
-        if (!c0) {
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                this.h = null;
+    }
+
+    @Override // qb9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    
+        if (r4 >= 0) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // qb9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, pb9 pb9Var) {
+        int i;
+        int ceil;
+        fb9 fb9Var = this.c;
+        if (fb9Var != null && fb9Var.d()) {
+            gb9 gb9Var = (gb9) view.getLayoutParams();
+            int w = fb9.w(view) - ((ViewGroup.MarginLayoutParams) gb9Var).leftMargin;
+            int x = fb9.x(view) + ((ViewGroup.MarginLayoutParams) gb9Var).rightMargin;
+            int C = fb9Var.C();
+            int D = fb9Var.m - fb9Var.D();
+            if (w <= C || x >= D) {
+                int i2 = x - w;
+                int i3 = (D - C) - i2;
+                int i4 = i2 + i3;
+                i = i3 - w;
+                if (i <= 0) {
+                    i = i4 - x;
+                }
+                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+                if (Math.max(lq7.J2, ceil) <= 0) {
+                    pb9Var.b(-i, 0, Math.max(400, ceil), this.j);
+                    return;
+                }
+                return;
             }
-            setAlpha(max2);
-            return;
         }
-        if (valueAnimator3 == null) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new i08(this, (byte) 7));
-            this.h.setDuration(max);
-            this.h.setInterpolator(this.f);
-            this.h.start();
-            setAlpha(max2);
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (Math.max(lq7.J2, ceil) <= 0) {
         }
+    }
+
+    @Override // qb9
+    public final void e() {
     }
 }

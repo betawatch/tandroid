@@ -1,83 +1,29 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class si2 {
+    public static final si2 a;
+    public static final /* synthetic */ si2[] b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class si2 implements qi2, fy5, dy5 {
-    public static final Map b;
-    public final Class a;
+    /* JADX INFO: Fake field, exist only in values array */
+    si2 EF0;
 
     static {
-        int i = 0;
-        List b2 = cm2.b(ps4.class, rs4.class, ft4.class, ht4.class, it4.class, jt4.class, kt4.class, lt4.class, mt4.class, nt4.class, qs4.class, ss4.class, ts4.class, us4.class, vs4.class, ws4.class, xs4.class, ys4.class, zs4.class, at4.class, ct4.class, dt4.class, et4.class);
-        ArrayList arrayList = new ArrayList(dm2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i < 0) {
-                throw new ArithmeticException("Index overflow has happened.");
-            }
-            arrayList.add(new oz7((Class) obj, Integer.valueOf(i)));
-            i = i2;
-        }
-        b = zl6.e(arrayList);
+        si2 si2Var = new si2("NONE", 0);
+        si2 si2Var2 = new si2("ALL_JSON_OBJECTS", 1);
+        si2 si2Var3 = new si2("POLYMORPHIC", 2);
+        a = si2Var3;
+        b = new si2[]{si2Var, si2Var2, si2Var3};
     }
 
-    public si2(Class cls) {
-        cls.getClass();
-        this.a = cls;
+    public static si2 valueOf(String str) {
+        return (si2) Enum.valueOf(si2.class, str);
     }
 
-    @Override // qi2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (!cls.isLocalClass()) {
-            if (!cls.isArray()) {
-                String b3 = qyd.b(cls.getName());
-                return b3 == null ? cls.getSimpleName() : b3;
-            }
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = qyd.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            return str == null ? "Array" : str;
-        }
-        String simpleName = cls.getSimpleName();
-        Method enclosingMethod = cls.getEnclosingMethod();
-        if (enclosingMethod != null) {
-            return ufb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-        }
-        Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-        if (enclosingConstructor == null) {
-            int g = ufb.g(simpleName, '$', 0, 6);
-            return g == -1 ? simpleName : simpleName.substring(g + 1, simpleName.length());
-        }
-        return ufb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof si2) && fte.a(this).equals(fte.a((si2) obj));
-    }
-
-    public final int hashCode() {
-        return fte.a(this).hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public static si2[] values() {
+        return (si2[]) b.clone();
     }
 }

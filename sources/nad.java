@@ -1,42 +1,25 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nad extends n8d {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public final class nad extends fad {
+    public final WeakReference c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nad(mb4 mb4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public nad(pad padVar) {
+        super((byte) 1);
+        this.c = new WeakReference(padVar);
     }
 
-    @Override // n8d
-    public final void T(Status status, di7 di7Var) {
-        switch (this.c) {
-            case 0:
-                u2f.b(status, di7Var, this.d);
-                break;
-            default:
-                super.T(status, di7Var);
-                break;
+    @Override // fad
+    public final void U(icd icdVar) {
+        pad padVar = (pad) this.c.get();
+        if (padVar == null) {
+            return;
         }
-    }
-
-    @Override // n8d
-    public final void V(Status status, fi7 fi7Var) {
-        switch (this.c) {
-            case 1:
-                u2f.b(status, fi7Var, this.d);
-                break;
-            default:
-                super.V(status, fi7Var);
-                break;
-        }
+        lad ladVar = new lad(this, padVar, padVar, icdVar);
+        qad qadVar = padVar.a.e;
+        qadVar.sendMessage(qadVar.obtainMessage(1, ladVar));
     }
 }

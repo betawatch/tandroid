@@ -1,64 +1,35 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ap3 implements Handler.Callback {
+public final class ap3 implements Executor {
+    public static final ap3 b = new ap3(0);
+    public static final /* synthetic */ ap3 c = new ap3(1);
+    public static final /* synthetic */ ap3 d = new ap3(2);
+    public static final /* synthetic */ ap3 e = new ap3(3);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ap3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ ap3(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
             case 0:
-                ((ep3) obj).handleMessage(message);
-                return true;
+                runnable.run();
+                break;
             case 1:
-                h96 h96Var = (h96) obj;
-                f96 f96Var = h96Var.c;
-                f96Var.getClass();
-                Iterator it = h96Var.d.iterator();
-                while (it.hasNext()) {
-                    g96 g96Var = (g96) it.next();
-                    if (!g96Var.d && g96Var.c) {
-                        hl4 f = g96Var.b.f();
-                        g96Var.b = new o31();
-                        g96Var.c = false;
-                        f96Var.b(g96Var.a, f);
-                    }
-                    njb njbVar = h96Var.b;
-                    njbVar.getClass();
-                    if (njbVar.a.hasMessages(1)) {
-                        return true;
-                    }
-                }
-                return true;
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
             default:
-                q90 q90Var = (q90) obj;
-                int i = message.what;
-                if (i == 1) {
-                    ((lgb) q90Var.g).a();
-                } else if (i == 2) {
-                    ((mgb) q90Var.h).a();
-                } else if (i == 3) {
-                    ((ngb) q90Var.i).a();
-                } else {
-                    if (i != 4) {
-                        return false;
-                    }
-                    ((ogb) q90Var.j).a();
-                }
-                return true;
+                runnable.run();
+                break;
         }
     }
 }

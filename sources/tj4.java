@@ -1,46 +1,89 @@
 // default package
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tj4 implements OnSuccessListener {
+public final /* synthetic */ class tj4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FirebaseMessaging b;
+    public final /* synthetic */ uj4 b;
 
-    public /* synthetic */ tj4(FirebaseMessaging firebaseMessaging, byte b) {
+    public /* synthetic */ tj4(uj4 uj4Var, byte b) {
         this.a = b;
-        this.b = firebaseMessaging;
+        this.b = uj4Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z;
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        ia0 B0;
+        ia0 j;
+        int i;
         byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
+        uj4 uj4Var = this.b;
         switch (b) {
             case 0:
-                h3c h3cVar = (h3c) obj;
-                if (!firebaseMessaging.f.x() || h3cVar.g.a() == null) {
-                    return;
-                }
-                synchronized (h3cVar) {
-                    z = h3cVar.f;
-                }
-                if (z) {
-                    return;
-                }
-                h3cVar.e(0L);
+                uj4Var.c();
+                return;
+            case 1:
+                uj4Var.c();
                 return;
             default:
-                ek2 ek2Var = (ek2) obj;
-                if (ek2Var != null) {
-                    owe.b(ek2Var.a);
-                    firebaseMessaging.e();
+                synchronized (uj4.l) {
+                    mj4 mj4Var = uj4Var.a;
+                    mj4Var.a();
+                    uh2 k = uh2.k(mj4Var.a);
+                    try {
+                        B0 = uj4Var.c.B0();
+                    } finally {
+                        if (k != null) {
+                            k.U();
+                        }
+                    }
+                }
+                try {
+                    int i2 = B0.b;
+                    if (!(i2 == 5)) {
+                        if (!(i2 == 3)) {
+                            if (uj4Var.d.a(B0)) {
+                                j = uj4Var.d(B0);
+                                uj4Var.g(j);
+                                uj4Var.b(B0, j);
+                                if (j.b == 4) {
+                                    uj4Var.m(j.a);
+                                }
+                                i = j.b;
+                                if (i != 5) {
+                                    uj4Var.k(new wj4());
+                                    return;
+                                } else if (i == 2 || i == 1) {
+                                    uj4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
+                                    return;
+                                } else {
+                                    uj4Var.l(j);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                    }
+                    j = uj4Var.j(B0);
+                    uj4Var.g(j);
+                    uj4Var.b(B0, j);
+                    if (j.b == 4) {
+                    }
+                    i = j.b;
+                    if (i != 5) {
+                    }
+                } catch (wj4 e) {
+                    uj4Var.k(e);
                     return;
                 }
-                return;
         }
     }
 }

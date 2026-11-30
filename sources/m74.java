@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class m74 {
-    public final k4c a;
-    public final int[] b;
+    public final xvb a;
+    public final int b;
+    public final long c;
 
-    public m74(k4c k4cVar, int... iArr) {
-        if (iArr.length == 0) {
-            bid.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
-        }
-        this.a = k4cVar;
-        this.b = iArr;
+    public m74(xvb xvbVar, int i, long j) {
+        this.a = xvbVar;
+        this.b = i;
+        this.c = j;
     }
 }

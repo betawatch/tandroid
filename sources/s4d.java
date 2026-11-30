@@ -1,37 +1,34 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
 public abstract class s4d {
     public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public s4d(int i, Interpolator interpolator, long j) {
+    public s4d(int i, int i2, int i3, int i4) {
         this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public long a() {
-        return this.d;
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+    public void f() {
     }
 }

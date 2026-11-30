@@ -1,238 +1,320 @@
 // default package
 
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
 import android.graphics.Color;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.StateSet;
+import android.util.TypedValue;
+import android.util.Xml;
+import java.lang.reflect.Array;
+import org.telegram.messenger.beta.R;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public abstract class en2 {
     public static final ThreadLocal a = new ThreadLocal();
 
-    public static int a(float[] fArr) {
-        int round;
-        int round2;
-        int i = 0;
-        float f = fArr[0];
-        float f2 = fArr[1];
-        float f3 = fArr[2];
-        float abs = (1.0f - Math.abs((f3 * 2.0f) - 1.0f)) * f2;
-        float f4 = f3 - (0.5f * abs);
-        float abs2 = (1.0f - Math.abs(((f / 60.0f) % 2.0f) - 1.0f)) * abs;
-        switch (((int) f) / 60) {
-            case 0:
-                i = Math.round((abs + f4) * 255.0f);
-                round = Math.round((abs2 + f4) * 255.0f);
-                round2 = Math.round(f4 * 255.0f);
-                break;
-            case 1:
-                i = Math.round((abs2 + f4) * 255.0f);
-                round = Math.round((abs + f4) * 255.0f);
-                round2 = Math.round(f4 * 255.0f);
-                break;
-            case 2:
-                i = Math.round(f4 * 255.0f);
-                round = Math.round((abs + f4) * 255.0f);
-                round2 = Math.round((abs2 + f4) * 255.0f);
-                break;
-            case 3:
-                i = Math.round(f4 * 255.0f);
-                round = Math.round((abs2 + f4) * 255.0f);
-                round2 = Math.round((abs + f4) * 255.0f);
-                break;
-            case 4:
-                i = Math.round((abs2 + f4) * 255.0f);
-                round = Math.round(f4 * 255.0f);
-                round2 = Math.round((abs + f4) * 255.0f);
-                break;
-            case 5:
-            case 6:
-                i = Math.round((abs + f4) * 255.0f);
-                round = Math.round(f4 * 255.0f);
-                round2 = Math.round((abs2 + f4) * 255.0f);
-                break;
-            default:
-                round2 = 0;
-                round = 0;
-                break;
-        }
-        return Color.rgb(m(i), m(round), m(round2));
+    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
+        int next;
+        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
+        do {
+            next = xmlResourceParser.next();
+            if (next == 2) {
+                return b(resources, xmlResourceParser, asAttributeSet, theme);
+            }
+        } while (next != 1);
+        throw new XmlPullParserException("No start tag found");
     }
 
-    public static int b(double d, double d2, double d3) {
-        ThreadLocal threadLocal = a;
-        double[] dArr = (double[]) threadLocal.get();
-        if (dArr == null) {
-            dArr = new double[3];
-            threadLocal.set(dArr);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:155:0x02a9  */
+    /* JADX WARN: Removed duplicated region for block: B:158:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x02bb  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x02ce  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x012a  */
+    /* JADX WARN: Type inference failed for: r0v0 */
+    /* JADX WARN: Type inference failed for: r0v2, types: [android.content.res.Resources] */
+    /* JADX WARN: Type inference failed for: r0v4 */
+    /* JADX WARN: Type inference failed for: r0v48 */
+    /* JADX WARN: Type inference failed for: r0v5 */
+    /* JADX WARN: Type inference failed for: r1v38, types: [java.lang.Object, java.lang.Object[]] */
+    /* JADX WARN: Type inference failed for: r4v2 */
+    /* JADX WARN: Type inference failed for: r4v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r4v4 */
+    /* JADX WARN: Type inference failed for: r4v5 */
+    /* JADX WARN: Type inference failed for: r4v9 */
+    /* JADX WARN: Type inference failed for: r9v19 */
+    /* JADX WARN: Type inference failed for: r9v20 */
+    /* JADX WARN: Type inference failed for: r9v5, types: [android.content.res.TypedArray] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ColorStateList b(Resources resources, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        int depth;
+        int color;
+        float f;
+        int attributeCount;
+        int i;
+        char c;
+        int[] iArr;
+        int i2;
+        int a2;
+        float f2;
+        int i3;
+        TypedValue typedValue;
+        ?? r0 = resources;
+        AttributeSet attributeSet2 = attributeSet;
+        Resources.Theme theme2 = theme;
+        String name = xmlResourceParser.getName();
+        if (!name.equals("selector")) {
+            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid color state list tag " + name);
         }
-        double d4 = (d + 16.0d) / 116.0d;
-        double d5 = (d2 / 500.0d) + d4;
-        double d6 = d4 - (d3 / 200.0d);
-        double pow = Math.pow(d5, 3.0d);
-        if (pow <= 0.008856d) {
-            pow = ((d5 * 116.0d) - 16.0d) / 903.3d;
-        }
-        double pow2 = d > 7.9996247999999985d ? Math.pow(d4, 3.0d) : d / 903.3d;
-        double pow3 = Math.pow(d6, 3.0d);
-        if (pow3 <= 0.008856d) {
-            pow3 = ((d6 * 116.0d) - 16.0d) / 903.3d;
-        }
-        double d7 = pow * 95.047d;
-        dArr[0] = d7;
-        double d8 = pow2 * 100.0d;
-        dArr[1] = d8;
-        double d9 = pow3 * 108.883d;
-        dArr[2] = d9;
-        return e(d7, d8, d9);
-    }
-
-    public static void c(int i, int i2, int i3, float[] fArr) {
-        float z;
-        float abs;
-        float f = i / 255.0f;
-        float f2 = i2 / 255.0f;
-        float f3 = i3 / 255.0f;
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = Math.min(f, Math.min(f2, f3));
-        float f4 = max - min;
-        float f5 = (max + min) / 2.0f;
-        if (max == min) {
-            z = 0.0f;
-            abs = 0.0f;
-        } else {
-            z = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? dp1.z(f3, f, f4, 2.0f) : dp1.z(f, f2, f4, 4.0f);
-            abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
-        }
-        float f6 = (z * 60.0f) % 360.0f;
-        if (f6 < 0.0f) {
-            f6 += 360.0f;
-        }
-        fArr[0] = f6 < 0.0f ? 0.0f : Math.min(f6, 360.0f);
-        fArr[1] = abs < 0.0f ? 0.0f : Math.min(abs, 1.0f);
-        fArr[2] = f5 >= 0.0f ? Math.min(f5, 1.0f) : 0.0f;
-    }
-
-    public static void d(int i, int i2, int i3, double[] dArr) {
-        if (dArr.length != 3) {
-            kr5.i("outXyz must have a length of 3.");
-            return;
-        }
-        double d = i / 255.0d;
-        double pow = d < 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
-        double d2 = i2 / 255.0d;
-        double pow2 = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
-        double d3 = i3 / 255.0d;
-        double pow3 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
-        dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
-        dArr[1] = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
-        dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
-    }
-
-    public static int e(double d, double d2, double d3) {
-        double d4 = (((-0.4986d) * d3) + (((-1.5372d) * d2) + (3.2406d * d))) / 100.0d;
-        double d5 = ((0.0415d * d3) + ((1.8758d * d2) + ((-0.9689d) * d))) / 100.0d;
-        double d6 = ((1.057d * d3) + (((-0.204d) * d2) + (0.0557d * d))) / 100.0d;
-        return Color.rgb(m((int) Math.round((d4 > 0.0031308d ? (Math.pow(d4, 0.4166666666666667d) * 1.055d) - 0.055d : d4 * 12.92d) * 255.0d)), m((int) Math.round((d5 > 0.0031308d ? (Math.pow(d5, 0.4166666666666667d) * 1.055d) - 0.055d : d5 * 12.92d) * 255.0d)), m((int) Math.round((d6 > 0.0031308d ? (Math.pow(d6, 0.4166666666666667d) * 1.055d) - 0.055d : d6 * 12.92d) * 255.0d)));
-    }
-
-    public static int f(float f, int i, int i2) {
-        float f2 = 1.0f - f;
-        return Color.argb((int) ((Color.alpha(i2) * f) + (Color.alpha(i) * f2)), (int) ((Color.red(i2) * f) + (Color.red(i) * f2)), (int) ((Color.green(i2) * f) + (Color.green(i) * f2)), (int) ((Color.blue(i2) * f) + (Color.blue(i) * f2)));
-    }
-
-    public static double g(int i, int i2) {
-        if (Color.alpha(i2) != 255) {
-            h22.c(Integer.toHexString(i2), "background can not be translucent: #");
-            return 0.0d;
-        }
-        if (Color.alpha(i) < 255) {
-            i = k(i, i2);
-        }
-        double h = h(i) + 0.05d;
-        double h2 = h(i2) + 0.05d;
-        return Math.max(h, h2) / Math.min(h, h2);
-    }
-
-    public static double h(int i) {
-        ThreadLocal threadLocal = a;
-        double[] dArr = (double[]) threadLocal.get();
-        if (dArr == null) {
-            dArr = new double[3];
-            threadLocal.set(dArr);
-        }
-        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
-        return dArr[1] / 100.0d;
-    }
-
-    public static int i(float f, int i, int i2) {
-        int alpha = Color.alpha(i2);
-        int i3 = ep7.d4;
-        if (alpha != 255) {
-            h22.c(Integer.toHexString(i2), "background can not be translucent: #");
-            return 0;
-        }
-        double d = f;
-        if (g(o(i, ep7.d4), i2) < d) {
-            return -1;
-        }
+        boolean z = 1;
+        int depth2 = xmlResourceParser.getDepth() + 1;
+        int[][] iArr2 = new int[20][];
+        int[] iArr3 = new int[20];
         int i4 = 0;
-        for (int i5 = 0; i5 <= 10 && i3 - i4 > 1; i5++) {
-            int i6 = (i4 + i3) / 2;
-            if (g(o(i, i6), i2) < d) {
-                i4 = i6;
+        int i5 = 0;
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next == z || ((depth = xmlResourceParser.getDepth()) < depth2 && next == 3)) {
+                break;
+            }
+            if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
+                int[] iArr4 = h59.a;
+                ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
+                int resourceId = obtainAttributes.getResourceId(i4, -1);
+                if (resourceId != -1) {
+                    ThreadLocal threadLocal = a;
+                    TypedValue typedValue2 = (TypedValue) threadLocal.get();
+                    if (typedValue2 == null) {
+                        typedValue = new TypedValue();
+                        threadLocal.set(typedValue);
+                    } else {
+                        typedValue = typedValue2;
+                    }
+                    r0.getValue(resourceId, typedValue, z);
+                    int i6 = typedValue.type;
+                    if (i6 < 28 || i6 > 31) {
+                        try {
+                            color = a(r0, r0.getXml(resourceId), theme2).getDefaultColor();
+                        } catch (Exception unused) {
+                            color = obtainAttributes.getColor(i4, -65281);
+                        }
+                        f = !obtainAttributes.hasValue(z) ? obtainAttributes.getFloat(z, 1.0f) : obtainAttributes.hasValue(3) ? obtainAttributes.getFloat(3, 1.0f) : 1.0f;
+                        char c2 = z;
+                        float f3 = (Build.VERSION.SDK_INT >= 31 || !obtainAttributes.hasValue(2)) ? obtainAttributes.getFloat(4, -1.0f) : obtainAttributes.getFloat(2, -1.0f);
+                        obtainAttributes.recycle();
+                        attributeCount = attributeSet2.getAttributeCount();
+                        int[] iArr5 = new int[attributeCount];
+                        i = i4;
+                        int i7 = i;
+                        while (i < attributeCount) {
+                            int attributeNameResource = attributeSet2.getAttributeNameResource(i);
+                            if (attributeNameResource != 16843173 && attributeNameResource != 16843551 && attributeNameResource != R.attr.alpha && attributeNameResource != R.attr.lStar) {
+                                int i8 = i7 + 1;
+                                if (!attributeSet2.getAttributeBooleanValue(i, false)) {
+                                    attributeNameResource = -attributeNameResource;
+                                }
+                                iArr5[i7] = attributeNameResource;
+                                i7 = i8;
+                            }
+                            i++;
+                        }
+                        int[] trimStateSet = StateSet.trimStateSet(iArr5, i7);
+                        float f4 = 0.0f;
+                        float f5 = 100.0f;
+                        c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
+                        if (f == 1.0f || c != 0) {
+                            int b = xxe.b((int) ((Color.alpha(color) * f) + 0.5f), 0, lq7.d4);
+                            if (c == 0) {
+                                z91 a3 = z91.a(color);
+                                float f6 = a3.a;
+                                float f7 = a3.b;
+                                fnc fncVar = fnc.k;
+                                if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
+                                    iArr = trimStateSet;
+                                    i2 = depth2;
+                                    a2 = sz2.a(f3);
+                                } else {
+                                    float min = f6 < 0.0f ? 0.0f : Math.min(360.0f, f6);
+                                    float f8 = f7;
+                                    char c3 = c2;
+                                    z91 z91Var = null;
+                                    while (true) {
+                                        if (Math.abs(f4 - f7) >= 0.4f) {
+                                            float f9 = 1000.0f;
+                                            iArr = trimStateSet;
+                                            float f10 = f5;
+                                            float f11 = 0.0f;
+                                            float f12 = 1000.0f;
+                                            z91 z91Var2 = null;
+                                            while (true) {
+                                                if (Math.abs(f11 - f10) <= 0.01f) {
+                                                    i2 = depth2;
+                                                    break;
+                                                }
+                                                float z2 = dp1.z(f10, f11, 2.0f, f11);
+                                                float f13 = f10;
+                                                int c4 = z91.b(z2, f8, min).c(fnc.k);
+                                                float b2 = sz2.b(Color.red(c4));
+                                                float b3 = sz2.b(Color.green(c4));
+                                                float b4 = sz2.b(Color.blue(c4));
+                                                float[] fArr = sz2.d[c2];
+                                                float f14 = (b3 * fArr[c2]) + (b2 * fArr[0]);
+                                                float f15 = fArr[2];
+                                                i2 = depth2;
+                                                float z3 = b00.z(b4, f15, f14, 100.0f);
+                                                float cbrt = z3 <= 0.008856452f ? z3 * 903.2963f : (((float) Math.cbrt(z3)) * 116.0f) - 16.0f;
+                                                float abs = Math.abs(f3 - cbrt);
+                                                if (abs < 0.2f) {
+                                                    z91 a4 = z91.a(c4);
+                                                    f2 = cbrt;
+                                                    z91 b5 = z91.b(a4.c, a4.b, min);
+                                                    float f16 = a4.d - b5.d;
+                                                    float f17 = a4.e - b5.e;
+                                                    float f18 = a4.f - b5.f;
+                                                    float pow = (float) (Math.pow(Math.sqrt((f18 * f18) + (f17 * f17) + (f16 * f16)), 0.63d) * 1.41d);
+                                                    if (pow <= 1.0f) {
+                                                        f12 = pow;
+                                                        f9 = abs;
+                                                        z91Var2 = a4;
+                                                    }
+                                                } else {
+                                                    f2 = cbrt;
+                                                }
+                                                if (f9 == 0.0f && f12 == 0.0f) {
+                                                    break;
+                                                }
+                                                if (f2 < f3) {
+                                                    f10 = f13;
+                                                    f11 = z2;
+                                                } else {
+                                                    f10 = z2;
+                                                }
+                                                depth2 = i2;
+                                            }
+                                            z91 z91Var3 = z91Var2;
+                                            if (c3 == 0) {
+                                                if (z91Var3 == null) {
+                                                    f7 = f8;
+                                                } else {
+                                                    z91Var = z91Var3;
+                                                    f4 = f8;
+                                                }
+                                                f8 = dp1.z(f7, f4, 2.0f, f4);
+                                                trimStateSet = iArr;
+                                                depth2 = i2;
+                                                f5 = 100.0f;
+                                            } else {
+                                                if (z91Var3 != null) {
+                                                    a2 = z91Var3.c(fncVar);
+                                                    break;
+                                                }
+                                                f8 = dp1.z(f7, f4, 2.0f, f4);
+                                                trimStateSet = iArr;
+                                                depth2 = i2;
+                                                f5 = 100.0f;
+                                                c3 = 0;
+                                            }
+                                        } else {
+                                            iArr = trimStateSet;
+                                            i2 = depth2;
+                                            a2 = z91Var == null ? sz2.a(f3) : z91Var.c(fncVar);
+                                        }
+                                    }
+                                }
+                                color = a2;
+                            } else {
+                                iArr = trimStateSet;
+                                i2 = depth2;
+                            }
+                            color = (color & 16777215) | (b << 24);
+                        } else {
+                            iArr = trimStateSet;
+                            i2 = depth2;
+                        }
+                        i3 = i5 + 1;
+                        if (i3 > iArr3.length) {
+                            int[] iArr6 = new int[i5 <= 4 ? 8 : i5 << 1];
+                            System.arraycopy(iArr3, 0, iArr6, 0, i5);
+                            iArr3 = iArr6;
+                        }
+                        iArr3[i5] = color;
+                        if (i3 > iArr2.length) {
+                            ?? r1 = (Object[]) Array.newInstance(iArr2.getClass().getComponentType(), i5 > 4 ? i5 << 1 : 8);
+                            System.arraycopy(iArr2, 0, r1, 0, i5);
+                            iArr2 = r1;
+                        }
+                        iArr2[i5] = iArr;
+                        iArr2 = iArr2;
+                        attributeSet2 = attributeSet;
+                        theme2 = theme;
+                        i5 = i3;
+                        z = c2;
+                        depth2 = i2;
+                        i4 = 0;
+                        r0 = resources;
+                    }
+                }
+                color = obtainAttributes.getColor(i4, -65281);
+                if (!obtainAttributes.hasValue(z)) {
+                }
+                char c22 = z;
+                if (Build.VERSION.SDK_INT >= 31) {
+                }
+                obtainAttributes.recycle();
+                attributeCount = attributeSet2.getAttributeCount();
+                int[] iArr52 = new int[attributeCount];
+                i = i4;
+                int i72 = i;
+                while (i < attributeCount) {
+                }
+                int[] trimStateSet2 = StateSet.trimStateSet(iArr52, i72);
+                float f42 = 0.0f;
+                float f52 = 100.0f;
+                if (f3 >= 0.0f) {
+                }
+                if (f == 1.0f) {
+                }
+                int b6 = xxe.b((int) ((Color.alpha(color) * f) + 0.5f), 0, lq7.d4);
+                if (c == 0) {
+                }
+                color = (color & 16777215) | (b6 << 24);
+                i3 = i5 + 1;
+                if (i3 > iArr3.length) {
+                }
+                iArr3[i5] = color;
+                if (i3 > iArr2.length) {
+                }
+                iArr2[i5] = iArr;
+                iArr2 = iArr2;
+                attributeSet2 = attributeSet;
+                theme2 = theme;
+                i5 = i3;
+                z = c22;
+                depth2 = i2;
+                i4 = 0;
+                r0 = resources;
             } else {
-                i3 = i6;
+                r0 = resources;
+                attributeSet2 = attributeSet;
+                theme2 = theme;
+                z = z;
+                depth2 = depth2;
+                i4 = 0;
             }
         }
-        return i3;
-    }
-
-    public static void j(int i, double[] dArr) {
-        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
-        double d = dArr[0];
-        double d2 = dArr[1];
-        double d3 = dArr[2];
-        if (dArr.length != 3) {
-            kr5.i("outLab must have a length of 3.");
-            return;
-        }
-        double n = n(d / 95.047d);
-        double n2 = n(d2 / 100.0d);
-        double n3 = n(d3 / 108.883d);
-        dArr[0] = Math.max(0.0d, (116.0d * n2) - 16.0d);
-        dArr[1] = (n - n2) * 500.0d;
-        dArr[2] = (n2 - n3) * 200.0d;
-    }
-
-    public static int k(int i, int i2) {
-        int alpha = Color.alpha(i2);
-        int alpha2 = Color.alpha(i);
-        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / ep7.d4);
-        return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
-    }
-
-    public static int l(int i, int i2, int i3, int i4, int i5) {
-        if (i5 == 0) {
-            return 0;
-        }
-        return dp1.h(ep7.d4, i2, i3 * i4, (i * ep7.d4) * i2) / (i5 * ep7.d4);
-    }
-
-    public static int m(int i) {
-        if (i < 0) {
-            return 0;
-        }
-        return Math.min(i, ep7.d4);
-    }
-
-    public static double n(double d) {
-        return d > 0.008856d ? Math.pow(d, 0.3333333333333333d) : ((d * 903.3d) + 16.0d) / 116.0d;
-    }
-
-    public static int o(int i, int i2) {
-        if (i2 >= 0 && i2 <= 255) {
-            return (i & 16777215) | (i2 << 24);
-        }
-        kr5.i("alpha must be between 0 and 255.");
-        return 0;
+        int[] iArr7 = new int[i5];
+        int[][] iArr8 = new int[i5][];
+        System.arraycopy(iArr3, 0, iArr7, 0, i5);
+        System.arraycopy(iArr2, 0, iArr8, 0, i5);
+        return new ColorStateList(iArr8, iArr7);
     }
 }

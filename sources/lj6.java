@@ -1,22 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class lj6 extends c4 {
-    public static final Parcelable.Creator<lj6> CREATOR = new fpe((byte) 10);
-    public String a;
-    public mj6 b;
-    public fub c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lj6 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ oj6 b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.k(parcel, 3, this.b, i);
-        a1f.k(parcel, 5, this.c, i);
-        a1f.s(parcel, r);
+    public /* synthetic */ lj6(oj6 oj6Var) {
+        this.b = oj6Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        oj6 oj6Var = this.b;
+        switch (b) {
+            case 0:
+                oj6Var.a();
+                break;
+            default:
+                oj6Var.a();
+                break;
+        }
+    }
+
+    public /* synthetic */ lj6(oj6 oj6Var, zh4 zh4Var) {
+        this.b = oj6Var;
     }
 }

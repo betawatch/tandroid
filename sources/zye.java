@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zye {
-    public final Long a;
-    public final m0f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
-
-    public /* synthetic */ zye(jm2 jm2Var) {
-        this.a = (Long) jm2Var.b;
-        this.b = (m0f) jm2Var.c;
-        this.c = (Boolean) jm2Var.d;
-        this.d = (Boolean) jm2Var.e;
-        this.e = (Boolean) jm2Var.f;
+public abstract class zye {
+    public static long a(long j) {
+        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
+        return j3 ^ (j3 >>> 33);
     }
 }

@@ -1,34 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class aea extends sac {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class aea extends c4 {
+    public static final Parcelable.Creator<aea> CREATOR = new xyd((byte) 4);
+    public final qv6 a;
+    public String b;
+    public final JSONObject c;
 
-    static {
-        sac.h(new aea());
+    public aea(qv6 qv6Var, JSONObject jSONObject) {
+        this.a = qv6Var;
+        this.c = jSONObject;
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ((bea) view).set(tacVar.A);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof aea)) {
+            return false;
+        }
+        aea aeaVar = (aea) obj;
+        if (ez5.a(this.c, aeaVar.c)) {
+            return nze.a(this.a, aeaVar.a);
+        }
+        return false;
     }
 
-    @Override // sac
-    public final boolean c(tac tacVar, tac tacVar2) {
-        return tacVar.A == tacVar2.A;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new bea(context, kqbVar);
-    }
-
-    @Override // sac
-    public final boolean e(tac tacVar, tac tacVar2) {
-        return tacVar.d == tacVar2.d;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.c;
+        this.b = jSONObject == null ? null : jSONObject.toString();
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 2, this.a, i);
+        u2f.l(parcel, 3, this.b);
+        u2f.s(parcel, r);
     }
 }

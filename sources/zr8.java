@@ -1,55 +1,34 @@
 // default package
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zr8 implements Consumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class zr8 implements i09 {
+    public final /* synthetic */ byte a = 0;
+    public final i09 b;
+    public final h44 c;
 
-    public /* synthetic */ zr8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zr8(h44 h44Var, i09 i09Var) {
+        this.c = h44Var;
+        this.b = i09Var;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
+    @Override // j09
+    public final Object get() {
         byte b = this.a;
-        Object obj2 = this.b;
+        h44 h44Var = this.c;
+        i09 i09Var = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.Z6;
-                HashSet hashSet = profileActivity.n5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.a4(true);
-                break;
+                return new yr8((Context) h44Var.b, (tgc) i09Var.get());
             default:
-                gl.d3(new h0b((h8b) obj2, (List) obj, (byte) 9));
-                break;
+                return new rd9((sr) i09Var.get(), (xx2) h44Var.b);
         }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$-CC.$default$andThen(this, consumer);
+    public zr8(i09 i09Var, h44 h44Var) {
+        this.b = i09Var;
+        this.c = h44Var;
     }
 }

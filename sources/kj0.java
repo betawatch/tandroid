@@ -2,7 +2,7 @@
 
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class kj0 extends u40 {
     public final WeakReference a;
@@ -19,12 +19,12 @@ public final class kj0 extends u40 {
         }
         mj0 mj0Var = (mj0) weakReference.get();
         qi0 qi0Var = new qi0(i, charSequence);
-        al7 al7Var = mj0Var.q;
-        if (al7Var == null) {
-            al7Var = new al7();
-            mj0Var.q = al7Var;
+        cm7 cm7Var = mj0Var.q;
+        if (cm7Var == null) {
+            cm7Var = new cm7();
+            mj0Var.q = cm7Var;
         }
-        mj0.f(al7Var, qi0Var);
+        mj0.f(cm7Var, qi0Var);
     }
 
     @Override // u40
@@ -37,17 +37,17 @@ public final class kj0 extends u40 {
         if (gj0Var.b == -1) {
             hj0 hj0Var = gj0Var.a;
             int c = ((mj0) weakReference.get()).c();
-            if ((c & 32767) != 0 && !kud.b(c)) {
+            if ((c & 32767) != 0 && !axd.b(c)) {
                 i = 2;
             }
             gj0Var = new gj0(hj0Var, i);
         }
         mj0 mj0Var = (mj0) weakReference.get();
-        al7 al7Var = mj0Var.p;
-        if (al7Var == null) {
-            al7Var = new al7();
-            mj0Var.p = al7Var;
+        cm7 cm7Var = mj0Var.p;
+        if (cm7Var == null) {
+            cm7Var = new cm7();
+            mj0Var.p = cm7Var;
         }
-        mj0.f(al7Var, gj0Var);
+        mj0.f(cm7Var, gj0Var);
     }
 }

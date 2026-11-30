@@ -1,111 +1,54 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fc6 b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class dc6 extends Drawable {
-    public final Bitmap a;
-    public final Paint b = new Paint(2);
-    public long c;
-    public LinearGradient d;
-    public final Matrix e;
-    public float f;
-    public float g;
-    public final de0 h;
-    public int i;
-    public int j;
-
-    public dc6(de0 de0Var, String str, int i, int i2) {
-        Bitmap bitmap;
-        try {
-            Path b = xib.b(str);
-            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmap);
-            canvas.scale(i / 512.0f, i2 / 512.0f);
-            Paint paint = new Paint();
-            paint.setColor(-1);
-            canvas.drawPath(b, paint);
-        } catch (Exception e) {
-            yc4.g(e, true);
-            bitmap = null;
-        }
-        this.a = bitmap;
-        this.h = de0Var;
-        this.e = new Matrix();
+    public /* synthetic */ dc6(fc6 fc6Var, byte b) {
+        this.a = b;
+        this.b = fc6Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fc6 fc6Var = this.b;
+        switch (b) {
+            case 0:
+                fc6Var.u();
+                lq7.f(fc6Var.e).k(lq7.F2, Long.valueOf(fc6Var.s.id));
+                fc6Var.E(true);
+                break;
+            case 1:
+                fc6Var.A();
+                break;
+            case 2:
+                fc6Var.B();
+                break;
+            case 3:
+                lq7.f(fc6Var.e).k(lq7.F2, Long.valueOf(fc6Var.j()));
+                break;
+            case 4:
+            case 7:
+                fc6Var.G();
+                break;
+            case 5:
+                fc6Var.B();
+                break;
+            case 6:
+                if (!fc6Var.w) {
+                    fc6Var.x();
+                    break;
+                }
+                break;
+            case 8:
+                fc6Var.A();
+                break;
+            default:
+                fc6Var.f();
+                break;
         }
-        int i = pqb.h5;
-        int i2 = pqb.i5;
-        int w0 = pqb.w0(null, i, false);
-        int w02 = pqb.w0(null, i2, false);
-        int i3 = this.i;
-        Paint paint = this.b;
-        Matrix matrix = this.e;
-        if (i3 != w0 || this.j != w02) {
-            this.i = w0;
-            this.j = w02;
-            int x0 = gl.x0(w02, w0);
-            paint.setColor(w02);
-            float M = gl.M(500.0f);
-            this.g = M;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{w02, x0, w02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
-            this.d = linearGradient;
-            linearGradient.setLocalMatrix(matrix);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
-        }
-        Rect bounds = getBounds();
-        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long abs = Math.abs(this.c - elapsedRealtime);
-        if (abs > 17) {
-            abs = 16;
-        }
-        this.c = elapsedRealtime;
-        this.f = uv6.d(abs, this.g, 1800.0f, this.f);
-        while (true) {
-            float f = this.f;
-            float f2 = this.g * 2.0f;
-            if (f < f2) {
-                matrix.setTranslate(f, 0.0f);
-                this.d.setLocalMatrix(matrix);
-                this.h.invalidate();
-                return;
-            }
-            this.f = f - f2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -8,7 +8,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tk1 {
     public final long[] a;
@@ -47,7 +47,7 @@ public final class tk1 {
         int i5;
         int i6;
         ?? obj = new Object();
-        obj.g = ep7.d4;
+        obj.g = lq7.d4;
         if (z) {
             long j6 = j - j2;
             if (j6 == 0) {
@@ -206,7 +206,7 @@ public final class tk1 {
             if (i == 0) {
                 staticLayoutArr = staticLayoutArr2;
             }
-            staticLayout = new StaticLayout(charSequence, textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            staticLayout = new StaticLayout(charSequence, textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             staticLayoutArr[i2] = staticLayout;
         }
         canvas.save();
@@ -218,10 +218,10 @@ public final class tk1 {
     public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
         if (i2 != 1) {
             if (i2 != 2) {
-                return gl.p0((int) j, 0);
+                return hl.p0((int) j, 0);
             }
             if (i != 1) {
-                return b2b.a1(false, "XTR ".concat(sc6.E(j, ' ')), 0.65f, null);
+                return h3b.a1(false, "XTR ".concat(xd6.E(j, ' ')), 0.65f, null);
             }
             return "≈" + di0.h().e(j, "USD");
         }
@@ -238,6 +238,6 @@ public final class tk1 {
             this.h.setGroupingUsed(false);
         }
         this.h.setMaximumFractionDigits(j <= 1000000000 ? 6 : 2);
-        return kj1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -gl.M(0.66f), false);
+        return kj1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -hl.M(0.66f), false);
     }
 }

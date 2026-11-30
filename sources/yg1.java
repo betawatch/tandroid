@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class yg1 {
     public boolean a;
@@ -38,7 +38,7 @@ public final class yg1 {
         while (i < size) {
             TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
             i++;
-            if (this.j == fg3.n(tL_myBoost.peer)) {
+            if (this.j == ig3.n(tL_myBoost.peer)) {
                 this.i++;
             }
         }
@@ -70,20 +70,20 @@ public final class yg1 {
                 i3++;
                 TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
                 TLRPC.Peer peer = tL_myBoost5.peer;
-                if (peer != null && fg3.n(peer) != (-this.k.id)) {
+                if (peer != null && ig3.n(peer) != (-this.k.id)) {
                     arrayList3.add(tL_myBoost5);
                 }
             }
             if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
                 TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                this.c = fg3.n(tL_myBoost6.peer);
+                this.c = ig3.n(tL_myBoost6.peer);
                 this.g = tL_myBoost6.slot;
                 this.a = true;
             } else if (arrayList3.size() >= 1) {
                 this.e = true;
                 if (!on0.k()) {
                     TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                    this.c = fg3.n(tL_myBoost7.peer);
+                    this.c = ig3.n(tL_myBoost7.peer);
                     this.g = tL_myBoost7.slot;
                 }
                 this.a = true;

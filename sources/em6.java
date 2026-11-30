@@ -1,195 +1,57 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class em6 extends wsd {
-    public int a;
-    public final TL_iv.PageBlock b;
-    public TL_iv.textConcat c = new TL_iv.textConcat();
+public final class em6 extends LinearLayout implements hq7 {
+    public final de0 a;
+    public final int b;
 
-    public em6(TL_iv.PageBlock pageBlock) {
-        this.b = pageBlock;
+    public em6(Context context) {
+        super(context);
+        this.b = wec.t0;
+        setPadding(0, hl.M(12.0f), 0, hl.M(12.0f));
+        setOrientation(1);
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        addView(de0Var, rwe.t(lq7.o1, lq7.o1, 49, 0, 2, 0, 0));
     }
 
-    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
-        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
-    }
-
-    @Override // wsd
-    public final void a(jk0 jk0Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
+    public final void a() {
+        int i = this.b;
+        TLRPC.TL_messages_stickerSet q0 = qu6.d0(i).q0("tg_placeholders_android");
+        if (q0 == null) {
+            q0 = qu6.d0(i).o0("tg_placeholders_android");
         }
-        this.a = i + 1;
-        try {
-            v(jk0Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // wsd
-    public final void b(h11 h11Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(h11Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // wsd
-    public final void c(gk2 gk2Var) {
-        TL_iv.textFixed textfixed = new TL_iv.textFixed();
-        textfixed.text = hm6.l(gk2Var.h);
-        w(textfixed);
-    }
-
-    @Override // wsd
-    public final void d(p53 p53Var) {
-        if (p53Var instanceof mfb) {
-            TL_iv.textStrike textstrike = new TL_iv.textStrike();
-            textstrike.text = y(p53Var);
-            w(textstrike);
-        } else if (p53Var instanceof xv5) {
-            w(hm6.h(((xv5) p53Var).g));
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() < 4) {
+            qu6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
         } else {
-            v(p53Var);
+            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
+            this.a.o(mp5.b(document), "104_104", "tgs", yp3.f(document, xrb.a7, 1.0f, null), tL_messages_stickerSet);
         }
     }
 
-    @Override // wsd
-    public final void e(y24 y24Var) {
-        TL_iv.textItalic textitalic = new TL_iv.textItalic();
-        textitalic.text = y(y24Var);
-        w(textitalic);
-    }
-
-    @Override // wsd
-    public final void i(dn5 dn5Var) {
-        w(y(dn5Var));
-    }
-
-    @Override // wsd
-    public final void k(f86 f86Var) {
-        if (!(f86Var instanceof uv5)) {
-            v(f86Var);
-            return;
-        }
-        if (!this.c.texts.isEmpty()) {
-            w(hm6.l("\n"));
-        }
-        w(hm6.h(((uv5) f86Var).g));
-        w(hm6.l("\n"));
-    }
-
-    @Override // wsd
-    public final void l(m86 m86Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(m86Var);
-        } finally {
-            this.a--;
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
     }
 
-    @Override // wsd
-    public final void m(zv7 zv7Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(zv7Var);
-        } finally {
-            this.a--;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        lq7.f(this.b).b(this, lq7.y0);
     }
 
-    @Override // wsd
-    public final void n(xz7 xz7Var) {
-        if (!this.c.texts.isEmpty()) {
-            w(hm6.l("\n\n"));
-        }
-        v(xz7Var);
-    }
-
-    @Override // wsd
-    public final void o(fnb fnbVar) {
-        w(hm6.l(fnbVar.g));
-    }
-
-    @Override // wsd
-    public final void q(gk2 gk2Var) {
-        w(hm6.l(gk2Var.h));
-    }
-
-    @Override // wsd
-    public final void r(y24 y24Var) {
-        w(hm6.l("\n"));
-    }
-
-    @Override // wsd
-    public final void s(dn5 dn5Var) {
-        String str = dn5Var.h;
-        if (str == null) {
-            str = "";
-        }
-        String trim = str.trim();
-        if (trim.startsWith("mailto:")) {
-            TL_iv.RichText textemail = new TL_iv.textEmail();
-            textemail.text = y(dn5Var);
-            textemail.email = trim.substring(7);
-            w(textemail);
-            return;
-        }
-        if (trim.startsWith("tel:")) {
-            TL_iv.textPhone textphone = new TL_iv.textPhone();
-            textphone.text = y(dn5Var);
-            textphone.phone = trim.substring(4);
-            w(textphone);
-            return;
-        }
-        TL_iv.RichText texturl = new TL_iv.textUrl();
-        texturl.text = y(dn5Var);
-        texturl.url = trim;
-        w(texturl);
-    }
-
-    @Override // wsd
-    public final void t(y24 y24Var) {
-        w(hm6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
-    }
-
-    @Override // wsd
-    public final void u(y24 y24Var) {
-        TL_iv.textBold textbold = new TL_iv.textBold();
-        textbold.text = y(y24Var);
-        w(textbold);
-    }
-
-    public final void w(TL_iv.RichText richText) {
-        this.c.texts.add(richText);
-    }
-
-    public final TL_iv.RichText y(dk6 dk6Var) {
-        TL_iv.textConcat textconcat = this.c;
-        this.c = new TL_iv.textConcat();
-        v(dk6Var);
-        TL_iv.RichText x = x(this.c);
-        this.c = textconcat;
-        return x;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        lq7.f(this.b).n(this, lq7.y0);
     }
 }

@@ -1,23 +1,17 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class yie {
-    public static w73 a(ee9 ee9Var, String str, v49 v49Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = b5f.d(str, v49Var.c);
-        long j = v49Var.a;
-        long j2 = v49Var.b;
-        String a = ee9Var.a();
-        if (a == null) {
-            a = b5f.d(((xg0) ee9Var.b.get(0)).a, v49Var.c).toString();
+    public static final ix2 a(xx2 xx2Var) {
+        if (xx2Var.get(sh5.c) == null) {
+            xx2Var = xx2Var.plus(new kx5());
         }
-        String str2 = a;
-        yye.l(d, "The uri must be set.");
-        return new w73(d, 1, null, wb9.h, j, j2, str2, i);
+        return new ix2(xx2Var);
+    }
+
+    public static final Object b(kt4 kt4Var, kx2 kx2Var) {
+        ay9 ay9Var = new ay9(kx2Var, kx2Var.getContext());
+        return s6f.a(ay9Var, ay9Var, kt4Var);
     }
 }

@@ -16,17 +16,17 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class de0 extends View {
-    public enb E;
+    public mob E;
     private Path F;
     public ColorMatrixColorFilter G;
     public ImageReceiver a;
     public ImageReceiver b;
     public int c;
     public int d;
-    public vl e;
+    public wl e;
     public ColorFilter f;
     public rb0 h;
     public boolean n;
@@ -86,11 +86,11 @@ public class de0 extends View {
             measuredWidth = i2;
             measuredHeight = i;
         }
-        float M = this.E.c + gl.M(18.0f);
-        float M2 = gl.M(28.0f);
+        float M = this.E.c + hl.M(18.0f);
+        float M2 = hl.M(28.0f);
         float f = (measuredWidth - M) / 2.0f;
         float f2 = measuredHeight / 2.0f;
-        RectF rectF = gl.P;
+        RectF rectF = hl.P;
         float f3 = M2 / 2.0f;
         rectF.set(f, f2 - f3, M + f, f2 + f3);
         this.F.addRoundRect(rectF, f3, f3, Path.Direction.CW);
@@ -105,7 +105,7 @@ public class de0 extends View {
             this.b.setAlpha(alpha);
             this.b.p1 = null;
         }
-        this.E.c(f + gl.M(9.0f), f2, 1.0f, -1, canvas);
+        this.E.c(f + hl.M(9.0f), f2, 1.0f, -1, canvas);
         canvas.restore();
     }
 
@@ -124,7 +124,7 @@ public class de0 extends View {
         f();
     }
 
-    public vl getAnimatedEmojiDrawable() {
+    public wl getAnimatedEmojiDrawable() {
         return this.e;
     }
 
@@ -133,7 +133,7 @@ public class de0 extends View {
         if (rb0Var != null) {
             return rb0Var;
         }
-        rb0 rb0Var2 = new rb0((kqb) null);
+        rb0 rb0Var2 = new rb0((trb) null);
         this.h = rb0Var2;
         return rb0Var2;
     }
@@ -146,31 +146,31 @@ public class de0 extends View {
         return this.a.X0;
     }
 
-    public final void h(int i, long j, io5 io5Var, io5 io5Var2, Object obj, String str, String str2, String str3) {
-        this.a.Z(io5Var, str, io5Var2, str2, null, j, str3, obj, i);
+    public final void i(int i, long j, mp5 mp5Var, mp5 mp5Var2, Object obj, String str, String str2, String str3) {
+        this.a.Z(mp5Var, str, mp5Var2, str2, null, j, str3, obj, i);
         f();
     }
 
-    public final void j(io5 io5Var, String str, io5 io5Var2, String str2, int i, Object obj) {
-        m(io5Var, str, io5Var2, str2, null, null, i, obj);
+    public final void j(mp5 mp5Var, String str, mp5 mp5Var2, String str2, int i, Object obj) {
+        m(mp5Var, str, mp5Var2, str2, null, null, i, obj);
     }
 
-    public final void k(io5 io5Var, String str, io5 io5Var2, String str2, Drawable drawable, Object obj) {
-        this.a.Y(io5Var, str, io5Var2, str2, null, null, drawable, 0L, null, obj, 1);
+    public final void k(mp5 mp5Var, String str, mp5 mp5Var2, String str2, Drawable drawable, Object obj) {
+        this.a.Y(mp5Var, str, mp5Var2, str2, null, null, drawable, 0L, null, obj, 1);
         f();
     }
 
-    public final void m(io5 io5Var, String str, io5 io5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
-        this.a.Z(io5Var, str, io5Var2, str2, drawable, i, str3, obj, 0);
+    public final void m(mp5 mp5Var, String str, mp5 mp5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
+        this.a.Z(mp5Var, str, mp5Var2, str2, drawable, i, str3, obj, 0);
         f();
     }
 
-    public final void n(io5 io5Var, String str, Drawable drawable, Object obj) {
-        m(io5Var, str, null, null, drawable, null, 0, obj);
+    public final void n(mp5 mp5Var, String str, Drawable drawable, Object obj) {
+        m(mp5Var, str, null, null, drawable, null, 0, obj);
     }
 
-    public final void o(io5 io5Var, String str, String str2, Drawable drawable, Object obj) {
-        m(io5Var, str, null, null, drawable, str2, 0, obj);
+    public final void o(mp5 mp5Var, String str, String str2, Drawable drawable, Object obj) {
+        m(mp5Var, str, null, null, drawable, str2, 0, obj);
     }
 
     @Override // android.view.View
@@ -183,9 +183,9 @@ public class de0 extends View {
         if (this.s) {
             this.b.I();
         }
-        vl vlVar = this.e;
-        if (vlVar != null) {
-            vlVar.b(this);
+        wl wlVar = this.e;
+        if (wlVar != null) {
+            wlVar.b(this);
         }
     }
 
@@ -199,9 +199,9 @@ public class de0 extends View {
         if (this.s) {
             this.b.K();
         }
-        vl vlVar = this.e;
-        if (vlVar != null) {
-            vlVar.o(this);
+        wl wlVar = this.e;
+        if (wlVar != null) {
+            wlVar.o(this);
         }
     }
 
@@ -209,11 +209,11 @@ public class de0 extends View {
     public void onDraw(Canvas canvas) {
         int i;
         ColorFilter colorFilter;
-        vl vlVar = this.e;
-        ImageReceiver imageReceiver = vlVar != null ? vlVar.k : this.a;
+        wl wlVar = this.e;
+        ImageReceiver imageReceiver = wlVar != null ? wlVar.k : this.a;
         if (imageReceiver != null) {
-            if (vlVar != null && (colorFilter = this.f) != null) {
-                vlVar.setColorFilter(colorFilter);
+            if (wlVar != null && (colorFilter = this.f) != null) {
+                wlVar.setColorFilter(colorFilter);
             }
             int i2 = this.c;
             if (i2 == -1 || (i = this.d) == -1) {
@@ -245,11 +245,11 @@ public class de0 extends View {
     }
 
     public final void p(String str, String str2, Drawable drawable) {
-        m(io5.g(str), str2, null, null, drawable, null, 0, null);
+        m(mp5.g(str), str2, null, null, drawable, null, 0, null);
     }
 
-    public final void q(io5 io5Var, String str, Drawable drawable, Object obj) {
-        m(io5Var, str, null, null, drawable, null, 0, obj);
+    public final void q(mp5 mp5Var, String str, Drawable drawable, Object obj) {
+        m(mp5Var, str, null, null, drawable, null, 0, obj);
     }
 
     public final void r() {
@@ -260,17 +260,17 @@ public class de0 extends View {
         this.a.o0(i, i2, true);
     }
 
-    public void setAnimatedEmojiDrawable(vl vlVar) {
-        vl vlVar2 = this.e;
-        if (vlVar2 == vlVar) {
+    public void setAnimatedEmojiDrawable(wl wlVar) {
+        wl wlVar2 = this.e;
+        if (wlVar2 == wlVar) {
             return;
         }
-        if (this.n && vlVar2 != null) {
-            vlVar2.o(this);
+        if (this.n && wlVar2 != null) {
+            wlVar2.o(this);
         }
-        this.e = vlVar;
-        if (this.n && vlVar != null) {
-            vlVar.b(this);
+        this.e = wlVar;
+        if (this.n && wlVar != null) {
+            wlVar.b(this);
         }
         invalidate();
     }
@@ -281,7 +281,7 @@ public class de0 extends View {
 
     public void setBlurAllowed(boolean z) {
         if (this.n) {
-            wtb.i("You should call setBlurAllowed(...) only when detached!");
+            llb.g("You should call setBlurAllowed(...) only when detached!");
             return;
         }
         this.s = z;
@@ -295,11 +295,11 @@ public class de0 extends View {
             this.E = null;
             return;
         }
-        this.E = new enb(charSequence, 16.5f, gl.o());
+        this.E = new mob(charSequence, 16.5f, hl.o());
         if (this.G == null) {
             ColorMatrix colorMatrix = new ColorMatrix();
             colorMatrix.setSaturation(1.2f);
-            gl.h(colorMatrix, -0.2f);
+            hl.h(colorMatrix, -0.2f);
             this.G = new ColorMatrixColorFilter(colorMatrix);
         }
     }
@@ -315,7 +315,7 @@ public class de0 extends View {
 
     public void setHasBlur(boolean z) {
         if (z && !this.s) {
-            wtb.i("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
+            llb.g("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
             return;
         }
         this.r = z;

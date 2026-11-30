@@ -1,27 +1,53 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class oxd {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
+public final class oxd extends ConnectivityManager.NetworkCallback {
+    public final /* synthetic */ vxd a;
+
+    public oxd(vxd vxdVar) {
+        this.a = vxdVar;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLost(Network network) {
+        vxd vxdVar = this.a;
+        synchronized (vxdVar.h) {
+            if (vxdVar.d == null || vxdVar.e == null) {
+                return;
+            }
+            vxd.j.b("the network is lost", new Object[0]);
+            if (vxdVar.e.remove(network)) {
+                vxdVar.d.remove(network);
+            }
+            vxdVar.b();
         }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onUnavailable() {
+        vxd vxdVar = this.a;
+        synchronized (vxdVar.h) {
+            if (vxdVar.d == null || vxdVar.e == null) {
+                return;
+            }
+            vxd.j.b("all networks are unavailable.", new Object[0]);
+            vxdVar.d.clear();
+            vxdVar.e.clear();
+            vxdVar.b();
         }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
     }
 }

@@ -1,42 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class w2c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e3c b;
+public final class w2c implements View.OnClickListener {
+    public final /* synthetic */ r3c a;
 
-    public /* synthetic */ w2c(e3c e3cVar, byte b) {
-        this.a = b;
-        this.b = e3cVar;
+    public w2c(r3c r3cVar) {
+        this.a = r3cVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        e3c e3cVar = this.b;
-        switch (b) {
-            case 0:
-                if (e3cVar.b0 == animator) {
-                    e3cVar.b0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (e3cVar.k0 == animator) {
-                    e3cVar.k0 = null;
-                }
-                e3cVar.b(1.0f);
-                break;
-            default:
-                if (e3cVar.K == animator) {
-                    e3cVar.K = null;
-                    break;
-                }
-                break;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        r3c r3cVar = this.a;
+        if (r3cVar.N) {
+            jj.g0(r3cVar, -r3cVar.a, null, r3cVar.e(), null, false, r3cVar.K, new bf1(this, (byte) 7), r3cVar.getResourceProvider());
+            return;
         }
+        r3cVar.getMessagesController().k(r3cVar.a, r3cVar.getUserConfig().f(), null, r3cVar, false, new sp4(r3cVar, (byte) 3), new r2c(r3cVar));
+        lq7.e().k(lq7.L4, new Object[0]);
+        r3cVar.R0(false);
     }
 }

@@ -1,49 +1,39 @@
 // default package
 
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n15 implements OnCompleteListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yt2 b;
+public abstract class n15 extends FrameLayout {
+    public final LinearLayout a;
+    public float b;
+    public final Rect c;
+    public final Rect d;
+    public final Paint e;
 
-    public /* synthetic */ n15(yt2 yt2Var, byte b) {
-        this.a = b;
-        this.b = yt2Var;
+    public n15(Context context) {
+        super(context);
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new Paint(1);
+        setPadding(hl.M(8.0f), hl.M(8.0f), hl.M(8.0f), hl.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(0);
+        addView(linearLayout, rwe.c(-1.0f, -1));
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        yt2 yt2Var = this.b;
-        switch (b) {
-            case 0:
-                if (task.getException() == null) {
-                    yt2Var.accept((Location) task.getResult());
-                    break;
-                }
-                break;
-            default:
-                try {
-                    task.getResult(zn.class);
-                    yt2Var.accept(0);
-                    break;
-                } catch (zn e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode == 6) {
-                        yt2Var.accept(1);
-                        return;
-                    } else {
-                        if (statusCode == 8502) {
-                            yt2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                }
-        }
+    public void setLensVisibility(float f) {
+        this.b = f;
+        int M = hl.M(f * 7.0f);
+        Rect rect = this.c;
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 }

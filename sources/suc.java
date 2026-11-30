@@ -1,53 +1,60 @@
 // default package
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class suc extends fu4 {
-    public final /* synthetic */ uuc j0;
+public final class suc extends FrameLayout implements qrb {
+    public final trb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public suc(uuc uucVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = uucVar;
+    public suc(Context context, trb trbVar) {
+        super(context);
+        this.a = trbVar;
+        setPadding(hl.M(36.0f), hl.M(8.0f), hl.M(36.0f), hl.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, rwe.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, rwe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        ls2.s(textView, 1, 14.0f);
+        TextView m = tn8.m(linearLayout, textView, rwe.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, rwe.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    @Override // fu4
-    public final void h() {
-        uuc uucVar = this.j0;
-        if (uucVar.e == this) {
-            uucVar.h();
-        }
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
-    @Override // fu4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.z6));
     }
 
-    @Override // fu4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override // fu4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override // fu4, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.j0.y && super.onTouchEvent(motionEvent);
+    @Override // qrb
+    public final void updateColors() {
+        int i = xrb.G6;
+        trb trbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(xrb.v0(i, trbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(xrb.v0(i, trbVar));
+        this.d.setTextColor(xrb.v0(xrb.z6, trbVar));
     }
 }

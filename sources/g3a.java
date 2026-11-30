@@ -1,25 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class g3a extends fn8 {
-    public final /* synthetic */ h3a N;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class g3a {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final v5c[] c;
+    public final sv4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g3a(h3a h3aVar, Context context) {
-        super(2, null, context);
-        this.N = h3aVar;
+    public g3a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new v5c[list.size()];
+                sv4 sv4Var = new sv4(new dxb(this, (byte) 6));
+                this.d = sv4Var;
+                sv4Var.o(3);
+                break;
+            default:
+                this.b = list;
+                this.c = new v5c[list.size()];
+                this.d = new sv4(new pi9(this, (byte) 23));
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        h3a h3aVar = this.N;
-        if (h3aVar.getParent() instanceof View) {
-            ((View) h3aVar.getParent()).invalidate();
+    public final void a(long j, i18 i18Var) {
+        if (i18Var.a() >= 9) {
+            int m = i18Var.m();
+            int m2 = i18Var.m();
+            int A = i18Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, i18Var);
+            }
+        }
+    }
+
+    public final void b(r84 r84Var, iac iacVar) {
+        byte b = this.a;
+        List list = this.b;
+        v5c[] v5cVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < v5cVarArr.length; i++) {
+                    iacVar.a();
+                    iacVar.b();
+                    v5c e0 = r84Var.e0(iacVar.d, 3);
+                    np4 np4Var = (np4) list.get(i);
+                    String str = np4Var.t;
+                    u0f.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = np4Var.a;
+                    if (str2 == null) {
+                        iacVar.b();
+                        str2 = iacVar.e;
+                    }
+                    mp4 mp4Var = new mp4();
+                    mp4Var.a = str2;
+                    mp4Var.r = oi7.n("video/mp2t");
+                    mp4Var.s = oi7.n(str);
+                    mp4Var.e = np4Var.e;
+                    mp4Var.d = np4Var.d;
+                    mp4Var.S = np4Var.T;
+                    mp4Var.v = np4Var.w;
+                    irb.w(mp4Var, e0);
+                    v5cVarArr[i] = e0;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < v5cVarArr.length; i2++) {
+                    iacVar.a();
+                    iacVar.b();
+                    v5c e02 = r84Var.e0(iacVar.d, 3);
+                    np4 np4Var2 = (np4) list.get(i2);
+                    String str3 = np4Var2.t;
+                    u0f.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    mp4 mp4Var2 = new mp4();
+                    iacVar.b();
+                    mp4Var2.a = iacVar.e;
+                    mp4Var2.r = oi7.n("video/mp2t");
+                    mp4Var2.s = oi7.n(str3);
+                    mp4Var2.e = np4Var2.e;
+                    mp4Var2.d = np4Var2.d;
+                    mp4Var2.S = np4Var2.T;
+                    mp4Var2.v = np4Var2.w;
+                    irb.w(mp4Var2, e02);
+                    v5cVarArr[i2] = e02;
+                }
+                break;
         }
     }
 }

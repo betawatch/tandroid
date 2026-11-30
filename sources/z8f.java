@@ -1,38 +1,201 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class z8f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = a9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    kr5.i(ck9.k(i2, "negative size: "));
-                    return;
-                }
-                a = a9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public static int a(int i, byte[] bArr, int i2, int i3, akd akdVar) {
+        if ((i >>> 3) == 0) {
+            throw new bud("Protocol message contained an invalid tag (zero).");
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            return e(bArr, i2, akdVar);
+        }
+        if (i4 == 1) {
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            return d(bArr, i2, akdVar) + akdVar.a;
+        }
+        if (i4 != 3) {
+            if (i4 == 5) {
+                return i2 + 4;
             }
-            throw new IndexOutOfBoundsException(a);
+            throw new bud("Protocol message contained an invalid tag (zero).");
         }
+        int i5 = (i & (-8)) | 4;
+        int i6 = 0;
+        while (i2 < i3) {
+            i2 = d(bArr, i2, akdVar);
+            i6 = akdVar.a;
+            if (i6 == i5) {
+                break;
+            }
+            i2 = a(i6, bArr, i2, i3, akdVar);
+        }
+        if (i2 > i3 || i6 != i5) {
+            throw bud.b();
+        }
+        return i2;
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : a9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public static int b(int i, byte[] bArr, int i2, int i3, j7e j7eVar, akd akdVar) {
+        if ((i >>> 3) == 0) {
+            throw new bud("Protocol message contained an invalid tag (zero).");
         }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int e = e(bArr, i2, akdVar);
+            j7eVar.a(i, Long.valueOf(akdVar.b));
+            return e;
+        }
+        if (i4 == 1) {
+            j7eVar.a(i, Long.valueOf(h(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int d = d(bArr, i2, akdVar);
+            int i5 = akdVar.a;
+            j7eVar.a(i, i5 == 0 ? kmd.c : kmd.i(d, i5, bArr));
+            return d + i5;
+        }
+        if (i4 != 3) {
+            if (i4 != 5) {
+                throw new bud("Protocol message contained an invalid tag (zero).");
+            }
+            j7eVar.a(i, Integer.valueOf(f(i2, bArr)));
+            return i2 + 4;
+        }
+        j7e b = j7e.b();
+        int i6 = (i & (-8)) | 4;
+        int i7 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int d2 = d(bArr, i2, akdVar);
+            int i8 = akdVar.a;
+            if (i8 == i6) {
+                i7 = i8;
+                i2 = d2;
+                break;
+            }
+            i2 = b(i8, bArr, d2, i3, b, akdVar);
+            i7 = i8;
+        }
+        if (i2 > i3 || i7 != i6) {
+            throw bud.b();
+        }
+        j7eVar.a(i, b);
+        return i2;
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return a9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static int c(int i, byte[] bArr, int i2, akd akdVar) {
+        int i3;
+        int i4 = i & lq7.K1;
+        int i5 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            i3 = b << 7;
+        } else {
+            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
+            int i7 = i2 + 2;
+            byte b2 = bArr[i5];
+            if (b2 >= 0) {
+                akdVar.a = i6 | (b2 << 14);
+                return i7;
+            }
+            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
+            i5 = i2 + 3;
+            byte b3 = bArr[i7];
+            if (b3 >= 0) {
+                i3 = b3 << 21;
+            } else {
+                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
+                int i9 = i2 + 4;
+                byte b4 = bArr[i5];
+                if (b4 >= 0) {
+                    akdVar.a = i8 | (b4 << 28);
+                    return i9;
+                }
+                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
+                while (true) {
+                    int i11 = i9 + 1;
+                    if (bArr[i9] >= 0) {
+                        akdVar.a = i10;
+                        return i11;
+                    }
+                    i9 = i11;
+                }
+            }
         }
-        if (i2 >= 0) {
-            return a9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        akdVar.a = i4 | i3;
+        return i5;
+    }
+
+    public static int d(byte[] bArr, int i, akd akdVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return c(b, bArr, i2, akdVar);
         }
-        kr5.i(ck9.k(i2, "negative size: "));
-        return null;
+        akdVar.a = b;
+        return i2;
+    }
+
+    public static int e(byte[] bArr, int i, akd akdVar) {
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            akdVar.b = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
+        }
+        akdVar.b = j2;
+        return i3;
+    }
+
+    public static int f(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int g(byte[] bArr, int i, akd akdVar) {
+        int d = d(bArr, i, akdVar);
+        int i2 = akdVar.a;
+        if (i2 == 0) {
+            akdVar.c = "";
+            return d;
+        }
+        int i3 = d + i2;
+        if (!s9e.a.b(bArr, d, i3)) {
+            throw new bud("Protocol message had invalid UTF-8.");
+        }
+        akdVar.c = new String(bArr, d, i2, ksd.a);
+        return i3;
+    }
+
+    public static long h(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public static int i(byte[] bArr, int i, akd akdVar) {
+        int d = d(bArr, i, akdVar);
+        int i2 = akdVar.a;
+        if (i2 == 0) {
+            akdVar.c = kmd.c;
+            return d;
+        }
+        akdVar.c = kmd.i(d, i2, bArr);
+        return d + i2;
     }
 }

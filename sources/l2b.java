@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class l2b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public long f;
-    public long g;
-    public float h;
-    public float i;
-    public final /* synthetic */ m2b j;
+public final class l2b extends m01 {
+    public final /* synthetic */ d51 d;
 
-    public l2b(m2b m2bVar) {
-        this.j = m2bVar;
+    public l2b(d51 d51Var) {
+        this.d = d51Var;
+    }
+
+    @Override // m01
+    public final void b() {
+        this.d.setLoading(false);
     }
 }

@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class t70 implements us7 {
+public final class t70 implements cu7 {
     public static final t70 a = new t70();
-    public static final ob4 b = ob4.c("processName");
-    public static final ob4 c = ob4.c("pid");
-    public static final ob4 d = ob4.c("importance");
-    public static final ob4 e = ob4.c("defaultProcess");
+    public static final ub4 b = ub4.c("processName");
+    public static final ub4 c = ub4.c("pid");
+    public static final ub4 d = ub4.c("importance");
+    public static final ub4 e = ub4.c("defaultProcess");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        sq8 sq8Var = (sq8) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, sq8Var.a);
-        vs7Var.e(c, sq8Var.b);
-        vs7Var.e(d, sq8Var.c);
-        vs7Var.d(e, sq8Var.d);
+        as8 as8Var = (as8) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, as8Var.a);
+        du7Var.e(c, as8Var.b);
+        du7Var.e(d, as8Var.c);
+        du7Var.d(e, as8Var.d);
     }
 }

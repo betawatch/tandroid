@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class u70 implements us7 {
+public final class u70 implements cu7 {
     public static final u70 a = new u70();
-    public static final ob4 b = ob4.c("eventType");
-    public static final ob4 c = ob4.c("sessionData");
-    public static final ob4 d = ob4.c("applicationInfo");
+    public static final ub4 b = ub4.c("eventType");
+    public static final ub4 c = ub4.c("sessionData");
+    public static final ub4 d = ub4.c("applicationInfo");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        hca hcaVar = (hca) obj;
-        vs7 vs7Var = (vs7) obj2;
-        hcaVar.getClass();
-        vs7Var.a(b, s54.b);
-        vs7Var.a(c, hcaVar.a);
-        vs7Var.a(d, hcaVar.b);
+        nda ndaVar = (nda) obj;
+        du7 du7Var = (du7) obj2;
+        ndaVar.getClass();
+        du7Var.a(b, u54.b);
+        du7Var.a(c, ndaVar.a);
+        du7Var.a(d, ndaVar.b);
     }
 }

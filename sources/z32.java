@@ -27,7 +27,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.StringTokenizer;
-import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
@@ -37,16 +36,16 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class z32 extends k12 {
     public final y32 E;
     public final v22 F;
     public final r7 G;
     public final r7 H;
-    public final oi4 I;
+    public final vi4 I;
     public AnimatorSet J;
-    public final pl4 K;
+    public final ul4 K;
     public boolean L;
     public final m32 M;
     public float N;
@@ -64,17 +63,17 @@ public final class z32 extends k12 {
     public boolean c0;
     public boolean d0;
     public boolean e0;
-    public final zj f0;
+    public final ak f0;
     public ValueAnimator g0;
     public byte n;
     public final n32 r;
     public final n32 s;
     public final r32 w;
     public final r32 x;
-    public final pe4 y;
+    public final ve4 y;
 
-    public z32(int i, s12 s12Var, kqb kqbVar, Context context) {
-        super(s12Var, kqbVar, context);
+    public z32(int i, s12 s12Var, trb trbVar, Context context) {
+        super(s12Var, trbVar, context);
         Cursor cursor;
         final byte b = 0;
         this.Q = false;
@@ -83,7 +82,7 @@ public final class z32 extends k12 {
         this.U = new HashMap();
         this.W = -1;
         int i2 = 3;
-        this.f0 = new zj(this, (byte) 3);
+        this.f0 = new ak(this, (byte) 3);
         r32 r32Var = new r32(this, context);
         this.w = r32Var;
         final byte b2 = 1;
@@ -91,7 +90,7 @@ public final class z32 extends k12 {
         byte b3 = 2;
         boolean z = i == 2;
         this.e0 = z;
-        this.d0 = kha.I0;
+        this.d0 = qia.I0;
         try {
             if (z) {
                 try {
@@ -103,16 +102,16 @@ public final class z32 extends k12 {
                             long j2 = query.getLong(i2);
                             String string = query.getString(4);
                             cursor = query;
-                            if (j <= ce7.s1(pdc.t0).l4.a1.f() * 1000) {
+                            if (j <= ef7.s1(wec.t0).l4.b1.f() * 1000) {
                                 try {
-                                    if (j2 <= ce7.s1(pdc.t0).l4.Z0.f() && (TextUtils.isEmpty(string) || "audio/mpeg".equals(string) || !"audio/mpeg4".equals(string))) {
+                                    if (j2 <= ef7.s1(wec.t0).l4.a1.f() && (TextUtils.isEmpty(string) || "audio/mpeg".equals(string) || !"audio/mpeg4".equals(string))) {
                                         s32 s32Var = new s32();
                                         s32Var.b = file.getName();
                                         s32Var.f = file;
                                         String name = file.getName();
                                         String[] split = name.split("\\.");
                                         s32Var.d = split.length > 1 ? split[split.length - 1] : "?";
-                                        s32Var.c = gl.j0(file.length(), false, false);
+                                        s32Var.c = hl.j0(file.length(), false, false);
                                         String lowerCase = name.toLowerCase();
                                         if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif") || lowerCase.endsWith(".jpeg")) {
                                             s32Var.e = file.getAbsolutePath();
@@ -143,14 +142,14 @@ public final class z32 extends k12 {
                     }
                     query.close();
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             } else {
                 O(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS));
                 Collections.sort((ArrayList) r32Var.h, new j32(this, (byte) 1));
             }
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
         this.c0 = false;
         if (!this.Q) {
@@ -172,43 +171,43 @@ public final class z32 extends k12 {
                 a.b.registerReceiver(this.f0, intentFilter);
             }
         }
-        r6 u = this.b.U2.u();
-        r7 a = u.a(0, R.drawable.outline_header_search);
+        r6 t = this.b.U2.t();
+        r7 a = t.a(0, R.drawable.outline_header_search);
         a.N();
         a.I = new q10(this, b3);
         this.G = a;
-        a.setSearchFieldHint(sc6.M0(2131745556, null));
-        a.setContentDescription(sc6.M0(2131745556, null));
+        a.setSearchFieldHint(xd6.M0(2131745556, null));
+        a.setContentDescription(xd6.M0(2131745556, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        int i3 = pqb.j5;
-        nrb.X(searchField, i3, kqbVar);
-        nrb.v(searchField, i3, kqbVar);
-        nrb.D(searchField, pqb.Me, kqbVar);
-        r7 a2 = u.a(6, this.d0 ? R.drawable.msg_contacts_time : R.drawable.msg_contacts_name);
+        int i3 = xrb.j5;
+        vsb.X(searchField, i3, trbVar);
+        vsb.v(searchField, i3, trbVar);
+        vsb.D(searchField, xrb.Me, trbVar);
+        r7 a2 = t.a(6, this.d0 ? R.drawable.msg_contacts_time : R.drawable.msg_contacts_name);
         this.H = a2;
-        a2.setContentDescription(sc6.M0(2131754887, null));
-        pl4 pl4Var = new pl4(context, kqbVar);
-        this.K = pl4Var;
-        addView(pl4Var);
-        m32 m32Var = new m32(this, context, pl4Var, kqbVar);
+        a2.setContentDescription(xd6.M0(2131754887, null));
+        ul4 ul4Var = new ul4(context, trbVar);
+        this.K = ul4Var;
+        addView(ul4Var);
+        m32 m32Var = new m32(this, context, ul4Var, trbVar);
         this.M = m32Var;
-        addView(m32Var, que.c(-1.0f, -1));
+        addView(m32Var, rwe.c(-1.0f, -1));
         m32Var.setVisibility(8);
         m32Var.setOnTouchListener(new e02((byte) 1));
-        n32 n32Var = new n32(this, context, kqbVar, (byte) 0);
+        n32 n32Var = new n32(this, context, trbVar, (byte) 0);
         this.s = n32Var;
         n32Var.setSectionsType(2);
         n32Var.setVerticalScrollBarEnabled(false);
-        pe4 pe4Var = new pe4(gl.M(56.0f), 0, n32Var);
-        this.y = pe4Var;
-        n32Var.setLayoutManager(pe4Var);
+        ve4 ve4Var = new ve4(hl.M(56.0f), 0, n32Var);
+        this.y = ve4Var;
+        n32Var.setLayoutManager(ve4Var);
         n32Var.setClipToPadding(false);
         r32 r32Var2 = new r32(this, context);
         this.x = r32Var2;
         n32Var.setAdapter(r32Var2);
-        addView(n32Var, que.c(-1.0f, -1));
+        addView(n32Var, rwe.c(-1.0f, -1));
         n32Var.setVisibility(8);
-        n32 n32Var2 = new n32(this, context, kqbVar, (byte) 1);
+        n32 n32Var2 = new n32(this, context, trbVar, (byte) 1);
         this.r = n32Var2;
         n32Var2.u1();
         setBlur3Capture(n32Var2);
@@ -217,23 +216,23 @@ public final class z32 extends k12 {
         this.f = true;
         n32Var2.setSectionsType(2);
         n32Var2.setVerticalScrollBarEnabled(false);
-        v22 v22Var = new v22(this, gl.M(56.0f) + gl.m, n32Var2, b2);
+        v22 v22Var = new v22(this, hl.M(56.0f) + hl.m, n32Var2, b2);
         this.F = v22Var;
         n32Var2.setLayoutManager(v22Var);
         n32Var2.setClipToPadding(false);
         n32Var2.setAdapter(this.w);
-        addView(n32Var2, que.c(-1.0f, -1));
+        addView(n32Var2, rwe.c(-1.0f, -1));
         this.E = new y32(this, context);
         n32Var2.setOnScrollListener(new y(this, (byte) 19));
-        n32Var2.setOnItemClickListener(new z89(this) { // from class: i32
+        n32Var2.setOnItemClickListener(new fa9(this) { // from class: i32
             public final /* synthetic */ z32 b;
 
             {
                 this.b = this;
             }
 
-            @Override // z89
-            public final void e(int i4, View view) {
+            @Override // fa9
+            public final void d(int i4, View view) {
                 byte b4 = b;
                 z32 z32Var = this.b;
                 switch (b4) {
@@ -241,40 +240,40 @@ public final class z32 extends k12 {
                         z32Var.Q(i4, view);
                         break;
                     default:
-                        oi4 oi4Var = z32Var.I;
-                        oi4Var.L0(true);
+                        vi4 vi4Var = z32Var.I;
+                        vi4Var.L0(true);
                         y32 y32Var = z32Var.E;
-                        ArrayList arrayList = oi4Var.f3;
-                        mi4 mi4Var = arrayList.isEmpty() ? oi4.k3[i4] : (mi4) arrayList.get(i4);
+                        ArrayList arrayList = vi4Var.f3;
+                        ti4 ti4Var = arrayList.isEmpty() ? vi4.k3[i4] : (ti4) arrayList.get(i4);
                         s12 s12Var2 = y32Var.Y.b;
                         ArrayList arrayList2 = y32Var.S;
                         if (!arrayList2.isEmpty()) {
                             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                                if (mi4Var.b((mi4) arrayList2.get(i5))) {
+                                if (ti4Var.b((ti4) arrayList2.get(i5))) {
                                     break;
                                 }
                             }
                         }
-                        arrayList2.add(mi4Var);
-                        s12Var2.U2.setSearchFilter(mi4Var);
+                        arrayList2.add(ti4Var);
+                        s12Var2.U2.setSearchFilter(ti4Var);
                         s12Var2.U2.setSearchFieldText("");
                         y32Var.a0(null, null, true);
                         break;
                 }
             }
         });
-        n32Var2.setOnItemLongClickListener(new td1((Object) this, (byte) 16));
-        oi4 oi4Var = new oi4(context, kqbVar);
-        this.I = oi4Var;
-        oi4Var.setOnItemClickListener(new z89(this) { // from class: i32
+        n32Var2.setOnItemLongClickListener(new ce1((Object) this, (byte) 15));
+        vi4 vi4Var = new vi4(context, trbVar);
+        this.I = vi4Var;
+        vi4Var.setOnItemClickListener(new fa9(this) { // from class: i32
             public final /* synthetic */ z32 b;
 
             {
                 this.b = this;
             }
 
-            @Override // z89
-            public final void e(int i4, View view) {
+            @Override // fa9
+            public final void d(int i4, View view) {
                 byte b4 = b2;
                 z32 z32Var = this.b;
                 switch (b4) {
@@ -282,41 +281,41 @@ public final class z32 extends k12 {
                         z32Var.Q(i4, view);
                         break;
                     default:
-                        oi4 oi4Var2 = z32Var.I;
-                        oi4Var2.L0(true);
+                        vi4 vi4Var2 = z32Var.I;
+                        vi4Var2.L0(true);
                         y32 y32Var = z32Var.E;
-                        ArrayList arrayList = oi4Var2.f3;
-                        mi4 mi4Var = arrayList.isEmpty() ? oi4.k3[i4] : (mi4) arrayList.get(i4);
+                        ArrayList arrayList = vi4Var2.f3;
+                        ti4 ti4Var = arrayList.isEmpty() ? vi4.k3[i4] : (ti4) arrayList.get(i4);
                         s12 s12Var2 = y32Var.Y.b;
                         ArrayList arrayList2 = y32Var.S;
                         if (!arrayList2.isEmpty()) {
                             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                                if (mi4Var.b((mi4) arrayList2.get(i5))) {
+                                if (ti4Var.b((ti4) arrayList2.get(i5))) {
                                     break;
                                 }
                             }
                         }
-                        arrayList2.add(mi4Var);
-                        s12Var2.U2.setSearchFilter(mi4Var);
+                        arrayList2.add(ti4Var);
+                        s12Var2.U2.setSearchFilter(ti4Var);
                         s12Var2.U2.setSearchFieldText("");
                         y32Var.a0(null, null, true);
                         break;
                 }
             }
         });
-        nrb.h(pqb.h5, kqbVar, oi4Var);
-        addView(oi4Var, que.e(-1, 44, 48));
-        oi4Var.setTranslationY(-gl.M(44.0f));
-        oi4Var.setVisibility(4);
+        vsb.h(xrb.h5, trbVar, vi4Var);
+        addView(vi4Var, rwe.e(-1, 44, 48));
+        vi4Var.setTranslationY(-hl.M(44.0f));
+        vi4Var.setVisibility(4);
         S();
-        Z();
-        X();
+        a0();
+        Y();
     }
 
     private int getTopForScroll() {
         n32 n32Var = this.r;
         View childAt = n32Var.getChildAt(0);
-        na9 H = n32Var.H(childAt);
+        ub9 H = n32Var.H(childAt);
         int i = -n32Var.getPaddingTop();
         return (H == null || H.b() != 0) ? i : childAt.getTop() + i;
     }
@@ -330,15 +329,15 @@ public final class z32 extends k12 {
         int M;
         int i3;
         s12 s12Var = this.b;
-        if (s12Var.U2.o0 || s12Var.o3.Q() > gl.M(20.0f)) {
-            M = gl.M(56.0f);
+        if (s12Var.U2.o0 || s12Var.o3.Q() > hl.M(20.0f)) {
+            M = hl.M(56.0f);
             s12Var.r0 = false;
         } else {
-            if (!gl.P1()) {
-                Point point = gl.q;
+            if (!hl.P1()) {
+                Point point = hl.q;
                 if (point.x > point.y) {
                     i3 = (int) (i2 / 3.5f);
-                    M = i3 - gl.M(1.0f);
+                    M = i3 - hl.M(1.0f);
                     if (M < 0) {
                         M = 0;
                     }
@@ -346,12 +345,12 @@ public final class z32 extends k12 {
                 }
             }
             i3 = (i2 / 5) << 1;
-            M = i3 - gl.M(1.0f);
+            M = i3 - hl.M(1.0f);
             if (M < 0) {
             }
             s12Var.r0 = true;
         }
-        this.r.t1(0, M + gl.m, 0, this.e);
+        this.r.t1(0, M + hl.m, 0, this.e);
         ((FrameLayout.LayoutParams) this.I.getLayoutParams()).topMargin = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight();
     }
 
@@ -375,9 +374,9 @@ public final class z32 extends k12 {
         this.T.clear();
         this.w.f.clear();
         S();
-        Z();
-        X();
-        this.b.U2.setTitle(sc6.M0(2131745377, null));
+        a0();
+        Y();
+        this.b.U2.setTitle(xd6.M0(2131745377, null));
         this.H.setVisibility(0);
         this.F.g1(0, 0);
     }
@@ -397,15 +396,15 @@ public final class z32 extends k12 {
         final ArrayList arrayList = new ArrayList();
         Iterator it = hashMap.keySet().iterator();
         while (it.hasNext()) {
-            arrayList.add((y57) hashMap.get((nh4) it.next()));
+            arrayList.add((a77) hashMap.get((th4) it.next()));
         }
         final ArrayList arrayList2 = new ArrayList(this.T);
         s12 s12Var = this.b;
         CharSequence[] charSequenceArr = {s12Var.V0().getText()};
-        final ArrayList Y = ot6.d0(s12Var.G3).Y(charSequenceArr, true, true);
+        final ArrayList Y = qu6.d0(s12Var.G3).Y(charSequenceArr, true, true);
         final String charSequence = charSequenceArr[0].toString();
-        return ij.Y(s12Var.G3, s12Var.W0(), s12Var.S0() + arrayList2.size() + (!TextUtils.isEmpty(charSequence) ? 1 : 0), new gfc() { // from class: h32
-            @Override // gfc
+        return jj.Y(s12Var.G3, s12Var.W0(), s12Var.S0() + arrayList2.size() + (!TextUtils.isEmpty(charSequence) ? 1 : 0), new ngc() { // from class: h32
+            @Override // ngc
             public final void a(Object obj) {
                 z32 z32Var = z32.this;
                 z32Var.L = true;
@@ -417,7 +416,7 @@ public final class z32 extends k12 {
 
     public final void O(File file) {
         File[] listFiles = file.listFiles();
-        File k = tc4.k(6);
+        File k = zc4.k(6);
         if (listFiles != null) {
             for (File file2 : listFiles) {
                 if (file2.isDirectory() && file2.getName().equals("Telegram")) {
@@ -429,7 +428,7 @@ public final class z32 extends k12 {
                     String name = file2.getName();
                     String[] split = name.split("\\.");
                     s32Var.d = split.length > 1 ? split[split.length - 1] : "?";
-                    s32Var.c = gl.j0(file2.length(), false, false);
+                    s32Var.c = hl.j0(file2.length(), false, false);
                     String lowerCase = name.toLowerCase();
                     if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif") || lowerCase.endsWith(".jpeg")) {
                         s32Var.e = file2.getAbsolutePath();
@@ -442,13 +441,13 @@ public final class z32 extends k12 {
 
     public final boolean P(File file) {
         int i;
-        String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(tc4.E(file));
-        if (file.length() == 0 || mimeTypeFromExtension == null || !gp9.i.contains(mimeTypeFromExtension)) {
-            new e31(this.b.c, null).u(sc6.a0("InvalidFormatError", null, 2131748927, new Object[0]), sc6.M0(2131751060, null), null).j();
+        String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(zc4.E(file));
+        if (file.length() == 0 || mimeTypeFromExtension == null || !nq9.i.contains(mimeTypeFromExtension)) {
+            new e31(this.b.c, null).u(xd6.a0("InvalidFormatError", null, 2131748927, new Object[0]), xd6.M0(2131751060, null), null).j();
             return false;
         }
-        if (file.length() > ce7.s1(pdc.t0).l4.Z0.f()) {
-            new e31(this.b.c, null).u(sc6.a0("TooLargeError", null, 2131743688, new Object[0]), sc6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ce7.s1(pdc.t0).l4.Z0.f() / 1024)), null).j();
+        if (file.length() > ef7.s1(wec.t0).l4.a1.f()) {
+            new e31(this.b.c, null).u(xd6.a0("TooLargeError", null, 2131743688, new Object[0]), xd6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ef7.s1(wec.t0).l4.a1.f() / 1024)), null).j();
             return false;
         }
         try {
@@ -458,18 +457,17 @@ public final class z32 extends k12 {
         } catch (Exception unused) {
             i = ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        if (i <= ce7.s1(pdc.t0).l4.a1.f() * 1000) {
+        if (i <= ef7.s1(wec.t0).l4.b1.f() * 1000) {
             return true;
         }
-        new e31(this.b.c, null).u(sc6.a0("TooLongError", null, 2131743687, new Object[0]), sc6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ce7.s1(pdc.t0).l4.a1.f())), null).j();
+        new e31(this.b.c, null).u(xd6.a0("TooLongError", null, 2131743687, new Object[0]), xd6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ef7.s1(wec.t0).l4.b1.f())), null).j();
         return false;
     }
 
     public final void Q(int i, View view) {
         Object O;
         int i2;
-        n32 n32Var = this.r;
-        r99 adapter = n32Var.getAdapter();
+        xa9 adapter = this.r.getAdapter();
         r32 r32Var = this.w;
         if (adapter == r32Var) {
             O = r32Var.E(i);
@@ -484,19 +482,18 @@ public final class z32 extends k12 {
         s32 s32Var = (s32) O;
         File file = s32Var.f;
         boolean isExternalStorageManager = Build.VERSION.SDK_INT >= 30 ? Environment.isExternalStorageManager() : false;
-        boolean z = g11.b;
-        s12 s12Var = this.b;
-        if (!z && (((i2 = s32Var.a) == R.drawable.files_storage || i2 == R.drawable.files_internal) && !isExternalStorageManager)) {
+        if (!g11.b && (((i2 = s32Var.a) == R.drawable.files_storage || i2 == R.drawable.files_internal) && !isExternalStorageManager)) {
+            s12 s12Var = this.b;
             f12 f12Var = s12Var.o3;
             int i3 = s12Var.G3;
             if (s12Var.E3 == null || s12Var.E1 - s12Var.F1 >= 0) {
-                this.R.z();
+                this.R.y();
                 return;
-            } else if (ce7.s1(i3).M3() || ce7.s1(i3).l4.p1.f() <= s12Var.F1) {
-                new e31(f12Var, s12Var.J0).t(sc6.M0(2131743687, null), s12Var.J0).j();
+            } else if (ef7.s1(i3).M3() || ef7.s1(i3).l4.q1.f() <= s12Var.F1) {
+                new e31(f12Var, s12Var.J0).t(xd6.M0(2131743687, null), s12Var.J0).j();
                 return;
             } else {
-                new e31(f12Var, s12Var.J0).f(ce7.s1(i3).l4.p1.f(), new vq0(s12Var, (byte) 5)).j();
+                new e31(f12Var, s12Var.J0).f(ef7.s1(i3).l4.q1.f(), new vq0(s12Var, (byte) 5)).j();
                 return;
             }
         }
@@ -506,21 +503,21 @@ public final class z32 extends k12 {
                 return;
             }
             q32 q32Var = new q32();
-            View childAt = n32Var.getChildAt(0);
-            na9 H = n32Var.H(childAt);
+            View childAt = this.r.getChildAt(0);
+            ub9 H = this.r.H(childAt);
             if (H != null) {
                 H.b();
                 childAt.getTop();
                 q32Var.a = this.P;
-                q32Var.b = s12Var.U2.getTitle();
+                q32Var.b = this.b.U2.getTitle();
                 U();
-                r32Var.f.add(q32Var);
+                this.w.f.add(q32Var);
                 if (!R(file)) {
-                    r32Var.f.remove(q32Var);
+                    this.w.f.remove(q32Var);
                     return;
                 } else {
                     V(1);
-                    s12Var.U2.setTitle(s32Var.b);
+                    this.b.U2.setTitle(s32Var.b);
                     return;
                 }
             }
@@ -530,22 +527,24 @@ public final class z32 extends k12 {
         if (i4 == R.drawable.files_gallery) {
             HashMap hashMap = new HashMap();
             ArrayList arrayList = new ArrayList();
-            e eVar = s12Var.Z1;
+            e eVar = this.b.Z1;
             cv1 cv1Var = eVar instanceof cv1 ? (cv1) eVar : null;
-            jb8 jb8Var = new jb8(0, MediaController.a2, hashMap, arrayList, 0, cv1Var != null, cv1Var, false);
-            jb8Var.m0 = true;
-            jb8Var.t0 = new vy6(this, hashMap, arrayList);
-            jb8Var.i0(this.W, false);
-            e eVar2 = s12Var.Z1;
+            ep epVar = new ep((byte) 4);
+            epVar.q(rv4.n != null ? rv4.n.d : null, new h22((byte) 5));
+            qc8 qc8Var = new qc8(0, (kq6) epVar.f, hashMap, arrayList, 0, cv1Var != null, cv1Var, false);
+            qc8Var.m0 = true;
+            qc8Var.t0 = new wz6(this, hashMap, arrayList);
+            qc8Var.j0(this.W, false);
+            e eVar2 = this.b.Z1;
             if (eVar2 != null) {
-                eVar2.presentFragment(jb8Var);
+                eVar2.presentFragment(qc8Var);
             } else {
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
-                    Q.presentFragment(jb8Var);
+                    Q.presentFragment(qc8Var);
                 }
             }
-            s12Var.a(true);
+            this.b.a(true);
             return;
         }
         if (i4 == R.drawable.files_music) {
@@ -558,15 +557,15 @@ public final class z32 extends k12 {
         }
         int topForScroll = getTopForScroll();
         U();
-        q32 q32Var2 = (q32) me4.l(1, r32Var.f);
-        s12Var.U2.setTitle(q32Var2.b);
+        q32 q32Var2 = (q32) se4.m(1, this.w.f);
+        this.b.U2.setTitle(q32Var2.b);
         File file2 = q32Var2.a;
         if (file2 != null) {
             R(file2);
         } else {
             S();
         }
-        Z();
+        a0();
         this.F.g1(0, topForScroll);
         V(2);
     }
@@ -581,13 +580,13 @@ public final class z32 extends k12 {
         r32 r32Var2 = this.w;
         if (!canRead) {
             if ((!file.getAbsolutePath().startsWith(Environment.getExternalStorageDirectory().toString()) && !file.getAbsolutePath().startsWith("/sdcard") && !file.getAbsolutePath().startsWith("/mnt/sdcard")) || Environment.getExternalStorageState().equals("mounted") || Environment.getExternalStorageState().equals("mounted_ro")) {
-                W(sc6.M0(2131754706, null));
+                W(xd6.M0(2131754706, null));
                 return false;
             }
             this.P = file;
             r32Var2.e.clear();
             Environment.getExternalStorageState();
-            gl.y(n32Var);
+            hl.y(n32Var);
             this.V = true;
             r32Var2.f();
             return true;
@@ -595,7 +594,7 @@ public final class z32 extends k12 {
         try {
             File[] listFiles = file.listFiles();
             if (listFiles == null) {
-                W(sc6.M0(2131743526, null));
+                W(xd6.M0(2131743526, null));
                 return false;
             }
             this.P = file;
@@ -603,7 +602,7 @@ public final class z32 extends k12 {
             ArrayList arrayList2 = r32Var2.f;
             ArrayList arrayList3 = r32Var2.e;
             arrayList.clear();
-            File k = tc4.k(6);
+            File k = zc4.k(6);
             int i = 0;
             while (i < listFiles.length) {
                 File file3 = listFiles[i];
@@ -615,7 +614,7 @@ public final class z32 extends k12 {
                     s32Var.f = file3;
                     if (file3.isDirectory()) {
                         s32Var.a = R.drawable.files_folder;
-                        s32Var.c = sc6.M0(2131750637, str);
+                        s32Var.c = xd6.M0(2131750637, str);
                         r32Var = r32Var2;
                     } else {
                         this.O = true;
@@ -623,7 +622,7 @@ public final class z32 extends k12 {
                         String[] split = name.split("\\.");
                         s32Var.d = split.length > 1 ? split[split.length - 1] : "?";
                         r32Var = r32Var2;
-                        s32Var.c = gl.j0(file3.length(), false, false);
+                        s32Var.c = hl.j0(file3.length(), false, false);
                         String lowerCase = name.toLowerCase();
                         if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif") || lowerCase.endsWith(".jpeg")) {
                             s32Var.e = file3.getAbsolutePath();
@@ -642,13 +641,13 @@ public final class z32 extends k12 {
                 File file4 = ((q32) b00.g(1, arrayList2)).a;
                 file2 = null;
                 if (file4 == null) {
-                    s32Var2.c = sc6.M0(2131750637, null);
+                    s32Var2.c = xd6.M0(2131750637, null);
                 } else {
                     s32Var2.c = file4.toString();
                 }
             } else {
                 file2 = null;
-                s32Var2.c = sc6.M0(2131750637, null);
+                s32Var2.c = xd6.M0(2131750637, null);
             }
             s32Var2.a = R.drawable.files_folder;
             s32Var2.f = file2;
@@ -656,8 +655,8 @@ public final class z32 extends k12 {
             if (this.P != null) {
                 Collections.sort(r32Var3.e, new j32(this, (byte) 0));
             }
-            Z();
-            gl.y(n32Var);
+            a0();
+            hl.y(n32Var);
             this.V = true;
             int topForScroll = getTopForScroll();
             r32Var3.f();
@@ -694,13 +693,13 @@ public final class z32 extends k12 {
         if (externalStorageState.equals("mounted") || externalStorageState.equals("mounted_ro")) {
             s32 s32Var = new s32();
             if (Environment.isExternalStorageRemovable()) {
-                s32Var.b = sc6.M0(2131745560, null);
+                s32Var.b = xd6.M0(2131745560, null);
                 s32Var.a = R.drawable.files_internal;
-                s32Var.c = sc6.M0(2131750813, null);
+                s32Var.c = xd6.M0(2131750813, null);
             } else {
-                s32Var.b = sc6.M0(2131748934, null);
+                s32Var.b = xd6.M0(2131748934, null);
                 s32Var.a = R.drawable.files_storage;
-                s32Var.c = sc6.M0(2131748936, null);
+                s32Var.c = xd6.M0(2131748936, null);
             }
             s32Var.f = Environment.getExternalStorageDirectory();
             this.w.e.add(s32Var);
@@ -724,7 +723,7 @@ public final class z32 extends k12 {
                     if (readLine != null) {
                         if (readLine.contains("vfat") || readLine.contains("/mnt")) {
                             if (g11.a) {
-                                yc4.b(readLine);
+                                ed4.b(readLine);
                             }
                             StringTokenizer stringTokenizer = new StringTokenizer(readLine, " ");
                             stringTokenizer.nextToken();
@@ -740,28 +739,28 @@ public final class z32 extends k12 {
                                 try {
                                     s32 s32Var2 = new s32();
                                     if (nextToken.toLowerCase().contains("sd")) {
-                                        s32Var2.b = sc6.M0(2131745560, null);
+                                        s32Var2.b = xd6.M0(2131745560, null);
                                     } else {
-                                        s32Var2.b = sc6.M0(2131750812, null);
+                                        s32Var2.b = xd6.M0(2131750812, null);
                                     }
-                                    s32Var2.c = sc6.M0(2131750813, null);
+                                    s32Var2.c = xd6.M0(2131750813, null);
                                     s32Var2.a = R.drawable.files_internal;
                                     s32Var2.f = new File(nextToken);
                                     this.w.e.add(s32Var2);
                                 } catch (Exception e2) {
-                                    yc4.g(e2, true);
+                                    ed4.g(e2, true);
                                 }
                             }
                         }
                     }
                 } catch (Exception e3) {
                     e = e3;
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
                 try {
                     break;
                 } catch (Exception e4) {
-                    yc4.g(e4, true);
+                    ed4.g(e4, true);
                 }
             } catch (Throwable th2) {
                 th = th2;
@@ -770,7 +769,7 @@ public final class z32 extends k12 {
                     try {
                         bufferedReader2.close();
                     } catch (Exception e5) {
-                        yc4.g(e5, true);
+                        ed4.g(e5, true);
                     }
                 }
                 throw th;
@@ -782,26 +781,26 @@ public final class z32 extends k12 {
             if (file.exists()) {
                 s32 s32Var3 = new s32();
                 s32Var3.b = "Telegram";
-                s32Var3.c = sc6.M0(2131754226, null);
+                s32Var3.c = xd6.M0(2131754226, null);
                 s32Var3.a = R.drawable.files_folder;
                 s32Var3.f = file;
                 this.w.e.add(s32Var3);
             }
         } catch (Exception e6) {
-            yc4.g(e6, true);
+            ed4.g(e6, true);
         }
         if (!this.e0 && ((s12Var = this.b) == null || !s12Var.B1)) {
             s32 s32Var4 = new s32();
-            s32Var4.b = sc6.M0(2131750437, null);
-            s32Var4.c = sc6.M0(2131750430, null);
+            s32Var4.b = xd6.M0(2131750437, null);
+            s32Var4.c = xd6.M0(2131750430, null);
             s32Var4.a = R.drawable.files_gallery;
             s32Var4.f = null;
             this.w.e.add(s32Var4);
         }
         if (this.b0) {
             s32 s32Var5 = new s32();
-            s32Var5.b = sc6.M0(2131753937, null);
-            s32Var5.c = sc6.M0(2131748061, null);
+            s32Var5.b = xd6.M0(2131753937, null);
+            s32Var5.c = xd6.M0(2131748061, null);
             s32Var5.a = R.drawable.files_music;
             s32Var5.f = null;
             this.w.e.add(s32Var5);
@@ -809,7 +808,7 @@ public final class z32 extends k12 {
         if (!((ArrayList) this.w.h).isEmpty()) {
             this.O = true;
         }
-        gl.y(this.r);
+        hl.y(this.r);
         this.V = true;
         this.w.f();
     }
@@ -828,13 +827,13 @@ public final class z32 extends k12 {
         HashMap hashMap2 = this.U;
         boolean z3 = false;
         if (!z2) {
-            if (obj instanceof y57) {
-                y57 y57Var = (y57) obj;
-                nh4 nh4Var = new nh4(y57Var.e1(), y57.B0(y57Var.k));
-                if (hashMap2.containsKey(nh4Var)) {
-                    hashMap2.remove(nh4Var);
+            if (obj instanceof a77) {
+                a77 a77Var = (a77) obj;
+                th4 th4Var = new th4(a77Var.e1(), a77.B0(a77Var.k));
+                if (hashMap2.containsKey(th4Var)) {
+                    hashMap2.remove(th4Var);
                 } else if (hashMap2.size() < 100) {
-                    hashMap2.put(nh4Var, y57Var);
+                    hashMap2.put(th4Var, a77Var);
                     z3 = true;
                 }
                 z = z3;
@@ -853,25 +852,25 @@ public final class z32 extends k12 {
                 z = false;
             } else {
                 if (!s32Var.f.canRead()) {
-                    W(sc6.M0(2131754706, null));
+                    W(xd6.M0(2131754706, null));
                     return false;
                 }
                 if (this.a0 && s32Var.e == null) {
-                    W(sc6.a0("PassportUploadNotImage", null, 2131747169, new Object[0]));
+                    W(xd6.a0("PassportUploadNotImage", null, 2131747169, new Object[0]));
                     return false;
                 }
-                if ((s32Var.f.length() > 2097152000 && !pdc.h(pdc.t0).p()) || s32Var.f.length() > 4194304000L) {
-                    o56 o56Var = new o56(6, pdc.t0, null, s12Var.c.getContext(), s12Var.Z1);
-                    o56Var.I2 = true;
-                    o56Var.x1();
-                    o56Var.show();
+                if ((s32Var.f.length() > 2097152000 && !wec.h(wec.t0).p()) || s32Var.f.length() > 4194304000L) {
+                    s66 s66Var = new s66(6, wec.t0, null, s12Var.c.getContext(), s12Var.Z1);
+                    s66Var.I2 = true;
+                    s66Var.x1();
+                    s66Var.show();
                     return false;
                 }
                 if (this.W >= 0) {
                     int size = hashMap.size();
                     int i = this.W;
                     if (size >= i) {
-                        W(sc6.a0("PassportUploadMaxReached", null, 2131747170, sc6.G(i, "Files", new Object[0])));
+                        W(xd6.a0("PassportUploadMaxReached", null, 2131747170, xd6.G(i, "Files", new Object[0])));
                         return false;
                     }
                 }
@@ -884,8 +883,8 @@ public final class z32 extends k12 {
             }
             this.V = false;
             if (s12Var.B1) {
-                if (view instanceof mha) {
-                    ((mha) view).b(z, true);
+                if (view instanceof sia) {
+                    ((sia) view).b(z, true);
                 }
                 s12Var.G1(z ? 1 : 2);
                 return true;
@@ -894,7 +893,7 @@ public final class z32 extends k12 {
                 ArrayList arrayList2 = new ArrayList();
                 Iterator it = hashMap2.keySet().iterator();
                 while (it.hasNext()) {
-                    arrayList2.add((y57) hashMap2.get((nh4) it.next()));
+                    arrayList2.add((a77) hashMap2.get((th4) it.next()));
                 }
                 this.R.k(new ArrayList(arrayList), null, null, arrayList2, false, 0, 0L, false, 0L);
             }
@@ -954,7 +953,7 @@ public final class z32 extends k12 {
         }
         n32 n32Var2 = this.s;
         if (i == 1) {
-            M = gl.M(150.0f);
+            M = hl.M(150.0f);
             n32Var2.setAlpha(1.0f);
             n32Var2.setScaleX(1.0f);
             n32Var2.setScaleY(1.0f);
@@ -967,7 +966,7 @@ public final class z32 extends k12 {
             ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
             this.g0 = ofFloat;
         } else {
-            M = gl.M(150.0f);
+            M = hl.M(150.0f);
             n32Var.setAlpha(0.0f);
             n32Var.setScaleX(0.95f);
             n32Var.setScaleY(0.95f);
@@ -1017,31 +1016,31 @@ public final class z32 extends k12 {
         } else {
             valueAnimator2.setDuration(200L);
         }
-        this.g0.setInterpolator(t43.f);
+        this.g0.setInterpolator(v43.f);
         this.g0.start();
     }
 
     public final void W(String str) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.a, getContext());
-        String M0 = sc6.M0(R.string.AppName, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = str;
+        String M0 = xd6.M0(R.string.AppName, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        idVar.U = str;
         b00.u(null, 2131747550, alertDialog$Builder, null);
     }
 
-    public final void X() {
-        r99 adapter = this.r.getAdapter();
+    public final void Y() {
+        xa9 adapter = this.r.getAdapter();
         boolean z = true;
         y32 y32Var = this.E;
         if (adapter != y32Var ? this.w.b() != 1 : !(y32Var.s.isEmpty() && y32Var.Q.isEmpty())) {
             z = false;
         }
         this.M.setVisibility(z ? 0 : 8);
-        Y();
+        Z();
     }
 
-    public final void Y() {
+    public final void Z() {
         View childAt;
         m32 m32Var = this.M;
         if (m32Var.getVisibility() != 0 || (childAt = this.r.getChildAt(0)) == null) {
@@ -1052,7 +1051,7 @@ public final class z32 extends k12 {
         m32Var.setTranslationY(translationY);
     }
 
-    public final void Z() {
+    public final void a0() {
         r7 r7Var = this.G;
         if (r7Var == null || r7Var.w()) {
             return;
@@ -1066,17 +1065,17 @@ public final class z32 extends k12 {
         if (r7Var != null) {
             try {
                 if (r7Var.getSearchField() != null) {
-                    r7Var.getSearchField().setCursorColor(pqb.v0(pqb.j5, this.a));
+                    r7Var.getSearchField().setCursorColor(xrb.v0(xrb.j5, this.a));
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }
 
     @Override // k12
     public int getButtonsHideOffset() {
-        return gl.M(62.0f);
+        return hl.M(62.0f);
     }
 
     @Override // k12
@@ -1087,20 +1086,20 @@ public final class z32 extends k12 {
         }
         int i = 0;
         View childAt = n32Var.getChildAt(0);
-        v89 v89Var = (v89) n32Var.H(childAt);
-        int y = ((((int) childAt.getY()) - gl.m) - gl.M(4.0f)) - gl.M(8.0f);
-        if (y > 0 && v89Var != null && v89Var.b() == 0) {
+        ba9 ba9Var = (ba9) n32Var.H(childAt);
+        int y = ((((int) childAt.getY()) - hl.m) - hl.M(4.0f)) - hl.M(8.0f);
+        if (y > 0 && ba9Var != null && ba9Var.b() == 0) {
             i = y;
         }
-        if (y < 0 || v89Var == null || v89Var.b() != 0) {
+        if (y < 0 || ba9Var == null || ba9Var.b() != 0) {
             y = i;
         }
-        return gl.M(13.0f) + y;
+        return hl.M(13.0f) + y;
     }
 
     @Override // k12
     public int getFirstOffset() {
-        return gl.M(5.0f) + getListTopPadding();
+        return hl.M(5.0f) + getListTopPadding();
     }
 
     @Override // k12
@@ -1114,23 +1113,23 @@ public final class z32 extends k12 {
     }
 
     @Override // k12
-    public ArrayList<prb> getThemeDescriptions() {
-        ArrayList<prb> arrayList = new ArrayList<>();
-        arrayList.add(new prb(this.G.getSearchField(), 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.j5));
-        int i = pqb.A5;
+    public ArrayList<xsb> getThemeDescriptions() {
+        ArrayList<xsb> arrayList = new ArrayList<>();
+        arrayList.add(new xsb(this.G.getSearchField(), 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.j5));
+        int i = xrb.A5;
         n32 n32Var = this.r;
-        arrayList.add(new prb(n32Var, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i));
-        arrayList.add(new prb(n32Var, 32, new Class[]{efa.class}, (Paint) null, (Drawable[]) null, (orb) null, pqb.b7));
-        arrayList.add(new prb(n32Var, 48, new Class[]{efa.class}, (Paint) null, (Drawable[]) null, (orb) null, pqb.a7));
-        arrayList.add(new prb(n32Var, TLObject.FLAG_12, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.i6));
-        arrayList.add(new prb(n32Var, 0, new Class[]{View.class}, pqb.j0, (Drawable[]) null, (orb) null, pqb.d7));
-        arrayList.add(new prb(n32Var, 4, new Class[]{mha.class}, new String[]{"nameTextView"}, (Drawable[]) null, (orb) null, pqb.G6));
-        arrayList.add(new prb(n32Var, 4, new Class[]{mha.class}, new String[]{"dateTextView"}, (Drawable[]) null, (orb) null, pqb.A6));
-        arrayList.add(new prb(n32Var, TLObject.FLAG_13, new Class[]{mha.class}, new String[]{"checkBox"}, (Drawable[]) null, (orb) null, pqb.i7));
-        arrayList.add(new prb(n32Var, TLObject.FLAG_14, new Class[]{mha.class}, new String[]{"checkBox"}, (Drawable[]) null, (orb) null, pqb.k7));
-        arrayList.add(new prb(n32Var, 8, new Class[]{mha.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (orb) null, pqb.qj));
-        arrayList.add(new prb(n32Var, 40, new Class[]{mha.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (orb) null, pqb.rj));
-        arrayList.add(new prb(n32Var, 4, new Class[]{mha.class}, new String[]{"extTextView"}, (Drawable[]) null, (orb) null, pqb.sj));
+        arrayList.add(new xsb(n32Var, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i));
+        arrayList.add(new xsb(n32Var, 32, new Class[]{kga.class}, (Paint) null, (Drawable[]) null, (wsb) null, xrb.b7));
+        arrayList.add(new xsb(n32Var, 48, new Class[]{kga.class}, (Paint) null, (Drawable[]) null, (wsb) null, xrb.a7));
+        arrayList.add(new xsb(n32Var, TLObject.FLAG_12, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.i6));
+        arrayList.add(new xsb(n32Var, 0, new Class[]{View.class}, xrb.j0, (Drawable[]) null, (wsb) null, xrb.d7));
+        arrayList.add(new xsb(n32Var, 4, new Class[]{sia.class}, new String[]{"nameTextView"}, (Drawable[]) null, (wsb) null, xrb.G6));
+        arrayList.add(new xsb(n32Var, 4, new Class[]{sia.class}, new String[]{"dateTextView"}, (Drawable[]) null, (wsb) null, xrb.A6));
+        arrayList.add(new xsb(n32Var, TLObject.FLAG_13, new Class[]{sia.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, xrb.i7));
+        arrayList.add(new xsb(n32Var, TLObject.FLAG_14, new Class[]{sia.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, xrb.k7));
+        arrayList.add(new xsb(n32Var, 8, new Class[]{sia.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (wsb) null, xrb.qj));
+        arrayList.add(new xsb(n32Var, 40, new Class[]{sia.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (wsb) null, xrb.rj));
+        arrayList.add(new xsb(n32Var, 4, new Class[]{sia.class}, new String[]{"extTextView"}, (Drawable[]) null, (wsb) null, xrb.sj));
         return arrayList;
     }
 
@@ -1146,7 +1145,7 @@ public final class z32 extends k12 {
             return false;
         }
         U();
-        q32 q32Var = (q32) me4.l(1, r32Var.f);
+        q32 q32Var = (q32) se4.m(1, r32Var.f);
         this.b.U2.setTitle(q32Var.b);
         int topForScroll = getTopForScroll();
         File file = q32Var.a;
@@ -1155,7 +1154,7 @@ public final class z32 extends k12 {
         } else {
             S();
         }
-        Z();
+        a0();
         this.F.g1(0, topForScroll);
         V(2);
         return true;
@@ -1164,7 +1163,7 @@ public final class z32 extends k12 {
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        Y();
+        Z();
     }
 
     @Override // k12
@@ -1175,12 +1174,12 @@ public final class z32 extends k12 {
                 this.Q = false;
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
         this.b.U2.o(true);
-        r6 u = this.b.U2.u();
-        u.removeView(this.H);
-        u.removeView(this.G);
+        r6 t = this.b.U2.t();
+        t.removeView(this.H);
+        t.removeView(this.G);
     }
 
     public void setCanSelectOnlyImageFiles(boolean z) {
@@ -1202,19 +1201,19 @@ public final class z32 extends k12 {
     }
 
     @Override // k12
-    public final void v() {
+    public final void u() {
         this.H.setVisibility(8);
         this.G.setVisibility(8);
     }
 
     @Override // k12
-    public final void x(int i) {
+    public final void w(int i) {
         if (i == 6) {
-            kha.I0 = !kha.I0;
-            SharedPreferences.Editor edit = ce7.e1().edit();
-            edit.putBoolean("sortFilesByName", kha.I0);
+            qia.I0 = !qia.I0;
+            SharedPreferences.Editor edit = ef7.e1().edit();
+            edit.putBoolean("sortFilesByName", qia.I0);
             edit.apply();
-            this.d0 = kha.I0;
+            this.d0 = qia.I0;
             r32 r32Var = this.w;
             Collections.sort((ArrayList) r32Var.h, new j32(this, (byte) 1));
             if (this.P != null) {

@@ -2,23 +2,23 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class v80 extends b03 {
+public final class v80 extends c03 {
     public final w80 a;
     public final List b;
     public final List c;
     public final Boolean d;
-    public final a03 e;
+    public final b03 e;
     public final List f;
     public final int g;
 
-    public v80(w80 w80Var, List list, List list2, Boolean bool, a03 a03Var, List list3, int i) {
+    public v80(w80 w80Var, List list, List list2, Boolean bool, b03 b03Var, List list3, int i) {
         this.a = w80Var;
         this.b = list;
         this.c = list2;
         this.d = bool;
-        this.e = a03Var;
+        this.e = b03Var;
         this.f = list3;
         this.g = i;
     }
@@ -40,10 +40,10 @@ public final class v80 extends b03 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof b03)) {
+        if (!(obj instanceof c03)) {
             return false;
         }
-        v80 v80Var = (v80) ((b03) obj);
+        v80 v80Var = (v80) ((c03) obj);
         if (!this.a.equals(v80Var.a)) {
             return false;
         }
@@ -74,13 +74,13 @@ public final class v80 extends b03 {
         } else if (!bool2.equals(bool)) {
             return false;
         }
-        a03 a03Var = v80Var.e;
-        a03 a03Var2 = this.e;
-        if (a03Var2 == null) {
-            if (a03Var != null) {
+        b03 b03Var = v80Var.e;
+        b03 b03Var2 = this.e;
+        if (b03Var2 == null) {
+            if (b03Var != null) {
                 return false;
             }
-        } else if (!a03Var2.equals(a03Var)) {
+        } else if (!b03Var2.equals(b03Var)) {
             return false;
         }
         List list5 = v80Var.f;
@@ -103,8 +103,8 @@ public final class v80 extends b03 {
         int hashCode3 = (hashCode2 ^ (list2 == null ? 0 : list2.hashCode())) * 1000003;
         Boolean bool = this.d;
         int hashCode4 = (hashCode3 ^ (bool == null ? 0 : bool.hashCode())) * 1000003;
-        a03 a03Var = this.e;
-        int hashCode5 = (hashCode4 ^ (a03Var == null ? 0 : a03Var.hashCode())) * 1000003;
+        b03 b03Var = this.e;
+        int hashCode5 = (hashCode4 ^ (b03Var == null ? 0 : b03Var.hashCode())) * 1000003;
         List list3 = this.f;
         return ((hashCode5 ^ (list3 != null ? list3.hashCode() : 0)) * 1000003) ^ this.g;
     }
@@ -123,6 +123,6 @@ public final class v80 extends b03 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return ck9.l(sb, this.g, "}");
+        return jl9.k(sb, this.g, "}");
     }
 }

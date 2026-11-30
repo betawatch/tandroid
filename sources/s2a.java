@@ -1,70 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class s2a {
+    public static final s2a c;
+    public static final s2a d;
+    public static final s2a e;
+    public static final s2a f;
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class s2a extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ kqb e;
-    public final /* synthetic */ Integer f;
-    public final /* synthetic */ y3a h;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s2a(y3a y3aVar, Context context, boolean z, boolean z2, kqb kqbVar, Integer num) {
-        super(context);
-        this.h = y3aVar;
-        this.c = z;
-        this.d = z2;
-        this.e = kqbVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+    static {
+        s2a s2aVar = new s2a(0L, 0L);
+        c = s2aVar;
+        d = new s2a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new s2a(Long.MAX_VALUE, 0L);
+        new s2a(0L, Long.MAX_VALUE);
+        f = s2aVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        y3a y3aVar = this.h;
-        if (!y3aVar.R0) {
-            super.dispatchDraw(canvas);
-            return;
+    public s2a(long j, long j2) {
+        u0f.f(j >= 0);
+        u0f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        long j4 = this.a;
+        long j5 = this.b;
+        if (j4 == 0 && j5 == 0) {
+            return j;
         }
-        if (!this.c) {
-            super.dispatchDraw(canvas);
-            return;
+        String str = egc.a;
+        long j6 = j - j4;
+        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
+            j7 = Long.MIN_VALUE;
         }
-        canvas.save();
-        boolean z = this.d;
-        Paint paint = this.b;
+        long a = egc.a(j, j5);
+        boolean z = j7 <= j2 && j2 <= a;
+        boolean z2 = j7 <= j3 && j3 <= a;
         if (z) {
-            pqb.m(paint);
+            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z2) {
+            return j7;
         }
-        paint.setColor(pqb.v0(pqb.G8, this.e));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + gl.M(20.0f);
-        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-        if (y3aVar.m()) {
-            rectF = gl.P;
-            rectF.set((width - (y3aVar.b1 * width)) + getPaddingLeft(), me4.A(1.0f, y3aVar.c1, height, getPaddingTop()), ((width2 - width) * y3aVar.b1) + getPaddingLeft() + width, getPaddingTop() + height);
-        } else {
-            rectF = gl.P;
-            rectF.set((width - (y3aVar.b1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * y3aVar.b1) + getPaddingLeft() + width, (height * y3aVar.c1) + getPaddingTop());
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.a.rewind();
-        this.a.addRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        if (obj != null && s2a.class == obj.getClass()) {
+            s2a s2aVar = (s2a) obj;
+            if (this.a == s2aVar.a && this.b == s2aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

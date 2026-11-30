@@ -21,7 +21,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class xy1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,62 +29,64 @@ public final class xy1 implements Runnable {
     public Object c;
     public Object d;
 
-    public /* synthetic */ xy1(t8f t8fVar, qkc qkcVar, String str) {
+    public /* synthetic */ xy1(laf lafVar, ylc ylcVar, String str) {
         this.a = (byte) 10;
-        this.b = t8fVar;
-        this.c = qkcVar;
+        this.b = lafVar;
+        this.c = ylcVar;
         this.d = str;
     }
 
     private final void a() {
-        dc9 dc9Var;
-        hmd hmdVar = (hmd) this.b;
-        HashMap hashMap = hmdVar.c.D;
+        kd9 kd9Var;
+        znd zndVar = (znd) this.b;
+        HashMap hashMap = zndVar.c.D;
         String str = (String) this.c;
         synchronized (hashMap) {
-            dc9Var = (dc9) hmdVar.c.D.get(str);
+            kd9Var = (kd9) zndVar.c.D.get(str);
         }
-        if (dc9Var != null) {
-            dc9Var.o((String) this.d);
+        if (kd9Var != null) {
+            kd9Var.o((String) this.d);
         } else {
-            omd.H.b("Discarded message for unknown namespace '%s'", str);
+            god.H.b("Discarded message for unknown namespace '%s'", str);
         }
     }
 
     private final void b() {
         int i;
         Task u;
-        ek2 ek2Var = (ek2) this.c;
-        Intent intent = ek2Var.a;
+        fk2 fk2Var = (fk2) this.c;
+        Intent intent = fk2Var.a;
         String stringExtra = intent.getStringExtra("google.message_id");
         if (stringExtra == null) {
             stringExtra = intent.getStringExtra("message_id");
         }
-        if (TextUtils.isEmpty(stringExtra)) {
+        boolean isEmpty = TextUtils.isEmpty(stringExtra);
+        byte b = 0;
+        if (isEmpty) {
             u = Tasks.forResult(null);
         } else {
             Bundle bundle = new Bundle();
-            Intent intent2 = ek2Var.a;
+            Intent intent2 = fk2Var.a;
             String stringExtra2 = intent2.getStringExtra("google.message_id");
             if (stringExtra2 == null) {
                 stringExtra2 = intent2.getStringExtra("message_id");
             }
             bundle.putString("google.message_id", stringExtra2);
-            Intent intent3 = ek2Var.a;
+            Intent intent3 = fk2Var.a;
             Integer valueOf = intent3.hasExtra("google.product_id") ? Integer.valueOf(intent3.getIntExtra("google.product_id", 0)) : null;
             if (valueOf != null) {
                 bundle.putInt("google.product_id", valueOf.intValue());
             }
             Context context = (Context) this.b;
             bundle.putBoolean("supports_message_handled", true);
-            vnf t = vnf.t(context);
+            npf t = npf.t(context);
             synchronized (t) {
                 i = t.a;
                 t.a = i + 1;
             }
-            u = t.u(new rif(i, 2, bundle, (byte) 0));
+            u = t.u(new jkf(i, 2, bundle, (byte) 0));
         }
-        u.addOnCompleteListener(xo3.e, new t29((CountDownLatch) this.d, (byte) 29));
+        u.addOnCompleteListener(ap3.e, new a8e((CountDownLatch) this.d, b));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0024, code lost:
@@ -96,34 +98,34 @@ public final class xy1 implements Runnable {
     */
     private final void c() {
         String str;
-        xmf xmfVar;
-        t8f t8fVar = (t8f) this.b;
-        qkc qkcVar = (qkc) this.c;
-        ite iteVar = ite.b;
+        pof pofVar;
+        laf lafVar = (laf) this.b;
+        ylc ylcVar = (ylc) this.c;
+        bve bveVar = bve.b;
         String str2 = (String) this.d;
-        ewd ewdVar = (ewd) qkcVar.b;
-        ewdVar.c = iteVar;
-        d4f d4fVar = (d4f) ewdVar.b;
-        if (d4fVar != null) {
-            str = d4fVar.d;
-            int i = s0e.a;
+        jwd jwdVar = (jwd) ylcVar.b;
+        jwdVar.c = bveVar;
+        v5f v5fVar = (v5f) jwdVar.b;
+        if (v5fVar != null) {
+            str = v5fVar.d;
+            int i = l2e.a;
             if (str != null) {
             }
         }
         str = "NA";
-        d0f d0fVar = new d0f();
-        d0fVar.a = t8fVar.a;
-        d0fVar.b = t8fVar.b;
-        synchronized (t8f.class) {
-            xmfVar = t8f.j;
-            if (xmfVar == null) {
-                uc6 a = e1e.a(Resources.getSystem().getConfiguration());
+        w1f w1fVar = new w1f();
+        w1fVar.a = lafVar.a;
+        w1fVar.b = lafVar.b;
+        synchronized (laf.class) {
+            pofVar = laf.j;
+            if (pofVar == null) {
+                zd6 a = j3e.a(Resources.getSystem().getConfiguration());
                 Object[] objArr = new Object[4];
                 int i2 = 0;
                 int i3 = 0;
                 while (i2 < a.a.size()) {
                     Locale locale = a.a.get(i2);
-                    j5 j5Var = rn2.a;
+                    j5 j5Var = sn2.a;
                     String languageTag = locale.toLanguageTag();
                     languageTag.getClass();
                     int i4 = i3 + 1;
@@ -142,36 +144,36 @@ public final class xy1 implements Runnable {
                     i2++;
                     i3 = i4;
                 }
-                haf hafVar = tef.f;
-                xmfVar = i3 == 0 ? xmf.r : new xmf(i3, objArr);
-                t8f.j = xmfVar;
+                zbf zbfVar = lgf.f;
+                pofVar = i3 == 0 ? pof.r : new pof(i3, objArr);
+                laf.j = pofVar;
             }
         }
-        d0fVar.k = xmfVar;
-        d0fVar.g = Boolean.TRUE;
-        d0fVar.d = str;
-        d0fVar.c = str2;
-        d0fVar.e = t8fVar.f.isSuccessful() ? (String) t8fVar.f.getResult() : t8fVar.d.a();
-        d0fVar.i = 10;
-        d0fVar.j = Integer.valueOf(t8fVar.h);
-        qkcVar.c = d0fVar;
-        t8fVar.c.a(qkcVar);
+        w1fVar.k = pofVar;
+        w1fVar.g = Boolean.TRUE;
+        w1fVar.d = str;
+        w1fVar.c = str2;
+        w1fVar.e = lafVar.f.isSuccessful() ? (String) lafVar.f.getResult() : lafVar.d.a();
+        w1fVar.i = 10;
+        w1fVar.j = Integer.valueOf(lafVar.h);
+        ylcVar.c = w1fVar;
+        lafVar.c.a(ylcVar);
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        dc9 dc9Var;
+        kd9 kd9Var;
         Object obj = null;
         switch (this.a) {
             case 0:
                 ((zy1) this.d).K((File) this.c, (ArrayList) this.b);
                 return;
             case 1:
-                be9 be9Var = (be9) this.d;
+                if9 if9Var = (if9) this.d;
                 d80 d80Var = (d80) this.b;
-                be9Var.b(d80Var, (TaskCompletionSource) this.c);
-                ((AtomicInteger) be9Var.i.c).set(0);
-                double min = Math.min(3600000.0d, Math.pow(be9Var.b, be9Var.a()) * (60000.0d / be9Var.a));
+                if9Var.b(d80Var, (TaskCompletionSource) this.c);
+                ((AtomicInteger) if9Var.i.c).set(0);
+                double min = Math.min(3600000.0d, Math.pow(if9Var.b, if9Var.a()) * (60000.0d / if9Var.a));
                 String str = "Delay for: " + String.format(Locale.US, "%.2f", Double.valueOf(min / 1000.0d)) + " s for report: " + d80Var.b;
                 if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                     Log.d("FirebaseCrashlytics", str, null);
@@ -184,47 +186,47 @@ public final class xy1 implements Runnable {
                 }
             case 2:
                 try {
-                    obj = ((vo4) this.b).call();
+                    obj = ((ap4) this.b).call();
                 } catch (Exception unused2) {
                 }
-                ((Handler) this.d).post(new ut4(this.c, obj, (byte) 10));
+                ((Handler) this.d).post(new zt4(this.c, obj, (byte) 10));
                 return;
             case 3:
-                wma wmaVar = (wma) this.d;
-                wmaVar.d.c.remove((String) this.b);
-                cg9 cg9Var = (cg9) this.c;
-                if (cg9Var.a instanceof u3) {
+                doa doaVar = (doa) this.d;
+                doaVar.d.c.remove((String) this.b);
+                jh9 jh9Var = (jh9) this.c;
+                if (jh9Var.a instanceof u3) {
                     return;
                 }
                 try {
-                    cg9Var.get();
+                    jh9Var.get();
                     return;
                 } catch (Exception e) {
-                    wmaVar.c.l(e);
+                    doaVar.c.l(e);
                     return;
                 }
             case 4:
-                p4d.h((View) this.b, (z9b) this.c);
+                h6d.h((View) this.b, (gbb) this.c);
                 ((ValueAnimator) this.d).start();
                 return;
             case 5:
-                e46 e46Var = (e46) this.b;
-                rg8 rg8Var = (rg8) this.d;
-                if (rg8Var.a > 0) {
-                    Bundle bundle = (Bundle) rg8Var.c;
-                    e46Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
+                h56 h56Var = (h56) this.b;
+                zh8 zh8Var = (zh8) this.d;
+                if (zh8Var.a > 0) {
+                    Bundle bundle = (Bundle) zh8Var.c;
+                    h56Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
                 }
-                if (rg8Var.a >= 2) {
-                    e46Var.onStart();
+                if (zh8Var.a >= 2) {
+                    h56Var.onStart();
                 }
-                if (rg8Var.a >= 3) {
-                    e46Var.onResume();
+                if (zh8Var.a >= 3) {
+                    h56Var.onResume();
                 }
-                if (rg8Var.a >= 4) {
-                    e46Var.onStop();
+                if (zh8Var.a >= 4) {
+                    h56Var.onStop();
                 }
-                if (rg8Var.a >= 5) {
-                    e46Var.onDestroy();
+                if (zh8Var.a >= 5) {
+                    h56Var.onDestroy();
                     return;
                 }
                 return;
@@ -232,7 +234,7 @@ public final class xy1 implements Runnable {
                 a();
                 return;
             case 7:
-                super/*vh0*/.c((t29) this.c, (tg0) this.d);
+                super/*vh0*/.c((d39) this.c, (tg0) this.d);
                 return;
             case 8:
                 super/*vh0*/.a((vt2) this.c, (wt2) this.d);
@@ -244,14 +246,14 @@ public final class xy1 implements Runnable {
                 c();
                 return;
             default:
-                synchronized (((lof) this.b).I) {
-                    dc9Var = (dc9) ((lof) this.b).I.get((String) this.c);
+                synchronized (((dqf) this.b).I) {
+                    kd9Var = (kd9) ((dqf) this.b).I.get((String) this.c);
                 }
-                if (dc9Var != null) {
-                    dc9Var.o((String) this.d);
+                if (kd9Var != null) {
+                    kd9Var.o((String) this.d);
                     return;
                 } else {
-                    lof.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
+                    dqf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
                     return;
                 }
         }
@@ -275,10 +277,10 @@ public final class xy1 implements Runnable {
         this.a = (byte) 2;
     }
 
-    public xy1(View view, t4d t4dVar, z9b z9bVar, ValueAnimator valueAnimator) {
+    public xy1(View view, l6d l6dVar, gbb gbbVar, ValueAnimator valueAnimator) {
         this.a = (byte) 4;
         this.b = view;
-        this.c = z9bVar;
+        this.c = gbbVar;
         this.d = valueAnimator;
     }
 }

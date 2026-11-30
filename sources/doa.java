@@ -1,186 +1,200 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Parcelable;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class doa extends r7 {
-    public final coa A0;
-    public boolean B0;
-    public n7 C0;
-    public boolean D0;
-    public boolean E0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class doa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ jh9 c;
+    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
 
-    public doa(Context context, coa coaVar, int i, int i2, boolean z, kqb kqbVar) {
-        super(context, null, i, i2, z, kqbVar);
-        this.D0 = true;
-        this.E0 = true;
-        this.A0 = coaVar;
-        setDelegate(new zna(coaVar));
+    public /* synthetic */ doa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, jh9 jh9Var, byte b) {
+        this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = jh9Var;
     }
 
-    @Override // r7
-    public final void F() {
-        n7 n7Var = this.C0;
-        if (n7Var != null) {
-            n7Var.k(getSearchField());
-        }
-    }
-
-    @Override // r7
-    public final void G(boolean z) {
-        this.A0.a.F(z, true);
-    }
-
-    @Override // r7
-    public final r7 K(n7 n7Var) {
-        this.C0 = n7Var;
-        return this;
-    }
-
-    @Override // r7
-    public final r7 M() {
-        N();
-        return this;
-    }
-
-    @Override // r7
-    public final r7 N() {
-        this.B0 = true;
-        this.A0.a.setSearchItem(this);
-        return this;
-    }
-
-    @Override // r7
-    public final void P(CharSequence charSequence, boolean z) {
-        this.A0.a.setSearchFieldText(charSequence);
-    }
-
-    @Override // r7
-    public final boolean T(boolean z) {
-        vna vnaVar = this.A0.a;
-        if (!vnaVar.L) {
-            return vnaVar.F(z, true);
-        }
-        vnaVar.o(z);
-        return false;
-    }
-
-    public final void X() {
-        if (this.D0) {
-            return;
-        }
-        super.setVisibility(8);
-    }
-
-    public final void Y(boolean z, boolean z2) {
-        boolean z3 = this.D0;
-        coa coaVar = this.A0;
-        if (z3 == z) {
-            if (!z && !z2 && getVisibility() != 8) {
-                super.setVisibility(8);
-                coaVar.f = true;
-                coaVar.requestLayout();
-                return;
-            } else {
-                if (!z || getVisibility() == 0) {
-                    return;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
+    
+        if (r9 != 5) goto L21;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
+        String str2;
+        aoa aoaVar;
+        ga8[] ga8VarArr;
+        PersistableBundle persistableBundle;
+        byte b = this.a;
+        jh9 jh9Var = this.c;
+        ArrayList arrayList = this.b;
+        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str3 = (String) obj;
+                    shortcutInfoCompatSaverImpl.b.remove(str3);
+                    da6 da6Var = (da6) shortcutInfoCompatSaverImpl.c.remove(str3);
+                    if (da6Var != null) {
+                        da6Var.cancel(false);
+                    }
                 }
-                super.setVisibility(0);
-                return;
-            }
+                shortcutInfoCompatSaverImpl.h(jh9Var);
+                break;
+            default:
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    aoa aoaVar2 = (aoa) obj2;
+                    Set set = aoaVar2.j;
+                    if (set != null && !set.isEmpty()) {
+                        IconCompat iconCompat = aoaVar2.h;
+                        if (iconCompat != null) {
+                            int i3 = iconCompat.i();
+                            if (i3 != 1) {
+                                if (i3 == 2) {
+                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
+                                    str2 = null;
+                                    aoaVar = new aoa();
+                                    aoaVar.a = aoaVar2.a;
+                                    aoaVar.b = aoaVar2.b;
+                                    Intent[] intentArr = aoaVar2.c;
+                                    aoaVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                                    aoaVar.d = aoaVar2.d;
+                                    aoaVar.e = aoaVar2.e;
+                                    aoaVar.f = aoaVar2.f;
+                                    aoaVar.g = aoaVar2.g;
+                                    aoaVar.h = aoaVar2.h;
+                                    aoaVar.k = aoaVar2.k;
+                                    aoaVar.l = aoaVar2.l;
+                                    aoaVar.m = aoaVar2.m;
+                                    ga8VarArr = aoaVar2.i;
+                                    if (ga8VarArr != null) {
+                                        aoaVar.i = (ga8[]) Arrays.copyOf(ga8VarArr, ga8VarArr.length);
+                                    }
+                                    if (aoaVar2.j != null) {
+                                        aoaVar.j = new HashSet(aoaVar2.j);
+                                    }
+                                    persistableBundle = aoaVar2.n;
+                                    if (persistableBundle != null) {
+                                        aoaVar.n = persistableBundle;
+                                    }
+                                    aoaVar.h = null;
+                                    if (TextUtils.isEmpty(aoaVar.e)) {
+                                        wd6.i("Shortcut must have a non-empty label");
+                                        break;
+                                    } else {
+                                        Intent[] intentArr2 = aoaVar.c;
+                                        if (intentArr2 == null || intentArr2.length == 0) {
+                                            wd6.i("Shortcut must have an intent");
+                                            break;
+                                        } else {
+                                            goa goaVar = new goa(aoaVar, str, str2);
+                                            Bitmap f = str2 != null ? aoaVar2.h.f() : null;
+                                            String str4 = aoaVar2.b;
+                                            shortcutInfoCompatSaverImpl.b.put(str4, goaVar);
+                                            if (f != null) {
+                                                avd avdVar = new avd((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 11);
+                                                jh9 jh9Var2 = new jh9();
+                                                shortcutInfoCompatSaverImpl.e.submit(new zt4((Object) jh9Var2, (Object) avdVar, (byte) 14));
+                                                da6 da6Var2 = (da6) shortcutInfoCompatSaverImpl.c.put(str4, jh9Var2);
+                                                if (da6Var2 != null) {
+                                                    da6Var2.cancel(false);
+                                                }
+                                                jh9Var2.b(new xy1((Object) this, (Object) str4, (Object) jh9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
+                            str = null;
+                            aoaVar = new aoa();
+                            aoaVar.a = aoaVar2.a;
+                            aoaVar.b = aoaVar2.b;
+                            Intent[] intentArr3 = aoaVar2.c;
+                            aoaVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
+                            aoaVar.d = aoaVar2.d;
+                            aoaVar.e = aoaVar2.e;
+                            aoaVar.f = aoaVar2.f;
+                            aoaVar.g = aoaVar2.g;
+                            aoaVar.h = aoaVar2.h;
+                            aoaVar.k = aoaVar2.k;
+                            aoaVar.l = aoaVar2.l;
+                            aoaVar.m = aoaVar2.m;
+                            ga8VarArr = aoaVar2.i;
+                            if (ga8VarArr != null) {
+                            }
+                            if (aoaVar2.j != null) {
+                            }
+                            persistableBundle = aoaVar2.n;
+                            if (persistableBundle != null) {
+                            }
+                            aoaVar.h = null;
+                            if (TextUtils.isEmpty(aoaVar.e)) {
+                            }
+                        }
+                        str = null;
+                        str2 = null;
+                        aoaVar = new aoa();
+                        aoaVar.a = aoaVar2.a;
+                        aoaVar.b = aoaVar2.b;
+                        Intent[] intentArr32 = aoaVar2.c;
+                        aoaVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
+                        aoaVar.d = aoaVar2.d;
+                        aoaVar.e = aoaVar2.e;
+                        aoaVar.f = aoaVar2.f;
+                        aoaVar.g = aoaVar2.g;
+                        aoaVar.h = aoaVar2.h;
+                        aoaVar.k = aoaVar2.k;
+                        aoaVar.l = aoaVar2.l;
+                        aoaVar.m = aoaVar2.m;
+                        ga8VarArr = aoaVar2.i;
+                        if (ga8VarArr != null) {
+                        }
+                        if (aoaVar2.j != null) {
+                        }
+                        persistableBundle = aoaVar2.n;
+                        if (persistableBundle != null) {
+                        }
+                        aoaVar.h = null;
+                        if (TextUtils.isEmpty(aoaVar.e)) {
+                        }
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(jh9Var);
+                break;
         }
-        this.D0 = z;
-        if (z) {
-            setEnabled(this.E0);
-            super.setVisibility(0);
-        } else {
-            this.E0 = isEnabled();
-            setEnabled(false);
-            if (!z2 || !isLaidOut() || !coaVar.isLaidOut()) {
-                super.setVisibility(8);
-            }
-        }
-        if (!z2 || !coaVar.a.A()) {
-            coaVar.f = true;
-        }
-        coaVar.requestLayout();
-    }
-
-    public coa getParentMenu() {
-        return this.A0;
-    }
-
-    @Override // r7
-    public EditTextBoldCursor getSearchField() {
-        return this.A0.a.getSearchField();
-    }
-
-    public n7 getSearchListener() {
-        return this.C0;
-    }
-
-    @Override // r7
-    public foa getSubMenuOverlay() {
-        return this.A0.a.getMenuOverlay();
-    }
-
-    @Override // r7
-    public s37 getSubMenuOverlayHost() {
-        return this.A0.a;
-    }
-
-    @Override // r7
-    public final boolean j() {
-        coa coaVar = this.A0;
-        return !coaVar.b || coaVar.a.z();
-    }
-
-    @Override // r7
-    public final void o() {
-        this.A0.a.setSearchFieldText("");
-    }
-
-    @Override // r7
-    public void setSearchFieldCaption(CharSequence charSequence) {
-        this.A0.a.setSearchFieldCaption(charSequence);
-    }
-
-    @Override // r7
-    public void setSearchFieldHint(CharSequence charSequence) {
-        this.A0.a.setSearchFieldHint(charSequence);
-        setContentDescription(charSequence);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        coa coaVar = this.A0;
-        if (coaVar == null || i == 4) {
-            super.setVisibility(i);
-            return;
-        }
-        boolean z = false;
-        boolean z2 = i == 0;
-        vna vnaVar = coaVar.a;
-        if (coaVar.isLaidOut() && vnaVar.A() && (!coaVar.b || (vnaVar.z() && vnaVar.getActionModeFactor() > 0.0f))) {
-            z = true;
-        }
-        Y(z2, z);
-    }
-
-    @Override // r7
-    public final boolean v() {
-        return this.B0;
-    }
-
-    @Override // r7
-    public final boolean w() {
-        return this.A0.a.L;
-    }
-
-    @Override // r7
-    public final boolean x() {
-        return this.A0.a.L;
     }
 }

@@ -1,52 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class u58 extends itb {
-    public final /* synthetic */ byte I = 1;
+public final class u58 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    public /* synthetic */ u58(Context context, vl5 vl5Var, int i) {
-        super(context, vl5Var, i);
+    public /* synthetic */ u58(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    public final /* synthetic */ void b(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.I) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
             case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    pkc.a(canvas, this, new sj7(this, (byte) 11));
-                    break;
-                } else {
-                    super.draw(canvas);
+                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
+                    pVar.F0(false);
                     break;
                 }
+                break;
             default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // itb, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.I) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                HashMap hashMap = pVar.c;
+                if (!pVar.n0) {
+                    pVar.n0 = true;
+                    String h = ka8.h(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(h);
+                    ii5 ii5Var = (ii5) pVar.f[9];
+                    if (h.length() == 0) {
+                        ii5Var.setHintText((String) null);
+                        ii5Var.setHint(xd6.M0(2131747091, null));
+                    } else {
+                        int i = 4;
+                        if (h.length() > 4) {
+                            while (true) {
+                                if (i >= 1) {
+                                    String substring = h.substring(0, i);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str3 = h.substring(i) + pVar.f[9].getText().toString();
+                                        pVar.f[8].setText(substring);
+                                        str = str3;
+                                        h = substring;
+                                        z = true;
+                                    } else {
+                                        i--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = h.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                h = h.substring(0, 1);
+                                editTextBoldCursor.setText(h);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str4 = (String) hashMap.get(h);
+                        if (str4 == null || pVar.a.indexOf(str4) == -1 || (str2 = (String) pVar.d.get(h)) == null) {
+                            ii5Var.setHintText((String) null);
+                            ii5Var.setHint(xd6.M0(2131747091, null));
+                        } else {
+                            ii5Var.setHintText(str2.replace('X', (char) 8211));
+                            ii5Var.setHint((CharSequence) null);
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            ii5Var.requestFocus();
+                            ii5Var.setText(str);
+                            ii5Var.setSelection(ii5Var.length());
+                        }
+                    }
+                    pVar.n0 = false;
+                    break;
                 }
                 break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public /* synthetic */ u58(Context context, vl5 vl5Var, int i, long j, kqb kqbVar) {
-        super(context, vl5Var, i, j, kqbVar);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

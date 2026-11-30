@@ -1,10 +1,23 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface mud extends Future {
-    void c(Runnable runnable, Executor executor);
+public enum mud {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(kmd.class, kmd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    mud(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

@@ -1,25 +1,78 @@
 // default package
 
-import java.util.LinkedHashSet;
+import android.os.Handler;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class w14 implements Runnable {
-    public final /* synthetic */ x14 a;
+public final class w14 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public w14(x14 x14Var) {
-        this.a = x14Var;
+    public /* synthetic */ w14(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        ey3 ey3Var = new ey3(this, str, (byte) 5);
-        if (yv3.d(str)) {
-            i5b.G3.c(pdc.t0, str, new ux1((Object) linkedHashSet, (Object) ey3Var, (byte) 17));
-        } else {
-            ey3Var.run();
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                a34 a34Var = ((a24) obj).G;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        a34Var.f = false;
+                        break;
+                    }
+                } else {
+                    a34Var.f = true;
+                    break;
+                }
+                break;
+            case 1:
+                a34 a34Var2 = ((o24) obj).H;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        a34Var2.f = false;
+                        break;
+                    }
+                } else {
+                    a34Var2.f = true;
+                    break;
+                }
+                break;
+            case 2:
+                a34 a34Var3 = ((v24) obj).R;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        a34Var3.f = false;
+                        break;
+                    }
+                } else {
+                    a34Var3.f = true;
+                    break;
+                }
+                break;
+            default:
+                y96 y96Var = (y96) obj;
+                w96 w96Var = y96Var.H;
+                Handler handler = y96Var.L;
+                np npVar = y96Var.P;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && npVar != null && npVar.isShowing() && x >= 0 && x < npVar.getWidth() && y >= 0 && y < npVar.getHeight()) {
+                    handler.postDelayed(w96Var, 250L);
+                    break;
+                } else if (action == 1) {
+                    handler.removeCallbacks(w96Var);
+                    break;
+                }
+                break;
         }
+        return false;
     }
 }

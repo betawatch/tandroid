@@ -2,58 +2,58 @@
 
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class p31 implements p84 {
+public final class p31 implements r84 {
     public static final w11 s = new w11();
-    public final n84 a;
+    public final p84 a;
     public final int b;
-    public final ip4 c;
+    public final np4 c;
     public final SparseArray d = new SparseArray();
     public boolean e;
-    public th2 f;
+    public uh2 f;
     public long h;
-    public k1a n;
-    public ip4[] r;
+    public r2a n;
+    public np4[] r;
 
-    public p31(n84 n84Var, int i, ip4 ip4Var) {
-        this.a = n84Var;
+    public p31(p84 p84Var, int i, np4 np4Var) {
+        this.a = p84Var;
         this.b = i;
-        this.c = ip4Var;
+        this.c = np4Var;
     }
 
-    @Override // p84
-    public final void D() {
+    @Override // r84
+    public final void C() {
         SparseArray sparseArray = this.d;
-        ip4[] ip4VarArr = new ip4[sparseArray.size()];
+        np4[] np4VarArr = new np4[sparseArray.size()];
         for (int i = 0; i < sparseArray.size(); i++) {
-            ip4 ip4Var = ((n31) sparseArray.valueAt(i)).d;
-            ip4Var.getClass();
-            ip4VarArr[i] = ip4Var;
+            np4 np4Var = ((n31) sparseArray.valueAt(i)).d;
+            np4Var.getClass();
+            np4VarArr[i] = np4Var;
         }
-        this.r = ip4VarArr;
+        this.r = np4VarArr;
     }
 
-    public final ai2 a() {
-        k1a k1aVar = this.n;
-        if (k1aVar instanceof ai2) {
-            return (ai2) k1aVar;
+    public final bi2 a() {
+        r2a r2aVar = this.n;
+        if (r2aVar instanceof bi2) {
+            return (bi2) r2aVar;
         }
-        if (k1aVar instanceof ym6) {
-            return ((ym6) k1aVar).a;
+        if (r2aVar instanceof bo6) {
+            return ((bo6) r2aVar).a;
         }
         return null;
     }
 
-    public final void b(th2 th2Var, long j, long j2) {
-        this.f = th2Var;
+    public final void b(uh2 uh2Var, long j, long j2) {
+        this.f = uh2Var;
         this.h = j2;
         boolean z = this.e;
-        n84 n84Var = this.a;
+        p84 p84Var = this.a;
         if (!z) {
-            n84Var.f(this);
+            p84Var.f(this);
             if (j != -9223372036854775807L) {
-                n84Var.d(0L, j);
+                p84Var.d(0L, j);
             }
             this.e = true;
             return;
@@ -61,7 +61,7 @@ public final class p31 implements p84 {
         if (j == -9223372036854775807L) {
             j = 0;
         }
-        n84Var.d(0L, j);
+        p84Var.d(0L, j);
         int i = 0;
         while (true) {
             SparseArray sparseArray = this.d;
@@ -69,39 +69,39 @@ public final class p31 implements p84 {
                 return;
             }
             n31 n31Var = (n31) sparseArray.valueAt(i);
-            if (th2Var == null) {
+            if (uh2Var == null) {
                 n31Var.e = n31Var.c;
             } else {
                 n31Var.f = j2;
-                o4c V = th2Var.V(n31Var.a);
-                n31Var.e = V;
-                ip4 ip4Var = n31Var.d;
-                if (ip4Var != null) {
-                    V.g(ip4Var);
+                v5c X = uh2Var.X(n31Var.a);
+                n31Var.e = X;
+                np4 np4Var = n31Var.d;
+                if (np4Var != null) {
+                    X.g(np4Var);
                 }
             }
             i++;
         }
     }
 
-    @Override // p84
-    public final o4c e0(int i, int i2) {
+    @Override // r84
+    public final v5c e0(int i, int i2) {
         SparseArray sparseArray = this.d;
         n31 n31Var = (n31) sparseArray.get(i);
         if (n31Var == null) {
-            yye.p(this.r == null);
+            u0f.p(this.r == null);
             n31Var = new n31(i, i2, i2 == this.b ? this.c : null);
-            th2 th2Var = this.f;
+            uh2 uh2Var = this.f;
             long j = this.h;
-            if (th2Var == null) {
+            if (uh2Var == null) {
                 n31Var.e = n31Var.c;
             } else {
                 n31Var.f = j;
-                o4c V = th2Var.V(i2);
-                n31Var.e = V;
-                ip4 ip4Var = n31Var.d;
-                if (ip4Var != null) {
-                    V.g(ip4Var);
+                v5c X = uh2Var.X(i2);
+                n31Var.e = X;
+                np4 np4Var = n31Var.d;
+                if (np4Var != null) {
+                    X.g(np4Var);
                 }
             }
             sparseArray.put(i, n31Var);
@@ -109,8 +109,8 @@ public final class p31 implements p84 {
         return n31Var;
     }
 
-    @Override // p84
-    public final void m0(k1a k1aVar) {
-        this.n = k1aVar;
+    @Override // r84
+    public final void m0(r2a r2aVar) {
+        this.n = r2aVar;
     }
 }

@@ -2,66 +2,97 @@
 
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class sw2 implements View.OnClickListener {
-    public final /* synthetic */ ArrayList a;
+public final /* synthetic */ class sw2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ ww2 c;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public sw2(ww2 ww2Var, ArrayList arrayList, boolean z) {
-        this.c = ww2Var;
-        this.a = arrayList;
+    public /* synthetic */ sw2(yw2 yw2Var, ArrayList arrayList, boolean z) {
+        this.a = (byte) 0;
+        this.c = yw2Var;
+        this.d = arrayList;
         this.b = z;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        ax2 ax2Var = this.c.a;
-        if (ax2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
-                yw2 yw2Var = ax2Var.l;
-                if (yw2Var != null) {
-                    TLRPC.Document document = ax2Var.W;
-                    String str = ax2Var.Y;
-                    boolean z = true;
-                    Object obj = ax2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                cx2 cx2Var = ((yw2) obj2).a;
+                if (cx2Var.w != null && cx2Var.l != null) {
+                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
+                    if (intValue == 0) {
+                        cx2Var.l.z(cx2Var.W);
+                    } else if (intValue == 1) {
+                        cx2Var.l.r(cx2Var.W);
+                    } else if (intValue == 2) {
+                        cx2Var.l.r(null);
+                    } else if (intValue == 3) {
+                        cx2Var.l.G(cx2Var.W);
+                    } else if (intValue == 4) {
+                        cx2Var.l.o(cx2Var.W);
+                    } else if (intValue == 5) {
+                        qu6.d0(cx2Var.r).d(2, cx2Var.b0, cx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
-                    yw2Var.k(document, str, obj, z, 0, 0);
+                    cx2Var.d();
+                    break;
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                yw2 yw2Var2 = ax2Var.l;
-                if (yw2Var2 != null) {
-                    yw2Var2.P(ax2Var.a0, ax2Var.i);
+                break;
+            case 1:
+                r61 r61Var = (r61) obj2;
+                Runnable runnable = (Runnable) obj;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.presentFragment(new PremiumPreviewFragment(0, z ? "lastseen" : "readtime"));
+                    r61Var.dismiss();
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                ot6.d0(ax2Var.r).d(2, ax2Var.b0, ax2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                TLRPC.Document document2 = ax2Var.W;
-                Object obj2 = ax2Var.b0;
-                String str2 = ax2Var.Y;
-                yw2 yw2Var3 = ax2Var.l;
-                if (yw2Var3 == null) {
-                    return;
-                } else {
-                    ij.I(ax2Var.w, yw2Var3.a(), new ot((Object) yw2Var3, (Object) document2, obj2, str2, (byte) 8));
+                break;
+            case 2:
+                Runnable runnable2 = (Runnable) obj2;
+                Runnable runnable3 = (Runnable) obj;
+                if (!z) {
+                    runnable2 = runnable3;
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                ot6.d0(ax2Var.r).d(0, ax2Var.b0, ax2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                ax2Var.l.K(ax2Var.X);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                ax2Var.l.m(ax2Var.W);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                ax2Var.l.D(ax2Var.W);
-            }
-            ax2Var.d();
+                runnable2.run();
+                break;
+            default:
+                du8 du8Var = (du8) obj2;
+                Runnable runnable4 = (Runnable) obj;
+                if (z) {
+                    ((yma) du8Var.b).J.p();
+                }
+                runnable4.run();
+                break;
         }
+    }
+
+    public /* synthetic */ sw2(du8 du8Var, boolean z, Runnable runnable) {
+        this.a = (byte) 3;
+        this.c = du8Var;
+        this.b = z;
+        this.d = runnable;
+    }
+
+    public /* synthetic */ sw2(boolean z, Object obj, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = obj;
+        this.d = runnable;
     }
 }

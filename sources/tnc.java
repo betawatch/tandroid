@@ -1,36 +1,47 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class tnc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wnc b;
+public final class tnc implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ vnc c;
 
-    public /* synthetic */ tnc(wnc wncVar, byte b) {
-        this.a = b;
-        this.b = wncVar;
+    public tnc(vnc vncVar, float f, float f2) {
+        this.c = vncVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wnc wncVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = wncVar.d;
-                layoutParams.x = (int) floatValue;
-                gl.O3(wncVar.c, wncVar.a, layoutParams);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = wncVar.d;
-                layoutParams2.y = (int) floatValue2;
-                gl.O3(wncVar.c, wncVar.a, layoutParams2);
-                break;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        vnc vncVar = this.c;
+        if (vncVar.Q) {
+            vncVar.N = false;
+            vncVar.requestLayout();
+            return false;
         }
+        ValueAnimator valueAnimator = vncVar.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(vncVar.K, 0.0f);
+        vncVar.e0 = ofFloat;
+        ofFloat.addUpdateListener(vncVar.f0);
+        vncVar.e0.setDuration(300L);
+        vncVar.e0.start();
+        float measuredWidth = this.a - ((vncVar.getMeasuredWidth() - (vncVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((vncVar.getMeasuredHeight() - (vncVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        vncVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        vncVar.setTranslationX(measuredWidth);
+        vncVar.setTranslationY(measuredHeight);
+        vncVar.setScaleX(0.23f);
+        vncVar.setScaleY(0.23f);
+        vncVar.animate().setListener(null).cancel();
+        vncVar.animate().setListener(new mqb(this, (byte) 18)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(v43.f).start();
+        return false;
     }
 }

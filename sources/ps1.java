@@ -6,9 +6,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ps1 extends qoa {
+public final class ps1 extends xpa {
     public final /* synthetic */ byte N0;
     public final Object O0;
 
@@ -19,14 +19,14 @@ public final class ps1 extends qoa {
         this.O0 = atomicReference;
     }
 
-    @Override // qoa
+    @Override // xpa
     public final boolean k(CharSequence charSequence) {
-        qoa qoaVar;
+        xpa xpaVar;
         switch (this.N0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.O0;
-                if (atomicReference != null && (qoaVar = (qoa) atomicReference.get()) != null) {
-                    qoaVar.k(charSequence);
+                if (atomicReference != null && (xpaVar = (xpa) atomicReference.get()) != null) {
+                    xpaVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -34,12 +34,12 @@ public final class ps1 extends qoa {
         }
     }
 
-    @Override // qoa, android.view.View
+    @Override // xpa, android.view.View
     public final void onAttachedToWindow() {
         switch (this.N0) {
             case 2:
                 super.onAttachedToWindow();
-                ((e68) this.O0).s.a();
+                ((l78) this.O0).s.a();
                 break;
             default:
                 super.onAttachedToWindow();
@@ -47,12 +47,12 @@ public final class ps1 extends qoa {
         }
     }
 
-    @Override // qoa, android.view.View
+    @Override // xpa, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.N0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((e68) this.O0).s.b();
+                ((l78) this.O0).s.b();
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -60,7 +60,7 @@ public final class ps1 extends qoa {
         }
     }
 
-    @Override // qoa, android.view.View
+    @Override // xpa, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.N0) {
             case 3:
@@ -77,7 +77,7 @@ public final class ps1 extends qoa {
         }
     }
 
-    @Override // qoa, android.view.View
+    @Override // xpa, android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         switch (this.N0) {
             case 3:
@@ -109,13 +109,13 @@ public final class ps1 extends qoa {
         }
     }
 
-    @Override // qoa
+    @Override // xpa
     public final void setTextColor(int i) {
         switch (this.N0) {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.O0;
                 profileActivity.J5 = i;
-                super.setTextColor(en2.f(profileActivity.G5, i, pqb.v0(pqb.G6, profileActivity.A0)));
+                super.setTextColor(fn2.f(profileActivity.G5, i, xrb.v0(xrb.G6, profileActivity.A0)));
                 break;
             default:
                 super.setTextColor(i);
@@ -125,7 +125,7 @@ public final class ps1 extends qoa {
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        qoa qoaVar;
+        xpa xpaVar;
         byte b = this.N0;
         Object obj = this.O0;
         switch (b) {
@@ -144,8 +144,8 @@ public final class ps1 extends qoa {
                 break;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (qoaVar = (qoa) atomicReference.get()) != null) {
-                    qoaVar.setTranslationY(f);
+                if (atomicReference != null && (xpaVar = (xpa) atomicReference.get()) != null) {
+                    xpaVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 break;

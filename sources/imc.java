@@ -1,63 +1,61 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class imc implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ jmc c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class imc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ umc b;
 
-    public imc(jmc jmcVar, boolean z) {
-        this.c = jmcVar;
-        this.b = z;
+    public /* synthetic */ imc(umc umcVar, byte b) {
+        this.a = b;
+        this.b = umcVar;
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        emc emcVar;
-        if (this.a != null && (emcVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(emcVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!km8.A(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    emc emcVar2 = this.c.r;
-                    if (z) {
-                        emcVar2.b(surfaceTexture, true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        umc umcVar = this.b;
+        switch (b) {
+            case 0:
+                umcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = umcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (umcVar.E) {
+                        umcVar.G(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        umcVar.G(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
                     } else {
-                        emcVar2.b(surfaceTexture, false);
+                        umcVar.G(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        umcVar.G(viewArr[0], r0.getMeasuredWidth() * floatValue);
                     }
-                    boolean z2 = this.b;
-                    emc emcVar3 = this.c.r;
-                    if (z2) {
-                        emcVar3.c(emcVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        emcVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
+                    umcVar.c = floatValue;
+                    umcVar.y(true);
+                    kmc kmcVar = umcVar.N;
+                    if (kmcVar != null) {
+                        kmcVar.w.invalidate();
+                        umcVar.N.w.k1();
+                        umcVar.N.invalidate();
+                        break;
                     }
                 }
-            }
+                break;
+            case 1:
+                umcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 2:
+                umcVar.O.onAnimationUpdate(valueAnimator);
+                umcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                umcVar.N.w.k1();
+                umcVar.N.invalidate();
+                break;
+            default:
+                umcVar.getClass();
+                umcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
         }
     }
 }

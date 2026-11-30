@@ -1,26 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bm4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oqb b;
+import android.view.View;
 
-    public /* synthetic */ bm4(oqb oqbVar, byte b) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bm4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dm4 b;
+
+    public /* synthetic */ bm4(dm4 dm4Var, byte b) {
         this.a = b;
-        this.b = oqbVar;
+        this.b = dm4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        oqb oqbVar = this.b;
+        dm4 dm4Var = this.b;
         switch (b) {
             case 0:
-                ep7.e().k(ep7.w4, oqbVar, Boolean.TRUE, null, -1);
+                View view = dm4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    cm4 cm4Var = dm4Var.s;
+                    cm4Var.getClass();
+                    System.currentTimeMillis();
+                    cm4Var.c = false;
+                    dm4Var.s.a();
+                    break;
+                }
                 break;
             default:
-                oqbVar.r();
+                View view2 = dm4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    cm4 cm4Var2 = dm4Var.s;
+                    cm4Var2.b = false;
+                    cm4Var2.a();
+                    break;
+                }
                 break;
         }
     }

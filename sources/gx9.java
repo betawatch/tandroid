@@ -1,27 +1,40 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class gx9 {
-    public static final gx9 a;
-    public static final gx9 b;
-    public static final /* synthetic */ gx9[] c;
+import java.io.Closeable;
 
-    static {
-        gx9 gx9Var = new gx9("LINE", 0);
-        a = gx9Var;
-        gx9 gx9Var2 = new gx9("TAB", 1);
-        b = gx9Var2;
-        c = new gx9[]{gx9Var, gx9Var2};
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class gx9 implements k56, Closeable {
+    public final String a;
+    public final fx9 b;
+    public boolean c;
+
+    public gx9(String str, fx9 fx9Var) {
+        this.a = str;
+        this.b = fx9Var;
     }
 
-    public static gx9 valueOf(String str) {
-        return (gx9) Enum.valueOf(gx9.class, str);
+    public final void a(oo ooVar, f56 f56Var) {
+        ooVar.getClass();
+        f56Var.getClass();
+        if (this.c) {
+            llb.g("Already attached to lifecycleOwner");
+            return;
+        }
+        this.c = true;
+        f56Var.a(this);
+        ooVar.f(this.a, this.b.e);
     }
 
-    public static gx9[] values() {
-        return (gx9[]) c.clone();
+    @Override // k56
+    public final void b(n56 n56Var, d56 d56Var) {
+        if (d56Var == d56.ON_DESTROY) {
+            this.c = false;
+            n56Var.m().b(this);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

@@ -1,38 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class qg3 extends in2 {
-    public int E;
-    public final /* synthetic */ Drawable F;
-    public final /* synthetic */ Drawable G;
-    public final /* synthetic */ ri3 H;
+public final /* synthetic */ class qg3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bh3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qg3(ri3 ri3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = ri3Var;
-        this.F = drawable3;
-        this.G = drawable4;
+    public /* synthetic */ qg3(bh3 bh3Var, byte b) {
+        this.a = b;
+        this.b = bh3Var;
     }
 
-    @Override // in2, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        ri3 ri3Var = this.H;
-        int i = ri3Var.b;
-        int f = ri3Var.f(i == 0 ? pqb.s8 : pqb.M8);
-        if (this.E != f) {
-            this.E = f;
-            int f2 = en2.f(0.1f, ri3Var.f(i == 0 ? pqb.A8 : pqb.P8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bh3 bh3Var = this.b;
+        switch (b) {
+            case 0:
+                bh3Var.p(true, false);
+                break;
+            case 1:
+                ni5 ni5Var = bh3Var.K;
+                if (ni5Var != null) {
+                    ni5Var.f(true);
+                }
+                bh3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                break;
+            default:
+                bh3Var.c();
+                break;
         }
-        super.draw(canvas);
     }
 }

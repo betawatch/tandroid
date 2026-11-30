@@ -1,87 +1,47 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class p2f {
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long a(String str, long j, long j2, long j3) {
-        String str2;
-        Long l;
-        boolean z;
-        int i = sjb.a;
-        try {
-            str2 = System.getProperty(str);
-        } catch (SecurityException unused) {
-            str2 = null;
-        }
-        if (str2 == null) {
-            return j;
-        }
-        str2.getClass();
-        int length = str2.length();
-        if (length != 0) {
-            int i2 = 0;
-            char charAt = str2.charAt(0);
-            long j4 = -9223372036854775807L;
-            if (us5.b(charAt, 48) < 0) {
-                z = true;
-                if (length != 1) {
-                    if (charAt == '+') {
-                        z = false;
-                        i2 = 1;
-                    } else if (charAt == '-') {
-                        j4 = Long.MIN_VALUE;
-                        i2 = 1;
-                    }
-                }
-            } else {
-                z = false;
-            }
-            long j5 = 0;
-            long j6 = -256204778801521550L;
-            while (i2 < length) {
-                int digit = Character.digit((int) str2.charAt(i2), 10);
-                if (digit >= 0) {
-                    if (j5 < j6) {
-                        if (j6 == -256204778801521550L) {
-                            j6 = j4 / 10;
-                            if (j5 < j6) {
-                            }
-                        }
-                    }
-                    long j7 = j5 * 10;
-                    int i3 = length;
-                    int i4 = i2;
-                    long j8 = digit;
-                    if (j7 >= j4 + j8) {
-                        j5 = j7 - j8;
-                        i2 = i4 + 1;
-                        length = i3;
-                    }
+public final class p2f {
+    public static h2f a(Object obj, Object obj2) {
+        h2f h2fVar = (h2f) obj;
+        h2f h2fVar2 = (h2f) obj2;
+        if (!h2fVar2.isEmpty()) {
+            if (!h2fVar.a) {
+                if (h2fVar.isEmpty()) {
+                    h2fVar = new h2f();
+                } else {
+                    h2f h2fVar3 = new h2f(h2fVar);
+                    h2fVar3.a = true;
+                    h2fVar = h2fVar3;
                 }
             }
-            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
-            if (l != null) {
-                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            h2fVar.c();
+            if (!h2fVar2.isEmpty()) {
+                h2fVar.putAll(h2fVar2);
             }
-            long longValue = l.longValue();
-            if (j2 <= longValue && longValue <= j3) {
-                return longValue;
-            }
-            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
         }
-        l = null;
-        if (l != null) {
-        }
+        return h2fVar;
     }
 
-    public static int b(int i, int i2, String str) {
-        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
+    public static void b(Object obj, Object obj2) {
+        h2f h2fVar = (h2f) obj;
+        if (obj2 != null) {
+            fhc.d();
+            return;
+        }
+        if (h2fVar.isEmpty()) {
+            return;
+        }
+        Iterator it = h2fVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
+        }
     }
 }

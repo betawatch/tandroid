@@ -1,183 +1,66 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v69 extends e implements ap7 {
-    public l99 a;
-    public r69 b;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public hba h;
-    public t69 n;
+public final class v69 extends xa9 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ trb e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ c79 h;
 
-    public v69() {
-        super(null);
-        this.d = -1;
+    public v69(c79 c79Var, int i, Context context, trb trbVar, boolean z) {
+        this.h = c79Var;
+        this.c = i;
+        this.d = context;
+        this.e = trbVar;
+        this.f = z;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(sc6.M0(2131746106, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new xp8(this, (byte) 8));
-        FrameLayout frameLayout = new FrameLayout(context);
-        l99 l99Var = new l99(context, null);
-        this.a = l99Var;
-        l99Var.u1();
-        this.a.setSectionsDrawBackground(true);
-        ((ic3) this.a.getItemAnimator()).m = false;
-        this.a.setLayoutManager(new a66());
-        l99 l99Var2 = this.a;
-        r69 r69Var = new r69(this, context);
-        this.b = r69Var;
-        l99Var2.setAdapter(r69Var);
-        this.a.setOnItemClickListener(new b69(this, (byte) 1));
-        frameLayout.addView(this.a, que.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        this.b.f();
-        f0();
-        return frameLayout;
+    @Override // xa9
+    public final int b() {
+        c79 c79Var = this.h;
+        return c79Var.n.size() + ((c79Var.I.isEmpty() || ef7.s1(this.c).M3()) ? 0 : 1);
     }
 
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == ep7.Y4) {
-                this.b.f();
-            } else if (i == ep7.i5) {
-                f0();
-                this.b.f();
-            }
+    @Override // xa9
+    public final int d(int i) {
+        return i < this.h.n.size() ? 0 : 1;
+    }
+
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        if (ub9Var.f == 0) {
+            ((s69) ub9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
         }
     }
 
-    public final void e0(View view) {
-        int i;
-        int i2;
-        if (view instanceof xa0) {
-            xa0 xa0Var = (xa0) view;
-            if (xa0Var.n && !getUserConfig().p()) {
-                showDialog(new an8((e) this, 4, true));
-                return;
-            } else {
-                ot6.d0(this.currentAccount).d2(xa0Var.f.reaction);
-                this.a.getAdapter().l(0, this.a.getAdapter().b());
-                return;
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        FrameLayout s69Var;
+        if (i != 0) {
+            c79 c79Var = this.h;
+            w57 w57Var = c79Var.K;
+            if (w57Var == null) {
+                c79Var.e();
+            } else if (w57Var.getParent() != null) {
+                ((ViewGroup) c79Var.K.getParent()).removeView(c79Var.K);
             }
-        }
-        if (view instanceof u69) {
-            u69 u69Var = (u69) view;
-            if (this.n == null) {
-                o3a[] o3aVarArr = new o3a[1];
-                tl tlVar = u69Var.a;
-                if (tlVar != null) {
-                    tlVar.f();
-                    u69Var.b();
-                    Rect rect = gl.Q;
-                    rect.set(tlVar.getBounds());
-                    i2 = (-(u69Var.getHeight() - rect.centerY())) - gl.M(16.0f);
-                    float M = gl.M(324.0f);
-                    i = rect.centerX() - ((gl.q.x - gl.M(12.0f)) - ((int) Math.min(M, r4.x * 0.95f)));
-                } else {
-                    i = 0;
-                    i2 = 0;
-                }
-                s69 s69Var = new s69(this, this, getParentActivity(), Integer.valueOf(i), u69Var, o3aVarArr);
-                String S = getMediaDataController().S();
-                if (S != null && S.startsWith("animated_")) {
-                    try {
-                        s69Var.setSelected(Long.valueOf(Long.parseLong(S.substring(9))));
-                    } catch (Exception unused) {
-                    }
-                }
-                ArrayList arrayList = getMediaDataController().h;
-                ArrayList arrayList2 = new ArrayList(20);
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    e79 e79Var = new e79();
-                    e79Var.f = ((TLRPC.TL_availableReaction) arrayList.get(i3)).reaction;
-                    arrayList2.add(e79Var);
-                }
-                s69Var.setRecentReactions(arrayList2);
-                s69Var.setSaveState(3);
-                s69Var.y(tlVar, u69Var);
-                t69 t69Var = new t69(this, s69Var);
-                this.n = t69Var;
-                o3aVarArr[0] = t69Var;
-                t69Var.showAsDropDown(u69Var, 0, i2, 53);
-                o3aVarArr[0].a();
-            }
-        }
-    }
-
-    public final void f0() {
-        this.f = 2;
-        this.c = true;
-        if (!pdc.h(this.currentAccount).p()) {
-            this.e = -1;
-            this.d = this.f;
+            Context context = this.d;
+            s69Var = new FrameLayout(context);
+            View view = new View(context);
+            vsb.i(view, vsb.K(0.06f, xrb.E8), this.e);
+            s69Var.addView(view, rwe.c(8.0f, -1));
+            s69Var.addView(c79Var.K, rwe.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
         } else {
-            this.d = -1;
-            int i = this.f;
-            this.f = i + 1;
-            this.e = i;
+            s69Var = new s69(0, this.c, this.e, this.d, true, this.f);
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final l99 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return x1f.a(new t00(this, (byte) 16), pqb.d6, pqb.G6, pqb.z6, pqb.i6, pqb.a7, pqb.B6, pqb.p7, pqb.f6, pqb.g6, pqb.O6, pqb.P6, pqb.Q6, pqb.R6);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        hba hbaVar = this.h;
-        if (hbaVar != null) {
-            hbaVar.a();
-            this.h = null;
-        }
-        ep7 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        hba hbaVar2 = new hba(notificationCenter, this);
-        hbaVar2.b(ep7.Y4);
-        hbaVar2.b(ep7.i5);
-        this.h = hbaVar2;
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        hba hbaVar = this.h;
-        if (hbaVar != null) {
-            hbaVar.a();
-            this.h = null;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        return new ba9(s69Var);
     }
 }

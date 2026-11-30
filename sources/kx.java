@@ -7,7 +7,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class kx extends sf0 {
     public final AssetManager a;
@@ -21,7 +21,7 @@ public final class kx extends sf0 {
         this.a = context.getAssets();
     }
 
-    @Override // q73
+    @Override // t73
     public final void close() {
         this.b = null;
         try {
@@ -42,16 +42,16 @@ public final class kx extends sf0 {
         }
     }
 
-    @Override // q73
+    @Override // t73
     public final Uri getUri() {
         return this.b;
     }
 
-    @Override // q73
-    public final long open(w73 w73Var) {
+    @Override // t73
+    public final long open(z73 z73Var) {
         try {
-            Uri uri = w73Var.a;
-            long j = w73Var.e;
+            Uri uri = z73Var.a;
+            long j = z73Var.e;
             this.b = uri;
             String path = uri.getPath();
             path.getClass();
@@ -60,13 +60,13 @@ public final class kx extends sf0 {
             } else if (path.startsWith("/")) {
                 path = path.substring(1);
             }
-            transferInitializing(w73Var);
+            transferInitializing(z73Var);
             InputStream open = this.a.open(path, 1);
             this.c = open;
             if (open.skip(j) < j) {
                 throw new jx(null, 2008);
             }
-            long j2 = w73Var.f;
+            long j2 = z73Var.f;
             if (j2 != -1) {
                 this.d = j2;
             } else {
@@ -77,7 +77,7 @@ public final class kx extends sf0 {
                 }
             }
             this.e = true;
-            transferStarted(w73Var);
+            transferStarted(z73Var);
             return this.d;
         } catch (jx e) {
             throw e;
@@ -86,7 +86,7 @@ public final class kx extends sf0 {
         }
     }
 
-    @Override // i73
+    @Override // l73
     public final int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;
@@ -101,7 +101,7 @@ public final class kx extends sf0 {
                 }
             }
             InputStream inputStream = this.c;
-            String str = xec.a;
+            String str = egc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

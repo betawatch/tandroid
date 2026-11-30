@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vq0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -18,7 +18,7 @@ public final /* synthetic */ class vq0 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         k12 k12Var;
-        i62 i62Var;
+        j62 j62Var;
         byte b = this.a;
         boolean z = false;
         s12 s12Var = this.b;
@@ -27,8 +27,8 @@ public final /* synthetic */ class vq0 implements Runnable {
                 s12Var.hide();
                 break;
             case 1:
-                su3 su3Var = s12Var.W1 ? s12Var.M2 : s12Var.B2;
-                s12Var.x1(su3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(su3Var.getText().toString().trim()));
+                vu3 vu3Var = s12Var.W1 ? s12Var.M2 : s12Var.B2;
+                s12Var.x1(vu3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(vu3Var.getText().toString().trim()));
                 break;
             case 2:
                 s12Var.A0 = null;
@@ -69,11 +69,11 @@ public final /* synthetic */ class vq0 implements Runnable {
             default:
                 s12Var.q3 = null;
                 k12 k12Var3 = s12Var.v2;
-                if (k12Var3 != s12Var.d2 && (k12Var = s12Var.w2) != (i62Var = s12Var.k2) && k12Var3 != k12Var && k12Var3 != i62Var) {
+                if (k12Var3 != s12Var.d2 && (k12Var = s12Var.w2) != (j62Var = s12Var.k2) && k12Var3 != k12Var && k12Var3 != j62Var) {
                     s12Var.b.removeView(k12Var3);
                 }
                 s12Var.v2.setVisibility(8);
-                s12Var.v2.u();
+                s12Var.v2.t();
                 s12Var.w2.I();
                 s12Var.v2 = s12Var.w2;
                 s12Var.w2 = null;

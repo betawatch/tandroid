@@ -1,23 +1,27 @@
 // default package
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class su5 {
-    public final ArrayList a;
-    public final int b;
-    public final cu7 c;
-    public final yt7 d;
-    public final CarText e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class su5 extends kb9 {
+    public final /* synthetic */ e76 a;
+    public final /* synthetic */ ev5 b;
 
-    public su5(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    public su5(ev5 ev5Var, e76 e76Var) {
+        this.b = ev5Var;
+        this.a = e76Var;
+    }
+
+    @Override // kb9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ev5 ev5Var = this.b;
+        ev5Var.J0();
+        if (!ev5Var.L1 || ev5Var.K1) {
+            return;
+        }
+        if (ev5Var.M1 - this.a.M0() < 10) {
+            ev5Var.F0();
+        }
     }
 }

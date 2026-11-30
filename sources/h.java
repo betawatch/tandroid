@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements gfc {
+public final /* synthetic */ class h implements ngc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements gfc {
         this.b = b1Var;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -24,9 +24,9 @@ public final /* synthetic */ class h implements gfc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.u2;
-                jh5 jh5Var = b1Var.y2;
-                if (jh5Var != null) {
-                    jh5Var.f(true);
+                ni5 ni5Var = b1Var.y2;
+                if (ni5Var != null) {
+                    ni5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
@@ -44,8 +44,8 @@ public final /* synthetic */ class h implements gfc {
                             b1Var.Y1 = null;
                             b1Var.Z1 = null;
                             b1Var.Y2[1] = null;
-                            if (b1Var.i1() && ec.b(b1Var.a, b1Var.g2) != null) {
-                                ec.e(b1Var.a, b1Var.g2, null);
+                            if (b1Var.i1() && fc.b(b1Var.a, b1Var.g2) != null) {
+                                fc.e(b1Var.a, b1Var.g2, null);
                                 iw1 iw1Var = b1Var.T2;
                                 if (iw1Var != null) {
                                     iw1Var.run();
@@ -66,9 +66,9 @@ public final /* synthetic */ class h implements gfc {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = pdc.h(b1Var.a).p();
+                        boolean p = wec.h(b1Var.a).p();
                         int i4 = b1Var.a;
-                        if (i3 <= (p ? ce7.s1(i4).l4.e0.f() : ce7.s1(i4).l4.d0.f())) {
+                        if (i3 <= (p ? ef7.s1(i4).l4.e0.f() : ef7.s1(i4).l4.d0.f())) {
                             s0 s0Var = new s0(b1Var.getContext(), b1Var.J0);
                             s0Var.f2 = new h(b1Var, b2);
                             s0Var.show();
@@ -81,7 +81,7 @@ public final /* synthetic */ class h implements gfc {
                 } else {
                     a1Var.d(aiComposeTone, true);
                     b1Var.Q2.O(true);
-                    gl.e3(new a(b1Var, (byte) 3), 150L);
+                    hl.e3(new a(b1Var, (byte) 3), 150L);
                     break;
                 }
                 break;
@@ -89,19 +89,19 @@ public final /* synthetic */ class h implements gfc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.r2.b.add(0, aiComposeTone2);
                 b1Var.w1();
-                new e31(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, sc6.a0(null, null, 2131754953, aiComposeTone2.title), sc6.M0(2131754954, null)).j();
+                new e31(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, xd6.a0(null, null, 2131754953, aiComposeTone2.title), xd6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    ic icVar = b1Var.r2;
+                    jc jcVar = b1Var.r2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = icVar.b;
+                    ArrayList arrayList2 = jcVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                icVar.c();
+                                jcVar.c();
                             } else {
                                 i++;
                             }
@@ -114,9 +114,9 @@ public final /* synthetic */ class h implements gfc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.t2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    jh5 jh5Var2 = b1Var.y2;
-                    if (jh5Var2 != null) {
-                        jh5Var2.f(true);
+                    ni5 ni5Var2 = b1Var.y2;
+                    if (ni5Var2 != null) {
+                        ni5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.m1();

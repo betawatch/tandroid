@@ -1,47 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class gze {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
-                }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
-            }
-        } else {
-            if (i3 >= 0) {
-                kr5.i("Step is zero.");
-                return 0;
-            }
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
+public final class gze extends jbe {
+    private static final gze zzb;
+    private int zzd;
+    private lse zze;
+    private long zzf;
+
+    static {
+        gze gzeVar = new gze();
+        zzb = gzeVar;
+        jbe.k(gze.class, gzeVar);
+    }
+
+    public static /* synthetic */ void n(gze gzeVar, lse lseVar) {
+        gzeVar.zze = lseVar;
+        gzeVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void o(gze gzeVar, long j) {
+        gzeVar.zzd |= 2;
+        gzeVar.zzf = j;
+    }
+
+    public static vye p() {
+        return (vye) zzb.f();
+    }
+
+    @Override // jbe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return i2;
+        if (i2 == 2) {
+            return new bke(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new gze();
+        }
+        if (i2 == 4) {
+            return new vye(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

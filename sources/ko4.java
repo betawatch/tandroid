@@ -1,70 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ko4 extends FrameLayout {
-    public final hn a;
-    public final hn b;
+public final /* synthetic */ class ko4 implements ngc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ux1 b;
+    public final /* synthetic */ zm5 c;
 
-    public ko4(Context context) {
-        super(context);
-        hn hnVar = new hn(context, true, true, false);
-        this.a = hnVar;
-        hnVar.setTextSize(gl.M(15.0f));
-        hnVar.setTypeface(gl.o());
-        int i = pqb.L6;
-        nrb.U(hnVar, i, null);
-        hnVar.setGravity(sc6.a0 ? 5 : 3);
-        addView(hnVar, que.d(-1, 20.0f, (sc6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        hn hnVar2 = new hn(context, true, true, true);
-        this.b = hnVar2;
-        hnVar2.b(0.45f, 250L, t43.h);
-        hnVar2.setTextSize(gl.M(15.0f));
-        nrb.U(hnVar2, i, null);
-        hnVar2.setGravity(sc6.a0 ? 3 : 5);
-        addView(hnVar2, que.d(-2, 20.0f, (sc6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = zjc.a;
-        new njc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public /* synthetic */ ko4(ux1 ux1Var, zm5 zm5Var) {
+        this.b = ux1Var;
+        this.c = zm5Var;
     }
 
-    public final void a(String str, Runnable runnable) {
-        boolean z = !sc6.a0;
-        hn hnVar = this.b;
-        hnVar.c(str, z, true);
-        hnVar.setOnClickListener(new ol3(runnable, (byte) 2));
-    }
-
-    public final void b(String str, boolean z) {
-        boolean z2;
-        hn hnVar = this.a;
-        if (z) {
-            hnVar.a();
-            if (!sc6.a0) {
-                z2 = true;
-                hnVar.c(str, z2, true);
-            }
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0049  */
+    @Override // ngc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
+        boolean z;
+        byte b = this.a;
+        zm5 zm5Var = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                List fragmentStack = zm5Var.getFragmentStack();
+                boolean z2 = true;
+                e eVar = null;
+                for (int size = fragmentStack.size() - 1; size >= 0; size--) {
+                    eVar = (e) fragmentStack.get(size);
+                    if (!(eVar instanceof gk3) && !(eVar instanceof ol6)) {
+                        if (z2) {
+                            eVar.finishFragment();
+                            z2 = false;
+                        } else {
+                            eVar.removeSelfFromStack();
+                        }
+                    }
+                    e eVar2 = eVar;
+                    e eVar3 = !(eVar2 instanceof ol6) ? ((ol6) eVar2).N : eVar2;
+                    z = eVar3 instanceof gk3;
+                    ux1 ux1Var = this.b;
+                    if (z) {
+                        ux1Var.a(eVar2);
+                        break;
+                    } else {
+                        gk3 gk3Var = (gk3) eVar3;
+                        gk3Var.f3();
+                        hl.e3(new co1(gk3Var, num, ux1Var, eVar2, (byte) 21), 80L);
+                        break;
+                    }
+                }
+                e eVar22 = eVar;
+                if (!(eVar22 instanceof ol6)) {
+                }
+                z = eVar3 instanceof gk3;
+                ux1 ux1Var2 = this.b;
+                if (z) {
+                }
+                break;
+            default:
+                this.b.a(zm5Var.getLastFragment());
+                break;
         }
-        z2 = false;
-        hnVar.c(str, z2, true);
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public /* synthetic */ ko4(zm5 zm5Var, ux1 ux1Var) {
+        this.c = zm5Var;
+        this.b = ux1Var;
     }
 }

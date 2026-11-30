@@ -1,42 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class j1a {
-    public final m1a a;
-    public final m1a b;
+public final /* synthetic */ class j1a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o1a b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
 
-    public j1a(m1a m1aVar, m1a m1aVar2) {
-        this.a = m1aVar;
-        this.b = m1aVar2;
+    public /* synthetic */ j1a(o1a o1aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = o1aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        o1a o1aVar = this.b;
+        switch (b) {
+            case 0:
+                o1aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
+                o1aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
+                break;
+            default:
+                o1aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
+                o1aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
+                o1aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
+                break;
         }
-        if (obj == null || j1a.class != obj.getClass()) {
-            return false;
-        }
-        j1a j1aVar = (j1a) obj;
-        return this.a.equals(j1aVar.a) && this.b.equals(j1aVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        m1a m1aVar = this.a;
-        sb.append(m1aVar);
-        m1a m1aVar2 = this.b;
-        if (m1aVar.equals(m1aVar2)) {
-            str = "";
-        } else {
-            str = ", " + m1aVar2;
-        }
-        return b00.k(sb, str, "]");
     }
 }

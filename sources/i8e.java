@@ -1,33 +1,19 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class i8e extends k9f {
-    public final z9b a = new z9b((byte) 17);
+public final class i8e implements cu7 {
+    public static final i8e a = new i8e();
 
-    @Override // k9f
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        z9b z9bVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) z9bVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) z9bVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new x7e(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw null;
     }
 }

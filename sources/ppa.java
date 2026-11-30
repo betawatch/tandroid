@@ -1,54 +1,107 @@
 // default package
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class ppa extends LinearLayout {
-    public boolean a() {
-        return this instanceof ig6;
+public final class ppa extends View {
+    public final ImageReceiver a;
+    public final rb0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+
+    public ppa(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new rb0((trb) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.q0(hl.M(28.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public boolean b() {
-        return this instanceof ig6;
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            invalidate();
+            return;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
+        duration.setInterpolator(v43.f);
+        duration.addUpdateListener(new opa(this, (byte) 0));
+        duration.addListener(new gs9((Object) this, (byte) 16));
+        duration.start();
+        this.f = duration;
     }
 
-    public boolean c(boolean z) {
-        return true;
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.d == 1.0f;
     }
 
-    public String getHeaderName() {
-        return "";
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
     }
 
-    public void d() {
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
     }
 
-    public void e() {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int w0 = xrb.w0(null, xrb.m5, false);
+        Paint paint = this.c;
+        paint.setColor(w0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = hl.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (this.e) {
+            return;
+        }
+        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+        float f2 = 2.0f * strokeWidth2;
+        float width = getWidth() - f2;
+        float height = getHeight() - f2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(strokeWidth2, strokeWidth2, width, height);
+        imageReceiver.h(canvas, null);
     }
 
-    public void g() {
+    public void setAvatar(TLObject tLObject) {
+        rb0 rb0Var = this.b;
+        rb0Var.k(tLObject);
+        this.a.U(tLObject, rb0Var, null);
     }
 
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

@@ -1,37 +1,36 @@
 // default package
 
-import java.lang.reflect.Method;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hh8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jh8 b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class hh8 {
-    public static final Method a;
+    public /* synthetic */ hh8(jh8 jh8Var, byte b) {
+        this.a = b;
+        this.b = jh8Var;
+    }
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jh8 jh8Var = this.b;
+        switch (b) {
+            case 0:
+                jh8Var.d.a(false);
                 break;
-            }
-            Method method2 = methods[i];
-            if (us5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (us5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
+            default:
+                Runnable runnable = jh8Var.I;
+                jh8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                Runnable runnable2 = jh8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
                     break;
                 }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !us5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+                break;
         }
     }
 }

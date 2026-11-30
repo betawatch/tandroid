@@ -1,28 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class a3c {
-    public TLRPC.TL_forumTopic a;
-    public vv9 b;
-    public final /* synthetic */ e3c c;
+public final class a3c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ r3c c;
 
-    public a3c(e3c e3cVar) {
-        this.c = e3cVar;
+    public /* synthetic */ a3c(r3c r3cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = r3cVar;
+        this.b = z;
     }
 
-    public final long a() {
-        vv9 vv9Var = this.b;
-        if (vv9Var != null) {
-            return vv9Var.a;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        r3c r3cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                r3cVar.V0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = r3cVar.getParentActivity();
+                    i = ((e) r3cVar).classGuid;
+                    hl.h3(parentActivity, i);
+                    r3cVar.s0.setVisibility(8);
+                    r3cVar.T0(true);
+                    break;
+                } else {
+                    r3cVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    r3cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = e3c.r0;
-        return this.c.c ? fg3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
     }
 }

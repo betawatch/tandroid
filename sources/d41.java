@@ -7,12 +7,12 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class d41 extends FrameLayout {
     public int a;
     public final Rect b;
-    public final lm c;
+    public final mm c;
     public final /* synthetic */ h41 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -21,7 +21,7 @@ public final class d41 extends FrameLayout {
         this.d = h41Var;
         this.a = -1;
         this.b = new Rect();
-        this.c = new lm(220L, this, t43.h);
+        this.c = new mm(220L, this, v43.h);
     }
 
     @Override // android.view.ViewGroup
@@ -45,7 +45,7 @@ public final class d41 extends FrameLayout {
         h41 h41Var = this.d;
         h41Var.n.measure(i, i2);
         invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, gl.M(36.0f) + h41Var.n.getMeasuredHeight()), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, hl.M(36.0f) + h41Var.n.getMeasuredHeight()), TLObject.FLAG_30));
         if (this.a < 0) {
             this.a = getMeasuredHeight();
         }

@@ -1,20 +1,59 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dcc implements efc, ffc {
-    public final /* synthetic */ ecc a;
+public final class dcc extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final pqb e;
 
-    @Override // ffc
-    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.a0(tacVar, view));
+    public dcc(CharSequence charSequence, int i, int i2, byte b, pqb pqbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = pqbVar;
     }
 
-    @Override // efc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.Z((tac) obj, (View) obj2);
+    public final void a() {
+        hl.g(this.a.subSequence(this.b, this.c).toString());
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(hl.M(qia.S0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(xrb.w0(null, xrb.Wc, false));
+        } else {
+            textPaint.setColor(xrb.w0(null, xrb.Vc, false));
+        }
+        pqb pqbVar = this.e;
+        if (pqbVar != null) {
+            pqbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+            textPaint.setUnderlineText(false);
+        }
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(hl.M(qia.S0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        pqb pqbVar = this.e;
+        if (pqbVar != null) {
+            pqbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+        }
     }
 }

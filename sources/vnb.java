@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vnb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+public final class vnb extends snb {
+    public final Runnable c;
 
-    static {
-        String str = xec.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public vnb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
-    public vnb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(x93.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.b ? "Blocking" : "Non-blocking");
+        sb.append(']');
+        return sb.toString();
     }
 }

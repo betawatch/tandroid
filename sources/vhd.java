@@ -1,18 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class vhd {
-    public static final px5 a = new px5("COMPLETING_ALREADY", (byte) 1);
-    public static final px5 b = new px5("COMPLETING_WAITING_CHILDREN", (byte) 1);
-    public static final px5 c = new px5("COMPLETING_RETRY", (byte) 1);
-    public static final px5 d = new px5("TOO_LATE_TO_CANCEL", (byte) 1);
-    public static final px5 e = new px5("SEALED", (byte) 1);
-    public static final z24 f = new z24(false);
-    public static final z24 g = new z24(true);
+import java.util.Iterator;
 
-    public static final Object a(Object obj) {
-        hq5 hq5Var = obj instanceof hq5 ? (hq5) obj : null;
-        return hq5Var != null ? hq5Var.a : obj;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class vhd extends zgd {
+    public final transient did r;
+    public final transient aid s;
+
+    public vhd(did didVar, aid aidVar) {
+        super((byte) 2);
+        this.r = didVar;
+        this.s = aidVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override // q8d
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

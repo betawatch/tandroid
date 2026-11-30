@@ -2,21 +2,21 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ae0 extends vq5 {
-    public static final Pattern e = lm6.m;
+public final class ae0 extends zr5 {
+    public static final Pattern e = on6.m;
 
-    @Override // vq5
-    public final dk6 b() {
+    @Override // zr5
+    public final hl6 b() {
         int i = this.d + 1;
         this.d = i;
-        lm6 lm6Var = this.a;
-        lm6Var.g = i;
-        if (lm6Var.d() == '\n') {
-            y24 y24Var = new y24((byte) 1);
+        on6 on6Var = this.a;
+        on6Var.g = i;
+        if (on6Var.d() == '\n') {
+            b34 b34Var = new b34((byte) 1);
             this.d++;
-            return y24Var;
+            return b34Var;
         }
         if (this.d < this.c.length()) {
             String str = this.c;
@@ -25,15 +25,15 @@ public final class ae0 extends vq5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                fnb fnbVar = new fnb(str2.substring(i3, i3 + 1));
+                nob nobVar = new nob(str2.substring(i3, i3 + 1));
                 this.d++;
-                return fnbVar;
+                return nobVar;
             }
         }
         return e("\\");
     }
 
-    @Override // vq5
+    @Override // zr5
     public final char c() {
         return '\\';
     }

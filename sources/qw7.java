@@ -1,54 +1,39 @@
 // default package
 
-import android.view.ViewGroup;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class qw7 extends k99 {
-    public v27 c;
-    public Integer d;
-    public sb e;
-    public boolean f;
-    public int h;
+public final class qw7 implements TextWatcher {
+    public final /* synthetic */ rw7 a;
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        if (na9Var.b() == 0) {
-            return false;
+    public qw7(rw7 rw7Var) {
+        this.a = rw7Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable == null ? "" : editable.toString();
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
         }
-        return this.c.D(na9Var);
-    }
-
-    @Override // r99
-    public final int b() {
-        v27 v27Var = this.c;
-        int K = v27Var.K();
-        v27Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override // r99
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
-    }
-
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        if (i > 0) {
-            this.c.t(na9Var, i - 1);
+        boolean z = obj.isEmpty() || ".".equals(obj);
+        oj i = z ? null : oj.i(obj, pj.b);
+        if (z || i != null) {
+            this.a.F0(z ? 0L : i.b);
+        } else {
+            editable.delete(obj.length() - 1, obj.length());
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        if (i != -983904) {
-            return this.c.x(viewGroup, i);
-        }
-        sb sbVar = new sb((byte) 23, viewGroup.getContext(), this);
-        this.e = sbVar;
-        return new v89(sbVar);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

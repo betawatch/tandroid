@@ -1,18 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class h9d implements pd0 {
-    public final /* synthetic */ k15 a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public h9d(k15 k15Var) {
-        this.a = k15Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class h9d extends c4 {
+    public static final Parcelable.Creator<h9d> CREATOR = new rz6((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
+
+    public h9d(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    @Override // pd0
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        jb9 jb9Var = this.a.y;
-        jb9Var.sendMessage(jb9Var.obtainMessage(1, valueOf));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.l(parcel, 2, this.b);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u2f.s(parcel, r);
     }
 }

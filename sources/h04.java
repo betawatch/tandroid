@@ -1,34 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class h04 extends yo {
-    public final /* synthetic */ x24 c;
+public final /* synthetic */ class h04 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u24 b;
 
-    public h04(x24 x24Var) {
-        this.c = x24Var;
+    public /* synthetic */ h04(u24 u24Var, byte b) {
+        this.a = b;
+        this.b = u24Var;
     }
 
-    @Override // yo
-    public final int i(int i) {
-        x24 x24Var = this.c;
-        s24 s24Var = x24Var.A0;
-        r99 adapter = x24Var.E0.getAdapter();
-        p24 p24Var = x24Var.z0;
-        if (adapter != p24Var) {
-            if (i == s24Var.y || !(s24Var.r.get(i) == null || (s24Var.r.get(i) instanceof TLRPC.Document))) {
-                return p24Var.d;
-            }
-            return 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u24 u24Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                m04 m04Var = u24Var.x.R.H0;
+                if (!m04Var.G) {
+                    m04Var.d(true);
+                    Utilities.B(new h04(u24Var, (byte) 1), new t24(u24Var, b2));
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = u24Var.r;
+                ArrayList arrayList2 = u24Var.h;
+                v24 v24Var = u24Var.x;
+                a34 a34Var = v24Var.R;
+                if (v24Var.N == u24Var.b) {
+                    arrayList2.remove(arrayList);
+                    v24Var.F = u24Var.c;
+                    v24Var.G = u24Var.d;
+                    v24Var.H = u24Var.e;
+                    v24Var.I = u24Var.f;
+                    v24Var.J = arrayList2;
+                    v24Var.K = u24Var.n;
+                    v24Var.L = new ArrayList(arrayList);
+                    a34Var.H0.d(false);
+                    xa9 adapter = a34Var.E0.getAdapter();
+                    v24 v24Var2 = a34Var.A0;
+                    if (adapter != v24Var2) {
+                        a34Var.E0.setAdapter(v24Var2);
+                    }
+                    v24Var.f();
+                    break;
+                }
+                break;
         }
-        if (i == 0) {
-            return p24Var.d;
-        }
-        if (i == p24Var.s || !(p24Var.h.get(i) == null || (p24Var.h.get(i) instanceof TLRPC.Document))) {
-            return p24Var.d;
-        }
-        return 1;
     }
 }

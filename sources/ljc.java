@@ -1,17 +1,41 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface ljc {
-    int A();
+public final /* synthetic */ class ljc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
 
-    View B(int i);
+    public /* synthetic */ ljc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+    }
 
-    int C(View view);
-
-    int c(View view);
-
-    int m();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$new$13();
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$start$1();
+                break;
+            case 2:
+                videoPlayerHolderBase.lambda$new$14();
+                break;
+            case 3:
+                videoPlayerHolderBase.lambda$play$6();
+                break;
+            case 4:
+                videoPlayerHolderBase.lambda$pause$4();
+                break;
+            default:
+                videoPlayerHolderBase.lambda$loopBack$9();
+                break;
+        }
+    }
 }

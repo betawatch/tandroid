@@ -1,38 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum yyb extends izb {
+public enum yyb extends p0c {
     public yyb() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (!kk1Var.m('/')) {
+            zxbVar.c = p0c.S;
             return;
         }
-        if (d == '\"') {
-            swbVar.c = izb.A0;
-            return;
-        }
-        if (d == '\'') {
-            swbVar.c = izb.B0;
-            return;
-        }
-        dxb dxbVar = izb.a;
-        if (d == '>') {
-            swbVar.m(this);
-            swbVar.j();
-            swbVar.c = dxbVar;
-        } else if (d != 65535) {
-            swbVar.m(this);
-            swbVar.c = izb.D0;
-        } else {
-            swbVar.l(this);
-            swbVar.j();
-            swbVar.c = dxbVar;
-        }
+        zxbVar.f('/');
+        zxbVar.e();
+        zxbVar.a(p0c.W);
     }
 }

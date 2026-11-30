@@ -1,39 +1,17 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class dp7 implements ap7 {
-    public final ep7 a;
-    public final WeakReference b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class dp7 {
+    public final a77 a;
+    public final TLRPC.PhotoSize b;
     public final int c;
 
-    public dp7(ep7 ep7Var, ap7 ap7Var) {
-        this.a = ep7Var;
-        this.b = new WeakReference(ap7Var);
-        this.c = System.identityHashCode(ap7Var);
-    }
-
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ap7 ap7Var = (ap7) this.b.get();
-        if (ap7Var != null) {
-            ap7Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        ap7 ap7Var;
-        if (this != obj) {
-            return (obj instanceof dp7) && (ap7Var = (ap7) this.b.get()) != null && ap7Var == ((dp7) obj).b.get();
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c;
+    public dp7(a77 a77Var, TLRPC.PhotoSize photoSize, int i) {
+        this.a = a77Var;
+        this.b = photoSize;
+        this.c = i;
     }
 }

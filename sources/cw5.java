@@ -1,30 +1,28 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.webrtc.JniCommon;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ByteBuffer b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class cw5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final /* synthetic */ jw5 U;
 
-    public /* synthetic */ cw5(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cw5(jw5 jw5Var, Context context, trb trbVar, int i) {
+        super(R.drawable.popup_fixed_alert4, i, trbVar, context);
+        this.U = jw5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-            default:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        jw5 jw5Var = this.U;
+        if (this == jw5Var.F && (i3 = jw5Var.i0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
+        super.onMeasure(i, i2);
     }
 }

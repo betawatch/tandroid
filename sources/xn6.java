@@ -1,32 +1,27 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class xn6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-    public xn6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j == -1 || j == 0) {
+            return -9223372036854775807L;
         }
-        if (obj == null || obj.getClass() != xn6.class) {
-            return false;
+        ok7 ok7Var = (ok7) this.d;
+        long j2 = j * ok7Var.g;
+        if (this.b != -1 && (i = this.c) != -1) {
+            j2 -= r5 + i;
         }
-        xn6 xn6Var = (xn6) obj;
-        return TextUtils.equals(this.a, xn6Var.a) && this.b == xn6Var.b && this.c == xn6Var.c;
-    }
-
-    public final int hashCode() {
-        return ((ks2.j(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
+        if (j2 > 0) {
+            return egc.Z(ok7Var.d, j2 - 1);
+        }
+        return -9223372036854775807L;
     }
 }

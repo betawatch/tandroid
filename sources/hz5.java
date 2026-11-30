@@ -1,45 +1,26 @@
 // default package
 
-import android.content.DialogInterface;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hz5 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ kpa c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface hz5 extends gz5 {
+    Object call(Object... objArr);
 
-    public /* synthetic */ hz5(kpa kpaVar, Object obj, int i, byte b) {
-        this.a = b;
-        this.c = kpaVar;
-        this.d = obj;
-        this.b = i;
-    }
+    Object callBy(Map map);
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        kpa kpaVar = this.c;
-        switch (b) {
-            case 0:
-                yz5 yz5Var = (yz5) kpaVar;
-                if (yz5Var.K1 == ((mz5) obj)) {
-                    yz5Var.K1 = null;
-                }
-                yz5Var.q0(false);
-                yz5Var.E0(i);
-                break;
-            default:
-                az7 az7Var = (az7) kpaVar;
-                az7Var.Y1 = null;
-                if (((boolean[]) obj)[0]) {
-                    az7Var.y0(false);
-                }
-                az7Var.Q0(i);
-                break;
-        }
-    }
+    List getParameters();
+
+    mz5 getReturnType();
+
+    List getTypeParameters();
+
+    nz5 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

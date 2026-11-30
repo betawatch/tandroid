@@ -14,15 +14,15 @@ import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class py extends hu3 {
+public final class py extends lu3 {
     public final /* synthetic */ byte f2;
     public final /* synthetic */ Object g2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public py(Context context, kqb kqbVar, Drawable drawable) {
-        super(context, kqbVar);
+    public py(Context context, trb trbVar, Drawable drawable) {
+        super(context, trbVar);
         this.f2 = (byte) 0;
         this.g2 = drawable;
     }
@@ -33,7 +33,7 @@ public final class py extends hu3 {
             case 0:
                 super.dispatchDraw(canvas);
                 Drawable drawable = (Drawable) this.g2;
-                drawable.setBounds(0, gl.M(8.0f), gl.M(20.0f), gl.M(28.0f));
+                drawable.setBounds(0, hl.M(8.0f), hl.M(20.0f), hl.M(28.0f));
                 drawable.draw(canvas);
                 break;
             default:
@@ -42,7 +42,7 @@ public final class py extends hu3 {
         }
     }
 
-    @Override // lu3
+    @Override // pu3
     public final int e() {
         switch (this.f2) {
             case 1:
@@ -57,7 +57,7 @@ public final class py extends hu3 {
     public final void invalidate() {
         switch (this.f2) {
             case 3:
-                if (!qj5.b) {
+                if (!uk5.b) {
                     super.invalidate();
                     break;
                 }
@@ -77,7 +77,7 @@ public final class py extends hu3 {
                 return onCreateInputConnection;
             case 2:
                 InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((bk8) this.g2).s) {
+                if (((kl8) this.g2).s) {
                     editorInfo.imeOptions &= -1073741825;
                 }
                 return onCreateInputConnection2;
@@ -93,12 +93,12 @@ public final class py extends hu3 {
         switch (b) {
             case 2:
                 super.onFocusChanged(z, i, rect);
-                ((bk8) obj).j(z);
+                ((kl8) obj).j(z);
                 break;
             case 3:
                 if (z) {
-                    ((p2a) obj).G.p();
-                    gl.e3(new l3a(this, (byte) 0), 200L);
+                    ((w3a) obj).G.p();
+                    hl.e3(new s4a(this, (byte) 0), 200L);
                 }
                 super.onFocusChanged(z, i, rect);
                 break;
@@ -108,7 +108,7 @@ public final class py extends hu3 {
         }
     }
 
-    @Override // lu3, android.view.View
+    @Override // pu3, android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         switch (this.f2) {
             case 1:
@@ -121,12 +121,12 @@ public final class py extends hu3 {
         }
     }
 
-    @Override // hu3, android.widget.EditText, android.widget.TextView
+    @Override // lu3, android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
         ClipData primaryClip;
         switch (this.f2) {
             case 2:
-                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && gl.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && hl.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
                     CharSequence text = primaryClip.getItemAt(0).getText();
                     ArrayList arrayList = new ArrayList();
                     StringBuilder sb = new StringBuilder();
@@ -142,7 +142,7 @@ public final class py extends hu3 {
                     if (!TextUtils.isEmpty(sb)) {
                         arrayList.add(sb);
                     }
-                    if (((bk8) this.g2).m(arrayList)) {
+                    if (((kl8) this.g2).m(arrayList)) {
                     }
                 }
                 break;
@@ -159,16 +159,16 @@ public final class py extends hu3 {
             case 2:
                 if (isEnabled()) {
                     if (motionEvent.getAction() == 1) {
-                        ((bk8) obj).l(this);
+                        ((kl8) obj).l(this);
                     }
                     break;
                 }
                 break;
             case 3:
-                if (motionEvent.getAction() != 1 || !((p2a) obj).G.t()) {
+                if (motionEvent.getAction() != 1 || !((w3a) obj).G.t()) {
                     break;
                 } else {
-                    gl.e3(new l3a(this, b2), 200L);
+                    hl.e3(new s4a(this, b2), 200L);
                     break;
                 }
                 break;
@@ -176,12 +176,12 @@ public final class py extends hu3 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // hu3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    @Override // lu3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
     public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback, i);
-                ((bk8) this.g2).h(this, startActionMode);
+                ((kl8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback, i);
@@ -189,18 +189,18 @@ public final class py extends hu3 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ py(FrameLayout frameLayout, Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
+    public /* synthetic */ py(FrameLayout frameLayout, Context context, trb trbVar, byte b) {
+        super(context, trbVar);
         this.f2 = b;
         this.g2 = frameLayout;
     }
 
-    @Override // hu3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    @Override // lu3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
     public final ActionMode startActionMode(ActionMode.Callback callback) {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback);
-                ((bk8) this.g2).h(this, startActionMode);
+                ((kl8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback);

@@ -1,38 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum zyb extends izb {
+public enum zyb extends p0c {
     public zyb() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("ScriptDataDoubleEscapeEnd", 32);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        jwb jwbVar = swbVar.m;
-        char d = kk1Var.d();
-        if (d == 0) {
-            swbVar.m(this);
-            jwbVar.g.append((char) 65533);
-            return;
-        }
-        if (d == '\"') {
-            swbVar.c = izb.C0;
-            return;
-        }
-        dxb dxbVar = izb.a;
-        if (d == '>') {
-            swbVar.m(this);
-            swbVar.j();
-            swbVar.c = dxbVar;
-        } else {
-            if (d != 65535) {
-                jwbVar.g.append(d);
-                return;
-            }
-            swbVar.l(this);
-            swbVar.j();
-            swbVar.c = dxbVar;
-        }
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        p0c.a(zxbVar, kk1Var, p0c.L, p0c.S);
     }
 }

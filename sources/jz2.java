@@ -1,40 +1,30 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class jz2 {
-    public static final pde c = new pde();
-    public final wv7 a;
-    public final AtomicReference b = new AtomicReference(null);
+public final /* synthetic */ class jz2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bd1 b;
+    public final /* synthetic */ jc1 c;
 
-    public jz2(wv7 wv7Var) {
-        this.a = wv7Var;
-        wv7Var.a(new qt2(this, (byte) 3));
+    public /* synthetic */ jz2(bd1 bd1Var, jc1 jc1Var, byte b) {
+        this.a = b;
+        this.b = bd1Var;
+        this.c = jc1Var;
     }
 
-    public final pde a() {
-        jz2 jz2Var = (jz2) this.b.get();
-        return jz2Var == null ? c : jz2Var.a();
-    }
-
-    public final boolean b() {
-        jz2 jz2Var = (jz2) this.b.get();
-        return jz2Var != null && jz2Var.b();
-    }
-
-    public final boolean c() {
-        jz2 jz2Var = (jz2) this.b.get();
-        return jz2Var != null && jz2Var.c();
-    }
-
-    public final void d(String str, long j, oa0 oa0Var) {
-        String i = b00.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jc1 jc1Var = this.c;
+        bd1 bd1Var = this.b;
+        switch (b) {
+            case 0:
+                bd1Var.a(jc1Var);
+                break;
+            default:
+                bd1Var.a(jc1Var);
+                break;
         }
-        this.a.a(new ps0((Object) str, j, (Object) oa0Var, (byte) 1));
     }
 }

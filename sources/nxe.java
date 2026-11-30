@@ -1,51 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nxe extends p9e {
-    private static final nxe zzb;
-    private int zzd;
-    private tqe zze;
-    private long zzf;
+public abstract class nxe {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        nxe nxeVar = new nxe();
-        zzb = nxeVar;
-        p9e.k(nxe.class, nxeVar);
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw mye.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw mye.a();
+            }
+        } catch (mye e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    public static /* synthetic */ void n(nxe nxeVar, tqe tqeVar) {
-        nxeVar.zze = tqeVar;
-        nxeVar.zzd |= 1;
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static /* synthetic */ void o(nxe nxeVar, long j) {
-        nxeVar.zzd |= 2;
-        nxeVar.zzf = j;
-    }
-
-    public static cxe p() {
-        return (cxe) zzb.f();
-    }
-
-    @Override // p9e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static uwe b(Object obj, Object obj2) {
+        uwe uweVar = (uwe) ((wme) obj);
+        qwe qweVar = (qwe) uweVar.d(5);
+        qweVar.a(uweVar);
+        wme wmeVar = (wme) obj2;
+        if (qweVar.a.getClass().isInstance(wmeVar)) {
+            qweVar.a((uwe) wmeVar);
+            return qweVar.e();
         }
-        if (i2 == 2) {
-            return new iie(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new nxe();
-        }
-        if (i2 == 4) {
-            return new cxe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        wd6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

@@ -1,42 +1,60 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class j7b extends k99 {
-    public final Activity c;
-    public final /* synthetic */ k7b d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class j7b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ l7b c;
 
-    public j7b(k7b k7bVar, Activity activity) {
-        this.d = k7bVar;
-        this.c = activity;
+    public /* synthetic */ j7b(l7b l7bVar, boolean z, byte b) {
+        this.a = b;
+        this.c = l7bVar;
+        this.b = z;
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l7b l7bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    l7bVar.h.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    l7bVar.y.setVisibility(4);
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // r99
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        es esVar = (es) na9Var.a;
-        ArrayList arrayList = this.d.c;
-        esVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
-    }
-
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        es esVar = new es(this.c, false);
-        esVar.setLayoutParams(new z99(-1, gl.M(82.0f)));
-        return new v89(esVar);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        l7b l7bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    l7bVar.h.setVisibility(0);
+                    break;
+                }
+                break;
+            default:
+                if (z) {
+                    l7bVar.y.setVisibility(0);
+                    break;
+                }
+                break;
+        }
     }
 }

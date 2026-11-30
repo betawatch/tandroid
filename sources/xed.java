@@ -1,51 +1,62 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class xed implements fmd {
-    public transient tcd a;
-    public transient e3 b;
+public final class xed {
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final e53 c = new e53(this, 2);
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        zed zedVar = (zed) this;
-        e3 e3Var2 = new e3(zedVar, zedVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+    public xed(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    public final Set b() {
-        tcd tcdVar = this.a;
-        if (tcdVar != null) {
-            return tcdVar;
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query == null) {
+                return hashMap;
+            }
+            while (query.moveToNext()) {
+                try {
+                    hashMap.put(query.getString(0), query.getString(1));
+                } finally {
+                    query.close();
+                }
+            }
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
+            return null;
         }
-        zed zedVar = (zed) this;
-        tcd tcdVar2 = new tcd(zedVar, zedVar.c);
-        this.a = tcdVar2;
-        return tcdVar2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
         }
-        if (obj instanceof fmd) {
-            return a().equals(((xed) ((fmd) obj)).a());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((up2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((up2) ((e3) a()).d).toString();
     }
 }

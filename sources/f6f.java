@@ -1,25 +1,29 @@
 // default package
 
-import org.xmlpull.v1.XmlPullParser;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class f6f {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
+public final class f6f implements v6f {
+    public final ArrayList a;
+
+    public f6f(Context context, n5f n5fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        n5fVar.getClass();
+        arrayList.add(new z7f(context, n5fVar));
+    }
+
+    @Override // v6f
+    public final void a(qx qxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((v6f) obj).a(qxVar);
         }
-        return null;
-    }
-
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
     }
 }

@@ -1,21 +1,47 @@
 // default package
 
-import android.view.View;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class sk implements View.OnLayoutChangeListener {
-    public final /* synthetic */ l99 a;
-    public final /* synthetic */ Runnable b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class sk extends CharacterStyle {
+    public final /* synthetic */ byte a;
+    public int b;
 
-    public sk(l99 l99Var, Runnable runnable) {
-        this.a = l99Var;
-        this.b = runnable;
+    public sk() {
+        this.a = (byte) 2;
+        this.b = 0;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setTypeface(hl.o());
+                textPaint.setColor(this.b);
+                break;
+            case 1:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
+                break;
+            case 2:
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                break;
+            default:
+                textPaint.setColor(xrb.p1(textPaint.getAlpha() / 255.0f, this.b));
+                break;
+        }
+    }
+
+    public /* synthetic */ sk(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public /* synthetic */ sk(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

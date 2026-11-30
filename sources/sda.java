@@ -1,66 +1,33 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.Locale;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class sda extends AbstractSet {
-    public final /* synthetic */ byte a;
+public final class sda {
+    public final pvb a;
+    public final tgc b;
 
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                byte b = 1;
-                if (collection instanceof yp5) {
-                    xb9 xb9Var = (xb9) ((yp5) collection);
-                    xp5 xp5Var = xb9Var.h;
-                    if (xp5Var == null) {
-                        xp5Var = new xp5(xb9Var, b);
-                        xb9Var.h = xp5Var;
-                    }
-                    collection = xp5Var;
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
-                        }
-                    }
-                }
-                return z;
-            case 1:
-                return f8f.a(this, collection);
-            default:
-                return j8f.a(this, collection);
-        }
+    public sda(pvb pvbVar, tgc tgcVar) {
+        pvbVar.getClass();
+        tgcVar.getClass();
+        this.a = pvbVar;
+        this.b = tgcVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                break;
-            case 1:
-                collection.getClass();
-                break;
-            default:
-                collection.getClass();
-                break;
-        }
-        return super.retainAll(collection);
+    public final lda a(lda ldaVar) {
+        String str;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = jhb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        String str2 = (ldaVar == null || (str = ldaVar.b) == null) ? lowerCase : str;
+        int i = ldaVar != null ? ldaVar.c + 1 : 0;
+        this.a.getClass();
+        return new lda(pvb.a().b, lowerCase, str2, i);
     }
 }

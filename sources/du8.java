@@ -1,469 +1,700 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.R;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
-import android.os.SystemClock;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
+import android.media.MediaCodec;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.TextureView;
 import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.FrameLayout;
+import androidx.profileinstaller.ProfileInstallReceiver;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.concurrent.locks.ReentrantLock;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class du8 extends View implements gv8 {
-    public final float[] E;
-    public boolean F;
-    public float G;
-    public float H;
-    public float[] I;
-    public long J;
-    public float K;
-    public int L;
-    public float M;
-    public int N;
-    public float O;
-    public int P;
-    public final /* synthetic */ ProfileActivity Q;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public class du8 implements kh8, by8, w29, hjc, hj, rp5, j09, qjc, i09, xla, bl0, tha, j08, so6, l2a, c1a, ab8, hd9, ebd, OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0092  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public du8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        a aVar;
-        int i;
-        int i2;
-        boolean z;
-        this.Q = profileActivity;
-        aVar = ((e) profileActivity).actionBar;
-        if (aVar.getOccupyStatusBar()) {
-            z = ((e) profileActivity).inBubbleMode;
-            if (!z) {
-                i = gl.m;
-                this.a = i;
-                this.b = new Rect();
-                this.c = new Rect();
-                this.d = new RectF();
-                this.n = new float[]{0.0f, 1.0f};
-                this.x = new GradientDrawable[2];
-                this.y = new boolean[2];
-                this.E = new float[2];
-                this.H = 0.0f;
-                this.I = null;
-                this.L = -1;
-                this.P = 1;
-                setVisibility(8);
-                Paint paint = new Paint(1);
-                this.s = paint;
-                paint.setColor(1442840575);
-                Paint paint2 = new Paint(1);
-                this.w = paint2;
-                paint2.setColor(-1);
-                GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{1107296256, 0});
-                this.e = gradientDrawable;
-                gradientDrawable.setShape(0);
-                GradientDrawable gradientDrawable2 = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{1107296256, 0});
-                this.f = gradientDrawable2;
-                gradientDrawable2.setShape(0);
-                i2 = 0;
-                while (i2 < 2) {
-                    this.x[i2] = new GradientDrawable(i2 == 0 ? GradientDrawable.Orientation.LEFT_RIGHT : GradientDrawable.Orientation.RIGHT_LEFT, new int[]{838860800, 0});
-                    this.x[i2].setShape(0);
-                    i2++;
-                }
-                Paint paint3 = new Paint(1);
-                this.r = paint3;
-                paint3.setColor(-16777216);
-                paint3.setAlpha(66);
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.h = ofFloat;
-                ofFloat.setDuration(250L);
-                ofFloat.setInterpolator(t43.j);
-                ofFloat.addUpdateListener(new i08(this, (byte) 17));
-                ofFloat.addListener(new la8(this, (byte) 21));
-            }
-        }
-        i = 0;
-        this.a = i;
-        this.b = new Rect();
-        this.c = new Rect();
-        this.d = new RectF();
-        this.n = new float[]{0.0f, 1.0f};
-        this.x = new GradientDrawable[2];
-        this.y = new boolean[2];
-        this.E = new float[2];
-        this.H = 0.0f;
-        this.I = null;
-        this.L = -1;
-        this.P = 1;
-        setVisibility(8);
-        Paint paint4 = new Paint(1);
-        this.s = paint4;
-        paint4.setColor(1442840575);
-        Paint paint22 = new Paint(1);
-        this.w = paint22;
-        paint22.setColor(-1);
-        GradientDrawable gradientDrawable3 = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{1107296256, 0});
-        this.e = gradientDrawable3;
-        gradientDrawable3.setShape(0);
-        GradientDrawable gradientDrawable22 = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{1107296256, 0});
-        this.f = gradientDrawable22;
-        gradientDrawable22.setShape(0);
-        i2 = 0;
-        while (i2 < 2) {
-        }
-        Paint paint32 = new Paint(1);
-        this.r = paint32;
-        paint32.setColor(-16777216);
-        paint32.setAlpha(66);
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat2;
-        ofFloat2.setDuration(250L);
-        ofFloat2.setInterpolator(t43.j);
-        ofFloat2.addUpdateListener(new i08(this, (byte) 17));
-        ofFloat2.addListener(new la8(this, (byte) 21));
+    public du8(qlc qlcVar, plc plcVar, o23 o23Var) {
+        this.a = (byte) 22;
+        qlcVar.getClass();
+        plcVar.getClass();
+        o23Var.getClass();
+        this.b = new er9(qlcVar, plcVar, o23Var);
     }
 
-    @Override // gv8
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
+    @Override // tha
+    public final boolean B() {
+        w21 k = ((sya) this.b).j().k(false);
+        k.u = true;
+        k.j();
+        return true;
     }
 
-    @Override // gv8
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
+    @Override // bl0
+    public final float B0() {
+        mpa mpaVar = (mpa) this.b;
+        bl0 e = e();
+        bl0 h = h();
+        float B0 = e != null ? e.B0() : -1.0f;
+        float B02 = h != null ? h.B0() : B0;
+        return (B02 < 0.0f || B0 < 0.0f) ? mpaVar.a < 0.5f ? B02 : B0 : hl.S1(B02, B0, mpaVar.a);
     }
 
-    @Override // gv8
-    public final void c() {
-        RectF rectF = ProfileActivity.Z6;
-        this.Q.d4(false);
+    @Override // xla
+    public final void C() {
+        ((yma) this.b).J.a(-1);
     }
 
-    @Override // gv8
-    public final void d() {
-        invalidate();
+    @Override // bl0
+    public final float D0() {
+        mpa mpaVar = (mpa) this.b;
+        bl0 e = e();
+        bl0 h = h();
+        float D0 = e != null ? e.D0() : -1.0f;
+        float D02 = h != null ? h.D0() : D0;
+        return (D02 < 0.0f || D0 < 0.0f) ? mpaVar.a < 0.5f ? D02 : D0 : hl.S1(D02, D0, mpaVar.a);
     }
 
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.H = f;
-        if (!z) {
-            this.G = f;
-        }
-        invalidate();
+    @Override // j08
+    public final void E(float f) {
+        ((g7b) this.b).setOutlineWidth(f);
     }
 
-    public final void f(boolean z, float f) {
-        if (z != this.F) {
-            this.F = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.G;
-            float[] fArr = this.n;
-            float T1 = gl.T1(f2, fArr);
-            if (z) {
-                valueAnimator.setDuration((long) (((1.0f - T1) * 250.0f) / f));
-            } else {
-                valueAnimator.setDuration((long) ((250.0f * T1) / f));
-            }
-            fArr[0] = T1;
-            fArr[1] = z ? 1.0f : 0.0f;
-            valueAnimator.start();
-        }
+    @Override // xla
+    public final a8 H(String str) {
+        kpa kpaVar = ((yma) this.b).J;
+        return kpaVar.d(0, 0, null, str, true, true, kpaVar.n0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x01ed  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0222  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0225  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x020d  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float[] fArr;
-        float f;
-        float[] fArr2;
-        float f2;
-        boolean z;
-        boolean z2;
-        Paint paint;
-        float[] fArr3;
-        int i;
-        int i2;
-        long j;
-        float f3;
-        int i3 = 0;
-        while (true) {
-            fArr = this.E;
-            f = 0.0f;
-            if (i3 >= 2) {
-                break;
-            }
-            float f4 = fArr[i3];
-            if (f4 > 0.0f) {
-                GradientDrawable[] gradientDrawableArr = this.x;
-                gradientDrawableArr[i3].setAlpha((int) (f4 * 255.0f));
-                gradientDrawableArr[i3].draw(canvas);
-            }
-            i3++;
+    @Override // by8
+    public final void I() {
+        Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
+    }
+
+    @Override // bl0
+    public final int Q1() {
+        u47 u47Var;
+        mpa mpaVar = (mpa) this.b;
+        bl0 e = e();
+        int Q1 = e != null ? e.Q1() : 0;
+        return (mpaVar.a >= 1.0f || (u47Var = mpaVar.d) == null) ? Q1 : fn2.f(mpaVar.a, u47Var.getButtonsGlassBackgroundColor(), Q1);
+    }
+
+    @Override // kh8
+    public final TextureView R() {
+        return null;
+    }
+
+    @Override // c1a
+    public final void V(ag3 ag3Var) {
+        r3c r3cVar = ((m3c) this.b).w0;
+        HashSet hashSet = r3c.s1;
+        r3cVar.P0(ag3Var);
+    }
+
+    @Override // bl0
+    public final int X() {
+        mpa mpaVar = (mpa) this.b;
+        bl0 e = e();
+        int X = (e == null || !mpaVar.d.f()) ? 0 : e.X();
+        bl0 h = h();
+        if (h != null) {
+            return fn2.f(mpaVar.a, h.X(), X);
         }
-        this.e.draw(canvas);
-        this.f.draw(canvas);
-        Rect rect = this.b;
-        Paint paint2 = this.r;
-        canvas.drawRect(rect, paint2);
-        canvas.drawRect(this.c, paint2);
-        ProfileActivity profileActivity = this.Q;
-        int realCount = profileActivity.o0.getRealCount();
-        this.N = profileActivity.o0.getRealPosition();
-        float[] fArr4 = this.I;
-        if (fArr4 == null || fArr4.length != realCount) {
-            float[] fArr5 = new float[realCount];
-            this.I = fArr5;
-            Arrays.fill(fArr5, 0.0f);
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = elapsedRealtime - this.J;
-        if (j2 < 0 || j2 > 20) {
-            j2 = 17;
-        }
-        this.J = elapsedRealtime;
-        float f5 = 1.0f;
-        if (realCount <= 1 || realCount > 20) {
-            fArr2 = fArr;
-            f2 = 180.0f;
-            z = false;
-        } else {
-            byte b = profileActivity.B0;
-            if (b == 0) {
-                this.H = 0.0f;
-                profileActivity.B0 = (byte) 3;
-                b = 3;
-            } else if (b == 1) {
-                this.H = 0.0f;
-                profileActivity.B0 = (byte) 2;
-                b = 2;
-            }
-            Paint paint3 = this.w;
-            Paint paint4 = this.s;
-            if (b == 2) {
-                paint4.setAlpha((int) (this.H * 85.0f));
-                paint3.setAlpha((int) (this.H * 255.0f));
-            }
-            f2 = 180.0f;
-            int D = km8.D((realCount - 1) << 1, getMeasuredWidth() - gl.M(10.0f), realCount);
-            int M = gl.M(1.0f);
-            z2 = ((e) profileActivity).inBubbleMode;
-            int i4 = M + (!z2 ? gl.m : 0);
-            int i5 = 0;
-            z = false;
-            while (i5 < realCount) {
-                int M2 = (D * i5) + gl.M((i5 << 1) + 5);
-                int i6 = this.L;
-                float f6 = f;
-                RectF rectF = this.d;
-                if (i5 != i6 || Math.abs(this.K - f5) <= 1.0E-4f) {
-                    paint = paint3;
-                    fArr3 = fArr;
-                    i = realCount;
-                    float f7 = f5;
-                    i2 = 85;
-                    if (i5 != this.N) {
-                        j = j2;
-                    } else if (profileActivity.o0.I()) {
-                        f3 = profileActivity.o0.getCurrentItemProgress();
-                        this.M = f3;
-                        if ((f3 > f6 || !profileActivity.o0.J()) && this.O <= f6) {
-                            j = j2;
-                        } else {
-                            float f8 = this.O;
-                            int i7 = this.P;
-                            j = j2;
-                            float f9 = ((i7 * j) / 500.0f) + f8;
-                            this.O = f9;
-                            if (f9 > f7) {
-                                this.O = f7;
-                                this.P = i7 * (-1);
-                            } else if (f9 <= f6) {
-                                this.O = f6;
-                                this.P = i7 * (-1);
-                            }
-                        }
-                        rectF.set(M2, i4, M2 + D, gl.M(2.0f) + i4);
-                        paint4.setAlpha((int) (((this.O * 48.0f) + 85.0f) * this.H));
-                        canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), paint4);
-                    } else {
-                        j = j2;
-                        this.M = f7;
-                    }
-                    f3 = 1.0f;
-                    float f10 = M2;
-                    rectF.set(f10, i4, (D * f3) + f10, gl.M(2.0f) + i4);
-                    if (i5 != this.N) {
-                        this.I[i5] = 0.75f;
-                    } else if (profileActivity.B0 == 3) {
-                        paint4.setAlpha((int) (gl.V1(t43.j.getInterpolation(this.I[i5]), i2, ep7.d4) * this.H));
-                    }
-                    canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), i5 != this.N ? paint : paint4);
-                    i5++;
-                    paint3 = paint;
-                    fArr = fArr3;
-                    realCount = i;
-                    j2 = j;
-                    f = 0.0f;
-                    f5 = 1.0f;
-                } else {
-                    float f11 = this.K;
-                    canvas.save();
-                    float f12 = f5;
-                    float f13 = M2;
-                    paint = paint3;
-                    fArr3 = fArr;
-                    float f14 = i4;
-                    i = realCount;
-                    float f15 = M2 + D;
-                    canvas.clipRect((D * f11) + f13, f14, f15, gl.M(2.0f) + i4);
-                    rectF.set(f13, f14, f15, gl.M(2.0f) + i4);
-                    paint4.setAlpha((int) (this.H * 85.0f));
-                    canvas.drawRoundRect(rectF, gl.M(f12), gl.M(f12), paint4);
-                    canvas.restore();
-                    j = j2;
-                    f3 = f11;
-                }
-                i2 = 80;
-                z = true;
-                float f102 = M2;
-                rectF.set(f102, i4, (D * f3) + f102, gl.M(2.0f) + i4);
-                if (i5 != this.N) {
-                }
-                canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), i5 != this.N ? paint : paint4);
-                i5++;
-                paint3 = paint;
-                fArr = fArr3;
-                realCount = i;
-                j2 = j;
-                f = 0.0f;
-                f5 = 1.0f;
-            }
-            fArr2 = fArr;
-            long j3 = j2;
-            byte b2 = profileActivity.B0;
-            if (b2 == 2) {
-                float f16 = this.H;
-                j2 = j3;
-                if (f16 < 1.0f) {
-                    float f17 = (j2 / 180.0f) + f16;
-                    this.H = f17;
-                    if (f17 > 1.0f) {
-                        this.H = 1.0f;
-                    }
-                    z = true;
-                } else {
-                    profileActivity.B0 = (byte) 3;
-                }
-            } else {
-                j2 = j3;
-                if (b2 == 3) {
-                    int i8 = 0;
-                    while (true) {
-                        float[] fArr6 = this.I;
-                        if (i8 >= fArr6.length) {
-                            break;
-                        }
-                        if (i8 != this.N) {
-                            float f18 = fArr6[i8];
-                            if (f18 > 0.0f) {
-                                float f19 = f18 - (j2 / 500.0f);
-                                fArr6[i8] = f19;
-                                if (f19 <= 0.0f) {
-                                    fArr6[i8] = 0.0f;
-                                    if (i8 == this.L) {
-                                        this.L = -1;
-                                    }
-                                }
-                                z = true;
-                                i8++;
-                            }
-                        }
-                        if (i8 == this.L) {
-                            this.L = -1;
-                        }
-                        i8++;
-                    }
-                }
-            }
-        }
-        for (int i9 = 0; i9 < 2; i9++) {
-            if (this.y[i9]) {
-                float f20 = fArr2[i9];
-                if (f20 < 1.0f) {
-                    float f21 = (j2 / f2) + f20;
-                    fArr2[i9] = f21;
-                    if (f21 > 1.0f) {
-                        fArr2[i9] = 1.0f;
-                    }
-                    z = true;
-                }
-            } else {
-                float f22 = fArr2[i9];
-                if (f22 > 0.0f) {
-                    float f23 = f22 - (j2 / f2);
-                    fArr2[i9] = f23;
-                    if (f23 < 0.0f) {
-                        fArr2[i9] = 0.0f;
-                    }
-                    z = true;
-                }
-            }
-        }
+        return X;
+    }
+
+    @Override // xla
+    public final a8 Y(int i, Runnable runnable, String str, boolean z, boolean z2) {
+        yma ymaVar = (yma) this.b;
+        a8 e = ymaVar.J.e(0, i, str);
         if (z) {
-            postInvalidateOnAnimation();
+            int i2 = xrb.p7;
+            e.d(ymaVar.c0(i2), ymaVar.c0(i2));
+        }
+        e.setOnClickListener(new sw2(this, z2, runnable));
+        return e;
+    }
+
+    @Override // so6
+    public final void a(int i, r43 r43Var, long j, int i2) {
+        ((MediaCodec) this.b).queueSecureInputBuffer(i, 0, r43Var.i, j, i2);
+    }
+
+    @Override // hd9
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.b;
+        switch (b) {
+            case 26:
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                ecd ecdVar = (ecd) ((uad) obj).k();
+                Parcel c = ecdVar.c();
+                kbd.b(c, (tad) obj3);
+                try {
+                    ecdVar.b.transact(1, c, null, 1);
+                    c.recycle();
+                    taskCompletionSource.setResult(null);
+                    return;
+                } catch (Throwable th) {
+                    c.recycle();
+                    throw th;
+                }
+            default:
+                c8e c8eVar = new c8e((TaskCompletionSource) obj2, (byte) 0);
+                vlf vlfVar = (vlf) ((vgf) obj).k();
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken(vlfVar.b);
+                int i = tpd.a;
+                obtain.writeStrongBinder(c8eVar);
+                obtain.writeInt(1);
+                ((l19) obj3).writeToParcel(obtain, 0);
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    vlfVar.a.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                    obtain.recycle();
+                    obtain2.recycle();
+                }
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (gl.M(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, gl.M(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.Z6;
-        this.f.setBounds(0, ((i2 - this.Q.W1()) - gl.M(72.0f)) - gl.M(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+    @Override // so6
+    public final void b(int i, int i2, int i3, long j) {
+        ((MediaCodec) this.b).queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override // kh8
+    public final void b0(a77 a77Var) {
+        lw8 lw8Var = ((ProfileActivity) this.b).n0;
+        if (lw8Var == null || !lw8Var.a) {
+            return;
+        }
+        lw8Var.L.e(true, 0.0f);
+        lw8Var.invalidate();
+    }
+
+    @Override // w29
+    public final void d(String str) {
+        h39 h39Var = (h39) this.b;
+        if (h39Var.getParentActivity() != null) {
+            n01.u(h39Var.getParentActivity(), str);
+        }
+    }
+
+    public final bl0 e() {
+        u47 u47Var = ((mpa) this.b).d;
+        if (u47Var != null) {
+            return u47Var.getMenuGlassColorProvider();
+        }
+        return null;
+    }
+
+    @Override // by8
+    public final void f(int i, Serializable serializable) {
+        String str;
+        switch (i) {
+            case 1:
+                str = "RESULT_INSTALL_SUCCESS";
+                break;
+            case 2:
+                str = "RESULT_ALREADY_INSTALLED";
+                break;
+            case 3:
+                str = "RESULT_UNSUPPORTED_ART_VERSION";
+                break;
+            case 4:
+                str = "RESULT_NOT_WRITABLE";
+                break;
+            case 5:
+                str = "RESULT_DESIRED_FORMAT_UNSUPPORTED";
+                break;
+            case 6:
+                str = "RESULT_BASELINE_PROFILE_NOT_FOUND";
+                break;
+            case 7:
+                str = "RESULT_IO_EXCEPTION";
+                break;
+            case 8:
+                str = "RESULT_PARSE_EXCEPTION";
+                break;
+            case 9:
+            default:
+                str = "";
+                break;
+            case 10:
+                str = "RESULT_INSTALL_SKIP_FILE_SUCCESS";
+                break;
+            case 11:
+                str = "RESULT_DELETE_SKIP_FILE_SUCCESS";
+                break;
+        }
+        if (i == 6 || i == 7 || i == 8) {
+            Log.e("ProfileInstaller", str, (Throwable) serializable);
+        } else {
+            Log.d("ProfileInstaller", str);
+        }
+        ((ProfileInstallReceiver) this.b).setResultCode(i);
+    }
+
+    @Override // c1a
+    public final void finish() {
+        Point point = hl.q;
+        if (point.x > point.y) {
+            ((m3c) this.b).w0.finishPreviewFragment();
+        }
+    }
+
+    @Override // qjc
+    public final void g(float f) {
+        SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.b;
+        if8 if8Var = secretMediaViewer.E;
+        if (if8Var != null) {
+            long U = if8Var.U();
+            if (U != -9223372036854775807L) {
+                secretMediaViewer.E.p0((long) (f * U), false);
+            }
+            secretMediaViewer.E.g0();
+        }
+    }
+
+    @Override // ebd
+    public final void g1(Bundle bundle) {
+        qcd qcdVar = (qcd) this.b;
+        ReentrantLock reentrantLock = qcdVar.o;
+        reentrantLock.lock();
+        try {
+            qcdVar.m = gt2.f;
+            qcdVar.j();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // j09
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 9:
+                return new yx9(yx9.d, (Context) ((rs5) obj).a, "com.google.android.datatransport.events");
+            default:
+                return new sea((rna) ((i09) obj).get());
+        }
+    }
+
+    @Override // l2a
+    public final CharSequence getContentDescription() {
+        osb osbVar = (osb) this.b;
+        return String.valueOf(Math.round((osbVar.b.getProgress() * (osbVar.e - r0)) + osbVar.d));
+    }
+
+    public final bl0 h() {
+        u47 u47Var;
+        mpa mpaVar = (mpa) this.b;
+        if (mpaVar.a >= 1.0f || (u47Var = mpaVar.d) == null) {
+            return null;
+        }
+        return u47Var.getButtonsGlassColorProvider();
+    }
+
+    @Override // qjc
+    public final void i(float f) {
+        SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.b;
+        if8 if8Var = secretMediaViewer.E;
+        if (if8Var != null) {
+            if8Var.f0();
+            long U = secretMediaViewer.E.U();
+            if (U != -9223372036854775807L) {
+                secretMediaViewer.E.p0((long) (f * U), false);
+            }
+        }
+    }
+
+    @Override // l2a
+    public final int i0() {
+        osb osbVar = (osb) this.b;
+        return osbVar.e - osbVar.d;
+    }
+
+    public final mlc j(Class cls) {
+        String str;
+        String a;
+        ti2 a2 = hc9.a(cls);
+        er9 er9Var = (er9) this.b;
+        Map map = ti2.b;
+        Class cls2 = a2.a;
+        cls2.getClass();
+        if (cls2.isAnonymousClass() || cls2.isLocalClass()) {
+            str = null;
+        } else if (cls2.isArray()) {
+            Class<?> componentType = cls2.getComponentType();
+            str = (!componentType.isPrimitive() || (a = p0e.a(componentType.getName())) == null) ? null : a.concat("Array");
+            if (str == null) {
+                str = "kotlin.Array";
+            }
+        } else {
+            String a3 = p0e.a(cls2.getName());
+            str = a3 == null ? cls2.getCanonicalName() : a3;
+        }
+        if (str != null) {
+            return er9Var.t(a2, "androidx.lifecycle.ViewModelProvider.DefaultKey:".concat(str));
+        }
+        wd6.i("Local and anonymous classes can not be ViewModels");
+        return null;
+    }
+
+    public void k() {
+        View view = (View) this.b;
+        if (view != null) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
+    }
+
+    public final boolean l() {
+        fbd fbdVar = ((sad) this.b).d;
+        return fbdVar != null && fbdVar.g();
+    }
+
+    @Override // ab8
+    public final void m(ArrayList arrayList) {
+        km2 km2Var = (km2) this.b;
+        try {
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            jba jbaVar = (jba) arrayList.get(0);
+            if (jbaVar.c != null) {
+                km2Var.f = new File(zc4.A(4), Utilities.b.nextInt() + ".jpg");
+                Point c1 = hl.c1();
+                Bitmap G = lp5.G(jbaVar.c, null, (float) c1.x, (float) c1.y, true);
+                G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream((File) km2Var.f));
+                ((d0d) km2Var.e).b((File) km2Var.f, G, true);
+            }
+        } catch (Throwable th) {
+            ed4.g(th, true);
+        }
+    }
+
+    @Override // bl0
+    public final float m1() {
+        bl0 e = e();
+        bl0 h = h();
+        float m1 = e != null ? e.m1() : 0.0f;
+        return h != null ? hl.S1(h.m1(), m1, ((mpa) this.b).a) : m1;
+    }
+
+    @Override // kh8
+    public final void n(a77 a77Var) {
+        ProfileActivity profileActivity = (ProfileActivity) this.b;
+        profileActivity.a.L0(true);
+        vu8 vu8Var = profileActivity.O;
+        if (vu8Var != null && vu8Var.getCurrentListView() != null) {
+            profileActivity.O.getCurrentListView().L0(true);
+        }
+        profileActivity.d1.setBackgroundColor(fn2.f(0.1f, profileActivity.X1(profileActivity.Z4.f), xrb.v0(xrb.a7, profileActivity.A0)));
+    }
+
+    @Override // l2a
+    public final void o(boolean z, float f) {
+        osb osbVar = (osb) this.b;
+        osbVar.r.C0(Math.round(((osbVar.e - r0) * f) + osbVar.d));
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        end endVar = (end) this.b;
+        endVar.getClass();
+        rg6 rg6Var = end.i;
+        Log.w(rg6Var.a, rg6Var.d("Fail to store SessionState", new Object[0]), exc);
+        endVar.b(100);
+    }
+
+    @Override // hjc
+    public final void onStateChanged(boolean z, int i) {
+        l99 l99Var = (l99) this.b;
+        if (z && l99Var.n.S() >= 0) {
+            l99Var.x = true;
+        }
+        wi8 wi8Var = l99Var.f;
+        j99 j99Var = l99Var.y;
+        wi8Var.a(z, true);
+        hl.r(j99Var);
+        if (z) {
+            hl.e3(j99Var, 16L);
+        }
+    }
+
+    @Override // hjc
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        return false;
+    }
+
+    public void p() {
+        View view;
+        View view2 = (View) this.b;
+        if (view2 != null) {
+            if (view2.isInEditMode() || view2.onCheckIsTextEditor()) {
+                view2.requestFocus();
+                view = view2;
+            } else {
+                view = view2.getRootView().findFocus();
+            }
+            if (view == null) {
+                view = view2.getRootView().findViewById(R.id.content);
+            }
+            if (view == null || !view.hasWindowFocus()) {
+                return;
+            }
+            view.post(new vc(view, (byte) 7));
+        }
+    }
+
+    @Override // bl0
+    public final int p0() {
+        bl0 e = e();
+        bl0 h = h();
+        int p0 = e != null ? e.p0() : 0;
+        if (h != null) {
+            return fn2.f(((mpa) this.b).a, h.p0(), p0);
+        }
+        return p0;
+    }
+
+    @Override // bl0
+    public final int p1() {
+        bl0 e = e();
+        bl0 h = h();
+        int p1 = e != null ? e.p1() : 0;
+        if (h != null) {
+            return fn2.f(((mpa) this.b).a, h.p1(), p1);
+        }
+        return p1;
+    }
+
+    @Override // c1a
+    public final void r(float f) {
+        Point point = hl.q;
+        if (point.x > point.y) {
+            ((m3c) this.b).w0.movePreviewFragment(f);
+        }
+    }
+
+    @Override // so6
+    public final void setParameters(Bundle bundle) {
+        ((MediaCodec) this.b).setParameters(bundle);
+    }
+
+    @Override // rp5
+    public final void t(ImageReceiver imageReceiver) {
+        ((eo9) this.b).u0(true);
+    }
+
+    @Override // ab8
+    public final void u0() {
+        try {
+            Intent intent = new Intent("android.intent.action.PICK");
+            intent.setType("image/*");
+            ((Activity) ((km2) this.b).c).startActivityForResult(intent, 11);
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override // ebd
+    public final void v(gt2 gt2Var) {
+        qcd qcdVar = (qcd) this.b;
+        ReentrantLock reentrantLock = qcdVar.o;
+        reentrantLock.lock();
+        try {
+            qcdVar.m = gt2Var;
+            qcdVar.j();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // bl0
+    public final int x0() {
+        mpa mpaVar = (mpa) this.b;
+        bl0 e = e();
+        int x0 = (e == null || !mpaVar.d.f()) ? 0 : e.x0();
+        bl0 h = h();
+        if (h != null) {
+            return fn2.f(mpaVar.a, h.x0(), x0);
+        }
+        return x0;
+    }
+
+    @Override // bl0
+    public final int x1() {
+        bl0 e = e();
+        bl0 h = h();
+        int x1 = e != null ? e.x1() : 0;
+        if (h != null) {
+            return fn2.f(((mpa) this.b).a, h.x1(), x1);
+        }
+        return x1;
+    }
+
+    @Override // hj
+    public final void y(int i, int i2, boolean z) {
+        ((nk9) this.b).v0(i, i2, z);
+    }
+
+    @Override // w29
+    public final void z(x29 x29Var) {
+        h39 h39Var = (h39) this.b;
+        FrameLayout frameLayout = h39Var.f;
+        if (frameLayout != null) {
+            frameLayout.removeView(x29Var);
+        }
+        if (h39Var.G == x29Var) {
+            h39Var.G = null;
+        }
+        v39 v39Var = h39Var.d;
+        if (v39Var != null) {
+            v39Var.setScanHidden(false);
+        }
+    }
+
+    @Override // ebd
+    public final void z0(int i) {
+        qcd qcdVar = (qcd) this.b;
+        ReentrantLock reentrantLock = qcdVar.o;
+        reentrantLock.lock();
+        try {
+            if (qcdVar.n) {
+                qcdVar.n = false;
+                qcdVar.b.z0(i);
+                qcdVar.m = null;
+                qcdVar.l = null;
+            } else {
+                qcdVar.n = true;
+                qcdVar.d.onConnectionSuspended(i);
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // hjc
+    public final void onRenderedFirstFrame() {
+    }
+
+    @Override // so6
+    public final void c() {
+    }
+
+    @Override // so6
+    public final void flush() {
+    }
+
+    @Override // so6
+    public final void shutdown() {
+    }
+
+    @Override // so6
+    public final void start() {
+    }
+
+    @Override // tha
+    public final void u() {
+    }
+
+    @Override // l2a
+    public final void x() {
+    }
+
+    public /* synthetic */ du8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public du8() {
+        this.a = (byte) 20;
+        this.b = new SparseArray();
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public du8(qlc qlcVar, plc plcVar) {
+        this(qlcVar, plcVar, m23.b);
+        this.a = (byte) 22;
+        qlcVar.getClass();
+    }
+
+    @Override // hjc
+    public final void onRenderedFirstFrame(uj ujVar) {
+    }
+
+    @Override // hjc
+    public final void onSeekFinished(uj ujVar) {
+    }
+
+    @Override // hjc
+    public final void onSeekStarted(uj ujVar) {
+    }
+
+    @Override // hjc
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    public /* synthetic */ du8(sb4 sb4Var, l19 l19Var) {
+        this.a = (byte) 28;
+        this.b = l19Var;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public du8(mq4 mq4Var) {
+        this(mq4Var.f(), mq4Var.c(), mq4Var.d());
+        this.a = (byte) 22;
+        mq4Var.getClass();
+    }
+
+    @Override // rp5
+    public final void G(int i, Drawable drawable) {
+    }
+
+    @Override // j08
+    public final float get() {
+        return ((g7b) this.b).G;
+    }
+
+    @Override // hjc
+    public final void onError(jjc jjcVar, Exception exc) {
+    }
+
+    @Override // hjc
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+    }
+
+    @Override // rp5
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

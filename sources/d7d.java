@@ -1,94 +1,62 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class d7d extends y6d implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final d7d x;
-    public transient c7d n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+public class d7d extends u7f {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new d7d(objArr, objArr);
+    public d7d(Window window, es8 es8Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    public d7d(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    @Override // u7f
+    public final void a() {
+        this.a.hide(519);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // u7f
+    public final void b() {
+        g(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override // u7f
+    public final void c(boolean z) {
+        if (z) {
+            f(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            g(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
         }
-        int length = this.s.length;
-        return false;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    @Override // u7f
+    public void d() {
+        this.b.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(TLObject.FLAG_12);
     }
 
-    @Override // y6d
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    @Override // u7f
+    public final void e() {
+        this.a.show(519);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
+    public final void f(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    @Override // y6d
-    public final int i() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        c7d c7dVar = this.n;
-        if (c7dVar == null) {
-            z6d z6dVar = b7d.n;
-            c7dVar = c7d.s;
-            this.n = c7dVar;
-        }
-        return c7dVar.listIterator(0);
-    }
-
-    @Override // y6d
-    public final int j() {
-        return 0;
-    }
-
-    @Override // y6d
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
+    public final void g(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

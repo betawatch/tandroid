@@ -1,30 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class iab implements gfc {
+public final /* synthetic */ class iab implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jab b;
+    public final /* synthetic */ kab b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ iab(jab jabVar, byte b) {
+    public /* synthetic */ iab(kab kabVar, long j, int i, byte b) {
         this.a = b;
-        this.b = jabVar;
+        this.b = kabVar;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jab jabVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        int i = this.d;
+        long j = this.c;
+        kab kabVar = this.b;
         switch (b) {
             case 0:
-                jabVar.d(tL_messages_stickerSet);
-                break;
+                uh7 uh7Var = kabVar.b;
+                SQLiteDatabase sQLiteDatabase = uh7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    uh7Var.p(th, true);
+                    return;
+                }
             default:
-                jabVar.b(tL_messages_stickerSet);
-                break;
+                uh7 uh7Var2 = kabVar.b;
+                SQLiteDatabase sQLiteDatabase2 = uh7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    uh7Var2.p(th2, true);
+                }
         }
     }
 }

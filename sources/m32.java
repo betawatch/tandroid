@@ -4,31 +4,31 @@ import android.content.Context;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class m32 extends o5b {
+public final class m32 extends u6b {
     public final /* synthetic */ byte L = 1;
     public final /* synthetic */ Object M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m32(k2c k2cVar, Context context, pl4 pl4Var) {
-        super(context, pl4Var, 0, null);
-        this.M = k2cVar;
+    public m32(r3c r3cVar, Context context, ul4 ul4Var) {
+        super(context, ul4Var, 0, null);
+        this.M = r3cVar;
     }
 
-    @Override // o5b
+    @Override // u6b
     public final void e(boolean z, boolean z2) {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                k2c k2cVar = (k2c) this.M;
-                l0c l0cVar = k2cVar.n;
+                r3c r3cVar = (r3c) this.M;
+                s1c s1cVar = r3cVar.n;
                 if (!z2) {
-                    ((TextView) l0cVar.d).animate().cancel();
-                    ((TextView) k2cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
+                    ((TextView) s1cVar.d).animate().cancel();
+                    ((TextView) r3cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
                     break;
                 } else {
-                    ((TextView) l0cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
+                    ((TextView) s1cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
             default:
@@ -51,8 +51,8 @@ public final class m32 extends o5b {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                k6a k6aVar = ((g6a) this.M).d;
-                super.onMeasure(i, km8.f(k6aVar.e, k6aVar.n - k6aVar.r.getPaddingTop(), TLObject.FLAG_30));
+                r7a r7aVar = ((n7a) this.M).d;
+                super.onMeasure(i, tn8.f(r7aVar.e, r7aVar.n - r7aVar.r.getPaddingTop(), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -73,14 +73,14 @@ public final class m32 extends o5b {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m32(int i, g63 g63Var, g6a g6aVar, Context context) {
-        super(context, null, i, g63Var);
-        this.M = g6aVar;
+    public m32(int i, j63 j63Var, n7a n7aVar, Context context) {
+        super(context, null, i, j63Var);
+        this.M = n7aVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m32(z32 z32Var, Context context, pl4 pl4Var, kqb kqbVar) {
-        super(context, pl4Var, 1, kqbVar);
+    public m32(z32 z32Var, Context context, ul4 ul4Var, trb trbVar) {
+        super(context, ul4Var, 1, trbVar);
         this.M = z32Var;
     }
 }

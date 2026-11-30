@@ -3,7 +3,7 @@
 import android.net.Uri;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,29 +27,29 @@ public final /* synthetic */ class jl1 implements Runnable {
                     cv1Var.getMessagesController().M4(str, cv1Var.f);
                     break;
                 } else {
-                    cv1Var.getSendMessagesHelper().q0(caa.b("/start", cv1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    cv1Var.getSendMessagesHelper().q0(iba.b("/start", cv1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     break;
                 }
                 break;
             case 1:
-                this.b.Ba(this.c);
+                this.b.Aa(this.c);
                 break;
             case 2:
-                this.b.V8(this.c);
+                this.b.U8(this.c);
                 break;
             case 3:
-                this.b.sa(this.c, false);
+                this.b.ra(this.c, false);
                 break;
             case 4:
                 cv1 cv1Var2 = this.b;
                 String str2 = this.c;
                 cv1Var2.getClass();
-                cv1Var2.presentFragment(new zwc(str2));
+                cv1Var2.presentFragment(new kyc(str2));
                 break;
             case 5:
                 cv1 cv1Var3 = this.b;
                 String str3 = this.c;
-                String str4 = cv1Var3.getMessagesController().l4.O1.f;
+                String str4 = cv1Var3.getMessagesController().l4.P1.f;
                 if (TextUtils.isEmpty(str4)) {
                     str4 = "https://tonviewer.com/";
                 } else if (!str4.endsWith("/")) {
@@ -62,19 +62,19 @@ public final /* synthetic */ class jl1 implements Runnable {
                 break;
             case 7:
                 cv1 cv1Var4 = this.b;
-                gl.g(this.c);
-                e31.b0(cv1Var4).i(sc6.M0(2131747014, null)).j();
+                hl.g(this.c);
+                e31.b0(cv1Var4).i(xd6.M0(2131747014, null)).j();
                 break;
             case 8:
-                this.b.W8(this.c);
+                this.b.V8(this.c);
                 break;
             case 9:
                 n01.u(this.b.getParentActivity(), "tel:".concat(this.c));
                 break;
             case 10:
                 cv1 cv1Var5 = this.b;
-                gl.g(this.c);
-                e31.b0(cv1Var5).i(sc6.M0(2131747014, null)).j();
+                hl.g(this.c);
+                e31.b0(cv1Var5).i(xd6.M0(2131747014, null)).j();
                 break;
             default:
                 n01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

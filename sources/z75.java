@@ -1,49 +1,91 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Typeface;
+import android.provider.Settings;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z75 extends l99 {
-    public final /* synthetic */ ha5 f3;
+public final /* synthetic */ class z75 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lb5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z75(ha5 ha5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.f3 = ha5Var;
+    public /* synthetic */ z75(lb5 lb5Var, byte b) {
+        this.a = b;
+        this.b = lb5Var;
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ma5 ma5Var = (ma5) view;
-        ha5 ha5Var = this.f3;
-        q95 q95Var = ha5Var.J1;
-        d85 d85Var = ha5Var.T3;
-        if (d85Var.r == null && !ha5Var.D4.k()) {
-            ma5Var.setAlpha(1.0f);
-            ma5Var.setTranslationX(0.0f);
-            ma5Var.setTranslationY(0.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lb5 lb5Var = this.b;
+        switch (b) {
+            case 0:
+                if (!lb5Var.j1()) {
+                    LaunchActivity launchActivity = lb5Var.b2;
+                    Typeface typeface = hl.a;
+                    if (Settings.canDrawOverlays(launchActivity)) {
+                        tc5.g0 = false;
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                lb5Var.P0();
+                break;
+            case 2:
+                if (lb5Var.T2 != null && lb5Var.K3 && VoIPService.getSharedInstance() != null) {
+                    try {
+                        lb5Var.v1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    lb5Var.I1(1, true);
+                    hl.e3(lb5Var.p4, 80L);
+                    lb5Var.K3 = false;
+                    lb5Var.L3 = true;
+                    break;
+                }
+                break;
+            case 3:
+                int i = lb5Var.M3;
+                if (i == 1 || i == 2 || i == 6 || i == 5) {
+                    lb5Var.M1(true, false);
+                    break;
+                }
+            case 4:
+                lb5Var.P0();
+                lb5Var.M0();
+                lb5Var.L0();
+                lb5Var.y1.setTranslationY((-lb5Var.w3.d()) + lb5Var.b.getPaddingBottom());
+                lb5Var.z1.invalidate();
+                lb5Var.Q0();
+                lb5Var.b.invalidate();
+                break;
+            case 5:
+                lb5Var.dismiss();
+                break;
+            case 6:
+                lb5Var.J1();
+                hl.e3(lb5Var.x3, 1000L);
+                break;
+            case 7:
+                ma5 ma5Var = lb5Var.k2;
+                if (ma5Var != null) {
+                    ma5Var.show();
+                    break;
+                }
+                break;
+            case 8:
+                lb5Var.m5 = null;
+                lb5Var.E1(true);
+                break;
+            case 9:
+                lb5Var.q1();
+                break;
+            default:
+                ef7.s1(lb5Var.n1.a).j0(null);
+                break;
         }
-        z75 z75Var = ha5Var.e4;
-        ma5Var.getClass();
-        z75Var.getClass();
-        if (RecyclerView.S(ma5Var) == -1 && ma5Var.getRenderer() != null) {
-            return true;
-        }
-        if (ma5Var.getTranslationY() == 0.0f || ma5Var.getRenderer() == null || ma5Var.getRenderer().c == null) {
-            return super.drawChild(canvas, view, j);
-        }
-        float top = q95Var.getTop() - getTop();
-        float measuredHeight = q95Var.getMeasuredHeight() + top;
-        float f = d85Var.c;
-        canvas.save();
-        float f2 = 1.0f - f;
-        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

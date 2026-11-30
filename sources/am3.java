@@ -1,24 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public enum am3 {
-    d(2131745475, 2131745474, "All"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF30(2131745466, 2131745465, "Private"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(2131745468, 2131745467, "Groups"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2131745473, 2131745472, "Channels");
+public class am3 extends qa9 {
+    public final Context c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final trb h;
 
-    public final byte a;
-    public final int b;
-    public final int c;
+    public am3(int i, trb trbVar, Context context, boolean z, boolean z2) {
+        this.e = z;
+        this.c = context;
+        this.d = i;
+        this.f = z2;
+        this.h = trbVar;
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    am3(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        return true;
+    }
+
+    @Override // xa9
+    public final int b() {
+        return qu6.d0(this.d).j1.size();
+    }
+
+    @Override // xa9
+    public void t(ub9 ub9Var, int i) {
+        TLRPC.Chat chat;
+        hi5 hi5Var = (hi5) ub9Var.a;
+        int i2 = this.d;
+        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) qu6.d0(i2).j1.get(i);
+        new TLRPC.TL_dialog();
+        TLRPC.Peer peer = tL_topPeer.peer;
+        long j = peer.user_id;
+        TLRPC.User user = null;
+        if (j != 0) {
+            user = ef7.s1(i2).X1(Long.valueOf(tL_topPeer.peer.user_id));
+            chat = null;
+        } else {
+            long j2 = peer.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                chat = ef7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.channel_id));
+            } else {
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    chat = ef7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.chat_id));
+                } else {
+                    j = 0;
+                    chat = null;
+                }
+            }
+        }
+        hi5Var.setTag(Long.valueOf(j));
+        hi5Var.a(j, true, user != null ? jfc.k(user, true) : chat != null ? chat.monoforum ? up4.j(i2, chat, false) : chat.title : "");
+    }
+
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        hi5 hi5Var = new hi5(this.h, this.c, this.e);
+        if (this.f && !hi5Var.y) {
+            hi5Var.y = true;
+            lq7.f(hi5Var.h).h(hi5Var, lq7.j3, new lk3(hi5Var, (byte) 17));
+        }
+        hi5Var.setLayoutParams(new gb9(hl.M(80.0f), hl.M(86.0f)));
+        return new ba9(hi5Var);
     }
 }

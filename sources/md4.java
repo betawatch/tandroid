@@ -1,35 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.io.FileInputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class md4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ td4 b;
-    public final /* synthetic */ TLRPC.TL_messages_sendMedia c;
-    public final /* synthetic */ Object[] d;
+public final class md4 extends lx2 {
+    public Object a;
+    public FileInputStream b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ nd4 d;
+    public int e;
 
-    public /* synthetic */ md4(td4 td4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = td4Var;
-        this.c = tL_messages_sendMedia;
-        this.d = objArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public md4(nd4 nd4Var, lx2 lx2Var) {
+        super(lx2Var);
+        this.d = nd4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        td4 td4Var = this.b;
-        switch (b) {
-            case 0:
-                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-            default:
-                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-        }
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return nd4.a(this.d, this);
     }
 }

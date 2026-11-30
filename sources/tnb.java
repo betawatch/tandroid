@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class tnb {
-    public static final o31 a = new o31((zj2) null, false);
-    public static final o31 b = new o31((zj2) null, true);
-    public static final o31 c = new o31(zj2.d, false);
+public final class tnb {
+    public hd9 a;
+    public boolean b;
+    public l94[] c;
+    public char d;
+
+    public final pbd a() {
+        r0f.a("execute parameter required", this.a != null);
+        return new pbd(this, this.c, this.b, this.d);
+    }
 }

@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tk0 extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class tk0 extends Drawable {
 
     public tk0() {
         this.a = (byte) 1;
-        this.d = ep7.d4;
+        this.d = lq7.d4;
         this.b = b00.e(a.b, R.drawable.settings_arrow);
     }
 
@@ -34,19 +34,19 @@ public final class tk0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int w0 = pqb.w0(null, pqb.G6, false);
-                int w02 = pqb.w0(null, pqb.d6, false);
+                int w0 = xrb.w0(null, xrb.G6, false);
+                int w02 = xrb.w0(null, xrb.d6, false);
                 if (this.c != w02) {
                     this.c = w02;
                     drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, gl.M(7.6666665f), pqb.l0(en2.o(w02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, gl.M(6.6666665f), pqb.l0(en2.o(w0, this.d)));
-                lr3.d(drawable, exactCenterX, exactCenterY, 17);
-                canvas.translate(0.0f, gl.M(0.66f));
+                canvas.drawCircle(exactCenterX, exactCenterY, hl.M(7.6666665f), xrb.l0(fn2.o(w02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, hl.M(6.6666665f), xrb.l0(fn2.o(w0, this.d)));
+                or3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.translate(0.0f, hl.M(0.66f));
                 canvas.save();
                 canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                lr3.b(canvas, drawable, 0.8f);
+                or3.b(canvas, drawable, 0.8f);
                 canvas.restore();
                 break;
         }
@@ -66,7 +66,7 @@ public final class tk0 extends Drawable {
     public final int getIntrinsicHeight() {
         switch (this.a) {
             case 1:
-                return gl.M(13.333333f);
+                return hl.M(13.333333f);
             default:
                 return super.getIntrinsicHeight();
         }
@@ -76,7 +76,7 @@ public final class tk0 extends Drawable {
     public final int getIntrinsicWidth() {
         switch (this.a) {
             case 1:
-                return gl.M(13.333333f);
+                return hl.M(13.333333f);
             default:
                 return super.getIntrinsicWidth();
         }

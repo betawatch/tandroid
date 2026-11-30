@@ -1,70 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
-import org.telegram.messenger.beta.R;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public abstract class kwe {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
-        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
+    public static boolean a(l46 l46Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(l46Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && l46Var == l46.h);
     }
 
-    public static int b(Context context) {
-        return en2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
-    }
-
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
-            return typedValue.getFloat();
-        }
-        return 0.5f;
-    }
-
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = vtd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
-        }
-        obtainStyledAttributes.recycle();
-        return a;
-    }
-
-    public static int e(Context context) {
-        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
-    }
-
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
-        }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        if (progressBar.isIndeterminate()) {
-            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
+    public static void b(l46 l46Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        l46[] values = l46.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            l46 l46Var2 = values[i];
+            packageManager.setComponentEnabledSetting(l46Var2.a(context), l46Var2 == l46Var ? 1 : 2, 1);
         }
     }
 }

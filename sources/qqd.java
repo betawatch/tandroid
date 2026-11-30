@@ -1,49 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qqd implements yrd {
-    public final byte a;
+public final class qqd extends drd {
+    public final transient drd r;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qqd(int i) {
-        this.a = i;
+    public qqd(drd drdVar) {
+        super((byte) 4);
+        this.r = drdVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return yrd.class;
+    @Override // drd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.List
+    public final Object get(int i) {
+        drd drdVar = this.r;
+        t9f.a(i, drdVar.size());
+        return drdVar.get((drdVar.size() - 1) - i);
+    }
+
+    @Override // drd, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        if (!(obj instanceof yrd)) {
-            return false;
+        return -1;
+    }
+
+    @Override // drd, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
         }
-        yrd yrdVar = (yrd) obj;
-        return this.a == yrdVar.zza() && srd.a.equals(yrdVar.zzb());
+        return -1;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (srd.a.hashCode() ^ 2041407134);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + srd.a + ')';
+    @Override // drd
+    public final drd y() {
+        return this.r;
     }
 
-    @Override // yrd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // yrd
-    public final srd zzb() {
-        return srd.a;
+    @Override // drd, java.util.List
+    /* renamed from: z */
+    public final drd subList(int i, int i2) {
+        drd drdVar = this.r;
+        t9f.b(i, i2, drdVar.size());
+        return drdVar.subList(drdVar.size() - i2, drdVar.size() - i).y();
     }
 }

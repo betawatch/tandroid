@@ -1,22 +1,17 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface mv3 {
+    void b(i18 i18Var);
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class mv3 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ rv3 a;
+    void d();
 
-    public mv3(rv3 rv3Var) {
-        this.a = rv3Var;
-    }
+    void e();
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        rv3 rv3Var = this.a;
-        e1d e1dVar = rv3Var.m1;
-        if (rv3Var.I0() && e1dVar.f()) {
-            e1dVar.getViewTreeObserver().addOnPreDrawListener(new fb(this, (byte) 2));
-        }
-    }
+    void f();
+
+    void g(int i, long j);
+
+    void h(r84 r84Var, iac iacVar);
 }

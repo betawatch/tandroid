@@ -1,22 +1,29 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class iq6 extends Binder implements fl5 {
-    public static fl5 a(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final /* synthetic */ class iq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
+
+    public /* synthetic */ iq6(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
-        if (queryLocalInterface != null && (queryLocalInterface instanceof fl5)) {
-            return (fl5) queryLocalInterface;
-        }
-        el5 el5Var = new el5();
-        el5Var.a = iBinder;
-        return el5Var;
     }
 }

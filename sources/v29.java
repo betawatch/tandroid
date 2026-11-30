@@ -1,69 +1,45 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class v29 extends InputStream {
-    public int a;
-    public int b;
-    public final /* synthetic */ x29 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v29 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ ngc c;
+    public final /* synthetic */ e d;
 
-    public v29(x29 x29Var, u29 u29Var) {
-        this.c = x29Var;
-        this.a = x29Var.d(u29Var.b + 4);
-        this.b = u29Var.c;
+    public /* synthetic */ v29(String str, ngc ngcVar, e eVar) {
+        this.b = str;
+        this.c = ngcVar;
+        this.d = eVar;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            m6d.h("buffer");
-            return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        ngc ngcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                x29.p(eVar, 0, new v29(str, ngcVar, eVar));
+                break;
+            default:
+                if (str == null) {
+                    e31.b0(eVar).N(xd6.M0(2131745581, null), xd6.M0(2131751062, null)).j();
+                    break;
+                } else {
+                    ngcVar.a(str);
+                    break;
+                }
         }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
-        }
-        if (i2 > i3) {
-            i2 = i3;
-        }
-        int i4 = this.a;
-        x29 x29Var = this.c;
-        int d = x29Var.d(i4);
-        int i5 = d + i2;
-        int i6 = x29Var.b;
-        RandomAccessFile randomAccessFile = x29Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - d;
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-        }
-        this.a = x29Var.d(this.a + i2);
-        this.b -= i2;
-        return i2;
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        x29 x29Var = this.c;
-        RandomAccessFile randomAccessFile = x29Var.a;
-        if (this.b == 0) {
-            return -1;
-        }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = x29Var.d(this.a + 1);
-        this.b--;
-        return read;
+    public /* synthetic */ v29(e eVar, String str, ngc ngcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = ngcVar;
     }
 }

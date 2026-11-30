@@ -1,26 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ py b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ l3a(py pyVar, byte b) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l3a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f5a b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ l3a(f5a f5aVar, boolean z, byte b) {
         this.a = b;
-        this.b = pyVar;
+        this.b = f5aVar;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        py pyVar = this.b;
+        boolean z = this.c;
+        f5a f5aVar = this.b;
         switch (b) {
             case 0:
-                gl.F3(((p2a) pyVar.g2).h);
+                c4a c4aVar = f5aVar.i0;
+                s3a s3aVar = f5aVar.j0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue = 1.0f - floatValue;
+                }
+                float f = 1.0f - floatValue;
+                c4aVar.setAlpha(f);
+                c4aVar.setTranslationY(hl.M(8.0f) * floatValue);
+                s3aVar.setAlpha(floatValue);
+                s3aVar.setTranslationY(hl.M(8.0f) * f);
+                f5aVar.k0.setAlpha(s3aVar.getAlpha() * floatValue);
                 break;
             default:
-                pyVar.requestFocus();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue2 = 1.0f - floatValue2;
+                }
+                f5aVar.k0.setAlpha(f5aVar.j0.getAlpha() * floatValue2);
                 break;
         }
     }

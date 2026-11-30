@@ -1,10 +1,17 @@
 // default package
 
-import android.os.Binder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class z3f extends Binder implements gpe, IInterface {
-    public static final /* synthetic */ int a = 0;
+public final class z3f implements cu7 {
+    public static final z3f a = new z3f();
+    public static final ub4 b = new ub4("errorCode", b00.n(irb.q(mrd.class, new hpd(1))));
+    public static final ub4 c = new ub4("subjectSegmenterOptions", b00.n(irb.q(mrd.class, new hpd(2))));
+
+    @Override // x34
+    public final void a(Object obj, Object obj2) {
+        dkf dkfVar = (dkf) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, dkfVar.a);
+        du7Var.a(c, dkfVar.b);
+    }
 }

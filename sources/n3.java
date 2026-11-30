@@ -2,7 +2,7 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class n3 implements Map.Entry {
     public final /* synthetic */ byte a;
@@ -13,21 +13,21 @@ public abstract class n3 implements Map.Entry {
             case 0:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
-                    if (sxe.a(getKey(), entry.getKey()) && sxe.a(getValue(), entry.getValue())) {
+                    if (mze.a(getKey(), entry.getKey()) && mze.a(getValue(), entry.getValue())) {
                     }
                 }
                 break;
             case 1:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry2 = (Map.Entry) obj;
-                    if (qbf.a(getKey(), entry2.getKey()) && qbf.a(getValue(), entry2.getValue())) {
+                    if (kdf.a(getKey(), entry2.getKey()) && kdf.a(getValue(), entry2.getValue())) {
                     }
                 }
                 break;
             default:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry3 = (Map.Entry) obj;
-                    if (c9f.a(getKey(), entry3.getKey()) && c9f.a(getValue(), entry3.getValue())) {
+                    if (vaf.a(getKey(), entry3.getKey()) && vaf.a(getValue(), entry3.getValue())) {
                     }
                 }
                 break;
@@ -83,7 +83,7 @@ public abstract class n3 implements Map.Entry {
             case 1:
                 return getKey() + "=" + getValue();
             default:
-                return me4.y(String.valueOf(getKey()), "=", String.valueOf(getValue()));
+                return uv6.o(String.valueOf(getKey()), "=", String.valueOf(getValue()));
         }
     }
 }

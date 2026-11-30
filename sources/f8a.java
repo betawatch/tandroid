@@ -1,102 +1,154 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rf0 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ TLObject n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ int s;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class f8a extends View {
+    public final /* synthetic */ byte a = 0;
+    public final Paint b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public /* synthetic */ f8a(ce7 ce7Var, TLRPC.User user, int i, boolean z, TLRPC.UserFull userFull, ArrayList arrayList, HashMap hashMap, int i2, boolean z2) {
-        this.a = (byte) 2;
-        this.b = ce7Var;
-        this.f = user;
-        this.e = i;
-        this.d = z;
-        this.n = userFull;
-        this.c = arrayList;
-        this.r = hashMap;
-        this.s = i2;
-        this.h = z2;
+    public f8a(Activity activity, trb trbVar) {
+        super(activity);
+        this.c = new fm0(380L, this, v43.h);
+        this.b = new Paint(1);
+        this.d = trbVar;
+        ybc ybcVar = new ybc(true);
+        this.e = ybcVar;
+        ybcVar.setCallback(this);
+        ybcVar.b(-1);
+        ybcVar.i = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.f;
-        rf0 rf0Var = this.b;
-        switch (b) {
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
             case 0:
-                eaa eaaVar = (eaa) rf0Var;
-                eaaVar.getMessagesStorage().a.c(new f8a(eaaVar, this.c, this.d ? 1 : 0, this.e, (TLRPC.Message) tLObject2, this.h ? 1 : 0, (TLRPC.Message) tLObject, (y57) obj, this.s, (byte) 1));
-                break;
-            case 1:
-                eaa eaaVar2 = (eaa) rf0Var;
-                rg7 messagesStorage = eaaVar2.getMessagesStorage();
-                ArrayList arrayList = this.c;
-                boolean z = this.d;
-                messagesStorage.k1(arrayList, true, false, false, 0, false, z ? 1 : 0, 0L);
-                gl.d3(new m8a(eaaVar2, this.e, (TLRPC.Message) tLObject2, this.h ? 1 : 0, z ? 1 : 0, (TLRPC.Message) tLObject, (y57) obj, this.s));
+                super.onAttachedToWindow();
+                ((ybc) this.e).d();
                 break;
             default:
-                ce7 ce7Var = (ce7) rf0Var;
-                TLRPC.User user = (TLRPC.User) tLObject2;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) tLObject;
-                HashMap hashMap = (HashMap) obj;
-                ej6 ej6Var = ce7Var.b1;
-                LongSparseIntArray longSparseIntArray = ce7Var.x0;
-                if (System.currentTimeMillis() - ce7Var.i1.get(user.id, 0L) > (user.bot ? 5000 : 60000)) {
-                    ce7Var.f3(user, this.e, this.d, null);
-                }
-                if (userFull != null) {
-                    if (ej6Var.f(user.id) == null) {
-                        ej6Var.k(user.id, userFull);
-                        ce7Var.j4.M(user.id);
-                        wza.v(ce7Var.currentAccount, false).N(userFull);
-                        int indexOfKey = longSparseIntArray.indexOfKey(user.id);
-                        if (userFull.blocked) {
-                            if (indexOfKey < 0) {
-                                longSparseIntArray.put(user.id, 1);
-                                ce7Var.getNotificationCenter().k(44, new Object[0]);
-                            }
-                        } else if (indexOfKey >= 0) {
-                            longSparseIntArray.removeAt(indexOfKey);
-                            ce7Var.getNotificationCenter().k(44, new Object[0]);
-                        }
-                    }
-                    ce7Var.getNotificationCenter().k(68, Long.valueOf(user.id), userFull);
-                }
-                ce7Var.getNotificationCenter().k(69, Long.valueOf(user.id), this.c, hashMap, Integer.valueOf(this.s), Boolean.valueOf(this.h));
+                super.onAttachedToWindow();
                 break;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ f8a(eaa eaaVar, ArrayList arrayList, int i, int i2, TLRPC.Message message, int i3, TLRPC.Message message2, y57 y57Var, int i4, byte b) {
-        this.a = b;
-        this.b = eaaVar;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-        this.f = message;
-        this.h = i3;
-        this.n = message2;
-        this.r = y57Var;
-        this.s = i4;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                super.onDetachedFromWindow();
+                ((ybc) this.e).e();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                float width = getWidth() / 2.0f;
+                float height = getHeight() / 2.0f;
+                super.onDraw(canvas);
+                int v0 = xrb.v0(xrb.Pe, (trb) obj);
+                Paint paint = this.b;
+                paint.setColor(v0);
+                canvas.drawCircle(width, height, hl.M(19.0f), paint);
+                float f = ((fm0) obj2).e;
+                float f2 = 1.0f - f;
+                if (f2 > 0.0f) {
+                    or3.b(canvas, (ybc) obj3, f2 * 1.35f);
+                    invalidate();
+                }
+                if (f > 0.0f) {
+                    float M = hl.M(6.666f) * f;
+                    float M2 = hl.M(2.666f) * f;
+                    canvas.drawRoundRect(width - M, height - M, width + M, height + M, M2, M2, xrb.l0(-1));
+                    break;
+                }
+                break;
+            default:
+                buc bucVar = (buc) obj3;
+                int Z0 = bucVar.Z0();
+                Paint paint2 = this.b;
+                paint2.setColor(Z0);
+                ViewGroup viewGroup = bucVar.W1;
+                int[] iArr = (int[]) obj2;
+                viewGroup.getLocationInWindow(iArr);
+                int[] iArr2 = (int[]) obj;
+                getLocationInWindow(iArr2);
+                float f3 = iArr[0] - iArr2[0];
+                View view = ((umc) viewGroup).getViewPages()[0];
+                if (view != null) {
+                    i2 = view.getPaddingLeft();
+                    i = view.getPaddingRight();
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+                canvas.save();
+                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
+                for (View view2 : ((umc) viewGroup).getViewPages()) {
+                    if (view2 != null && view2.getVisibility() == 0) {
+                        canvas.save();
+                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
+                        canvas.concat(view2.getMatrix());
+                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), hl.M(100.0f) + view2.getHeight(), paint2);
+                        canvas.restore();
+                    }
+                }
+                canvas.restore();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                or3.d((ybc) this.e, i / 2.0f, i2 / 2.0f, 17);
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                return super.verifyDrawable(drawable) || (drawable == ((ybc) this.e) && !((fm0) this.c).f);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f8a(buc bucVar, Context context) {
+        super(context);
+        this.e = bucVar;
+        this.b = new Paint(1);
+        this.c = new int[2];
+        this.d = new int[2];
     }
 }

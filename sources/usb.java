@@ -1,170 +1,145 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import java.io.File;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class usb extends d6 {
-    public final /* synthetic */ ftb a;
+public final class usb implements yt2 {
+    public final IdentityHashMap a = new IdentityHashMap();
+    public boolean b;
+    public boolean c;
+    public HashSet d;
+    public boolean e;
 
-    public usb(ftb ftbVar) {
-        this.a = ftbVar;
+    public final void a() {
+        this.a.clear();
+        this.d = null;
+        this.e = false;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        File file;
-        String b;
-        int i2;
-        ftb ftbVar = this.a;
-        if (i == -1) {
-            if (ftbVar.Q0(true)) {
-                ftbVar.O0(false);
-                return;
-            }
+    @Override // yt2
+    public final void accept(Object obj) {
+        b((View) obj);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(View view) {
+        mb9 recycledViewPool;
+        if (view == 0 || this.a.put(view, Boolean.TRUE) != null) {
             return;
         }
-        if (i >= 1 && i <= 3) {
-            ftbVar.c1(i, true);
-            return;
-        }
-        if (i == 4) {
-            if (ftbVar.x) {
-                pqb.t1(false);
+        int i = 0;
+        if (this.c) {
+            HashSet hashSet = this.d;
+            if (view instanceof qrb) {
+                ((qrb) view).addColorKeys(hashSet);
             }
-            nqb nqbVar = ftbVar.w;
-            TLRPC.TL_wallPaper tL_wallPaper = ftbVar.Y0;
-            nqbVar.o = tL_wallPaper != null ? tL_wallPaper.slug : "";
-            nqbVar.p = ftbVar.n1;
-            nqbVar.q = ftbVar.G1;
-            if (((int) nqbVar.j) == 0) {
-                nqbVar.j = 4294967296L;
-            }
-            if (((int) nqbVar.k) == 0) {
-                nqbVar.k = 4294967296L;
-            }
-            if (((int) nqbVar.l) == 0) {
-                nqbVar.l = 4294967296L;
-            }
-            if (((int) nqbVar.m) == 0) {
-                nqbVar.m = 4294967296L;
-            }
-            ftbVar.a1();
-            ep7.e().n(ftbVar, ep7.h4);
-            pqb.x1(ftbVar.g0, true, false, false, true, false);
-            pqb.o();
-            ep7.e().k(ep7.w4, ftbVar.g0, Boolean.valueOf(ftbVar.h0), null, -1);
-            ftbVar.finishFragment();
-            return;
-        }
-        if (i == 5) {
-            if (ftbVar.getParentActivity() != null) {
-                StringBuilder sb = new StringBuilder();
-                if (ftbVar.H1) {
-                    sb.append("blur");
-                }
-                if (ftbVar.G1) {
-                    if (sb.length() > 0) {
-                        sb.append("+");
+            qsb o = vsb.o(view, false);
+            if (o != null) {
+                for (int i2 = 0; i2 < 6; i2++) {
+                    psb psbVar = o.a[i2];
+                    if (psbVar != null) {
+                        vsb.f(psbVar, hashSet);
                     }
-                    sb.append("motion");
                 }
-                Object obj = ftbVar.D1;
-                if (obj instanceof TLRPC.TL_wallPaper) {
-                    StringBuilder sb2 = new StringBuilder("https://");
-                    i2 = ((e) ftbVar).currentAccount;
-                    sb2.append(ce7.s1(i2).N2);
-                    sb2.append("/bg/");
-                    sb2.append(((TLRPC.TL_wallPaper) obj).slug);
-                    b = sb2.toString();
-                    if (sb.length() > 0) {
-                        StringBuilder l = b00.l(b, "?mode=");
-                        l.append(sb.toString());
-                        b = l.toString();
+                if (o.b != null) {
+                    for (int i3 = 0; i3 < o.b.size(); i3++) {
+                        vsb.f((psb) o.b.get(i3), hashSet);
                     }
-                } else {
-                    if (!(obj instanceof uyc)) {
-                        boolean z = g11.a;
-                        return;
-                    }
-                    TLRPC.TL_wallPaper tL_wallPaper2 = ftbVar.Y0;
-                    uyc uycVar = new uyc(tL_wallPaper2 != null ? tL_wallPaper2.slug : "c", ftbVar.b1, ftbVar.d1, ftbVar.e1, ftbVar.f1, ftbVar.j1, ftbVar.n1, ftbVar.G1);
-                    uycVar.g = tL_wallPaper2;
-                    b = uycVar.b();
                 }
-                ftbVar.showDialog(new ssb(this, ftbVar.getParentActivity(), b, b));
+                if (o.c != null) {
+                    for (int i4 = 0; i4 < o.c.size(); i4++) {
+                        vsb.f((psb) o.c.get(i4), hashSet);
+                    }
+                }
+                psb psbVar2 = o.e;
+                if (psbVar2 != null) {
+                    vsb.f(psbVar2, hashSet);
+                }
+                psb psbVar3 = o.f;
+                if (psbVar3 != null) {
+                    vsb.f(psbVar3, hashSet);
+                }
+            }
+        } else {
+            if (view instanceof qrb) {
+                try {
+                    ((qrb) view).updateColors();
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                }
+            }
+            try {
+                vsb.a0(view);
+            } catch (Exception e2) {
+                ed4.g(e2, true);
+            }
+            Drawable background = view.getBackground();
+            if (background instanceof qrb) {
+                try {
+                    ((qrb) background).updateColors();
+                } catch (Exception e3) {
+                    ed4.g(e3, true);
+                }
+                background.invalidateSelf();
+            }
+            Drawable foreground = view.getForeground();
+            if (foreground instanceof qrb) {
+                try {
+                    ((qrb) foreground).updateColors();
+                } catch (Exception e4) {
+                    ed4.g(e4, true);
+                }
+                foreground.invalidateSelf();
+            }
+            view.invalidate();
+        }
+        if (!(view instanceof RecyclerView)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                while (i < viewGroup.getChildCount()) {
+                    b(viewGroup.getChildAt(i));
+                    i++;
+                }
                 return;
             }
             return;
         }
-        if (i != 6) {
-            if (i == 7) {
-                Object obj2 = ftbVar.D1;
-                if (!(obj2 instanceof vyc) || (file = ((vyc) obj2).e) == null) {
-                    return;
-                }
-                rp6 rp6Var = new rp6(0, file.getAbsolutePath(), 0, false, 0, 0);
-                rp6Var.b = false;
-                rp6Var.c = null;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(rp6Var);
-                PhotoViewer.q0().T1(ftbVar.getParentActivity(), null, null);
-                PhotoViewer.q0().o1(arrayList, 0, 3, false, new tsb(this, rp6Var), null);
-                return;
-            }
+        RecyclerView recyclerView = (RecyclerView) view;
+        boolean z = this.b;
+        for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+            b(recyclerView.getChildAt(i5));
+        }
+        for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
+            b(recyclerView.X(i6));
+        }
+        for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
+            b(recyclerView.P(i7));
+        }
+        for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
+            b(recyclerView.Q(i8));
+        }
+        if (!z || (recycledViewPool = recyclerView.getRecycledViewPool()) == null) {
             return;
         }
-        if (kha.R <= 3) {
-            kha.R = 10;
-            SharedPreferences.Editor edit = ce7.e1().edit();
-            int i3 = kha.R + 1;
-            kha.R = i3;
-            edit.putInt("dayNightWallpaperSwitchHint", i3);
-            edit.apply();
+        ArrayList arrayList = new ArrayList();
+        SparseArray sparseArray = recycledViewPool.a;
+        for (int i9 = 0; i9 < sparseArray.size(); i9++) {
+            ArrayList arrayList2 = ((lb9) sparseArray.valueAt(i9)).a;
+            for (int i10 = 0; i10 < arrayList2.size(); i10++) {
+                arrayList.add(((ub9) arrayList2.get(i10)).a);
+            }
         }
-        boolean a = ftbVar.r1.a();
-        xsb xsbVar = ftbVar.r1;
-        if (xsbVar != null) {
-            if (!xsbVar.s()) {
-                ftbVar.k1();
-                return;
-            }
-            ftbVar.r1.w(true);
-            j49 j49Var = ftbVar.P1;
-            j49Var.h = true;
-            if (a) {
-                j49Var.K(0);
-            } else {
-                j49Var.K(36);
-            }
-            ftbVar.P1.start();
-            if (ftbVar.O1) {
-                xsb xsbVar2 = ftbVar.r1;
-                if (xsbVar2 == null || !xsbVar2.a()) {
-                    ftbVar.T1.a(0.0f);
-                } else {
-                    ftbVar.T1.setVisibility(0);
-                    ftbVar.T1.a(ftbVar.p1);
-                }
-                ValueAnimator valueAnimator = ftbVar.R1;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    ftbVar.R1.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(ftbVar.q1, ftbVar.r1.a() ? 1.0f : 0.0f);
-                ftbVar.R1 = ofFloat;
-                ofFloat.addUpdateListener(new hoa(this, (byte) 23));
-                ftbVar.R1.addListener(new epb(this, (byte) 1));
-                ftbVar.R1.setDuration(250L);
-                ftbVar.R1.setInterpolator(t43.f);
-                ftbVar.R1.start();
-            }
+        while (i < arrayList.size()) {
+            b((View) arrayList.get(i));
+            i++;
         }
     }
 }

@@ -1,72 +1,60 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ks8 extends da9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ks8 {
+    public final String a;
+    public final zh2 b;
 
-    public /* synthetic */ ks8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-    }
-
-    @Override // da9
-    public final void a(RecyclerView recyclerView, int i) {
-        View m;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                    break;
+    public ks8(JSONObject jSONObject) {
+        jSONObject.optString("basePlanId");
+        jSONObject.optString("offerId").getClass();
+        this.a = jSONObject.getString("offerIdToken");
+        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
+        zh2 zh2Var = new zh2();
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new js8(optJSONObject));
                 }
-                break;
-            default:
-                if (i == 1) {
-                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.z3(m, 0.0f);
-                }
-                doa doaVar = profileActivity.U0;
-                if (doaVar != null) {
-                    boolean z = i != 0;
-                    profileActivity.z1 = z;
-                    doaVar.setEnabled((z || profileActivity.q2) ? false : true);
-                }
-                mt8 mt8Var = profileActivity.O;
-                boolean z2 = profileActivity.a.J1;
-                mt8Var.getClass();
-                break;
+            }
         }
-    }
-
-    @Override // da9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                jh5 jh5Var = profileActivity.X;
-                if (jh5Var != null) {
-                    jh5Var.f(true);
-                }
-                profileActivity.F1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.Z1(false);
-                }
-                mt8 mt8Var = profileActivity.O;
-                mt8Var.setPinnedToTop(mt8Var.getY() <= 0.0f);
-                profileActivity.I3();
-                break;
+        zh2Var.a = arrayList;
+        this.b = zh2Var;
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
+        if (optJSONObject2 != null) {
+            optJSONObject2.getInt("commitmentPaymentsCount");
+            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
+        if (optJSONObject3 != null) {
+            optJSONObject3.getString("productId");
+            optJSONObject3.optString("title");
+            optJSONObject3.optString("name");
+            optJSONObject3.optString("description");
+            optJSONObject3.optString("basePlanId");
+            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
+            if (optJSONObject4 != null) {
+                optJSONObject4.optString("billingPeriod");
+                optJSONObject4.optString("priceCurrencyCode");
+                optJSONObject4.optString("formattedPrice");
+                optJSONObject4.optLong("priceAmountMicros");
+                optJSONObject4.optInt("recurrenceMode");
+                optJSONObject4.optInt("billingCycleCount");
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        if (optJSONArray != null) {
+            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
+                arrayList2.add(optJSONArray.getString(i2));
+            }
         }
     }
 }

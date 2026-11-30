@@ -13,34 +13,34 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.MultiAutoCompleteTextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class mp extends MultiAutoCompleteTextView implements rvb {
+public final class mp extends MultiAutoCompleteTextView implements xwb {
     public static final int[] d = {R.attr.popupBackground};
-    public final ko a;
+    public final sv4 a;
     public final pq b;
-    public final uy6 c;
+    public final vz6 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public mp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        pvb.a(context);
-        rtb.a(getContext(), this);
-        uq9 v = uq9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        vwb.a(context);
+        zub.a(getContext(), this);
+        er9 v = er9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         if (((TypedArray) v.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(v.n(0));
+            setDropDownBackgroundDrawable(v.o(0));
         }
         v.y();
-        ko koVar = new ko(this);
-        this.a = koVar;
-        koVar.g(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        sv4 sv4Var = new sv4(this);
+        this.a = sv4Var;
+        sv4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         pq pqVar = new pq(this);
         this.b = pqVar;
         pqVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         pqVar.b();
-        uy6 uy6Var = new uy6(this);
-        this.c = uy6Var;
-        uy6Var.y(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        vz6 vz6Var = new vz6(this);
+        this.c = vz6Var;
+        vz6Var.y(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -49,7 +49,7 @@ public final class mp extends MultiAutoCompleteTextView implements rvb {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener u = uy6Var.u(keyListener);
+        KeyListener u = vz6Var.u(keyListener);
         if (u != keyListener) {
             super.setKeyListener(u);
             setRawInputType(inputType);
@@ -62,9 +62,9 @@ public final class mp extends MultiAutoCompleteTextView implements rvb {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         pq pqVar = this.b;
         if (pqVar != null) {
@@ -73,17 +73,17 @@ public final class mp extends MultiAutoCompleteTextView implements rvb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
@@ -99,25 +99,25 @@ public final class mp extends MultiAutoCompleteTextView implements rvb {
     @Override // android.widget.TextView, android.view.View
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        utd.a(editorInfo, onCreateInputConnection, this);
+        rvd.a(editorInfo, onCreateInputConnection, this);
         return this.c.z(onCreateInputConnection, editorInfo);
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
@@ -141,7 +141,7 @@ public final class mp extends MultiAutoCompleteTextView implements rvb {
 
     @Override // android.widget.AutoCompleteTextView
     public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(vtd.a(getContext(), i));
+        setDropDownBackgroundDrawable(svd.a(getContext(), i));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -154,27 +154,27 @@ public final class mp extends MultiAutoCompleteTextView implements rvb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 
-    @Override // rvb
+    @Override // xwb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pq pqVar = this.b;
         pqVar.l(colorStateList);
         pqVar.b();
     }
 
-    @Override // rvb
+    @Override // xwb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pq pqVar = this.b;
         pqVar.m(mode);

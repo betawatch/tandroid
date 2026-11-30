@@ -1,30 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class sx4 extends sac {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class sx4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zx4 b;
 
-    static {
-        sac.h(new sx4());
+    public /* synthetic */ sx4(zx4 zx4Var, byte b) {
+        this.a = b;
+        this.b = zx4Var;
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        p5a p5aVar = (p5a) view;
-        TLRPC.Chat chat = (TLRPC.Chat) tacVar.H;
-        p5aVar.h(chat.participants_count, chat);
-        p5aVar.setDivider(z);
-    }
-
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        p5a p5aVar = new p5a(context, false, false, kqbVar, false);
-        p5aVar.setCellBackgroundVisible(false);
-        return p5aVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zx4 zx4Var = this.b;
+        switch (b) {
+            case 0:
+                k7d k7dVar = zx4Var.q1;
+                ha2 ha2Var = zx4Var.p1;
+                if (ha2Var != null) {
+                    ha2Var.d();
+                }
+                xx4 xx4Var = zx4Var.B1;
+                if (xx4Var != null) {
+                    xx4Var.setTranslationY(-k7dVar.d());
+                }
+                in inVar = zx4Var.v1;
+                if (inVar != null) {
+                    inVar.setTranslationY(-k7dVar.d());
+                }
+                zx4Var.E0();
+                break;
+            case 1:
+                zx4Var.B1.performClick();
+                break;
+            case 2:
+                zx4Var.r1.p1();
+                break;
+            default:
+                zx4Var.dismiss();
+                break;
+        }
     }
 }

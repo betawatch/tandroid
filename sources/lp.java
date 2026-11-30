@@ -10,22 +10,22 @@ import android.net.Uri;
 import android.util.AttributeSet;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class lp extends ImageView {
-    public final ko a;
+    public final sv4 a;
     public final kp b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public lp(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        pvb.a(context);
+        vwb.a(context);
         this.c = false;
-        rtb.a(getContext(), this);
-        ko koVar = new ko(this);
-        this.a = koVar;
-        koVar.g(attributeSet, i);
+        zub.a(getContext(), this);
+        sv4 sv4Var = new sv4(this);
+        this.a = sv4Var;
+        sv4Var.h(attributeSet, i);
         kp kpVar = new kp(this);
         this.b = kpVar;
         kpVar.t(attributeSet, i);
@@ -34,9 +34,9 @@ public class lp extends ImageView {
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         kp kpVar = this.b;
         if (kpVar != null) {
@@ -45,37 +45,37 @@ public class lp extends ImageView {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportImageTintList() {
-        l34 l34Var;
+        o34 o34Var;
         kp kpVar = this.b;
-        if (kpVar == null || (l34Var = (l34) kpVar.d) == null) {
+        if (kpVar == null || (o34Var = (o34) kpVar.d) == null) {
             return null;
         }
-        return (ColorStateList) l34Var.c;
+        return (ColorStateList) o34Var.c;
     }
 
     public PorterDuff.Mode getSupportImageTintMode() {
-        l34 l34Var;
+        o34 o34Var;
         kp kpVar = this.b;
-        if (kpVar == null || (l34Var = (l34) kpVar.d) == null) {
+        if (kpVar == null || (o34Var = (o34) kpVar.d) == null) {
             return null;
         }
-        return (PorterDuff.Mode) l34Var.d;
+        return (PorterDuff.Mode) o34Var.d;
     }
 
     @Override // android.widget.ImageView, android.view.View
@@ -86,18 +86,18 @@ public class lp extends ImageView {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
@@ -141,9 +141,9 @@ public class lp extends ImageView {
         if (kpVar != null) {
             ImageView imageView = (ImageView) kpVar.c;
             if (i != 0) {
-                Drawable a = vtd.a(imageView.getContext(), i);
+                Drawable a = svd.a(imageView.getContext(), i);
                 if (a != null) {
-                    mr3.a(a);
+                    pr3.a(a);
                 }
                 imageView.setImageDrawable(a);
             } else {
@@ -163,29 +163,29 @@ public class lp extends ImageView {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 
     public void setSupportImageTintList(ColorStateList colorStateList) {
         kp kpVar = this.b;
         if (kpVar != null) {
-            l34 l34Var = (l34) kpVar.d;
-            if (l34Var == null) {
-                l34Var = new l34();
-                kpVar.d = l34Var;
+            o34 o34Var = (o34) kpVar.d;
+            if (o34Var == null) {
+                o34Var = new o34();
+                kpVar.d = o34Var;
             }
-            l34Var.c = colorStateList;
-            l34Var.b = true;
+            o34Var.c = colorStateList;
+            o34Var.b = true;
             kpVar.b();
         }
     }
@@ -193,13 +193,13 @@ public class lp extends ImageView {
     public void setSupportImageTintMode(PorterDuff.Mode mode) {
         kp kpVar = this.b;
         if (kpVar != null) {
-            l34 l34Var = (l34) kpVar.d;
-            if (l34Var == null) {
-                l34Var = new l34();
-                kpVar.d = l34Var;
+            o34 o34Var = (o34) kpVar.d;
+            if (o34Var == null) {
+                o34Var = new o34();
+                kpVar.d = o34Var;
             }
-            l34Var.d = mode;
-            l34Var.a = true;
+            o34Var.d = mode;
+            o34Var.a = true;
             kpVar.b();
         }
     }

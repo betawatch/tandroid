@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class k60 implements us7 {
+public final class k60 implements cu7 {
     public static final k60 a = new k60();
-    public static final ob4 b = ob4.c("batteryLevel");
-    public static final ob4 c = ob4.c("batteryVelocity");
-    public static final ob4 d = ob4.c("proximityOn");
-    public static final ob4 e = ob4.c("orientation");
-    public static final ob4 f = ob4.c("ramUsed");
-    public static final ob4 g = ob4.c("diskUsed");
+    public static final ub4 b = ub4.c("batteryLevel");
+    public static final ub4 c = ub4.c("batteryVelocity");
+    public static final ub4 d = ub4.c("proximityOn");
+    public static final ub4 e = ub4.c("orientation");
+    public static final ub4 f = ub4.c("ramUsed");
+    public static final ub4 g = ub4.c("diskUsed");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        c03 c03Var = (c03) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, ((f90) c03Var).a);
-        f90 f90Var = (f90) c03Var;
-        vs7Var.e(c, f90Var.b);
-        vs7Var.d(d, f90Var.c);
-        vs7Var.e(e, f90Var.d);
-        vs7Var.g(f, f90Var.e);
-        vs7Var.g(g, f90Var.f);
+        d03 d03Var = (d03) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, ((f90) d03Var).a);
+        f90 f90Var = (f90) d03Var;
+        du7Var.e(c, f90Var.b);
+        du7Var.d(d, f90Var.c);
+        du7Var.e(e, f90Var.d);
+        du7Var.g(f, f90Var.e);
+        du7Var.g(g, f90Var.f);
     }
 }

@@ -1,20 +1,64 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class sfd {
-    public static final sfd a;
-    public static final /* synthetic */ sfd[] b;
+import java.util.List;
+import java.util.ListIterator;
 
-    static {
-        sfd sfdVar = new sfd("DEFAULT", 0);
-        a = sfdVar;
-        b = new sfd[]{sfdVar, new sfd("SIGNED", 1), new sfd("FIXED", 2)};
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class sfd extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sfd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
-    public static sfd[] values() {
-        return (sfd[]) b.clone();
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((rgd) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sfd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

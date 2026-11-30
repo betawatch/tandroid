@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum c9e implements pve {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class c9e implements cu7 {
+    public static final c9e a = new c9e();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    c9e(int i) {
-        this.a = i;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + c9e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

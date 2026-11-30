@@ -10,7 +10,7 @@ import android.view.View;
 import java.util.ArrayList;
 import javax.microedition.khronos.egl.EGLContext;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tl0 {
     public boolean a;
@@ -22,7 +22,7 @@ public final class tl0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public wdb j;
+    public dfb j;
     public Object k;
     public Object l;
     public yl0 m;
@@ -49,7 +49,7 @@ public final class tl0 {
                 }
             }
         }
-        view.addOnAttachStateChangeListener(new wc(this, (byte) 3));
+        view.addOnAttachStateChangeListener(new xc(this, (byte) 3));
     }
 
     public final void a(EGLContext eGLContext) {
@@ -110,8 +110,8 @@ public final class tl0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(wdb wdbVar, Object obj) {
-        this.j = wdbVar;
+    public final void g(dfb dfbVar, Object obj) {
+        this.j = dfbVar;
         this.k = obj;
         this.i = -14737633;
         if (obj == null || Build.VERSION.SDK_INT < 31) {
@@ -120,7 +120,7 @@ public final class tl0 {
         }
         RenderNode renderNode = (RenderNode) obj;
         RenderNode renderNode2 = new RenderNode("blurRenderNode");
-        renderNode2.setRenderEffect(RenderEffect.createBlurEffect(gl.M(35.0f), gl.M(35.0f), Shader.TileMode.CLAMP));
+        renderNode2.setRenderEffect(RenderEffect.createBlurEffect(hl.M(35.0f), hl.M(35.0f), Shader.TileMode.CLAMP));
         renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
         RecordingCanvas beginRecording = renderNode2.beginRecording();
         beginRecording.drawColor(-14737633);

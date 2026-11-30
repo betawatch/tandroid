@@ -1,39 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class cgb extends bgb {
-    public static String c(String str, String str2, String str3) {
-        str.getClass();
-        str3.getClass();
-        int e = ufb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
-        }
-        int length = str2.length();
-        int i = length >= 1 ? length : 1;
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 < 0) {
-            throw new OutOfMemoryError();
-        }
-        StringBuilder sb = new StringBuilder(length2);
-        int i2 = 0;
-        do {
-            sb.append((CharSequence) str, i2, e);
-            sb.append(str3);
-            i2 = e + length;
-            if (e >= str.length()) {
-                break;
-            }
-            e = ufb.e(e + i, str, str2, false);
-        } while (e > 0);
-        sb.append((CharSequence) str, i2, str.length());
-        return sb.toString();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class cgb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sfb b;
+
+    public /* synthetic */ cgb(sfb sfbVar, byte b) {
+        this.a = b;
+        this.b = sfbVar;
     }
 
-    public static boolean d(String str, String str2) {
-        str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        sfb sfbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                jgb jgbVar = sfbVar.b;
+                ii9 ii9Var = jgbVar.u1;
+                if (ii9Var != null) {
+                    ii9Var.b();
+                    jgbVar.w.removeView(jgbVar.u1);
+                }
+                jgbVar.u1 = null;
+                jgbVar.U();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                ii9 ii9Var2 = sfbVar.b.u1;
+                if (ii9Var2 != null) {
+                    ii9Var2.a(true);
+                    break;
+                }
+                break;
+        }
     }
 }

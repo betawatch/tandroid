@@ -13,10 +13,10 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ou extends View implements Drawable.Callback, pob {
-    public final wj5 a;
+public final class ou extends View implements Drawable.Callback, xpb {
+    public final al5 a;
     public final dx b;
     public bw c;
     public int d;
@@ -24,11 +24,11 @@ public final class ou extends View implements Drawable.Callback, pob {
     public final AnimatedArrowDrawable f;
     public TL_iv.pageBlockDetails h;
 
-    public ou(Activity activity, wj5 wj5Var, dx dxVar) {
+    public ou(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
-        this.f = new AnimatedArrowDrawable(pqb.w0(null, pqb.y6, false), true);
+        this.f = new AnimatedArrowDrawable(xrb.w0(null, xrb.y6, false), true);
     }
 
     @Override // android.view.View, android.graphics.drawable.Drawable.Callback
@@ -36,7 +36,7 @@ public final class ou extends View implements Drawable.Callback, pob {
         invalidate();
     }
 
-    @Override // pob
+    @Override // xpb
     public final void k(ArrayList arrayList) {
         bw bwVar = this.c;
         if (bwVar != null) {
@@ -49,7 +49,7 @@ public final class ou extends View implements Drawable.Callback, pob {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -58,7 +58,7 @@ public final class ou extends View implements Drawable.Callback, pob {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -68,15 +68,15 @@ public final class ou extends View implements Drawable.Callback, pob {
             return;
         }
         canvas.save();
-        wj5 wj5Var = this.a;
-        wj5Var.getClass();
-        canvas.translate(gl.M(18.0f), ((getMeasuredHeight() - gl.M(13.0f)) - 1) / 2);
+        al5 al5Var = this.a;
+        al5Var.getClass();
+        canvas.translate(hl.M(18.0f), ((getMeasuredHeight() - hl.M(13.0f)) - 1) / 2);
         this.f.draw(canvas);
         canvas.restore();
         if (this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(wj5Var, canvas, this, 0);
+            o.s(al5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
@@ -95,9 +95,9 @@ public final class ou extends View implements Drawable.Callback, pob {
         if (bwVar != null && (g = o.g(this.a, this.b, bwVar)) != null) {
             spannableStringBuilder.append(g).append((CharSequence) ", ");
         }
-        spannableStringBuilder.append((CharSequence) sc6.M0(2131754864, null)).append((CharSequence) ", ");
+        spannableStringBuilder.append((CharSequence) xd6.M0(2131754864, null)).append((CharSequence) ", ");
         TL_iv.pageBlockDetails pageblockdetails = this.h;
-        spannableStringBuilder.append((CharSequence) sc6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
+        spannableStringBuilder.append((CharSequence) xd6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -105,22 +105,22 @@ public final class ou extends View implements Drawable.Callback, pob {
     public final void onMeasure(int i, int i2) {
         ou ouVar;
         int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(39.0f);
-        this.d = gl.M(50.0f);
-        this.e = gl.M(11.0f) + 1;
+        int M = hl.M(39.0f);
+        this.d = hl.M(50.0f);
+        this.e = hl.M(11.0f) + 1;
         TL_iv.pageBlockDetails pageblockdetails = this.h;
         if (pageblockdetails != null) {
             TL_iv.RichText richText = pageblockdetails.title;
-            wj5 wj5Var = this.a;
-            int h = km8.h(wj5Var, 54.0f, size);
+            al5 al5Var = this.a;
+            int h = tn8.h(al5Var, 54.0f, size);
             TL_iv.pageBlockDetails pageblockdetails2 = this.h;
             dx dxVar = this.b;
             ouVar = this;
-            bw n = o.n(wj5Var, ouVar, null, richText, h, 0, pageblockdetails2, (dxVar == null || !dxVar.H) ? Layout.Alignment.ALIGN_NORMAL : c3b.a(), 0, this.b);
+            bw n = o.n(al5Var, ouVar, null, richText, h, 0, pageblockdetails2, (dxVar == null || !dxVar.H) ? Layout.Alignment.ALIGN_NORMAL : i4b.a(), 0, this.b);
             ouVar.c = n;
             if (n != null) {
-                M = Math.max(M, ouVar.c.d.getHeight() + gl.M(21.0f));
-                int M2 = ((gl.M(21.0f) + ouVar.c.d.getHeight()) - ouVar.c.d.getHeight()) / 2;
+                M = Math.max(M, ouVar.c.d.getHeight() + hl.M(21.0f));
+                int M2 = ((hl.M(21.0f) + ouVar.c.d.getHeight()) - ouVar.c.d.getHeight()) / 2;
                 ouVar.e = M2;
                 bw bwVar = ouVar.c;
                 bwVar.s = ouVar.d;

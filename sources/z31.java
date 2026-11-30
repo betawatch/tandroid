@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class z31 {
     public static volatile z31[] g = new z31[4];
@@ -49,17 +49,17 @@ public final class z31 {
         c(null);
     }
 
-    public final void c(gfc gfcVar) {
+    public final void c(ngc ngcVar) {
         boolean z;
-        if (gfcVar != null) {
-            this.d.add(gfcVar);
+        if (ngcVar != null) {
+            this.d.add(ngcVar);
         }
         if (this.e) {
             return;
         }
         if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
             this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new xe(this, (byte) 8));
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new ye(this, (byte) 8));
         } else if (z) {
             d();
         }
@@ -71,11 +71,11 @@ public final class z31 {
             ArrayList arrayList = this.d;
             if (i >= arrayList.size()) {
                 arrayList.clear();
-                ep7.f(this.a).k(ep7.c4, new Object[0]);
+                lq7.f(this.a).k(lq7.b4, new Object[0]);
                 return;
             } else {
                 if (arrayList.get(i) != null) {
-                    ((gfc) arrayList.get(i)).a(this.c);
+                    ((ngc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             }

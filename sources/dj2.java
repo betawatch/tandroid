@@ -1,106 +1,24 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class dj2 extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ hj2 a0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class dj2 extends c4 {
+    public static final Parcelable.Creator<dj2> CREATOR = new h31((byte) 8);
+    public final boolean a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj2(hj2 hj2Var, Activity activity) {
-        super(activity);
-        this.a0 = hj2Var;
+    public dj2(boolean z) {
+        this.a = z;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        hj2 hj2Var = this.a0;
-        int scrollY = (int) ((getScrollY() + (hj2Var.q1 - hj2Var.t0)) - getTranslationY());
-        Drawable drawable = hj2Var.l1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), gl.M(19.0f) + hj2Var.n1.getMeasuredHeight() + scrollY + hj2Var.t0);
-        drawable.draw(canvas);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            hj2 hj2Var = this.a0;
-            if (hj2Var.q1 != 0 && motionEvent.getY() < hj2Var.q1) {
-                hj2Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.E0();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0049  */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        hj2 hj2Var = this.a0;
-        measureChildWithMargins(hj2Var.n1, i, 0, i2, 0);
-        int measuredHeight = hj2Var.n1.getMeasuredHeight();
-        int i3 = (size / 5) * 3;
-        int i4 = size - i3;
-        if (!hj2Var.p1 && measuredHeight - i4 >= gl.M(90.0f)) {
-            if (measuredHeight >= gl.M(90.0f) + (size / 2)) {
-                int M = gl.M(108.0f) + (measuredHeight / 2);
-                if (i4 < M) {
-                    i3 = size - M;
-                }
-                if (getPaddingTop() != i3) {
-                    this.W = true;
-                    setPadding(0, i3, 0, 0);
-                    this.W = false;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-            }
-        }
-        i3 = size - measuredHeight;
-        if (getPaddingTop() != i3) {
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.E0();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.a0.J && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.a0.E0();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

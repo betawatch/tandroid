@@ -6,51 +6,51 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class xh1 implements kqb {
+public final class xh1 implements trb {
     public final /* synthetic */ yh1 a;
 
     public xh1(yh1 yh1Var) {
         this.a = yh1Var;
     }
 
-    @Override // kqb
+    @Override // trb
     public final boolean a() {
         return this.a.K;
     }
 
-    @Override // kqb
+    @Override // trb
     public final void b(float f, float f2, int i, int i2) {
-        pqb.q(f, f2, i, i2);
+        xrb.q(f, f2, i, i2);
     }
 
-    @Override // kqb
+    @Override // trb
     public final ColorFilter c() {
-        return pqb.v3;
+        return xrb.v3;
     }
 
-    @Override // kqb
+    @Override // trb
     public final Paint d(String str) {
-        return str.equals("paintDivider") ? this.a.z0 : pqb.T0(str);
+        return str.equals("paintDivider") ? this.a.z0 : xrb.T0(str);
     }
 
-    @Override // kqb
+    @Override // trb
     public final boolean e() {
-        return kha.D0;
+        return qia.D0;
     }
 
-    @Override // kqb
+    @Override // trb
     public final int f(int i) {
         return h(i);
     }
 
-    @Override // kqb
+    @Override // trb
     public final boolean g() {
         return false;
     }
 
-    @Override // kqb
+    @Override // trb
     public final Drawable getDrawable(String str) {
         yh1 yh1Var = this.a;
         Drawable drawable = yh1Var.y0;
@@ -68,18 +68,18 @@ public final class xh1 implements kqb {
             return yh1Var.w0;
         }
         if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(pqb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable2.setColorFilter(h(xrb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable2;
         }
         if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(pqb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable.setColorFilter(h(xrb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable;
         }
-        kqb kqbVar = yh1Var.r0;
-        return kqbVar != null ? kqbVar.getDrawable(str) : pqb.P0(str);
+        trb trbVar = yh1Var.r0;
+        return trbVar != null ? trbVar.getDrawable(str) : xrb.P0(str);
     }
 
-    @Override // kqb
+    @Override // trb
     public final int h(int i) {
         yh1 yh1Var = this.a;
         SparseIntArray sparseIntArray = yh1Var.s0;
@@ -87,16 +87,16 @@ public final class xh1 implements kqb {
         if (indexOfKey >= 0) {
             return sparseIntArray.valueAt(indexOfKey);
         }
-        kqb kqbVar = yh1Var.r0;
-        return kqbVar != null ? kqbVar.h(i) : pqb.w0(null, i, false);
+        trb trbVar = yh1Var.r0;
+        return trbVar != null ? trbVar.h(i) : xrb.w0(null, i, false);
     }
 
-    @Override // kqb
+    @Override // trb
     public final int j(int i) {
         return h(i);
     }
 
-    @Override // kqb
+    @Override // trb
     public final void i(int i, int i2) {
     }
 }

@@ -1,68 +1,211 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class pf3 extends f9b {
-    public final /* synthetic */ xf3 S;
+public final class pf3 extends oy0 {
+    public final of3 S1;
+    public final u61 T1;
+    public final vz6 U1;
+    public p61 V1;
+    public final k55[] W1;
+    public final ch2[] X1;
+    public final LinearLayout Y1;
+    public final m61 Z1;
+    public final long a2;
+    public final e71 b2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pf3(xf3 xf3Var) {
-        super(null, false);
-        this.S = xf3Var;
-    }
-
-    @Override // f9b
-    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.P0) ? false : true;
-    }
-
-    @Override // f9b
-    public final boolean d(long j) {
-        xf3 xf3Var = this.S;
-        dk3 dk3Var = xf3Var.E4;
-        if (dk3Var == null || xf3Var.P0) {
-            return false;
-        }
-        int i = xf3Var.G0;
-        if (j > 0) {
-            TLRPC.User X1 = ce7.s1(i).X1(Long.valueOf(j));
-            if (X1 == null || X1.linked_community_id == 0) {
-                return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v0 */
+    /* JADX WARN: Type inference failed for: r6v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r6v7 */
+    public pf3(a71 a71Var, u61 u61Var, e71 e71Var, vz6 vz6Var) {
+        super((e) a71Var, false, !e71Var.h(), (trb) null);
+        String M0;
+        int i;
+        String str;
+        ?? r6 = 1;
+        boolean z = false;
+        String str2 = null;
+        int i2 = 8;
+        this.W1 = new k55[8];
+        this.X1 = new ch2[8];
+        this.U1 = vz6Var;
+        this.T1 = u61Var;
+        this.b2 = e71Var;
+        this.a2 = u61Var.a;
+        this.r0 = false;
+        X0();
+        this.r0 = true;
+        this.u1 = 0.2f;
+        Activity parentActivity = a71Var.getParentActivity();
+        J();
+        this.w0 = false;
+        LinearLayout linearLayout = new LinearLayout(parentActivity);
+        this.Y1 = linearLayout;
+        linearLayout.setOrientation(1);
+        of3 of3Var = new of3(getContext(), u61Var.a, vz6Var);
+        this.S1 = of3Var;
+        linearLayout.addView(of3Var, rwe.t(-2, -2, 1, 0, 16, 0, 16));
+        int i3 = 0;
+        ch2 ch2Var = null;
+        while (i3 < i2) {
+            if (i3 == 0) {
+                M0 = xd6.M0(2131748509, str2);
+                i = xrb.ck;
+            } else if (i3 == r6) {
+                M0 = xd6.M0(2131748505, str2);
+                i = xrb.Yj;
+            } else if (i3 == 2) {
+                M0 = xd6.M0(2131748514, str2);
+                i = xrb.Zj;
+            } else if (i3 == 3) {
+                M0 = xd6.M0(2131748511, str2);
+                i = xrb.ak;
+            } else if (i3 == 4) {
+                M0 = xd6.M0(2131748521, str2);
+                i = xrb.dk;
+            } else if (i3 == 5) {
+                M0 = xd6.M0(2131748507, str2);
+                i = xrb.ek;
+            } else if (i3 == 7) {
+                M0 = xd6.M0(2131748506, str2);
+                i = xrb.fk;
+            } else {
+                M0 = xd6.M0(2131748512, str2);
+                i = xrb.gk;
             }
-            dk3Var.showDialog(new gp2(dk3Var, X1.linked_community_id));
-            return true;
+            String str3 = M0;
+            int i4 = i;
+            v61 v61Var = (v61) u61Var.d.get(i3);
+            Activity activity = parentActivity;
+            long j = v61Var != null ? v61Var.a : 0L;
+            k55[] k55VarArr = this.W1;
+            if (j > 0) {
+                k55 k55Var = new k55();
+                Paint paint = new Paint((int) r6);
+                k55Var.e = paint;
+                k55Var.b = r6;
+                k55Var.c = false;
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(hl.M(5.0f));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeJoin(Paint.Join.ROUND);
+                k55VarArr[i3] = k55Var;
+                k55 k55Var2 = this.W1[i3];
+                k55Var2.d = j;
+                k55Var2.a = i4;
+                parentActivity = activity;
+                ch2 ch2Var2 = new ch2(parentActivity, 4, 21, false, null);
+                ch2Var2.setTag(Integer.valueOf(i3));
+                ch2Var2.setBackgroundDrawable(xrb.L0(false));
+                this.Y1.addView(ch2Var2, rwe.o(-1, 50));
+                ch2Var2.e(str3, hl.j0(j, false, false), true, true, false);
+                if (ch2Var2.getTextView() != null) {
+                    vsb.X(ch2Var2.getTextView(), xrb.j5, null);
+                } else {
+                    ch2Var2.setTextColor(xrb.w0(null, xrb.j5, false));
+                }
+                int i5 = xrb.k7;
+                yg2 yg2Var = ch2Var2.r;
+                if (yg2Var != null) {
+                    yg2Var.b(i4, i4, i5);
+                }
+                ch2Var2.setOnClickListener(new ve3(this, e71Var, (byte) 1));
+                this.X1[i3] = ch2Var2;
+                ch2Var = ch2Var2;
+                str = null;
+            } else {
+                str = str2;
+                parentActivity = activity;
+                k55VarArr[i3] = str;
+                this.X1[i3] = str;
+            }
+            i3++;
+            str2 = str;
+            i2 = 8;
+            r6 = 1;
         }
-        TLRPC.Chat M0 = ce7.s1(i).M0(Long.valueOf(-j));
-        if (M0 == null || M0.linked_community_id == 0) {
-            return false;
+        if (ch2Var != null) {
+            ch2Var.setNeedDivider(false);
         }
-        dk3Var.showDialog(new gp2(dk3Var, M0.linked_community_id));
-        return true;
-    }
-
-    @Override // f9b
-    public final void e() {
-        xf3 xf3Var = this.S;
-        tf3 tf3Var = xf3Var.e0;
-        if (tf3Var == null) {
-            return;
-        }
-        tf3Var.v(xf3Var);
-    }
-
-    @Override // f9b
-    public final void f(long j) {
-        xf3 xf3Var = this.S;
-        tf3 tf3Var = xf3Var.e0;
-        if (tf3Var == null) {
-            return;
-        }
-        if (xf3Var.K0 != 0) {
-            tf3Var.r();
+        of3 of3Var2 = this.S1;
+        k55[] k55VarArr2 = this.W1;
+        of3Var2.b = k55VarArr2;
+        of3Var2.G = e71Var;
+        of3Var2.invalidate();
+        of3Var2.c = new float[k55VarArr2.length];
+        of3Var2.d = new float[k55VarArr2.length];
+        of3Var2.e = new float[k55VarArr2.length];
+        of3Var2.c(false);
+        if (of3Var2.E > 1) {
+            of3Var2.f = 0.0f;
         } else {
-            tf3Var.k(xf3Var);
+            of3Var2.f = 1.0f;
+        }
+        m61 m61Var = new m61(this, getContext(), a71Var);
+        this.Z1 = m61Var;
+        int M = hl.M(80.0f);
+        if (m61Var.x == null) {
+            m61Var.w = M;
+            int i6 = 0;
+            while (true) {
+                umc umcVar = m61Var.n;
+                if (i6 >= umcVar.getViewPages().length) {
+                    break;
+                }
+                ra9 a = m61Var.a(umcVar.getViewPages()[i6]);
+                if (a != null) {
+                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
+                }
+                i6++;
+            }
+        }
+        this.Z1.setCacheModel(e71Var);
+        this.Z1.setDelegate(new uh2(this, e71Var, z, (byte) 23));
+        iy0 iy0Var = this.t1;
+        if (iy0Var != null) {
+            iy0Var.setChildLayout(this.Z1);
+        } else {
+            Z0();
+            this.Y1.addView(this.V1, rwe.r(-1, 72, 80));
+        }
+        if (this.V1 != null) {
+            this.V1.a(this.S1.a(), true);
+        }
+    }
+
+    @Override // oy0
+    public final qa9 H0(ra9 ra9Var) {
+        return new ox0(this, (byte) 1);
+    }
+
+    @Override // oy0
+    public final CharSequence K0() {
+        return this.r1.getMessagesController().c1(this.a2);
+    }
+
+    @Override // oy0
+    public final void Q0(rqa rqaVar) {
+        this.n1.j(new dp2(this, (byte) 4));
+        if (this.t1 != null) {
+            Z0();
+            rqaVar.addView(this.V1, rwe.e(-1, 72, 80));
+        }
+    }
+
+    public final void Z0() {
+        p61 p61Var = new p61(getContext());
+        this.V1 = p61Var;
+        p61Var.a.setOnClickListener(new t81(this, (byte) 29));
+        of3 of3Var = this.S1;
+        if (of3Var != null) {
+            this.V1.a(of3Var.a(), true);
         }
     }
 }

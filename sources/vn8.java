@@ -1,42 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class vn8 extends k99 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ wn8 d;
+public final class vn8 extends mr {
+    public yya e;
+    public Paint f;
+    public float h;
 
-    public vn8(wn8 wn8Var, Context context) {
-        this.d = wn8Var;
-        this.c = context;
-    }
-
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        return !((yn8) this.d.n.d.get(na9Var.b())).a.current;
-    }
-
-    @Override // r99
-    public final int b() {
-        return this.d.n.d.size();
-    }
-
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        jo8 jo8Var = (jo8) na9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        jo8Var.a((yn8) premiumPreviewFragment.d.get(i), i != b() - 1);
-        jo8Var.c(premiumPreviewFragment.e == i, false);
-    }
-
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        un8 un8Var = new un8(this, this.c);
-        un8Var.setCirclePaintProvider(new ka8((Object) this, (Object) un8Var, (byte) 8));
-        return new v89(un8Var);
+    @Override // mr, android.view.View
+    public final void draw(Canvas canvas) {
+        int M = hl.M(10.0f);
+        yya yyaVar = this.e;
+        yyaVar.c.set(hl.M(5.0f), hl.M(5.0f), getMeasuredWidth() - hl.M(5.0f), getMeasuredHeight() - hl.M(5.0f));
+        float f = -M;
+        yyaVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        yyaVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = hl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), this.f);
+        super.draw(canvas);
     }
 }

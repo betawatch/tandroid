@@ -1,78 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c27 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c27 implements xt2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ KeyEvent.Callback g;
+    public final /* synthetic */ kp b;
+    public final /* synthetic */ rc6 c;
+    public final /* synthetic */ pv6 d;
 
-    public /* synthetic */ c27(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+    public /* synthetic */ c27(kp kpVar, rc6 rc6Var, pv6 pv6Var, byte b) {
         this.a = b;
-        this.g = callback;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
-        this.f = i;
+        this.b = kpVar;
+        this.c = rc6Var;
+        this.d = pv6Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // xt2
+    public final void accept(Object obj) {
         byte b = this.a;
-        int i = this.f;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        KeyEvent.Callback callback = this.g;
+        pv6 pv6Var = this.d;
+        rc6 rc6Var = this.c;
+        kp kpVar = this.b;
+        e27 e27Var = (e27) obj;
         switch (b) {
             case 0:
-                h27 h27Var = (h27) callback;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h27Var.y = floatValue;
-                float A = me4.A(1.0f, f4, floatValue, f4);
-                g27 g27Var = h27Var.E;
-                g27Var.setScaleX(A);
-                g27Var.setScaleY(A);
-                g27Var.setTranslationX((1.0f - h27Var.y) * f3);
-                g27Var.setTranslationY((1.0f - h27Var.y) * f2);
-                int i2 = (int) ((1.0f - h27Var.y) * f);
-                h27Var.h.N(i2, i2);
-                float a = bwe.a((h27Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
-                h27Var.c.setAlpha((int) (a * 255.0f));
-                h27Var.d.setAlpha(a);
-                h27Var.e.setAlpha(a);
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = h27Var.f;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - h27Var.y) * i);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
-                BitmapDrawable bitmapDrawable = h27Var.x;
-                if (bitmapDrawable != null) {
-                    bitmapDrawable.setAlpha((int) (h27Var.y * 255.0f));
-                }
-                h27Var.n.setAlpha(a);
+                e27Var.u(kpVar.b, (a27) kpVar.c, rc6Var, pv6Var);
                 break;
             default:
-                ywc ywcVar = (ywc) callback;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t43 t43Var = t43.h;
-                float interpolation = t43Var.getInterpolation(floatValue2);
-                float interpolation2 = t43Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
-                ywcVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
-                ywcVar.f.setAlpha(((f - f2) * interpolation2) + f2);
-                FrameLayout frameLayout = ywcVar.e;
-                frameLayout.getLayoutParams().width = Math.round(((ywcVar.E - i) * interpolation) + i);
-                frameLayout.requestLayout();
+                e27Var.s(kpVar.b, (a27) kpVar.c, rc6Var, pv6Var);
                 break;
         }
     }

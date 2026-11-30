@@ -5,9 +5,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class ug0 extends hq4 {
+public abstract class ug0 extends mq4 {
     public int P = -1;
 
     public final boolean w(int i, String[] strArr, int[] iArr) {
@@ -20,29 +20,29 @@ public abstract class ug0 extends hq4 {
         boolean z = iArr.length > 0 && iArr[0] == 0;
         if (i == 104) {
             if (!z) {
-                y(R.raw.permission_request_camera, sc6.M0(2131742929, null));
+                y(R.raw.permission_request_camera, xd6.M0(2131742929, null));
                 return true;
             }
-            ha5 ha5Var = ha5.s5;
-            if (ha5Var != null) {
-                ha5Var.r1.callOnClick();
+            lb5 lb5Var = lb5.s5;
+            if (lb5Var != null) {
+                lb5Var.r1.callOnClick();
                 return true;
             }
         } else {
             if (i == 4 || i == 151) {
                 if (z) {
-                    ho5.z().e(null);
+                    lp5.z().e(null);
                     return true;
                 }
-                y(R.raw.permission_request_folder, i == 151 ? sc6.M0(2131747020, null) : sc6.M0(2131747018, null));
+                y(R.raw.permission_request_folder, i == 151 ? xd6.M0(2131747020, null) : xd6.M0(2131747018, null));
                 return true;
             }
             if (i == 5) {
                 if (z) {
-                    uv2.r(this.P).l();
+                    wv2.r(this.P).l();
                     return true;
                 }
-                y(R.raw.permission_request_contacts, sc6.M0(2131747025, null));
+                y(R.raw.permission_request_contacts, xd6.M0(2131747025, null));
                 return false;
             }
             if (i == 3 || i == 150) {
@@ -57,27 +57,27 @@ public abstract class ug0 extends hq4 {
                     }
                 }
                 if (i == 150 && (!z2 || !z3)) {
-                    y(R.raw.permission_request_camera, sc6.M0(2131747028, null));
+                    y(R.raw.permission_request_camera, xd6.M0(2131747028, null));
                     return true;
                 }
                 if (!z2) {
-                    y(R.raw.permission_request_microphone, sc6.M0(2131747030, null));
+                    y(R.raw.permission_request_microphone, xd6.M0(2131747030, null));
                     return true;
                 }
                 if (!z3) {
-                    y(R.raw.permission_request_camera, sc6.M0(2131747027, null));
+                    y(R.raw.permission_request_camera, xd6.M0(2131747027, null));
                     return true;
                 }
-                if (kha.v0) {
+                if (qia.v0) {
                     CameraController.getInstance().initCamera(null);
                 }
                 return false;
             }
             if (i != 18 && i != 19 && i != 20 && i != 22) {
-                int i3 = ep7.z4;
-                int i4 = ep7.y4;
+                int i3 = lq7.z4;
+                int i4 = lq7.y4;
                 if (i == 2) {
-                    ep7 e = ep7.e();
+                    lq7 e = lq7.e();
                     if (z) {
                         i3 = i4;
                     }
@@ -85,7 +85,7 @@ public abstract class ug0 extends hq4 {
                     return true;
                 }
                 if (i == 211) {
-                    ep7 e2 = ep7.e();
+                    lq7 e2 = lq7.e();
                     if (z) {
                         i3 = i4;
                     }
@@ -93,23 +93,23 @@ public abstract class ug0 extends hq4 {
                     return true;
                 }
             } else if (!z) {
-                y(R.raw.permission_request_camera, sc6.M0(2131747027, null));
+                y(R.raw.permission_request_camera, xd6.M0(2131747027, null));
             }
         }
         return true;
     }
 
-    public final hd x(int i, String str) {
+    public final id x(int i, String str) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-        int i2 = pqb.L5;
-        alertDialog$Builder.l(i, 72, pqb.w0(null, i2, false), null);
+        int i2 = xrb.L5;
+        alertDialog$Builder.l(i, 72, xrb.w0(null, i2, false), null);
         alertDialog$Builder.m(i2, null);
-        SpannableStringBuilder T2 = gl.T2(str);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.U = T2;
-        alertDialog$Builder.j(sc6.M0(2131747019, null), new tg0(this, (byte) 0));
-        alertDialog$Builder.g(sc6.M0(2131751729, null), null);
-        return hdVar;
+        SpannableStringBuilder T2 = hl.T2(str);
+        id idVar = alertDialog$Builder.a;
+        idVar.U = T2;
+        alertDialog$Builder.j(xd6.M0(2131747019, null), new tg0(this, (byte) 0));
+        alertDialog$Builder.g(xd6.M0(2131751729, null), null);
+        return idVar;
     }
 
     public final void y(int i, String str) {

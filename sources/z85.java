@@ -1,15 +1,39 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z85 extends fq8 {
-    public final /* synthetic */ ha5 F;
+public final class z85 implements Runnable {
+    public final /* synthetic */ lb5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z85(ha5 ha5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.F = ha5Var;
+    public z85(lb5 lb5Var) {
+        this.a = lb5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        lb5 lb5Var = this.a;
+        xpa xpaVar = lb5Var.N1;
+        ta5 ta5Var = lb5Var.O1;
+        if (ta5Var == null || lb5Var.J) {
+            return;
+        }
+        ed2 ed2Var = lb5Var.T2;
+        int i = ed2Var != null ? ed2Var.b.schedule_date : lb5Var.c4;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(lb5Var.n1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                ta5Var.l(xd6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                ta5Var.l(hl.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && xpaVar.getTag() == null) {
+                    xpaVar.setTag(1);
+                    xpaVar.l(xd6.M0(2131743085, null), false);
+                }
+            }
+            lb5Var.P1.l(xd6.W(3, i, true), false);
+            hl.e3(lb5Var.o4, 1000L);
+        }
     }
 }

@@ -1,39 +1,21 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public final class hp6 {
-    public final int a;
+    public final Context a;
     public boolean b;
-    public final String c;
-    public final rp6 d;
-    public final ArrayList e = new ArrayList();
-    public SparseArray f = new SparseArray();
+    public vj0 c;
+    public short d;
+    public Handler e;
+    public y64 f;
+    public byte g;
 
-    public hp6(int i, String str, rp6 rp6Var) {
-        this.a = i;
-        this.c = str;
-        this.d = rp6Var;
-    }
-
-    public final void a(rp6 rp6Var) {
-        this.e.add(rp6Var);
-    }
-
-    public final void b() {
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        rp6[] rp6VarArr = (rp6[]) arrayList.toArray(new rp6[size]);
-        Arrays.sort(rp6VarArr, new am6((byte) 3));
-        SparseArray sparseArray = new SparseArray(size);
-        for (int i = 0; i < size; i++) {
-            rp6 rp6Var = rp6VarArr[i];
-            sparseArray.append(rp6Var.C, rp6Var);
-        }
-        this.f = sparseArray;
+    public hp6(Context context) {
+        this.a = context;
+        this.c = new vj0(context, 0);
     }
 }

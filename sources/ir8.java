@@ -1,121 +1,154 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ir8 implements gfc {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ ap7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+public final class ir8 extends qa9 {
+    public final Context c;
+    public final /* synthetic */ jr8 d;
 
-    public /* synthetic */ ir8(y3a y3aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = y3aVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public ir8(jr8 jr8Var, Context context) {
+        this.d = jr8Var;
+        this.c = context;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        ap7 ap7Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) ap7Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.Z6;
-                boolean z = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.d3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
-                    break;
-                } else {
-                    profileActivity.d3(num.intValue(), user, chatParticipant, null, null, str, z);
-                    break;
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
+        return i == 0 || i == 2 || i == 4;
+    }
+
+    @Override // xa9
+    public final int b() {
+        return this.d.e;
+    }
+
+    @Override // xa9
+    public final int d(int i) {
+        jr8 jr8Var = this.d;
+        if (i == jr8Var.x) {
+            return 4;
+        }
+        if (i == jr8Var.n) {
+            return 3;
+        }
+        if (i == jr8Var.f) {
+            return 2;
+        }
+        return (i == jr8Var.h || i == jr8Var.w) ? 1 : 0;
+    }
+
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        String M0;
+        jr8 jr8Var = this.d;
+        boolean z = jr8Var.E;
+        int i2 = ub9Var.f;
+        View view = ub9Var.a;
+        if (i2 == 0) {
+            ul6 ul6Var = (ul6) view;
+            if (!z) {
+                throw null;
+            }
+            long keyAt = jr8Var.getMessagesController().x0.keyAt(i - jr8Var.r);
+            ul6Var.setTag(Long.valueOf(keyAt));
+            if (keyAt <= 0) {
+                TLRPC.Chat M02 = jr8Var.getMessagesController().M0(Long.valueOf(-keyAt));
+                if (M02 != null) {
+                    int i3 = M02.participants_count;
+                    ul6Var.c(M02, null, i3 != 0 ? xd6.G(i3, "Members", new Object[0]) : M02.has_geo ? xd6.M0(2131748388, null) : !gd2.t0(M02) ? xd6.M0(2131748387, null) : xd6.M0(2131748384, null), i != jr8Var.s - 1);
+                    return;
                 }
-            case 1:
-                y3a y3aVar = (y3a) ap7Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = y3aVar.W;
-                if (this.b) {
-                    ArrayList t0 = ot6.d0(i).t0(5);
-                    for (int i2 = 0; i2 < t0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String V = y57.V(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = ot6.d0(i).t0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String V2 = y57.V(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    break;
+                return;
+            }
+            TLRPC.User X1 = jr8Var.getMessagesController().X1(Long.valueOf(keyAt));
+            if (X1 != null) {
+                if (X1.bot) {
+                    M0 = xd6.M0(2131753141, null).substring(0, 1).toUpperCase() + xd6.M0(2131753141, null).substring(1);
                 } else {
-                    ot6.d0(i).X(y3a.c2, str2, false, new wg(y3aVar, linkedHashSet, hashMap, arrayList3, runnable), true, y3aVar.a0 == 3, false, false, 30);
-                    break;
+                    String str = X1.phone;
+                    M0 = (str == null || str.length() == 0) ? xd6.M0(2131747551, null) : irb.l(new StringBuilder("+"), X1.phone, ka8.f());
                 }
-                break;
-            default:
-                ((eaa) ap7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (p9a) obj2, this.b);
-                break;
+                ul6Var.c(X1, null, M0, i != jr8Var.s - 1);
+                return;
+            }
+            return;
+        }
+        if (i2 == 1) {
+            fpb fpbVar = (fpb) view;
+            if (i != jr8Var.h) {
+                if (i == jr8Var.w) {
+                    fpbVar.setFixedSize(12);
+                    fpbVar.setText("");
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                fpbVar.setFixedSize(0);
+                fpbVar.setText(xd6.M0(2131753662, null));
+                return;
+            } else {
+                fpbVar.setFixedSize(8);
+                fpbVar.setText(null);
+                return;
+            }
+        }
+        if (i2 == 2) {
+            rl6 rl6Var = (rl6) view;
+            rl6Var.a(xrb.v6, xrb.u6);
+            if (z) {
+                rl6Var.b(R.drawable.msg_contact_add, 5, xd6.M0(2131753677, null), false);
+                return;
+            } else {
+                xd6.M0(2131746589, null);
+                throw null;
+            }
+        }
+        if (i2 == 3) {
+            oh5 oh5Var = (oh5) view;
+            if (i == jr8Var.n) {
+                if (z) {
+                    oh5Var.setText(xd6.G(jr8Var.getMessagesController().y0, "BlockedUsersCount", new Object[0]));
+                } else {
+                    oh5Var.setText(xd6.M0(2131746561, null));
+                }
+            }
         }
     }
 
-    public /* synthetic */ ir8(eaa eaaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, p9a p9aVar, boolean z) {
-        this.d = eaaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = p9aVar;
-        this.b = z;
-    }
-
-    public /* synthetic */ ir8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        FrameLayout fpbVar;
+        if (i != 0) {
+            Context context = this.c;
+            if (i == 1) {
+                fpbVar = new fpb(context);
+            } else if (i == 2) {
+                fpbVar = new rl6(context);
+            } else if (i != 4) {
+                oh5 oh5Var = new oh5(this.c, xrb.L6, 21, 11, false, null);
+                oh5Var.setHeight(43);
+                frameLayout = oh5Var;
+            } else {
+                pob pobVar = new pob(viewGroup.getContext());
+                pobVar.k(xd6.M0(2131747634, null), false);
+                pobVar.g(-1, xrb.p7);
+                frameLayout = pobVar;
+            }
+            frameLayout = fpbVar;
+        } else {
+            ul6 ul6Var = new ul6(this.c, 7, 6, true, null);
+            ul6Var.setDelegate(new o28(this, (byte) 16));
+            frameLayout = ul6Var;
+        }
+        return new ba9(frameLayout);
     }
 }

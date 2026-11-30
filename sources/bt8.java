@@ -1,151 +1,294 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.RectF;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class bt8 extends ye8 {
-    public final /* synthetic */ ProfileActivity a;
+public final /* synthetic */ class bt8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public bt8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public /* synthetic */ bt8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // ye8, ef8
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
-    /* JADX WARN: Type inference failed for: r12v8, types: [de0] */
-    @Override // ye8, ef8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        boolean z3;
-        os8 os8Var;
-        int i2;
-        boolean z4;
-        long j;
-        os8 os8Var2;
-        os8 os8Var3;
-        jv8 jv8Var;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        if (fileLocation != null) {
-            ProfileActivity profileActivity = this.a;
-            if (profileActivity.Y.getScaleX() <= 0.96f || !z2) {
-                if (profileActivity.e1 != 0) {
-                    TLRPC.FileLocation fileLocation2 = null;
-                    boolean z5 = false;
-                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
-                    os8Var = profileActivity.o0;
-                    if (os8Var != null) {
-                        int realCount = os8Var.getRealCount();
-                        i2 = 0;
-                        while (i2 < realCount) {
-                            io5 G = profileActivity.o0.G(i2);
-                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
-                                z3 = true;
-                                break;
-                            }
-                            i2++;
-                        }
-                    }
-                    i2 = -1;
-                    if (z3) {
-                        ns8 ns8Var = profileActivity.f0;
-                        if (i2 >= 0 && (os8Var2 = profileActivity.o0) != null && os8Var2.getVisibility() == 0) {
-                            if (i2 != profileActivity.o0.getRealPosition() && (jv8Var = (os8Var3 = profileActivity.o0).E0) != null) {
-                                os8Var3.x(jv8Var.j() + i2, false);
-                            }
-                            ?? currentItemView = profileActivity.o0.getCurrentItemView();
-                            if (currentItemView != 0) {
-                                ns8Var = currentItemView;
-                                z4 = true;
-                                int[] iArr = new int[2];
-                                ns8Var.getLocationInWindow(iArr);
-                                ff8 ff8Var = new ff8();
-                                ff8Var.b = iArr[0];
-                                ff8Var.c = iArr[1];
-                                ff8Var.d = ns8Var;
-                                ImageReceiver imageReceiver = ns8Var.getImageReceiver();
-                                ff8Var.a = imageReceiver;
-                                j = profileActivity.e1;
-                                if (j == 0) {
-                                    ff8Var.f = j;
-                                } else {
-                                    long j2 = profileActivity.f1;
-                                    if (j2 != 0) {
-                                        ff8Var.f = -j2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                final byte b2 = 1;
+                hl.d3(new Runnable() { // from class: ct8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b3) {
+                            case 0:
+                                RectF rectF2 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
                                     }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
                                 }
-                                ff8Var.e = imageReceiver.p();
-                                ff8Var.g = -1L;
-                                ff8Var.h = ns8Var.getImageReceiver().z();
-                                ff8Var.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
-                                ff8Var.p = profileActivity.e1 != profileActivity.getUserConfig().n;
-                                if (!z4 && profileActivity.Y.getScaleX() > 0.96f) {
-                                    z5 = true;
+                                break;
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
                                 }
-                                ff8Var.r = z5;
-                                ff8Var.s = z4;
-                                return ff8Var;
-                            }
+                                break;
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
                         }
-                        z4 = false;
-                        int[] iArr2 = new int[2];
-                        ns8Var.getLocationInWindow(iArr2);
-                        ff8 ff8Var2 = new ff8();
-                        ff8Var2.b = iArr2[0];
-                        ff8Var2.c = iArr2[1];
-                        ff8Var2.d = ns8Var;
-                        ImageReceiver imageReceiver2 = ns8Var.getImageReceiver();
-                        ff8Var2.a = imageReceiver2;
-                        j = profileActivity.e1;
-                        if (j == 0) {
+                    }
+                });
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                final byte b3 = 2;
+                hl.d3(new Runnable() { // from class: ct8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b32) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
                         }
-                        ff8Var2.e = imageReceiver2.p();
-                        ff8Var2.g = -1L;
-                        ff8Var2.h = ns8Var.getImageReceiver().z();
-                        ff8Var2.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
-                        ff8Var2.p = profileActivity.e1 != profileActivity.getUserConfig().n;
-                        if (!z4) {
-                            z5 = true;
+                    }
+                });
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                final byte b4 = 3;
+                hl.d3(new Runnable() { // from class: ct8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b32) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
                         }
-                        ff8Var2.r = z5;
-                        ff8Var2.s = z4;
-                        return ff8Var2;
                     }
-                } else {
-                    TLRPC.FileLocation fileLocation22 = null;
-                    boolean z52 = false;
-                    if (fileLocation22 == null) {
+                });
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.Z6;
+                final byte b5 = 0;
+                hl.d3(new Runnable() { // from class: ct8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b5;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b32) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                RectF rectF42 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                        irb.y(null, 2131743526, e31.b0(profileActivity2), null);
+                                        break;
+                                    }
+                                } else {
+                                    e31.e0(tL_error2);
+                                    break;
+                                }
+                                break;
+                        }
                     }
-                    os8Var = profileActivity.o0;
-                    if (os8Var != null) {
-                    }
-                    i2 = -1;
-                    if (z3) {
-                    }
+                });
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.Z6;
+                if (tLObject != null) {
+                    hl.d3(new er8(profileActivity, tLObject, (byte) 12));
+                    break;
                 }
-            }
+                break;
+            default:
+                RectF rectF6 = ProfileActivity.Z6;
+                if (tLObject instanceof TL_account.TL_password) {
+                    profileActivity.I2 = (TL_account.TL_password) tLObject;
+                    break;
+                }
+                break;
         }
-        return null;
-    }
-
-    @Override // ye8, ef8
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
     }
 }

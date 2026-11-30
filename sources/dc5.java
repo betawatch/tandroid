@@ -1,85 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.widget.TextView;
+import android.graphics.RenderNode;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dc5 extends TextView {
-    public final Paint[] a;
-    public final /* synthetic */ e95 b;
+public final class dc5 extends zb5 {
+    public final /* synthetic */ gc5 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dc5(e95 e95Var, Context context) {
-        super(context);
-        this.b = e95Var;
-        this.a = new Paint[e95Var.o1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            i++;
-        }
+    public dc5(gc5 gc5Var) {
+        this.h = gc5Var;
+        this.e = -1;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        e95 e95Var = this.b;
-        int i2 = e95Var.q1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(ep7.d4);
-        canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[e95Var.q1]);
-        float f = e95Var.p1;
-        if (f > 0.0f && (i = e95Var.q1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[e95Var.q1 + 1]);
-        }
-        super.onDraw(canvas);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0029  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        super.onSizeChanged(i, i2, i3, i4);
-        int i7 = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i7 >= paintArr.length) {
-                return;
-            }
-            int i8 = -9015575;
-            if (i7 == 0) {
-                i5 = -9015575;
-                i8 = -11033346;
-            } else if (i7 == 1) {
-                i8 = -8919716;
-                i5 = -11089922;
-            } else {
-                i5 = -1026983;
-                i6 = -1792170;
-                paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-                i7++;
-            }
-            i6 = 0;
-            paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-            i7++;
-        }
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        yb5 yb5Var = new yb5(viewGroup.getContext());
+        yb5Var.setPadding(hl.M(22.0f), 0, hl.M(22.0f), 0);
+        xb5 xb5Var = new xb5(yb5Var);
+        gc5 gc5Var = this.h;
+        View view = gc5Var.X0;
+        RenderNode renderNode = gc5Var.V0;
+        float f = gc5Var.W0;
+        yb5 yb5Var2 = xb5Var.v;
+        yb5Var2.H = view;
+        yb5Var2.F = renderNode;
+        yb5Var2.G = f;
+        yb5Var2.setDelegate(gc5Var.Z0);
+        return xb5Var;
     }
 }

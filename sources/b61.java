@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b61 implements my5 {
+public final /* synthetic */ class b61 implements pz5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e61 b;
     public final /* synthetic */ v51 c;
@@ -13,7 +13,7 @@ public final /* synthetic */ class b61 implements my5 {
         this.c = v51Var;
     }
 
-    @Override // my5
+    @Override // pz5
     public final void a(int i) {
         byte b = this.a;
         v51 v51Var = this.c;
@@ -22,15 +22,15 @@ public final /* synthetic */ class b61 implements my5 {
             case 0:
                 v51Var.b = i;
                 e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
-                gl.W3(e61Var.b);
+                hl.W3(e61Var.b);
                 break;
             default:
                 if (i == 4) {
                     e61Var.d.remove(v51Var);
-                    e61Var.X();
+                    e61Var.Y();
                 } else {
                     v51Var.b = i;
-                    gl.W3(e61Var.b);
+                    hl.W3(e61Var.b);
                 }
                 e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
                 break;

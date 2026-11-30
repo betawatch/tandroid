@@ -1,410 +1,1009 @@
 // default package
 
-import android.graphics.Point;
+import android.content.Context;
+import android.media.AudioDeviceInfo;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.RemoteException;
-import android.os.ResultReceiver;
+import android.os.Handler;
 import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.util.Pair;
+import j$.util.Objects;
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.util.ArrayList;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ro6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public class ro6 extends xo6 implements oo6 {
+    public final Context a1;
+    public final uh2 b1;
+    public final x30 c1;
+    public final ok6 d1;
+    public final AtomicBoolean e1;
+    public int f1;
+    public boolean g1;
+    public boolean h1;
+    public np4 i1;
+    public np4 j1;
+    public long k1;
+    public boolean l1;
+    public boolean m1;
+    public boolean n1;
+    public boolean o1;
+    public int p1;
+    public boolean q1;
+    public long r1;
+    public long s1;
+    public boolean t1;
 
-    public /* synthetic */ ro6(cz6 cz6Var, by6 by6Var, Runnable runnable) {
-        this.a = (byte) 11;
-        this.b = cz6Var;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ro6(Context context, po6 po6Var, Handler handler, y64 y64Var, x30 x30Var) {
+        super(context.getApplicationContext(), 1, po6Var);
+        ok6 ok6Var = Build.VERSION.SDK_INT >= 35 ? new ok6() : null;
+        this.a1 = context.getApplicationContext();
+        this.c1 = x30Var;
+        this.d1 = ok6Var;
+        this.p1 = -1000;
+        this.b1 = new uh2(handler, y64Var);
+        this.e1 = new AtomicBoolean();
+        this.r1 = -9223372036854775807L;
+        this.s1 = -9223372036854775807L;
+        this.t1 = false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long U;
-        long S;
-        float f;
-        float f2;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        TLRPC.StickerSet stickerSet;
-        NativeByteBuffer byteBufferValue;
-        tca tcaVar;
-        byte b = 18;
-        byte b2 = 3;
-        switch (this.a) {
-            case 0:
-                k5 k5Var = (k5) this.b;
-                TLRPC.TL_document tL_document = (TLRPC.TL_document) this.c;
-                String[] strArr = MediaController.W1;
-                tc4.H(k5Var.a).Y(tL_document, null, 1, 1);
-                break;
-            case 1:
-                MediaController mediaController = (MediaController) this.b;
-                y57 y57Var = (y57) this.c;
-                String[] strArr2 = MediaController.W1;
-                mediaController.V(y57Var, true);
-                break;
-            case 2:
-                ((MediaController) ((i04) this.b).b).y1.add((ByteBuffer) this.c);
-                break;
-            case 3:
-                ry2 ry2Var = (ry2) this.b;
-                y57 y57Var2 = (y57) this.c;
-                MediaController mediaController2 = (MediaController) ry2Var.c;
-                bic bicVar = mediaController2.j0;
-                if ((bicVar != null || mediaController2.F0 != null) && !mediaController2.h0) {
-                    try {
-                        bic bicVar2 = mediaController2.F0;
-                        if (bicVar2 != null) {
-                            U = bicVar2.U();
-                            S = ((MediaController) ry2Var.c).F0.S();
-                            if (S >= 0 && U > 0) {
-                                float f3 = U;
-                                f2 = ((MediaController) ry2Var.c).F0.N() / f3;
-                                f = S / f3;
-                                if (f >= 1.0f) {
+    public static yc9 L0(np4 np4Var, boolean z, x30 x30Var) {
+        if (np4Var.t == null) {
+            qq5 qq5Var = sq5.b;
+            return yc9.e;
+        }
+        if (((va3) x30Var).j(np4Var) != 0) {
+            List e = dp6.e("audio/raw", false, false);
+            uo6 uo6Var = e.isEmpty() ? null : (uo6) e.get(0);
+            if (uo6Var != null) {
+                return sq5.u(uo6Var);
+            }
+        }
+        return dp6.g(np4Var, z, false);
+    }
+
+    @Override // xo6
+    public final boolean E0(np4 np4Var) {
+        fe9 fe9Var = this.d;
+        fe9Var.getClass();
+        if (fe9Var.a != 0) {
+            int J0 = J0(np4Var);
+            if ((J0 & 512) != 0) {
+                fe9 fe9Var2 = this.d;
+                fe9Var2.getClass();
+                if (fe9Var2.a == 2 || (J0 & 1024) != 0 || (np4Var.R == 0 && np4Var.S == 0)) {
+                    return true;
+                }
+            }
+        }
+        return ((va3) this.c1).j(np4Var) != 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0041, code lost:
+    
+        if ((r4.isEmpty() ? null : (uo6) r4.get(0)) != null) goto L23;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0078  */
+    @Override // xo6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int F0(np4 np4Var) {
+        int i;
+        boolean z;
+        boolean z2 = true;
+        int a = uv6.a(1, 0, 0, 0);
+        if (!oi7.i(np4Var.t)) {
+            return uv6.a(0, 0, 0, 0);
+        }
+        int i2 = np4Var.X;
+        boolean z3 = i2 != 0;
+        boolean z4 = i2 == 0 || i2 == 2;
+        int i3 = 8;
+        x30 x30Var = this.c1;
+        if (z4) {
+            if (z3) {
+                List e = dp6.e("audio/raw", false, false);
+            }
+            i = J0(np4Var);
+            if (((va3) x30Var).j(np4Var) != 0) {
+                return uv6.a(4, 8, 32, i);
+            }
+            if ("audio/raw".equals(np4Var.t) || ((va3) x30Var).j(np4Var) != 0) {
+                if (((va3) x30Var).j(egc.G(2, np4Var.N, np4Var.P)) != 0) {
+                    yc9 L0 = L0(np4Var, false, x30Var);
+                    if (!L0.isEmpty()) {
+                        if (!z4) {
+                            return uv6.a(2, 0, 0, 0);
+                        }
+                        uo6 uo6Var = (uo6) L0.get(0);
+                        Context context = this.a1;
+                        boolean e2 = uo6Var.e(context, np4Var);
+                        if (!e2) {
+                            for (int i4 = 1; i4 < L0.d; i4++) {
+                                uo6 uo6Var2 = (uo6) L0.get(i4);
+                                if (uo6Var2.e(context, np4Var)) {
+                                    z = false;
+                                    uo6Var = uo6Var2;
                                     break;
                                 }
                             }
-                        } else {
-                            U = bicVar.U();
-                            S = ((MediaController) ry2Var.c).j0.S();
-                            f = U >= 0 ? S / U : 0.0f;
-                            float N = ((MediaController) ry2Var.c).j0.N() / U;
-                            if (U != -9223372036854775807L && S >= 0 && ((MediaController) ry2Var.c).u0 == 0.0f) {
-                                f2 = N;
-                            }
                         }
-                        MediaController mediaController3 = (MediaController) ry2Var.c;
-                        y57Var2.j0 = (int) (U / 1000);
-                        y57Var2.b0 = f;
-                        y57Var2.i0 = (int) (S / 1000);
-                        y57Var2.e0 = S;
-                        y57Var2.f0 = U;
-                        y57Var2.g0 = f2;
-                        if (f >= 0.0f && mediaController3.o0 != null) {
-                            long elapsedRealtime = SystemClock.elapsedRealtime();
-                            MediaController mediaController4 = (MediaController) ry2Var.c;
-                            if (elapsedRealtime - mediaController4.p0 >= 1000) {
-                                String str = mediaController4.o0;
-                                mediaController4.p0 = SystemClock.elapsedRealtime();
-                                Utilities.e.c(new fp6(str, f, (byte) 0));
-                            }
+                        z = true;
+                        z2 = e2;
+                        int i5 = z2 ? 4 : 3;
+                        if (z2 && uo6Var.f(np4Var)) {
+                            i3 = 16;
                         }
-                        ep7.f(y57Var2.K1).k(ep7.e2, Integer.valueOf(y57Var2.e1()), Float.valueOf(f));
-                        break;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        return;
+                        return i5 | i3 | 32 | (uo6Var.g ? 64 : 0) | (z ? 128 : 0) | i;
                     }
                 }
-                break;
-            case 4:
-                np6 np6Var = (np6) this.b;
-                y57 y57Var3 = (y57) this.c;
-                TLRPC.Document F0 = y57Var3.F0();
-                TLRPC.Document document = y57Var3.f3;
-                if (document != null) {
-                    F0 = document;
-                }
-                if (F0 != null) {
-                    np6Var.d.put(tc4.s(null, F0), y57Var3);
-                    tc4.H(np6Var.a.a).Y(F0, y57Var3, 3, y57.Q5(y57Var3.k) ? 2 : 0);
-                    break;
-                }
-                break;
-            case 5:
-                AtomicInteger atomicInteger = (AtomicInteger) this.b;
-                Runnable runnable = (Runnable) this.c;
-                if (atomicInteger.decrementAndGet() == 0 && runnable != null) {
-                    gl.d3(runnable);
-                    break;
-                }
-                break;
-            case 6:
-                boolean[] zArr = (boolean[]) this.b;
-                is6 is6Var = (is6) this.c;
-                if (!zArr[0]) {
-                    is6Var.run();
-                    zArr[0] = true;
-                    break;
-                }
-                break;
-            case 7:
-                ot6 ot6Var = (ot6) this.b;
-                TLRPC.StickerSet stickerSet2 = (TLRPC.StickerSet) this.c;
-                try {
-                    SQLiteCursor queryFinalized = ot6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE id = 's_" + stickerSet2.id + "'", new Object[0]);
-                    if (!queryFinalized.next() || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
-                        tL_messages_stickerSet = null;
-                    } else {
-                        tL_messages_stickerSet = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        byteBufferValue.reuse();
-                    }
-                    queryFinalized.dispose();
-                    if (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.hash != stickerSet2.hash) {
-                        ot6Var.O0(stickerSet2, false);
-                    }
-                    if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null) {
-                        gl.d3(new qq6(ot6Var, tL_messages_stickerSet, r12));
-                        break;
-                    }
-                } catch (Throwable th) {
-                    yc4.g(th, true);
-                    return;
-                }
-                break;
-            case 8:
-                ot6 ot6Var2 = (ot6) this.b;
-                TLRPC.TL_contacts_topPeers tL_contacts_topPeers = (TLRPC.TL_contacts_topPeers) this.c;
-                try {
-                    ot6Var2.getMessagesStorage().b.executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
-                    ot6Var2.getMessagesStorage().b.beginTransaction();
-                    ot6Var2.getMessagesStorage().n1(tL_contacts_topPeers.users, tL_contacts_topPeers.chats, false, false);
-                    SQLitePreparedStatement executeFast = ot6Var2.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
-                    for (int i = 0; i < tL_contacts_topPeers.categories.size(); i++) {
-                        TLRPC.TL_topPeerCategoryPeers tL_topPeerCategoryPeers = tL_contacts_topPeers.categories.get(i);
-                        TLRPC.TopPeerCategory topPeerCategory = tL_topPeerCategoryPeers.category;
-                        int i2 = topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsInline ? 1 : topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsApp ? 2 : topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsGuestChat ? 3 : 0;
-                        for (int i3 = 0; i3 < tL_topPeerCategoryPeers.peers.size(); i3++) {
-                            TLRPC.TL_topPeer tL_topPeer = tL_topPeerCategoryPeers.peers.get(i3);
-                            executeFast.requery();
-                            executeFast.bindLong(1, y57.B1(tL_topPeer.peer));
-                            executeFast.bindInteger(2, i2);
-                            executeFast.bindDouble(3, tL_topPeer.rating);
-                            executeFast.bindInteger(4, 0);
-                            executeFast.step();
-                        }
-                    }
-                    executeFast.dispose();
-                    ot6Var2.getMessagesStorage().b.commitTransaction();
-                    gl.d3(new mq6(ot6Var2, (byte) 6));
-                    break;
-                } catch (Exception e2) {
-                    yc4.g(e2, true);
-                    return;
-                }
-            case 9:
-                ut4 ut4Var = (ut4) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                ArrayList arrayList2 = ((ot6) ut4Var.c).B0;
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-                break;
-            case 10:
-                jq jqVar = (jq) this.b;
-                ArrayList arrayList3 = (ArrayList) this.c;
-                ArrayList arrayList4 = ((ot6) jqVar.d).B0;
-                arrayList4.clear();
-                arrayList4.addAll(arrayList3);
-                ep7.e().k(ep7.X4, new Object[0]);
-                break;
-            case 11:
-                cz6 cz6Var = (cz6) this.b;
-                Runnable runnable2 = (Runnable) this.c;
-                cz6Var.getClass();
-                runnable2.run();
-                break;
-            case 12:
-                cz6 cz6Var2 = (cz6) this.b;
-                qi8 qi8Var = (qi8) this.c;
-                uz6 uz6Var = cz6Var2.h;
-                cz6Var2.t = qi8Var;
-                op6 op6Var = new op6(cz6Var2, qi8Var);
-                qi8Var.y(op6Var);
-                cz6Var2.u = op6Var;
-                try {
-                    uz6Var.l.p(0, qi8Var);
-                } catch (RemoteException e3) {
-                    bid.d("MediaSessionImpl", "Exception in using media1 API", e3);
-                }
-                ((ky6) uz6Var.p.b).a.setActive(true);
-                cz6Var2.s = new mi8(qi8Var.U(), 0, qi8Var.R0(), qi8Var.Q0(), qi8Var.Q0(), 0, qi8Var.f(), qi8Var.x0(), qi8Var.F0(), qi8Var.B(), qi8Var.T0(), 0, qi8Var.m0(18) ? qi8Var.g0() : ru6.M, qi8Var.m0(22) ? qi8Var.D() : 1.0f, 1.0f, qi8Var.m0(21) ? qi8Var.F() : nz.i, 0, qi8Var.m0(28) ? qi8Var.h0() : w43.d, qi8Var.H(), qi8Var.m0(23) ? qi8Var.l() : 0, qi8Var.m0(23) && qi8Var.z0(), qi8Var.s(), 1, qi8Var.v0(), qi8Var.h(), qi8Var.i(), qi8Var.e(), qi8Var.U0(), qi8Var.O0(), qi8Var.X(), qi8Var.x(), qi8Var.m0(30) ? qi8Var.f0() : w4c.b, qi8Var.G0());
-                cz6Var2.f(qi8Var.q());
-                break;
-            case 13:
-                cp5 cp5Var = (cp5) this.b;
-                ResultReceiver resultReceiver = (ResultReceiver) this.c;
-                try {
-                    tcaVar = (tca) cp5Var.a;
-                    yye.l(tcaVar, "SessionResult must not be null");
-                } catch (InterruptedException e4) {
-                    e = e4;
-                    bid.g("MediaSessionLegacyStub", "Custom command failed", e);
-                    tcaVar = new tca(-1);
-                } catch (CancellationException e5) {
-                    bid.g("MediaSessionLegacyStub", "Custom command cancelled", e5);
-                    tcaVar = new tca(1);
-                } catch (ExecutionException e6) {
-                    e = e6;
-                    bid.g("MediaSessionLegacyStub", "Custom command failed", e);
-                    tcaVar = new tca(-1);
-                }
-                resultReceiver.send(tcaVar.a, tcaVar.b);
-                break;
-            case 14:
-                ((xt2) this.b).accept((d17) this.c);
-                break;
-            case 15:
-                qz1 qz1Var = (qz1) this.b;
-                l7 l7Var = (l7) this.c;
-                qz1Var.w0(true);
-                l7Var.requestFocus();
-                gl.d3(new cu5(l7Var, b2));
-                break;
-            case 16:
-                i27 i27Var = (i27) this.b;
-                w17 w17Var = (w17) this.c;
-                int i4 = i27Var.k;
-                e eVar = i27Var.g;
-                TLRPC.TL_chatInviteImporter importer = w17Var.getImporter();
-                i27Var.r = importer;
-                LongSparseArray longSparseArray = i27Var.d;
-                TLRPC.User user = (TLRPC.User) longSparseArray.get(importer.user_id);
-                if (user != null) {
-                    eVar.getMessagesController().i4(user, false, false);
-                    Point point = gl.q;
-                    boolean z = point.x > point.y;
-                    if (user.photo != null && !z) {
-                        if (i27Var.s == null) {
-                            h27 h27Var = new h27(i27Var, eVar.getParentActivity(), (l99) w17Var.getParent(), eVar.getResourceProvider(), i27Var.a);
-                            i27Var.s = h27Var;
-                            TLRPC.TL_chatInviteImporter tL_chatInviteImporter = i27Var.r;
-                            de0 avatarImageView = w17Var.getAvatarImageView();
-                            TextView textView = h27Var.e;
-                            kv8 kv8Var = h27Var.h;
-                            h27Var.r = tL_chatInviteImporter;
-                            h27Var.w = avatarImageView;
-                            TLRPC.User X1 = ce7.s1(i4).X1(Long.valueOf(tL_chatInviteImporter.user_id));
-                            io5 m = io5.m(i4, 0, X1);
-                            io5 m2 = io5.m(i4, 1, X1);
-                            if (ce7.s1(i4).Y1(tL_chatInviteImporter.user_id) == null) {
-                                ce7.s1(i4).o3(0, X1, false);
-                            }
-                            kv8Var.setParentAvatarImage(avatarImageView);
-                            kv8Var.M(tL_chatInviteImporter.user_id, true);
-                            kv8Var.H(null, m, m2, true);
-                            h27Var.d.setText(cec.r((TLRPC.User) longSparseArray.get(tL_chatInviteImporter.user_id)));
-                            textView.setText(tL_chatInviteImporter.about);
-                            textView.setVisibility(TextUtils.isEmpty(tL_chatInviteImporter.about) ? (byte) 8 : (byte) 0);
-                            h27Var.E.requestLayout();
-                            i27Var.s.setOnDismissListener(new o1(i27Var, (byte) 26));
-                            i27Var.s.show();
-                            break;
-                        }
-                    } else {
-                        i27Var.b = true;
-                        eVar.dismissCurrentDialog();
-                        Bundle bundle = new Bundle();
-                        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-                        bundle.putLong("user_id", user.id);
-                        bundle.putBoolean("removeFragmentOnChatOpen", false);
-                        eVar.presentFragment(profileActivity);
-                        break;
-                    }
-                }
-                break;
-            case 17:
-                y57 y57Var4 = (y57) this.b;
-                y57Var4.n = (TLRPC.Document) this.c;
-                ep7.f(y57Var4.K1).k(ep7.B1, y57Var4);
-                break;
-            case 18:
-                g87 g87Var = (g87) this.b;
-                TL_stats.TL_statsGraphError tL_statsGraphError = (TL_stats.TL_statsGraphError) this.c;
-                if (g87Var.getParentActivity() != null) {
-                    Toast.makeText(g87Var.getParentActivity(), tL_statsGraphError.error, 1).show();
-                    break;
-                }
-                break;
-            case 19:
-                ce7 ce7Var = (ce7) this.b;
-                TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) this.c;
-                long[] c2 = ce7Var.getMessagesStorage().c2(tL_updateMessageID.random_id, 0L, null, tL_updateMessageID.id, 0, -1, 0);
-                if (c2 != null) {
-                    gl.d3(new di6(ce7Var, c2, tL_updateMessageID, b));
-                    break;
-                }
-                break;
-            case 20:
-                ce7 ce7Var2 = (ce7) this.b;
-                TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) this.c;
-                ce7Var2.i1.clear();
-                ce7Var2.p1.clear();
-                ce7Var2.j4(updates_difference.users, false);
-                ce7Var2.c4(updates_difference.chats, false);
-                break;
-            case 21:
-                ce7 ce7Var3 = (ce7) this.b;
-                TL_update.TL_updateServiceNotification tL_updateServiceNotification = (TL_update.TL_updateServiceNotification) this.c;
-                ce7Var3.getNotificationCenter().k(76, 2, tL_updateServiceNotification.message, tL_updateServiceNotification.type);
-                break;
-            case 22:
-                ce7 ce7Var4 = (ce7) this.b;
-                TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) this.c;
-                ce7Var4.getNotificationCenter().k(ep7.H2, Long.valueOf(tL_updateGroupCallMessage.call.id), tL_updateGroupCallMessage, Boolean.FALSE);
-                break;
-            case 23:
-                ce7 ce7Var5 = (ce7) this.b;
-                TL_update.TL_updateDeleteGroupCallMessages tL_updateDeleteGroupCallMessages = (TL_update.TL_updateDeleteGroupCallMessages) this.c;
-                ce7Var5.getNotificationCenter().k(ep7.H2, Long.valueOf(tL_updateDeleteGroupCallMessages.call.id), tL_updateDeleteGroupCallMessages, Boolean.FALSE);
-                break;
-            case 24:
-                ce7 ce7Var6 = (ce7) this.b;
-                TL_update.TL_updateUserTyping tL_updateUserTyping = (TL_update.TL_updateUserTyping) this.c;
-                ce7Var6.getNotificationCenter().k(ep7.W4, Long.valueOf(tL_updateUserTyping.user_id), tL_updateUserTyping.action);
-                break;
-            case 25:
-                ce7 ce7Var7 = (ce7) this.b;
-                TL_update.TL_updateChatUserTyping tL_updateChatUserTyping = (TL_update.TL_updateChatUserTyping) this.c;
-                ce7Var7.getNotificationCenter().k(ep7.W4, Long.valueOf(-tL_updateChatUserTyping.chat_id), tL_updateChatUserTyping.action);
-                break;
-            case 26:
-                ce7 ce7Var8 = (ce7) this.b;
-                TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) this.c;
-                ce7Var8.j4(tL_channels_channelParticipant.users, false);
-                ce7Var8.c4(tL_channels_channelParticipant.chats, false);
-                break;
-            case 27:
-                ((ce7) this.b).getNotificationCenter().k(76, 4, ((TLRPC.TL_help_termsOfServiceUpdate) this.c).terms_of_service);
-                break;
-            case 28:
-                ce7 ce7Var9 = (ce7) this.b;
-                lm4 lm4Var = (lm4) this.c;
-                if (lm4Var != null) {
-                    lm4Var.run();
-                }
-                ce7Var9.getNotificationCenter().k(2, 2);
-                ce7Var9.getNotificationCenter().k(40, new Object[0]);
-                break;
-            default:
-                ((ce7) this.b).W2((TLRPC.TL_help_appConfig) this.c);
-                break;
+            }
+            return a;
+        }
+        i = 0;
+        if ("audio/raw".equals(np4Var.t)) {
+        }
+        if (((va3) x30Var).j(egc.G(2, np4Var.N, np4Var.P)) != 0) {
+        }
+        return a;
+    }
+
+    public final int J0(np4 np4Var) {
+        k00 a;
+        va3 va3Var = (va3) this.c1;
+        if (va3Var.a0) {
+            a = k00.d;
+        } else {
+            o00 b = ((m40) va3Var.r).b(va3Var.i(np4Var));
+            j00 j00Var = new j00();
+            j00Var.a = b.a;
+            j00Var.b = b.b;
+            j00Var.c = b.c;
+            a = j00Var.a();
+        }
+        if (!a.a) {
+            return 0;
+        }
+        int i = a.b ? 1536 : 512;
+        return a.c ? i | 2048 : i;
+    }
+
+    public final int K0(uo6 uo6Var, np4 np4Var) {
+        if ("OMX.google.raw.decoder".equals(uo6Var.a) && Build.VERSION.SDK_INT == 23 && !egc.Q(this.a1)) {
+            return -1;
+        }
+        return np4Var.u;
+    }
+
+    @Override // xo6
+    public ia3 M(uo6 uo6Var, np4 np4Var, np4 np4Var2, boolean z) {
+        ia3 b = uo6Var.b(np4Var, np4Var2);
+        int i = b.e;
+        if (this.X == null && E0(np4Var2)) {
+            i |= 32768;
+        }
+        if (K0(uo6Var, np4Var2) > this.f1) {
+            i |= 64;
+        }
+        int i2 = i;
+        return new ia3(uo6Var.a, np4Var, np4Var2, i2 != 0 ? (byte) 0 : b.d, i2);
+    }
+
+    public final void M0() {
+        n();
+        long h = ((va3) this.c1).h();
+        if (h != Long.MIN_VALUE) {
+            if (!this.l1) {
+                h = Math.max(this.k1, h);
+            }
+            this.k1 = h;
+            this.l1 = false;
         }
     }
 
-    public /* synthetic */ ro6(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override // xo6
+    public final ArrayList W(np4 np4Var, boolean z) {
+        yc9 L0 = L0(np4Var, z, this.c1);
+        HashMap hashMap = dp6.a;
+        ArrayList arrayList = new ArrayList(L0);
+        Collections.sort(arrayList, new kz0(new yo6(this.a1, np4Var, (byte) 0), (byte) 5));
+        return arrayList;
+    }
+
+    @Override // xo6
+    public final long X(long j, long j2, boolean z) {
+        va3 va3Var = (va3) this.c1;
+        boolean z2 = va3Var.n() && this.r1 != -9223372036854775807L;
+        if (this.q1) {
+            long g = va3Var.g();
+            if (this.o1 && z2 && g != -9223372036854775807L) {
+                return Math.max(10000L, (long) ((Math.min(g, this.r1 - j) / (f() != null ? f().a : 1.0f)) / 2.0f));
+            }
+        } else if (z2 || this.K0) {
+            return 1000000L;
+        }
+        return 10000L;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x00d8, code lost:
+    
+        if ("AXON 7 mini".equals(r7) == false) goto L42;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00e7  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0130  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x014d  */
+    @Override // xo6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ep Z(uo6 uo6Var, np4 np4Var, MediaCrypto mediaCrypto, float f) {
+        boolean z;
+        String str;
+        int i;
+        np4[] np4VarArr = this.s;
+        np4VarArr.getClass();
+        int K0 = K0(uo6Var, np4Var);
+        String str2 = uo6Var.a;
+        int i2 = 0;
+        if (np4VarArr.length != 1) {
+            for (np4 np4Var2 : np4VarArr) {
+                if (uo6Var.b(np4Var, np4Var2).d != 0) {
+                    K0 = Math.max(K0, K0(uo6Var, np4Var2));
+                }
+            }
+        }
+        this.f1 = K0;
+        HashSet hashSet = mv6.a;
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 < 24 && "OMX.SEC.aac.dec".equals(str2) && "samsung".equals(Build.MANUFACTURER)) {
+            String str3 = Build.DEVICE;
+            if (str3.startsWith("zeroflte") || str3.startsWith("herolte") || str3.startsWith("heroqlte")) {
+                z = true;
+                this.g1 = z;
+                this.h1 = !str2.equals("OMX.google.opus.decoder") || str2.equals("c2.android.opus.decoder") || str2.equals("OMX.google.vorbis.decoder") || str2.equals("c2.android.vorbis.decoder");
+                String str4 = uo6Var.c;
+                int i4 = this.f1;
+                MediaFormat mediaFormat = new MediaFormat();
+                mediaFormat.setString("mime", str4);
+                int i5 = np4Var.N;
+                str = np4Var.t;
+                mediaFormat.setInteger("channel-count", i5);
+                int i6 = np4Var.P;
+                mediaFormat.setInteger("sample-rate", i6);
+                dye.b(mediaFormat, np4Var.w);
+                dye.a(mediaFormat, "max-input-size", i4);
+                mediaFormat.setInteger("priority", 0);
+                if (f != -1.0f) {
+                    if (i3 == 23) {
+                        String str5 = Build.MODEL;
+                        if (!"ZTE B2017G".equals(str5)) {
+                        }
+                    }
+                    mediaFormat.setFloat("operating-rate", f);
+                }
+                if ("audio/ac4".equals(str)) {
+                    Pair b = bl2.b(np4Var);
+                    if (b != null) {
+                        dye.a(mediaFormat, "profile", ((Integer) b.first).intValue());
+                        dye.a(mediaFormat, "level", ((Integer) b.second).intValue());
+                    }
+                    if (i3 <= 28) {
+                        mediaFormat.setInteger("ac4-is-sync", 1);
+                    }
+                }
+                x30 x30Var = this.c1;
+                if (i3 >= 24) {
+                    if (((va3) x30Var).j(egc.G(4, np4Var.N, i6)) == 2) {
+                        mediaFormat.setInteger("pcm-encoding", 4);
+                    }
+                }
+                if (i3 >= 32) {
+                    mediaFormat.setInteger("max-output-channel-count", 99);
+                }
+                if (i3 >= 35) {
+                    mediaFormat.setInteger("importance", Math.max(0, -this.p1));
+                }
+                if (Objects.equals(str, "audio/iamf")) {
+                    s00 s00Var = ((va3) x30Var).r;
+                    rz rzVar = s00Var instanceof m40 ? ((m40) s00Var).g : null;
+                    int i7 = 12;
+                    if (rzVar == null) {
+                        xjd.f("MediaCodecAudioRenderer", "AudioCapabilities from the AudioSink are null, using default stereo output layout.");
+                        mediaFormat.setInteger("channel-mask", 12);
+                        mediaFormat.setInteger("max-output-channel-count", 2);
+                    } else {
+                        er5 er5Var = pn5.a;
+                        sq5 sq5Var = rzVar.d;
+                        int size = sq5Var.size();
+                        int i8 = 0;
+                        while (true) {
+                            if (i8 >= size) {
+                                i = 0;
+                                break;
+                            }
+                            Object obj = sq5Var.get(i8);
+                            i8++;
+                            Integer num = (Integer) obj;
+                            i = num.intValue();
+                            if (pn5.a.contains(num)) {
+                                break;
+                            }
+                        }
+                        if (i != 0) {
+                            i7 = i;
+                        } else {
+                            sq5 sq5Var2 = rzVar.c;
+                            int size2 = sq5Var2.size();
+                            int i9 = 0;
+                            while (true) {
+                                if (i9 >= size2) {
+                                    break;
+                                }
+                                Object obj2 = sq5Var2.get(i9);
+                                i9++;
+                                Integer num2 = (Integer) obj2;
+                                int intValue = num2.intValue();
+                                if (pn5.a.contains(num2)) {
+                                    i2 = intValue;
+                                    break;
+                                }
+                            }
+                            if (i2 != 0) {
+                                i7 = i2;
+                            }
+                        }
+                        int bitCount = Integer.bitCount(i7);
+                        mediaFormat.setInteger("channel-mask", i7);
+                        mediaFormat.setInteger("max-output-channel-count", bitCount);
+                    }
+                }
+                K(mediaFormat);
+                this.j1 = ("audio/raw".equals(uo6Var.b) || "audio/raw".equals(str)) ? null : np4Var;
+                return new ep(uo6Var, mediaFormat, np4Var, null, mediaCrypto, this.d1);
+            }
+        }
+        z = false;
+        this.g1 = z;
+        this.h1 = !str2.equals("OMX.google.opus.decoder") || str2.equals("c2.android.opus.decoder") || str2.equals("OMX.google.vorbis.decoder") || str2.equals("c2.android.vorbis.decoder");
+        String str42 = uo6Var.c;
+        int i42 = this.f1;
+        MediaFormat mediaFormat2 = new MediaFormat();
+        mediaFormat2.setString("mime", str42);
+        int i52 = np4Var.N;
+        str = np4Var.t;
+        mediaFormat2.setInteger("channel-count", i52);
+        int i62 = np4Var.P;
+        mediaFormat2.setInteger("sample-rate", i62);
+        dye.b(mediaFormat2, np4Var.w);
+        dye.a(mediaFormat2, "max-input-size", i42);
+        mediaFormat2.setInteger("priority", 0);
+        if (f != -1.0f) {
+        }
+        if ("audio/ac4".equals(str)) {
+        }
+        x30 x30Var2 = this.c1;
+        if (i3 >= 24) {
+        }
+        if (i3 >= 32) {
+        }
+        if (i3 >= 35) {
+        }
+        if (Objects.equals(str, "audio/iamf")) {
+        }
+        K(mediaFormat2);
+        this.j1 = ("audio/raw".equals(uo6Var.b) || "audio/raw".equals(str)) ? null : np4Var;
+        return new ep(uo6Var, mediaFormat2, np4Var, null, mediaCrypto, this.d1);
+    }
+
+    @Override // xo6
+    public final void a0(ea3 ea3Var) {
+        np4 np4Var;
+        xh2 xh2Var;
+        if (Build.VERSION.SDK_INT < 29 || (np4Var = ea3Var.a) == null || !Objects.equals(np4Var.t, "audio/opus") || !this.x0) {
+            return;
+        }
+        ByteBuffer byteBuffer = ea3Var.f;
+        byteBuffer.getClass();
+        np4 np4Var2 = ea3Var.a;
+        np4Var2.getClass();
+        int i = np4Var2.R;
+        if (byteBuffer.remaining() == 8) {
+            int i2 = (int) ((byteBuffer.order(ByteOrder.LITTLE_ENDIAN).getLong() * 48000) / 1000000000);
+            va3 va3Var = (va3) this.c1;
+            k40 k40Var = va3Var.t;
+            if (k40Var == null || !k40Var.c() || (xh2Var = va3Var.p) == null || !((r00) xh2Var.e).k) {
+                return;
+            }
+            va3Var.t.d(i, i2);
+        }
+    }
+
+    @Override // oo6
+    public final void c(yi8 yi8Var) {
+        ((va3) this.c1).C(yi8Var);
+    }
+
+    @Override // xo6, vg0, vj8
+    public final void d(int i, Object obj) {
+        ok6 ok6Var;
+        x30 x30Var = this.c1;
+        if (i == 2) {
+            obj.getClass();
+            float floatValue = ((Float) obj).floatValue();
+            va3 va3Var = (va3) x30Var;
+            if (va3Var.K != floatValue) {
+                va3Var.K = floatValue;
+                if (va3Var.p()) {
+                    va3Var.t.a.setVolume(va3Var.K);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == 3) {
+            nz nzVar = (nz) obj;
+            nzVar.getClass();
+            va3 va3Var2 = (va3) x30Var;
+            if (va3Var2.u.equals(nzVar)) {
+                return;
+            }
+            va3Var2.u = nzVar;
+            if (va3Var2.Y) {
+                return;
+            }
+            va3Var2.v();
+            return;
+        }
+        if (i == 6) {
+            va0 va0Var = (va0) obj;
+            va0Var.getClass();
+            ((va3) x30Var).A(va0Var);
+            return;
+        }
+        if (i == 12) {
+            AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) obj;
+            va3 va3Var3 = (va3) x30Var;
+            va3Var3.W = audioDeviceInfo;
+            k40 k40Var = va3Var3.t;
+            if (k40Var != null) {
+                k40Var.a.setPreferredDevice(audioDeviceInfo);
+                return;
+            }
+            return;
+        }
+        if (i == 16) {
+            obj.getClass();
+            this.p1 = ((Integer) obj).intValue();
+            qo6 qo6Var = this.c0;
+            if (qo6Var == null || Build.VERSION.SDK_INT < 35) {
+                return;
+            }
+            Bundle bundle = new Bundle();
+            bundle.putInt("importance", Math.max(0, -this.p1));
+            qo6Var.setParameters(bundle);
+            return;
+        }
+        if (i == 9) {
+            obj.getClass();
+            va3 va3Var4 = (va3) x30Var;
+            va3Var4.y = ((Boolean) obj).booleanValue();
+            ua3 ua3Var = new ua3(va3Var4.E() ? yi8.d : va3Var4.x, -9223372036854775807L, -9223372036854775807L);
+            if (va3Var4.p()) {
+                va3Var4.v = ua3Var;
+                return;
+            } else {
+                va3Var4.w = ua3Var;
+                return;
+            }
+        }
+        if (i == 10) {
+            obj.getClass();
+            int intValue = ((Integer) obj).intValue();
+            ((va3) x30Var).z(intValue);
+            if (Build.VERSION.SDK_INT < 35 || (ok6Var = this.d1) == null) {
+                return;
+            }
+            ok6Var.d(intValue);
+            return;
+        }
+        if (i != 19) {
+            if (i != 20) {
+                super.d(i, obj);
+                return;
+            } else {
+                obj.getClass();
+                ((va3) x30Var).y((s00) obj);
+                return;
+            }
+        }
+        obj.getClass();
+        int intValue2 = ((Integer) obj).intValue();
+        va3 va3Var5 = (va3) x30Var;
+        if (intValue2 == 0 || intValue2 == -1) {
+            intValue2 = -1;
+        }
+        if (va3Var5.X != intValue2) {
+            va3Var5.X = intValue2;
+            va3Var5.v();
+        }
+    }
+
+    @Override // oo6
+    public final yi8 f() {
+        return ((va3) this.c1).x;
+    }
+
+    @Override // oo6
+    public final long g() {
+        if (this.n == 2) {
+            M0();
+        }
+        return this.k1;
+    }
+
+    @Override // xo6
+    public final void g0(Exception exc) {
+        xjd.d("MediaCodecAudioRenderer", "Audio codec error", exc);
+        uh2 uh2Var = this.b1;
+        Handler handler = (Handler) uh2Var.b;
+        if (handler != null) {
+            handler.post(new j30(uh2Var, exc, (byte) 0));
+        }
+    }
+
+    @Override // oo6
+    public final boolean h() {
+        boolean z = this.n1;
+        this.n1 = false;
+        return z;
+    }
+
+    @Override // xo6
+    public final void h0(long j, long j2, String str) {
+        uh2 uh2Var = this.b1;
+        Handler handler = (Handler) uh2Var.b;
+        if (handler != null) {
+            handler.post(new n30((Object) uh2Var, (Object) str, j, j2, (byte) 0));
+        }
+    }
+
+    @Override // xo6
+    public final void i0(zk2 zk2Var) {
+        uh2 uh2Var = this.b1;
+        Handler handler = (Handler) uh2Var.b;
+        if (handler != null) {
+            handler.post(new z20(uh2Var, zk2Var, (byte) 2));
+        }
+    }
+
+    @Override // xo6
+    public final void j0(String str) {
+        uh2 uh2Var = this.b1;
+        Handler handler = (Handler) uh2Var.b;
+        if (handler != null) {
+            handler.post(new z20(uh2Var, str, (byte) 1));
+        }
+    }
+
+    @Override // xo6
+    public final ia3 k0(ao4 ao4Var) {
+        np4 np4Var = (np4) ao4Var.c;
+        np4Var.getClass();
+        this.i1 = np4Var;
+        ia3 k0 = super.k0(ao4Var);
+        uh2 uh2Var = this.b1;
+        Handler handler = (Handler) uh2Var.b;
+        if (handler != null) {
+            handler.post(new ju6((Object) uh2Var, (Object) np4Var, (Object) k0, (byte) 13));
+        }
+        return k0;
+    }
+
+    @Override // vg0
+    public final String l() {
+        return "MediaCodecAudioRenderer";
+    }
+
+    @Override // xo6
+    public final void l0(np4 np4Var, MediaFormat mediaFormat) {
+        int integer;
+        np4 np4Var2 = this.j1;
+        oq5 oq5Var = null;
+        if (np4Var2 != null) {
+            np4Var = np4Var2;
+        } else if (this.c0 != null) {
+            mediaFormat.getClass();
+            String str = np4Var.t;
+            int i = np4Var.N;
+            int F = "audio/raw".equals(str) ? np4Var.Q : (Build.VERSION.SDK_INT < 24 || !mediaFormat.containsKey("pcm-encoding")) ? mediaFormat.containsKey("v-bits-per-sample") ? egc.F(mediaFormat.getInteger("v-bits-per-sample"), ByteOrder.LITTLE_ENDIAN) : 2 : mediaFormat.getInteger("pcm-encoding");
+            int integer2 = mediaFormat.getInteger("channel-count");
+            int i2 = np4Var.O;
+            if (i2 == -1 || i != integer2) {
+                i2 = -1;
+            }
+            if (mediaFormat.containsKey("channel-mask") && (integer = mediaFormat.getInteger("channel-mask")) != 0 && Integer.bitCount(integer) == integer2) {
+                i2 = integer;
+            }
+            mp4 mp4Var = new mp4();
+            mp4Var.s = oi7.n("audio/raw");
+            mp4Var.P = F;
+            mp4Var.Q = np4Var.R;
+            mp4Var.R = np4Var.S;
+            mp4Var.l = np4Var.m;
+            mp4Var.a = np4Var.a;
+            mp4Var.b = np4Var.b;
+            mp4Var.c = sq5.q(np4Var.c);
+            mp4Var.d = np4Var.d;
+            mp4Var.e = np4Var.e;
+            mp4Var.f = np4Var.f;
+            mp4Var.M = integer2;
+            mp4Var.N = i2;
+            mp4Var.O = mediaFormat.getInteger("sample-rate");
+            np4Var = new np4(mp4Var);
+            boolean z = this.g1;
+            int i3 = np4Var.N;
+            if (z && i3 == 6 && i < 6) {
+                u0f.c(i, "Invalid initialCapacity: %s", i >= 0);
+                int[] iArr = new int[i];
+                int i4 = 0;
+                int i5 = 0;
+                while (i4 < i) {
+                    int i6 = i5 + 1;
+                    if (i6 > iArr.length) {
+                        int length = iArr.length;
+                        if (i6 < 0) {
+                            j17.c("cannot store more than MAX_VALUE elements");
+                            return;
+                        }
+                        int i7 = length + (length >> 1) + 1;
+                        if (i7 < i6) {
+                            i7 = Integer.highestOneBit(i5) << 1;
+                        }
+                        if (i7 < 0) {
+                            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        }
+                        iArr = Arrays.copyOf(iArr, i7);
+                    }
+                    int[] iArr2 = iArr;
+                    iArr[i5] = i4;
+                    i4++;
+                    i5 = i6;
+                    iArr = iArr2;
+                }
+                oq5Var = i5 == 0 ? oq5.c : new oq5(iArr, i5);
+            } else if (this.h1) {
+                if (i3 == 3) {
+                    oq5Var = qsc.a;
+                } else if (i3 == 5) {
+                    oq5Var = qsc.b;
+                } else if (i3 == 6) {
+                    oq5Var = qsc.c;
+                } else if (i3 == 7) {
+                    oq5Var = qsc.d;
+                } else if (i3 != 8) {
+                    oq5 oq5Var2 = qsc.a;
+                } else {
+                    oq5Var = qsc.e;
+                }
+            }
+        }
+        try {
+            int i8 = Build.VERSION.SDK_INT;
+            x30 x30Var = this.c1;
+            if (i8 >= 29) {
+                if (this.x0) {
+                    fe9 fe9Var = this.d;
+                    fe9Var.getClass();
+                    if (fe9Var.a != 0) {
+                        fe9 fe9Var2 = this.d;
+                        fe9Var2.getClass();
+                        byte b = fe9Var2.a;
+                        va3 va3Var = (va3) x30Var;
+                        u0f.p(i8 >= 29);
+                        va3Var.i = b;
+                    }
+                }
+                va3 va3Var2 = (va3) x30Var;
+                u0f.p(i8 >= 29);
+                va3Var2.i = (byte) 0;
+            }
+            nca ncaVar = new nca(np4Var);
+            ncaVar.b = oq5Var;
+            ncaVar.c = this.G;
+            ncaVar.d = this.H;
+            ((va3) x30Var).c(ncaVar.k());
+            G0(this.d0);
+        } catch (s30 e) {
+            throw e(e, e.a, false, 5001);
+        }
+    }
+
+    @Override // xo6
+    public final void m0(long j) {
+        ((va3) this.c1).J = j;
+    }
+
+    @Override // vg0
+    public final boolean n() {
+        if (!this.K0) {
+            return false;
+        }
+        va3 va3Var = (va3) this.c1;
+        if (va3Var.p()) {
+            return va3Var.O && !va3Var.n();
+        }
+        return true;
+    }
+
+    @Override // vg0
+    public final boolean o() {
+        if (((va3) this.c1).n()) {
+            this.s1 = -9223372036854775807L;
+            this.t1 = true;
+            return true;
+        }
+        if (!this.t1 || !this.q1 || !p() || m()) {
+            return false;
+        }
+        this.h.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.s1;
+        if (j != -9223372036854775807L) {
+            return elapsedRealtime - j < 100;
+        }
+        this.s1 = elapsedRealtime;
+        return true;
+    }
+
+    @Override // xo6
+    public final void o0() {
+        ((va3) this.c1).G = true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x002c, code lost:
+    
+        r1 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
+    
+        r0.y(r3.O0);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0032, code lost:
+    
+        throw r1;
+     */
+    @Override // xo6, vg0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void q() {
+        uh2 uh2Var = this.b1;
+        this.m1 = true;
+        this.i1 = null;
+        this.r1 = -9223372036854775807L;
+        this.o1 = false;
+        try {
+            ((va3) this.c1).f();
+        } finally {
+            super.q();
+        }
+    }
+
+    @Override // vg0
+    public final void r(boolean z, boolean z2) {
+        ba3 ba3Var = new ba3();
+        this.O0 = ba3Var;
+        uh2 uh2Var = this.b1;
+        Handler handler = (Handler) uh2Var.b;
+        byte b = 1;
+        if (handler != null) {
+            handler.post(new k30(uh2Var, ba3Var, b));
+        }
+        fe9 fe9Var = this.d;
+        fe9Var.getClass();
+        boolean z3 = fe9Var.b;
+        x30 x30Var = this.c1;
+        if (z3) {
+            va3 va3Var = (va3) x30Var;
+            u0f.p(va3Var.S);
+            if (!va3Var.Y) {
+                va3Var.Y = true;
+                va3Var.v();
+            }
+        } else {
+            va3 va3Var2 = (va3) x30Var;
+            if (va3Var2.Y) {
+                va3Var2.Y = false;
+                va3Var2.v();
+            }
+        }
+        sj8 sj8Var = this.f;
+        sj8Var.getClass();
+        va3 va3Var3 = (va3) x30Var;
+        va3Var3.m = sj8Var;
+        skb skbVar = this.h;
+        skbVar.getClass();
+        ((m40) va3Var3.r).f = skbVar;
+        va3Var3.n = new yj3(this, (byte) 18);
+    }
+
+    @Override // xo6
+    public final boolean r0(long j, long j2, qo6 qo6Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, np4 np4Var) {
+        ro6 ro6Var;
+        int i4;
+        int i5;
+        byteBuffer.getClass();
+        this.r1 = -9223372036854775807L;
+        if (this.j1 != null && (i2 & 2) != 0) {
+            qo6Var.getClass();
+            qo6Var.c(i);
+            return true;
+        }
+        if (z) {
+            if (qo6Var != null) {
+                qo6Var.c(i);
+            }
+            this.O0.f += i3;
+            ((va3) this.c1).G = true;
+            return true;
+        }
+        try {
+            try {
+                ro6Var = this;
+            } catch (RuntimeException e) {
+                throw e;
+            } catch (Exception e2) {
+                qja.k(e2);
+                return false;
+            }
+        } catch (t30 e3) {
+            e = e3;
+            ro6Var = this;
+        } catch (w30 e4) {
+            e = e4;
+            ro6Var = this;
+        }
+        try {
+            ff ffVar = new ff(ro6Var, byteBuffer, j3, i3);
+            if (qo6Var != null) {
+                qo6Var.i(ffVar);
+            } else {
+                ffVar.run();
+            }
+            if (!ro6Var.e1.get()) {
+                ro6Var.r1 = j3;
+                return false;
+            }
+            if (qo6Var != null) {
+                qo6Var.c(i);
+            }
+            ro6Var.O0.e += i3;
+            return true;
+        } catch (t30 e5) {
+            e = e5;
+            t30 t30Var = e;
+            np4 np4Var2 = ro6Var.i1;
+            if (ro6Var.x0) {
+                fe9 fe9Var = ro6Var.d;
+                fe9Var.getClass();
+                if (fe9Var.a != 0) {
+                    i5 = 5004;
+                    throw ro6Var.e(t30Var, np4Var2, t30Var.a, i5);
+                }
+            }
+            i5 = 5001;
+            throw ro6Var.e(t30Var, np4Var2, t30Var.a, i5);
+        } catch (w30 e6) {
+            e = e6;
+            w30 w30Var = e;
+            if (ro6Var.x0) {
+                fe9 fe9Var2 = ro6Var.d;
+                fe9Var2.getClass();
+                if (fe9Var2.a != 0) {
+                    i4 = 5003;
+                    throw ro6Var.e(w30Var, np4Var, w30Var.b, i4);
+                }
+            }
+            i4 = 5002;
+            throw ro6Var.e(w30Var, np4Var, w30Var.b, i4);
+        }
+    }
+
+    @Override // xo6, vg0
+    public final void s(long j, boolean z, boolean z2) {
+        super.s(j, z, z2);
+        ((va3) this.c1).f();
+        this.k1 = j;
+        this.r1 = -9223372036854775807L;
+        this.s1 = -9223372036854775807L;
+        this.t1 = false;
+        this.n1 = false;
+        this.o1 = false;
+        this.l1 = true;
+    }
+
+    @Override // vg0
+    public final void t() {
+        ok6 ok6Var;
+        ((m40) ((va3) this.c1).r).d();
+        if (Build.VERSION.SDK_INT < 35 || (ok6Var = this.d1) == null) {
+            return;
+        }
+        ok6Var.b();
+    }
+
+    @Override // xo6
+    public final void u0() {
+        try {
+            ((va3) this.c1).t();
+            long j = this.P0.h;
+            if (j != -9223372036854775807L) {
+                this.r1 = j;
+            }
+        } catch (w30 e) {
+            throw e(e, e.c, e.b, this.x0 ? 5003 : 5002);
+        }
+    }
+
+    @Override // vg0
+    public final void v() {
+        x30 x30Var = this.c1;
+        this.n1 = false;
+        this.o1 = false;
+        this.r1 = -9223372036854775807L;
+        try {
+            try {
+                this.x0 = false;
+                v0();
+                t0();
+            } finally {
+                ls2.C(this.X, null);
+                this.X = null;
+            }
+        } finally {
+            if (this.m1) {
+                this.m1 = false;
+                ((va3) x30Var).w();
+            }
+        }
+    }
+
+    @Override // vg0
+    public final void w() {
+        ((va3) this.c1).r();
+        this.q1 = true;
+    }
+
+    @Override // vg0
+    public final void x() {
+        M0();
+        this.q1 = false;
+        ((va3) this.c1).q();
+        this.o1 = false;
+        this.s1 = -9223372036854775807L;
+        this.t1 = false;
+    }
+
+    @Override // vg0
+    public final oo6 k() {
+        return this;
     }
 }

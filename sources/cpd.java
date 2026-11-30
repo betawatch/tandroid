@@ -1,66 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class cpd {
-    public static final j94 a;
-    public static final j94[] b;
+public final class cpd extends imd {
+    public final transient mpd h;
+    public final transient gpd n;
 
-    static {
-        j94 j94Var = new j94("register", -1, 1L, true);
-        a = j94Var;
-        b = new j94[]{j94Var, new j94("unregister", -1, 1L, true)};
+    public cpd(mpd mpdVar, gpd gpdVar) {
+        super((byte) 1);
+        this.h = mpdVar;
+        this.n = gpdVar;
     }
 
-    public static Parcelable a(String str, Bundle bundle) {
-        ClassLoader classLoader = cpd.class.getClassLoader();
-        vye.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            return null;
-        }
-        bundle2.setClassLoader(classLoader);
-        return bundle2.getParcelable(str);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    public static void b(Bundle bundle, Bundle bundle2) {
-        if (bundle == null || bundle2 == null) {
-            return;
-        }
-        Parcelable a2 = a("MapOptions", bundle);
-        if (a2 != null) {
-            c(bundle2, "MapOptions", a2);
-        }
-        Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
-        if (a3 != null) {
-            c(bundle2, "StreetViewPanoramaOptions", a3);
-        }
-        Parcelable a4 = a("camera", bundle);
-        if (a4 != null) {
-            c(bundle2, "camera", a4);
-        }
-        if (bundle.containsKey("position")) {
-            bundle2.putString("position", bundle.getString("position"));
-        }
-        if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
-            bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
-        }
+    @Override // fid
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
-    public static void c(Bundle bundle, String str, Parcelable parcelable) {
-        ClassLoader classLoader = cpd.class.getClassLoader();
-        vye.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            bundle2 = new Bundle();
-        }
-        bundle2.setClassLoader(classLoader);
-        bundle2.putParcelable(str, parcelable);
-        bundle.putBundle("map_state", bundle2);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

@@ -1,43 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class nwa {
-    public final oj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final nj c;
+public final /* synthetic */ class nwa implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sya b;
 
-    public nwa(oj ojVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = ojVar;
-        this.b = tL_payments_paymentFormStarGift;
-        wza[][] wzaVarArr = wza.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        oj ojVar2 = oj.a;
-        if (ojVar == ojVar2) {
-            this.c = nj.h(j, ojVar2);
-            return;
-        }
-        oj ojVar3 = oj.b;
-        if (ojVar == ojVar3) {
-            this.c = nj.j(j, ojVar3);
-        } else {
-            this.c = nj.j(0L, ojVar2);
+    public /* synthetic */ nwa(sya syaVar, byte b) {
+        this.a = b;
+        this.b = syaVar;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                syaVar.f2.setLoading(false);
+                break;
+            default:
+                syaVar.f2.setLoading(false);
+                break;
         }
     }
 }

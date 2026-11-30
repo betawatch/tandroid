@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class eb1 extends Drawable {
     public static final cb1 H = new cb1((byte) 0);
@@ -33,11 +33,11 @@ public final class eb1 extends Drawable {
     public float v;
     public float w;
     public float x;
-    public final float a = gl.M(18.0f);
-    public final float b = gl.M(22.0f);
+    public final float a = hl.M(18.0f);
+    public final float b = hl.M(22.0f);
     public final float c = 2.4f;
-    public final float d = gl.M(12.0f);
-    public final float e = gl.M(1.5f);
+    public final float d = hl.M(12.0f);
+    public final float e = hl.M(1.5f);
     public final float f = 3600.0f;
     public final float g = 0.25f;
     private final Path y = new Path();
@@ -45,15 +45,15 @@ public final class eb1 extends Drawable {
     public int A = -1;
     public float E = 1.0f;
     public final fv0 F = new fv0(this, 17);
-    public int G = ep7.d4;
+    public int G = lq7.d4;
 
     public eb1() {
         db1 db1Var = new db1();
         this.q = db1Var;
         db1Var.a = 1.0f;
         db1Var.b = 0.0f;
-        db1Var.c = gl.M(0.5f);
-        db1Var.d = gl.M(8.5f);
+        db1Var.c = hl.M(0.5f);
+        db1Var.d = hl.M(8.5f);
         db1Var.e = 1.0f;
         db1Var.f = 1.0f;
         db1Var.g = (short) 61;
@@ -61,8 +61,8 @@ public final class eb1 extends Drawable {
         this.r = db1Var2;
         db1Var2.a = 0.82f;
         db1Var2.b = 0.6f;
-        db1Var2.c = gl.M(0.0f);
-        db1Var2.d = gl.M(4.25f);
+        db1Var2.c = hl.M(0.0f);
+        db1Var2.d = hl.M(4.25f);
         db1Var2.e = 0.55f;
         db1Var2.f = 0.55f;
         db1Var2.g = (short) 128;
@@ -70,7 +70,7 @@ public final class eb1 extends Drawable {
     }
 
     public static int e(int i) {
-        return i != 0 ? i != 1 ? i != 3 ? pqb.w0(null, pqb.Sh, false) : en2.f(0.5f, en2.f(0.5f, pqb.w0(null, pqb.Zh, false), pqb.w0(null, pqb.ai, false)), pqb.w0(null, pqb.bi, false)) : en2.f(0.5f, pqb.w0(null, pqb.Qh, false), pqb.w0(null, pqb.Rh, false)) : en2.f(0.5f, pqb.w0(null, pqb.Oh, false), pqb.w0(null, pqb.Ph, false));
+        return i != 0 ? i != 1 ? i != 3 ? xrb.w0(null, xrb.Sh, false) : fn2.f(0.5f, fn2.f(0.5f, xrb.w0(null, xrb.Zh, false), xrb.w0(null, xrb.ai, false)), xrb.w0(null, xrb.bi, false)) : fn2.f(0.5f, xrb.w0(null, xrb.Qh, false), xrb.w0(null, xrb.Rh, false)) : fn2.f(0.5f, xrb.w0(null, xrb.Oh, false), xrb.w0(null, xrb.Ph, false));
     }
 
     public final void a(int i) {
@@ -107,7 +107,7 @@ public final class eb1 extends Drawable {
         float f7 = (f5 * f6) + f4;
         float f8 = 1.0f;
         float f9 = 0.0f;
-        float z = mqb.z(f6, 1.0f, 0.0f, this.d * db1Var.e);
+        float A = irb.A(f6, 1.0f, 0.0f, this.d * db1Var.e);
         float[] fArr = db1Var.u;
         float[] fArr2 = db1Var.v;
         float[] fArr3 = db1Var.w;
@@ -130,7 +130,7 @@ public final class eb1 extends Drawable {
                     float f13 = (fArr[i6 == 0 ? i2 - 1 : i6 - 1] + fArr[i7 == i2 ? 0 : i7]) * 0.5f;
                     float f14 = f9;
                     float f15 = fArr[i6];
-                    fArr2[i6] = me4.A(f13, f15, f11, f15);
+                    fArr2[i6] = se4.A(f13, f15, f11, f15);
                     i6 = i7;
                     f8 = f12;
                     f9 = f14;
@@ -208,7 +208,7 @@ public final class eb1 extends Drawable {
             }
             float f30 = fArr5[3];
             float f31 = -fArr5[c];
-            float f32 = (fArr[i8] * z) + f7 + f3;
+            float f32 = (fArr[i8] * A) + f7 + f3;
             db1Var.q[i8] = (f30 * f32) + f + fArr5[i];
             db1Var.r[i8] = (f31 * f32) + f2 + fArr5[1];
             db1Var.s[i8] = fArr5[c];
@@ -270,7 +270,7 @@ public final class eb1 extends Drawable {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long min = (this.u || this.E < 1.0f) ? Math.min(40L, Math.max(0L, elapsedRealtime - this.t)) : 0L;
         this.t = elapsedRealtime;
-        boolean e = l96.e(512);
+        boolean e = oa6.e(512);
         db1 db1Var = this.r;
         db1 db1Var2 = this.q;
         if (e && min > 0) {
@@ -306,17 +306,17 @@ public final class eb1 extends Drawable {
                 this.E = 1.0f;
                 f6 = 1.0f;
             }
-            a(en2.f(f6, this.C, this.D));
+            a(fn2.f(f6, this.C, this.D));
         }
         float exactCenterX = bounds.exactCenterX();
         float exactCenterY = bounds.exactCenterY();
         float f7 = 1.0f - (this.v * 0.7f);
         float f8 = db1Var2.f;
         float f9 = this.e;
-        float z = mqb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-        float z2 = mqb.z((float) Math.sin(this.s + db1Var.b), 0.5f, 0.5f, f9 * db1Var.f * f7);
-        c(canvas, this.q, exactCenterX, exactCenterY, z);
-        c(canvas, this.r, exactCenterX, exactCenterY, z2);
+        float A = irb.A((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+        float A2 = irb.A((float) Math.sin(this.s + db1Var.b), 0.5f, 0.5f, f9 * db1Var.f * f7);
+        c(canvas, this.q, exactCenterX, exactCenterY, A);
+        c(canvas, this.r, exactCenterX, exactCenterY, A2);
         if (this.E < 1.0f) {
             invalidateSelf();
         }
@@ -324,7 +324,7 @@ public final class eb1 extends Drawable {
 
     public final void f(float f) {
         this.w = f;
-        if (l96.e(512)) {
+        if (oa6.e(512)) {
             float f2 = this.w - this.v;
             this.x = f2 / (((f2 > 0.0f ? 400.0f : 500.0f) * 0.55f) + 100.0f);
         }
@@ -334,7 +334,7 @@ public final class eb1 extends Drawable {
         if (i != this.A || this.E < 1.0f) {
             this.A = i;
             int e = e(i);
-            if (z && this.B != 0 && l96.e(512)) {
+            if (z && this.B != 0 && oa6.e(512)) {
                 this.C = this.B;
                 this.D = e;
                 this.E = 0.0f;
@@ -366,13 +366,13 @@ public final class eb1 extends Drawable {
             g(2, z);
             return;
         }
-        dd2 dd2Var = sharedInstance.groupCall;
-        if (dd2Var == null) {
+        ed2 ed2Var = sharedInstance.groupCall;
+        if (ed2Var == null) {
             g(sharedInstance.isMicMute() ? 1 : 0, z);
             return;
         }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) dd2Var.d.f(sharedInstance.getSelfId());
-        if ((groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || fd2.w(14, sharedInstance.getChat())) && !sharedInstance.groupCall.b.rtmp_stream) {
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) ed2Var.d.f(sharedInstance.getSelfId());
+        if ((groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || gd2.w(14, sharedInstance.getChat())) && !sharedInstance.groupCall.b.rtmp_stream) {
             g(sharedInstance.isMicMute() ? 1 : 0, z);
         } else {
             sharedInstance.setMicMute(true, false, false);
@@ -386,8 +386,8 @@ public final class eb1 extends Drawable {
         if (getBounds().isEmpty()) {
             return;
         }
-        float d = d() + gl.M(1.0f);
-        float min = (Math.min(r6.width(), r6.height()) / 2.0f) - gl.M(2.0f);
+        float d = d() + hl.M(1.0f);
+        float min = (Math.min(r6.width(), r6.height()) / 2.0f) - hl.M(2.0f);
         if (d > min) {
             d = Math.max(0.0f, min);
         }

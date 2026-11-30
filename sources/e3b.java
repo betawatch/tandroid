@@ -1,82 +1,93 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e3b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k4b b;
-    public final /* synthetic */ ArrayList c;
+public final class e3b extends FrameLayout implements hq7 {
+    public final odc a;
+    public final trb b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final d3b h;
+    public i6c n;
+    public String r;
 
-    public /* synthetic */ e3b(k4b k4bVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = k4bVar;
-        this.c = arrayList;
+    public e3b(Context context, boolean z, long j, int i, int i2, int i3, trb trbVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = trbVar;
+        this.h = new d3b(i2, i, j, z);
+        odc odcVar = new odc(context, i2, i3, true, new wl8(this, (byte) 29), new bna(this, (byte) 10), null, trbVar);
+        this.a = odcVar;
+        addView(odcVar, rwe.c(-1.0f, -1));
+        odcVar.setOnScrollListener(new jc8(this, (byte) 28));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        k4b k4bVar = this.b;
-        switch (b) {
-            case 0:
-                l8b l8bVar = k4bVar.D0;
-                l8bVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!l8bVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = lq7.A3;
+        odc odcVar = this.a;
+        if (i == i3) {
+            odcVar.g3.O(true);
+            if (odcVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < odcVar.getChildCount(); i4++) {
+                    if (!(odcVar.getChildAt(i4) instanceof ul4)) {
                     }
                 }
-                if (!l8bVar.q(0, arrayList, z)) {
-                    k4bVar.k0();
-                    k4bVar.p0();
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = k4bVar.w0;
-                ArrayList arrayList3 = k4bVar.v0;
-                k4bVar.A0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        y57 y57Var = (y57) arrayList.get(i3);
-                        int i4 = k4bVar.t0.get(y57Var.e1(), -1);
-                        if (i4 >= 0 && ((h4b) arrayList3.get(i4)).b() == y57Var.e1()) {
-                            ((h4b) arrayList3.get(i4)).b = y57Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            h4b h4bVar = (h4b) arrayList3.get(i);
-                            if (h4bVar.b == null) {
-                                k4bVar.s0 = h4bVar.b();
-                            } else {
-                                arrayList2.add(h4bVar);
-                                i++;
-                            }
-                        }
-                    }
-                    k4bVar.p0();
-                    k4bVar.T.setItemAnimator(null);
-                    k4bVar.C0.e();
-                    break;
-                }
-                break;
+                return;
+            }
+            this.h.run();
+            return;
+        }
+        if (i == lq7.E3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                odcVar.g3.O(true);
+            }
+        } else {
+            if (i != lq7.c4 || this.n == null || TextUtils.equals(this.r, c.D(this.c).y())) {
+                return;
+            }
+            odcVar.g3.O(true);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            lq7.f(i).b(this, lq7.E3);
+        } else {
+            lq7.f(i).b(this, lq7.A3);
+            if (this.e) {
+                lq7.f(i).b(this, lq7.c4);
+            }
+        }
+        this.a.g3.O(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            lq7.f(i).n(this, lq7.E3);
+            return;
+        }
+        lq7.f(i).n(this, lq7.A3);
+        if (this.e) {
+            lq7.f(i).n(this, lq7.c4);
         }
     }
 }

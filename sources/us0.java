@@ -18,7 +18,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class us0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,14 +29,14 @@ public final /* synthetic */ class us0 implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ us0(s8b s8bVar, TLRPC.TL_error tL_error, boolean z, long j, gfc gfcVar, kqb kqbVar) {
+    public /* synthetic */ us0(z9b z9bVar, TLRPC.TL_error tL_error, boolean z, long j, ngc ngcVar, trb trbVar) {
         this.a = (byte) 9;
-        this.d = s8bVar;
+        this.d = z9bVar;
         this.e = tL_error;
         this.c = z;
         this.b = j;
-        this.f = gfcVar;
-        this.h = kqbVar;
+        this.f = ngcVar;
+        this.h = trbVar;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -60,21 +60,21 @@ public final /* synthetic */ class us0 implements Runnable {
                 if (tL_error == null) {
                     TL_account.Password password = (TL_account.Password) tLObject;
                     twoStepVerificationActivity.J = password;
-                    TwoStepVerificationActivity.d0(password);
-                    at0Var.n0(z, j, twoStepVerificationActivity.c0(), twoStepVerificationActivity);
+                    TwoStepVerificationActivity.e0(password);
+                    at0Var.o0(z, j, twoStepVerificationActivity.d0(), twoStepVerificationActivity);
                     return;
                 }
                 return;
             case 1:
                 ty1 ty1Var = (ty1) this.d;
-                hu3 hu3Var = (hu3) this.e;
+                lu3 lu3Var = (lu3) this.e;
                 String str = (String) this.f;
                 TLRPC.Document document = (TLRPC.Document) this.h;
                 long j2 = this.b;
                 boolean z2 = this.c;
                 ChatActivityEnterView chatActivityEnterView = ty1Var.a;
-                if (hu3Var != null) {
-                    int selectionEnd = hu3Var.getSelectionEnd();
+                if (lu3Var != null) {
+                    int selectionEnd = lu3Var.getSelectionEnd();
                     if (selectionEnd < 0) {
                         selectionEnd = 0;
                     }
@@ -85,16 +85,16 @@ public final /* synthetic */ class us0 implements Runnable {
                                 str = "😀";
                             }
                             SpannableString spannableString = new SpannableString(str);
-                            gm gmVar = document != null ? new gm(document, hu3Var.getPaint().getFontMetricsInt()) : new gm(j2, hu3Var.getPaint().getFontMetricsInt());
+                            hm hmVar = document != null ? new hm(document, lu3Var.getPaint().getFontMetricsInt()) : new hm(j2, lu3Var.getPaint().getFontMetricsInt());
                             if (!z2) {
-                                gmVar.fromEmojiKeyboard = true;
+                                hmVar.fromEmojiKeyboard = true;
                             }
-                            gmVar.cacheType = vl.f();
-                            spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
-                            hu3Var.setText(hu3Var.getText().insert(selectionEnd, spannableString));
-                            hu3Var.setSelection(spannableString.length() + selectionEnd, selectionEnd + spannableString.length());
+                            hmVar.cacheType = wl.f();
+                            spannableString.setSpan(hmVar, 0, spannableString.length(), 33);
+                            lu3Var.setText(lu3Var.getText().insert(selectionEnd, spannableString));
+                            lu3Var.setSelection(spannableString.length() + selectionEnd, selectionEnd + spannableString.length());
                         } catch (Exception e) {
-                            yc4.g(e, true);
+                            ed4.g(e, true);
                         }
                         return;
                     } finally {
@@ -103,184 +103,184 @@ public final /* synthetic */ class us0 implements Runnable {
                 }
                 return;
             case 2:
-                ha5 ha5Var = (ha5) this.d;
-                hd[] hdVarArr = (hd[]) this.f;
+                lb5 lb5Var = (lb5) this.d;
+                id[] idVarArr = (id[]) this.f;
                 boolean z3 = this.c;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.e;
                 long j3 = this.b;
                 TL_phone.inviteToGroupCall invitetogroupcall = (TL_phone.inviteToGroupCall) this.h;
                 try {
-                    hdVarArr[0].dismiss();
+                    idVarArr[0].dismiss();
                 } catch (Throwable unused) {
                 }
-                hdVarArr[0] = null;
+                idVarArr[0] = null;
                 if (z3 && "USER_NOT_PARTICIPANT".equals(tL_error2.text)) {
-                    ha5Var.s1(null, j3, 3);
+                    lb5Var.s1(null, j3, 3);
                     return;
                 } else {
-                    ij.c0(ha5Var.a, tL_error2, (e) ha5Var.b2.N().getFragmentStack().get(ha5Var.b2.N().getFragmentStack().size() - 1), invitetogroupcall, new Object[0]);
+                    jj.c0(lb5Var.a, tL_error2, (e) lb5Var.b2.N().getFragmentStack().get(lb5Var.b2.N().getFragmentStack().size() - 1), invitetogroupcall, new Object[0]);
                     return;
                 }
             case 3:
-                h76 h76Var = (h76) this.d;
+                k86 k86Var = (k86) this.d;
                 TLObject tLObject2 = (TLObject) this.f;
                 long j4 = this.b;
                 String str2 = (String) this.h;
                 boolean z4 = this.c;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.e;
-                int i2 = h76Var.b;
-                h76Var.c();
+                int i2 = k86Var.b;
+                k86Var.c();
                 if (!(tLObject2 instanceof TLRPC.TL_contacts_resolvedPeer)) {
                     if (tL_error3 != null) {
-                        h76.d().g0(tL_error3, false);
+                        k86.d().g0(tL_error3, false);
                         return;
                     }
                     return;
                 }
                 TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject2;
-                ce7.s1(i2).j4(tL_contacts_resolvedPeer.users, false);
-                ce7.s1(i2).c4(tL_contacts_resolvedPeer.chats, false);
-                TLRPC.User X1 = ce7.s1(i2).X1(Long.valueOf(tL_contacts_resolvedPeer.peer.user_id));
+                ef7.s1(i2).j4(tL_contacts_resolvedPeer.users, false);
+                ef7.s1(i2).c4(tL_contacts_resolvedPeer.chats, false);
+                TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(tL_contacts_resolvedPeer.peer.user_id));
                 if (X1 != null) {
-                    zwc zwcVar = new zwc(X1);
-                    zwcVar.s = j4;
-                    zwcVar.h0 = str2;
-                    zwcVar.i0 = z4;
-                    zwcVar.g0 = true;
-                    h76Var.u(zwcVar, false);
+                    kyc kycVar = new kyc(X1);
+                    kycVar.s = j4;
+                    kycVar.h0 = str2;
+                    kycVar.i0 = z4;
+                    kycVar.g0 = true;
+                    k86Var.u(kycVar, false);
                     return;
                 }
                 return;
             case 4:
-                ce7 ce7Var = (ce7) this.d;
+                ef7 ef7Var = (ef7) this.d;
                 TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = (TLRPC.TL_channels_sendAsPeers) this.e;
-                ej6 ej6Var = (ej6) this.f;
+                ik6 ik6Var = (ik6) this.f;
                 long j5 = this.b;
-                yd7 yd7Var = (yd7) this.h;
+                af7 af7Var = (af7) this.h;
                 boolean z5 = this.c;
                 if (tL_channels_sendAsPeers == null) {
-                    ej6Var.l(j5);
+                    ik6Var.l(j5);
                     return;
                 }
                 SystemClock.elapsedRealtime();
-                yd7Var.a = tL_channels_sendAsPeers;
-                ce7Var.getNotificationCenter().k(16, Long.valueOf(j5), tL_channels_sendAsPeers, Boolean.valueOf(z5));
+                af7Var.a = tL_channels_sendAsPeers;
+                ef7Var.getNotificationCenter().k(16, Long.valueOf(j5), tL_channels_sendAsPeers, Boolean.valueOf(z5));
                 return;
             case 5:
-                m88 m88Var = (m88) this.d;
-                final ce7 ce7Var2 = (ce7) this.e;
+                t98 t98Var = (t98) this.d;
+                final ef7 ef7Var2 = (ef7) this.e;
                 final long j6 = this.b;
                 final boolean z6 = this.c;
                 String str3 = (String) this.h;
                 TLObject tLObject3 = (TLObject) this.f;
-                ce7Var2.O1().l0(j6, z6, false);
-                uy6 uy6Var = new uy6((byte) 10, (boolean) r5);
+                ef7Var2.O1().l0(j6, z6, false);
+                vz6 vz6Var = new vz6((byte) 10, (boolean) r5);
                 final byte b2 = 0;
-                uy6Var.b = new Runnable() { // from class: s68
+                vz6Var.b = new Runnable() { // from class: z78
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;
                         boolean z7 = z6;
                         long j7 = j6;
-                        ce7 ce7Var3 = ce7Var2;
+                        ef7 ef7Var3 = ef7Var2;
                         switch (b3) {
                             case 0:
-                                ce7Var3.O1().l0(j7, !z7, false);
+                                ef7Var3.O1().l0(j7, !z7, false);
                                 break;
                             default:
-                                ce7Var3.O1().l0(j7, z7, true);
+                                ef7Var3.O1().l0(j7, z7, true);
                                 break;
                         }
                     }
                 };
                 final byte b3 = 1;
-                uy6Var.c = new Runnable() { // from class: s68
+                vz6Var.c = new Runnable() { // from class: z78
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b32 = b3;
                         boolean z7 = z6;
                         long j7 = j6;
-                        ce7 ce7Var3 = ce7Var2;
+                        ef7 ef7Var3 = ef7Var2;
                         switch (b32) {
                             case 0:
-                                ce7Var3.O1().l0(j7, !z7, false);
+                                ef7Var3.O1().l0(j7, !z7, false);
                                 break;
                             default:
-                                ce7Var3.O1().l0(j7, z7, true);
+                                ef7Var3.O1().l0(j7, z7, true);
                                 break;
                         }
                     }
                 };
-                w21 V = new e31(m88Var.N0, m88Var.l0).V(Arrays.asList(tLObject3), !z6 ? gl.T2(sc6.a0(null, null, 2131744407, uv2.m(10, str3, null))) : gl.T2(sc6.a0(null, null, 2131744408, uv2.m(10, str3, null))), null, uy6Var);
+                w21 V = new e31(t98Var.T0, t98Var.r0).V(Arrays.asList(tLObject3), !z6 ? hl.T2(xd6.a0(null, null, 2131744407, wv2.m(10, str3, null))) : hl.T2(xd6.a0(null, null, 2131744408, wv2.m(10, str3, null))), null, vz6Var);
                 V.a = 2;
                 V.k(true);
                 return;
             case 6:
-                it8 it8Var = (it8) this.d;
+                ru8 ru8Var = (ru8) this.d;
                 long j7 = this.b;
                 TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.e;
                 String str4 = (String) this.f;
                 boolean z7 = this.c;
-                dk3 dk3Var = (dk3) this.h;
-                ProfileActivity profileActivity = it8Var.b;
-                yd2 yd2Var = new yd2(profileActivity.e1, -j7, tL_chatAdminRights, null, null, str4, 2, true, !z7, null);
-                yd2Var.Y0 = new ht8(it8Var, dk3Var);
-                profileActivity.presentFragment(yd2Var);
+                gk3 gk3Var = (gk3) this.h;
+                ProfileActivity profileActivity = ru8Var.b;
+                zd2 zd2Var = new zd2(profileActivity.e1, -j7, tL_chatAdminRights, null, null, str4, 2, true, !z7, null);
+                zd2Var.Y0 = new qu8(ru8Var, gk3Var);
+                profileActivity.presentFragment(zd2Var);
                 return;
             case 7:
-                kxa kxaVar = (kxa) this.d;
+                sya syaVar = (sya) this.d;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
                 long j8 = this.b;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.f;
                 boolean z8 = this.c;
-                ex4 ex4Var = (ex4) this.h;
-                ev7.e(kxaVar.getContext(), kxaVar.a, tL_starGiftUnique, j8, tL_textWithEntities, !z8, kxaVar.J0, new hua(kxaVar, ex4Var, b), ex4Var != null ? new e31(ex4Var.c, kxaVar.J0) : kxaVar.j(), new iua(kxaVar, ex4Var, b), new jua(kxaVar.B2, tL_starGiftUnique, (byte) 1));
+                zx4 zx4Var = (zx4) this.h;
+                lw7.e(syaVar.getContext(), syaVar.a, tL_starGiftUnique, j8, tL_textWithEntities, !z8, syaVar.J0, new pva(syaVar, zx4Var, b), zx4Var != null ? new e31(zx4Var.c, syaVar.J0) : syaVar.j(), new qva(syaVar, zx4Var, b), new rva(syaVar.B2, tL_starGiftUnique, (byte) 1));
                 return;
             case 8:
-                wza wzaVar = (wza) this.d;
-                gfc gfcVar = (gfc) this.e;
+                e1b e1bVar = (e1b) this.d;
+                ngc ngcVar = (ngc) this.e;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) this.f;
                 long j9 = this.b;
                 TLRPC.TL_textWithEntities tL_textWithEntities2 = (TLRPC.TL_textWithEntities) this.h;
                 boolean z9 = this.c;
-                if (wzaVar.e) {
-                    wzaVar.E(starGift, j9, tL_textWithEntities2, z9, gfcVar);
+                if (e1bVar.e) {
+                    e1bVar.E(starGift, j9, tL_textWithEntities2, z9, ngcVar);
                     return;
                 } else {
-                    wza.c("NO_BALANCE");
-                    gfcVar.a(null);
+                    e1b.c("NO_BALANCE");
+                    ngcVar.a(null);
                     return;
                 }
             case 9:
-                s8b s8bVar = (s8b) this.d;
+                z9b z9bVar = (z9b) this.d;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.e;
                 boolean z10 = this.c;
                 long j10 = this.b;
-                gfc gfcVar2 = (gfc) this.f;
-                kqb kqbVar = (kqb) this.h;
+                ngc ngcVar2 = (ngc) this.f;
+                trb trbVar = (trb) this.h;
                 if (tL_error4 == null) {
-                    gfcVar2.a(Boolean.TRUE);
+                    ngcVar2.a(Boolean.TRUE);
                     return;
                 }
                 if (tL_error4.text.contains("BOOSTS_REQUIRED")) {
                     if (!z10) {
-                        gfcVar2.a(Boolean.FALSE);
+                        ngcVar2.a(Boolean.FALSE);
                         return;
                     } else {
-                        ce7 s1 = ce7.s1(s8bVar.a);
-                        s1.G0().a(j10, new i7c((Object) s8bVar, (Object) gfcVar2, (Object) s1, j10, (byte) 9));
+                        ef7 s1 = ef7.s1(z9bVar.a);
+                        s1.G0().a(j10, new p8c((Object) z9bVar, (Object) ngcVar2, (Object) s1, j10, (byte) 9));
                         return;
                     }
                 }
                 if (tL_error4.text.startsWith("STORY_LIVE_ALREADY_")) {
                     e Q = LaunchActivity.Q();
                     if (z10 && Q != null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kqbVar, Q.getContext());
-                        alertDialog$Builder.a.S = sc6.M0(2131748572, null);
-                        alertDialog$Builder.a.U = sc6.M0(2131748573, null);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, trbVar, Q.getContext());
+                        alertDialog$Builder.a.S = xd6.M0(2131748572, null);
+                        alertDialog$Builder.a.U = xd6.M0(2131748573, null);
                         b00.u(null, 2131747550, alertDialog$Builder, null);
                     }
-                    gfcVar2.a(Boolean.FALSE);
+                    ngcVar2.a(Boolean.FALSE);
                     return;
                 }
                 if (!tL_error4.text.equalsIgnoreCase("PREMIUM_ACCOUNT_REQUIRED")) {
@@ -288,17 +288,17 @@ public final /* synthetic */ class us0 implements Runnable {
                     if (Y != null) {
                         Y.g0(tL_error4, false);
                     }
-                    gfcVar2.a(Boolean.FALSE);
+                    ngcVar2.a(Boolean.FALSE);
                     return;
                 }
                 e Q2 = LaunchActivity.Q();
                 if (z10 && Q2 != null) {
-                    Q2.showDialog(new an8(Q2, 14, true));
+                    Q2.showDialog(new io8(Q2, 14, true));
                 }
-                gfcVar2.a(Boolean.FALSE);
+                ngcVar2.a(Boolean.FALSE);
                 return;
             case 10:
-                h1c h1cVar = (h1c) this.d;
+                p2c p2cVar = (p2c) this.d;
                 TLObject tLObject4 = (TLObject) this.f;
                 boolean z11 = this.c;
                 long j11 = this.b;
@@ -306,47 +306,47 @@ public final /* synthetic */ class us0 implements Runnable {
                 n30 n30Var = (n30) this.h;
                 if (tLObject4 != null) {
                     if (!z11) {
-                        ej6 ej6Var2 = new ej6();
+                        ik6 ik6Var2 = new ik6();
                         TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject4;
                         while (r5 < tL_messages_forumTopics.messages.size()) {
-                            ej6Var2.k(tL_messages_forumTopics.messages.get(r5).id, tL_messages_forumTopics.messages.get(r5));
+                            ik6Var2.k(tL_messages_forumTopics.messages.get(r5).id, tL_messages_forumTopics.messages.get(r5));
                             r5++;
                         }
-                        gl.d3(new pm1((Object) h1cVar, (Object) tLObject4, j11, (Object) tL_messages_forumTopics, (Object) ej6Var2, (Object) n30Var, (byte) 7));
+                        hl.d3(new pm1((Object) p2cVar, (Object) tLObject4, j11, (Object) tL_messages_forumTopics, (Object) ik6Var2, (Object) n30Var, (byte) 7));
                         return;
                     }
-                    ej6 ej6Var3 = new ej6();
+                    ik6 ik6Var3 = new ik6();
                     TLRPC.TL_messages_savedDialogs tL_messages_savedDialogs = (TLRPC.TL_messages_savedDialogs) tLObject4;
-                    ArrayList m = pp4.m(tL_messages_savedDialogs.dialogs);
+                    ArrayList m = up4.m(tL_messages_savedDialogs.dialogs);
                     for (int i3 = 0; i3 < tL_messages_savedDialogs.messages.size(); i3++) {
-                        ej6Var3.k(tL_messages_savedDialogs.messages.get(i3).id, tL_messages_savedDialogs.messages.get(i3));
+                        ik6Var3.k(tL_messages_savedDialogs.messages.get(i3).id, tL_messages_savedDialogs.messages.get(i3));
                     }
-                    gl.d3(new wq6(h1cVar, tL_messages_savedDialogs, j11, m, ej6Var3, hashSet, n30Var));
+                    hl.d3(new zr6(p2cVar, tL_messages_savedDialogs, j11, m, ik6Var3, hashSet, n30Var));
                     return;
                 }
                 return;
             default:
-                r7c r7cVar = (r7c) this.d;
+                y8c y8cVar = (y8c) this.d;
                 HashMap hashMap = (HashMap) this.e;
                 long j12 = this.b;
-                n7c n7cVar = (n7c) this.f;
+                u8c u8cVar = (u8c) this.f;
                 boolean z12 = this.c;
                 HashSet hashSet2 = (HashSet) this.h;
-                synchronized (r7cVar) {
+                synchronized (y8cVar) {
                     ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j12));
                     if (arrayList != null) {
-                        arrayList.remove(n7cVar);
+                        arrayList.remove(u8cVar);
                         if (arrayList.isEmpty()) {
                             hashMap.remove(Long.valueOf(j12));
                         }
                     }
                 }
-                String str5 = r7cVar.getMessagesController().l4.S2.f;
+                String str5 = y8cVar.getMessagesController().l4.T2.f;
                 if ("alternative".equals(str5) || "system".equals(str5)) {
-                    String str6 = n7cVar.e;
-                    while (i < n7cVar.b.size()) {
+                    String str6 = u8cVar.e;
+                    while (i < u8cVar.b.size()) {
                         String str7 = str6;
-                        i6c.E0(((TLRPC.TL_textWithEntities) n7cVar.c.get(i)).text, null, str7, new e7c(r7cVar, (dfc) n7cVar.d.get(i), z12, ((Integer) n7cVar.b.get(i)).intValue(), str6, j12, (byte) 0));
+                        p7c.E0(((TLRPC.TL_textWithEntities) u8cVar.c.get(i)).text, null, str7, new l8c(y8cVar, (kgc) u8cVar.d.get(i), z12, ((Integer) u8cVar.b.get(i)).intValue(), str6, j12, (byte) 0));
                         i++;
                         str6 = str7;
                     }
@@ -356,44 +356,44 @@ public final /* synthetic */ class us0 implements Runnable {
                 int i4 = tL_messages_translateText.flags;
                 if (z12) {
                     tL_messages_translateText.flags = i4 | 2;
-                    tL_messages_translateText.text.addAll(n7cVar.c);
+                    tL_messages_translateText.text.addAll(u8cVar.c);
                 } else {
                     tL_messages_translateText.flags = i4 | 1;
-                    tL_messages_translateText.peer = r7cVar.getMessagesController().j1(j12);
-                    tL_messages_translateText.id = n7cVar.b;
+                    tL_messages_translateText.peer = y8cVar.getMessagesController().j1(j12);
+                    tL_messages_translateText.id = u8cVar.b;
                 }
-                tL_messages_translateText.to_lang = r7c.D(n7cVar.e);
-                int sendRequest = r7cVar.getConnectionsManager().sendRequest(tL_messages_translateText, new rs0((rf0) r7cVar, (Object) n7cVar, z12, j12, (Object) hashSet2, (byte) 6));
-                synchronized (r7cVar) {
-                    n7cVar.h = sendRequest;
+                tL_messages_translateText.to_lang = y8c.D(u8cVar.e);
+                int sendRequest = y8cVar.getConnectionsManager().sendRequest(tL_messages_translateText, new rs0((rf0) y8cVar, (Object) u8cVar, z12, j12, (Object) hashSet2, (byte) 6));
+                synchronized (y8cVar) {
+                    u8cVar.h = sendRequest;
                 }
                 return;
         }
     }
 
-    public /* synthetic */ us0(ty1 ty1Var, hu3 hu3Var, String str, TLRPC.Document document, long j, boolean z) {
+    public /* synthetic */ us0(ty1 ty1Var, lu3 lu3Var, String str, TLRPC.Document document, long j, boolean z) {
         this.a = (byte) 1;
         this.d = ty1Var;
-        this.e = hu3Var;
+        this.e = lu3Var;
         this.f = str;
         this.h = document;
         this.b = j;
         this.c = z;
     }
 
-    public /* synthetic */ us0(ha5 ha5Var, hd[] hdVarArr, boolean z, TLRPC.TL_error tL_error, long j, TL_phone.inviteToGroupCall invitetogroupcall) {
+    public /* synthetic */ us0(lb5 lb5Var, id[] idVarArr, boolean z, TLRPC.TL_error tL_error, long j, TL_phone.inviteToGroupCall invitetogroupcall) {
         this.a = (byte) 2;
-        this.d = ha5Var;
-        this.f = hdVarArr;
+        this.d = lb5Var;
+        this.f = idVarArr;
         this.c = z;
         this.e = tL_error;
         this.b = j;
         this.h = invitetogroupcall;
     }
 
-    public /* synthetic */ us0(h76 h76Var, TLObject tLObject, long j, String str, boolean z, TLRPC.TL_error tL_error) {
+    public /* synthetic */ us0(k86 k86Var, TLObject tLObject, long j, String str, boolean z, TLRPC.TL_error tL_error) {
         this.a = (byte) 3;
-        this.d = h76Var;
+        this.d = k86Var;
         this.f = tLObject;
         this.b = j;
         this.h = str;
@@ -401,24 +401,24 @@ public final /* synthetic */ class us0 implements Runnable {
         this.e = tL_error;
     }
 
-    public /* synthetic */ us0(m88 m88Var, ce7 ce7Var, long j, boolean z, String str, TLObject tLObject) {
+    public /* synthetic */ us0(t98 t98Var, ef7 ef7Var, long j, boolean z, String str, TLObject tLObject) {
         this.a = (byte) 5;
-        this.d = m88Var;
-        this.e = ce7Var;
+        this.d = t98Var;
+        this.e = ef7Var;
         this.b = j;
         this.c = z;
         this.h = str;
         this.f = tLObject;
     }
 
-    public /* synthetic */ us0(it8 it8Var, long j, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str, boolean z, dk3 dk3Var) {
+    public /* synthetic */ us0(ru8 ru8Var, long j, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str, boolean z, gk3 gk3Var) {
         this.a = (byte) 6;
-        this.d = it8Var;
+        this.d = ru8Var;
         this.b = j;
         this.e = tL_chatAdminRights;
         this.f = str;
         this.c = z;
-        this.h = dk3Var;
+        this.h = gk3Var;
     }
 
     public /* synthetic */ us0(at0 at0Var, TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, long j) {
@@ -431,9 +431,9 @@ public final /* synthetic */ class us0 implements Runnable {
         this.b = j;
     }
 
-    public /* synthetic */ us0(h1c h1cVar, TLObject tLObject, boolean z, long j, HashSet hashSet, n30 n30Var) {
+    public /* synthetic */ us0(p2c p2cVar, TLObject tLObject, boolean z, long j, HashSet hashSet, n30 n30Var) {
         this.a = (byte) 10;
-        this.d = h1cVar;
+        this.d = p2cVar;
         this.f = tLObject;
         this.c = z;
         this.b = j;

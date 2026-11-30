@@ -22,24 +22,24 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class hp extends EditText implements au7, rvb {
-    public final ko a;
+public final class hp extends EditText implements iv7, xwb {
+    public final sv4 a;
     public final pq b;
     public final hq c;
-    public final lpb d;
-    public final uy6 e;
+    public final tqb d;
+    public final vz6 e;
     public gp f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public hp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.editTextStyle);
-        pvb.a(context);
-        rtb.a(getContext(), this);
-        ko koVar = new ko(this);
-        this.a = koVar;
-        koVar.g(attributeSet, R.attr.editTextStyle);
+        vwb.a(context);
+        zub.a(getContext(), this);
+        sv4 sv4Var = new sv4(this);
+        this.a = sv4Var;
+        sv4Var.h(attributeSet, R.attr.editTextStyle);
         pq pqVar = new pq(this);
         this.b = pqVar;
         pqVar.f(attributeSet, R.attr.editTextStyle);
@@ -47,10 +47,10 @@ public final class hp extends EditText implements au7, rvb {
         hq hqVar = new hq();
         hqVar.a = this;
         this.c = hqVar;
-        this.d = new lpb();
-        uy6 uy6Var = new uy6(this);
-        this.e = uy6Var;
-        uy6Var.y(attributeSet, R.attr.editTextStyle);
+        this.d = new tqb();
+        vz6 vz6Var = new vz6(this);
+        this.e = vz6Var;
+        vz6Var.y(attributeSet, R.attr.editTextStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -59,7 +59,7 @@ public final class hp extends EditText implements au7, rvb {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener u = uy6Var.u(keyListener);
+        KeyListener u = vz6Var.u(keyListener);
         if (u != keyListener) {
             super.setKeyListener(u);
             setRawInputType(inputType);
@@ -79,18 +79,18 @@ public final class hp extends EditText implements au7, rvb {
         return gpVar2;
     }
 
-    @Override // au7
-    public final kw2 a(kw2 kw2Var) {
+    @Override // iv7
+    public final mw2 a(mw2 mw2Var) {
         this.d.getClass();
-        return lpb.a(this, kw2Var);
+        return tqb.a(this, mw2Var);
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         pq pqVar = this.b;
         if (pqVar != null) {
@@ -100,21 +100,21 @@ public final class hp extends EditText implements au7, rvb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return a3f.d(super.getCustomSelectionActionModeCallback());
+        return t4f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
@@ -148,10 +148,10 @@ public final class hp extends EditText implements au7, rvb {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         pq.h(editorInfo, onCreateInputConnection, this);
-        utd.a(editorInfo, onCreateInputConnection, this);
-        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = zjc.g(this)) != null) {
-            cv3.b(editorInfo, g);
-            onCreateInputConnection = qse.a(onCreateInputConnection, editorInfo, new b15((Object) this, (byte) 12));
+        rvd.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = hlc.g(this)) != null) {
+            fv3.b(editorInfo, g);
+            onCreateInputConnection = nue.a(onCreateInputConnection, editorInfo, new n25((Object) this, (byte) 11));
         }
         return this.e.z(onCreateInputConnection, editorInfo);
     }
@@ -161,7 +161,7 @@ public final class hp extends EditText implements au7, rvb {
         Activity activity;
         int i = Build.VERSION.SDK_INT;
         boolean z = false;
-        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && zjc.g(this) != null) {
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && hlc.g(this) != null) {
             Context context = getContext();
             while (true) {
                 if (!(context instanceof ContextWrapper)) {
@@ -188,24 +188,24 @@ public final class hp extends EditText implements au7, rvb {
 
     @Override // android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
-        gw2 gw2Var;
+        iw2 iw2Var;
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 || zjc.g(this) == null || !(i == 16908322 || i == 16908337)) {
+        if (i2 >= 31 || hlc.g(this) == null || !(i == 16908322 || i == 16908337)) {
             return super.onTextContextMenuItem(i);
         }
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
         ClipData primaryClip = clipboardManager == null ? null : clipboardManager.getPrimaryClip();
         if (primaryClip != null && primaryClip.getItemCount() > 0) {
             if (i2 >= 31) {
-                gw2Var = new fw2(primaryClip, 1);
+                iw2Var = new hw2(primaryClip, 1);
             } else {
-                hw2 hw2Var = new hw2();
-                hw2Var.b = primaryClip;
-                hw2Var.c = (byte) 1;
-                gw2Var = hw2Var;
+                jw2 jw2Var = new jw2();
+                jw2Var.b = primaryClip;
+                jw2Var.c = (byte) 1;
+                iw2Var = jw2Var;
             }
-            gw2Var.d(i == 16908322 ? 0 : 1);
-            zjc.j(this, gw2Var.build());
+            iw2Var.d(i == 16908322 ? 0 : 1);
+            hlc.j(this, iw2Var.build());
         }
         return true;
     }
@@ -213,18 +213,18 @@ public final class hp extends EditText implements au7, rvb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
@@ -248,7 +248,7 @@ public final class hp extends EditText implements au7, rvb {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(a3f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(t4f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -261,27 +261,27 @@ public final class hp extends EditText implements au7, rvb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 
-    @Override // rvb
+    @Override // xwb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pq pqVar = this.b;
         pqVar.l(colorStateList);
         pqVar.b();
     }
 
-    @Override // rvb
+    @Override // xwb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pq pqVar = this.b;
         pqVar.m(mode);

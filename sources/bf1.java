@@ -6,9 +6,9 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bf1 implements lg7 {
+public final /* synthetic */ class bf1 implements oh7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,12 +17,12 @@ public final /* synthetic */ class bf1 implements lg7 {
         this.b = obj;
     }
 
-    @Override // lg7
+    @Override // oh7
     public final void a(int i) {
-        af8 af8Var;
+        ig8 ig8Var;
         byte b = this.a;
-        oj ojVar = oj.b;
-        oj ojVar2 = oj.a;
+        pj pjVar = pj.b;
+        pj pjVar2 = pj.a;
         Object obj = this.b;
         switch (b) {
             case 0:
@@ -31,24 +31,24 @@ public final /* synthetic */ class bf1 implements lg7 {
             case 1:
                 x42 x42Var = (x42) obj;
                 s12 s12Var = x42Var.b;
-                ij.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new jq0(x42Var, i, (byte) 1));
+                jj.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new jq0(x42Var, i, (byte) 1));
                 break;
             case 2:
-                lx4 lx4Var = (lx4) obj;
+                gy4 gy4Var = (gy4) obj;
                 if (i == 0) {
-                    ojVar = ojVar2;
+                    pjVar = pjVar2;
                 }
-                lx4Var.F0(nj.j(0L, ojVar), true, false, true);
-                lx4Var.r1.setText("");
+                gy4Var.F0(oj.j(0L, pjVar), true, false, true);
+                gy4Var.r1.setText("");
                 break;
             case 3:
-                ((NotificationsCustomSettingsActivity) obj).o0(true);
+                ((NotificationsCustomSettingsActivity) obj).p0(true);
                 break;
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                if (photoViewer.E != null && (af8Var = photoViewer.f0) != null && i > 0) {
-                    e31.F(af8Var, true).j();
+                Drawable[] drawableArr = PhotoViewer.e9;
+                if (photoViewer.E != null && (ig8Var = photoViewer.f0) != null && i > 0) {
+                    e31.F(ig8Var, true).j();
                     break;
                 }
                 break;
@@ -66,20 +66,20 @@ public final /* synthetic */ class bf1 implements lg7 {
                     break;
                 }
             case 6:
-                pwa pwaVar = (pwa) obj;
+                xxa xxaVar = (xxa) obj;
                 if (i == 0) {
-                    ojVar = ojVar2;
+                    pjVar = pjVar2;
                 }
-                pwaVar.t = ojVar;
-                pwaVar.a(true);
+                xxaVar.t = pjVar;
+                xxaVar.a(true);
                 break;
             default:
-                k2c k2cVar = ((p1c) obj).a;
+                r3c r3cVar = ((w2c) obj).a;
                 if (i != 0) {
-                    k2cVar.finishFragment();
+                    r3cVar.finishFragment();
                     break;
                 } else {
-                    k2cVar.R0(false);
+                    r3cVar.R0(false);
                     break;
                 }
         }

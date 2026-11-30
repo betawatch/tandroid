@@ -1,200 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class za3 implements q73 {
-    public final Context a;
-    public final ArrayList b;
-    public final q73 c;
-    public sb4 d;
-    public kx e;
-    public cw2 f;
-    public q73 h;
-    public cbc n;
-    public j73 r;
-    public f59 s;
-    public q73 w;
+public final class za3 {
+    public final p31 a;
+    public final lf9 b;
+    public final xg0 c;
+    public final v63 d;
+    public final long e;
+    public final long f;
 
-    public za3(Context context, q73 q73Var) {
-        this.a = context.getApplicationContext();
-        q73Var.getClass();
-        this.c = q73Var;
-        this.b = new ArrayList();
+    public za3(long j, lf9 lf9Var, xg0 xg0Var, p31 p31Var, long j2, v63 v63Var) {
+        this.e = j;
+        this.b = lf9Var;
+        this.c = xg0Var;
+        this.f = j2;
+        this.a = p31Var;
+        this.d = v63Var;
     }
 
-    public static void f(q73 q73Var, m5c m5cVar) {
-        if (q73Var != null) {
-            q73Var.addTransferListener(m5cVar);
+    public final za3 a(long j, lf9 lf9Var) {
+        long G;
+        v63 b = this.b.b();
+        v63 b2 = lf9Var.b();
+        if (b == null || b2 == null || !b.N() || b.W(j) == 0 || b2.W(j) == 0) {
+            return new za3(j, lf9Var, this.c, this.a, this.f, b2);
         }
-    }
-
-    public final void a(q73 q73Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            q73Var.addTransferListener((m5c) arrayList.get(i));
-            i++;
-        }
-    }
-
-    @Override // q73
-    public final void addTransferListener(m5c m5cVar) {
-        m5cVar.getClass();
-        this.c.addTransferListener(m5cVar);
-        this.b.add(m5cVar);
-        f(this.d, m5cVar);
-        f(this.e, m5cVar);
-        f(this.f, m5cVar);
-        f(this.h, m5cVar);
-        f(this.n, m5cVar);
-        f(this.r, m5cVar);
-        f(this.s, m5cVar);
-    }
-
-    @Override // q73
-    public final void close() {
-        q73 q73Var = this.w;
-        if (q73Var != null) {
-            try {
-                q73Var.close();
-            } finally {
-                this.w = null;
-            }
-        }
-    }
-
-    @Override // q73
-    public final Map getResponseHeaders() {
-        q73 q73Var = this.w;
-        return q73Var == null ? Collections.EMPTY_MAP : q73Var.getResponseHeaders();
-    }
-
-    @Override // q73
-    public final Uri getUri() {
-        q73 q73Var = this.w;
-        if (q73Var == null) {
-            return null;
-        }
-        return q73Var.getUri();
-    }
-
-    @Override // q73
-    public final long open(w73 w73Var) {
-        q73 q73Var;
-        yye.p(this.w == null);
-        Uri uri = w73Var.a;
-        String scheme = uri.getScheme();
-        String str = xec.a;
-        String scheme2 = uri.getScheme();
-        boolean isEmpty = TextUtils.isEmpty(scheme2);
-        Context context = this.a;
-        if (isEmpty || Objects.equals(scheme2, "file")) {
-            String path = uri.getPath();
-            if (path == null || !path.startsWith("/android_asset/")) {
-                if (this.d == null) {
-                    sb4 sb4Var = new sb4(false);
-                    this.d = sb4Var;
-                    a(sb4Var);
-                }
-                q73Var = this.d;
-                this.w = q73Var;
-            } else {
-                if (this.e == null) {
-                    kx kxVar = new kx(context);
-                    this.e = kxVar;
-                    a(kxVar);
-                }
-                q73Var = this.e;
-                this.w = q73Var;
-            }
-        } else if ("asset".equals(scheme)) {
-            if (this.e == null) {
-                kx kxVar2 = new kx(context);
-                this.e = kxVar2;
-                a(kxVar2);
-            }
-            q73Var = this.e;
-            this.w = q73Var;
-        } else if ("content".equals(scheme)) {
-            if (this.f == null) {
-                cw2 cw2Var = new cw2(context);
-                this.f = cw2Var;
-                a(cw2Var);
-            }
-            q73Var = this.f;
-            this.w = q73Var;
+        long W = b.W(j);
+        long T = b.T();
+        long f = b.f(T);
+        long j2 = W + T;
+        long j3 = j2 - 1;
+        long k = b.k(j3, j) + b.f(j3);
+        long T2 = b2.T();
+        long f2 = b2.f(T2);
+        long j4 = this.f;
+        if (k == f2) {
+            G = (j2 - T2) + j4;
         } else {
-            boolean equals = "rtmp".equals(scheme);
-            q73 q73Var2 = this.c;
-            if (equals) {
-                q73Var = this.h;
-                if (q73Var == null) {
-                    try {
-                        q73 q73Var3 = (q73) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
-                        this.h = q73Var3;
-                        a(q73Var3);
-                    } catch (ClassNotFoundException unused) {
-                        bid.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
-                    } catch (Exception e) {
-                        wtb.j("Error instantiating RTMP extension", e);
-                        return 0L;
-                    }
-                    q73 q73Var4 = this.h;
-                    if (q73Var4 == null) {
-                        this.h = q73Var2;
-                    } else {
-                        q73Var2 = q73Var4;
-                    }
-                    q73Var = q73Var2;
-                }
-                this.w = q73Var;
-            } else if ("udp".equals(scheme)) {
-                if (this.n == null) {
-                    cbc cbcVar = new cbc();
-                    this.n = cbcVar;
-                    a(cbcVar);
-                }
-                q73Var = this.n;
-                this.w = q73Var;
-            } else if ("data".equals(scheme)) {
-                if (this.r == null) {
-                    j73 j73Var = new j73(false);
-                    this.r = j73Var;
-                    a(j73Var);
-                }
-                q73Var = this.r;
-                this.w = q73Var;
-            } else if ("rawresource".equals(scheme) || "android.resource".equals(scheme)) {
-                if (this.s == null) {
-                    f59 f59Var = new f59(context);
-                    this.s = f59Var;
-                    a(f59Var);
-                }
-                q73Var = this.s;
-                this.w = q73Var;
-            } else {
-                this.w = q73Var2;
-                q73Var = q73Var2;
+            if (k < f2) {
+                throw new kh0();
             }
+            G = f2 < f ? j4 - (b2.G(f, j) - T) : (b.G(f2, j) - T2) + j4;
         }
-        return q73Var.open(w73Var);
+        return new za3(j, lf9Var, this.c, this.a, G, b2);
     }
 
-    @Override // i73
-    public final int read(byte[] bArr, int i, int i2) {
-        q73 q73Var = this.w;
-        q73Var.getClass();
-        return q73Var.read(bArr, i, i2);
+    public final long b(long j) {
+        v63 v63Var = this.d;
+        v63Var.getClass();
+        long j2 = this.e;
+        long p = v63Var.p(j2, j) + this.f;
+        v63Var.getClass();
+        return (v63Var.Z(j2, j) + p) - 1;
+    }
+
+    public final long c() {
+        v63 v63Var = this.d;
+        v63Var.getClass();
+        return v63Var.W(this.e);
+    }
+
+    public final long d(long j) {
+        long e = e(j);
+        v63 v63Var = this.d;
+        v63Var.getClass();
+        return v63Var.k(j - this.f, this.e) + e;
+    }
+
+    public final long e(long j) {
+        v63 v63Var = this.d;
+        v63Var.getClass();
+        return v63Var.f(j - this.f);
+    }
+
+    public final boolean f(long j, long j2) {
+        v63 v63Var = this.d;
+        v63Var.getClass();
+        return v63Var.N() || j2 == -9223372036854775807L || d(j) <= j2;
     }
 }

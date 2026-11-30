@@ -6,7 +6,7 @@ import android.util.SparseArray;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h61 implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,14 +66,14 @@ public final /* synthetic */ class h61 implements Runnable {
                         a71Var.getMessagesStorage().m0(arrayList, arrayList4, false);
                     } catch (Exception e2) {
                         e = e2;
-                        yc4.g(e, true);
+                        ed4.g(e, true);
                         if (!arrayList2.isEmpty()) {
                         }
                         i2 = i;
                         while (i2 < arrayList3.size()) {
                         }
-                        Collections.sort(arrayList3, new sa((byte) 12));
-                        gl.d3(new h61(a71Var, arrayList4, arrayList5, arrayList3, e71Var, (byte) 1));
+                        Collections.sort(arrayList3, new ta((byte) 12));
+                        hl.d3(new h61(a71Var, arrayList4, arrayList5, arrayList3, e71Var, (byte) 1));
                         return;
                     }
                 }
@@ -81,7 +81,7 @@ public final /* synthetic */ class h61 implements Runnable {
                     try {
                         a71Var.getMessagesStorage().R(TextUtils.join(",", arrayList2), arrayList5);
                     } catch (Exception e3) {
-                        yc4.g(e3, true);
+                        ed4.g(e3, true);
                     }
                 }
                 i2 = i;
@@ -92,8 +92,8 @@ public final /* synthetic */ class h61 implements Runnable {
                     }
                     i2++;
                 }
-                Collections.sort(arrayList3, new sa((byte) 12));
-                gl.d3(new h61(a71Var, arrayList4, arrayList5, arrayList3, e71Var, (byte) 1));
+                Collections.sort(arrayList3, new ta((byte) 12));
+                hl.d3(new h61(a71Var, arrayList4, arrayList5, arrayList3, e71Var, (byte) 1));
             default:
                 a71 a71Var2 = this.b;
                 ArrayList arrayList6 = this.c;
@@ -146,7 +146,7 @@ public final /* synthetic */ class h61 implements Runnable {
                             z = false;
                         }
                         if (z) {
-                            Collections.sort(arrayList8, new sa((byte) 12));
+                            Collections.sort(arrayList8, new ta((byte) 12));
                         }
                     } else {
                         r15 = z2;

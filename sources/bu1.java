@@ -2,27 +2,27 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bu1 implements dfc {
+public final /* synthetic */ class bu1 implements kgc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jeb b;
+    public final /* synthetic */ qfb b;
     public final /* synthetic */ View c;
     public final /* synthetic */ nx0 d;
 
-    public /* synthetic */ bu1(nx0 nx0Var, jeb jebVar, View view, byte b) {
+    public /* synthetic */ bu1(nx0 nx0Var, qfb qfbVar, View view, byte b) {
         this.a = b;
         this.d = nx0Var;
-        this.b = jebVar;
+        this.b = qfbVar;
         this.c = view;
     }
 
-    @Override // dfc
+    @Override // kgc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        ceb cebVar = null;
+        jfb jfbVar = null;
         View view = this.c;
-        jeb jebVar = this.b;
+        qfb qfbVar = this.b;
         nx0 nx0Var = this.d;
         switch (b) {
             case 0:
@@ -30,36 +30,36 @@ public final /* synthetic */ class bu1 implements dfc {
                 Runnable runnable = (Runnable) obj2;
                 Long l = (Long) obj4;
                 if (((Boolean) obj3).booleanValue()) {
-                    gl.d3(new lj1(gu1Var, l, (byte) 23));
+                    hl.d3(new lj1(gu1Var, l, (byte) 23));
                     gu1Var.dismiss();
-                    jebVar.Y(null);
+                    qfbVar.Y(null);
                 } else {
-                    if ((view instanceof aha) && view.isAttachedToWindow()) {
-                        cebVar = eeb.b((aha) view);
+                    if ((view instanceof gia) && view.isAttachedToWindow()) {
+                        jfbVar = lfb.b((gia) view);
                     }
-                    jebVar.Y(cebVar);
+                    qfbVar.Y(jfbVar);
                 }
-                gl.d3(runnable);
+                hl.d3(runnable);
                 break;
             default:
-                kxa kxaVar = (kxa) nx0Var;
+                sya syaVar = (sya) nx0Var;
                 Runnable runnable2 = (Runnable) obj2;
                 Long l2 = (Long) obj4;
                 if (((Boolean) obj3).booleanValue()) {
-                    gl.d3(new x9a(kxaVar, l2, (byte) 16));
-                    jebVar.Y(null);
-                    nva nvaVar = kxaVar.U2;
-                    if (nvaVar != null) {
-                        nvaVar.dismiss();
-                        kxaVar.U2 = null;
+                    hl.d3(new yaa(syaVar, l2, (byte) 17));
+                    qfbVar.Y(null);
+                    vwa vwaVar = syaVar.U2;
+                    if (vwaVar != null) {
+                        vwaVar.dismiss();
+                        syaVar.U2 = null;
                     }
                 } else {
-                    if ((view instanceof aha) && view.isAttachedToWindow()) {
-                        cebVar = eeb.b((aha) view);
+                    if ((view instanceof gia) && view.isAttachedToWindow()) {
+                        jfbVar = lfb.b((gia) view);
                     }
-                    jebVar.Y(cebVar);
+                    qfbVar.Y(jfbVar);
                 }
-                gl.d3(runnable2);
+                hl.d3(runnable2);
                 break;
         }
     }

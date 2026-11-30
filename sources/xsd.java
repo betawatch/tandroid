@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xsd implements us7 {
-    public static final xsd a = new xsd();
-
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public final class xsd extends gaf {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(atd.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(atd.class, atd.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(gtd.class, atd.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(gtd.class, ssd.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(gtd.class, Object.class, "a");
 }

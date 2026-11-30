@@ -1,25 +1,40 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.util.Collections;
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class on2 {
-    public static final Map a;
+public final class on2 extends zn5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    static {
-        Map map;
-        try {
-            Field declaredField = cj5.class.getDeclaredField("a");
-            declaredField.setAccessible(true);
-            map = (Map) declaredField.get(null);
-        } catch (Throwable th) {
-            Map map2 = Collections.EMPTY_MAP;
-            th.printStackTrace();
-            map = map2;
+    public on2(String str, String str2, String str3) {
+        super("COMM");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a = map;
+        if (obj == null || on2.class != obj.getClass()) {
+            return false;
+        }
+        on2 on2Var = (on2) obj;
+        return this.c.equals(on2Var.c) && this.b.equals(on2Var.b) && Objects.equals(this.d, on2Var.d);
+    }
+
+    public final int hashCode() {
+        int j = ls2.j(ls2.j(527, 31, this.b), 31, this.c);
+        String str = this.d;
+        return j + (str != null ? str.hashCode() : 0);
+    }
+
+    @Override // zn5
+    public final String toString() {
+        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }
 }

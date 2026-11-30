@@ -1,47 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class oab implements pab, hyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+public final class oab {
+    public int a;
+    public View b;
 
-    public /* synthetic */ oab(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public oab() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override // hyc
-    public final InputStream b() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-        }
-        return new FileInputStream(file);
-    }
-
-    @Override // pab
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-        }
-        return BitmapFactory.decodeFile(file.getPath(), options);
+    public final void a(long j, View view, mab mabVar) {
+        int i = wec.t0;
+        this.a = i;
+        this.b = view;
+        ef7 s1 = ef7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = ef7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new bs2(this, j, view, mabVar, s1, (byte) 3));
     }
 }

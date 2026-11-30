@@ -1,69 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class d43 {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
+public interface d43 {
+    boolean a();
 
-    /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public final d43 clone() {
-        d43 d43Var = new d43();
-        d43Var.a = this.a;
-        d43Var.b = this.b;
-        d43Var.c = this.c;
-        d43Var.d = this.d;
-        d43Var.e = this.e;
-        d43Var.f = this.f;
-        d43Var.g = this.g;
-        d43Var.h = this.h;
-        d43Var.i = this.i;
-        d43Var.j = this.j;
-        d43Var.k = this.k;
-        d43Var.l = this.l;
-        d43Var.m = this.m;
-        return d43Var;
-    }
+    void b();
 
-    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.f = f4;
-        this.g = f3;
-        this.i = i;
-        while (true) {
-            int i2 = this.i;
-            if (i2 >= 0) {
-                break;
-            } else {
-                this.i = i2 + 360;
-            }
-        }
-        while (true) {
-            int i3 = this.i;
-            if (i3 < 360) {
-                this.j = f7;
-                this.k = f8;
-                this.d = f9;
-                this.e = f10;
-                this.l = f5;
-                this.m = f6;
-                this.h = z2;
-                return;
-            }
-            this.i = i3 - 360;
-        }
-    }
+    void c();
+
+    boolean d();
+
+    void e();
+
+    void f(float f);
 }

@@ -1,151 +1,53 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class r88 extends q1d {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public dd d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class r88 implements p32 {
+    public final /* synthetic */ t98 a;
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] a(byte[] bArr) {
-        boolean i0;
-        boolean z;
-        int i;
-        int i2;
-        dd ddVar = new dd(bArr.length + 1, (byte) 3);
-        ddVar.n0(bArr);
-        int[] iArr = new int[1];
-        boolean[] zArr = new boolean[1];
-        do {
-            i0 = ddVar.i0(iArr[0]);
-            int i3 = iArr[0];
-            iArr[0] = i3 + 1;
-            if (i0) {
-                int i4 = i3 / 8;
-                ((ByteBuffer) ddVar.c).put(i4, (byte) (ddVar.g0(i4) & (~(1 << (i3 % 8)))));
-            }
-            int o0 = ddVar.o0(iArr, 2);
-            if (o0 == 0) {
-                int i5 = ((iArr[0] + 7) & (-8)) / 8;
-                int g0 = (ddVar.g0(i5) & 255) + ((ddVar.g0(i5 + 1) & 255) << 8);
-                iArr[0] = ((i5 + 4) + g0) << 3;
-                if (g0 == 0) {
-                    z = true;
-                    i = ddVar.b;
-                    i2 = iArr[0];
-                    if (i <= i2 / 8) {
-                        i0 = true;
-                    }
-                    if (i0 && z) {
-                        zArr[0] = true;
-                    }
-                }
-            } else if (o0 == 1) {
-                xk4 xk4Var = xk4.e;
-                sk4 sk4Var = sk4.e;
-                while (true) {
-                    int m = xk4Var.m(ddVar, iArr);
-                    if (m == 256) {
-                        break;
-                    }
-                    if (m < 0 || m > 255) {
-                        de3.e(ddVar, iArr, m);
-                        de3.c(ddVar, iArr, sk4Var);
-                    }
-                }
-            } else {
-                if (o0 != 2) {
-                    throw new v30(String.format("[%s] Bad compression type '11' at the bit index '%d'.", r88.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                iq[] iqVarArr = new iq[2];
-                de3.d(ddVar, iArr, iqVarArr);
-                iq iqVar = iqVarArr[0];
-                iq iqVar2 = iqVarArr[1];
-                while (true) {
-                    int m2 = iqVar.m(ddVar, iArr);
-                    if (m2 == 256) {
-                        break;
-                    }
-                    if (m2 < 0 || m2 > 255) {
-                        de3.e(ddVar, iArr, m2);
-                        de3.c(ddVar, iArr, iqVar2);
-                    }
-                }
-            }
-            z = false;
-            i = ddVar.b;
-            i2 = iArr[0];
-            if (i <= i2 / 8) {
-            }
-            if (i0) {
-                zArr[0] = true;
-            }
-        } while (!i0);
-        if (zArr[0]) {
-            return ddVar.t0(0, km8.g(i2, 1, 8, -3));
-        }
-        int i6 = i2 % 8;
-        if (i6 == 0 || i6 == 6 || i6 == 7) {
-            ddVar.m0(0);
-        }
-        int i7 = iArr[0];
-        iArr[0] = i7 + 3;
-        return ddVar.t0(0, ((i7 + 2) / 8) + 1);
+    public r88(t98 t98Var) {
+        this.a = t98Var;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i != 32768 && bArr.length >= i) {
-            return bArr;
+    @Override // p32
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        t98 t98Var = this.a;
+        TL_stories.StoryItem storyItem = t98Var.E1.a;
+        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            return;
         }
+        accountInstance = t98Var.getAccountInstance();
+        kba.U(i, t98Var.r1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+        t98Var.a0(j2 <= 0);
+    }
+
+    @Override // p32
+    public final void y() {
         try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            Deflater deflater = new Deflater(-1, true);
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr, 0, bArr.length);
-            deflaterOutputStream.close();
-            deflater.end();
-            return a(byteArrayOutputStream.toByteArray());
-        } catch (Exception e2) {
-            throw new p1d(42, b00.i("Failed to compress the message: ", e2.getMessage()), e2);
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.z0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
+            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
     }
 
-    public final byte[] c(byte[] bArr) {
-        dd ddVar = new dd(bArr.length + 4, (byte) 3);
-        ddVar.n0(bArr);
-        ddVar.n0(e);
-        dd ddVar2 = this.d;
-        if (ddVar2 == null) {
-            ddVar2 = new dd(0, (byte) 3);
-            this.d = ddVar2;
-        }
-        int i = ddVar2.b;
-        try {
-            ce3.a(ddVar, ddVar2);
-            dd ddVar3 = this.d;
-            byte[] t0 = ddVar3.t0(i, ddVar3.b);
-            dd ddVar4 = this.d;
-            if (((ByteBuffer) ddVar4.c).capacity() > 0) {
-                int i2 = ddVar4.b;
-                byte[] t02 = ddVar4.t0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(t02);
-                ddVar4.c = wrap;
-                wrap.position(t02.length);
-                ddVar4.b = t02.length;
-            }
-            return t0;
-        } catch (Exception e2) {
-            throw new p1d(43, b00.i("Failed to decompress the message: ", e2.getMessage()), e2);
-        }
+    @Override // p32
+    public final void R() {
+    }
+
+    @Override // p32
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

@@ -1,46 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ded extends a15 {
-    public final Context F;
+public final class ded extends c4 {
+    public static final Parcelable.Creator<ded> CREATOR = new rid(15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
-    public ded(h15 h15Var, i15 i15Var, f0c f0cVar, Context context, Looper looper) {
-        super(45, h15Var, i15Var, f0cVar, context, looper);
-        this.F = context;
-    }
-
-    @Override // hg0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof uje ? (uje) queryLocalInterface : new uje(iBinder);
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.l(parcel, 4, this.c);
+        u2f.l(parcel, 5, this.d);
+        u2f.l(parcel, 6, this.e);
+        u2f.l(parcel, 7, this.f);
+        u2f.l(parcel, 8, this.h);
+        u2f.l(parcel, 9, this.n);
+        u2f.l(parcel, 10, this.r);
+        boolean z = this.s;
+        u2f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        u2f.l(parcel, 12, this.w);
+        u2f.s(parcel, r);
     }
 }

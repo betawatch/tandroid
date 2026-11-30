@@ -1,57 +1,35 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rb9 extends op5 {
-    public static final rb9 e = new rb9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class rb9 {
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    public rb9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        yye.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final int b() {
+        return this.g ? this.b - this.c : this.e;
     }
 
-    @Override // op5, ip5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // ip5
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override // ip5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // ip5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // ip5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

@@ -1,86 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kp2 extends sac {
-    static {
-        sac.h(new kp2());
+public final /* synthetic */ class kp2 implements ph7, mh7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ hq7 d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ kp2(id idVar, e eVar, int i, long j, boolean z) {
+        this.d = idVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    public static tac i(hd7 hd7Var, tf3 tf3Var) {
-        TLRPC.User user = hd7Var.c;
-        if (user != null) {
-            tac K = tac.K(kp2.class);
-            long j = user.id;
-            K.C = j;
-            K.d = (int) (j ^ (j >>> 32));
-            K.H = user;
-            K.I = tf3Var;
-            return K;
+    @Override // mh7
+    public final void A(boolean z) {
+        gk3 gk3Var = (gk3) this.d;
+        TLRPC.Chat chat = (TLRPC.Chat) this.e;
+        gk3Var.Y3(this.a, this.b, chat, this.c, z);
+    }
+
+    @Override // ph7
+    public final void run(long j) {
+        id idVar = (id) this.d;
+        e eVar = (e) this.e;
+        idVar.dismiss();
+        if (j == 0) {
+            return;
         }
-        TLRPC.Chat chat = hd7Var.b;
-        tac K2 = tac.K(kp2.class);
-        long j2 = chat != null ? -chat.id : 0L;
-        K2.C = j2;
-        K2.d = (int) (j2 ^ (j2 >>> 32));
-        K2.H = chat;
-        K2.I = tf3Var;
-        return K2;
+        ef7.s1(this.a).Z2(-j, this.b, false, this.c, new jy((Object) eVar, j, (byte) 1));
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        xf3 xf3Var = (xf3) view;
-        xf3Var.setDialogCellDelegate((tf3) tacVar.I);
-        Object obj = tacVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            xf3Var.R0 = fd2.e0(pdc.t0, chat);
-            TLRPC.Dialog S0 = ce7.s1(pdc.t0).S0(-chat.id);
-            xf3Var.Q0 = S0 == null;
-            if (S0 != null) {
-                xf3Var.setCustomMessageWithoutRebuild(null);
-                xf3Var.f0(S0, 0, 0);
-                return;
-            } else {
-                xf3Var.setCustomMessageWithoutRebuild(sc6.G(chat.participants_count, "Members", new Object[0]));
-                xf3Var.e0(-chat.id, null, 0, false, false);
-                return;
-            }
-        }
-        if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            xf3Var.R0 = fd2.f0(pdc.t0, user);
-            TLRPC.Dialog S02 = ce7.s1(pdc.t0).S0(user.id);
-            xf3Var.Q0 = S02 == null;
-            if (S02 != null) {
-                xf3Var.setCustomMessageWithoutRebuild(null);
-                xf3Var.f0(S02, 0, 0);
-            } else {
-                xf3Var.setCustomMessageWithoutRebuild(sc6.M0(2131753141, null));
-                xf3Var.e0(user.id, null, 0, false, false);
-            }
-        }
-    }
-
-    @Override // sac
-    public final boolean c(tac tacVar, tac tacVar2) {
-        return tacVar.d == tacVar2.d;
-    }
-
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        xf3 xf3Var = new xf3(null, context, false, i, kqbVar);
-        xf3Var.P0 = true;
-        return xf3Var;
-    }
-
-    @Override // sac
-    public final boolean e(tac tacVar, tac tacVar2) {
-        return tacVar.d == tacVar2.d;
+    public /* synthetic */ kp2(gk3 gk3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = gk3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

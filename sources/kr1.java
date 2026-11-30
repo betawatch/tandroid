@@ -9,9 +9,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kr1 extends mlc {
+public final class kr1 extends umc {
     public final /* synthetic */ byte W;
     public final /* synthetic */ Object a0;
 
@@ -22,7 +22,7 @@ public final class kr1 extends mlc {
         this.a0 = obj;
     }
 
-    @Override // mlc
+    @Override // umc
     public final void B(int i) {
         switch (this.W) {
             case 0:
@@ -38,7 +38,7 @@ public final class kr1 extends mlc {
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final int I() {
         switch (this.W) {
             case 10:
@@ -51,7 +51,7 @@ public final class kr1 extends mlc {
     /* JADX WARN: Removed duplicated region for block: B:30:0x008c  */
     /* JADX WARN: Removed duplicated region for block: B:47:0x00c3  */
     /* JADX WARN: Removed duplicated region for block: B:48:? A[RETURN, SYNTHETIC] */
-    @Override // mlc
+    @Override // umc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -66,40 +66,40 @@ public final class kr1 extends mlc {
                 mr1 mr1Var = ((cv1) obj).E1;
                 return mr1Var != null && mr1Var.b > 0.5f;
             case 8:
-                ocb ocbVar = (ocb) obj;
-                View currentView = ocbVar.l1.getCurrentView();
-                if (currentView instanceof jcb) {
+                udb udbVar = (udb) obj;
+                View currentView = udbVar.l1.getCurrentView();
+                if (currentView instanceof pdb) {
                     if (getCurrentPosition() > 0) {
-                        ocbVar.G0();
+                        udbVar.G0();
                     } else {
-                        jcb jcbVar = (jcb) currentView;
-                        ArrayList arrayList = jcbVar.M;
-                        l99 l99Var = jcbVar.f;
-                        if (jcbVar.a == 0 && motionEvent != null && (F = l99Var.F(motionEvent.getX(), motionEvent.getY() - jcbVar.e.getPaddingTop())) != null && (S = RecyclerView.S(F)) >= 0 && S < arrayList.size()) {
-                            zbb zbbVar = (zbb) arrayList.get(S);
-                            if (zbbVar.a == 3 && !zbbVar.n) {
-                                boolean z = sc6.a0;
+                        pdb pdbVar = (pdb) currentView;
+                        ArrayList arrayList = pdbVar.M;
+                        ra9 ra9Var = pdbVar.f;
+                        if (pdbVar.a == 0 && motionEvent != null && (F = ra9Var.F(motionEvent.getX(), motionEvent.getY() - pdbVar.e.getPaddingTop())) != null && (S = RecyclerView.S(F)) >= 0 && S < arrayList.size()) {
+                            fdb fdbVar = (fdb) arrayList.get(S);
+                            if (fdbVar.a == 3 && !fdbVar.n) {
+                                boolean z = xd6.a0;
                                 float x = motionEvent.getX();
-                                if (!z ? x > gl.M(100.0f) : x < jcbVar.getWidth() - gl.M(100.0f)) {
-                                    b = zbbVar.i;
+                                if (!z ? x > hl.M(100.0f) : x < pdbVar.getWidth() - hl.M(100.0f)) {
+                                    b = fdbVar.i;
                                     if (b != -1) {
-                                        ocbVar.G1 = b;
+                                        udbVar.G1 = b;
                                         if (b == 3) {
-                                            if (!ocbVar.r1.isEmpty() && !ocbVar.s1.isEmpty()) {
-                                                ocbVar.H1 = b;
+                                            if (!udbVar.r1.isEmpty() && !udbVar.s1.isEmpty()) {
+                                                udbVar.H1 = b;
                                             }
                                         } else if (b != 4) {
-                                            ocbVar.H1 = b;
-                                        } else if (!ocbVar.n1.isEmpty() && !ocbVar.o1.isEmpty()) {
-                                            ocbVar.H1 = b;
+                                            udbVar.H1 = b;
+                                        } else if (!udbVar.n1.isEmpty() && !udbVar.o1.isEmpty()) {
+                                            udbVar.H1 = b;
                                         }
-                                        jcbVar.g(true);
-                                        jcbVar.f(true);
+                                        pdbVar.g(true);
+                                        pdbVar.f(true);
                                     }
                                     if (b != -1) {
                                         return false;
                                     }
-                                    ocbVar.G0();
+                                    udbVar.G0();
                                 }
                             }
                         }
@@ -116,7 +116,7 @@ public final class kr1 extends mlc {
         }
     }
 
-    @Override // mlc, android.view.View
+    @Override // umc, android.view.View
     public final boolean canScrollHorizontally(int i) {
         switch (this.W) {
             case 4:
@@ -126,19 +126,19 @@ public final class kr1 extends mlc {
         }
     }
 
-    @Override // mlc
-    public final boolean f(MotionEvent motionEvent) {
+    @Override // umc
+    public final boolean g(MotionEvent motionEvent) {
         switch (this.W) {
             case 1:
                 return getCurrentPosition() != 2;
             case 4:
-                return !((zn7) this.a0).x0(false);
+                return !((ep7) this.a0).B0(false);
             default:
-                return super.f(motionEvent);
+                return super.g(motionEvent);
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final boolean i(MotionEvent motionEvent) {
         switch (this.W) {
             case 1:
@@ -150,7 +150,7 @@ public final class kr1 extends mlc {
         }
     }
 
-    @Override // mlc, android.view.View
+    @Override // umc, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.W) {
             case 0:
@@ -160,52 +160,52 @@ public final class kr1 extends mlc {
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void t(View view, View view2, int i, int i2) {
         switch (this.W) {
             case 8:
-                ocb ocbVar = (ocb) this.a0;
-                if (ocbVar.d) {
-                    ocbVar.G0();
+                udb udbVar = (udb) this.a0;
+                if (udbVar.d) {
+                    udbVar.G0();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void v() {
         switch (this.W) {
             case 1:
                 if (getCurrentPosition() == 1) {
-                    ((gp2) this.a0).u1.d.g3.O(false);
+                    ((hp2) this.a0).u1.d.g3.O(false);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void w() {
-        vd9 vd9Var;
+        cf9 cf9Var;
         switch (this.W) {
             case 4:
-                zn7 zn7Var = (zn7) this.a0;
-                if (zn7Var.M && TextUtils.isEmpty(zn7Var.Q)) {
-                    zn7Var.i0();
+                ep7 ep7Var = (ep7) this.a0;
+                if (ep7Var.M && TextUtils.isEmpty(ep7Var.Q)) {
+                    ep7Var.k0();
                     break;
                 }
                 break;
             case 7:
-                if ((getCurrentView() instanceof wd9) && (vd9Var = ((wd9) getCurrentView()).n) != null) {
-                    gl.u1(vd9Var);
+                if ((getCurrentView() instanceof df9) && (cf9Var = ((df9) getCurrentView()).n) != null) {
+                    hl.u1(cf9Var);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void x(boolean z) {
         kr1 kr1Var;
         byte b = this.W;
@@ -218,93 +218,93 @@ public final class kr1 extends mlc {
                 cv1Var.w5();
                 break;
             case 1:
-                ((gp2) obj).b.invalidate();
+                ((hp2) obj).b.invalidate();
                 break;
             case 2:
-                ix3 ix3Var = (ix3) obj;
-                kr1 kr1Var2 = ix3Var.p1;
-                hx3 hx3Var = ix3Var.q1;
-                if (hx3Var != null) {
-                    hx3Var.G = kr1Var2.getPositionAnimated();
-                    hx3Var.invalidate();
+                lx3 lx3Var = (lx3) obj;
+                kr1 kr1Var2 = lx3Var.p1;
+                kx3 kx3Var = lx3Var.q1;
+                if (kx3Var != null) {
+                    kx3Var.G = kr1Var2.getPositionAnimated();
+                    kx3Var.invalidate();
                 }
-                ix3Var.b.invalidate();
+                lx3Var.b.invalidate();
                 invalidate();
-                ix3.C1 = kr1Var2.getCurrentPosition();
+                lx3.C1 = kr1Var2.getCurrentPosition();
                 break;
             case 3:
-                ((dm7) obj).b.invalidate();
+                ((fn7) obj).b.invalidate();
                 break;
             case 4:
-                zn7 zn7Var = (zn7) obj;
-                pn7 pn7Var = zn7Var.x;
-                if (pn7Var != null && (kr1Var = zn7Var.w) != null && !pn7Var.Q) {
+                ep7 ep7Var = (ep7) obj;
+                uo7 uo7Var = ep7Var.x;
+                if (uo7Var != null && (kr1Var = ep7Var.w) != null && !uo7Var.Q) {
                     int currentPosition = kr1Var.getCurrentPosition();
-                    float positionAnimated = zn7Var.w.getPositionAnimated();
+                    float positionAnimated = ep7Var.w.getPositionAnimated();
                     float f = currentPosition;
                     float abs = Math.abs(positionAnimated - f);
-                    pn7 pn7Var2 = zn7Var.x;
+                    uo7 uo7Var2 = ep7Var.x;
                     if (abs < 0.001f) {
-                        pn7Var2.j(1.0f, currentPosition);
+                        uo7Var2.j(1.0f, currentPosition);
                     } else {
-                        pn7Var2.j(abs, positionAnimated > f ? currentPosition + 1 : currentPosition - 1);
+                        uo7Var2.j(abs, positionAnimated > f ? currentPosition + 1 : currentPosition - 1);
                     }
                 }
-                zn7Var.T0();
-                zn7Var.F0(getCurrentPosition());
+                ep7Var.e1();
+                ep7Var.O0(getCurrentPosition());
                 break;
             case 5:
-                g68 g68Var = (g68) obj;
-                float positionAnimated2 = g68Var.J.getPositionAnimated();
-                g68Var.N.setSelected(positionAnimated2);
-                g68Var.e.setProgressToGradient(1.0f - bwe.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
-                g68Var.J0();
-                z58 E0 = g68Var.E0();
-                d51 d51Var = g68Var.R;
-                if (d51Var != null && E0 != null && E0 != g68Var.S) {
-                    g68Var.S = E0;
-                    vn4 vn4Var = E0.e;
-                    d51Var.i((CharSequence) vn4Var.b, true, true);
-                    g68Var.R.g((SpannableStringBuilder) vn4Var.c, true);
+                n78 n78Var = (n78) obj;
+                float positionAnimated2 = n78Var.J.getPositionAnimated();
+                n78Var.N.setSelected(positionAnimated2);
+                n78Var.e.setProgressToGradient(1.0f - xxe.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
+                n78Var.J0();
+                g78 E0 = n78Var.E0();
+                d51 d51Var = n78Var.R;
+                if (d51Var != null && E0 != null && E0 != n78Var.S) {
+                    n78Var.S = E0;
+                    ao4 ao4Var = E0.e;
+                    d51Var.i((CharSequence) ao4Var.b, true, true);
+                    n78Var.R.g((SpannableStringBuilder) ao4Var.c, true);
                     break;
                 }
                 break;
             case 6:
-                ((lk8) obj).e();
+                ((ul8) obj).e();
                 break;
             case 7:
-                ((xd9) obj).b.invalidate();
+                ((ef9) obj).b.invalidate();
                 break;
             case 8:
-                ((ocb) obj).b.invalidate();
+                ((udb) obj).b.invalidate();
                 break;
             case 9:
-                ((bwb) obj).e();
+                ((ixb) obj).e();
                 break;
             default:
-                otc otcVar = (otc) obj;
-                otcVar.e1();
-                tvc tvcVar = otcVar.k0;
-                if (tvcVar != null && tvcVar.i1) {
-                    tvcVar.h0();
+                zuc zucVar = (zuc) obj;
+                zucVar.i1();
+                dxc dxcVar = zucVar.p0;
+                if (dxcVar != null && dxcVar.i1) {
+                    dxcVar.h0();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void z(int i) {
-        hwc hwcVar;
+        sxc sxcVar;
         switch (this.W) {
             case 10:
-                otc otcVar = (otc) this.a0;
-                otcVar.f0 = i;
-                if (i != 1 && (hwcVar = otcVar.j0) != null) {
-                    hwcVar.b(false);
+                zuc zucVar = (zuc) this.a0;
+                zucVar.k0 = i;
+                if (i != 1 && (sxcVar = zucVar.o0) != null) {
+                    sxcVar.b(false);
                 }
                 if (i == 1) {
-                    otcVar.s0.post(new wrc(otcVar, (byte) 3));
+                    zucVar.x0.post(new gtc(zucVar, (byte) 9));
                     break;
                 }
                 break;
@@ -312,8 +312,8 @@ public final class kr1 extends mlc {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kr1(e eVar, Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
+    public /* synthetic */ kr1(e eVar, Context context, trb trbVar, byte b) {
+        super(context, trbVar);
         this.W = b;
         this.a0 = eVar;
     }

@@ -1,23 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qm6 extends qub {
-    public final ju6 e;
-
-    public qm6(ju6 ju6Var) {
-        this.e = ju6Var;
-    }
-
-    @Override // qub
-    public final pub m(int i, pub pubVar, long j) {
-        pubVar.b(pub.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
-        pubVar.j = true;
-        return pubVar;
-    }
-
-    @Override // qub
-    public final int o() {
-        return 1;
+public final class qm6 {
+    public static pm6 a(Object obj, Object obj2) {
+        pm6 pm6Var = (pm6) obj;
+        pm6 pm6Var2 = (pm6) obj2;
+        if (!pm6Var2.isEmpty()) {
+            if (!pm6Var.a) {
+                pm6Var = pm6Var.c();
+            }
+            pm6Var.b();
+            if (!pm6Var2.isEmpty()) {
+                pm6Var.putAll(pm6Var2);
+            }
+        }
+        return pm6Var;
     }
 }

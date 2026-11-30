@@ -1,59 +1,45 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class if2 implements mn6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class if2 implements ResultCallback {
+    public final /* synthetic */ atb a;
+    public final /* synthetic */ gl1 b;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((ljb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-        }
+    public if2(atb atbVar, gl1 gl1Var) {
+        this.a = atbVar;
+        this.b = gl1Var;
     }
 
-    public final void b() {
-        if (this.c) {
-            return;
-        }
-        ((ljb) this.d).getClass();
-        this.b = SystemClock.elapsedRealtime();
-        this.c = true;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        gl1 gl1Var;
+        qz3 qz3Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            gl1Var = this.b;
+            if (!hasNext) {
+                gl1Var.onComplete(null);
+                return;
+            }
+            qz3Var = (qz3) it.next();
+        } while (!this.a.equals(qz3Var.c));
+        qz3Var.k();
+        gl1Var.onComplete(qz3Var);
     }
 
-    @Override // mn6
-    public final void c(qh8 qh8Var) {
-        if (this.c) {
-            a(g());
-        }
-        this.e = qh8Var;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
     }
 
-    @Override // mn6
-    public final qh8 f() {
-        return (qh8) this.e;
-    }
-
-    @Override // mn6
-    public final long g() {
-        long j = this.a;
-        if (!this.c) {
-            return j;
-        }
-        ((ljb) this.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-        return (((qh8) this.e).a == 1.0f ? xec.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
-    }
-
-    @Override // mn6
-    public final boolean h() {
-        return false;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

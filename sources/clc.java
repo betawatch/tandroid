@@ -1,21 +1,31 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class clc extends llc {
-    public final /* synthetic */ mlc u0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public clc(mlc mlcVar, Context context, boolean z, int i, kqb kqbVar) {
-        super(i, kqbVar, context, z);
-        this.u0 = mlcVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class clc {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    @Override // llc
-    public final void f(float f, int i, int i2) {
-        super.f(f, i, i2);
-        this.u0.A(f <= 0.5f ? i : i2, i < i2);
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
+
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

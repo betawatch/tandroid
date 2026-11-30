@@ -1,89 +1,169 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ca7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ce7 b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ef7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ ca7(ce7 ce7Var, long j, TLObject tLObject) {
-        this.b = ce7Var;
-        this.d = j;
-        this.c = tLObject;
+    public /* synthetic */ ca7(ef7 ef7Var, long j, byte b) {
+        this.a = b;
+        this.b = ef7Var;
+        this.c = j;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
+    
+        if (r6 == null) goto L40;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
+    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r6v0, types: [ef7, rf0] */
+    /* JADX WARN: Type inference failed for: r6v10 */
+    /* JADX WARN: Type inference failed for: r6v11 */
+    /* JADX WARN: Type inference failed for: r6v2 */
+    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r6v8 */
+    /* JADX WARN: Type inference failed for: r6v9 */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        Throwable th;
+        SQLiteCursor sQLiteCursor;
         byte b = this.a;
-        long j = this.d;
-        TLObject tLObject = this.c;
-        ce7 ce7Var = this.b;
+        long j = this.c;
+        ?? r6 = this.b;
         switch (b) {
             case 0:
-                ce7Var.k0.l(j);
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerSettings tL_messages_peerSettings = (TLRPC.TL_messages_peerSettings) tLObject;
-                    TLRPC.PeerSettings peerSettings = tL_messages_peerSettings.settings;
-                    ce7Var.j4(tL_messages_peerSettings.users, false);
-                    ce7Var.c4(tL_messages_peerSettings.chats, false);
-                    ce7Var.F4(j, peerSettings);
-                    break;
+                lq7.f(r6.currentAccount).k(lq7.H5, Long.valueOf(j));
+                return;
+            case 1:
+                lq7.f(r6.currentAccount).k(lq7.H5, Long.valueOf(j));
+                return;
+            case 2:
+                lq7.f(r6.currentAccount).k(lq7.H5, Long.valueOf(j));
+                return;
+            case 3:
+                lq7.f(r6.currentAccount).k(lq7.H5, Long.valueOf(j));
+                return;
+            case 4:
+                lq7.f(r6.currentAccount).k(lq7.H5, Long.valueOf(j));
+                return;
+            case 5:
+                lq7.f(r6.currentAccount).k(lq7.H5, Long.valueOf(j));
+                return;
+            case 6:
+                r6.e3(0, j, true);
+                return;
+            case 7:
+                long j2 = -j;
+                r6.P0.delete(j2);
+                r6.q0.delete(j2);
+                r6.r0.e(j2);
+                r6.s0.delete(j2);
+                r6.t0.e(j2);
+                return;
+            case 8:
+                r6.getNotificationCenter().k(80, Long.valueOf(j));
+                return;
+            case 9:
+                long j3 = this.c;
+                ef7 ef7Var = this.b;
+                SQLiteCursor sQLiteCursor2 = null;
+                r1 = null;
+                r1 = null;
+                r1 = null;
+                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
+                try {
+                    try {
+                        sQLiteCursor = ef7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
+                        try {
+                            boolean next = sQLiteCursor.next();
+                            r6 = sQLiteCursor;
+                            if (next) {
+                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                                r6 = sQLiteCursor;
+                                if (byteBufferValue != null) {
+                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                                    r6 = sQLiteCursor;
+                                }
+                            }
+                        } catch (Exception e) {
+                            e = e;
+                            ed4.g(e, true);
+                            r6 = sQLiteCursor;
+                            break;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        sQLiteCursor2 = r6;
+                        if (sQLiteCursor2 != null) {
+                            throw th;
+                        }
+                        sQLiteCursor2.dispose();
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th3) {
+                    th = th3;
+                    if (sQLiteCursor2 != null) {
+                    }
                 }
-                break;
+                r6.dispose();
+                hl.d3(new is6((Object) ef7Var, (Object) messages_savedreactiontags, j3, (byte) 4));
+                return;
+            case 10:
+                r6.n.remove(Long.valueOf(j));
+                return;
+            case 11:
+                r6.getNotificationCenter().k(28, Long.valueOf(j));
+                return;
+            case 12:
+                r6.getNotificationCenter().k(lq7.Z3, Long.valueOf(j));
+                return;
+            case 13:
+                r6.e3(0, j, true);
+                return;
+            case 14:
+                r6.e3(0, j, true);
+                return;
+            case 15:
+                hl.d3(new ca7(r6, j, (byte) 5));
+                return;
+            case 16:
+                r6.getNotificationCenter().k(lq7.a5, Long.valueOf(j), 0L);
+                return;
+            case 17:
+                r6.e3(0, j, true);
+                return;
+            case 18:
+                r6.e3(0, j, true);
+                return;
+            case 19:
+                hl.d3(new ca7(r6, j, (byte) 23));
+                return;
+            case 20:
+                r6.e3(0, j, true);
+                return;
+            case 21:
+                r6.e3(0, j, true);
+                return;
+            case 22:
+                r6.e3(0, j, true);
+                return;
             default:
-                TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
-                TLRPC.User X1 = ce7Var.X1(Long.valueOf(ce7Var.getUserConfig().e()));
-                if (X1 == null) {
-                    X1 = ce7Var.getUserConfig().f();
-                    ce7Var.i4(X1, false, false);
-                } else {
-                    ce7Var.getUserConfig().v(X1);
-                }
-                if (X1 != null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(X1);
-                    ce7Var.getMessagesStorage().n1(arrayList, null, false, true);
-                    if (tL_photos_photo.photo instanceof TLRPC.TL_photo) {
-                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-                        X1.photo = tL_userProfilePhoto;
-                        tL_userProfilePhoto.has_video = !tL_photos_photo.photo.video_sizes.isEmpty();
-                        TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
-                        TLRPC.Photo photo = tL_photos_photo.photo;
-                        userProfilePhoto.photo_id = photo.id;
-                        userProfilePhoto.photo_small = tc4.x(photo.sizes, ep7.f2, false, null, false).location;
-                        X1.photo.photo_big = tc4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
-                        X1.photo.dc_id = tL_photos_photo.photo.dc_id;
-                    } else {
-                        X1.photo = new TLRPC.TL_userProfilePhotoEmpty();
-                    }
-                    TLRPC.UserFull Y1 = ce7Var.Y1(j);
-                    if (Y1 != null) {
-                        Y1.profile_photo = tL_photos_photo.photo;
-                        ce7Var.getMessagesStorage().l2(Y1, false);
-                    }
-                    ce7Var.getUserConfig().f().photo = X1.photo;
-                    ce7Var.i4(X1, false, false);
-                    ce7Var.getNotificationCenter().k(47, new Object[0]);
-                    ep7 notificationCenter = ce7Var.getNotificationCenter();
-                    int i = ce7.s5;
-                    notificationCenter.k(2, Integer.valueOf(ce7.s5));
-                    ce7Var.getNotificationCenter().k(2, 2);
-                    ce7Var.getUserConfig().u(true);
-                    break;
-                }
-                break;
+                r6.getNotificationsController().N(j);
+                return;
         }
-    }
-
-    public /* synthetic */ ca7(ce7 ce7Var, TLObject tLObject, long j) {
-        this.b = ce7Var;
-        this.c = tLObject;
-        this.d = j;
     }
 }

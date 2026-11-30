@@ -1,52 +1,11 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class wjd implements fkd, mmf, ac9 {
-    public static final efe a(Object obj, Object obj2) {
-        efe efeVar = (efe) obj;
-        efe efeVar2 = (efe) obj2;
-        if (!efeVar2.isEmpty()) {
-            if (!efeVar.a) {
-                if (efeVar.isEmpty()) {
-                    efeVar = new efe();
-                } else {
-                    efe efeVar3 = new efe(efeVar);
-                    efeVar3.a = true;
-                    efeVar = efeVar3;
-                }
-            }
-            efeVar.c();
-            if (!efeVar2.isEmpty()) {
-                efeVar.putAll(efeVar2);
-            }
-        }
-        return efeVar;
-    }
+public final class wjd {
+    public final /* synthetic */ zjd a;
 
-    @Override // ac9
-    public final void accept(Object obj, Object obj2) {
-        zje zjeVar = (zje) ((nof) obj).k();
-        i6e i6eVar = new i6e((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = xod.a;
-        obtain.writeStrongBinder(i6eVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            zjeVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
-    }
-
-    @Override // fkd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public wjd(zjd zjdVar) {
+        this.a = zjdVar;
     }
 }

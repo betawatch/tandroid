@@ -1,20 +1,16 @@
 // default package
 
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class e34 extends pp5 {
-    public static final e34 h = new e34(wb9.h, 0);
-
-    @Override // pp5, r3
-    public final Map a() {
-        return this.e;
-    }
-
-    @Override // pp5
-    /* renamed from: m */
-    public final sp5 a() {
-        return this.e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class e34 extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        rqa rqaVar = new rqa(context, null);
+        this.fragmentView = rqaVar;
+        return rqaVar;
     }
 }

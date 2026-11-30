@@ -1,28 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ouc implements at3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uuc b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ ouc(uuc uucVar, byte b) {
-        this.a = b;
-        this.b = uucVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class ouc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final gs1 d;
+    public final /* synthetic */ zuc e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ouc(zuc zucVar, Context context) {
+        super(context);
+        this.e = zucVar;
+        this.d = new gs1(this, (byte) 8);
     }
 
-    @Override // at3
-    public final void a(hsa hsaVar, float f, float f2) {
-        byte b = this.a;
-        uuc uucVar = this.b;
-        switch (b) {
-            case 0:
-                uucVar.c.setScaleX(f);
-                uucVar.c.setScaleY(f);
-                break;
-            default:
-                uucVar.Q = f2;
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.a1();
     }
 }

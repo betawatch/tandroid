@@ -1,30 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class i34 implements jv9 {
-    @Override // jv9
-    public final int a() {
+public final class i34 implements ListIterator {
+    public static final i34 a = new i34();
+
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
         return 0;
     }
 
-    @Override // jv9
-    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
-        ba3Var.setFlags(4);
-        return -4;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        throw new NoSuchElementException();
     }
 
-    @Override // jv9
-    public final boolean k() {
-        return true;
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return -1;
     }
 
-    @Override // jv9
-    public final int o(long j) {
-        return 0;
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // jv9
-    public final void g() {
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

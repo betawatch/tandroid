@@ -1,48 +1,141 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
+import android.text.TextUtils;
+import android.util.Log;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class jed {
-    public static final mf6 a = new mf6("CastDynamiteModule", null);
+    public static final rg6 a = new rg6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
-    public static cfd a(Context context, nd1 nd1Var, ekd ekdVar, HashMap hashMap) {
-        cfd sedVar;
-        efd b = b(context);
-        ws7 ws7Var = new ws7(context.getApplicationContext());
-        Parcel R = b.R();
-        xnd.d(R, ws7Var);
-        xnd.c(R, nd1Var);
-        xnd.d(R, ekdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = yed.b;
-        if (readStrongBinder == null) {
-            sedVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            sedVar = queryLocalInterface instanceof cfd ? (cfd) queryLocalInterface : new sed(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return sedVar;
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    public static efd b(Context context) {
-        try {
-            IBinder b = ft3.c(context, ft3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
+    /* JADX WARN: Removed duplicated region for block: B:12:0x003b  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00e1  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00f3  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static Calendar a(String str) {
+        String substring;
+        String substring2;
+        String str2;
+        boolean isEmpty = TextUtils.isEmpty(str);
+        rg6 rg6Var = a;
+        if (isEmpty) {
+            rg6Var.b("Input string is empty or null", new Object[0]);
+            return null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            rg6Var.b("Input string is empty or null", new Object[0]);
+        } else {
+            try {
+                substring = str.substring(0, 8);
+            } catch (IndexOutOfBoundsException e) {
+                Log.e(rg6Var.a, rg6Var.d("Error extracting the date", new Object[0]), e);
+            }
+            if (!TextUtils.isEmpty(substring)) {
+                rg6Var.b("Invalid date format", new Object[0]);
                 return null;
             }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof efd ? (efd) queryLocalInterface : new efd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (ct3 e) {
-            throw new hi7(e);
+            try {
+                if (TextUtils.isEmpty(str)) {
+                    rg6Var.b("string is empty or null", new Object[0]);
+                } else {
+                    int indexOf = str.indexOf(84);
+                    int i = indexOf + 1;
+                    if (indexOf == 8) {
+                        try {
+                            substring2 = str.substring(i);
+                            if (substring2.length() != 6) {
+                                char charAt = substring2.charAt(6);
+                                String[] strArr = b;
+                                if (charAt == '+' || charAt == '-') {
+                                    int length = substring2.length();
+                                    if (length == strArr[1].length() + 6 || length == strArr[2].length() + 6 || length == strArr[3].length() + 6) {
+                                        substring2 = substring2.replaceAll("([\\+\\-]\\d\\d):(\\d\\d)", "$1$2");
+                                    }
+                                } else if (charAt == 'Z' && substring2.length() == strArr[0].length() + 6) {
+                                    substring2 = substring2.substring(0, substring2.length() - 1).concat("+0000");
+                                }
+                            }
+                        } catch (IndexOutOfBoundsException e2) {
+                            Log.e(rg6Var.a, rg6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
+                        }
+                        if (TextUtils.isEmpty(substring2)) {
+                            substring = se4.q(substring, "T", substring2);
+                            str2 = substring2.length() == 6 ? "yyyyMMdd'T'HHmmss" : c;
+                        } else {
+                            str2 = "yyyyMMdd";
+                        }
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.setTime(new SimpleDateFormat(str2).parse(substring));
+                        return calendar;
+                    }
+                    rg6Var.b("T delimeter is not found", new Object[0]);
+                }
+                calendar.setTime(new SimpleDateFormat(str2).parse(substring));
+                return calendar;
+            } catch (ParseException e3) {
+                Log.e(rg6Var.a, rg6Var.d("Error parsing string", new Object[0]), e3);
+                return null;
+            }
+            substring2 = null;
+            if (TextUtils.isEmpty(substring2)) {
+            }
+            Calendar calendar2 = Calendar.getInstance();
+        }
+        substring = null;
+        if (!TextUtils.isEmpty(substring)) {
+        }
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            z1d z1dVar = (z1d) obj;
+            z1dVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", z1dVar.b.toString());
+                jSONObject.put("width", z1dVar.c);
+                jSONObject.put("height", z1dVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
+        }
+        return jSONArray;
+    }
+
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new z1d(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
         }
     }
 }

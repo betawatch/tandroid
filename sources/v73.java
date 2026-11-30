@@ -1,22 +1,39 @@
 // default package
 
+import android.content.Context;
 import android.net.Uri;
-import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class v73 {
-    public Uri a;
-    public byte b;
-    public byte[] c;
-    public Map d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+public final class v73 implements xj0 {
+    public static final jjb d = g4f.a(new l40((byte) 1));
+    public final lj7 a;
+    public final uh2 b;
+    public final int c;
 
-    public final w73 a() {
-        yye.l(this.a, "The uri must be set.");
-        return new w73(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
+    public v73(ed edVar) {
+        this.b = new uh2((Context) edVar.c);
+        lj7 lj7Var = (lj7) d.get();
+        lj7Var.getClass();
+        this.a = lj7Var;
+        this.c = edVar.b;
+    }
+
+    @Override // xj0
+    public final da6 I(tv6 tv6Var) {
+        byte[] bArr = tv6Var.k;
+        if (bArr != null) {
+            return R(bArr);
+        }
+        Uri uri = tv6Var.n;
+        if (uri == null) {
+            return null;
+        }
+        return this.a.a(new u73(this, uri, (byte) 1));
+    }
+
+    @Override // xj0
+    public final da6 R(byte[] bArr) {
+        return this.a.a(new u73(this, bArr, (byte) 0));
     }
 }

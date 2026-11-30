@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class d2 implements tx2 {
-    public final ux2 a;
+public abstract class d2 implements vx2 {
+    public final wx2 a;
 
-    public d2(ux2 ux2Var) {
-        this.a = ux2Var;
+    public d2(wx2 wx2Var) {
+        this.a = wx2Var;
+    }
+
+    @Override // xx2
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return kt4Var.invoke(obj, this);
+    }
+
+    @Override // xx2
+    public vx2 get(wx2 wx2Var) {
+        return cie.a(this, wx2Var);
     }
 
     @Override // vx2
-    public final Object fold(Object obj, ft4 ft4Var) {
-        return ft4Var.invoke(obj, this);
-    }
-
-    @Override // vx2
-    public tx2 get(ux2 ux2Var) {
-        return x1e.a(this, ux2Var);
-    }
-
-    @Override // tx2
-    public final ux2 getKey() {
+    public final wx2 getKey() {
         return this.a;
     }
 
-    @Override // vx2
-    public vx2 minusKey(ux2 ux2Var) {
-        return x1e.b(this, ux2Var);
+    @Override // xx2
+    public xx2 minusKey(wx2 wx2Var) {
+        return cie.b(this, wx2Var);
     }
 
-    @Override // vx2
-    public final vx2 plus(vx2 vx2Var) {
-        return x1e.c(this, vx2Var);
+    @Override // xx2
+    public final xx2 plus(xx2 xx2Var) {
+        return cie.c(this, xx2Var);
     }
 }

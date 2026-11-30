@@ -1,25 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class bn4 extends ImageButton {
-    public final /* synthetic */ gn4 a;
+public final /* synthetic */ class bn4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ln4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bn4(gn4 gn4Var, Context context) {
-        super(context);
-        this.a = gn4Var;
+    public /* synthetic */ bn4(ln4 ln4Var, byte b) {
+        this.a = b;
+        this.b = ln4Var;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ln4 ln4Var = this.b;
+        switch (b) {
+            case 0:
+                ln4Var.f();
+                break;
+            case 1:
+                ln4Var.f();
+                break;
+            default:
+                ln4Var.f();
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

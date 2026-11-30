@@ -3,6 +3,7 @@
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.os.StatFs;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.messenger.MediaController;
@@ -13,7 +14,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -70,14 +71,14 @@ public final /* synthetic */ class jw1 implements Runnable {
                 chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                ha5 ha5Var = (ha5) obj;
+                lb5 lb5Var = (lb5) obj;
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance != null) {
                     sharedInstance.setAudioOutput(b4);
-                    ha5Var.n5 = Integer.valueOf(b4);
+                    lb5Var.n5 = Integer.valueOf(b4);
                 }
-                e31 e31Var = new e31(ha5Var.F, new f63());
-                Resources resources = ha5Var.getContext().getResources();
+                e31 e31Var = new e31(lb5Var.F, new i63());
+                Resources resources = lb5Var.getContext().getResources();
                 if (b4 == 2) {
                     i = R.drawable.msg_voice_bluetooth;
                 } else if (b4 == 0) {
@@ -86,15 +87,15 @@ public final /* synthetic */ class jw1 implements Runnable {
                     VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                     i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
                 }
-                e31Var.M(resources.getDrawable(i).mutate(), ha5.Y0(b4)).k(ha5Var.g1());
+                e31Var.M(resources.getDrawable(i).mutate(), lb5.Y0(b4)).k(lb5Var.g1());
                 break;
             case 2:
                 LaunchActivity launchActivity = (LaunchActivity) obj;
                 String str = LaunchActivity.C1;
-                if (pdc.h(launchActivity.P).o()) {
+                if (wec.h(launchActivity.P).o()) {
                     try {
-                        SharedPreferences e1 = ce7.e1();
-                        if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.x1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = tc4.A(4)) != null) {
+                        SharedPreferences e1 = ef7.e1();
+                        if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.x1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = zc4.A(4)) != null) {
                             StatFs statFs = new StatFs(A.getAbsolutePath());
                             long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
                             if (b4 > 0) {
@@ -102,7 +103,7 @@ public final /* synthetic */ class jw1 implements Runnable {
                             } else if (availableBlocksLong < 52428800) {
                             }
                             e1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
-                            gl.d3(new u06(launchActivity, b2));
+                            hl.d3(new x16(launchActivity, b2));
                             break;
                         }
                     } catch (Throwable unused) {
@@ -111,26 +112,26 @@ public final /* synthetic */ class jw1 implements Runnable {
                 }
                 break;
             case 3:
-                yd6 yd6Var = (yd6) obj;
-                yd6Var.V.g1(0, -gl.M(b4));
-                yd6Var.M0(false);
+                df6 df6Var = (df6) obj;
+                df6Var.V.g1(0, -hl.M(b4));
+                df6Var.M0(false);
                 break;
             case 4:
                 MediaController mediaController = (MediaController) obj;
-                String[] strArr = MediaController.W1;
-                ep7.f(mediaController.i1).k(ep7.n2, Integer.valueOf(mediaController.h1), Integer.valueOf(b4 == 2 ? 1 : 0));
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                lq7.f(mediaController.i1).k(lq7.n2, Integer.valueOf(mediaController.h1), Integer.valueOf(b4 == 2 ? 1 : 0));
                 break;
             default:
-                ot6 ot6Var = (ot6) obj;
+                qu6 qu6Var = (qu6) obj;
                 try {
-                    SQLiteCursor queryFinalized = ot6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
+                    SQLiteCursor queryFinalized = qu6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
                     if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
                         z = false;
                     } else {
                         TL_account.EmojiStatuses TLdeserialize = TL_account.EmojiStatuses.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                         if (TLdeserialize instanceof TL_account.TL_emojiStatuses) {
-                            ot6Var.E0[b4] = TLdeserialize.hash;
-                            ot6Var.F0[b4] = TLdeserialize.statuses;
+                            qu6Var.E0[b4] = TLdeserialize.hash;
+                            qu6Var.F0[b4] = TLdeserialize.statuses;
                             z = true;
                         } else {
                             z = false;
@@ -139,9 +140,9 @@ public final /* synthetic */ class jw1 implements Runnable {
                             byteBufferValue.reuse();
                         } catch (Exception e) {
                             e = e;
-                            yc4.g(e, true);
-                            ot6Var.H0[b4] = true;
-                            ot6Var.I0[b4] = false;
+                            ed4.g(e, true);
+                            qu6Var.H0[b4] = true;
+                            qu6Var.I0[b4] = false;
                             if (!z) {
                             }
                         }
@@ -151,13 +152,13 @@ public final /* synthetic */ class jw1 implements Runnable {
                     e = e2;
                     z = false;
                 }
-                ot6Var.H0[b4] = true;
-                ot6Var.I0[b4] = false;
+                qu6Var.H0[b4] = true;
+                qu6Var.I0[b4] = false;
                 if (!z) {
-                    gl.d3(new mq6(ot6Var, b3));
+                    hl.d3(new pr6(qu6Var, b3));
                     break;
                 } else {
-                    ot6Var.N(b4, false);
+                    qu6Var.N(b4, false);
                     break;
                 }
                 break;

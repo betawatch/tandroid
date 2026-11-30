@@ -1,77 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dt8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class dt8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ProfileActivity c;
+    public final /* synthetic */ ProfileActivity b;
 
-    public /* synthetic */ dt8(ProfileActivity profileActivity, boolean z, byte b) {
+    public /* synthetic */ dt8(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+        this.b = profileActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        tc5 tc5Var;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
                 RectF rectF = ProfileActivity.Z6;
-                profileActivity.f4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    doa doaVar = profileActivity.U0;
-                    if (doaVar.G.getWidth() != 0 && !doaVar.e.isFocused()) {
-                        doaVar.e.requestFocus();
-                        gl.F3(doaVar.e);
-                    }
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                 }
-                profileActivity.N2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.i3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    gl.W2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    break;
-                }
+                profileActivity.h4(true);
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.h4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
                 break;
             default:
-                if (profileActivity.g0 != null && (tc5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        tc5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    break;
-                }
+                RectF rectF4 = ProfileActivity.Z6;
+                profileActivity.n3(valueAnimator.getAnimatedFraction());
                 break;
         }
     }

@@ -1,65 +1,81 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class j76 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+public final /* synthetic */ class j76 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p76 b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    public /* synthetic */ j76(p76 p76Var, byte b) {
+        this.a = b;
+        this.b = p76Var;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i = this.a;
-        this.a = webPage != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
-        }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
-        }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        p76 p76Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                p76Var.r.h();
+                break;
+            case 1:
+                m8 m8Var = p76Var.s;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                }
+                p76Var.r.b();
+                break;
+            case 2:
+                p76 p76Var2 = this.b;
+                String str = p76Var2.b;
+                boolean z = str != null && str.endsWith("?direct");
+                Context context = p76Var2.getContext();
+                String M0 = xd6.M0(2131748916, null);
+                String str2 = p76Var2.b;
+                String str3 = p76Var2.K;
+                if (str3 == null) {
+                    str3 = xd6.M0(p76Var2.I ? z ? 2131746226 : 2131746227 : 2131746224, null);
+                }
+                m76 m76Var = new m76(p76Var2, context, M0, str2, str3);
+                p76Var2.F = m76Var;
+                m76Var.E0();
+                p76Var2.F.show();
+                m8 m8Var2 = p76Var2.s;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                    break;
+                }
+                break;
+            default:
+                m8 m8Var3 = p76Var.s;
+                if (m8Var3 != null) {
+                    m8Var3.d(true);
+                }
+                e eVar = p76Var.c;
+                if (eVar.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
+                    String M02 = xd6.M0(2131745742, null);
+                    id idVar = alertDialog$Builder.a;
+                    idVar.S = M02;
+                    idVar.U = xd6.M0(2131745745, null);
+                    alertDialog$Builder.j(xd6.M0(2131745743, null), new i76(p76Var, b2));
+                    alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                    TextView textView = (TextView) idVar.c(-1);
+                    if (textView != null) {
+                        vsb.X(textView, xrb.q7, null);
+                    }
+                    alertDialog$Builder.o();
+                    break;
+                }
+                break;
         }
     }
 }

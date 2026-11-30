@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ki0 implements k1a {
+public final class ki0 implements r2a {
     public final mi0 a;
     public final long b;
     public final long c;
@@ -19,23 +19,23 @@ public final class ki0 implements k1a {
         this.f = j5;
     }
 
-    @Override // k1a
+    @Override // r2a
     public final boolean c() {
         return true;
     }
 
-    @Override // k1a
+    @Override // r2a
     public final boolean d() {
         return false;
     }
 
-    @Override // k1a
-    public final j1a e(long j) {
-        m1a m1aVar = new m1a(j, li0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
-        return new j1a(m1aVar, m1aVar);
+    @Override // r2a
+    public final q2a e(long j) {
+        t2a t2aVar = new t2a(j, li0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new q2a(t2aVar, t2aVar);
     }
 
-    @Override // k1a
+    @Override // r2a
     public final long h() {
         return this.b;
     }

@@ -1,27 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum b73 implements es7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    c(2),
-    d(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF43(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF51(5);
+public final class b73 {
+    public final SharedPreferences a;
+    public final mj4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    b73(int i) {
-        this.a = i;
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public b73(mj4 mj4Var) {
+        Boolean bool;
+        Boolean bool2;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        Object obj = new Object();
+        this.c = obj;
+        this.d = new TaskCompletionSource();
+        this.e = false;
+        this.f = false;
+        this.h = new TaskCompletionSource();
+        mj4Var.a();
+        Context context = mj4Var.a;
+        this.b = mj4Var;
+        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
+        this.a = sharedPreferences;
+        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
+            this.f = false;
+            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
+        } else {
+            bool = null;
+        }
+        if (bool == null) {
+            try {
+                packageManager = context.getPackageManager();
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
+            }
+            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
+                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
+                if (bool2 != null) {
+                    this.f = false;
+                    bool = null;
+                } else {
+                    this.f = true;
+                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
+                }
+            }
+            bool2 = null;
+            if (bool2 != null) {
+            }
+        }
+        this.g = bool;
+        synchronized (obj) {
+            if (a()) {
+                this.d.trySetResult(null);
+                this.e = true;
+            }
+        }
     }
 
-    @Override // es7
-    public final int a() {
-        return this.a;
+    public final synchronized boolean a() {
+        boolean z;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
+        }
+        String j = b00.j("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

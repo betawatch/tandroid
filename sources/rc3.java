@@ -1,108 +1,161 @@
 // default package
 
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.SurfaceTexture;
+import android.util.Log;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class rc3 implements n84 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class rc3 implements oo6 {
+    public static rc3 h;
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
     public rc3() {
-        this.a = (byte) 1;
-        this.b = new ij7(ghb.B, 16);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new vkb(this);
     }
 
-    @Override // n84
-    public final n84 a() {
-        switch (this.a) {
-            case 0:
-                return this;
-            default:
-                return (ij7) this.b;
+    public static rc3 b() {
+        rc3 rc3Var = h;
+        if (rc3Var != null) {
+            return rc3Var;
         }
+        rc3 rc3Var2 = new rc3();
+        h = rc3Var2;
+        return rc3Var2;
     }
 
-    @Override // n84
-    public final int b(o84 o84Var, w11 w11Var) {
-        switch (this.a) {
-            case 0:
-                return ((lb3) o84Var).l(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
-            default:
-                return ((ij7) this.b).b(o84Var, w11Var);
+    public static void e(String str) {
+        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
+    }
+
+    public final wh8 a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        for (int i = 0; i < arrayList.size(); i++) {
+            wh8 wh8Var = (wh8) arrayList.get(i);
+            if (wh8Var.g()) {
+                return wh8Var;
+            }
         }
+        return null;
     }
 
-    @Override // n84
-    public final boolean c(o84 o84Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return ((ij7) this.b).c(o84Var);
+    @Override // oo6
+    public final void c(yi8 yi8Var) {
+        oo6 oo6Var = (oo6) this.f;
+        if (oo6Var != null) {
+            oo6Var.c(yi8Var);
+            yi8Var = ((oo6) this.f).f();
         }
+        ((jf2) this.c).c(yi8Var);
     }
 
-    @Override // n84
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                ((ij7) this.b).d(j, j2);
-                break;
+    public final void d() {
+        ((vkb) this.e).j();
+    }
+
+    @Override // oo6
+    public final yi8 f() {
+        oo6 oo6Var = (oo6) this.f;
+        return oo6Var != null ? oo6Var.f() : (yi8) ((jf2) this.c).e;
+    }
+
+    @Override // oo6
+    public final long g() {
+        if (this.a) {
+            return ((jf2) this.c).g();
         }
+        oo6 oo6Var = (oo6) this.f;
+        oo6Var.getClass();
+        return oo6Var.g();
     }
 
-    @Override // n84
-    public final List e() {
-        switch (this.a) {
-            case 0:
-                mp5 mp5Var = op5.b;
-                return rb9.e;
-            default:
-                return ((ij7) this.b).m;
+    @Override // oo6
+    public final boolean h() {
+        if (this.a) {
+            return false;
         }
+        oo6 oo6Var = (oo6) this.f;
+        oo6Var.getClass();
+        return oo6Var.h();
     }
 
-    @Override // n84
-    public final void f(p84 p84Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                o4c e0 = p84Var.e0(0, 3);
-                p84Var.m0(new qc0(-9223372036854775807L));
-                p84Var.D();
-                ip4 ip4Var = (ip4) obj;
-                hp4 a = ip4Var.a();
-                a.s = lh7.n("text/x-unknown");
-                a.k = ip4Var.t;
-                mqb.v(a, e0);
-                break;
-            default:
-                ((ij7) obj).f(new r29((Object) p84Var, (byte) 8));
-                break;
+    public final void i(vg0 vg0Var) {
+        oo6 oo6Var;
+        oo6 k = vg0Var.k();
+        if (k == null || k == (oo6Var = (oo6) this.f)) {
+            return;
         }
+        if (oo6Var != null) {
+            throw new p64(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
+        }
+        this.f = k;
+        this.e = vg0Var;
+        k.c((yi8) ((jf2) this.c).e);
     }
 
-    @Override // n84
-    public final void release() {
-        byte b = this.a;
+    public final void j(wh8 wh8Var, int i) {
+        e("dismissed, prevState=" + i);
+        ((ArrayList) this.c).remove(wh8Var);
+        vkb vkbVar = (vkb) this.e;
+        if (wh8Var == vkbVar.e) {
+            vkbVar.e = null;
+        }
+        if (wh8Var == vkbVar.f) {
+            xh8 xh8Var = vkbVar.g;
+            View view = vkbVar.h;
+            vkbVar.f = null;
+            vkbVar.g = null;
+            vkbVar.h = null;
+            ykb ykbVar = vkbVar.c;
+            if (ykbVar != null) {
+                ykbVar.a(null, null);
+            }
+            if (xh8Var != null) {
+                SurfaceTexture surfaceTexture = xh8Var.a;
+                xh8Var.a = null;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                }
+            }
+            if (view != null) {
+                wh8Var.a.K(view);
+            }
+            LaunchActivity launchActivity = vkbVar.b;
+            if (launchActivity != null && vkbVar.i && hl.G1(launchActivity)) {
+                vkbVar.b.moveTaskToBack(false);
+            }
+            vkbVar.i = false;
+            j46 j46Var = vkbVar.d;
+            if (j46Var != null) {
+                j46Var.b(false);
+            }
+        }
+        d();
     }
 
-    public rc3(ip4 ip4Var) {
-        this.a = (byte) 0;
-        this.b = ip4Var;
+    public final wh8 k(th8 th8Var) {
+        wh8 wh8Var = new wh8(this, th8Var);
+        ((ArrayList) this.c).add(wh8Var);
+        e("register " + th8Var);
+        d();
+        return wh8Var;
     }
 
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i(long j, long j2) {
+    public rc3(n74 n74Var, skb skbVar) {
+        this.d = n74Var;
+        jf2 jf2Var = new jf2();
+        jf2Var.d = skbVar;
+        jf2Var.e = yi8.d;
+        this.c = jf2Var;
+        this.a = true;
     }
 }

@@ -1,47 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kmc implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ mmc c;
+public final class kmc extends tmc {
+    public final /* synthetic */ umc u0;
 
-    public kmc(mmc mmcVar, float f, float f2) {
-        this.c = mmcVar;
-        this.a = f;
-        this.b = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kmc(umc umcVar, Context context, boolean z, int i, trb trbVar) {
+        super(i, trbVar, context, z);
+        this.u0 = umcVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        mmc mmcVar = this.c;
-        if (mmcVar.Q) {
-            mmcVar.N = false;
-            mmcVar.requestLayout();
-            return false;
-        }
-        ValueAnimator valueAnimator = mmcVar.e0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(mmcVar.K, 0.0f);
-        mmcVar.e0 = ofFloat;
-        ofFloat.addUpdateListener(mmcVar.f0);
-        mmcVar.e0.setDuration(300L);
-        mmcVar.e0.start();
-        float measuredWidth = this.a - ((mmcVar.getMeasuredWidth() - (mmcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-        float measuredHeight = this.b - ((mmcVar.getMeasuredHeight() - (mmcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-        mmcVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        mmcVar.setTranslationX(measuredWidth);
-        mmcVar.setTranslationY(measuredHeight);
-        mmcVar.setScaleX(0.23f);
-        mmcVar.setScaleY(0.23f);
-        mmcVar.animate().setListener(null).cancel();
-        mmcVar.animate().setListener(new epb(this, (byte) 18)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(t43.f).start();
-        return false;
+    @Override // tmc
+    public final void f(float f, int i, int i2) {
+        super.f(f, i, i2);
+        this.u0.A(f <= 0.5f ? i : i2, i < i2);
     }
 }

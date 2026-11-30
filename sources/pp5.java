@@ -1,76 +1,62 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class pp5 extends ig0 implements Serializable {
-    public final transient wb9 e;
-    public final transient int f;
+public final class pp5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    public pp5(wb9 wb9Var, int i) {
-        this.e = wb9Var;
-        this.f = i;
-    }
-
-    @Override // r3
-    public final boolean c(Object obj) {
-        return obj != null && super.c(obj);
-    }
-
-    @Override // r3
-    public final Collection e() {
-        return new up5(this);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return (ip5) super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new tp5(this);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        op5 op5Var = (op5) this.e.get(obj);
-        if (op5Var != null) {
-            return op5Var;
+    public pp5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            lp5.z().D(this.a);
         }
-        mp5 mp5Var = op5.b;
-        return rb9.e;
     }
 
-    @Override // r3
-    public final Set j() {
-        wb9 wb9Var = this.e;
-        aq5 aq5Var = wb9Var.b;
-        if (aq5Var != null) {
-            return aq5Var;
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
         }
-        ub9 d = wb9Var.d();
-        wb9Var.b = d;
-        return d;
+        boolean l = lp5.z().l(this.a);
+        if (!lp5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof p59) {
+                        ((p59) drawable).x(false);
+                    } else if (drawable instanceof lm) {
+                        ((lm) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
     }
 
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    @Override // r3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public sp5 a() {
-        return this.e;
+    public pp5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

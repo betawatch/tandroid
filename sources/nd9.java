@@ -1,44 +1,55 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nd9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ kqb d;
-    public final /* synthetic */ ep9 e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class nd9 {
+    public final HashMap a;
 
-    public /* synthetic */ nd9(e eVar, Context context, kqb kqbVar, ep9 ep9Var, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = kqbVar;
-        this.e = ep9Var;
+    public nd9(Set set) {
+        this.a = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            md9 md9Var = (md9) it.next();
+            HashMap hashMap = this.a;
+            md9Var.getClass();
+            hashMap.put(y53.class, md9Var.a);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ep9 ep9Var = this.e;
-        kqb kqbVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
+    public final void a(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new mre();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() != null) {
+                    throw new ClassCastException();
+                }
+                try {
+                    throw null;
+                } catch (RemoteException unused) {
+                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
+                }
+            }
+        }
+    }
+
+    public nd9(byte b) {
         switch (b) {
-            case 0:
-                e31.b0(eVar).c(gl.O2(sc6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 11), kqbVar)).j();
-                gl.d3(ep9Var);
-                break;
-            case 1:
-                e31.b0(eVar).c(gl.O2(sc6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 9), kqbVar)).j();
-                gl.d3(ep9Var);
+            case 2:
+                this.a = new HashMap();
                 break;
             default:
-                e31.b0(eVar).c(gl.O2(sc6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 14), kqbVar)).j();
-                gl.d3(ep9Var);
+                this.a = new HashMap();
                 break;
         }
     }

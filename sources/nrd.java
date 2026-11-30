@@ -1,16 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class nrd {
-    public static final j94 a;
-    public static final j94[] b;
+import java.util.Iterator;
 
-    static {
-        j94 j94Var = new j94("wallet", 1L);
-        j94 j94Var2 = new j94("wallet_biometric_auth_keys", 1L);
-        j94 j94Var3 = new j94("wallet_payment_dynamic_update", 2L);
-        a = j94Var3;
-        b = new j94[]{j94Var, j94Var2, j94Var3, new j94("wallet_1p_initialize_buyflow", 1L), new j94("wallet_warm_up_ui_process", 1L), new j94("wallet_get_setup_wizard_intent", 4L), new j94("wallet_get_payment_card_recognition_intent", 1L)};
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class nrd extends dpd {
+    public final transient wrd c;
+    public final transient qrd d;
+
+    public nrd(wrd wrdVar, qrd qrdVar) {
+        this.c = wrdVar;
+        this.d = qrdVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.c.get(obj) != null;
+    }
+
+    @Override // tnd
+    public final int h(Object[] objArr) {
+        return this.d.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override // dpd, tnd
+    public final kod k() {
+        return this.d;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.c.h;
     }
 }

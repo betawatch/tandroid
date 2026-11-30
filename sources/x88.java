@@ -1,31 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class x88 implements ap7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ gfc b;
-    public final /* synthetic */ ap7[] c;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-    public x88(int i, gfc gfcVar, ap7[] ap7VarArr) {
-        this.a = i;
-        this.b = gfcVar;
-        this.c = ap7VarArr;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class x88 extends scb {
+    public final /* synthetic */ jgb I;
+    public final /* synthetic */ t98 J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x88(t98 t98Var, Context context, z88 z88Var, j63 j63Var, jgb jgbVar) {
+        super(context, z88Var, j63Var);
+        this.J = t98Var;
+        this.I = jgbVar;
     }
 
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ep7.s5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                gfc gfcVar = this.b;
-                if (gfcVar != null) {
-                    gfcVar.a(iArr);
-                }
-                ep7.e().n(this.c[0], i3);
-            }
+    @Override // scb
+    public final void b(boolean z) {
+        p98 p98Var = this.J.G1;
+        if (p98Var != null) {
+            jgb jgbVar = ((agb) p98Var).d;
+            jgbVar.i1 = z;
+            jgbVar.U();
         }
+    }
+
+    @Override // scb
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

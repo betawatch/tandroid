@@ -1,26 +1,40 @@
 // default package
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class odd implements Continuation, p5c, mmf {
-    public static final /* synthetic */ odd a = new odd();
+public abstract class odd {
+    public static final mh0 a = new mh0("GoogleSignInCommon", new String[0]);
 
-    @Override // p5c
-    public final Object apply(Object obj) {
-        return ((hwe) obj).a();
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new ek2(intent);
+    public static void b(Context context) {
+        pdd.x1(context).B1();
+        Set set = d25.a;
+        synchronized (set) {
         }
-        return null;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((d25) it.next()).b();
+        }
+        e25.a();
     }
 }

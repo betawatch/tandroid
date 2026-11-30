@@ -1,49 +1,32 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class aga extends da9 {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class aga implements ngc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xga b;
+    public final /* synthetic */ yt0 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    public /* synthetic */ aga(xga xgaVar, byte b) {
+    public /* synthetic */ aga(yt0 yt0Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = xgaVar;
+        this.b = yt0Var;
+        this.c = document;
     }
 
-    @Override // da9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a21 a21Var;
+    @Override // ngc
+    public final void a(Object obj) {
         byte b = this.a;
-        xga xgaVar = this.b;
+        TLRPC.Document document = this.c;
+        yt0 yt0Var = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    xgaVar.V0();
-                    xgaVar.l2 = xgaVar.k2;
-                }
-                w21 w21Var = w21.x;
-                if (w21Var != null && (a21Var = w21Var.e) != null && (a21Var.getParent() instanceof View) && ((View) w21.x.e.getParent()).getParent() == xgaVar.w1) {
-                    w21.e();
-                    break;
-                }
-                break;
-            case 1:
-                if (i2 != 0) {
-                    xgaVar.V0();
-                    xgaVar.l2 = xgaVar.k2;
-                    break;
-                }
+                yt0Var.a(str, document);
                 break;
             default:
-                if (i2 != 0) {
-                    xgaVar.V0();
-                    xgaVar.l2 = xgaVar.k2;
-                    break;
-                }
+                yt0Var.a(str, document);
                 break;
         }
     }

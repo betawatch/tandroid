@@ -11,15 +11,15 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.SortedSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class g3 extends j3 implements NavigableMap {
-    public final /* synthetic */ pk7 n;
+    public final /* synthetic */ rl7 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g3(pk7 pk7Var, NavigableMap navigableMap) {
-        super(pk7Var, navigableMap);
-        this.n = pk7Var;
+    public g3(rl7 rl7Var, NavigableMap navigableMap) {
+        super(rl7Var, navigableMap);
+        this.n = rl7Var;
     }
 
     @Override // j3
@@ -57,7 +57,7 @@ public final class g3 extends j3 implements NavigableMap {
         return new g3(this.n, e().descendingMap());
     }
 
-    public final jp5 f(Iterator it) {
+    public final nq5 f(Iterator it) {
         if (!it.hasNext()) {
             return null;
         }
@@ -65,7 +65,7 @@ public final class g3 extends j3 implements NavigableMap {
         Collection m = this.n.m();
         m.addAll((Collection) entry.getValue());
         it.remove();
-        return new jp5(entry.getKey(), DesugarCollections.unmodifiableList((List) m));
+        return new nq5(entry.getKey(), DesugarCollections.unmodifiableList((List) m));
     }
 
     @Override // java.util.NavigableMap

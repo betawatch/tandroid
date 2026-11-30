@@ -1,87 +1,60 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class xi9 implements q12 {
-    public final /* synthetic */ s12 a;
-    public final /* synthetic */ gj9 b;
+public final class xi9 implements iqb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ zi9 d;
 
-    public xi9(gj9 gj9Var, s12 s12Var) {
-        this.b = gj9Var;
-        this.a = s12Var;
+    public xi9(zi9 zi9Var, Layout layout, int i, int i2) {
+        this.d = zi9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // q12
-    public final boolean E0() {
-        return false;
+    @Override // iqb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // q12
-    public final void O0(vq0 vq0Var) {
-        ep7.f(this.b.getCurrentAccount()).d(vq0Var);
+    @Override // iqb
+    public final Rect c() {
+        return null;
     }
 
-    @Override // q12
-    public final boolean o() {
-        return false;
+    @Override // iqb
+    public final CharSequence getPrefix() {
+        return null;
     }
 
-    @Override // q12
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        s12 s12Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-        gj9 gj9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            xk9 xk9Var = gj9Var.Q;
-            mk0 mk0Var = xk9Var.j4;
-            xk9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof rp6) {
-                    xk9 xk9Var2 = gj9Var.Q;
-                    if (mk0Var != null) {
-                        xk9Var2.S1(mk0Var, (rp6) obj);
-                    } else {
-                        xk9Var2.d2((rp6) obj);
-                    }
-                } else {
-                    i4++;
-                }
-            }
-        }
-        gj9Var.Q.j4 = null;
-        s12Var.a(true);
+    @Override // iqb
+    public final int getRow() {
+        return 0;
     }
 
-    @Override // q12
-    public final void R() {
+    @Override // iqb
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        mk0 X0 = this.d.c.X0();
+        return (X0 == null || (pageBlock = X0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : cq9.r(richText, null, true);
     }
 
-    @Override // q12
-    public final void V() {
+    @Override // iqb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // q12
-    public final void e0(Object obj) {
-    }
-
-    @Override // q12
-    public final void i0(TLRPC.User user) {
-    }
-
-    @Override // q12
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    @Override // iqb
+    public final int getY() {
+        return this.c;
     }
 }

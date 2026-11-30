@@ -6,26 +6,26 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class a50 extends d50 {
-    public static final Parcelable.Creator<a50> CREATOR = new fpe((byte) 12);
-    public final die a;
-    public final die b;
-    public final die c;
-    public final die d;
-    public final die e;
+    public static final Parcelable.Creator<a50> CREATOR = new xqe((byte) 12);
+    public final wje a;
+    public final wje b;
+    public final wje c;
+    public final wje d;
+    public final wje e;
 
     public a50(byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
-        vye.h(bArr);
-        die o = die.o(bArr.length, bArr);
-        vye.h(bArr2);
-        die o2 = die.o(bArr2.length, bArr2);
-        vye.h(bArr3);
-        die o3 = die.o(bArr3.length, bArr3);
-        vye.h(bArr4);
-        die o4 = die.o(bArr4.length, bArr4);
-        die o5 = bArr5 == null ? null : die.o(bArr5.length, bArr5);
+        r0f.h(bArr);
+        wje o = wje.o(bArr.length, bArr);
+        r0f.h(bArr2);
+        wje o2 = wje.o(bArr2.length, bArr2);
+        r0f.h(bArr3);
+        wje o3 = wje.o(bArr3.length, bArr3);
+        r0f.h(bArr4);
+        wje o4 = wje.o(bArr4.length, bArr4);
+        wje o5 = bArr5 == null ? null : wje.o(bArr5.length, bArr5);
         this.a = o;
         this.b = o2;
         this.c = o3;
@@ -36,16 +36,16 @@ public final class a50 extends d50 {
     public final JSONObject b() {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("clientDataJSON", ivd.b(this.b.p()));
-            jSONObject.put("authenticatorData", ivd.b(this.c.p()));
-            jSONObject.put("signature", ivd.b(this.d.p()));
-            die dieVar = this.e;
-            if (dieVar != null) {
-                jSONObject.put("userHandle", ivd.b(dieVar == null ? null : dieVar.p()));
+            jSONObject.put("clientDataJSON", hxd.b(this.b.p()));
+            jSONObject.put("authenticatorData", hxd.b(this.c.p()));
+            jSONObject.put("signature", hxd.b(this.d.p()));
+            wje wjeVar = this.e;
+            if (wjeVar != null) {
+                jSONObject.put("userHandle", hxd.b(wjeVar == null ? null : wjeVar.p()));
             }
             return jSONObject;
         } catch (JSONException e) {
-            wtb.j("Error encoding AuthenticatorAssertionResponse to JSON object", e);
+            fhc.g("Error encoding AuthenticatorAssertionResponse to JSON object", e);
             return null;
         }
     }
@@ -55,7 +55,7 @@ public final class a50 extends d50 {
             return false;
         }
         a50 a50Var = (a50) obj;
-        return txe.a(this.a, a50Var.a) && txe.a(this.b, a50Var.b) && txe.a(this.c, a50Var.c) && txe.a(this.d, a50Var.d) && txe.a(this.e, a50Var.e);
+        return nze.a(this.a, a50Var.a) && nze.a(this.b, a50Var.b) && nze.a(this.c, a50Var.c) && nze.a(this.d, a50Var.d) && nze.a(this.e, a50Var.e);
     }
 
     public final int hashCode() {
@@ -63,33 +63,33 @@ public final class a50 extends d50 {
     }
 
     public final String toString() {
-        uq9 uq9Var = new uq9(getClass().getSimpleName(), (byte) 25);
-        iee ieeVar = zee.d;
+        er9 er9Var = new er9(getClass().getSimpleName(), (byte) 26);
+        age ageVar = sge.d;
         byte[] p = this.a.p();
-        uq9Var.B(ieeVar.c(p.length, p), "keyHandle");
+        er9Var.B(ageVar.c(p.length, p), "keyHandle");
         byte[] p2 = this.b.p();
-        uq9Var.B(ieeVar.c(p2.length, p2), "clientDataJSON");
+        er9Var.B(ageVar.c(p2.length, p2), "clientDataJSON");
         byte[] p3 = this.c.p();
-        uq9Var.B(ieeVar.c(p3.length, p3), "authenticatorData");
+        er9Var.B(ageVar.c(p3.length, p3), "authenticatorData");
         byte[] p4 = this.d.p();
-        uq9Var.B(ieeVar.c(p4.length, p4), "signature");
-        die dieVar = this.e;
-        byte[] p5 = dieVar == null ? null : dieVar.p();
+        er9Var.B(ageVar.c(p4.length, p4), "signature");
+        wje wjeVar = this.e;
+        byte[] p5 = wjeVar == null ? null : wjeVar.p();
         if (p5 != null) {
-            uq9Var.B(ieeVar.c(p5.length, p5), "userHandle");
+            er9Var.B(ageVar.c(p5.length, p5), "userHandle");
         }
-        return uq9Var.toString();
+        return er9Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.c(parcel, 2, this.a.p());
-        a1f.c(parcel, 3, this.b.p());
-        a1f.c(parcel, 4, this.c.p());
-        a1f.c(parcel, 5, this.d.p());
-        die dieVar = this.e;
-        a1f.c(parcel, 6, dieVar == null ? null : dieVar.p());
-        a1f.s(parcel, r);
+        int r = u2f.r(parcel, 20293);
+        u2f.c(parcel, 2, this.a.p());
+        u2f.c(parcel, 3, this.b.p());
+        u2f.c(parcel, 4, this.c.p());
+        u2f.c(parcel, 5, this.d.p());
+        wje wjeVar = this.e;
+        u2f.c(parcel, 6, wjeVar == null ? null : wjeVar.p());
+        u2f.s(parcel, r);
     }
 }

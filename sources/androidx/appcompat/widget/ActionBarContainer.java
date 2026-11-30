@@ -12,7 +12,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class ActionBarContainer extends FrameLayout {
     public boolean a;
@@ -27,10 +27,10 @@ public class ActionBarContainer extends FrameLayout {
 
     public ActionBarContainer(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        ih5 ih5Var = new ih5(this);
-        WeakHashMap weakHashMap = zjc.a;
-        setBackground(ih5Var);
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, e49.a);
+        mi5 mi5Var = new mi5(this);
+        WeakHashMap weakHashMap = hlc.a;
+        setBackground(mi5Var);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, k59.a);
         boolean z = false;
         this.d = obtainStyledAttributes.getDrawable(0);
         this.e = obtainStyledAttributes.getDrawable(2);
@@ -271,7 +271,7 @@ public class ActionBarContainer extends FrameLayout {
         return null;
     }
 
-    public void setTabContainer(ox9 ox9Var) {
+    public void setTabContainer(vy9 vy9Var) {
     }
 
     public ActionBarContainer(Context context) {

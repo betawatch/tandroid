@@ -1,35 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class g05 {
-    public byte a;
-    public final int[] b = new int[8];
-    public float c;
-    public float d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+import android.view.View;
 
-    public static long b(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class g05 implements hb9 {
+    public final /* synthetic */ n05 a;
+
+    public g05(n05 n05Var) {
+        this.a = n05Var;
     }
 
-    public final long a() {
-        long b = b(this.a, -3750763034362895579L);
-        for (int i : this.b) {
-            b = b(i, b);
-        }
-        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
+    @Override // hb9
+    public final void b(View view) {
+        this.a.i++;
+    }
+
+    @Override // hb9
+    public final void c() {
+        this.a.i++;
     }
 }

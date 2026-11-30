@@ -1,35 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ft6 implements RequestDelegate {
+public final /* synthetic */ class ft6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ rf0 d;
+    public final /* synthetic */ qu6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ ft6(rf0 rf0Var, boolean z, long j, byte b) {
+    public /* synthetic */ ft6(qu6 qu6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.d = rf0Var;
-        this.b = z;
-        this.c = j;
+        this.b = qu6Var;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        rf0 rf0Var = this.d;
+        ArrayList arrayList = this.c;
+        qu6 qu6Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new k61(rf0Var, (Object) tLObject, this.b, this.c, (byte) 4));
+                qu6Var.getNotificationCenter().k(57, Long.valueOf(a77.B0(((a77) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
                 break;
             default:
-                gl.d3(new k61(rf0Var, (Object) tLObject, this.b, this.c, (byte) 5));
-                break;
+                try {
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    ik6 ik6Var = new ik6();
+                    ik6 ik6Var2 = new ik6();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        try {
+                            uh7.c((TLRPC.Message) arrayList.get(i), ik6Var, ik6Var2);
+                        } catch (Exception e) {
+                            qu6Var.getMessagesStorage().p(e, true);
+                        }
+                    }
+                    qu6Var.getMessagesStorage().K0(ik6Var, ik6Var2, arrayList2, arrayList3, 0);
+                    break;
+                } catch (Exception e2) {
+                    ed4.g(e2, true);
+                    return;
+                }
         }
     }
 }

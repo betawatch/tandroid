@@ -1,27 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d76 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h76 b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ d76(h76 h76Var, byte b) {
-        this.a = b;
-        this.b = h76Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class d76 implements Parcelable {
+    public static final Parcelable.Creator<d76> CREATOR = new h31((byte) 24);
+    public int a;
+    public int b;
+    public boolean c;
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h76 h76Var = this.b;
-        switch (b) {
-            case 0:
-                h76Var.b();
-                break;
-            default:
-                h76Var.c();
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
     }
 }

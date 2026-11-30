@@ -9,9 +9,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class r32 extends k99 {
+public final class r32 extends qa9 {
     public final /* synthetic */ byte c;
     public final Context d;
     public ArrayList e;
@@ -19,25 +19,25 @@ public final class r32 extends k99 {
     public Object h;
     public final /* synthetic */ Object n;
 
-    public r32(ty2 ty2Var, Context context, HashMap hashMap) {
+    public r32(vy2 vy2Var, Context context, HashMap hashMap) {
         this.c = (byte) 1;
-        this.n = ty2Var;
+        this.n = vy2Var;
         this.f = new ArrayList();
         this.d = context;
         Iterator it = hashMap.values().iterator();
         while (it.hasNext()) {
             Iterator it2 = ((List) it.next()).iterator();
             while (it2.hasNext()) {
-                this.f.add((py2) it2.next());
+                this.f.add((ry2) it2.next());
             }
         }
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
         switch (this.c) {
             case 0:
-                if (na9Var.f != 1) {
+                if (ub9Var.f != 1) {
                 }
                 break;
         }
@@ -52,13 +52,13 @@ public final class r32 extends k99 {
         if (i < size) {
             return (s32) arrayList2.get(i);
         }
-        if (!this.f.isEmpty() || arrayList.isEmpty() || i == size || i == size + 1 || (k = ks2.k(2, i, arrayList2)) >= arrayList.size()) {
+        if (!this.f.isEmpty() || arrayList.isEmpty() || i == size || i == size + 1 || (k = ls2.k(2, i, arrayList2)) >= arrayList.size()) {
             return null;
         }
         return (s32) arrayList.get(k);
     }
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         switch (this.c) {
             case 0:
@@ -77,7 +77,7 @@ public final class r32 extends k99 {
         }
     }
 
-    @Override // r99
+    @Override // xa9
     public final int d(int i) {
         switch (this.c) {
             case 0:
@@ -94,12 +94,12 @@ public final class r32 extends k99 {
         }
     }
 
-    @Override // r99
+    @Override // xa9
     public final void f() {
         switch (this.c) {
             case 0:
                 super.f();
-                ((z32) this.n).X();
+                ((z32) this.n).Y();
                 break;
             default:
                 super.f();
@@ -107,77 +107,77 @@ public final class r32 extends k99 {
         }
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
         byte b = this.c;
         Object obj = this.n;
         String str = null;
         switch (b) {
             case 0:
                 z32 z32Var = (z32) obj;
-                int i2 = na9Var.f;
-                View view = na9Var.a;
+                int i2 = ub9Var.f;
+                View view = ub9Var.a;
                 if (i2 == 0) {
-                    kg5 kg5Var = (kg5) view;
+                    oh5 oh5Var = (oh5) view;
                     if (!z32Var.d0) {
-                        kg5Var.setText(sc6.M0(2131746087, null));
+                        oh5Var.setText(xd6.M0(2131746087, null));
                         break;
                     } else {
-                        kg5Var.setText(sc6.M0(2131746086, null));
+                        oh5Var.setText(xd6.M0(2131746086, null));
                         break;
                     }
                 } else if (i2 == 1) {
                     s32 E = E(i);
-                    mha mhaVar = (mha) view;
+                    sia siaVar = (sia) view;
                     int i3 = E.a;
                     if (i3 != 0) {
-                        mhaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
+                        siaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
                     } else {
-                        mhaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
+                        siaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
                     }
                     File file = E.f;
                     if (file == null) {
-                        mhaVar.b(false, !z32Var.V);
+                        siaVar.b(false, !z32Var.V);
                         break;
                     } else {
-                        mhaVar.b(z32Var.S.containsKey(file.toString()), !z32Var.V);
+                        siaVar.b(z32Var.S.containsKey(file.toString()), !z32Var.V);
                         break;
                     }
                 }
                 break;
             default:
-                py2 py2Var = (py2) this.e.get(i);
-                gpb gpbVar = (gpb) na9Var.a;
-                CharSequence m = yv3.m(ty2.Y(py2Var), gpbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
-                if (((ty2) obj).h) {
-                    str = "+" + py2Var.c;
+                ry2 ry2Var = (ry2) this.e.get(i);
+                oqb oqbVar = (oqb) ub9Var.a;
+                CharSequence m = bw3.m(vy2.Z(ry2Var), oqbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+                if (((vy2) obj).h) {
+                    str = "+" + ry2Var.c;
                 }
-                gpbVar.c(m, str, false, false);
+                oqbVar.c(m, str, false, false);
                 break;
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View kg5Var;
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        View oh5Var;
         byte b = this.c;
         Context context = this.d;
         switch (b) {
             case 0:
-                kqb kqbVar = ((z32) this.n).a;
+                trb trbVar = ((z32) this.n).a;
                 if (i == 0) {
-                    kg5Var = new kg5(context, kqbVar);
+                    oh5Var = new oh5(context, trbVar);
                 } else if (i == 1) {
-                    kg5Var = new mha(1, kqbVar, context);
+                    oh5Var = new sia(1, trbVar, context);
                 } else if (i != 2) {
-                    kg5Var = new View(context);
-                    kg5Var.setTag(-33024);
+                    oh5Var = new View(context);
+                    oh5Var.setTag(-33024);
                 } else {
-                    kg5Var = new efa(context, (ck9) null);
+                    oh5Var = new kga(context, (jl9) null);
                 }
-                return new v89(kg5Var);
+                return new ba9(oh5Var);
             default:
-                return new v89(ty2.X(context));
+                return new ba9(vy2.Y(context));
         }
     }
 

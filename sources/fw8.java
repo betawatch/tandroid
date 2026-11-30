@@ -1,26 +1,111 @@
 // default package
 
-import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class fw8 extends kxa {
-    public final /* synthetic */ byte y3;
-    public final /* synthetic */ gw8 z3;
+public final class fw8 {
+    public static final float[] m = new ColorMatrix().getArray();
+    public static final float[] n;
+    public static final jnf o;
+    public final b05 a;
+    public final a05 b;
+    public final ll0 c;
+    public final ll0 d;
+    public final ll0 e;
+    public final h15 f;
+    public final gc9 g;
+    public final gc9 h;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fw8(gw8 gw8Var, Context context, int i, long j, kqb kqbVar, byte b) {
-        super(context, i, j, kqbVar, null);
-        this.y3 = b;
-        this.z3 = gw8Var;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        hl.i(colorMatrix, 0.65f);
+        hl.m2(colorMatrix, 0.5f);
+        n = colorMatrix.getArray();
+        o = new jnf((byte) 23);
     }
 
-    @Override // kxa, nx0, ag0
-    public final e31 j() {
-        byte b = this.y3;
-        gw8 gw8Var = this.z3;
-        switch (b) {
+    public fw8(n05 n05Var, eg0 eg0Var) {
+        gc9 gc9Var = new gc9(0, false);
+        this.g = gc9Var;
+        gc9 gc9Var2 = new gc9(0, false);
+        this.h = gc9Var2;
+        if (Build.VERSION.SDK_INT >= 31) {
+            eg0Var.l = true;
+            b05 b05Var = eg0Var.g;
+            this.a = b05Var;
+            this.b = b05Var != null ? b05Var.d(4) : null;
+        } else {
+            this.a = null;
+            this.b = null;
         }
-        return e31.b0(gw8Var.a.a);
+        ew8 ew8Var = new ew8(this, null);
+        ew8 ew8Var2 = new ew8(this, new dw8(eg0Var.c));
+        ll0 ll0Var = new ll0(ew8Var, ew8Var, ew8Var);
+        ll0Var.j = n05Var;
+        ll0Var.g = gc9Var;
+        ll0Var.f = gc9Var2;
+        this.c = ll0Var;
+        ll0 ll0Var2 = new ll0(ew8Var2, ew8Var2, ew8Var2);
+        ll0Var2.j = n05Var;
+        ll0Var2.g = gc9Var;
+        ll0Var2.f = gc9Var2;
+        this.d = ll0Var2;
+        ll0Var2.k = true;
+        h15 h15Var = new h15(ew8Var2, new dw8(eg0Var.f));
+        this.f = h15Var;
+        ll0 ll0Var3 = new ll0(h15Var, h15Var, h15Var);
+        ll0Var3.j = n05Var;
+        ll0Var3.g = gc9Var;
+        ll0Var3.f = gc9Var2;
+        this.e = ll0Var3;
+        ll0Var3.k = true;
+    }
+
+    public final void a() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            ((jl0) it.next()).updateColors();
+        }
+        Iterator it2 = this.g.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
+    }
+
+    public final void b(float f) {
+        b05 b05Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.k != f) {
+            this.k = f;
+            if (Build.VERSION.SDK_INT >= 31 && (b05Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = m;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = hl.S1(fArr[i], n[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
+                } else {
+                    colorMatrixColorFilter = null;
+                }
+                if (b05Var.k != colorMatrixColorFilter) {
+                    b05Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < b05Var.b; i2++) {
+                        ((zz4) b05Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
+                }
+            }
+            a();
+        }
     }
 }

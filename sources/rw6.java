@@ -1,196 +1,352 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.support.v4.media.MediaDescriptionCompat;
+import android.content.Context;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$RouteCallback;
+import android.media.RouteDiscoveryPreference;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Messenger;
+import android.text.TextUtils;
+import android.util.ArrayMap;
+import android.util.ArraySet;
 import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rw6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public final /* synthetic */ ax6 d;
+public final class rw6 extends hy6 {
+    public final mw6 E;
+    public final h40 F;
+    public ArrayList G;
+    public final ArrayMap H;
+    public final MediaRouter2 r;
+    public final bj4 s;
+    public final ArrayMap w;
+    public final MediaRouter2$RouteCallback x;
+    public final qw6 y;
 
-    public rw6(ax6 ax6Var) {
-        this.d = ax6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = ax6Var.c0;
-        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = ax6Var.c0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    static {
+        Log.isLoggable("MR2Provider", 3);
     }
 
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
-            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
+    public rw6(Context context, bj4 bj4Var) {
+        super(context, null);
+        this.w = new ArrayMap();
+        this.y = new qw6(this);
+        this.E = new mw6(this);
+        this.G = new ArrayList();
+        this.H = new ArrayMap();
+        this.r = MediaRouter2.getInstance(context);
+        this.s = bj4Var;
+        this.F = new h40(new Handler(Looper.getMainLooper()), (byte) 0);
+        if (Build.VERSION.SDK_INT >= 34) {
+            this.x = new pw6(this, (byte) 1);
         } else {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            openConnection.setConnectTimeout(30000);
-            openConnection.setReadTimeout(30000);
-            openInputStream = openConnection.getInputStream();
+            this.x = new pw6(this, (byte) 0);
         }
-        if (openInputStream == null) {
+    }
+
+    public static Messenger n(MediaRouter2.RoutingController routingController) {
+        Bundle controlHints = routingController.getControlHints();
+        if (controlHints == null) {
             return null;
         }
-        return new BufferedInputStream(openInputStream);
+        return (Messenger) controlHints.getParcelable("androidx.mediarouter.media.KEY_MESSENGER");
     }
 
-    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00ab: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:172), block:B:61:0x00ab */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00f2  */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        BufferedInputStream bufferedInputStream;
-        InputStream inputStream2 = null;
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            Uri uri = this.b;
-            try {
-                if (uri != null) {
-                    try {
-                        bufferedInputStream = a(uri);
-                        try {
-                            try {
-                                if (bufferedInputStream == null) {
-                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                    if (bufferedInputStream == null) {
-                                        return null;
-                                    }
-                                } else {
-                                    BitmapFactory.Options options = new BitmapFactory.Options();
-                                    options.inJustDecodeBounds = true;
-                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                    if (options.outWidth != 0 && options.outHeight != 0) {
-                                        try {
-                                            bufferedInputStream.reset();
-                                        } catch (IOException unused) {
-                                            bufferedInputStream.close();
-                                            bufferedInputStream = a(uri);
-                                            if (bufferedInputStream == null) {
-                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                                if (bufferedInputStream == null) {
-                                                    return null;
-                                                }
-                                            }
-                                        }
-                                        options.inJustDecodeBounds = false;
-                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.d.E.getResources().getDimensionPixelSize(R.dimen.mr_cast_meta_art_size)));
-                                        if (!isCancelled()) {
-                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                            try {
-                                                bufferedInputStream.close();
-                                            } catch (IOException unused2) {
-                                            }
-                                        }
-                                        bufferedInputStream.close();
-                                        return null;
-                                    }
-                                }
-                                bufferedInputStream.close();
-                                return null;
-                            } catch (IOException unused3) {
-                                return null;
-                            }
-                        } catch (IOException e) {
-                            e = e;
-                            Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
-                            if (bufferedInputStream != null) {
-                                try {
-                                    bufferedInputStream.close();
-                                } catch (IOException unused4) {
-                                }
-                            }
-                            bitmap = null;
-                            if (bitmap == null) {
-                            }
-                            if (bitmap != null) {
-                                rz7 rz7Var = new rz7(bitmap);
-                                rz7Var.a = (byte) 1;
-                                ArrayList arrayList = (ArrayList) rz7Var.a().b;
-                                this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((sz7) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
-                            }
-                            return bitmap;
-                        }
-                    } catch (IOException e2) {
-                        e = e2;
-                        bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (inputStream2 != null) {
-                            try {
-                                inputStream2.close();
-                            } catch (IOException unused5) {
-                            }
-                        }
-                        throw th;
-                    }
-                }
-                bitmap = null;
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream2 = inputStream;
+    public static String p(gy6 gy6Var) {
+        MediaRouter2.RoutingController routingController;
+        if ((gy6Var instanceof nw6) && (routingController = ((nw6) gy6Var).g) != null) {
+            return routingController.getId();
+        }
+        return null;
+    }
+
+    @Override // hy6
+    public final fy6 c(String str) {
+        Iterator it = this.w.entrySet().iterator();
+        while (it.hasNext()) {
+            nw6 nw6Var = (nw6) ((Map.Entry) it.next()).getValue();
+            if (TextUtils.equals(str, nw6Var.f)) {
+                return nw6Var;
             }
         }
-        if (bitmap == null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
-            return null;
-        }
-        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
-            rz7 rz7Var2 = new rz7(bitmap);
-            rz7Var2.a = (byte) 1;
-            ArrayList arrayList2 = (ArrayList) rz7Var2.a().b;
-            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((sz7) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
-        }
-        return bitmap;
+        return null;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        ax6 ax6Var = this.d;
-        ax6Var.d0 = null;
-        Bitmap bitmap2 = ax6Var.e0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(ax6Var.f0, uri)) {
+    @Override // hy6
+    public final gy6 d(String str) {
+        return new ow6((String) this.H.get(str), null);
+    }
+
+    @Override // hy6
+    public final gy6 e(String str, String str2) {
+        String str3 = (String) this.H.get(str);
+        for (nw6 nw6Var : this.w.values()) {
+            if (TextUtils.equals(str2, nw6Var.p())) {
+                return new ow6(str3, nw6Var);
+            }
+        }
+        Log.w("MR2Provider", "Could not find the matching GroupRouteController. routeId=" + str + ", routeGroupId=" + str2);
+        return new ow6(str3, null);
+    }
+
+    @Override // hy6
+    public final void f(mx6 mx6Var) {
+        RouteDiscoveryPreference build;
+        String str;
+        int i = qy6.c == null ? 0 : qy6.c().B;
+        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.x;
+        mw6 mw6Var = this.E;
+        qw6 qw6Var = this.y;
+        if (i <= 0) {
+            this.r.unregisterRouteCallback(mediaRouter2$RouteCallback);
+            this.r.unregisterTransferCallback(qw6Var);
+            this.r.unregisterControllerCallback(mw6Var);
             return;
         }
-        ax6Var.e0 = bitmap3;
-        ax6Var.h0 = bitmap;
-        ax6Var.f0 = uri;
-        ax6Var.i0 = this.c;
-        ax6Var.g0 = true;
-        ax6Var.k();
+        sy6 sy6Var = qy6.c().u;
+        boolean z = sy6Var == null ? false : sy6Var.d;
+        if (mx6Var == null) {
+            mx6Var = new mx6(iy6.c, false);
+        }
+        mx6Var.a();
+        ArrayList c = mx6Var.b.c();
+        if (!z) {
+            c.remove("android.media.intent.category.LIVE_AUDIO");
+        } else if (!c.contains("android.media.intent.category.LIVE_AUDIO")) {
+            c.add("android.media.intent.category.LIVE_AUDIO");
+        }
+        zh2 zh2Var = new zh2();
+        zh2Var.a(c);
+        iy6 b = zh2Var.b();
+        boolean b2 = mx6Var.b();
+        if (b == null) {
+            wd6.i("selector must not be null");
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putBundle("selector", b.a);
+        bundle.putBoolean("activeScan", b2);
+        MediaRouter2 mediaRouter2 = this.r;
+        b.a();
+        if (b.b.contains(null)) {
+            gd3.c();
+            build = new RouteDiscoveryPreference.Builder(new ArrayList(), false).build();
+        } else {
+            boolean z2 = bundle.getBoolean("activeScan");
+            ArrayList arrayList = new ArrayList();
+            ArrayList c2 = b.c();
+            int size = c2.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = c2.get(i2);
+                i2++;
+                str = (String) obj;
+                str.getClass();
+                switch (str) {
+                    case "android.media.intent.category.REMOTE_PLAYBACK":
+                        str = "android.media.route.feature.REMOTE_PLAYBACK";
+                        break;
+                    case "android.media.intent.category.LIVE_AUDIO":
+                        str = "android.media.route.feature.LIVE_AUDIO";
+                        break;
+                    case "android.media.intent.category.LIVE_VIDEO":
+                        str = "android.media.route.feature.LIVE_VIDEO";
+                        break;
+                }
+                arrayList.add(str);
+            }
+            build = new RouteDiscoveryPreference.Builder(arrayList, z2).build();
+        }
+        h40 h40Var = this.F;
+        mediaRouter2.registerRouteCallback(h40Var, mediaRouter2$RouteCallback, build);
+        this.r.registerTransferCallback(h40Var, qw6Var);
+        this.r.registerControllerCallback(h40Var, mw6Var);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPreExecute() {
-        ax6 ax6Var = this.d;
-        ax6Var.g0 = false;
-        ax6Var.h0 = null;
-        ax6Var.i0 = 0;
+    public final MediaRoute2Info o(String str) {
+        if (str == null) {
+            return null;
+        }
+        ArrayList arrayList = this.G;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            MediaRoute2Info f = wd6.f(obj);
+            if (TextUtils.equals(f.getId(), str)) {
+                return f;
+            }
+        }
+        return null;
+    }
+
+    public final void q() {
+        ArrayList arrayList = new ArrayList();
+        ArraySet arraySet = new ArraySet();
+        Iterator<MediaRoute2Info> it = this.r.getRoutes().iterator();
+        while (it.hasNext()) {
+            MediaRoute2Info f = wd6.f(it.next());
+            if (f != null && !arraySet.contains(f) && !f.isSystemRoute()) {
+                arraySet.add(f);
+                arrayList.add(f);
+            }
+        }
+        if (arrayList.equals(this.G)) {
+            return;
+        }
+        this.G = arrayList;
+        ArrayMap arrayMap = this.H;
+        arrayMap.clear();
+        ArrayList arrayList2 = this.G;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            MediaRoute2Info f2 = wd6.f(obj);
+            Bundle extras = f2.getExtras();
+            if (extras == null || extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID") == null) {
+                Log.w("MR2Provider", "Cannot find the original route Id. route=" + f2);
+            } else {
+                arrayMap.put(f2.getId(), extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"));
+            }
+        }
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = this.G;
+        int size2 = arrayList4.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList4.get(i3);
+            i3++;
+            MediaRoute2Info f3 = wd6.f(obj2);
+            kx6 x = foa.x(f3);
+            if (f3 != null) {
+                arrayList3.add(x);
+            }
+        }
+        ArrayList arrayList5 = new ArrayList();
+        if (!arrayList3.isEmpty()) {
+            int size3 = arrayList3.size();
+            while (i < size3) {
+                Object obj3 = arrayList3.get(i);
+                i++;
+                kx6 kx6Var = (kx6) obj3;
+                if (kx6Var == null) {
+                    wd6.i("route must not be null");
+                    return;
+                } else {
+                    if (arrayList5.contains(kx6Var)) {
+                        wd6.i("route descriptor already added");
+                        return;
+                    }
+                    arrayList5.add(kx6Var);
+                }
+            }
+        }
+        g(new ip4(arrayList5, true));
+    }
+
+    public final void r(MediaRouter2.RoutingController routingController) {
+        jx6 jx6Var;
+        nw6 nw6Var = (nw6) this.w.get(routingController);
+        if (nw6Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No selected routes. This may happen when the selected routes become invalid.routingController=" + routingController);
+            return;
+        }
+        ArrayList h = foa.h(selectedRoutes);
+        int i = 0;
+        kx6 x = foa.x(wd6.f(selectedRoutes.get(0)));
+        Bundle controlHints = routingController.getControlHints();
+        String string = this.a.getString(R.string.mr_dialog_default_group_name);
+        kx6 kx6Var = null;
+        if (controlHints != null) {
+            try {
+                String string2 = controlHints.getString("androidx.mediarouter.media.KEY_SESSION_NAME");
+                if (!TextUtils.isEmpty(string2)) {
+                    string = string2;
+                }
+                Bundle bundle = controlHints.getBundle("androidx.mediarouter.media.KEY_GROUP_ROUTE");
+                if (bundle != null) {
+                    kx6Var = new kx6(bundle);
+                }
+            } catch (Exception e) {
+                Log.w("MR2Provider", "Exception while unparceling control hints.", e);
+            }
+        }
+        if (kx6Var == null) {
+            jx6Var = new jx6(routingController.getId(), string);
+            Bundle bundle2 = jx6Var.a;
+            bundle2.putInt("connectionState", 2);
+            bundle2.putInt("playbackType", 1);
+        } else {
+            jx6Var = new jx6(kx6Var);
+        }
+        int volume = routingController.getVolume();
+        Bundle bundle3 = jx6Var.a;
+        bundle3.putInt("volume", volume);
+        bundle3.putInt("volumeMax", routingController.getVolumeMax());
+        bundle3.putInt("volumeHandling", routingController.getVolumeHandling());
+        jx6Var.c.clear();
+        jx6Var.a(x.b());
+        ArrayList arrayList = jx6Var.b;
+        arrayList.clear();
+        if (!h.isEmpty()) {
+            int size = h.size();
+            while (i < size) {
+                Object obj = h.get(i);
+                i++;
+                String str = (String) obj;
+                if (TextUtils.isEmpty(str)) {
+                    wd6.i("groupMemberId must not be empty");
+                    return;
+                } else if (!arrayList.contains(str)) {
+                    arrayList.add(str);
+                }
+            }
+        }
+        kx6 b = jx6Var.b();
+        ArrayList h2 = foa.h(routingController.getSelectableRoutes());
+        ArrayList h3 = foa.h(routingController.getDeselectableRoutes());
+        ip4 ip4Var = (ip4) this.n;
+        if (ip4Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: providerDescriptor is not set.");
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        List<kx6> list = ip4Var.b;
+        if (!list.isEmpty()) {
+            for (kx6 kx6Var2 : list) {
+                String d = kx6Var2.d();
+                arrayList2.add(new ey6(kx6Var2, h.contains(d) ? 3 : 1, h3.contains(d), h2.contains(d), true));
+            }
+        }
+        nw6Var.o = b;
+        nw6Var.l(b, arrayList2);
+    }
+
+    public final void s(String str) {
+        MediaRoute2Info o = o(str);
+        if (o != null) {
+            this.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "transferTo: Specified route not found. routeId=" + str);
     }
 }

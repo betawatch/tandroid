@@ -1,46 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bz4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cz4 b;
-    public final /* synthetic */ y57 c;
-    public final /* synthetic */ TLRPC.TL_messageMediaGiveawayResults d;
+public final class bz4 extends s8a {
+    public final /* synthetic */ qz4 u2;
 
-    public /* synthetic */ bz4(cz4 cz4Var, y57 y57Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
-        this.a = b;
-        this.b = cz4Var;
-        this.c = y57Var;
-        this.d = tL_messageMediaGiveawayResults;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bz4(qz4 qz4Var, Context context, int i, TL_stars.StarGift starGift, long j, wy4 wy4Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, wy4Var, z, z2);
+        this.u2 = qz4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
-        y57 y57Var = this.c;
-        cz4 cz4Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new bz4(cz4Var, y57Var, tL_messageMediaGiveawayResults, (byte) 1));
-                break;
-            default:
-                ec2 ec2Var = cz4Var.c;
-                if (y57.B0(y57Var.k) != (-tL_messageMediaGiveawayResults.channel_id)) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
-                    bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
-                    LaunchActivity.Q().presentFragment(new cv1(bundle));
-                    break;
-                } else {
-                    ec2Var.getDelegate().H(ec2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
-                    break;
-                }
-        }
+    @Override // s8a
+    public final e31 a1() {
+        qz4 qz4Var = this.u2;
+        return new e31(qz4Var.c, qz4Var.J0);
     }
 }

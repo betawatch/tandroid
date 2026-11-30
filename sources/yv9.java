@@ -1,40 +1,12 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class yv9 implements h46, Closeable {
-    public final String a;
-    public final xv9 b;
-    public boolean c;
+public final /* synthetic */ class yv9 extends wt4 implements mt4 {
+    public static final yv9 a = new yv9(3, pn4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    public yv9(String str, xv9 xv9Var) {
-        this.a = str;
-        this.b = xv9Var;
-    }
-
-    public final void a(oo ooVar, c46 c46Var) {
-        ooVar.getClass();
-        c46Var.getClass();
-        if (this.c) {
-            wtb.i("Already attached to lifecycleOwner");
-            return;
-        }
-        this.c = true;
-        c46Var.a(this);
-        ooVar.f(this.a, this.b.e);
-    }
-
-    @Override // h46
-    public final void b(k46 k46Var, a46 a46Var) {
-        if (a46Var == a46.ON_DESTROY) {
-            this.c = false;
-            k46Var.m().b(this);
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // mt4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((pn4) obj).c(obj2, (kx2) obj3);
     }
 }

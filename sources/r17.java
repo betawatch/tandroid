@@ -1,10 +1,7 @@
 // default package
 
-import android.content.BroadcastReceiver;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class r17 extends BroadcastReceiver {
-    public static final /* synthetic */ int a = 0;
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public interface r17 {
+    void e(yj8 yj8Var, cz6 cz6Var);
 }

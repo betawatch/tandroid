@@ -1,43 +1,20 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class af4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AlertDialog$Builder b;
+public final class af4 extends FrameLayout {
+    public nta a;
 
-    public /* synthetic */ af4(AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = alertDialog$Builder;
+    public nta getSubtitleTextView() {
+        return this.a;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
-        switch (b) {
-            case 0:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 1:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 2:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return true;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

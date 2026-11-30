@@ -1,107 +1,200 @@
 // default package
 
+import android.content.res.Resources;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewConfiguration;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.AnimationUtils;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ca6 implements a99, afc {
-    public final /* synthetic */ a78 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ca6 implements View.OnTouchListener {
+    public static final int H = ViewConfiguration.getTapTimeout();
+    public boolean E;
+    public boolean F;
+    public final is3 G;
+    public final p70 a;
+    public final AccelerateInterpolator b;
+    public final is3 c;
+    public p1 d;
+    public final float[] e;
+    public final float[] f;
+    public final int h;
+    public final float[] n;
+    public final float[] r;
+    public final float[] s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public /* synthetic */ ca6(a78 a78Var) {
-        this.a = a78Var;
+    public ca6(is3 is3Var) {
+        p70 p70Var = new p70();
+        p70Var.d = Long.MIN_VALUE;
+        p70Var.f = -1L;
+        p70Var.e = 0L;
+        this.a = p70Var;
+        this.b = new AccelerateInterpolator();
+        float[] fArr = {0.0f, 0.0f};
+        this.e = fArr;
+        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.f = fArr2;
+        float[] fArr3 = {0.0f, 0.0f};
+        this.n = fArr3;
+        float[] fArr4 = {0.0f, 0.0f};
+        this.r = fArr4;
+        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.s = fArr5;
+        this.c = is3Var;
+        float f = Resources.getSystem().getDisplayMetrics().density;
+        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
+        fArr5[0] = f2;
+        fArr5[1] = f2;
+        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
+        fArr4[0] = f3;
+        fArr4[1] = f3;
+        fArr2[0] = Float.MAX_VALUE;
+        fArr2[1] = Float.MAX_VALUE;
+        fArr[0] = 0.2f;
+        fArr[1] = 0.2f;
+        fArr3[0] = 0.001f;
+        fArr3[1] = 0.001f;
+        this.h = H;
+        p70Var.a = (short) 500;
+        p70Var.b = (short) 500;
+        this.G = is3Var;
     }
 
-    @Override // a99
-    public final boolean C(View view) {
+    public static float b(float f, float f2, float f3) {
+        return f > f3 ? f3 : f < f2 ? f2 : f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:7:0x003b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float a(float f, float f2, float f3, int i) {
+        float f4;
+        float interpolation;
+        float b = b(this.e[i] * f2, 0.0f, this.f[i]);
+        float c = c(f2 - f, b) - c(f, b);
+        AccelerateInterpolator accelerateInterpolator = this.b;
+        if (c < 0.0f) {
+            interpolation = -accelerateInterpolator.getInterpolation(-c);
+        } else {
+            if (c <= 0.0f) {
+                f4 = 0.0f;
+                if (f4 != 0.0f) {
+                    return 0.0f;
+                }
+                float f5 = this.n[i];
+                float f6 = this.r[i];
+                float f7 = this.s[i];
+                float f8 = f5 * f3;
+                return f4 > 0.0f ? b(f4 * f8, f6, f7) : -b((-f4) * f8, f6, f7);
+            }
+            interpolation = accelerateInterpolator.getInterpolation(c);
+        }
+        f4 = b(interpolation, -1.0f, 1.0f);
+        if (f4 != 0.0f) {
+        }
+    }
+
+    public final float c(float f, float f2) {
+        if (f2 != 0.0f && f < f2) {
+            if (f >= 0.0f) {
+                return 1.0f - (f / f2);
+            }
+            if (this.E) {
+                return 1.0f;
+            }
+        }
+        return 0.0f;
+    }
+
+    public final void d() {
+        int i = 0;
+        if (this.x) {
+            this.E = false;
+            return;
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        p70 p70Var = this.a;
+        int i2 = (int) (currentAnimationTimeMillis - p70Var.d);
+        short s = p70Var.b;
+        if (i2 > s) {
+            i = s;
+        } else if (i2 >= 0) {
+            i = i2;
+        }
+        p70Var.h = i;
+        p70Var.g = p70Var.a(currentAnimationTimeMillis);
+        p70Var.f = currentAnimationTimeMillis;
+    }
+
+    public final boolean e() {
+        is3 is3Var;
+        int count;
+        float f = this.a.c;
+        int abs = (int) (f / Math.abs(f));
+        if (abs != 0 && (count = (is3Var = this.G).getCount()) != 0) {
+            int childCount = is3Var.getChildCount();
+            int firstVisiblePosition = is3Var.getFirstVisiblePosition();
+            int i = firstVisiblePosition + childCount;
+            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && is3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && is3Var.getChildAt(childCount - 1).getBottom() <= is3Var.getHeight())) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // a99
-    public final void d(float f, float f2, int i, View view) {
-        int i2;
-        int i3;
-        int i4;
-        a78 a78Var = this.a;
-        fu fuVar = a78Var.c;
-        ArrayList arrayList = a78Var.r;
-        ra6 ra6Var = ((pa6) view).f;
-        int i5 = a78Var.O;
-        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
-        HashSet hashSet = new HashSet();
-        int i6 = 0;
-        int i7 = 0;
-        while (true) {
-            if (i7 >= ra6Var.f.size()) {
-                break;
-            }
-            qa6 qa6Var = (qa6) ra6Var.f.get(i7);
-            long j = qa6Var.g;
-            if (j > 0 && currentTime - qa6Var.d <= ch5.b(i5, (int) j, 0)) {
-                hashSet.add(Integer.valueOf(qa6Var.a));
-            }
-            i7++;
-        }
-        ab6 ab6Var = a78Var.Q;
-        long m = ab6Var != null ? ab6Var.m() : 0L;
-        int i8 = 0;
-        int i9 = 0;
-        while (true) {
-            i2 = -1;
-            if (i8 >= arrayList.size()) {
-                i3 = -1;
-                break;
-            }
-            qa6 qa6Var2 = (qa6) arrayList.get(i8);
-            if (qa6Var2.b || !qa6Var2.e || qa6Var2.g >= m) {
-                if (!hashSet.contains(Integer.valueOf(qa6Var2.a)) || (a78Var.x == ra6Var.b && (i4 = a78Var.y) != 0 && qa6Var2.a >= i4)) {
-                    i9++;
-                }
-            }
-            i8++;
-        }
-        if (i3 < 0) {
-            int i10 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
-                    break;
-                }
-                qa6 qa6Var3 = (qa6) arrayList.get(i6);
-                if (qa6Var3.b || !qa6Var3.e || qa6Var3.g >= m) {
-                    if (hashSet.contains(Integer.valueOf(qa6Var3.a))) {
-                        i2 = qa6Var3.a;
-                        break;
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0012, code lost:
+    
+        if (r0 == 3) goto L11;
+     */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        int i;
+        if (this.F) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
                     }
-                    i10++;
                 }
-                i6++;
+                d();
+                return false;
             }
-            i9 = i10;
-        } else {
-            i2 = i3;
+            this.y = true;
+            this.w = false;
+            float x = motionEvent.getX();
+            float width = view.getWidth();
+            is3 is3Var = this.c;
+            a(x, width, is3Var.getWidth(), 0);
+            this.a.c = a(motionEvent.getY(), view.getHeight(), is3Var.getHeight(), 1);
+            if (!this.E && e()) {
+                p1 p1Var = this.d;
+                if (p1Var == null) {
+                    p1Var = new p1(this, (byte) 6);
+                    this.d = p1Var;
+                }
+                this.E = true;
+                this.x = true;
+                if (this.w || (i = this.h) <= 0) {
+                    p1Var.run();
+                } else {
+                    long j = i;
+                    WeakHashMap weakHashMap = hlc.a;
+                    is3Var.postOnAnimationDelayed(p1Var, j);
+                }
+                this.w = true;
+            }
         }
-        if (i2 < 0) {
-            return;
-        }
-        a78Var.x = ra6Var.b;
-        a78Var.y = i2;
-        a78Var.E = true;
-        w99 itemAnimator = fuVar.getItemAnimator();
-        fuVar.setItemAnimator(null);
-        a78Var.d.h1(i9, fuVar.getHeight() / 2, true);
-        a78Var.e.g(i9);
-        fuVar.setItemAnimator(itemAnimator);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // afc
-    public final Object h(Integer num, Object obj) {
-        return this.a.f((Long) obj);
-    }
-
-    @Override // a99
-    public final void u(View view, float f, float f2) {
+        return false;
     }
 }

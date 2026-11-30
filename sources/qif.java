@@ -1,26 +1,31 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qif extends LruCache {
-    public final /* synthetic */ fv6 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qif(fv6 fv6Var) {
-        super(20);
-        this.a = fv6Var;
+public final class qif extends k8d {
+    public final dn5 Z(eu7 eu7Var, String str, int i, eu7 eu7Var2) {
+        Parcel R = R();
+        spd.b(R, eu7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        spd.b(R, eu7Var2);
+        Parcel P = P(R, 2);
+        dn5 T = eu7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            vye.h(arrayList);
-            arrayList.add(num);
-        }
+    public final dn5 a0(eu7 eu7Var, String str, int i, eu7 eu7Var2) {
+        Parcel R = R();
+        spd.b(R, eu7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        spd.b(R, eu7Var2);
+        Parcel P = P(R, 3);
+        dn5 T = eu7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

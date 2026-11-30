@@ -1,53 +1,75 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class k78 implements p32 {
-    public final /* synthetic */ m88 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class k78 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final Object c;
 
-    public k78(m88 m88Var) {
-        this.a = m88Var;
+    public k78(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(xrb.p1(0.3f, xrb.w0(null, xrb.ee, false)));
     }
 
-    @Override // p32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        m88 m88Var = this.a;
-        TL_stories.StoryItem storyItem = m88Var.y1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
-        }
-        accountInstance = m88Var.getAccountInstance();
-        eaa.U(i, m88Var.l1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-        m88Var.a0(j2 <= 0);
-    }
-
-    @Override // p32
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.t0.f;
-            if (eVar.getParentActivity() == null) {
-                return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void a(int i) {
+        h78 h78Var = (h78) this.c;
+        if (h78Var != null) {
+            h78Var.a = i / 2.0f;
+            h78Var.d();
+            this.b = i;
         }
     }
 
-    @Override // p32
-    public final void R() {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                h78 h78Var = (h78) obj;
+                if (h78Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    h78Var.setBounds((int) (hl.M(3.0f) + f), i6 - this.b, (int) (f + hl.M(5.0f) + i7), i6 + i7);
+                    h78Var.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                float M = ((i3 + i5) / 2.0f) + hl.M(1.33f);
+                float M2 = hl.M(6.66f);
+                RectF rectF = hl.P;
+                float f2 = M2 / 2.0f;
+                rectF.set(f, M - f2, this.b + f, M + f2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(xrb.p1(0.3f, xrb.w0(null, xrb.ee, false)));
+                canvas.drawRoundRect(rectF, f2, f2, paint2);
+                break;
+        }
     }
 
-    @Override // p32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return hl.M(3.0f) + hl.M(3.0f) + this.b;
+            default:
+                return this.b;
+        }
+    }
+
+    public k78(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = hl.M(21.0f);
+        this.c = z ? h78.c(i, i2) : h78.a(i, i2);
     }
 }

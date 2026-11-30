@@ -6,15 +6,15 @@ import android.os.Build;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class m6 extends ViewOutlineProvider {
     private final Path a = new Path();
 
     @Override // android.view.ViewOutlineProvider
     public final void getOutline(View view, Outline outline) {
-        float M = gl.M(29.0f);
-        float M2 = gl.M(12.0f);
+        float M = hl.M(29.0f);
+        float M2 = hl.M(12.0f);
         this.a.rewind();
         this.a.addRoundRect(0.0f, 0.0f, view.getWidth(), view.getHeight(), new float[]{M, M, M, M, M2, M2, M2, M2}, Path.Direction.CW);
         int i = Build.VERSION.SDK_INT;

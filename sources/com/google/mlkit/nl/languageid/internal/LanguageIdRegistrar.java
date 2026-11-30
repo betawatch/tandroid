@@ -4,29 +4,29 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class LanguageIdRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        nq2 b = oq2.b(qde.class);
-        b.a(ze3.b(Context.class));
-        b.a(new ze3(2, 0, ibd.class));
-        b.f = w9f.e;
-        oq2 b2 = b.b();
-        nq2 b3 = oq2.b(j06.class);
-        b3.a(ze3.b(qde.class));
-        b3.a(ze3.b(z54.class));
-        b3.f = pmf.f;
+        oq2 b = pq2.b(kfe.class);
+        b.a(cf3.b(Context.class));
+        b.a(new cf3(2, 0, bdd.class));
+        b.f = obf.e;
+        pq2 b2 = b.b();
+        oq2 b3 = pq2.b(m16.class);
+        b3.a(cf3.b(kfe.class));
+        b3.a(cf3.b(b64.class));
+        b3.f = hof.f;
         Object[] objArr = {b2, b3.b()};
         for (int i = 0; i < 2; i++) {
-            fkf fkfVar = wmf.f;
+            xlf xlfVar = oof.f;
             if (objArr[i] == null) {
-                m6d.h(ck9.k(i, "at index "));
+                p4d.j(jl9.j(i, "at index "));
                 return null;
             }
         }
-        fkf fkfVar2 = wmf.f;
-        return new fpf(2, objArr);
+        xlf xlfVar2 = oof.f;
+        return new xqf(2, objArr);
     }
 }

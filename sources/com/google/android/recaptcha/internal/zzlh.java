@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzlh extends oib implements ft4 {
+final class zzlh extends vjb implements kt4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -10,22 +10,22 @@ final class zzlh extends oib implements ft4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlh(zzly zzlyVar, zzxn zzxnVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzlh(zzly zzlyVar, zzxn zzxnVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzc = zzlyVar;
         this.zzd = zzxnVar;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzlh zzlhVar = new zzlh(this.zzc, this.zzd, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzlh zzlhVar = new zzlh(this.zzc, this.zzd, kx2Var);
         zzlhVar.zze = obj;
         return zzlhVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlh) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzlh) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
@@ -41,13 +41,13 @@ final class zzlh extends oib implements ft4 {
         zzhk zzhkVar2;
         zzcr zzD;
         int i = this.zzb;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
         } catch (zzcg e) {
-            ((eq2) this.zzc.zzz()).P(e);
+            ((fq2) this.zzc.zzz()).P(e);
         }
         if (i == 0) {
-            k0f.b(obj);
+            e2f.b(obj);
             zzhkVar = (zzhk) this.zze;
             zzib zzp = zzly.zzp(this.zzc);
             zzxn zzxnVar = this.zzd;
@@ -55,22 +55,22 @@ final class zzlh extends oib implements ft4 {
             this.zza = zzhkVar;
             this.zzb = 1;
             obj = zzp.zzc(zzxnVar, this);
-            if (obj != ey2Var) {
+            if (obj != gy2Var) {
                 zzhkVar2 = zzhkVar;
             }
-            return ey2Var;
+            return gy2Var;
         }
         if (i != 1) {
             zzhkVar = (zzhk) this.zze;
-            k0f.b(obj);
+            e2f.b(obj);
             zzly zzlyVar = this.zzc;
             zzD = zzlyVar.zzD();
-            cxd.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
-            return xbc.a;
+            czd.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
+            return edc.a;
         }
         zzhk zzhkVar3 = (zzhk) this.zza;
         zzhk zzhkVar4 = (zzhk) this.zze;
-        k0f.b(obj);
+        e2f.b(obj);
         zzhkVar2 = zzhkVar3;
         zzhkVar = zzhkVar4;
         this.zze = zzhkVar;

@@ -1,732 +1,388 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
+import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.RectF;
 import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import java.io.File;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class oqb implements ap7 {
-    public int E;
-    public int F;
-    public TLRPC.TL_theme G;
-    public boolean H;
-    public String I;
-    public String J;
-    public TLRPC.InputFile K;
-    public TLRPC.InputFile L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public byte W;
-    public int X;
-    public int Y;
-    public int Z;
-    public String a;
-    public int a0;
-    public String b;
-    public SparseArray b0;
-    public String c;
-    public ArrayList c0;
-    public String d;
-    public LongSparseArray d0;
-    public String e;
-    public final LongSparseArray e0;
-    public boolean f;
-    public int f0;
-    public int g0;
+public final class oqb extends FrameLayout {
+    public byte E;
+    public boolean F;
+    public int G;
+    public Paint H;
+    public boolean I;
+    public final trb a;
+    public final TextView b;
+    public final in c;
+    public final s59 d;
+    public de0 e;
+    public final ImageView f;
     public boolean h;
-    public String h0;
-    public String i0;
-    public jqb j0;
-    public int k0;
     public boolean n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+    public boolean r;
+    public final byte s;
+    public boolean w;
+    public float x;
+    public float y;
 
-    public oqb(oqb oqbVar) {
-        this.y = 45;
-        this.H = true;
-        this.V = true;
-        this.a0 = -1;
-        this.e0 = new LongSparseArray();
-        this.f0 = 0;
-        this.g0 = 100;
-        this.k0 = -1;
-        this.a = oqbVar.a;
-        this.b = oqbVar.b;
-        this.c = oqbVar.c;
-        this.d = oqbVar.d;
-        this.e = oqbVar.e;
-        this.f = oqbVar.f;
-        this.h = oqbVar.h;
-        this.n = oqbVar.n;
-        this.r = oqbVar.r;
-        this.s = oqbVar.s;
-        this.w = oqbVar.w;
-        this.x = oqbVar.x;
-        this.y = oqbVar.y;
-        this.E = oqbVar.E;
-        this.F = oqbVar.F;
-        this.G = oqbVar.G;
-        this.H = oqbVar.H;
-        this.I = oqbVar.I;
-        this.J = oqbVar.J;
-        this.K = oqbVar.K;
-        this.L = oqbVar.L;
-        this.M = oqbVar.M;
-        this.N = oqbVar.N;
-        this.O = oqbVar.O;
-        this.P = oqbVar.P;
-        this.Q = oqbVar.Q;
-        this.R = oqbVar.R;
-        this.S = oqbVar.S;
-        this.T = oqbVar.T;
-        this.U = oqbVar.U;
-        this.V = oqbVar.V;
-        this.W = oqbVar.W;
-        this.X = oqbVar.X;
-        this.Y = oqbVar.Y;
-        this.Z = oqbVar.Z;
-        this.a0 = oqbVar.a0;
-        this.b0 = oqbVar.b0;
-        this.c0 = oqbVar.c0;
-        this.d0 = oqbVar.d0;
-        this.g0 = oqbVar.g0;
-        this.h0 = oqbVar.h0;
-        this.i0 = oqbVar.i0;
-        this.j0 = oqbVar.j0;
+    public oqb(int i, trb trbVar, Context context) {
+        super(context);
+        boolean z = g11.a;
+        this.I = false;
+        this.a = trbVar;
+        this.s = (byte) 21;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        tn8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((xd6.a0 ? 5 : 3) | 16);
+        vsb.X(textView, xrb.G6, trbVar);
+        addView(textView, rwe.d(-1, -1.0f, (xd6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        in inVar = new in(context, true, true, !xd6.a0);
+        this.c = inVar;
+        inVar.b(0.55f, 320L, v43.h);
+        inVar.setTextSize(hl.M(16.0f));
+        inVar.setGravity((xd6.a0 ? 3 : 5) | 16);
+        vsb.U(inVar, xrb.I6, trbVar);
+        addView(inVar, rwe.d(-2, -1.0f, (xd6.a0 ? 3 : 5) | 48, 17.0f, 0.0f, 17.0f, 0.0f));
+        s59 s59Var = new s59(context);
+        this.d = s59Var;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        s59Var.setScaleType(scaleType);
+        int i2 = xrb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        vsb.s(s59Var, i2, trbVar, mode);
+        s59Var.setVisibility(8);
+        addView(s59Var, rwe.d(-2, -2.0f, (xd6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleType(scaleType);
+        imageView.setVisibility(4);
+        vsb.s(imageView, i2, trbVar, mode);
+        addView(imageView, rwe.d(-2, -2.0f, (xd6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public static boolean a(nqb nqbVar, TLRPC.ThemeSettings themeSettings) {
-        boolean z;
-        boolean z2;
-        long j;
-        long j2;
-        long j3;
-        int i;
-        int i2;
-        String str;
+    public final void a(ArrayList arrayList, boolean z) {
+        setEnabled(z);
+        ImageView imageView = this.f;
+        in inVar = this.c;
+        TextView textView = this.b;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
+            if (inVar.getVisibility() == 0) {
+                arrayList.add(ObjectAnimator.ofFloat(inVar, "alpha", z ? 1.0f : 0.5f));
+            }
+            if (imageView.getVisibility() == 0) {
+                arrayList.add(ObjectAnimator.ofFloat(imageView, "alpha", z ? 1.0f : 0.5f));
+                return;
+            }
+            return;
+        }
+        textView.setAlpha(z ? 1.0f : 0.5f);
+        if (inVar.getVisibility() == 0) {
+            inVar.setAlpha(z ? 1.0f : 0.5f);
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.setAlpha(z ? 1.0f : 0.5f);
+        }
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.b.setText(charSequence);
+        this.c.setVisibility(4);
+        this.f.setVisibility(4);
+        this.h = z;
+        setWillNotDraw(!z);
+    }
+
+    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z, boolean z2) {
+        this.b.setText(charSequence);
+        this.f.setVisibility(4);
+        in inVar = this.c;
+        if (charSequence2 != null) {
+            inVar.c(charSequence2, z, true);
+            inVar.setVisibility(0);
+        } else {
+            inVar.setVisibility(4);
+        }
+        this.h = z2;
+        setWillNotDraw(!z2);
+        requestLayout();
+    }
+
+    public final void d() {
+        int i = xd6.a0 ? 5 : 3;
+        TextView textView = this.b;
+        textView.setGravity(i | 16);
+        removeView(textView);
+        int i2 = (xd6.a0 ? 5 : 3) | 48;
+        float f = this.s;
+        addView(textView, rwe.d(-1, -1.0f, i2, f, 0.0f, f, 0.0f));
+        int i3 = xd6.a0 ? 3 : 5;
+        in inVar = this.c;
+        inVar.setGravity(i3 | 16);
+        removeView(inVar);
+        addView(inVar, rwe.d(-2, -1.0f, (xd6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f));
+        View view = this.d;
+        removeView(view);
+        addView(view, rwe.d(-2, -2.0f, (xd6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        View view2 = this.f;
+        removeView(view2);
+        addView(view2, rwe.d(-2, -2.0f, (xd6.a0 ? 3 : 5) | 16, f, 0.0f, f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
         float f;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        int intValue = themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() | (-16777216) : 0;
-        int intValue2 = themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() | (-16777216) : 0;
-        if (intValue == intValue2) {
-            intValue2 = 0;
-        }
-        int intValue3 = themeSettings.message_colors.size() > 2 ? themeSettings.message_colors.get(2).intValue() | (-16777216) : 0;
-        int intValue4 = themeSettings.message_colors.size() > 3 ? themeSettings.message_colors.get(3).intValue() | (-16777216) : 0;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null) {
-            z = false;
-            z2 = true;
-            j = 0;
-            j2 = 0;
-            j3 = 0;
-            i = 0;
-            i2 = 0;
-        } else {
-            i = pqb.Y0(wallPaperSettings.background_color);
-            j = themeSettings.wallpaper.settings.second_background_color == 0 ? 4294967296L : pqb.Y0(r11);
-            j2 = themeSettings.wallpaper.settings.third_background_color == 0 ? 4294967296L : pqb.Y0(r11);
-            j3 = themeSettings.wallpaper.settings.fourth_background_color != 0 ? pqb.Y0(r11) : 4294967296L;
-            i2 = gl.r1(themeSettings.wallpaper.settings.rotation, false);
-            z = false;
-            TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
-            z2 = true;
-            if (!(wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) && wallPaper2.pattern) {
-                str = wallPaper2.slug;
-                f = wallPaper2.settings.intensity / 100.0f;
-                return (themeSettings.accent_color != nqbVar.c && themeSettings.outbox_accent_color == nqbVar.d && intValue == nqbVar.e && intValue2 == nqbVar.f && intValue3 == nqbVar.g && intValue4 == nqbVar.h && themeSettings.message_colors_animated == nqbVar.i && ((long) i) == nqbVar.j && j == nqbVar.k && j2 == nqbVar.l && j3 == nqbVar.m && i2 == nqbVar.n && TextUtils.equals(str, nqbVar.o) && ((double) Math.abs(f - nqbVar.p)) < 0.001d) ? z2 : z;
+        if (this.r || this.y != 0.0f) {
+            if (this.H == null) {
+                Paint paint = new Paint(1);
+                this.H = paint;
+                paint.setColor(xrb.v0(xrb.O5, this.a));
             }
-        }
-        str = null;
-        f = 0.0f;
-        if (themeSettings.accent_color != nqbVar.c) {
-        }
-    }
-
-    public static oqb e(JSONObject jSONObject) {
-        if (jSONObject == null) {
-            return null;
-        }
-        try {
-            oqb oqbVar = new oqb();
-            oqbVar.a = jSONObject.getString("name");
-            oqbVar.b = jSONObject.getString("path");
-            if (jSONObject.has("account")) {
-                oqbVar.F = jSONObject.getInt("account");
-            }
-            if (jSONObject.has("info")) {
-                try {
-                    SerializedData serializedData = new SerializedData(Utilities.v(jSONObject.getString("info")));
-                    oqbVar.G = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                } catch (Throwable th) {
-                    yc4.g(th, true);
+            boolean z = this.w;
+            float f2 = this.x;
+            if (z) {
+                f = f2 + 0.016f;
+                this.x = f;
+                if (f > 1.0f) {
+                    this.x = 1.0f;
+                    this.w = false;
+                    f = 1.0f;
+                }
+            } else {
+                f = f2 - 0.016f;
+                this.x = f;
+                if (f < 0.0f) {
+                    this.x = 0.0f;
+                    this.w = true;
+                    f = 0.0f;
                 }
             }
-            if (jSONObject.has("loaded")) {
-                oqbVar.H = jSONObject.getBoolean("loaded");
-            }
-            return oqbVar;
-        } catch (Exception e) {
-            yc4.g(e, true);
-            return null;
-        }
-    }
-
-    public static oqb f(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        String[] split = str.split("\\|");
-        if (split.length != 2) {
-            return null;
-        }
-        oqb oqbVar = new oqb();
-        oqbVar.a = split[0];
-        oqbVar.b = split[1];
-        return oqbVar;
-    }
-
-    public static void g(nqb nqbVar, TLRPC.ThemeSettings themeSettings) {
-        TLRPC.WallPaperSettings wallPaperSettings;
-        nqbVar.c = themeSettings.accent_color;
-        nqbVar.d = themeSettings.outbox_accent_color;
-        nqbVar.e = themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() | (-16777216) : 0;
-        int intValue = themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() | (-16777216) : 0;
-        nqbVar.f = intValue;
-        if (nqbVar.e == intValue) {
-            nqbVar.f = 0;
-        }
-        nqbVar.g = themeSettings.message_colors.size() > 2 ? themeSettings.message_colors.get(2).intValue() | (-16777216) : 0;
-        nqbVar.h = themeSettings.message_colors.size() > 3 ? themeSettings.message_colors.get(3).intValue() | (-16777216) : 0;
-        nqbVar.i = themeSettings.message_colors_animated;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null) {
-            return;
-        }
-        if (wallPaperSettings.background_color == 0) {
-            nqbVar.j = 4294967296L;
-        } else {
-            nqbVar.j = pqb.Y0(r0);
-        }
-        TLRPC.WallPaperSettings wallPaperSettings2 = themeSettings.wallpaper.settings;
-        if ((wallPaperSettings2.flags & 16) == 0 || wallPaperSettings2.second_background_color != 0) {
-            nqbVar.k = pqb.Y0(wallPaperSettings2.second_background_color);
-        } else {
-            nqbVar.k = 4294967296L;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings3 = themeSettings.wallpaper.settings;
-        if ((wallPaperSettings3.flags & 32) == 0 || wallPaperSettings3.third_background_color != 0) {
-            nqbVar.l = pqb.Y0(wallPaperSettings3.third_background_color);
-        } else {
-            nqbVar.l = 4294967296L;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings4 = themeSettings.wallpaper.settings;
-        if ((wallPaperSettings4.flags & 64) == 0 || wallPaperSettings4.fourth_background_color != 0) {
-            nqbVar.m = pqb.Y0(wallPaperSettings4.fourth_background_color);
-        } else {
-            nqbVar.m = 4294967296L;
-        }
-        nqbVar.n = gl.r1(themeSettings.wallpaper.settings.rotation, false);
-        TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
-        if ((wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) || !wallPaper2.pattern) {
-            return;
-        }
-        nqbVar.o = wallPaper2.slug;
-        TLRPC.WallPaperSettings wallPaperSettings5 = wallPaper2.settings;
-        nqbVar.p = wallPaperSettings5.intensity / 100.0f;
-        nqbVar.q = wallPaperSettings5.motion;
-    }
-
-    public final boolean b(File file, String str) {
-        int V0;
-        try {
-            Bitmap e1 = gl.e1(gl.M(640.0f), gl.M(360.0f), file.getAbsolutePath(), null, 0);
-            if (e1 != null && this.r != 0) {
-                Bitmap createBitmap = Bitmap.createBitmap(e1.getWidth(), e1.getHeight(), e1.getConfig());
-                Canvas canvas = new Canvas(createBitmap);
-                int i = this.w;
-                if (i != 0) {
-                    V0 = pi7.g(this.r, this.s, i, this.x);
-                } else {
-                    int i2 = this.s;
-                    int i3 = this.r;
-                    if (i2 != 0) {
-                        V0 = gl.x0(i3, i2);
-                        GradientDrawable gradientDrawable = new GradientDrawable(yd0.c(this.y), new int[]{this.r, this.s});
-                        gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                        gradientDrawable.draw(canvas);
-                    } else {
-                        V0 = gl.V0(i3, false);
-                        canvas.drawColor(this.r);
+            int i = this.G;
+            if (i > 0) {
+                this.G = i - 15;
+            } else {
+                boolean z2 = this.r;
+                float f3 = this.y;
+                if (z2) {
+                    if (f3 != 1.0f) {
+                        float f4 = f3 + 0.10666667f;
+                        this.y = f4;
+                        if (f4 > 1.0f) {
+                            this.y = 1.0f;
+                        }
+                    }
+                } else if (f3 != 0.0f) {
+                    float f5 = f3 - 0.10666667f;
+                    this.y = f5;
+                    if (f5 < 0.0f) {
+                        this.y = 0.0f;
                     }
                 }
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((this.E / 100.0f) * 255.0f));
-                canvas.drawBitmap(e1, 0.0f, 0.0f, paint);
-                canvas.setBitmap(null);
-                e1 = createBitmap;
             }
-            if (this.h) {
-                e1 = Utilities.e(e1);
+            this.H.setAlpha((int) (((f * 0.4f) + 0.6f) * this.y * 255.0f));
+            int measuredHeight = getMeasuredHeight() >> 1;
+            RectF rectF = hl.P;
+            int measuredWidth = getMeasuredWidth();
+            float f6 = this.s;
+            rectF.set((measuredWidth - hl.M(f6)) - hl.M(this.E), measuredHeight - hl.M(3.0f), getMeasuredWidth() - hl.M(f6), hl.M(3.0f) + measuredHeight);
+            if (xd6.a0) {
+                rectF.left = getMeasuredWidth() - rectF.left;
+                rectF.right = getMeasuredWidth() - rectF.right;
             }
-            return byc.c(e1, this.w != 0 ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, new File(str));
-        } catch (Throwable th) {
-            yc4.g(th, true);
-            return false;
+            canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), this.H);
+            invalidate();
+        }
+        this.c.setAlpha(1.0f - this.y);
+        super.dispatchDraw(canvas);
+        if (this.h) {
+            canvas.drawLine(xd6.a0 ? 0.0f : hl.M(this.d.getVisibility() == 0 ? 58.0f : 20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? r0 : 0), getMeasuredHeight() - 1, xrb.j0);
         }
     }
 
-    public final nqb c(long j, TLRPC.ThemeSettings themeSettings, TLRPC.TL_theme tL_theme, int i, boolean z) {
-        if (z) {
-            LongSparseArray longSparseArray = this.e0;
-            nqb nqbVar = (nqb) longSparseArray.get(j);
-            if (nqbVar != null) {
-                return nqbVar;
-            }
-            int i2 = this.f0 + 1;
-            this.f0 = i2;
-            nqb nqbVar2 = new nqb();
-            g(nqbVar2, themeSettings);
-            nqbVar2.b = this;
-            nqbVar2.a = i2;
-            nqbVar2.r = tL_theme;
-            nqbVar2.t = i;
-            longSparseArray.put(i2, nqbVar2);
-            return nqbVar2;
-        }
-        nqb nqbVar3 = (nqb) this.d0.get(j);
-        if (nqbVar3 != null) {
-            return nqbVar3;
-        }
-        int i3 = this.g0 + 1;
-        this.g0 = i3;
-        nqb nqbVar4 = new nqb();
-        g(nqbVar4, themeSettings);
-        nqbVar4.b = this;
-        nqbVar4.a = i3;
-        nqbVar4.r = tL_theme;
-        nqbVar4.t = i;
-        this.b0.put(i3, nqbVar4);
-        this.c0.add(0, nqbVar4);
-        pqb.H1(this);
-        this.d0.put(j, nqbVar4);
-        return nqbVar4;
+    public TextView getTextView() {
+        return this.b;
     }
 
-    public final nqb d(TLRPC.TL_theme tL_theme, int i, int i2) {
-        if (tL_theme == null) {
-            return null;
+    public de0 getValueBackupImageView() {
+        if (this.e == null) {
+            de0 de0Var = new de0(getContext());
+            this.e = de0Var;
+            float f = this.s - 4;
+            addView(de0Var, rwe.d(24, 24.0f, (xd6.a0 ? 3 : 5) | 16, f, 0.0f, f, 0.0f));
         }
-        return c(tL_theme.id, i2 < tL_theme.settings.size() ? tL_theme.settings.get(i2) : null, tL_theme, i, false);
+        return this.e;
     }
 
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ep7.Y1;
-        if (i == i3 || i == ep7.Z1) {
-            String str = (String) objArr[0];
-            TLRPC.TL_theme tL_theme = this.G;
-            if (tL_theme == null || tL_theme.document == null) {
-                return;
-            }
-            if (str.equals(this.h0)) {
-                this.h0 = null;
-                Utilities.e.c(new pbb((Object) this, objArr[1], (byte) 8));
-                return;
-            }
-            if (str.equals(tc4.s(null, this.G.document))) {
-                s();
-                if (i == i3) {
-                    File file = new File(this.b);
-                    TLRPC.TL_theme tL_theme2 = this.G;
-                    oqb k0 = pqb.k0(file, tL_theme2.title, tL_theme2);
-                    if (k0 == null || k0.c == null || new File(k0.c).exists()) {
-                        r();
-                        return;
-                    }
-                    this.r = k0.r;
-                    this.s = k0.s;
-                    this.w = k0.w;
-                    this.x = k0.x;
-                    this.y = k0.y;
-                    this.h = k0.h;
-                    this.E = k0.E;
-                    this.i0 = k0.c;
-                    TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                    TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                    tL_inputWallPaperSlug.slug = k0.e;
-                    getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                    ConnectionsManager.getInstance(k0.F).sendRequest(getwallpaper, new tua(this, k0, (byte) 13));
-                }
-            }
-        }
+    public ImageView getValueImageView() {
+        return this.f;
     }
 
-    public final String h(nqb nqbVar, boolean z) {
-        String l;
-        if (nqbVar == null) {
-            nqbVar = i(false);
-        }
-        if (nqbVar == null) {
-            String str = this.a;
-            return (z ? me4.o(str, "_wp_o") : me4.o(str, "_wp")) + Utilities.b.nextInt() + ".jpg";
-        }
-        String str2 = this.a;
-        if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(str2);
-            sb.append("_");
-            l = ck9.l(sb, nqbVar.a, "_wp_o");
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(str2);
-            sb2.append("_");
-            l = ck9.l(sb2, nqbVar.a, "_wp");
-        }
-        return l + Utilities.b.nextInt() + ".jpg";
+    public in getValueTextView() {
+        return this.c;
     }
 
-    public final nqb i(boolean z) {
-        nqb nqbVar;
-        if (this.c0 == null || (nqbVar = (nqb) this.b0.get(this.Z)) == null) {
-            return null;
-        }
-        if (!z) {
-            return nqbVar;
-        }
-        int i = this.g0 + 1;
-        this.g0 = i;
-        nqb nqbVar2 = new nqb();
-        nqbVar2.c = nqbVar.c;
-        nqbVar2.d = nqbVar.d;
-        nqbVar2.e = nqbVar.e;
-        nqbVar2.f = nqbVar.f;
-        nqbVar2.g = nqbVar.g;
-        nqbVar2.h = nqbVar.h;
-        nqbVar2.i = nqbVar.i;
-        nqbVar2.j = nqbVar.j;
-        nqbVar2.k = nqbVar.k;
-        nqbVar2.l = nqbVar.l;
-        nqbVar2.m = nqbVar.m;
-        nqbVar2.n = nqbVar.n;
-        nqbVar2.o = nqbVar.o;
-        nqbVar2.p = nqbVar.p;
-        nqbVar2.q = nqbVar.q;
-        nqbVar2.b = this;
-        jqb jqbVar = this.j0;
-        if (jqbVar != null) {
-            jqb jqbVar2 = new jqb();
-            jqbVar2.a = "";
-            jqbVar2.b = "";
-            jqbVar2.c = "";
-            jqbVar2.c = jqbVar.c;
-            jqbVar2.d = jqbVar.d;
-            jqbVar2.e = jqbVar.e;
-            jqbVar2.f = jqbVar.f;
-            jqbVar2.g = jqbVar.g;
-            jqbVar2.h = jqbVar.h;
-            jqbVar2.i = jqbVar.i;
-            jqbVar2.j = jqbVar.j;
-            jqbVar2.k = jqbVar.k;
-            jqbVar2.p = this;
-            jqbVar2.q = nqbVar2;
-            if (TextUtils.isEmpty(jqbVar.a)) {
-                jqbVar2.a = "";
-            } else {
-                try {
-                    File e = byc.e(jqbVar.a);
-                    String h = jqbVar2.p.h(jqbVar2.q, false);
-                    jqbVar2.a = h;
-                    byc.a(e, byc.e(h));
-                } catch (Exception e2) {
-                    jqbVar2.a = "";
-                    yc4.g(e2, true);
-                }
-            }
-            if (TextUtils.isEmpty(jqbVar.b)) {
-                jqbVar2.b = "";
-            } else if (jqbVar.b.equals(jqbVar.a)) {
-                jqbVar2.b = jqbVar2.a;
-            } else {
-                try {
-                    File e3 = byc.e(jqbVar.b);
-                    String h2 = jqbVar2.p.h(jqbVar2.q, true);
-                    jqbVar2.b = h2;
-                    byc.a(e3, byc.e(h2));
-                } catch (Exception e4) {
-                    jqbVar2.b = "";
-                    yc4.g(e4, true);
-                }
-            }
-            nqbVar2.y = jqbVar2;
-        }
-        this.a0 = this.Z;
-        nqbVar2.a = i;
-        this.Z = i;
-        this.j0 = nqbVar2.y;
-        this.b0.put(i, nqbVar2);
-        this.c0.add(0, nqbVar2);
-        pqb.H1(this);
-        return nqbVar2;
-    }
-
-    public final int j(int i) {
-        nqb nqbVar = (nqb) this.b0.get(i);
-        if (nqbVar != null) {
-            return nqbVar.c;
-        }
-        return 0;
-    }
-
-    public final String k() {
-        if (this.G == null) {
-            return this.a;
-        }
-        return "remote" + this.G.id;
-    }
-
-    public final String l() {
-        if ("Blue".equals(this.a)) {
-            return sc6.M0(2131743831, null);
-        }
-        if ("Dark Blue".equals(this.a)) {
-            return sc6.M0(2131743828, null);
-        }
-        if ("Arctic Blue".equals(this.a)) {
-            return sc6.M0(2131743832, null);
-        }
-        if ("Day".equals(this.a)) {
-            return sc6.M0(2131743827, null);
-        }
-        if ("Night".equals(this.a)) {
-            return sc6.M0(2131743820, null);
-        }
-        TLRPC.TL_theme tL_theme = this.G;
-        return tL_theme != null ? tL_theme.title : this.a;
-    }
-
-    public final int m() {
-        if (this.T && this.Z == pqb.n) {
-            return -3155485;
-        }
-        return this.M;
-    }
-
-    public final int n() {
-        if (this.T && this.Z == pqb.n) {
-            return -983328;
-        }
-        return this.S;
-    }
-
-    public final boolean o() {
-        int i = this.k0;
-        if (i != -1) {
-            return i == 1;
-        }
-        if ("Dark Blue".equals(this.a) || "Night".equals(this.a)) {
-            this.k0 = 1;
-        } else if ("Blue".equals(this.a) || "Arctic Blue".equals(this.a) || "Day".equals(this.a)) {
-            this.k0 = 0;
-        }
-        if (this.k0 == -1) {
-            pqb.G(pqb.R0(new File(this.b), null, new String[1]), this);
-        }
-        return this.k0 == 1;
-    }
-
-    public final void p(SharedPreferences sharedPreferences, nqb nqbVar, String str) {
-        try {
-            String string = sharedPreferences.getString(str, null);
-            if (TextUtils.isEmpty(string)) {
-                return;
-            }
-            JSONObject jSONObject = new JSONObject(string);
-            jqb jqbVar = new jqb();
-            jqbVar.a = jSONObject.getString("wall");
-            jqbVar.b = jSONObject.getString("owall");
-            jqbVar.d = jSONObject.getInt("pColor");
-            jqbVar.e = jSONObject.getInt("pGrColor");
-            jqbVar.f = jSONObject.optInt("pGrColor2");
-            jqbVar.g = jSONObject.optInt("pGrColor3");
-            jqbVar.h = jSONObject.getInt("pGrAngle");
-            jqbVar.c = jSONObject.getString("wallSlug");
-            jqbVar.i = jSONObject.getBoolean("wBlur");
-            jqbVar.j = jSONObject.getBoolean("wMotion");
-            jqbVar.k = (float) jSONObject.getDouble("pIntensity");
-            jqbVar.p = this;
-            jqbVar.q = nqbVar;
-            if (nqbVar != null) {
-                nqbVar.y = jqbVar;
-            } else {
-                this.j0 = jqbVar;
-            }
-            if (jSONObject.has("wallId") && jSONObject.getLong("wallId") == 1000001) {
-                jqbVar.c = "d";
-            }
-        } catch (Throwable th) {
-            yc4.g(th, true);
-        }
-    }
-
-    public final void q(SharedPreferences sharedPreferences) {
-        ArrayList arrayList = this.c0;
-        if (arrayList == null || arrayList.isEmpty()) {
-            p(sharedPreferences, null, b00.k(new StringBuilder(), this.a, "_owp"));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        de0 de0Var = this.e;
+        if (de0Var == null || de0Var.getImageReceiver() == null || !(this.e.getImageReceiver().t() instanceof wl)) {
             return;
         }
-        int size = this.c0.size();
-        for (int i = 0; i < size; i++) {
-            nqb nqbVar = (nqb) this.c0.get(i);
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.a);
-            sb.append("_");
-            p(sharedPreferences, nqbVar, ck9.l(sb, nqbVar.a, "_owp"));
+        ((wl) this.e.getImageReceiver().t()).o(this);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.b.getText());
+        in inVar = this.c;
+        if (inVar == null || inVar.getVisibility() != 0) {
+            str = "";
+        } else {
+            str = "\n" + ((Object) inVar.getText());
         }
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
     }
 
-    public final void r() {
-        this.H = true;
-        this.U = false;
-        pqb.w1(true, false);
-        if (this == pqb.I && pqb.M == null) {
-            pqb.I1(this, this == pqb.J, -1, null);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.F || getParent() == null) {
+            return;
         }
+        this.G = (int) ((getTop() / ((View) getParent()).getMeasuredHeight()) * 150.0f);
     }
 
-    public final void s() {
-        ep7.f(this.F).n(this, ep7.Y1);
-        ep7.f(this.F).n(this, ep7.Z1);
-    }
-
-    public final void t(int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4, int[] iArr5, int[] iArr6, int[] iArr7, int[] iArr8, String[] strArr, int[] iArr9, int[] iArr10) {
-        this.X = iArr.length;
-        this.c0 = new ArrayList();
-        this.b0 = new SparseArray();
-        this.d0 = new LongSparseArray();
-        for (int i = 0; i < iArr.length; i++) {
-            nqb nqbVar = new nqb();
-            nqbVar.a = iArr8[i];
-            if (pqb.j1(nqbVar)) {
-                nqbVar.z = true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(50.0f) + (this.h ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - hl.M(34.0f);
+        int i3 = this.I ? measuredWidth : measuredWidth / 2;
+        ImageView imageView = this.f;
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+        }
+        s59 s59Var = this.d;
+        if (s59Var.getVisibility() == 0) {
+            s59Var.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_31));
+            if (this.I) {
+                i3 = tn8.B(8.0f, s59Var.getMeasuredWidth(), i3);
             }
-            nqbVar.c = iArr[i];
-            nqbVar.b = this;
-            nqbVar.e = iArr2[i];
-            nqbVar.f = iArr3[i];
-            long j = iArr4[i];
-            nqbVar.j = j;
-            boolean z = this.T;
-            if (z && nqbVar.a == pqb.n) {
-                nqbVar.j = 4294967296L;
-            } else {
-                nqbVar.j = j;
+        }
+        de0 de0Var = this.e;
+        if (de0Var != null) {
+            de0Var.measure(View.MeasureSpec.makeMeasureSpec(de0Var.getLayoutParams().height, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.e.getLayoutParams().width, TLObject.FLAG_30));
+            if (this.I) {
+                i3 = tn8.B(8.0f, this.e.getMeasuredWidth(), i3);
             }
-            if (z && nqbVar.a == pqb.n) {
-                nqbVar.k = 4294967296L;
-            } else {
-                nqbVar.k = iArr5[i];
-            }
-            if (iArr6 != null) {
-                if (z && nqbVar.a == pqb.n) {
-                    nqbVar.l = 4294967296L;
+        }
+        in inVar = this.c;
+        if (inVar.getVisibility() == 0) {
+            inVar.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+            measuredWidth = this.I ? tn8.B(8.0f, inVar.getMeasuredWidth(), i3) : (measuredWidth - inVar.getMeasuredWidth()) - hl.M(8.0f);
+            if (imageView.getVisibility() == 0) {
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) imageView.getLayoutParams();
+                boolean z = xd6.a0;
+                int i4 = this.s + 4;
+                if (z) {
+                    marginLayoutParams.leftMargin = inVar.getMeasuredWidth() + hl.M(i4);
                 } else {
-                    nqbVar.l = iArr6[i];
+                    marginLayoutParams.rightMargin = inVar.getMeasuredWidth() + hl.M(i4);
                 }
             }
-            if (iArr7 != null) {
-                if (z && nqbVar.a == pqb.n) {
-                    nqbVar.m = 4294967296L;
-                } else {
-                    nqbVar.m = iArr7[i];
-                }
-            }
-            nqbVar.p = iArr10[i] / 100.0f;
-            nqbVar.n = iArr9[i];
-            nqbVar.o = strArr[i];
-            if ((pqb.j1(nqbVar) && this.a.equals("Dark Blue")) || this.a.equals("Night")) {
-                nqbVar.e = -14316059;
-                nqbVar.f = -12422433;
-                nqbVar.g = -8304937;
-                nqbVar.h = -6340950;
-                if (this.a.equals("Night")) {
-                    nqbVar.p = -0.57f;
-                    nqbVar.j = -9666650L;
-                    nqbVar.k = -13749173L;
-                    nqbVar.l = -8883033L;
-                    nqbVar.m = -13421992L;
-                }
-            }
-            this.b0.put(nqbVar.a, nqbVar);
-            this.c0.add(nqbVar);
         }
-        this.Y = ((nqb) this.b0.get(0)).c;
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
     }
 
-    public final void u(int i) {
-        this.Z = i;
-        nqb i2 = i(false);
-        if (i2 != null) {
-            this.j0 = i2.y;
+    public void setBetterLayout(boolean z) {
+        this.I = z;
+    }
+
+    public void setCanDisable(boolean z) {
+        this.n = z;
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        float f = 1.0f;
+        this.b.setAlpha((z || !this.n) ? 1.0f : 0.5f);
+        in inVar = this.c;
+        if (inVar.getVisibility() == 0) {
+            inVar.setAlpha((z || !this.n) ? 1.0f : 0.5f);
+        }
+        ImageView imageView = this.f;
+        if (imageView.getVisibility() == 0) {
+            if (!z && this.n) {
+                f = 0.5f;
+            }
+            imageView.setAlpha(f);
         }
     }
 
-    public final void v(jqb jqbVar) {
-        if (this.j0 != jqbVar) {
-            nqb i = i(false);
-            jqb jqbVar2 = this.j0;
-            if (jqbVar2 != null) {
-                jqbVar2.a();
+    public void setIcon(int i) {
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.b.getLayoutParams();
+        s59 s59Var = this.d;
+        if (i == 0) {
+            s59Var.setVisibility(8);
+            boolean z = xd6.a0;
+            float f = this.s;
+            if (z) {
+                marginLayoutParams.rightMargin = hl.M(f);
+                return;
+            } else {
+                marginLayoutParams.leftMargin = hl.M(f);
+                return;
             }
-            if (jqbVar != null) {
-                jqbVar.q = i;
-                jqbVar.p = this;
-                jqbVar.c();
-            }
-            this.j0 = jqbVar;
-            if (i != null) {
-                i.y = jqbVar;
-            }
+        }
+        s59Var.setImageResource(i);
+        vsb.s(s59Var, xrb.m6, this.a, PorterDuff.Mode.MULTIPLY);
+        s59Var.setBackground(null);
+        s59Var.setVisibility(0);
+        if (xd6.a0) {
+            marginLayoutParams.rightMargin = hl.M(58.0f);
+        } else {
+            marginLayoutParams.leftMargin = hl.M(58.0f);
         }
     }
 
-    public oqb() {
-        this.y = 45;
-        this.H = true;
-        this.V = true;
-        this.a0 = -1;
-        this.e0 = new LongSparseArray();
-        this.f0 = 0;
-        this.g0 = 100;
-        this.k0 = -1;
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        vsb.q(textView);
+        textView.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        in inVar = this.c;
+        vsb.q(inVar);
+        inVar.setTextColor(i);
+    }
+
+    public oqb(Context context) {
+        this(0, null, context);
+    }
+
+    public oqb(Context context, trb trbVar) {
+        this(0, trbVar, context);
     }
 }

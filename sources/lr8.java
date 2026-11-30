@@ -1,129 +1,54 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lr8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class lr8 implements cmc {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ nr8 c;
 
-    public /* synthetic */ lr8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public lr8(nr8 nr8Var) {
+        this.c = nr8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.finishPreviewFragment();
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.E3();
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.Z6;
-                TLRPC.UserFull userFull = profileActivity.w2;
-                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
-                    profileActivity.showDialog(new yx8(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
-                    break;
-                }
-                break;
-            case 3:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.s2();
-                break;
-            case 4:
-                RectF rectF5 = ProfileActivity.Z6;
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", profileActivity.f1);
-                bundle.putLong("user_id", profileActivity.e1);
-                profileActivity.presentFragment(new z19(bundle));
-                break;
-            case 5:
-                RectF rectF6 = ProfileActivity.Z6;
-                profileActivity.I2();
-                break;
-            case 6:
-                RectF rectF7 = ProfileActivity.Z6;
-                profileActivity.D3();
-                break;
-            case 7:
-                RectF rectF8 = ProfileActivity.Z6;
-                profileActivity.D3();
-                break;
-            case 8:
-                RectF rectF9 = ProfileActivity.Z6;
-                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
-                    int i = 0;
-                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
-                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
-                        if (eVar instanceof dk3) {
-                            dk3 dk3Var = (dk3) eVar;
-                            ui3 ui3Var = dk3Var.H3;
-                            if (ui3Var != null) {
-                                e fragment = ui3Var.getFragment();
-                                if ((fragment instanceof k2c) && (-((k2c) fragment).a) == profileActivity.a()) {
-                                    dk3Var.H3.a();
-                                }
-                            }
-                        } else if (eVar instanceof cv1) {
-                            if (((cv1) eVar).a() == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if (eVar instanceof k2c) {
-                            if ((-((k2c) eVar).a) == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
-                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
-                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        }
-                        i++;
-                    }
-                }
-                profileActivity.J1 = (byte) 0;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.f1);
-                HashSet hashSet = k2c.s1;
-                profileActivity.presentFragment(k2c.E0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
-                break;
-            case 9:
-                RectF rectF10 = ProfileActivity.Z6;
-                profileActivity.z2();
-                break;
-            case 10:
-                RectF rectF11 = ProfileActivity.Z6;
-                profileActivity.C3();
-                break;
-            case 11:
-                RectF rectF12 = ProfileActivity.Z6;
-                if (profileActivity.s.getTag() == null) {
-                    profileActivity.X2();
-                    break;
-                }
-                break;
-            default:
-                RectF rectF13 = ProfileActivity.Z6;
-                profileActivity.W2(view);
-                break;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // cmc
+    public final void a(int i) {
+        int i2 = this.a;
+        nr8 nr8Var = this.c;
+        ?? r2 = nr8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                nr8Var.n = (byte) 1;
+            } else {
+                nr8Var.n = (byte) 2;
+            }
+            nr8Var.b();
+            return;
+        }
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
+        }
+    }
+
+    @Override // cmc
+    public final void b(float f, int i, int i2) {
+        nr8 nr8Var = this.c;
+        nr8Var.y = i;
+        nr8Var.x = f;
+        nr8Var.d();
+    }
+
+    @Override // cmc
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            nr8 nr8Var = this.c;
+            nr8Var.n = b;
+            nr8Var.b();
         }
     }
 }

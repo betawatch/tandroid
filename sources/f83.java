@@ -1,138 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import java.io.File;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class f83 extends oib implements ft4 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class f83 extends f16 implements us4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ a93 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f83(Object obj, ix2 ix2Var, byte b) {
-        super(2, ix2Var);
-        this.a = b;
-        this.c = obj;
+    public /* synthetic */ f83(a93 a93Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = a93Var;
     }
 
-    @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
+    @Override // us4
+    public final Object invoke() {
+        switch (this.b) {
             case 0:
-                f83 f83Var = new f83((w2b) obj2, ix2Var, (byte) 0);
-                f83Var.b = obj;
-                return f83Var;
-            case 1:
-                f83 f83Var2 = new f83((pq2) obj2, ix2Var, (byte) 1);
-                f83Var2.b = obj;
-                return f83Var2;
-            case 2:
-                f83 f83Var3 = new f83((rs4) obj2, ix2Var, (byte) 2);
-                f83Var3.b = obj;
-                return f83Var3;
+                return ((ge4) this.c.j.getValue()).c;
             default:
-                f83 f83Var4 = new f83((Set) obj2, ix2Var, (byte) 3);
-                f83Var4.b = obj;
-                return f83Var4;
-        }
-    }
-
-    @Override // ft4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        xbc xbcVar = xbc.a;
-        switch (b) {
-            case 0:
-                return ((f83) create((w2b) obj, (ix2) obj2)).invokeSuspend(xbcVar);
-            case 1:
-                ((f83) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbcVar);
-                return xbcVar;
-            case 2:
-                ((f83) create((bl7) obj, (ix2) obj2)).invokeSuspend(xbcVar);
-                return xbcVar;
-            default:
-                return ((f83) create((bl7) obj, (ix2) obj2)).invokeSuspend(xbcVar);
-        }
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        Unsafe unsafe;
-        long j;
-        int intVolatile;
-        byte b = this.a;
-        xbc xbcVar = xbc.a;
-        boolean z = false;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                k0f.b(obj);
-                w2b w2bVar = (w2b) this.b;
-                if ((w2bVar instanceof t63) && w2bVar.a <= ((w2b) obj2).a) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                k0f.b(obj);
-                vx2 c = ((dy2) this.b).c();
-                pq2 pq2Var = (pq2) obj2;
-                try {
-                    vtb vtbVar = new vtb();
-                    vtbVar.f = dte.c(dte.b(c), true, vtbVar);
-                    try {
-                        do {
-                            unsafe = ex.a;
-                            j = vtb.h;
-                            intVolatile = unsafe.getIntVolatile(vtbVar, j);
-                            if (intVolatile != 0) {
-                                if (intVolatile != 2 && intVolatile != 3) {
-                                    vtb.n(intVolatile);
-                                    throw null;
-                                }
-                            }
-                            pq2Var.invoke();
-                            return xbcVar;
-                        } while (!unsafe.compareAndSwapInt(vtbVar, j, intVolatile, 0));
-                        pq2Var.invoke();
-                        return xbcVar;
-                    } finally {
-                        vtbVar.m();
+                de4 de4Var = this.c.a;
+                File canonicalFile = ((File) de4Var.c.invoke()).getCanonicalFile();
+                synchronized (de4.e) {
+                    String absolutePath = canonicalFile.getAbsolutePath();
+                    LinkedHashSet linkedHashSet = de4.d;
+                    if (linkedHashSet.contains(absolutePath)) {
+                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
                     }
-                } catch (InterruptedException e) {
-                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                    absolutePath.getClass();
+                    linkedHashSet.add(absolutePath);
                 }
-            case 2:
-                k0f.b(obj);
-                ((rs4) obj2).invoke((bl7) this.b);
-                return xbcVar;
-            default:
-                k0f.b(obj);
-                Set keySet = ((bl7) this.b).a().keySet();
-                ArrayList arrayList = new ArrayList(dm2.c(keySet, 10));
-                Iterator it = keySet.iterator();
-                while (it.hasNext()) {
-                    arrayList.add(((bm8) it.next()).a);
-                }
-                Set set = (Set) obj2;
-                if (set != cma.a) {
-                    if (!set.isEmpty()) {
-                        Iterator it2 = set.iterator();
-                        while (it2.hasNext()) {
-                            if (!arrayList.contains((String) it2.next())) {
-                            }
-                        }
-                    }
-                    return Boolean.valueOf(z);
-                }
-                z = true;
-                return Boolean.valueOf(z);
+                return new ge4(canonicalFile, de4Var.a, (qt5) de4Var.b.invoke(canonicalFile), new ce4(canonicalFile, (byte) 0));
         }
     }
 }

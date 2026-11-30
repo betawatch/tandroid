@@ -1,55 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ud implements Runnable {
+public final /* synthetic */ class ud implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hd b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ ud(hd hdVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = hdVar;
+    public /* synthetic */ ud(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        hd hdVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (hdVar != null) {
-                    hdVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
-                n01.u(context, sc6.M0(2131752868, null));
                 break;
             case 1:
-                if (hdVar != null) {
-                    hdVar.dismiss();
-                }
-                n01.u(context, sc6.M0(2131752868, null));
+                runnable.run();
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
                 break;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        hdVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                    }
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ ud(hd hdVar, Context context, byte b) {
-        this.a = b;
-        this.b = hdVar;
-        this.c = context;
     }
 }

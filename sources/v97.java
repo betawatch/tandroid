@@ -1,39 +1,51 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class v97 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ce7 b;
-    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
+    public final /* synthetic */ ef7 b;
+    public final /* synthetic */ y44 c;
+    public final /* synthetic */ ConcurrentHashMap d;
+    public final /* synthetic */ ConcurrentHashMap e;
 
-    public /* synthetic */ v97(ce7 ce7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+    public /* synthetic */ v97(ef7 ef7Var, y44 y44Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = tL_webBrowserSettings;
+        this.b = ef7Var;
+        this.c = y44Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        ce7 ce7Var = this.b;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        y44 y44Var = this.c;
+        ef7 ef7Var = this.b;
+        byte b2 = 0;
         switch (b) {
             case 0:
-                s97 s97Var = ce7Var.n5;
-                if (tL_webBrowserSettings != null) {
-                    ce7Var.o5 = tL_webBrowserSettings;
-                    ce7Var.getNotificationCenter().k(ep7.U5, new Object[0]);
-                }
-                gl.r(s97Var);
-                gl.e3(s97Var, 3600010L);
+                y44Var.b(ef7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                hl.d3(new wa7(ef7Var, y44Var, b2));
+                break;
+            case 1:
+                y44Var.b(ef7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                hl.d3(new wa7(ef7Var, y44Var, (byte) 2));
                 break;
             default:
-                if (tL_webBrowserSettings != null) {
-                    ce7Var.o5 = tL_webBrowserSettings;
-                    ce7Var.getNotificationCenter().k(ep7.U5, new Object[0]);
+                ef7 ef7Var2 = this.b;
+                uh7 messagesStorage = ef7Var2.getMessagesStorage();
+                y44 y44Var2 = this.c;
+                ArrayList arrayList = y44Var2.a;
+                v97 v97Var = new v97(ef7Var2, y44Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new ju6(messagesStorage, arrayList, v97Var, (byte) 3));
                     break;
                 }
                 break;

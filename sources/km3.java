@@ -1,123 +1,108 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class km3 implements zec {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class km3 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ km3(nm3 nm3Var, boolean[] zArr, long j, lm3 lm3Var) {
-        this.c = nm3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = lm3Var;
+    public /* synthetic */ km3(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                lm3 lm3Var = (lm3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((nm3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        gl.e3(new fe3(lm3Var, tL_composedMessageWithAI, (byte) 13), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        break;
-                    } else {
-                        lm3Var.c(tL_error, null);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ot6 ot6Var = (ot6) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    yc4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    ot6Var.k();
-                    if (ot6.j((TL_aicompose.inputAiComposeStyle) ot6Var.r1.f(j), inputaicomposestyle)) {
-                        ot6Var.G1(j, inputaicomposestyle2);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        switch (this.a) {
             case 2:
-                kxa kxaVar = (kxa) obj4;
-                hd hdVar = (hd) obj5;
-                yx4 yx4Var = (yx4) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload != null) {
-                    kt5 kt5Var = new kt5(kxaVar, new boolean[1], hdVar, yx4Var, this.b, stargiftdepositpayload);
-                    x9a x9aVar = new x9a((Object) new Runnable[]{c.C(kxaVar.a).j(stargiftdepositpayload, new qb7(x9aVar, kt5Var, (byte) 9))}, (Object) kt5Var, (byte) 15);
-                    gl.e3(x9aVar, 5000L);
-                    break;
-                } else {
-                    hdVar.dismiss();
-                    new e31(yx4Var.c, kxaVar.J0).g0(tL_error3, false);
-                    break;
-                }
-            default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                lb7 lb7Var = (lb7) obj4;
-                n3d n3dVar = (n3d) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    gl.r(lb7Var);
-                    if (tL_messages_botWidgetQueryAnswer == null) {
-                        String str = tL_error4 != null ? tL_error4.text : "";
-                        n3dVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
-                        break;
-                    } else {
-                        n3dVar.b(0, h3d.D(tL_messages_botWidgetQueryAnswer.result), j);
-                        break;
+                pub pubVar = (pub) this.b;
+                int i = pubVar.a6;
+                boolean z = false;
+                if (pubVar.Pd == 2 && qu6.d0(i).S() != null) {
+                    boolean G5 = pubVar.getMessageObject().G5(k89.b(qu6.d0(i).S()), false);
+                    pubVar.z3(pubVar.getMessageObject(), null, false, false, false, false);
+                    pubVar.requestLayout();
+                    g89.b(false);
+                    z = true;
+                    if (G5) {
+                        qub qubVar = pubVar.Qd;
+                        g89.d(qubVar.x, null, qubVar.n[1], null, motionEvent.getX(), motionEvent.getY(), k89.b(qu6.d0(i).S()), pubVar.a6, 0);
+                        g89.f();
                     }
+                    pubVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 11));
                 }
-                break;
+                return z;
+            default:
+                return super.onDoubleTap(motionEvent);
         }
     }
 
-    public /* synthetic */ km3(ot6 ot6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = ot6Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                lm3 lm3Var = (lm3) this.b;
+                lm3Var.n = true;
+                lm3Var.a();
+                return true;
+            case 1:
+                return true;
+            default:
+                return super.onDown(motionEvent);
+        }
     }
 
-    public /* synthetic */ km3(kxa kxaVar, hd hdVar, yx4 yx4Var, long j) {
-        this.c = kxaVar;
-        this.d = hdVar;
-        this.e = yx4Var;
-        this.b = j;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        switch (this.a) {
+            case 0:
+                au4 au4Var = ((lm3) this.b).a;
+                au4Var.d -= f * 0.5f;
+                au4Var.i -= f2 * 0.05f;
+                return true;
+            default:
+                return super.onScroll(motionEvent, motionEvent2, f, f2);
+        }
     }
 
-    public /* synthetic */ km3(boolean[] zArr, lb7 lb7Var, n3d n3dVar, long j) {
-        this.d = zArr;
-        this.c = lb7Var;
-        this.e = n3dVar;
-        this.b = j;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                lm3 lm3Var = (lm3) view;
+                au4 au4Var = lm3Var.a;
+                if (Math.abs(au4Var.d) <= 10.0f) {
+                    float max = Math.max(1.0f, lm3Var.getWidth() / 2.0f);
+                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    lm3Var.a();
+                    float f = au4Var.d;
+                    float f2 = au4Var.i;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    lm3Var.d = ofFloat;
+                    ofFloat.setDuration(220L);
+                    lm3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
+                    lm3Var.d.addUpdateListener(new am(this, f, x, f2, y, (byte) 3));
+                    lm3Var.d.addListener(new mn2(this, (byte) 11));
+                    lm3Var.d.start();
+                    break;
+                }
+                break;
+            case 1:
+                j37 j37Var = ((i37) view).e;
+                if (!j37Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (j37Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= j37Var.f.getRight() || j37Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= j37Var.f.getBottom())) {
+                    j37Var.e(false);
+                }
+                break;
+        }
+        return super.onSingleTapUp(motionEvent);
     }
 }

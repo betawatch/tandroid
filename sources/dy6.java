@@ -1,25 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class dy6 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final cz6 a;
-    public zx6 b;
+public final class dy6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zh4 b;
+    public final /* synthetic */ kx6 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ fy6 e;
 
-    public dy6(Context context, String str, fi8 fi8Var, rb9 rb9Var, rb9 rb9Var2, rb9 rb9Var3, pmf pmfVar, Bundle bundle, Bundle bundle2, xj0 xj0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (hashMap.containsKey(str)) {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
-            hashMap.put(str, this);
+    public /* synthetic */ dy6(fy6 fy6Var, zh4 zh4Var, kx6 kx6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = fy6Var;
+        this.b = zh4Var;
+        this.c = kx6Var;
+        this.d = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        kx6 kx6Var = this.c;
+        fy6 fy6Var = this.e;
+        zh4 zh4Var = this.b;
+        switch (b) {
+            case 0:
+                zh4Var.Q(fy6Var, kx6Var, arrayList);
+                break;
+            default:
+                zh4Var.Q(fy6Var, kx6Var, arrayList);
+                break;
         }
-        this.a = new cz6(this, context, str, fi8Var, rb9Var, rb9Var2, rb9Var3, pmfVar, bundle, bundle2, xj0Var);
     }
 }

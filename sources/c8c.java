@@ -1,75 +1,41 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ScrollView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class c8c extends da9 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public final /* synthetic */ Object c;
+public final class c8c extends ScrollView {
+    public Drawable a;
+    public mm b;
+    public boolean c;
 
-    public c8c(bn0 bn0Var, int i) {
-        this.c = bn0Var;
-        this.b = i;
-    }
-
-    @Override // da9
-    public final void a(RecyclerView recyclerView, int i) {
-        hwc hwcVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (hwcVar = ((otc) ((bn0) this.c).c).j0) != null) {
-                    hwcVar.a();
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
         }
     }
 
-    @Override // da9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                f8c f8cVar = (f8c) obj;
-                t8c t8cVar = f8cVar.n1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > gl.M(96.0f)) {
-                    View findFocus = t8cVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = t8cVar;
-                    }
-                    gl.u1(findFocus);
-                }
-                if (i2 != 0 && t8cVar.c()) {
-                    f8cVar.o1 = t8cVar.getContentTopOffset();
-                    f8cVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                otc otcVar = (otc) ((bn0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new wrc(otcVar, (byte) 3));
-                    break;
-                } else {
-                    otcVar.F0();
-                    break;
-                }
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
-    }
-
-    public c8c(f8c f8cVar) {
-        this.c = f8cVar;
     }
 }

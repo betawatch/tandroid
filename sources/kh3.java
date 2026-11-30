@@ -1,83 +1,60 @@
 // default package
 
+import android.os.Bundle;
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh3 implements View.OnLongClickListener {
+public final /* synthetic */ class kh3 implements fa9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dk3 b;
+    public final /* synthetic */ gk3 b;
 
-    public /* synthetic */ kh3(dk3 dk3Var, byte b) {
+    public /* synthetic */ kh3(gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = dk3Var;
+        this.b = gk3Var;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
+    @Override // fa9
+    public final void d(int i, View view) {
         byte b = this.a;
-        dk3 dk3Var = this.b;
+        gk3 gk3Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = dk3Var.K2;
-                if (dk3Var.getParentActivity() == null) {
-                    break;
+                Object obj = gk3Var.D0.y0.G(i).H;
+                if (!(obj instanceof a77)) {
+                    if (obj instanceof n9b) {
+                        n9b n9bVar = (n9b) obj;
+                        Bundle j = uv6.j(3, TeXSymbolParser.TYPE_ATTR);
+                        j.putString("hashtag", n9bVar.C);
+                        j.putInt("storiesCount", n9bVar.J);
+                        gk3Var.presentFragment(new lo6(j, null));
+                        break;
+                    }
                 } else {
-                    boolean z = !arrayList.isEmpty();
-                    boolean z2 = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        long longValue = ((Long) arrayList.get(i)).longValue();
-                        if (z && longValue != dk3Var.getUserConfig().e()) {
-                            z = false;
-                        }
-                        if (fg3.B(longValue)) {
-                            z2 = false;
-                        }
-                        TLRPC.Chat M0 = dk3Var.getMessagesController().M0(Long.valueOf(-longValue));
-                        if (M0 != null && !fd2.B(M0)) {
-                            z2 = false;
-                        }
+                    a77 a77Var = (a77) obj;
+                    Bundle bundle = new Bundle();
+                    long B0 = a77.B0(a77Var.k);
+                    TLRPC.Message message = a77Var.k;
+                    if (B0 >= 0) {
+                        bundle.putLong("user_id", a77.B0(message));
+                    } else {
+                        bundle.putLong("chat_id", -a77.B0(message));
                     }
-                    boolean z3 = dk3Var.y3() && dk3Var.F2();
-                    if (z3) {
-                        ArrayList arrayList2 = dk3Var.F2;
-                        int size = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                Object obj = arrayList2.get(i2);
-                                i2++;
-                                if (((rp6) obj).b()) {
-                                    z3 = false;
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList3 = dk3Var.F2;
-                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
-                    gv5 K = gv5.K(dk3Var, view);
-                    K.l(R.drawable.msg_sendfile, sc6.M0(z4 ? 2131745355 : 2131745356, null), new ah3(dk3Var, (byte) 22), z3);
-                    K.b(R.drawable.input_notify_off, sc6.M0(2131745303, null), new ah3(dk3Var, (byte) 23), false);
-                    K.l(R.drawable.msg_calendar2, sc6.M0(z ? 2131745234 : 2131745579, null), new odc((byte) 15, dk3Var, z), z2);
-                    K.c0();
+                    bundle.putInt("message_id", a77Var.e1());
+                    cv1 cv1Var = new cv1(bundle);
+                    gk3.B3(cv1Var, a77Var);
+                    gk3Var.presentFragment(cv1Var);
                     break;
                 }
                 break;
-            case 1:
-                dk3 dk3Var2 = this.b;
-                dk3Var2.J4(dk3Var2.K2, ep7.o1, true, true, null);
-                break;
-            case 2:
-                dk3Var.D4(view);
-                break;
             default:
-                dk3Var.getContactsController().B();
-                dk3Var.e5();
+                gk3Var.c0.L0(true);
+                ArrayList arrayList = gk3Var.c0.f3;
+                gk3Var.A2(arrayList.isEmpty() ? vi4.k3[i] : (ti4) arrayList.get(i));
                 break;
         }
-        return true;
     }
 }

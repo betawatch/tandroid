@@ -8,12 +8,12 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class fe0 extends Drawable implements Drawable.Callback {
     public static int[] s;
     public final Context a;
-    public final gn b;
+    public final hn b;
     public Drawable c;
     public Drawable d;
     public int e;
@@ -24,14 +24,14 @@ public final class fe0 extends Drawable implements Drawable.Callback {
 
     public fe0(Context context) {
         this.a = context;
-        gn gnVar = new gn(false, false, false);
-        this.b = gnVar;
-        gnVar.x(gl.o1("fonts/rcondensedbold.ttf"));
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(10.0f));
-        gnVar.b = 17;
-        gnVar.setCallback(this);
-        gnVar.U = true;
+        hn hnVar = new hn(false, false, false);
+        this.b = hnVar;
+        hnVar.x(hl.o1("fonts/rcondensedbold.ttf"));
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(10.0f));
+        hnVar.b = 17;
+        hnVar.setCallback(this);
+        hnVar.U = true;
         if (s != null) {
             return;
         }
@@ -54,12 +54,12 @@ public final class fe0 extends Drawable implements Drawable.Callback {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -91,7 +91,7 @@ public final class fe0 extends Drawable implements Drawable.Callback {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        int o = en2.o(this.e, i);
+        int o = fn2.o(this.e, i);
         if (this.e != o) {
             this.e = o;
             Drawable drawable = this.c;
@@ -100,7 +100,7 @@ public final class fe0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int o2 = en2.o(this.f, i);
+        int o2 = fn2.o(this.f, i);
         if (this.f != o2) {
             this.f = o2;
             if (this.c != null) {
@@ -108,7 +108,7 @@ public final class fe0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int o3 = en2.o(this.h, i);
+        int o3 = fn2.o(this.h, i);
         if (this.h != o3) {
             this.h = o3;
             this.b.v(o3, false);

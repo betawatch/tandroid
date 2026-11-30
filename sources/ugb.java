@@ -1,47 +1,49 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ugb {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-
-    public /* synthetic */ ugb(j00 j00Var) {
-        this.a = j00Var.a;
-        this.b = j00Var.b;
-        this.c = j00Var.c;
-    }
-
-    public final bkf a() {
-        jm2 jm2Var = new jm2((byte) 22, false);
-        Boolean bool = Boolean.FALSE;
-        jm2Var.b = bool;
-        jm2Var.c = Boolean.valueOf(this.a);
-        jm2Var.d = Boolean.valueOf(this.b);
-        jm2Var.e = bool;
-        jm2Var.f = Boolean.valueOf(this.c);
-        return new bkf(jm2Var);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public final class ugb implements bf3 {
+    @Override // bf3
+    public final void a(nob nobVar, nob nobVar2, int i) {
+        tgb tgbVar = new tgb();
+        hl6 hl6Var = (hl6) nobVar.f;
+        while (hl6Var != null && hl6Var != nobVar2) {
+            hl6 hl6Var2 = (hl6) hl6Var.f;
+            tgbVar.b(hl6Var);
+            hl6Var = hl6Var2;
         }
-        if (!(obj instanceof ugb)) {
-            return false;
+        tgbVar.g();
+        hl6 hl6Var3 = (hl6) nobVar.f;
+        tgbVar.f = hl6Var3;
+        if (hl6Var3 != null) {
+            hl6Var3.e = tgbVar;
         }
-        ugb ugbVar = (ugb) obj;
-        return this.a == ugbVar.a && this.b == ugbVar.b && this.c == ugbVar.c && txe.a(null, null);
+        tgbVar.e = nobVar;
+        nobVar.f = tgbVar;
+        hl6 hl6Var4 = (hl6) nobVar.b;
+        tgbVar.b = hl6Var4;
+        if (((hl6) tgbVar.f) == null) {
+            hl6Var4.d = tgbVar;
+        }
     }
 
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
+    @Override // bf3
+    public final char b() {
+        return '~';
+    }
+
+    @Override // bf3
+    public final int c() {
+        return 2;
+    }
+
+    @Override // bf3
+    public final int d(af3 af3Var, af3 af3Var2) {
+        return (af3Var.g < 2 || af3Var2.g < 2) ? 0 : 2;
+    }
+
+    @Override // bf3
+    public final char e() {
+        return '~';
     }
 }

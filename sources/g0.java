@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -38,8 +38,8 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
             case 2:
                 a8 a8Var = (a8) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a8Var.setTextColor(en2.f(floatValue, -1, -9194260));
-                a8Var.setIconColor(en2.f(floatValue, -1, -9194260));
+                a8Var.setTextColor(fn2.f(floatValue, -1, -9194260));
+                a8Var.setIconColor(fn2.f(floatValue, -1, -9194260));
                 break;
             case 3:
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
@@ -48,39 +48,39 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 while (i < itemsCount) {
                     View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
                     if (!(childAt instanceof j8)) {
-                        float s = gl.s(floatValue2, actionBarPopupWindow$ActionBarPopupWindowLayout.w ? (itemsCount - 1) - i : i, itemsCount, 4.0f);
-                        childAt.setTranslationY((1.0f - s) * gl.M(-6.0f));
+                        float s = hl.s(floatValue2, actionBarPopupWindow$ActionBarPopupWindowLayout.w ? (itemsCount - 1) - i : i, itemsCount, 4.0f);
+                        childAt.setTranslationY((1.0f - s) * hl.M(-6.0f));
                         childAt.setAlpha(s * (childAt.isEnabled() ? 1.0f : 0.5f));
                     }
                     i++;
                 }
                 break;
             case 4:
-                gb gbVar = (gb) obj;
-                if (!gbVar.e) {
+                hb hbVar = (hb) obj;
+                if (!hbVar.e) {
                     float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    if (gbVar.r) {
+                    if (hbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float A = (int) me4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
-                    if (!(gbVar instanceof v82)) {
-                        gbVar.a.setTranslationY(A);
+                    float A = (int) se4.A(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
+                    if (!(hbVar instanceof w82)) {
+                        hbVar.a.setTranslationY(A);
                     }
-                    gbVar.e(-A, floatValue3, gbVar.s);
+                    hbVar.e(-A, floatValue3, hbVar.s);
                     break;
                 }
                 break;
             case 5:
-                gn gnVar = (gn) obj;
+                hn hnVar = (hn) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gnVar.q = floatValue4;
-                t43 t43Var = gnVar.x;
-                if (t43Var != null) {
-                    floatValue4 = t43Var.getInterpolation(floatValue4);
+                hnVar.q = floatValue4;
+                v43 v43Var = hnVar.x;
+                if (v43Var != null) {
+                    floatValue4 = v43Var.getInterpolation(floatValue4);
                 }
-                gnVar.r = floatValue4;
-                gnVar.invalidateSelf();
-                Runnable runnable = gnVar.c0;
+                hnVar.r = floatValue4;
+                hnVar.invalidateSelf();
+                Runnable runnable = hnVar.c0;
                 if (runnable != null) {
                     runnable.run();
                     break;
@@ -92,9 +92,9 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
             case 7:
                 cw cwVar = (cw) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cwVar.d.setTextColor(en2.f(floatValue5, -16777216, -1));
-                cwVar.e.setTextColor(en2.f(floatValue5, -16777216, -1));
-                cwVar.f.setTextColor(en2.f(floatValue5, -16777216, -1));
+                cwVar.d.setTextColor(fn2.f(floatValue5, -16777216, -1));
+                cwVar.e.setTextColor(fn2.f(floatValue5, -16777216, -1));
+                cwVar.f.setTextColor(fn2.f(floatValue5, -16777216, -1));
                 break;
             case 8:
                 xx xxVar = (xx) obj;
@@ -107,11 +107,11 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 i20Var.F1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             case 10:
-                ((ob0) obj).m0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((ob0) obj).n0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 11:
                 sb0 sb0Var = (sb0) obj;
-                float T1 = gl.T1(valueAnimator.getAnimatedFraction(), sb0Var.n);
+                float T1 = hl.T1(valueAnimator.getAnimatedFraction(), sb0Var.n);
                 int i2 = (int) (255.0f * T1);
                 sb0Var.f.setAlpha(i2);
                 sb0Var.h.setAlpha(i2);
@@ -149,16 +149,16 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
             case 17:
                 kr0 kr0Var = (kr0) obj;
                 kr0Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kr0Var.r.setTranslationY(gl.V1(kr0Var.x, -gl.M(42.0f), 0));
-                kr0Var.n.setTranslationY(gl.V1(kr0Var.x, 0, gl.M(42.0f)));
+                kr0Var.r.setTranslationY(hl.V1(kr0Var.x, -hl.M(42.0f), 0));
+                kr0Var.n.setTranslationY(hl.V1(kr0Var.x, 0, hl.M(42.0f)));
                 break;
             case 18:
-                ((rr0) obj).l0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((rr0) obj).m0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 19:
-                ml mlVar = (ml) obj;
-                ((mb0) mlVar.L1).a.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                mlVar.invalidate();
+                nl nlVar = (nl) obj;
+                ((mb0) nlVar.L1).a.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                nlVar.invalidate();
                 break;
             case 20:
                 zx0 zx0Var = (zx0) obj;
@@ -196,10 +196,10 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 sb1 sb1Var = (sb1) obj;
                 sb1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 mb1 mb1Var = sb1Var.f;
-                mb1Var.getEditText().setTranslationX(gl.V1(sb1Var.o0, sb1Var.getEditTextLeft() + gl.M(-26.0f), gl.M(2.0f)));
+                mb1Var.getEditText().setTranslationX(hl.V1(sb1Var.o0, sb1Var.getEditTextLeft() + hl.M(-26.0f), hl.M(2.0f)));
                 FrameLayout frameLayout = sb1Var.s;
-                frameLayout.setTranslationX(gl.V1(sb1Var.o0, -gl.M(8.0f), gl.M(2.0f)));
-                frameLayout.setTranslationY(gl.V1(sb1Var.o0, -gl.M(8.0f), 0));
+                frameLayout.setTranslationX(hl.V1(sb1Var.o0, -hl.M(8.0f), hl.M(2.0f)));
+                frameLayout.setTranslationY(hl.V1(sb1Var.o0, -hl.M(8.0f), 0));
                 mb1Var.getEmojiButton().setAlpha(sb1Var.o0);
                 sb1Var.r.setAlpha((float) Math.pow(sb1Var.o0, 16.0d));
                 sb1Var.u(sb1Var.o0);
@@ -221,7 +221,7 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 uk1Var.g.a.invalidate();
                 break;
             case 28:
-                ((n43) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((p43) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
                 is1 is1Var = (is1) obj;

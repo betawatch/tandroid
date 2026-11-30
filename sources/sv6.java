@@ -1,299 +1,312 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.hardware.SensorManager;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.method.LinkMovementMethod;
-import android.view.ContextThemeWrapper;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sv6 extends dp {
-    public TextView E;
-    public LinearLayout F;
-    public Button G;
-    public ProgressBar H;
-    public ListView I;
-    public qv6 J;
-    public final zj K;
-    public boolean L;
-    public long M;
-    public final d1 N;
-    public final px6 f;
-    public final pv6 h;
-    public hx6 n;
-    public ArrayList r;
-    public TextView s;
-    public TextView w;
-    public RelativeLayout x;
-    public TextView y;
+public final class sv6 extends c4 {
+    public static final er9 e;
+    public final ArrayList a;
+    public final Bundle b;
+    public int c;
+    public static final String[] d = {"none", "String", "int", "double", "ISO-8601 date String", "Time in milliseconds as long"};
+    public static final Parcelable.Creator<sv6> CREATOR = new opd(11);
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sv6(Context context) {
-        super(r3, r1 == 0 ? kwe.e(r3) : r1);
-        byte b = 0;
-        ContextThemeWrapper a = kwe.a(context, false);
-        int g = kwe.g(a, R.attr.mediaRouteTheme);
-        this.n = hx6.c;
-        this.N = new d1(this, (byte) 7);
-        this.f = px6.d(getContext());
-        this.h = new pv6(this, b);
-        this.K = new zj(this, (byte) 8);
+    static {
+        er9 er9Var = new er9((byte) 28);
+        er9Var.A(4, "com.google.android.gms.cast.metadata.CREATION_DATE", "creationDateTime");
+        er9Var.A(4, "com.google.android.gms.cast.metadata.RELEASE_DATE", "releaseDate");
+        er9Var.A(4, "com.google.android.gms.cast.metadata.BROADCAST_DATE", "originalAirdate");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.TITLE", "title");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.SUBTITLE", "subtitle");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.ARTIST", "artist");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.ALBUM_ARTIST", "albumArtist");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.ALBUM_TITLE", "albumName");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.COMPOSER", "composer");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.DISC_NUMBER", "discNumber");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.TRACK_NUMBER", "trackNumber");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.SEASON_NUMBER", "season");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.EPISODE_NUMBER", "episode");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.SERIES_TITLE", "seriesTitle");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.STUDIO", "studio");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.WIDTH", "width");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.HEIGHT", "height");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.LOCATION_NAME", "location");
+        er9Var.A(3, "com.google.android.gms.cast.metadata.LOCATION_LATITUDE", "latitude");
+        er9Var.A(3, "com.google.android.gms.cast.metadata.LOCATION_LONGITUDE", "longitude");
+        er9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_DURATION", "sectionDuration");
+        er9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_MEDIA", "sectionStartTimeInMedia");
+        er9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_START_ABSOLUTE_TIME", "sectionStartAbsoluteTime");
+        er9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_CONTAINER", "sectionStartTimeInContainer");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.QUEUE_ITEM_ID", "queueItemId");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.BOOK_TITLE", "bookTitle");
+        er9Var.A(2, "com.google.android.gms.cast.metadata.CHAPTER_NUMBER", "chapterNumber");
+        er9Var.A(1, "com.google.android.gms.cast.metadata.CHAPTER_TITLE", "chapterTitle");
+        e = er9Var;
     }
 
-    @Override // dp, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
+    public sv6(int i) {
+        this(new ArrayList(), new Bundle(), i);
+    }
+
+    public static void c(int i, String str) {
+        if (TextUtils.isEmpty(str)) {
+            wd6.i("null and empty keys are not allowed");
+            return;
+        }
+        Integer num = (Integer) ((HashMap) e.d).get(str);
+        int intValue = num != null ? num.intValue() : 0;
+        if (intValue == i || intValue == 0) {
+            return;
+        }
+        wd6.i(se4.r("Value for ", str, " must be a ", d[i]));
+    }
+
+    public static boolean f(Bundle bundle, Bundle bundle2) {
+        if (bundle.size() != bundle2.size()) {
+            return false;
+        }
+        for (String str : bundle.keySet()) {
+            Object obj = bundle.get(str);
+            Object obj2 = bundle2.get(str);
+            if ((obj instanceof Bundle) && (obj2 instanceof Bundle) && !f((Bundle) obj, (Bundle) obj2)) {
+                return false;
+            }
+            if (obj == null) {
+                if (obj2 != null || !bundle2.containsKey(str)) {
+                    return false;
+                }
+            } else if (!obj.equals(obj2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void b(String str, String str2) {
+        c(1, str);
+        this.b.putString(str, str2);
+    }
+
+    public final JSONObject d() {
+        Bundle bundle;
+        JSONObject jSONObject = new JSONObject();
         try {
-            getContext().unregisterReceiver(this.K);
-        } catch (IllegalArgumentException unused) {
+            jSONObject.put("metadataType", this.c);
+        } catch (JSONException unused) {
         }
-        super.dismiss();
-    }
-
-    public final void e(List list) {
-        this.M = SystemClock.uptimeMillis();
-        this.r.clear();
-        this.r.addAll(list);
-        this.J.notifyDataSetChanged();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(2);
-        if (!list.isEmpty()) {
-            i(1);
-        } else {
-            i(0);
-            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+        JSONArray b = jed.b(this.a);
+        if (b.length() != 0) {
+            try {
+                jSONObject.put("images", b);
+            } catch (JSONException unused2) {
+            }
         }
-    }
-
-    public final void f() {
-        if (this.L) {
-            this.f.getClass();
-            px6.b();
-            ArrayList arrayList = new ArrayList(px6.c().j);
+        ArrayList arrayList = new ArrayList();
+        int i = this.c;
+        if (i == 0) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 1) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.STUDIO", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 2) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.SERIES_TITLE", "com.google.android.gms.cast.metadata.SEASON_NUMBER", "com.google.android.gms.cast.metadata.EPISODE_NUMBER", "com.google.android.gms.cast.metadata.BROADCAST_DATE");
+        } else if (i == 3) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.ALBUM_TITLE", "com.google.android.gms.cast.metadata.ALBUM_ARTIST", "com.google.android.gms.cast.metadata.COMPOSER", "com.google.android.gms.cast.metadata.TRACK_NUMBER", "com.google.android.gms.cast.metadata.DISC_NUMBER", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 4) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.LOCATION_NAME", "com.google.android.gms.cast.metadata.LOCATION_LATITUDE", "com.google.android.gms.cast.metadata.LOCATION_LONGITUDE", "com.google.android.gms.cast.metadata.WIDTH", "com.google.android.gms.cast.metadata.HEIGHT", "com.google.android.gms.cast.metadata.CREATION_DATE");
+        } else if (i == 5) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.CHAPTER_TITLE", "com.google.android.gms.cast.metadata.CHAPTER_NUMBER", "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.BOOK_TITLE", "com.google.android.gms.cast.metadata.SUBTITLE");
+        }
+        Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.SECTION_DURATION", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_MEDIA", "com.google.android.gms.cast.metadata.SECTION_START_ABSOLUTE_TIME", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_CONTAINER", "com.google.android.gms.cast.metadata.QUEUE_ITEM_ID");
+        try {
             int size = arrayList.size();
+            int i2 = 0;
             while (true) {
-                int i = size - 1;
-                if (size <= 0) {
+                bundle = this.b;
+                if (i2 >= size) {
                     break;
                 }
-                nx6 nx6Var = (nx6) arrayList.get(i);
-                if (nx6Var.d() || !nx6Var.g || !nx6Var.h(this.n)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, rv6.b);
-            if (SystemClock.uptimeMillis() - this.M >= 300) {
-                e(arrayList);
-                return;
-            }
-            d1 d1Var = this.N;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
-        }
-    }
-
-    public final void h(hx6 hx6Var) {
-        if (hx6Var == null) {
-            kr5.i("selector must not be null");
-            return;
-        }
-        if (this.n.equals(hx6Var)) {
-            return;
-        }
-        this.n = hx6Var;
-        if (this.L) {
-            px6 px6Var = this.f;
-            pv6 pv6Var = this.h;
-            px6Var.h(pv6Var);
-            px6Var.a(hx6Var, pv6Var, 1);
-        }
-        f();
-    }
-
-    public final void i(int i) {
-        if (i == 0) {
-            setTitle(R.string.mr_chooser_title);
-            this.I.setVisibility(8);
-            this.w.setVisibility(0);
-            this.H.setVisibility(0);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        if (i == 1) {
-            setTitle(R.string.mr_chooser_title);
-            this.I.setVisibility(0);
-            this.w.setVisibility(8);
-            this.H.setVisibility(8);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        if (i == 2) {
-            setTitle(R.string.mr_chooser_title);
-            this.I.setVisibility(8);
-            this.w.setVisibility(8);
-            this.H.setVisibility(0);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(4);
-            this.x.setVisibility(0);
-            return;
-        }
-        if (i != 3) {
-            return;
-        }
-        setTitle(R.string.mr_chooser_zero_routes_found_title);
-        this.I.setVisibility(8);
-        this.w.setVisibility(8);
-        this.H.setVisibility(8);
-        this.F.setVisibility(0);
-        this.G.setVisibility(0);
-        this.E.setVisibility(0);
-        this.x.setVisibility(0);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L = true;
-        this.f.a(this.n, this.h, 1);
-        f();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(1);
-        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-    }
-
-    @Override // dp, ar2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        String string;
-        boolean z;
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_chooser_dialog);
-        this.r = new ArrayList();
-        this.J = new qv6(getContext(), this.r);
-        this.s = (TextView) findViewById(R.id.mr_chooser_title);
-        this.w = (TextView) findViewById(R.id.mr_chooser_searching);
-        this.x = (RelativeLayout) findViewById(R.id.mr_chooser_wifi_warning_container);
-        this.y = (TextView) findViewById(R.id.mr_chooser_wifi_warning_description);
-        this.E = (TextView) findViewById(R.id.mr_chooser_wifi_learn_more);
-        this.F = (LinearLayout) findViewById(R.id.mr_chooser_ok_button_container);
-        this.G = (Button) findViewById(R.id.mr_chooser_ok_button);
-        this.H = (ProgressBar) findViewById(R.id.mr_chooser_search_progress_bar);
-        Context context = getContext();
-        Boolean bool = fle.a;
-        boolean z2 = false;
-        if (bool == null) {
-            if (!fle.c(context)) {
-                PackageManager packageManager = context.getPackageManager();
-                Boolean bool2 = fle.e;
-                if (bool2 == null) {
-                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                    fle.e = bool2;
-                }
-                if (!bool2.booleanValue() && !fle.a(context) && !fle.d(context)) {
-                    z = true;
-                    bool = Boolean.valueOf(z);
-                    fle.a = bool;
-                }
-            }
-            z = false;
-            bool = Boolean.valueOf(z);
-            fle.a = bool;
-        }
-        if (!bool.booleanValue()) {
-            Boolean bool3 = fle.c;
-            if (bool3 == null) {
-                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
-                    z2 = true;
-                }
-                bool3 = Boolean.valueOf(z2);
-                fle.c = bool3;
-            }
-            if (!bool3.booleanValue()) {
-                if (fle.c(context) || fle.b(context.getResources())) {
-                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tablet);
-                } else if (fle.d(context)) {
-                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tv);
-                } else {
-                    PackageManager packageManager2 = context.getPackageManager();
-                    Boolean bool4 = fle.e;
-                    if (bool4 == null) {
-                        bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
-                        fle.e = bool4;
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                if (str != null && bundle.containsKey(str)) {
+                    er9 er9Var = e;
+                    String str2 = (String) ((HashMap) er9Var.b).get(str);
+                    if (str2 != null) {
+                        Integer num = (Integer) ((HashMap) er9Var.d).get(str);
+                        int intValue = num != null ? num.intValue() : 0;
+                        if (intValue != 1) {
+                            if (intValue == 2) {
+                                jSONObject.put(str2, bundle.getInt(str));
+                            } else if (intValue == 3) {
+                                jSONObject.put(str2, bundle.getDouble(str));
+                            } else if (intValue != 4) {
+                                if (intValue == 5) {
+                                    long j = bundle.getLong(str);
+                                    Pattern pattern = sd1.a;
+                                    jSONObject.put(str2, j / 1000.0d);
+                                }
+                            }
+                        }
+                        jSONObject.put(str2, bundle.getString(str));
                     }
-                    string = bool4.booleanValue() ? context.getString(R.string.mr_chooser_wifi_warning_description_watch) : fle.a(context) ? context.getString(R.string.mr_chooser_wifi_warning_description_car) : context.getString(R.string.mr_chooser_wifi_warning_description_unknown);
                 }
-                this.y.setText(string);
-                this.E.setMovementMethod(LinkMovementMethod.getInstance());
-                this.G.setOnClickListener(new qb5(this, (byte) 26));
-                ListView listView = (ListView) findViewById(R.id.mr_chooser_list);
-                this.I = listView;
-                listView.setAdapter((ListAdapter) this.J);
-                this.I.setOnItemClickListener(this.J);
-                this.I.setEmptyView(findViewById(android.R.id.empty));
-                getWindow().setLayout(jwe.a(getContext()), -2);
-                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            }
+            for (String str3 : bundle.keySet()) {
+                if (!str3.startsWith("com.google.")) {
+                    Object obj2 = bundle.get(str3);
+                    if (obj2 instanceof String) {
+                        jSONObject.put(str3, obj2);
+                    } else if (obj2 instanceof Integer) {
+                        jSONObject.put(str3, obj2);
+                    } else if (obj2 instanceof Double) {
+                        jSONObject.put(str3, obj2);
+                    }
+                }
+            }
+        } catch (JSONException unused3) {
+        }
+        return jSONObject;
+    }
+
+    public final void e(JSONObject jSONObject) {
+        Bundle bundle = this.b;
+        bundle.clear();
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        this.c = 0;
+        try {
+            this.c = jSONObject.getInt("metadataType");
+        } catch (JSONException unused) {
+        }
+        JSONArray optJSONArray = jSONObject.optJSONArray("images");
+        if (optJSONArray != null) {
+            jed.c(arrayList, optJSONArray);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i = this.c;
+        if (i == 0) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 1) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.STUDIO", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 2) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.SERIES_TITLE", "com.google.android.gms.cast.metadata.SEASON_NUMBER", "com.google.android.gms.cast.metadata.EPISODE_NUMBER", "com.google.android.gms.cast.metadata.BROADCAST_DATE");
+        } else if (i == 3) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ALBUM_TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.ALBUM_ARTIST", "com.google.android.gms.cast.metadata.COMPOSER", "com.google.android.gms.cast.metadata.TRACK_NUMBER", "com.google.android.gms.cast.metadata.DISC_NUMBER", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 4) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.LOCATION_NAME", "com.google.android.gms.cast.metadata.LOCATION_LATITUDE", "com.google.android.gms.cast.metadata.LOCATION_LONGITUDE", "com.google.android.gms.cast.metadata.WIDTH", "com.google.android.gms.cast.metadata.HEIGHT", "com.google.android.gms.cast.metadata.CREATION_DATE");
+        } else if (i == 5) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.CHAPTER_TITLE", "com.google.android.gms.cast.metadata.CHAPTER_NUMBER", "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.BOOK_TITLE", "com.google.android.gms.cast.metadata.SUBTITLE");
+        }
+        Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.SECTION_DURATION", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_MEDIA", "com.google.android.gms.cast.metadata.SECTION_START_ABSOLUTE_TIME", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_CONTAINER", "com.google.android.gms.cast.metadata.QUEUE_ITEM_ID");
+        HashSet hashSet = new HashSet(arrayList2);
+        try {
+            Iterator<String> keys = jSONObject.keys();
+            while (keys.hasNext()) {
+                String next = keys.next();
+                if (next != null && !"metadataType".equals(next)) {
+                    er9 er9Var = e;
+                    String str = (String) ((HashMap) er9Var.c).get(next);
+                    if (str == null) {
+                        Object obj = jSONObject.get(next);
+                        if (obj instanceof String) {
+                            bundle.putString(next, (String) obj);
+                        } else if (obj instanceof Integer) {
+                            bundle.putInt(next, ((Integer) obj).intValue());
+                        } else if (obj instanceof Double) {
+                            bundle.putDouble(next, ((Double) obj).doubleValue());
+                        }
+                    } else if (hashSet.contains(str)) {
+                        try {
+                            Object obj2 = jSONObject.get(next);
+                            if (obj2 != null) {
+                                Integer num = (Integer) ((HashMap) er9Var.d).get(str);
+                                int intValue = num != null ? num.intValue() : 0;
+                                if (intValue != 1) {
+                                    if (intValue != 2) {
+                                        if (intValue == 3) {
+                                            double optDouble = jSONObject.optDouble(next);
+                                            if (!Double.isNaN(optDouble)) {
+                                                bundle.putDouble(str, optDouble);
+                                            }
+                                        } else if (intValue != 4) {
+                                            if (intValue == 5) {
+                                                long optLong = jSONObject.optLong(next);
+                                                Pattern pattern = sd1.a;
+                                                bundle.putLong(str, optLong * 1000);
+                                            }
+                                        } else if (obj2 instanceof String) {
+                                            String str2 = (String) obj2;
+                                            if (jed.a(str2) != null) {
+                                                bundle.putString(str, str2);
+                                            }
+                                        }
+                                    } else if (obj2 instanceof Integer) {
+                                        bundle.putInt(str, ((Integer) obj2).intValue());
+                                    }
+                                } else if (obj2 instanceof String) {
+                                    bundle.putString(str, (String) obj2);
+                                }
+                            }
+                        } catch (JSONException unused2) {
+                        }
+                    }
+                }
+            }
+        } catch (JSONException unused3) {
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof sv6)) {
+            return false;
+        }
+        sv6 sv6Var = (sv6) obj;
+        return f(this.b, sv6Var.b) && this.a.equals(sv6Var.a);
+    }
+
+    public final int hashCode() {
+        int i = 17;
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            Iterator<String> it = bundle.keySet().iterator();
+            while (it.hasNext()) {
+                Object obj = bundle.get(it.next());
+                i = (i * 31) + (obj != null ? obj.hashCode() : 0);
             }
         }
-        string = context.getString(R.string.mr_chooser_wifi_warning_description_phone);
-        this.y.setText(string);
-        this.E.setMovementMethod(LinkMovementMethod.getInstance());
-        this.G.setOnClickListener(new qb5(this, (byte) 26));
-        ListView listView2 = (ListView) findViewById(R.id.mr_chooser_list);
-        this.I = listView2;
-        listView2.setAdapter((ListAdapter) this.J);
-        this.I.setOnItemClickListener(this.J);
-        this.I.setEmptyView(findViewById(android.R.id.empty));
-        getWindow().setLayout(jwe.a(getContext()), -2);
-        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+        return this.a.hashCode() + (i * 31);
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        this.L = false;
-        this.f.h(this.h);
-        d1 d1Var = this.N;
-        d1Var.removeMessages(1);
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        super.onDetachedFromWindow();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.p(parcel, 2, this.a);
+        u2f.b(parcel, 3, this.b);
+        int i2 = this.c;
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        u2f.s(parcel, r);
     }
 
-    @Override // dp, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        this.s.setText(charSequence);
-    }
-
-    @Override // dp, android.app.Dialog
-    public final void setTitle(int i) {
-        this.s.setText(i);
+    public sv6(ArrayList arrayList, Bundle bundle, int i) {
+        this.a = arrayList;
+        this.b = bundle;
+        this.c = i;
     }
 }

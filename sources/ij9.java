@@ -1,31 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class ij9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final t17 h;
-    public final ArrayList i;
-    public final ArrayList j;
+public final class ij9 extends zbc {
+    public static final /* synthetic */ int b = 0;
 
-    public ij9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, t17 t17Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = t17Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    static {
+        zbc.h(new ij9());
+    }
+
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        ((jj9) view).c = (mk0) accVar.H;
+    }
+
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new jj9(context, trbVar);
+    }
+
+    @Override // zbc
+    public final boolean f() {
+        return false;
     }
 }

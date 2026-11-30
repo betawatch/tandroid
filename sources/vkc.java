@@ -1,35 +1,126 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vkc extends x1 {
-    public static final Parcelable.Creator<vkc> CREATOR = new w1((byte) 4);
-    public int c;
-    public Parcelable d;
-    public final ClassLoader e;
+public final class vkc {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final /* synthetic */ byte e;
 
-    public vkc(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        classLoader = classLoader == null ? vkc.class.getClassLoader() : classLoader;
-        this.c = parcel.readInt();
-        this.d = parcel.readParcelable(classLoader);
-        this.e = classLoader;
+    /* JADX WARN: Multi-variable type inference failed */
+    public vkc(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" position=");
-        return ck9.l(sb, this.c, "}");
-    }
-
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeParcelable(this.d, i);
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
+    
+        if (r0 == r1) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
+    
+        r2 = !r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
+    
+        r2 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
+    
+        if (r0 == r1) goto L46;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(View view, Object obj) {
+        Object tag;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i = Build.VERSION.SDK_INT;
+        byte b = this.e;
+        byte b2 = this.c;
+        if (i >= b2) {
+            switch (b) {
+                case 0:
+                    clc.f(view, ((Boolean) obj).booleanValue());
+                    break;
+                case 1:
+                    clc.e(view, (CharSequence) obj);
+                    break;
+                default:
+                    clc.d(view, ((Boolean) obj).booleanValue());
+                    break;
+            }
+            return;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = this.a;
+        if (i2 >= b2) {
+            switch (b) {
+                case 0:
+                    tag = Boolean.valueOf(clc.c(view));
+                    break;
+                case 1:
+                    tag = clc.a(view);
+                    break;
+                default:
+                    tag = Boolean.valueOf(clc.b(view));
+                    break;
+            }
+        } else {
+            tag = view.getTag(i3);
+            if (!this.b.isInstance(tag)) {
+                tag = null;
+            }
+        }
+        boolean z4 = false;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) tag;
+                Boolean bool2 = (Boolean) obj;
+                boolean z5 = bool != null && bool.booleanValue();
+                if (bool2 != null && bool2.booleanValue()) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
+                    break;
+                }
+                break;
+            case 1:
+                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
+                break;
+            default:
+                Boolean bool3 = (Boolean) tag;
+                Boolean bool4 = (Boolean) obj;
+                boolean z6 = bool3 != null && bool3.booleanValue();
+                if (bool4 != null && bool4.booleanValue()) {
+                    z3 = true;
+                    break;
+                } else {
+                    z3 = false;
+                    break;
+                }
+        }
+        if (z2) {
+            View.AccessibilityDelegate e = hlc.e(view);
+            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
+            if (r4Var == null) {
+                r4Var = new r4();
+            }
+            hlc.l(view, r4Var);
+            view.setTag(i3, obj);
+            hlc.h(this.d, view);
+        }
     }
 }

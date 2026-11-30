@@ -3,7 +3,7 @@
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class wv extends VideoPlayerHolderBase {
     public final /* synthetic */ xv a;
@@ -28,12 +28,12 @@ public final class wv extends VideoPlayerHolderBase {
         xvVar.n.setAlpha(1.0f);
         TL_iv.pageBlockVideo pageblockvideo = xvVar.M;
         if (pageblockvideo != null) {
-            wj5 wj5Var = xvVar.a;
-            ej6 ej6Var = wj5Var.E;
+            al5 al5Var = xvVar.a;
+            ik6 ik6Var = al5Var.E;
             long j = pageblockvideo.video_id;
-            yv a = yv.a(wj5Var.x, xvVar);
+            yv a = yv.a(al5Var.x, xvVar);
             xvVar.c(a);
-            ej6Var.k(j, a);
+            ik6Var.k(j, a);
         }
     }
 }

@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class jb6 {
-    public final ki8 a;
-    public final qub b;
-    public final z07 c;
-    public final long d;
-    public final float e;
+import android.view.View;
 
-    public jb6(ki8 ki8Var, qub qubVar, z07 z07Var, long j, float f, boolean z, long j2) {
-        this.a = ki8Var;
-        this.b = qubVar;
-        this.c = z07Var;
-        this.d = j;
-        this.e = f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class jb6 extends lc3 {
+    public final /* synthetic */ h88 F;
+
+    public jb6(h88 h88Var) {
+        this.F = h88Var;
+    }
+
+    @Override // lc3
+    public final float A(View view) {
+        return 0.5f;
+    }
+
+    @Override // lc3
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override // lc3
+    public final void P(ub9 ub9Var) {
+        this.F.c.invalidate();
     }
 }

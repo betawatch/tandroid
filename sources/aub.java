@@ -1,55 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class aub extends a59 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class aub extends dia {
+    public final /* synthetic */ cub U2;
 
-    static {
-        String str = xec.a;
-        d = "1";
-        e = "2";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aub(cub cubVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.U2 = cubVar;
     }
 
-    public aub() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // a59
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // a59
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(a59.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof aub)) {
-            return false;
+    @Override // dia
+    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = ik6Var.m();
+            nub nubVar = this.U2.a;
+            if (m == 1) {
+                nubVar.n0.m(((TLRPC.Dialog) ik6Var.n(0)).id, Integer.valueOf(i), 61);
+            } else {
+                nubVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(ik6Var.m()), null, null);
+            }
         }
-        aub aubVar = (aub) obj;
-        return this.c == aubVar.c && this.b == aubVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public aub(boolean z) {
-        this.b = true;
-        this.c = z;
     }
 }

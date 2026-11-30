@@ -18,25 +18,25 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class f12 extends jpa {
-    public int g0;
-    public final RectF h0;
-    public boolean i0;
-    public float j0;
-    public final e12 k0;
-    public final /* synthetic */ s12 l0;
+public final class f12 extends rqa {
+    public int m0;
+    public final RectF n0;
+    public boolean o0;
+    public float p0;
+    public final e12 q0;
+    public final /* synthetic */ s12 r0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public f12(s12 s12Var, Context context) {
         super(context, null);
-        this.l0 = s12Var;
-        this.h0 = new RectF();
-        this.k0 = new e12(this, this);
+        this.r0 = s12Var;
+        this.n0 = new RectF();
+        this.q0 = new e12(this, this);
     }
 
-    @Override // jpa, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         float f;
         int M;
@@ -49,10 +49,10 @@ public final class f12 extends jpa {
         float f5;
         k12 k12Var;
         canvas.save();
-        s12 s12Var = this.l0;
+        s12 s12Var = this.r0;
         k12 k12Var2 = s12Var.v2;
-        i62 i62Var = s12Var.k2;
-        if ((k12Var2 == i62Var || (k12Var = s12Var.w2) == i62Var || (k12Var2 == s12Var.d2 && k12Var == null)) && k12Var2 != null) {
+        j62 j62Var = s12Var.k2;
+        if ((k12Var2 == j62Var || (k12Var = s12Var.w2) == j62Var || (k12Var2 == s12Var.d2 && k12Var == null)) && k12Var2 != null) {
             canvas.save();
             float f6 = s12Var.i4;
             boolean z = s12Var.a2;
@@ -61,12 +61,12 @@ public final class f12 extends jpa {
             canvas.translate(0.0f, f6);
             int alpha2 = (int) (k12Var2.getAlpha() * 255.0f);
             int j = k12Var2.j();
-            int M3 = gl.M(13.0f) + ((int) ((p02Var != null ? p02Var.getAlpha() : 0.0f) * gl.M(26.0f))) + ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f));
+            int M3 = hl.M(13.0f) + ((int) ((p02Var != null ? p02Var.getAlpha() : 0.0f) * hl.M(26.0f))) + ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f));
             int Y0 = (s12Var.Y0(0) - s12Var.t0) - M3;
             if (s12Var.B0 == 1 || s12Var.q3 != null) {
                 Y0 = (int) (k12Var2.getTranslationY() + Y0);
             }
-            int M4 = gl.M(20.0f) + Y0;
+            int M4 = hl.M(20.0f) + Y0;
             getMeasuredHeight();
             int i = s12Var.t0;
             if (j != 0) {
@@ -76,25 +76,25 @@ public final class f12 extends jpa {
                 float f7 = M3;
                 f = 1.0f;
                 if (k12Var2 == s12Var.i2) {
-                    M = gl.M(11.0f);
+                    M = hl.M(11.0f);
                 } else {
                     if (k12Var2 == s12Var.g2) {
-                        M2 = gl.M(3.0f);
+                        M2 = hl.M(3.0f);
                     } else if (k12Var2 == s12Var.h2) {
-                        M2 = gl.M(3.0f);
+                        M2 = hl.M(3.0f);
                     } else {
-                        M = gl.M(4.0f);
+                        M = hl.M(4.0f);
                     }
                     f2 = f7 - M2;
                     float alpha3 = s12Var.U2.getAlpha();
-                    int i2 = (int) (((i - f2) + gl.m) * alpha3);
+                    int i2 = (int) (((i - f2) + hl.m) * alpha3);
                     Y0 -= i2;
                     M4 -= i2;
                     f3 = 1.0f - alpha3;
                 }
                 f2 = f7 + M;
                 float alpha32 = s12Var.U2.getAlpha();
-                int i22 = (int) (((i - f2) + gl.m) * alpha32);
+                int i22 = (int) (((i - f2) + hl.m) * alpha32);
                 Y0 -= i22;
                 M4 -= i22;
                 f3 = 1.0f - alpha32;
@@ -106,60 +106,60 @@ public final class f12 extends jpa {
                 f = 1.0f;
             }
             if (!z) {
-                int i3 = gl.m;
+                int i3 = hl.m;
                 Y0 += i3;
                 M4 += i3;
             }
             int customBackground = s12Var.v2.h() ? s12Var.v2.getCustomBackground() : s12Var.Z0(true);
             s12Var.s0.setAlpha(alpha2);
-            s12Var.s0.setBounds(0, Y0, getMeasuredWidth(), gl.M(45.0f) + getMeasuredHeight() + s12Var.t0);
+            s12Var.s0.setBounds(0, Y0, getMeasuredWidth(), hl.M(45.0f) + getMeasuredHeight() + s12Var.t0);
             s12Var.s0.draw(canvas);
-            RectF rectF = this.h0;
+            RectF rectF = this.n0;
             if (j == 2) {
-                pqb.s0.setColor(customBackground);
-                pqb.s0.setAlpha(alpha2);
+                xrb.s0.setColor(customBackground);
+                xrb.s0.setAlpha(alpha2);
                 f4 = 24.0f;
-                rectF.set(s12Var.u0, s12Var.t0 + Y0, getMeasuredWidth() - s12Var.u0, gl.M(24.0f) + s12Var.t0 + Y0);
+                rectF.set(s12Var.u0, s12Var.t0 + Y0, getMeasuredWidth() - s12Var.u0, hl.M(24.0f) + s12Var.t0 + Y0);
             } else {
                 f4 = 24.0f;
             }
             if ((f3 != f && j != 2) || s12Var.v2.g()) {
-                Paint paint = pqb.s0;
+                Paint paint = xrb.s0;
                 if (s12Var.v2.g()) {
                     customBackground = s12Var.v2.getCustomActionBarBackground();
                 }
                 paint.setColor(customBackground);
-                pqb.s0.setAlpha(alpha2);
-                rectF.set(s12Var.u0, s12Var.t0 + Y0, getMeasuredWidth() - s12Var.u0, gl.M(f4) + s12Var.t0 + Y0);
+                xrb.s0.setAlpha(alpha2);
+                rectF.set(s12Var.u0, s12Var.t0 + Y0, getMeasuredWidth() - s12Var.u0, hl.M(f4) + s12Var.t0 + Y0);
             }
             if (s12Var.v2.g()) {
-                pqb.s0.setColor(s12Var.v2.getCustomActionBarBackground());
-                pqb.s0.setAlpha(alpha2);
+                xrb.s0.setColor(s12Var.v2.getCustomActionBarBackground());
+                xrb.s0.setAlpha(alpha2);
                 int Y02 = s12Var.Y0(0);
                 if (!z) {
-                    Y02 += gl.m;
+                    Y02 += hl.m;
                 }
-                rectF.set(s12Var.u0, (gl.M(12.0f) + s12Var.t0 + Y0) * f3, getMeasuredWidth() - s12Var.u0, gl.M(12.0f) + Y02);
+                rectF.set(s12Var.u0, (hl.M(12.0f) + s12Var.t0 + Y0) * f3, getMeasuredWidth() - s12Var.u0, hl.M(12.0f) + Y02);
                 canvas.save();
-                canvas.drawRect(rectF, pqb.s0);
+                canvas.drawRect(rectF, xrb.s0);
                 canvas.restore();
             }
             if ((p02Var == null || p02Var.getAlpha() != f) && f3 != 0.0f) {
-                int M5 = gl.M(36.0f);
-                rectF.set((getMeasuredWidth() - M5) / 2, M4, (getMeasuredWidth() + M5) / 2, gl.M(4.0f) + M4);
+                int M5 = hl.M(36.0f);
+                rectF.set((getMeasuredWidth() - M5) / 2, M4, (getMeasuredWidth() + M5) / 2, hl.M(4.0f) + M4);
                 if (j == 2) {
                     v0 = TLObject.FLAG_29;
                     f5 = f3;
                 } else if (s12Var.v2.g()) {
                     int customActionBarBackground = s12Var.v2.getCustomActionBarBackground();
-                    v0 = en2.f(0.5f, customActionBarBackground, en2.h(customActionBarBackground) < 0.5d ? -1 : -16777216);
+                    v0 = fn2.f(0.5f, customActionBarBackground, fn2.h(customActionBarBackground) < 0.5d ? -1 : -16777216);
                     if (p02Var != null) {
                         alpha = p02Var.getAlpha();
                         f5 = f - alpha;
                     }
                     f5 = f;
                 } else {
-                    v0 = pqb.v0(pqb.zj, s12Var.J0);
+                    v0 = xrb.v0(xrb.zj, s12Var.J0);
                     if (p02Var != null) {
                         alpha = p02Var.getAlpha();
                         f5 = f - alpha;
@@ -167,9 +167,9 @@ public final class f12 extends jpa {
                     f5 = f;
                 }
                 int alpha4 = Color.alpha(v0);
-                pqb.s0.setColor(v0);
-                pqb.s0.setAlpha((int) (k12Var2.getAlpha() * alpha4 * f5 * f3));
-                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), pqb.s0);
+                xrb.s0.setColor(v0);
+                xrb.s0.setAlpha((int) (k12Var2.getAlpha() * alpha4 * f5 * f3));
+                canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), xrb.s0);
             }
             canvas.restore();
         }
@@ -193,7 +193,7 @@ public final class f12 extends jpa {
         int v0;
         float alpha;
         k12 k12Var;
-        s12 s12Var = this.l0;
+        s12 s12Var = this.r0;
         boolean z = s12Var.a2;
         q02 q02Var = s12Var.L2;
         jl0 jl0Var = s12Var.x2;
@@ -201,7 +201,7 @@ public final class f12 extends jpa {
         x10 x10Var = s12Var.U2;
         if (!(view instanceof k12) || view.getAlpha() <= 0.0f) {
             if (view != x10Var) {
-                if (!(view instanceof x24) || jl0Var == null) {
+                if (!(view instanceof a34) || jl0Var == null) {
                     return super.drawChild(canvas, view, j);
                 }
                 canvas.save();
@@ -224,33 +224,33 @@ public final class f12 extends jpa {
             k12 k12Var2 = s12Var.v2;
             if (k12Var2 != null) {
                 int j2 = k12Var2.j();
-                int M5 = gl.M(13.0f) + ((int) ((p02Var != null ? p02Var.getAlpha() : 0.0f) * gl.M(26.0f))) + ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f));
+                int M5 = hl.M(13.0f) + ((int) ((p02Var != null ? p02Var.getAlpha() : 0.0f) * hl.M(26.0f))) + ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f));
                 int Y0 = (s12Var.Y0(0) - s12Var.t0) - M5;
                 if (s12Var.B0 == 1 || s12Var.q3 != null) {
                     Y0 = (int) (k12Var2.getTranslationY() + Y0);
                 }
-                int M6 = gl.M(20.0f) + Y0;
+                int M6 = hl.M(20.0f) + Y0;
                 int currentActionBarHeight = j2 != 0 ? a.getCurrentActionBarHeight() : s12Var.t0;
                 if (j2 != 2 && Y0 + s12Var.t0 < currentActionBarHeight) {
                     float f7 = M5;
                     if (k12Var2 == s12Var.i2) {
-                        M = gl.M(11.0f);
+                        M = hl.M(11.0f);
                     } else {
                         if (k12Var2 == s12Var.g2) {
-                            M2 = gl.M(3.0f);
+                            M2 = hl.M(3.0f);
                         } else if (k12Var2 == s12Var.h2) {
-                            M2 = gl.M(3.0f);
+                            M2 = hl.M(3.0f);
                         } else {
-                            M = gl.M(4.0f);
+                            M = hl.M(4.0f);
                         }
                         f2 = f7 - M2;
-                        M6 -= (int) (x10Var.getAlpha() * ((currentActionBarHeight - f2) + gl.m));
+                        M6 -= (int) (x10Var.getAlpha() * ((currentActionBarHeight - f2) + hl.m));
                     }
                     f2 = f7 + M;
-                    M6 -= (int) (x10Var.getAlpha() * ((currentActionBarHeight - f2) + gl.m));
+                    M6 -= (int) (x10Var.getAlpha() * ((currentActionBarHeight - f2) + hl.m));
                 }
                 if (!z) {
-                    M6 += gl.m;
+                    M6 += hl.m;
                 }
                 f = M6;
             } else {
@@ -266,13 +266,13 @@ public final class f12 extends jpa {
         int alpha3 = (int) (view.getAlpha() * 255.0f);
         k12 k12Var3 = (k12) view;
         int j3 = k12Var3.j();
-        int M7 = gl.M(13.0f) + (p02Var != null ? gl.M(p02Var.getAlpha() * 26.0f) : 0) + ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f));
+        int M7 = hl.M(13.0f) + (p02Var != null ? hl.M(p02Var.getAlpha() * 26.0f) : 0) + ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f));
         int Y02 = (s12Var.Y0(k12Var3 == s12Var.v2 ? 0 : 1) - s12Var.t0) - M7;
         if (s12Var.B0 == 1 || s12Var.q3 != null) {
             Y02 = (int) (view.getTranslationY() + Y02);
         }
-        int M8 = gl.M(20.0f) + Y02;
-        int M9 = gl.M(45.0f) + getMeasuredHeight();
+        int M8 = hl.M(20.0f) + Y02;
+        int M9 = hl.M(45.0f) + getMeasuredHeight();
         int i = s12Var.t0;
         int i2 = M9 + i;
         if (j3 != 0) {
@@ -283,14 +283,14 @@ public final class f12 extends jpa {
             if (s12Var.t0 + Y02 < i) {
                 float f8 = M7;
                 if (k12Var3 == s12Var.i2) {
-                    M3 = gl.M(11.0f);
+                    M3 = hl.M(11.0f);
                 } else {
                     if (k12Var3 == s12Var.g2) {
-                        M4 = gl.M(3.0f);
+                        M4 = hl.M(3.0f);
                     } else if (k12Var3 == s12Var.h2) {
-                        M4 = gl.M(3.0f);
+                        M4 = hl.M(3.0f);
                     } else {
-                        M3 = gl.M(4.0f);
+                        M3 = hl.M(4.0f);
                     }
                     f4 = f8 - M4;
                     float min = Math.min(1.0f, ((i - Y02) - s12Var.t0) / f4);
@@ -317,7 +317,7 @@ public final class f12 extends jpa {
             f5 = 1.0f;
         }
         if (!z) {
-            int i4 = gl.m;
+            int i4 = hl.m;
             Y02 += i4;
             M8 += i4;
             i2 -= i4;
@@ -325,18 +325,18 @@ public final class f12 extends jpa {
         int i5 = i2;
         int customBackground = s12Var.v2.h() ? s12Var.v2.getCustomBackground() : s12Var.Z0(true);
         k12 k12Var4 = s12Var.v2;
-        i62 i62Var = s12Var.k2;
-        boolean z2 = (k12Var4 == i62Var || (k12Var = s12Var.w2) == i62Var || (k12Var4 == s12Var.d2 && k12Var == null)) ? false : true;
-        RectF rectF = this.h0;
+        j62 j62Var = s12Var.k2;
+        boolean z2 = (k12Var4 == j62Var || (k12Var = s12Var.w2) == j62Var || (k12Var4 == s12Var.d2 && k12Var == null)) ? false : true;
+        RectF rectF = this.n0;
         if (z2) {
             s12Var.s0.setAlpha(alpha3);
             f6 = 24.0f;
             s12Var.s0.setBounds(0, Y02, getMeasuredWidth(), i5);
             s12Var.s0.draw(canvas);
             if (j3 == 2) {
-                pqb.s0.setColor(customBackground);
-                pqb.s0.setAlpha(alpha3);
-                rectF.set(s12Var.u0, s12Var.t0 + Y02, getMeasuredWidth() - s12Var.u0, gl.M(24.0f) + s12Var.t0 + Y02);
+                xrb.s0.setColor(customBackground);
+                xrb.s0.setAlpha(alpha3);
+                rectF.set(s12Var.u0, s12Var.t0 + Y02, getMeasuredWidth() - s12Var.u0, hl.M(24.0f) + s12Var.t0 + Y02);
             }
         } else {
             f6 = 24.0f;
@@ -351,50 +351,50 @@ public final class f12 extends jpa {
         }
         if (z2) {
             if (f5 != 1.0f && j3 != 2) {
-                pqb.s0.setColor(customBackground);
-                pqb.s0.setAlpha(alpha3);
-                rectF.set(s12Var.u0, s12Var.t0 + Y02, getMeasuredWidth() - s12Var.u0, gl.M(f6) + s12Var.t0 + Y02);
+                xrb.s0.setColor(customBackground);
+                xrb.s0.setAlpha(alpha3);
+                rectF.set(s12Var.u0, s12Var.t0 + Y02, getMeasuredWidth() - s12Var.u0, hl.M(f6) + s12Var.t0 + Y02);
             }
             if ((p02Var == null || p02Var.getAlpha() != 1.0f) && f5 != f3) {
-                int M10 = gl.M(36.0f);
-                rectF.set((getMeasuredWidth() - M10) / 2, M8, (getMeasuredWidth() + M10) / 2, gl.M(4.0f) + M8);
+                int M10 = hl.M(36.0f);
+                rectF.set((getMeasuredWidth() - M10) / 2, M8, (getMeasuredWidth() + M10) / 2, hl.M(4.0f) + M8);
                 if (j3 == 2) {
                     v0 = TLObject.FLAG_29;
                     alpha = f5;
                 } else {
-                    v0 = pqb.v0(pqb.zj, s12Var.J0);
+                    v0 = xrb.v0(xrb.zj, s12Var.J0);
                     alpha = p02Var == null ? 1.0f : 1.0f - p02Var.getAlpha();
                 }
                 int alpha4 = Color.alpha(v0);
-                pqb.s0.setColor(v0);
-                pqb.s0.setAlpha((int) (view.getAlpha() * alpha4 * alpha * f5));
-                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), pqb.s0);
+                xrb.s0.setColor(v0);
+                xrb.s0.setAlpha((int) (view.getAlpha() * alpha4 * alpha * f5));
+                canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), xrb.s0);
             }
         }
         canvas.restore();
         return drawChild;
     }
 
-    @Override // jpa, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        e12 e12Var = this.k0;
+        e12 e12Var = this.q0;
         e12Var.b = this;
         e12Var.c();
-        s12 s12Var = this.l0;
+        s12 s12Var = this.r0;
         s12Var.B2.setAdjustPanLayoutHelper(e12Var);
         s12Var.M2.setAdjustPanLayoutHelper(e12Var);
     }
 
-    @Override // jpa, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.k0.d();
+        this.q0.d();
     }
 
     @Override // android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        s12 s12Var = this.l0;
+        s12 s12Var = this.r0;
         int[] iArr = s12Var.Y3;
         if (s12Var.v2.o(motionEvent)) {
             return true;
@@ -404,14 +404,14 @@ public final class f12 extends jpa {
                 float y = motionEvent.getY();
                 q02 q02Var = s12Var.L2;
                 int i = iArr[0] - (s12Var.t0 << 1);
-                int M = gl.M(13.0f);
+                int M = hl.M(13.0f);
                 p02 p02Var = s12Var.f3;
-                int M2 = gl.M(20.0f) + ((i - (M + (p02Var != null ? gl.M(p02Var.getAlpha() * 26.0f) : 0))) - ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f)));
+                int M2 = hl.M(20.0f) + ((i - (M + (p02Var != null ? hl.M(p02Var.getAlpha() * 26.0f) : 0))) - ((int) (q02Var != null ? q02Var.getAlpha() * q02Var.getMeasuredHeight() : 0.0f)));
                 if (!s12Var.a2) {
-                    M2 += gl.m;
+                    M2 += hl.m;
                 }
                 if (y < M2 && s12Var.U2.getAlpha() == 0.0f) {
-                    s12Var.l0();
+                    s12Var.m0();
                     return true;
                 }
             }
@@ -426,12 +426,12 @@ public final class f12 extends jpa {
     /* JADX WARN: Removed duplicated region for block: B:80:0x0136  */
     /* JADX WARN: Removed duplicated region for block: B:87:0x015e  */
     /* JADX WARN: Removed duplicated region for block: B:91:0x0167  */
-    @Override // jpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        o52 o52Var;
+        n52 n52Var;
         q02 q02Var;
         int i5;
         int i6;
@@ -443,20 +443,20 @@ public final class f12 extends jpa {
         int i12;
         u02 u02Var;
         w02 w02Var;
-        g72 g72Var;
-        g72 g72Var2;
+        h72 h72Var;
+        h72 h72Var2;
         int i13;
         int max;
         int measuredHeight;
         int measuredHeight2;
         int emojiPadding;
         f12 f12Var = this;
-        s12 s12Var = f12Var.l0;
+        s12 s12Var = f12Var.r0;
         q02 q02Var2 = s12Var.L2;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
         int i14 = i3 - i;
-        if (f12Var.g0 != i14) {
-            f12Var.g0 = i14;
+        if (f12Var.m0 != i14) {
+            f12Var.m0 = i14;
             rx1 rx1Var = s12Var.b2;
             if (rx1Var != null && !rx1Var.u0) {
                 rx1Var.dismiss();
@@ -467,17 +467,17 @@ public final class f12 extends jpa {
             s12Var.h4.set(i, i2, i3, i4);
             f12Var.setSystemGestureExclusionRects(s12Var.g4);
         }
-        WeakHashMap weakHashMap = zjc.a;
-        i5d a = sjc.a(f12Var);
+        WeakHashMap weakHashMap = hlc.a;
+        a7d a = alc.a(f12Var);
         int i15 = 8;
         int i16 = a != null ? a.a.f(8).d : 0;
         int paddingBottom = f12Var.getPaddingBottom();
         if (!s12Var.d) {
-            g72 g72Var3 = s12Var.g2;
-            if (g72Var3 == null || s12Var.v2 != g72Var3 || g72Var3.F == null) {
-                g72 g72Var4 = s12Var.h2;
-                if (g72Var4 == null || s12Var.v2 != g72Var4 || g72Var4.F == null) {
-                    if (i16 <= gl.M(20.0f) && !gl.E && !gl.P1()) {
+            h72 h72Var3 = s12Var.g2;
+            if (h72Var3 == null || s12Var.v2 != h72Var3 || h72Var3.F == null) {
+                h72 h72Var4 = s12Var.h2;
+                if (h72Var4 == null || s12Var.v2 != h72Var4 || h72Var4.F == null) {
+                    if (i16 <= hl.M(20.0f) && !hl.E && !hl.P1()) {
                         emojiPadding = s12Var.V0().getEmojiPadding();
                         if (emojiPadding > 0) {
                             paddingBottom += emojiPadding;
@@ -487,7 +487,7 @@ public final class f12 extends jpa {
                     if (emojiPadding > 0) {
                     }
                 } else {
-                    if (i16 <= gl.M(20.0f) && !gl.E && !gl.P1()) {
+                    if (i16 <= hl.M(20.0f) && !hl.E && !hl.P1()) {
                         emojiPadding = s12Var.h2.getEmojiPadding();
                         if (emojiPadding > 0) {
                         }
@@ -497,7 +497,7 @@ public final class f12 extends jpa {
                     }
                 }
             } else {
-                if (i16 <= gl.M(20.0f) && !gl.E && !gl.P1()) {
+                if (i16 <= hl.M(20.0f) && !hl.E && !hl.P1()) {
                     emojiPadding = s12Var.g2.getEmojiPadding();
                     if (emojiPadding > 0) {
                     }
@@ -516,8 +516,8 @@ public final class f12 extends jpa {
                 i5 = childCount;
                 i6 = i14;
             } else {
-                int i18 = gl.m;
-                int max2 = i16 == 0 ? Math.max(gl.n, paddingBottom) : 0;
+                int i18 = hl.m;
+                int max2 = i16 == 0 ? Math.max(hl.n, paddingBottom) : 0;
                 if (childAt instanceof k12) {
                     k12 k12Var = (k12) childAt;
                     if (k12Var.h) {
@@ -536,7 +536,7 @@ public final class f12 extends jpa {
                 if (i19 == -1) {
                     i19 = 51;
                 }
-                int i20 = i19 & ep7.w1;
+                int i20 = i19 & lq7.w1;
                 int i21 = i19 & 7;
                 i6 = i14;
                 if (i21 == 1) {
@@ -550,15 +550,15 @@ public final class f12 extends jpa {
                         } else if (i20 != 80) {
                             i12 = layoutParams.topMargin;
                         } else {
-                            i10 = me4.f(i4, max2, i2, measuredHeight3);
+                            i10 = se4.f(i4, max2, i2, measuredHeight3);
                             i11 = layoutParams.bottomMargin;
                         }
                         if (childAt != s12Var.U2 || childAt == s12Var.s3) {
                             i12 = 0;
                         }
                         u02Var = s12Var.B2;
-                        if ((u02Var == null && u02Var.l(childAt)) || (((w02Var = s12Var.M2) != null && w02Var.l(childAt)) || (((g72Var = s12Var.g2) != null && childAt == g72Var.F) || ((g72Var2 = s12Var.h2) != null && childAt == g72Var2.F)))) {
-                            if (gl.P1()) {
+                        if ((u02Var == null && u02Var.l(childAt)) || (((w02Var = s12Var.M2) != null && w02Var.l(childAt)) || (((h72Var = s12Var.g2) != null && childAt == h72Var.F) || ((h72Var2 = s12Var.h2) != null && childAt == h72Var2.F)))) {
+                            if (hl.P1()) {
                                 measuredHeight = getMeasuredHeight();
                                 measuredHeight2 = childAt.getMeasuredHeight();
                             } else {
@@ -568,12 +568,12 @@ public final class f12 extends jpa {
                             i12 = measuredHeight - measuredHeight2;
                         } else if (childAt == s12Var.B4) {
                             if (s12Var.W1) {
-                                i13 = gl.m;
+                                i13 = hl.m;
                                 max = a.getCurrentActionBarHeight();
                                 i12 = i13 + max;
                             }
                         } else if (childAt == s12Var.t3) {
-                            i13 = i12 + gl.n;
+                            i13 = i12 + hl.n;
                             max = Math.max(i16, s12Var.X0());
                             i12 = i13 + max;
                         }
@@ -622,49 +622,49 @@ public final class f12 extends jpa {
         if (s12Var.W1) {
             s12Var.F1();
         }
-        if (chatAttachAlertPhotoLayout == null || (o52Var = chatAttachAlertPhotoLayout.F) == null || o52Var.getFastScroll() == null) {
+        if (chatAttachAlertPhotoLayout == null || (n52Var = chatAttachAlertPhotoLayout.F) == null || n52Var.getFastScroll() == null) {
             return;
         }
-        chatAttachAlertPhotoLayout.F.getFastScroll().i0 = a.getCurrentActionBarHeight() + chatAttachAlertPhotoLayout.s1 + (s12Var.W1 ? (int) (q02Var3.getAlpha() * q02Var3.getMeasuredHeight()) : 0);
+        chatAttachAlertPhotoLayout.F.getFastScroll().i0 = a.getCurrentActionBarHeight() + chatAttachAlertPhotoLayout.w1 + (s12Var.W1 ? (int) (q02Var3.getAlpha() * q02Var3.getMeasuredHeight()) : 0);
         chatAttachAlertPhotoLayout.F.getFastScroll().invalidate();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
-        g72 g72Var;
-        g72 g72Var2;
+        h72 h72Var;
+        h72 h72Var2;
         int X0;
         f12 f12Var = this;
-        s12 s12Var = f12Var.l0;
+        s12 s12Var = f12Var.r0;
         r7 r7Var = s12Var.X2;
         boolean z = s12Var.a2;
         int size = f12Var.getLayoutParams().height > 0 ? f12Var.getLayoutParams().height : View.MeasureSpec.getSize(i2);
         if (!z) {
-            f12Var.i0 = true;
+            f12Var.o0 = true;
             int i4 = s12Var.u0;
             f12Var.setPadding(i4, 0, i4, 0);
-            f12Var.i0 = false;
+            f12Var.o0 = false;
         }
         int size2 = View.MeasureSpec.getSize(i) - (s12Var.u0 << 1);
-        if (gl.P1()) {
-            r7Var.setAdditionalYOffset(-gl.M(3.0f));
+        if (hl.P1()) {
+            r7Var.setAdditionalYOffset(-hl.M(3.0f));
         } else {
-            Point point = gl.q;
+            Point point = hl.q;
             if (point.x > point.y) {
                 r7Var.setAdditionalYOffset(0);
             } else {
-                r7Var.setAdditionalYOffset(-gl.M(3.0f));
+                r7Var.setAdditionalYOffset(-hl.M(3.0f));
             }
         }
         ((FrameLayout.LayoutParams) s12Var.c3.getLayoutParams()).height = a.getCurrentActionBarHeight();
-        f12Var.i0 = true;
+        f12Var.o0 = true;
         int min = (int) (size2 / Math.min(4.5f, s12Var.x3.b()));
         if (s12Var.V3 != min) {
             s12Var.V3 = min;
-            gl.d3(new io1(f12Var, (byte) 19));
+            hl.d3(new io1(f12Var, (byte) 19));
         }
-        f12Var.i0 = false;
+        f12Var.o0 = false;
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
         int size3 = View.MeasureSpec.getSize(i);
         int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
@@ -673,73 +673,73 @@ public final class f12 extends jpa {
         w02 w02Var = s12Var.M2;
         u02 u02Var = s12Var.B2;
         int i6 = size3 - (i5 << 1);
-        if (!u02Var.O && gl.M(20.0f) >= 0 && !u02Var.e && !u02Var.P) {
-            f12Var.i0 = true;
+        if (!u02Var.O && hl.M(20.0f) >= 0 && !u02Var.e && !u02Var.P) {
+            f12Var.o0 = true;
             u02Var.j();
-            f12Var.i0 = false;
+            f12Var.o0 = false;
         }
-        if (!w02Var.O && gl.M(20.0f) >= 0 && !w02Var.e && !w02Var.P) {
-            f12Var.i0 = true;
+        if (!w02Var.O && hl.M(20.0f) >= 0 && !w02Var.e && !w02Var.P) {
+            f12Var.o0 = true;
             w02Var.j();
-            f12Var.i0 = false;
+            f12Var.o0 = false;
         }
-        if (s12Var.g2 != null && gl.M(20.0f) >= 0) {
-            g72 g72Var3 = s12Var.g2;
-            if (!g72Var3.H && !g72Var3.b1 && !g72Var3.g1 && !g72Var3.i1) {
-                f12Var.i0 = true;
-                g72Var3.Z();
-                f12Var.i0 = false;
+        if (s12Var.g2 != null && hl.M(20.0f) >= 0) {
+            h72 h72Var3 = s12Var.g2;
+            if (!h72Var3.H && !h72Var3.b1 && !h72Var3.g1 && !h72Var3.i1) {
+                f12Var.o0 = true;
+                h72Var3.a0();
+                f12Var.o0 = false;
             }
         }
-        if (s12Var.h2 != null && gl.M(20.0f) >= 0) {
-            g72 g72Var4 = s12Var.h2;
-            if (!g72Var4.H && !g72Var4.b1 && !g72Var4.g1 && !g72Var4.i1) {
-                f12Var.i0 = true;
-                g72Var4.Z();
-                f12Var.i0 = false;
+        if (s12Var.h2 != null && hl.M(20.0f) >= 0) {
+            h72 h72Var4 = s12Var.h2;
+            if (!h72Var4.H && !h72Var4.b1 && !h72Var4.g1 && !h72Var4.i1) {
+                f12Var.o0 = true;
+                h72Var4.a0();
+                f12Var.o0 = false;
             }
         }
-        if (gl.M(20.0f) >= 0) {
+        if (hl.M(20.0f) >= 0) {
             if (s12Var.d) {
                 k12 k12Var = s12Var.v2;
-                g72 g72Var5 = s12Var.g2;
-                if (k12Var == g72Var5 && g72Var5.F != null && g72Var5.i1) {
-                    X0 = gl.M(120.0f);
+                h72 h72Var5 = s12Var.g2;
+                if (k12Var == h72Var5 && h72Var5.F != null && h72Var5.i1) {
+                    X0 = hl.M(120.0f);
                 } else {
-                    g72 g72Var6 = s12Var.h2;
-                    X0 = (k12Var == g72Var6 && g72Var6.F != null && g72Var6.i1) ? gl.M(120.0f) : 0;
+                    h72 h72Var6 = s12Var.h2;
+                    X0 = (k12Var == h72Var6 && h72Var6.F != null && h72Var6.i1) ? hl.M(120.0f) : 0;
                 }
             } else {
                 X0 = s12Var.X0();
             }
-            WeakHashMap weakHashMap = zjc.a;
-            i5d a = sjc.a(f12Var);
+            WeakHashMap weakHashMap = hlc.a;
+            a7d a = alc.a(f12Var);
             int i7 = a != null ? a.a.f(8).d : 0;
-            i5d a2 = sjc.a(f12Var);
+            a7d a2 = alc.a(f12Var);
             if (a2 != null) {
                 int i8 = a2.a.f(527).d;
             }
-            int max = Math.max(i7 > 0 ? 0 : gl.n, X0);
-            f12Var.i0 = true;
+            int max = Math.max(i7 > 0 ? 0 : hl.n, X0);
+            f12Var.o0 = true;
             k12 k12Var2 = s12Var.v2;
             if (k12Var2.f) {
-                k12Var2.e = gl.M(62.0f) + max;
+                k12Var2.e = hl.M(62.0f) + max;
                 s12Var.v2.C(i6, size4);
             } else {
-                k12Var2.e = gl.n;
+                k12Var2.e = hl.n;
                 k12Var2.C(i6, size4 - X0);
             }
             k12 k12Var3 = s12Var.w2;
             if (k12Var3 != null) {
                 if (k12Var3.f) {
-                    k12Var3.e = gl.M(62.0f) + max;
+                    k12Var3.e = hl.M(62.0f) + max;
                     s12Var.w2.C(i6, size4);
                 } else {
-                    k12Var3.e = gl.n;
+                    k12Var3.e = hl.n;
                     k12Var3.C(i6, size4 - X0);
                 }
             }
-            f12Var.i0 = false;
+            f12Var.o0 = false;
         }
         int childCount = f12Var.getChildCount();
         int i9 = 0;
@@ -753,8 +753,8 @@ public final class f12 extends jpa {
                 f12Var.measureChildWithMargins(childAt, i, 0, makeMeasureSpec, 0);
             } else {
                 i3 = i10;
-                int i11 = gl.m;
-                int i12 = gl.n;
+                int i11 = hl.m;
+                int i12 = hl.n;
                 if (childAt instanceof k12) {
                     k12 k12Var4 = (k12) childAt;
                     if (k12Var4.h) {
@@ -764,16 +764,16 @@ public final class f12 extends jpa {
                         i12 = 0;
                     }
                 }
-                if (!u02Var.l(childAt) && !w02Var.l(childAt) && (((g72Var = s12Var.g2) == null || childAt != g72Var.F) && ((g72Var2 = s12Var.h2) == null || childAt != g72Var2.F))) {
+                if (!u02Var.l(childAt) && !w02Var.l(childAt) && (((h72Var = s12Var.g2) == null || childAt != h72Var.F) && ((h72Var2 = s12Var.h2) == null || childAt != h72Var2.F))) {
                     measureChildWithMargins(childAt, i, 0, makeMeasureSpec, i11 + i12);
                 } else if (z) {
                     childAt.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + size4, TLObject.FLAG_30));
-                } else if (!gl.E && !gl.P1()) {
+                } else if (!hl.E && !hl.P1()) {
                     childAt.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(gl.P1() ? 200.0f : 320.0f), getPaddingTop() + (size4 - gl.m)), TLObject.FLAG_30));
+                } else if (hl.P1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(hl.P1() ? 200.0f : 320.0f), getPaddingTop() + (size4 - hl.m)), TLObject.FLAG_30));
                 } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size4 - gl.m), TLObject.FLAG_30));
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size4 - hl.m), TLObject.FLAG_30));
                 }
             }
             i9 = i3 + 1;
@@ -797,15 +797,15 @@ public final class f12 extends jpa {
                 i6 = roundedCorner2.getRadius();
             }
         }
-        jl0 jl0Var = this.l0.x2;
+        jl0 jl0Var = this.r0.x2;
         if (jl0Var != null) {
-            jl0Var.u(gl.M(29.0f), gl.M(29.0f), i6, i5, true);
+            jl0Var.u(hl.M(29.0f), hl.M(29.0f), i6, i5, true);
         }
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        s12 s12Var = this.l0;
+        s12 s12Var = this.r0;
         if (s12Var.v2.o(motionEvent)) {
             return true;
         }
@@ -814,7 +814,7 @@ public final class f12 extends jpa {
 
     @Override // android.view.View, android.view.ViewParent
     public final void requestLayout() {
-        if (this.i0) {
+        if (this.o0) {
             return;
         }
         super.requestLayout();
@@ -822,12 +822,12 @@ public final class f12 extends jpa {
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        s12 s12Var = this.l0;
+        s12 s12Var = this.r0;
         p02 p02Var = s12Var.u3;
         float f2 = f + s12Var.i4;
         byte b = s12Var.B0;
         if (b == 0) {
-            this.j0 = f2;
+            this.p0 = f2;
         }
         if (b == 1) {
             k12 k12Var = s12Var.v2;
@@ -840,7 +840,7 @@ public final class f12 extends jpa {
                 f2 = 0.0f;
             } else {
                 k12Var.setTranslationY(0.0f);
-                p02Var.setTranslationY(((f2 / this.j0) * p02Var.getMeasuredHeight()) + (-f2));
+                p02Var.setTranslationY(((f2 / this.p0) * p02Var.getMeasuredHeight()) + (-f2));
             }
             s12Var.b.invalidate();
         }
@@ -854,7 +854,7 @@ public final class f12 extends jpa {
     public final void onDraw(Canvas canvas) {
     }
 
-    @Override // jpa
+    @Override // rqa
     public final void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
     }
 }

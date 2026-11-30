@@ -1,36 +1,127 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.appcompat.widget.Toolbar;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class c1c implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ h1c c;
+public final class c1c implements f57 {
+    public l47 a;
+    public p47 b;
+    public final /* synthetic */ Toolbar c;
 
-    public c1c(h1c h1cVar, long j, int i) {
-        this.c = h1cVar;
-        this.a = j;
-        this.b = i;
+    public c1c(Toolbar toolbar) {
+        this.c = toolbar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            h1c h1cVar = this.c;
-            ce7 messagesController = h1cVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.V3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                h1cVar.c(this.b, i3, j);
+    @Override // f57
+    public final boolean b(xhb xhbVar) {
+        return false;
+    }
+
+    @Override // f57
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // f57
+    public final boolean e(p47 p47Var) {
+        Toolbar toolbar = this.c;
+        KeyEvent.Callback callback = toolbar.r;
+        if (callback instanceof wl2) {
+            ((wl2) callback).onActionViewCollapsed();
+        }
+        toolbar.removeView(toolbar.r);
+        toolbar.removeView(toolbar.n);
+        toolbar.r = null;
+        ArrayList arrayList = toolbar.V;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            toolbar.addView((View) arrayList.get(size));
+        }
+        arrayList.clear();
+        this.b = null;
+        toolbar.requestLayout();
+        p47Var.C = false;
+        p47Var.n.p(false);
+        toolbar.t();
+        return true;
+    }
+
+    @Override // f57
+    public final boolean i(p47 p47Var) {
+        Toolbar toolbar = this.c;
+        toolbar.c();
+        ViewParent parent = toolbar.n.getParent();
+        if (parent != toolbar) {
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(toolbar.n);
+            }
+            toolbar.addView(toolbar.n);
+        }
+        View actionView = p47Var.getActionView();
+        toolbar.r = actionView;
+        this.b = p47Var;
+        ViewParent parent2 = actionView.getParent();
+        if (parent2 != toolbar) {
+            if (parent2 instanceof ViewGroup) {
+                ((ViewGroup) parent2).removeView(toolbar.r);
+            }
+            d1c h = Toolbar.h();
+            h.a = (toolbar.E & lq7.w1) | 8388611;
+            h.b = (byte) 2;
+            toolbar.r.setLayoutParams(h);
+            toolbar.addView(toolbar.r);
+        }
+        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
+            View childAt = toolbar.getChildAt(childCount);
+            if (((d1c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
+                toolbar.removeViewAt(childCount);
+                toolbar.V.add(childAt);
             }
         }
+        toolbar.requestLayout();
+        p47Var.C = true;
+        p47Var.n.p(false);
+        KeyEvent.Callback callback = toolbar.r;
+        if (callback instanceof wl2) {
+            ((wl2) callback).onActionViewExpanded();
+        }
+        toolbar.t();
+        return true;
+    }
+
+    @Override // f57
+    public final void j() {
+        if (this.b != null) {
+            l47 l47Var = this.a;
+            if (l47Var != null) {
+                int size = l47Var.f.size();
+                for (int i = 0; i < size; i++) {
+                    if (this.a.getItem(i) == this.b) {
+                        return;
+                    }
+                }
+            }
+            e(this.b);
+        }
+    }
+
+    @Override // f57
+    public final void k(Context context, l47 l47Var) {
+        p47 p47Var;
+        l47 l47Var2 = this.a;
+        if (l47Var2 != null && (p47Var = this.b) != null) {
+            l47Var2.d(p47Var);
+        }
+        this.a = l47Var;
+    }
+
+    @Override // f57
+    public final void f(l47 l47Var, boolean z) {
     }
 }

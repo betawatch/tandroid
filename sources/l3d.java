@@ -1,13 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class l3d {
-    public final a3d a;
-    public final int b;
+import java.util.ArrayList;
 
-    public l3d(a3d a3dVar, int i) {
-        this.a = a3dVar;
-        this.b = i;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class l3d extends Thread {
+    public final f3d a;
+
+    public l3d(String str, f3d f3dVar, int i) {
+        super(str);
+        this.a = f3dVar;
+    }
+
+    public abstract void a();
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        zi4 zi4Var = this.a.d;
+        int i = 0;
+        if (zi4Var != null) {
+            ArrayList arrayList = (ArrayList) zi4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                t55 t55Var = (t55) obj;
+                try {
+                    try {
+                        t55Var.getClass();
+                    } catch (Throwable unused) {
+                        t55Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
+            }
+        }
+        a();
+        if (zi4Var != null) {
+            ArrayList arrayList2 = (ArrayList) zi4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                t55 t55Var2 = (t55) obj2;
+                try {
+                    try {
+                        t55Var2.getClass();
+                    } catch (Throwable unused3) {
+                        t55Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

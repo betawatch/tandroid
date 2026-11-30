@@ -3,7 +3,7 @@
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class n6 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -36,13 +36,13 @@ public final class n6 implements Runnable {
             }
             Runnable runnable = actionBarLayout.e;
             if (runnable != null) {
-                gl.r(runnable);
+                hl.r(runnable);
                 boolean z = actionBarLayout.Y0;
                 Runnable runnable2 = actionBarLayout.e;
                 if (z) {
                     runnable2.run();
                 } else {
-                    gl.e3(runnable2, 200L);
+                    hl.e3(runnable2, 200L);
                 }
             }
         }

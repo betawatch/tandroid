@@ -1,26 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fl9 implements ed {
+public final /* synthetic */ class fl9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uk9 b;
+    public final /* synthetic */ tj9 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ fl9(uk9 uk9Var, byte b) {
+    public /* synthetic */ fl9(tj9 tj9Var, int i, byte b) {
         this.a = b;
-        this.b = uk9Var;
+        this.b = tj9Var;
+        this.c = i;
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        uk9 uk9Var = this.b;
+        int i = this.c;
+        tj9 tj9Var = this.b;
         switch (b) {
+            case 0:
+                tj9Var.O();
+                tj9Var.setSelection(Math.max(0, Math.min(i, tj9Var.length())));
+                break;
             case 1:
-                uk9Var.b();
+                tj9Var.O();
+                tj9Var.setSelection(Math.max(0, Math.min(i, tj9Var.length())));
+                break;
+            case 2:
+                tj9Var.O();
+                tj9Var.setSelection(Math.max(0, Math.min(i, tj9Var.length())));
+                break;
+            case 3:
+                tj9Var.O();
+                tj9Var.setSelection(Math.min(i, tj9Var.length()));
                 break;
             default:
-                uk9Var.b();
+                tj9Var.O();
+                tj9Var.setSelection(Math.max(0, Math.min(i, tj9Var.length())));
                 break;
         }
     }

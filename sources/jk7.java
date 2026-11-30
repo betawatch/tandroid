@@ -1,30 +1,27 @@
 // default package
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class jk7 extends jx2 {
-    public hl7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ kk7 f;
-    public int h;
+public final class jk7 {
+    public final n5c a;
+    public final w5c b;
+    public final v5c c;
+    public final dac d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public np4 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jk7(kk7 kk7Var, ix2 ix2Var) {
-        super(ix2Var);
-        this.f = kk7Var;
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= TLObject.FLAG_31;
-        return this.f.e(null, this);
+    public jk7(n5c n5cVar, w5c w5cVar, v5c v5cVar) {
+        this.a = n5cVar;
+        this.b = w5cVar;
+        this.c = v5cVar;
+        int i = n5cVar.b;
+        np4 np4Var = n5cVar.g;
+        this.e = i == 2;
+        this.f = Objects.equals(np4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(np4Var.t) ? new dac() : null;
     }
 }

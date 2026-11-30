@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class gi0 {
     public int a;
@@ -16,9 +16,9 @@ public final class gi0 {
 
     public final String toString() {
         int i = this.a;
-        int i2 = lod.a;
-        eqd eqdVar = vid.c;
+        int i2 = dqd.a;
+        wrd wrdVar = nkd.c;
         Integer valueOf = Integer.valueOf(i);
-        return me4.q("Response Code: ", (!eqdVar.containsKey(valueOf) ? vid.b : (vid) eqdVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+        return se4.r("Response Code: ", (!wrdVar.containsKey(valueOf) ? nkd.b : (nkd) wrdVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

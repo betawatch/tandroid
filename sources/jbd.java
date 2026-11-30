@@ -1,99 +1,75 @@
 // default package
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class jbd {
-    public wb6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile nx g;
-    public volatile nx h;
-    public final Semaphore i;
-    public final Set j;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m1c b;
 
-    public jbd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
-    }
-
-    public final void a() {
-        if (this.h != null || this.g == null) {
-            return;
-        }
-        this.g.getClass();
-        if (this.f == null) {
-            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-        }
-        nx nxVar = this.g;
-        Executor executor = this.f;
-        if (nxVar.b == 1) {
-            nxVar.b = 2;
-            executor.execute(nxVar.a);
-            return;
-        }
-        int F = km8.F(nxVar.b);
-        if (F == 1) {
-            wtb.i("Cannot execute task: the task is already running.");
-        } else if (F != 2) {
-            wtb.i("We should never reach this state");
-        } else {
-            wtb.i("Cannot execute task: the task has already been executed (a task can be executed only once)");
+    public jbd(m1c m1cVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                Objects.requireNonNull(m1cVar);
+                this.b = m1cVar;
+                break;
+            default:
+                Objects.requireNonNull(m1cVar);
+                this.b = m1cVar;
+                break;
         }
     }
 
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
+    public final int a() {
+        switch (this.a) {
+            case 0:
+                return 1;
+            default:
+                return 5;
         }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
-            } else {
-                this.e = true;
-            }
-        }
-        nx nxVar = this.h;
-        nx nxVar2 = this.g;
-        if (nxVar != null) {
-            nxVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        nxVar2.getClass();
-        nx nxVar3 = this.g;
-        nxVar3.c.set(true);
-        boolean cancel = nxVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
     }
 
-    public final void c() {
-        b();
-        this.g = new nx(this);
-        a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
+    public final void b() {
+        byte b = this.a;
+        m1c m1cVar = this.b;
+        switch (b) {
+            case 0:
+                er9 er9Var = (er9) m1cVar.b;
+                st stVar = (st) er9Var.b;
+                q5f q5fVar = (q5f) er9Var.c;
+                try {
+                    Bundle bundle = new Bundle();
+                    Parcel R = q5fVar.R();
+                    ypd.b(R, bundle);
+                    q5fVar.V(R, 2);
+                    uqd.b(bundle, null);
+                    Parcel Q = q5fVar.Q(q5fVar.R(), 8);
+                    dn5 T = eu7.T(Q.readStrongBinder());
+                    Q.recycle();
+                    er9Var.d = (View) eu7.U(T);
+                    stVar.removeAllViews();
+                    stVar.addView((View) er9Var.d);
+                    break;
+                } catch (RemoteException e) {
+                    p4d.k(e);
+                    return;
+                }
+            default:
+                er9 er9Var2 = (er9) m1cVar.b;
+                er9Var2.getClass();
+                try {
+                    q5f q5fVar2 = (q5f) er9Var2.c;
+                    q5fVar2.V(q5fVar2.R(), 3);
+                    break;
+                } catch (RemoteException e2) {
+                    p4d.k(e2);
+                }
+        }
     }
 }

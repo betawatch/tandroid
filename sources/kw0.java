@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class kw0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ boolean a;
@@ -39,9 +39,9 @@ public final class kw0 implements ValueAnimator.AnimatorUpdateListener {
         float f = this.b;
         float f2 = xw0Var.i0;
         float f3 = this.c;
-        ow0Var.setTranslationY(gl.S1(f, f3, f2));
-        ow0Var.setTranslationX(gl.S1(this.d, 0.0f, xw0Var.i0));
-        xw0Var.n0.setTranslationX(gl.S1(this.e, 0.0f, xw0Var.i0));
+        ow0Var.setTranslationY(hl.S1(f, f3, f2));
+        ow0Var.setTranslationX(hl.S1(this.d, 0.0f, xw0Var.i0));
+        xw0Var.n0.setTranslationX(hl.S1(this.e, 0.0f, xw0Var.i0));
         xw0Var.o0.setAlpha(xw0Var.h0);
         xw0Var.f.invalidate();
         pw0Var.setViewPortHeightOffset(ow0Var.getTranslationY() - f3);

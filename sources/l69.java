@@ -1,36 +1,244 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class l69 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o69 b;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.util.List;
 
-    public /* synthetic */ l69(o69 o69Var, byte b) {
-        this.a = b;
-        this.b = o69Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class l69 extends sf0 {
+    public final Context a;
+    public z73 b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
+
+    public l69(Context context) {
+        super(false);
+        this.a = context.getApplicationContext();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().t()) {
-                    this.b.a.getImageReceiver().y().start();
+    @Deprecated
+    public static Uri buildRawResourceUri(int i) {
+        return Uri.parse("rawresource:///" + i);
+    }
+
+    @Override // t73
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
                 }
-                this.b.F = false;
-                break;
-            default:
-                o69 o69Var = this.b;
-                q69 q69Var = o69Var.Q;
+                this.d = null;
                 try {
-                    o69Var.performHapticFeedback(0);
-                } catch (Exception unused) {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new k69(null, e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
                 }
-                q69Var.n0 = q69Var.U.indexOf(o69Var.e);
-                q69Var.m0 = o69Var.e;
-                q69Var.invalidate();
-                break;
+            } catch (IOException e2) {
+                throw new k69(null, e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new k69(null, e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
+            }
         }
+    }
+
+    @Override // t73
+    public final Uri getUri() {
+        z73 z73Var = this.b;
+        if (z73Var != null) {
+            return z73Var.a;
+        }
+        return null;
+    }
+
+    @Override // t73
+    public final long open(z73 z73Var) {
+        Resources resourcesForApplication;
+        int parseInt;
+        int i;
+        Resources resources;
+        long j;
+        this.b = z73Var;
+        transferInitializing(z73Var);
+        Uri uri = z73Var.a;
+        long j2 = z73Var.f;
+        long j3 = z73Var.e;
+        Uri normalizeScheme = uri.normalizeScheme();
+        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
+        Context context = this.a;
+        if (equals) {
+            resources = context.getResources();
+            List<String> pathSegments = normalizeScheme.getPathSegments();
+            if (pathSegments.size() != 1) {
+                throw new k69("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
+            }
+            try {
+                i = Integer.parseInt(pathSegments.get(0));
+            } catch (NumberFormatException unused) {
+                throw new k69("Resource identifier must be an integer.", null, 1004);
+            }
+        } else {
+            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
+                throw new k69("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+            }
+            String path = normalizeScheme.getPath();
+            path.getClass();
+            if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
+            if (packageName.equals(context.getPackageName())) {
+                resourcesForApplication = context.getResources();
+            } else {
+                try {
+                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
+                } catch (PackageManager.NameNotFoundException e) {
+                    throw new k69("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
+                }
+            }
+            if (path.matches("\\d+")) {
+                try {
+                    parseInt = Integer.parseInt(path);
+                } catch (NumberFormatException unused2) {
+                    throw new k69("Resource identifier must be an integer.", null, 1004);
+                }
+            } else {
+                parseInt = resourcesForApplication.getIdentifier(uv6.o(packageName, ":", path), "raw", null);
+                if (parseInt == 0) {
+                    throw new k69("Resource not found.", null, 2005);
+                }
+            }
+            i = parseInt;
+            resources = resourcesForApplication;
+        }
+        try {
+            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
+            if (openRawResourceFd == null) {
+                throw new k69("Resource is compressed: " + normalizeScheme, null, 2000);
+            }
+            this.c = openRawResourceFd;
+            long length = openRawResourceFd.getLength();
+            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
+            this.d = fileInputStream;
+            try {
+                if (length != -1 && j3 > length) {
+                    throw new k69(null, null, 2008);
+                }
+                long startOffset = this.c.getStartOffset();
+                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                if (skip != j3) {
+                    throw new k69(null, null, 2008);
+                }
+                if (length == -1) {
+                    FileChannel channel = fileInputStream.getChannel();
+                    if (channel.size() == 0) {
+                        this.e = -1L;
+                        j = -1;
+                    } else {
+                        j = channel.size() - channel.position();
+                        this.e = j;
+                        if (j < 0) {
+                            throw new k69(null, null, 2008);
+                        }
+                    }
+                } else {
+                    j = length - skip;
+                    this.e = j;
+                    if (j < 0) {
+                        throw new w73(2008);
+                    }
+                }
+                if (j2 != -1) {
+                    this.e = j == -1 ? j2 : Math.min(j, j2);
+                }
+                this.f = true;
+                transferStarted(z73Var);
+                return j2 != -1 ? j2 : this.e;
+            } catch (k69 e2) {
+                throw e2;
+            } catch (IOException e3) {
+                throw new k69(null, e3, 2000);
+            }
+        } catch (Resources.NotFoundException e4) {
+            throw new k69(null, e4, 2005);
+        }
+    }
+
+    @Override // l73
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new k69(null, e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = egc.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            long j2 = this.e;
+            if (read != -1) {
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+            if (j2 != -1) {
+                throw new k69("End of stream reached having not read sufficient data.", new EOFException(), 2000);
+            }
+        }
+        return -1;
     }
 }

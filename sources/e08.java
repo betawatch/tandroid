@@ -1,43 +1,51 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public class e08 extends IOException {
-    public final boolean a;
-    public final byte b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class e08 extends FrameLayout {
+    Path a;
+    public final /* synthetic */ f08 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public e08(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e08(f08 f08Var, Context context) {
+        super(context);
+        this.b = f08Var;
+        this.a = new Path();
     }
 
-    public static e08 a(String str, Exception exc) {
-        return new e08(str, exc, true, 1);
-    }
-
-    public static e08 b(String str, Exception exc) {
-        return new e08(str, exc, true, 4);
-    }
-
-    public static e08 c(String str) {
-        return new e08(str, null, true, 8);
-    }
-
-    public static e08 d(String str) {
-        return new e08(str, null, false, 1);
-    }
-
-    @Override // java.lang.Throwable
-    public String getMessage() {
-        String message = super.getMessage();
-        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return ck9.l(sb, this.b, "}");
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        f08 f08Var = this.b;
+        if (f08Var.h != null) {
+            if (f08Var.f) {
+                if (view == f08Var.d) {
+                    f = f08Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == f08Var.c) {
+                f = 1.0f - f08Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

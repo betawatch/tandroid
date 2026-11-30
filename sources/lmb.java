@@ -1,15 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class lmb {
-    public ac9 a;
-    public boolean b;
-    public j94[] c;
-    public char d;
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
-    public final x9d a() {
-        vye.a("execute parameter required", this.a != null);
-        return new x9d(this, this.c, this.b, this.d);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class lmb extends ArrayList {
+    public final Class a;
+    public final Class b;
+
+    public lmb(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final er9 h() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance((Class<?>) this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance((Class<?>) this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
+        }
+        return new er9(objArr, objArr2);
     }
 }

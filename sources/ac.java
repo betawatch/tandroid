@@ -1,49 +1,35 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ac extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
-
-    public ac(kqb kqbVar, Context context, boolean z) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i = pqb.G6;
-        nrb.s(imageView, i, kqbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, que.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, que.d(-1, -2.0f, 23, 64.0f, z ? 2.0f : 9.8f, 24.0f, z ? 4.0f : 9.8f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        nrb.X(textView, i, kqbVar);
-        textView.setTypeface(gl.o());
-        textView.setTextSize(1, 14.0f);
-        TextView m = km8.m(linearLayout, textView, que.t(-1, -2, 55, 0, 0, 0, 1), context);
-        this.c = m;
-        nrb.X(m, pqb.z6, kqbVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, que.t(-1, -2, 55, 0, 0, 0, 0));
+public final class ac extends zbc {
+    static {
+        zbc.h(new ac());
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    public static acc i(int i, String str, String str2) {
+        acc K = acc.K(ac.class);
+        K.k = i;
+        K.m = str;
+        K.n = str2;
+        return K;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        ((bc) view).a(accVar.k, accVar.m, accVar.n);
+    }
+
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new bc(trbVar, context, false);
+    }
+
+    @Override // zbc
+    public final boolean f() {
+        return false;
     }
 }

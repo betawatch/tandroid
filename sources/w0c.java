@@ -1,48 +1,101 @@
 // default package
 
-import android.content.SharedPreferences;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class w0c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h1c b;
+    public final /* synthetic */ x0c b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ w0c(h1c h1cVar, byte b) {
+    public /* synthetic */ w0c(x0c x0cVar, String str, int i, byte b) {
         this.a = b;
-        this.b = h1cVar;
+        this.b = x0cVar;
+        this.c = str;
+        this.d = i;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0096 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00a5 A[SYNTHETIC] */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        h1c h1cVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ep7 f = ep7.f(h1cVar.currentAccount);
-                int i = ce7.s5;
-                f.k(2, 512);
+                x0c x0cVar = this.b;
+                String str = this.c;
+                int i = this.d;
+                x0cVar.getClass();
+                Utilities.g.c(new w0c(x0cVar, str, i, (byte) 1));
                 break;
             default:
-                h1cVar.a.b();
-                h1cVar.b.b();
-                h1cVar.d.clear();
-                SharedPreferences.Editor edit = h1cVar.getUserConfig().j().edit();
-                for (String str : h1cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
+                x0c x0cVar2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                y0c y0cVar = x0cVar2.h;
+                ArrayList arrayList = y0cVar.f;
+                String lowerCase = str2.trim().toLowerCase();
+                String str3 = null;
+                if (lowerCase.length() == 0) {
+                    hl.d3(new lja((byte) 12, i2, (Serializable) str3, (Object) x0cVar2, (Object) str3));
+                    break;
+                } else {
+                    boolean z = false;
+                    String S0 = xd6.D0().S0(lowerCase, true, false);
+                    if (!lowerCase.equals(S0) && S0.length() != 0) {
+                        str3 = S0;
                     }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
+                    int i3 = (str3 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i3];
+                    strArr[0] = lowerCase;
+                    if (str3 != null) {
+                        strArr[1] = str3;
                     }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i4 = 0;
+                    while (i4 < arrayList.size()) {
+                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
+                        int i5 = z ? 1 : 0;
+                        int i6 = i5;
+                        boolean z2 = z;
+                        while (true) {
+                            if (i5 >= 2) {
+                                break;
+                            }
+                            String K = i5 == 0 ? chat.title : gd2.K(chat, z2);
+                            if (K != null) {
+                                String lowerCase2 = K.toLowerCase();
+                                for (int i7 = z2; i7 < i3; i7++) {
+                                    String str4 = strArr[i7];
+                                    if (lowerCase2.startsWith(str4) || jl9.s(" ", str4, lowerCase2)) {
+                                        i6 = 1;
+                                        if (i6 == 0) {
+                                            arrayList2.add(chat);
+                                            arrayList3.add((String) y0cVar.h.get(i4));
+                                        }
+                                    }
+                                }
+                                if (i6 == 0) {
+                                }
+                            }
+                            i5++;
+                            z2 = 0;
+                        }
+                        i4++;
+                        z = false;
                     }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
+                    hl.d3(new lja((byte) 12, i2, (Serializable) arrayList3, (Object) x0cVar2, (Object) arrayList2));
+                    break;
                 }
-                edit.apply();
                 break;
         }
     }

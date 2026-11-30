@@ -3,7 +3,7 @@
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x31 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,10 +25,10 @@ public final /* synthetic */ class x31 implements Runnable {
             case 1:
                 TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
                 int i = y31Var.a;
-                disablepeerconnectedbot.peer = ce7.s1(i).j1(y31Var.s);
+                disablepeerconnectedbot.peer = ef7.s1(i).j1(y31Var.s);
                 ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
-                ce7.s1(i).X3.edit().remove("dialog_botid" + y31Var.s).remove("dialog_boturl" + y31Var.s).remove("dialog_botflags" + y31Var.s).apply();
-                ep7.f(i).k(80, Long.valueOf(y31Var.s));
+                ef7.s1(i).X3.edit().remove("dialog_botid" + y31Var.s).remove("dialog_boturl" + y31Var.s).remove("dialog_botflags" + y31Var.s).apply();
+                lq7.f(i).k(80, Long.valueOf(y31Var.s));
                 z31.a(i).f = false;
                 break;
             default:

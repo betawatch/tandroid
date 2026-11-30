@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wi3 extends o3a {
-    public final /* synthetic */ dk3 e;
+public final class wi3 extends e76 {
+    public final /* synthetic */ fk3 I;
+    public final /* synthetic */ xi3 J;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wi3(dk3 dk3Var, vi3 vi3Var) {
-        super(vi3Var);
-        this.e = dk3Var;
+    public wi3(xi3 xi3Var, fk3 fk3Var) {
+        this.J = xi3Var;
+        this.I = fk3Var;
     }
 
-    @Override // o3a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.N0 = null;
+    @Override // e76
+    public final int Q0() {
+        fk3 fk3Var = this.I;
+        return (fk3Var.s == 0 && this.J.a0.x3() && fk3Var.w == 2) ? 1 : 0;
     }
 }

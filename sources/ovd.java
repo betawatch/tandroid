@@ -1,14 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class ovd {
-    public void b() {
+public final class ovd extends qud implements Serializable {
+    public final qud a;
+
+    public ovd(qud qudVar) {
+        this.a = qudVar;
     }
 
-    public void c(gj0 gj0Var) {
+    @Override // qud
+    public final qud a() {
+        return this.a;
     }
 
-    public void a(int i, CharSequence charSequence) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof ovd) {
+            return this.a.equals(((ovd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString().concat(".reverse()");
     }
 }

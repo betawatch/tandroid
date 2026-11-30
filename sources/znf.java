@@ -1,72 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class znf implements gof {
-    public final wkf a;
-    public final qof b;
+public abstract class znf implements Cloneable {
+    public final aof a;
+    public aof b;
 
-    public znf(qof qofVar, bmf bmfVar, wkf wkfVar) {
-        this.b = qofVar;
-        this.a = wkfVar;
-    }
-
-    @Override // gof
-    public final void a(Object obj) {
-        this.b.getClass();
-        pof pofVar = ((imf) obj).zzc;
-        if (pofVar.d) {
-            pofVar.d = false;
+    public znf(aof aofVar) {
+        this.a = aofVar;
+        if (aofVar.g()) {
+            wd6.i("Default instance must be immutable.");
+            throw null;
         }
-        obj.getClass();
-        throw new ClassCastException();
+        this.b = (aof) aofVar.h(4, null);
     }
 
-    @Override // gof
-    public final boolean b(imf imfVar, imf imfVar2) {
-        this.b.getClass();
-        return imfVar.zzc.equals(imfVar2.zzc);
-    }
-
-    @Override // gof
-    public final void c(Object obj, Object obj2) {
-        hof.o(this.b, obj, obj2);
-    }
-
-    @Override // gof
-    public final int d(imf imfVar) {
-        this.b.getClass();
-        pof pofVar = imfVar.zzc;
-        int i = pofVar.c;
-        if (i != -1) {
-            return i;
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final aof a() {
+        aof b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean g = vpf.c.a(b.getClass()).g(b);
+                b.h(2, true == g ? b : null);
+            }
+            throw new jq2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
         }
-        pofVar.c = 0;
-        return 0;
+        return b;
     }
 
-    @Override // gof
-    public final int e(imf imfVar) {
-        this.b.getClass();
-        imfVar.zzc.getClass();
-        return 506991;
+    public final aof b() {
+        boolean g = this.b.g();
+        aof aofVar = this.b;
+        if (!g) {
+            return aofVar;
+        }
+        aofVar.getClass();
+        vpf.c.a(aofVar.getClass()).a(aofVar);
+        aofVar.d();
+        return this.b;
     }
 
-    @Override // gof
-    public final boolean f(Object obj) {
-        ks2.u(obj);
-        throw null;
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        aof aofVar = (aof) this.a.h(4, null);
+        vpf.c.a(aofVar.getClass()).c(aofVar, this.b);
+        this.b = aofVar;
     }
 
-    @Override // gof
-    public final void g(Object obj, ltd ltdVar) {
-        ks2.u(obj);
-        throw null;
-    }
-
-    @Override // gof
-    public final imf zzc() {
-        wkf wkfVar = this.a;
-        return wkfVar instanceof imf ? (imf) ((imf) wkfVar).h(4, null) : ((hmf) ((imf) wkfVar).h(5, null)).b();
+    public final Object clone() {
+        znf znfVar = (znf) this.a.h(5, null);
+        znfVar.b = b();
+        return znfVar;
     }
 }

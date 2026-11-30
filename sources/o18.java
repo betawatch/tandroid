@@ -1,49 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class o18 {
-    public static void a(Context context, int i, zec zecVar) {
-        if (g11.i) {
-            context.getClass();
-            vj0 vj0Var = new vj0(context, (byte) 1);
-            hd hdVar = new hd(3, null, context);
-            hdVar.q(500L);
-            ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.initPasskeyRegistration(), new hc((byte) 0), new d55(hdVar, zecVar, vj0Var, context, i));
-        }
+public final class o18 extends if0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
+
+    @Override // if0
+    public final boolean b() {
+        return true;
     }
 
-    public static void b(boolean[] zArr, ni6 ni6Var, boolean z, vj0 vj0Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
-        if (zArr[0]) {
-            return;
-        }
-        if (tL_error != null) {
-            ni6Var.a(0L, null, tL_error.text);
-            return;
-        }
-        try {
-            cw4 cw4Var = new cw4(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(cw4Var);
-            xv4 xv4Var = new xv4(bm2.k(arrayList), !z);
-            try {
-                CancellationSignal cancellationSignal = new CancellationSignal();
-                vj0Var.d(context, xv4Var, cancellationSignal, context.getMainExecutor(), new m18(ni6Var, context, i));
-                runnableArr[0] = new uw3(cancellationSignal, (byte) 28);
-            } catch (Exception e) {
-                ni6Var.a(0L, null, e.getMessage());
-            }
-        } catch (Exception e2) {
-            yc4.g(e2, true);
-            ni6Var.a(0L, null, e2.getMessage());
-        }
+    public int getSelectedType() {
+        return this.s;
     }
 }

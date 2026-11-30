@@ -1,141 +1,144 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import java.io.IOException;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.EglThread;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bv3 implements EglThread.ReleaseMonitor, ot4, kv4, Vector.TLDeserializer, p5c, cr2, e96, f96, ed, Continuation, OnFailureListener {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bv3 extends qa9 {
+    public final Context c;
+    public Drawable d;
+    public Drawable e;
+    public final /* synthetic */ ev3 f;
 
-    public /* synthetic */ bv3(byte b) {
-        this.a = b;
+    public bv3(ev3 ev3Var, Context context) {
+        this.f = ev3Var;
+        this.c = context;
     }
 
-    public static /* synthetic */ void d(Object obj, String str) {
-        throw new IOException(str + obj);
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
+        return i == 1 || i == 3;
     }
 
-    public static /* synthetic */ void e(String str) {
-        throw new IOException(str);
+    @Override // xa9
+    public final int b() {
+        return this.f.w;
     }
 
-    public static /* synthetic */ void f(String str, Throwable th) {
-        throw new IllegalStateException(str, th);
-    }
-
-    public static /* synthetic */ void g(String str) {
-        throw new IndexOutOfBoundsException(str);
-    }
-
-    @Override // ot4
-    public final w21 a(e31 e31Var) {
-        return e31Var.k(false);
-    }
-
-    @Override // p5c
-    public final Object apply(Object obj) {
-        hca hcaVar = (hca) obj;
-        String O = ica.b.O(hcaVar);
-        O.getClass();
-        hcaVar.getClass();
-        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
-        byte[] bytes = O.getBytes(mk1.a);
-        bytes.getClass();
-        return bytes;
-    }
-
-    @Override // f96
-    public final void b(Object obj, hl4 hl4Var) {
-        ((di8) obj).c(new ci8(hl4Var));
-    }
-
-    @Override // cr2
-    public final Object b0(jm2 jm2Var) {
-        oj4 lambda$getComponents$0;
-        switch (this.a) {
-            case 10:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 11:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 12:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            case 13:
-                k36 k36Var = ExecutorsRegistrar.a;
-                return dbc.a;
-            default:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(jm2Var);
-                return lambda$getComponents$0;
+    @Override // xa9
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
         }
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // e96
-    public final void invoke(Object obj) {
-        di8 di8Var = (di8) obj;
-        switch (this.a) {
-            case 15:
-                di8Var.F(new n64(2, new iq2("Player release timed out."), 1003));
-                break;
-            default:
-                di8Var.onRenderedFirstFrame();
-                break;
+        ev3 ev3Var = this.f;
+        if (i == ev3Var.h) {
+            return 1;
         }
+        return i == ev3Var.s ? 0 : 3;
     }
 
-    @Override // kv4
-    public final Object j(Object obj) {
-        int i = x24.U2;
-        return 0;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
-    }
-
-    @Override // org.webrtc.EglThread.ReleaseMonitor
-    public final boolean onRelease(EglThread eglThread) {
-        boolean lambda$create$1;
-        lambda$create$1 = EglThread.lambda$create$1(eglThread);
-        return lambda$create$1;
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        int i;
-        switch (this.a) {
-            case 19:
-                i = 403;
-                break;
-            default:
-                i = -1;
-                break;
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        int i2 = ub9Var.f;
+        View view = ub9Var.a;
+        ev3 ev3Var = this.f;
+        if (i2 == 0) {
+            fpb fpbVar = (fpb) view;
+            if (i == ev3Var.s) {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                int i3 = ev3Var.x;
+                if (i3 == 0) {
+                    spannableStringBuilder.append((CharSequence) xd6.M0(2131751169, null));
+                } else if (i3 == 1) {
+                    spannableStringBuilder.append((CharSequence) xd6.M0(2131751168, null));
+                }
+                if (qia.r.length() > 0) {
+                    spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) hl.T2(xd6.M0(2131742421, null)));
+                }
+                fpbVar.setText(spannableStringBuilder);
+                return;
+            }
+            return;
         }
-        return Integer.valueOf(i);
+        if (i2 != 1) {
+            if (i2 == 3) {
+                df5 df5Var = (df5) view;
+                Long l = (Long) ev3Var.e.get(i - ev3Var.n);
+                long longValue = l.longValue();
+                if (ig3.D(longValue)) {
+                    df5Var.e(ev3Var.getMessagesController().X1(l), null, null, i != ev3Var.r - 1);
+                    return;
+                } else {
+                    df5Var.e(ev3Var.getMessagesController().M0(Long.valueOf(-longValue)), null, null, i != ev3Var.r - 1);
+                    return;
+                }
+            }
+            return;
+        }
+        pob pobVar = (pob) view;
+        pobVar.g(-1, xrb.q6);
+        if (this.d == null) {
+            Context context = this.c;
+            this.d = context.getResources().getDrawable(R.drawable.poll_add_circle);
+            this.e = context.getResources().getDrawable(R.drawable.poll_add_plus);
+        }
+        Drawable drawable = this.d;
+        Drawable drawable2 = this.e;
+        int i4 = xrb.N6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        vsb.x(pobVar, drawable, i4, null, mode);
+        vsb.x(pobVar, drawable2, xrb.k7, null, mode);
+        pobVar.p(xd6.M0(2131745388, null), new jn2(drawable, drawable2), ev3Var.n != -1);
+        pobVar.getImageView().setPadding(0, hl.M(7.0f), 0, 0);
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        hdVar.dismiss();
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        Context context = this.c;
+        if (i == 0) {
+            FrameLayout fpbVar = new fpb(context);
+            vsb.Z(fpbVar, context, R.drawable.greydivider_bottom, xrb.b7);
+            frameLayout = fpbVar;
+        } else if (i != 1) {
+            byte b = 2;
+            if (i != 2) {
+                FrameLayout df5Var = new df5(context, 0, 0, false);
+                ImageView k = se4.k(context, R.drawable.list_reorder);
+                k.setScaleType(ImageView.ScaleType.CENTER);
+                df5Var.setTag(R.id.object_tag, k);
+                df5Var.addView(k, rwe.d(40, -1.0f, (xd6.a0 ? 3 : 5) | 16, 10.0f, 0.0f, 10.0f, 0.0f));
+                k.setOnTouchListener(new f8(this, df5Var, b));
+                vsb.s(k, xrb.b9, null, PorterDuff.Mode.MULTIPLY);
+                frameLayout = df5Var;
+            } else {
+                ev3 ev3Var = this.f;
+                dv3 dv3Var = new dv3(ev3Var, context);
+                ev3Var.f = dv3Var;
+                frameLayout = dv3Var;
+            }
+        } else {
+            FrameLayout pobVar = new pob(context);
+            vsb.h(xrb.d6, null, pobVar);
+            frameLayout = pobVar;
+        }
+        return new ba9(frameLayout);
     }
 
-    public /* synthetic */ bv3(Object obj, byte b) {
-        this.a = b;
+    @Override // xa9
+    public final void y(ub9 ub9Var) {
+        int i = ub9Var.f;
+        if (i == 3 || i == 1) {
+            vsb.h(xrb.d6, null, ub9Var.a);
+        }
     }
 }

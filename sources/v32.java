@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class v32 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 0;
@@ -22,15 +22,15 @@ public final class v32 extends AnimatorListenerAdapter {
                 ((y32) w32Var.d).V.e();
                 break;
             default:
-                pl4 pl4Var = w32Var.b;
-                pl4Var.setAlpha(1.0f);
-                y99.w0(pl4Var);
-                ((y32) w32Var.d).Y.r.removeView(pl4Var);
+                ul4 ul4Var = w32Var.b;
+                ul4Var.setAlpha(1.0f);
+                fb9.w0(ul4Var);
+                ((y32) w32Var.d).Y.r.removeView(ul4Var);
                 break;
         }
     }
 
-    public v32(w32 w32Var, y99 y99Var) {
+    public v32(w32 w32Var, fb9 fb9Var) {
         this.b = w32Var;
     }
 }

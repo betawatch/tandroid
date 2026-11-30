@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rx implements on6 {
+public final class rx implements qo6 {
     public final MediaCodec a;
     public final ux b;
-    public final qn6 c;
-    public final kj6 d;
+    public final so6 c;
+    public final ok6 d;
     public boolean e;
     public byte f = 0;
 
-    public rx(MediaCodec mediaCodec, HandlerThread handlerThread, qn6 qn6Var, kj6 kj6Var) {
+    public rx(MediaCodec mediaCodec, HandlerThread handlerThread, so6 so6Var, ok6 ok6Var) {
         this.a = mediaCodec;
         this.b = new ux(handlerThread);
-        this.c = qn6Var;
-        this.d = kj6Var;
+        this.c = so6Var;
+        this.d = ok6Var;
     }
 
     public static String o(int i, String str) {
@@ -43,56 +43,33 @@ public final class rx implements on6 {
         return sb.toString();
     }
 
-    @Override // on6
-    public final void a(int i, p43 p43Var, long j, int i2) {
-        this.c.a(i, p43Var, j, i2);
+    @Override // qo6
+    public final void a(int i, r43 r43Var, long j, int i2) {
+        this.c.a(i, r43Var, j, i2);
     }
 
-    @Override // on6
+    @Override // qo6
     public final void b(int i, int i2, int i3, long j) {
         this.c.b(i, i2, i3, j);
     }
 
-    @Override // on6
+    @Override // qo6
     public final void c(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // on6
-    public final boolean d(jj3 jj3Var) {
-        ux uxVar = this.b;
-        synchronized (uxVar.a) {
-            uxVar.o = jj3Var;
-        }
-        return true;
-    }
-
-    @Override // on6
-    public final void e() {
+    @Override // qo6
+    public final void d() {
         this.a.detachOutputSurface();
     }
 
-    @Override // on6
-    public final void f(int i, long j) {
+    @Override // qo6
+    public final void e(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // on6
-    public final void flush() {
-        this.c.flush();
-        this.a.flush();
-        ux uxVar = this.b;
-        synchronized (uxVar.a) {
-            uxVar.l++;
-            Handler handler = uxVar.c;
-            String str = xec.a;
-            handler.post(new c1(uxVar, (byte) 26));
-        }
-        this.a.start();
-    }
-
-    @Override // on6
-    public final int g() {
+    @Override // qo6
+    public final int f() {
         this.c.c();
         ux uxVar = this.b;
         synchronized (uxVar.a) {
@@ -101,31 +78,76 @@ public final class rx implements on6 {
             if (uxVar.l > 0 || uxVar.m) {
                 return -1;
             }
-            on onVar = uxVar.d;
-            int i2 = onVar.b;
-            int i3 = onVar.c;
+            pn pnVar = uxVar.d;
+            int i2 = pnVar.c;
+            int i3 = pnVar.d;
             if (!(i2 == i3)) {
                 if (i2 == i3) {
                     throw new ArrayIndexOutOfBoundsException();
                 }
-                i = onVar.a[i2];
-                onVar.b = (i2 + 1) & onVar.d;
+                i = pnVar.b[i2];
+                pnVar.c = (i2 + 1) & pnVar.e;
             }
             return i;
         }
     }
 
-    @Override // on6
+    @Override // qo6
+    public final void flush() {
+        this.c.flush();
+        this.a.flush();
+        ux uxVar = this.b;
+        synchronized (uxVar.a) {
+            uxVar.l++;
+            Handler handler = uxVar.c;
+            String str = egc.a;
+            handler.post(new c1(uxVar, (byte) 26));
+        }
+        this.a.start();
+    }
+
+    @Override // qo6
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        this.c.c();
+        ux uxVar = this.b;
+        synchronized (uxVar.a) {
+            uxVar.b();
+            if (uxVar.l > 0 || uxVar.m) {
+                return -1;
+            }
+            pn pnVar = uxVar.e;
+            int i = pnVar.c;
+            int i2 = pnVar.d;
+            if (i == i2) {
+                return -1;
+            }
+            if (i == i2) {
+                throw new ArrayIndexOutOfBoundsException();
+            }
+            int i3 = pnVar.b[i];
+            pnVar.c = (i + 1) & pnVar.e;
+            if (i3 >= 0) {
+                uxVar.h.getClass();
+                MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) uxVar.f.remove();
+                bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
+            } else if (i3 == -2) {
+                uxVar.h = (MediaFormat) uxVar.g.remove();
+            }
+            return i3;
+        }
+    }
+
+    @Override // qo6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // on6
+    @Override // qo6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // on6
+    @Override // qo6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         ux uxVar = this.b;
@@ -138,77 +160,55 @@ public final class rx implements on6 {
         return mediaFormat;
     }
 
-    @Override // on6
-    public final int h(MediaCodec.BufferInfo bufferInfo) {
-        this.c.c();
+    @Override // qo6
+    public final boolean h(h44 h44Var) {
         ux uxVar = this.b;
         synchronized (uxVar.a) {
-            uxVar.b();
-            if (uxVar.l > 0 || uxVar.m) {
-                return -1;
-            }
-            on onVar = uxVar.e;
-            int i = onVar.b;
-            int i2 = onVar.c;
-            if (i == i2) {
-                return -1;
-            }
-            if (i == i2) {
-                throw new ArrayIndexOutOfBoundsException();
-            }
-            int i3 = onVar.a[i];
-            onVar.b = (i + 1) & onVar.d;
-            if (i3 >= 0) {
-                uxVar.h.getClass();
-                MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) uxVar.f.remove();
-                bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
-            } else if (i3 == -2) {
-                uxVar.h = (MediaFormat) uxVar.g.remove();
-            }
-            return i3;
+            uxVar.o = h44Var;
         }
+        return true;
     }
 
-    @Override // on6
-    public final void i(ztb ztbVar) {
+    @Override // qo6
+    public final void i(gvb gvbVar) {
         ux uxVar = this.b;
         synchronized (uxVar.a) {
             uxVar.b();
             this.c.c();
-            ztbVar.run();
+            gvbVar.run();
         }
     }
 
-    @Override // on6
+    @Override // qo6
     public final void j(int i) {
         this.a.setVideoScalingMode(i);
     }
 
-    @Override // on6
+    @Override // qo6
     public final void k(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // on6
+    @Override // qo6
     public final void l(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
 
-    @Override // on6
-    public final void m(fo6 fo6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new ox(this, fo6Var, (byte) 0), handler);
+    @Override // qo6
+    public final void m(ip6 ip6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new ox(this, ip6Var, (byte) 0), handler);
     }
 
-    @Override // on6
+    @Override // qo6
     public final void n(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }
 
     public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        kj6 kj6Var;
+        ok6 ok6Var;
         ux uxVar = this.b;
         HandlerThread handlerThread = uxVar.b;
-        yye.p(uxVar.c == null);
+        u0f.p(uxVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -221,8 +221,8 @@ public final class rx implements on6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (kj6Var = this.d) != null) {
-            kj6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (ok6Var = this.d) != null) {
+            ok6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
@@ -239,14 +239,14 @@ public final class rx implements on6 {
     
         if (r1 != null) goto L51;
      */
-    @Override // on6
+    @Override // qo6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        kj6 kj6Var;
-        kj6 kj6Var2;
-        kj6 kj6Var3;
+        ok6 ok6Var;
+        ok6 ok6Var2;
+        ok6 ok6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -269,15 +269,15 @@ public final class rx implements on6 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (kj6Var3 = this.d) != null) {
-                    kj6Var3.c(this.a);
+                if (i >= 35 && (ok6Var3 = this.d) != null) {
+                    ok6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    kj6Var = this.d;
+                    ok6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -290,15 +290,15 @@ public final class rx implements on6 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (kj6Var2 = this.d) != null) {
-                        kj6Var2.c(this.a);
+                    if (i2 >= 35 && (ok6Var2 = this.d) != null) {
+                        ok6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        kj6Var = this.d;
+                        ok6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -309,7 +309,7 @@ public final class rx implements on6 {
         }
     }
 
-    @Override // on6
+    @Override // qo6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }

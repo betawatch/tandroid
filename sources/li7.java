@@ -1,47 +1,29 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class li7 extends ii7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class li7 {
+    public final SparseArray a;
+    public by3 b;
 
-    public li7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public li7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    @Override // ii7, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.g(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        y8c y8cVar = new y8c(Executors.callable(runnable, null));
-        return new ji7(y8cVar, this.b.schedule(y8cVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        ki7 ki7Var = new ki7(runnable);
-        return new ji7(ki7Var, this.b.scheduleAtFixedRate(ki7Var, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        ki7 ki7Var = new ki7(runnable);
-        return new ji7(ki7Var, this.b.scheduleWithFixedDelay(ki7Var, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        y8c y8cVar = new y8c(callable);
-        return new ji7(y8cVar, this.b.schedule(y8cVar, j, timeUnit));
+    public final void a(by3 by3Var, int i, int i2) {
+        int a = by3Var.a(i);
+        SparseArray sparseArray = this.a;
+        li7 li7Var = (li7) sparseArray.get(a);
+        if (li7Var == null) {
+            li7Var = new li7(1);
+            sparseArray.put(by3Var.a(i), li7Var);
+        }
+        if (i2 > i) {
+            li7Var.a(by3Var, i + 1, i2);
+        } else {
+            li7Var.b = by3Var;
+        }
     }
 }

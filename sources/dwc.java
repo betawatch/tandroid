@@ -1,26 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class dwc extends c4 {
-    public static final Parcelable.Creator<dwc> CREATOR = new q7f((byte) 9);
-    public String a;
-    public String b;
-    public fub c;
-    public idc d;
-    public idc e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class dwc extends lm3 {
+    public final /* synthetic */ ewc M;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.k(parcel, 4, this.c, i);
-        a1f.k(parcel, 5, this.d, i);
-        a1f.k(parcel, 6, this.e, i);
-        a1f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dwc(ewc ewcVar, Context context) {
+        super(context);
+        this.M = ewcVar;
+    }
+
+    @Override // lm3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.M.y && super.onTouchEvent(motionEvent);
     }
 }

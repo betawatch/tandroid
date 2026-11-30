@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class cq extends v86 implements eq {
+public final class cq extends y96 implements eq {
     public CharSequence T;
     public zp U;
     public final Rect V;
@@ -51,20 +51,20 @@ public final class cq extends v86 implements eq {
         q();
         npVar.setInputMethodMode(2);
         g();
-        fs3 fs3Var = this.c;
+        is3 is3Var = this.c;
         byte b = 1;
-        fs3Var.setChoiceMode(1);
-        wp.d(fs3Var, i);
-        wp.c(fs3Var, i2);
+        is3Var.setChoiceMode(1);
+        wp.d(is3Var, i);
+        wp.c(is3Var, i2);
         fq fqVar = this.X;
         int selectedItemPosition = fqVar.getSelectedItemPosition();
-        fs3 fs3Var2 = this.c;
+        is3 is3Var2 = this.c;
         byte b2 = 0;
-        if (npVar.isShowing() && fs3Var2 != null) {
-            fs3Var2.setListSelectionHidden(false);
-            fs3Var2.setSelection(selectedItemPosition);
-            if (fs3Var2.getChoiceMode() != 0) {
-                fs3Var2.setItemChecked(selectedItemPosition, true);
+        if (npVar.isShowing() && is3Var2 != null) {
+            is3Var2.setListSelectionHidden(false);
+            is3Var2.setSelection(selectedItemPosition);
+            if (is3Var2.getChoiceMode() != 0) {
+                is3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = fqVar.getViewTreeObserver()) == null) {
@@ -75,7 +75,7 @@ public final class cq extends v86 implements eq {
         npVar.setOnDismissListener(new bq(this, upVar, b2));
     }
 
-    @Override // v86, eq
+    @Override // y96, eq
     public final void n(ListAdapter listAdapter) {
         super.n(listAdapter);
         this.U = (zp) listAdapter;
@@ -89,7 +89,7 @@ public final class cq extends v86 implements eq {
         Rect rect = fqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = wlc.a(fqVar) ? rect.right : -rect.left;
+            i = enc.a(fqVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class cq extends v86 implements eq {
         } else {
             p(i2);
         }
-        this.f = wlc.a(fqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = enc.a(fqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

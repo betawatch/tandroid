@@ -1,16 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.AbstractCollection;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class w1f {
-    public final ch7 a(eh7 eh7Var) {
-        ByteBuffer byteBuffer = eh7Var.c;
-        byteBuffer.getClass();
-        yye.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
-        return b(eh7Var, byteBuffer);
-    }
-
-    public abstract ch7 b(eh7 eh7Var, ByteBuffer byteBuffer);
+public final class w1f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

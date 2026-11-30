@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class xc0 implements ta1 {
     public final wc0[] a;
@@ -16,12 +16,12 @@ public final class xc0 implements ta1 {
 
     public final void b() {
         for (wc0 wc0Var : this.a) {
-            op3 op3Var = wc0Var.f;
-            if (op3Var == null) {
-                us5.e("handle");
+            rp3 rp3Var = wc0Var.f;
+            if (rp3Var == null) {
+                xt5.e("handle");
                 throw null;
             }
-            op3Var.dispose();
+            rp3Var.dispose();
         }
     }
 

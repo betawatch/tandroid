@@ -1,126 +1,145 @@
 // default package
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class tcc {
-    public final Unsafe a;
+public final class tcc {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final pcc f = new pcc(this, 0);
 
-    public double A(Object obj, long j) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public byte B(long j, Object obj) {
-        return this.a.getByte(obj, j);
-    }
-
-    public boolean a(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public double b(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public float c(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public void d(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public void e(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void f(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void g(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public boolean h() {
-        Unsafe unsafe = this.a;
-        if (unsafe == null) {
-            return false;
+    public tcc(int i) {
+        this.a = i;
+        if (this.c || this.d) {
+            return;
         }
-        try {
-            Class<?> cls = unsafe.getClass();
-            cls.getMethod("objectFieldOffset", Field.class);
-            cls.getMethod("arrayBaseOffset", Class.class);
-            cls.getMethod("arrayIndexScale", Class.class);
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getInt", Object.class, cls2);
-            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
-            cls.getMethod("getLong", Object.class, cls2);
-            cls.getMethod("putLong", Object.class, cls2, cls2);
-            cls.getMethod("getObject", Object.class, cls2);
-            cls.getMethod("putObject", Object.class, cls2, Object.class);
-            return true;
-        } catch (Throwable th) {
-            ucc.i(th);
-            return false;
+        this.d = true;
+        uh7.a0(i).a.c(new pcc(this, (byte) 2));
+    }
+
+    public final void a() {
+        this.b.clear();
+        d();
+        lq7.f(this.a).k(lq7.e3, new Object[0]);
+        e();
+    }
+
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            scc sccVar = (scc) arrayList.get(i);
+            if (sccVar != null && !sccVar.a && sccVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new scc(this, tL_updateNewAuthorization));
+        }
+        lq7.f(this.a).k(lq7.e3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                arrayList.add(new scc(this, tL_updateNewBotConnection));
+                lq7.f(this.a).k(lq7.e3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+            scc sccVar = (scc) arrayList.get(i);
+            if (sccVar != null && sccVar.a && sccVar.c == tL_updateNewBotConnection.bot_id) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
     }
 
-    public abstract boolean i();
-
-    public byte j(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        byte b = 1;
+        if (this.d) {
+            this.e = true;
+        } else {
+            this.g = true;
+            uh7.a0(this.a).a.c(new pcc(this, b));
+        }
     }
 
-    public abstract double k(Object obj, long j);
-
-    public void l(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
+    public final void e() {
+        pcc pccVar = this.f;
+        hl.r(pccVar);
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            j = Math.min(j, ((scc) obj).a());
+        }
+        if (j == Long.MAX_VALUE) {
+            return;
+        }
+        hl.e3(pccVar, Math.max(0L, j * 1000));
     }
 
-    public void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public abstract float p(Object obj, long j);
-
-    public boolean q(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float r(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public abstract void s(Object obj, long j, boolean z);
-
-    public double t(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public abstract void u(Object obj, long j, byte b);
-
-    public abstract void v(Object obj, long j, double d);
-
-    public abstract void w(Object obj, long j, float f);
-
-    public abstract boolean x(Object obj, long j);
-
-    public boolean y(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float z(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    public final void f(boolean z, ArrayList arrayList, ngc ngcVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        ngc[] ngcVarArr = new ngc[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ngcVarArr[i] = new l32(zArr, i, z, (scc) arrayList2.get(i));
+        }
+        Utilities.B(new fd7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) ngcVar, (byte) 24), ngcVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((scc) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((scc) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (hashSet.isEmpty()) {
+                return;
+            }
+            d();
+            lq7.f(this.a).k(lq7.e3, new Object[0]);
+            e();
+        }
     }
 }

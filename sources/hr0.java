@@ -3,21 +3,21 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class hr0 extends sac {
+public final class hr0 extends zbc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        sac.h(new hr0());
+        zbc.h(new hr0());
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
         ir0 ir0Var = (ir0) view;
-        k7c k7cVar = (k7c) tacVar.H;
-        ir0Var.a.setText(k7cVar.b);
-        ir0Var.b.setText(k7cVar.c);
+        r8c r8cVar = (r8c) accVar.H;
+        ir0Var.a.setText(r8cVar.b);
+        ir0Var.b.setText(r8cVar.c);
         if (ir0Var.c != z) {
             ir0Var.invalidate();
         }
@@ -25,8 +25,8 @@ public final class hr0 extends sac {
         ir0Var.setWillNotDraw(!z);
     }
 
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
         return new ir0(context);
     }
 }

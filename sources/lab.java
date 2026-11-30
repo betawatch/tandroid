@@ -1,35 +1,30 @@
 // default package
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class lab {
-    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new kab(storyItem).readParams(nativeByteBuffer, true);
-        } else {
-            uj4.l(ck9.k(readInt32, "(story) can't read params version = "));
-        }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class lab extends ImageReceiver {
+    public final /* synthetic */ Runnable[] K1;
+    public final /* synthetic */ pv0 L1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lab(Runnable[] runnableArr, pv0 pv0Var) {
+        super(null);
+        this.K1 = runnableArr;
+        this.L1 = pv0Var;
     }
 
-    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
-        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
-            return null;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean h0 = super.h0(drawable, str, i, z, i2);
+        Runnable runnable = this.K1[0];
+        if (runnable != null) {
+            hl.r(runnable);
+            ((u0b) this.L1.d).run();
         }
-        kab kabVar = new kab(storyItem);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(kabVar.getObjectSize());
-            kabVar.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+        hl.d3(new lqa((Object) this, (byte) 27));
+        return h0;
     }
 }

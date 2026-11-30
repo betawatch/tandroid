@@ -1,15 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.Rect;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class irc {
-    public final hrc a;
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
 
-    public irc(hrc hrcVar) {
-        this.a = hrcVar;
+    public static int a(int[] iArr, int i) {
+        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
     }
 
-    public final String toString() {
-        return "WaiterEB(" + this.a + ')';
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
+    }
+
+    public final void b(ae1 ae1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (ae1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | ae1Var.f(4);
+                }
+                i = i6 & 3;
+                i2 = i6 < 4 ? width : i6 >> 2;
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
+                }
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            ae1Var.c();
+        }
     }
 }

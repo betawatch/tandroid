@@ -1,22 +1,13 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class m8b {
-    public int a;
-    public String b;
-    public TLRPC.Photo c;
-    public TLRPC.Document d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public interface m8b {
+    boolean b();
 
-    public static m8b a(TL_stories.TL_storyAlbum tL_storyAlbum) {
-        m8b m8bVar = new m8b();
-        m8bVar.a = tL_storyAlbum.album_id;
-        m8bVar.b = tL_storyAlbum.title;
-        m8bVar.c = tL_storyAlbum.icon_photo;
-        m8bVar.d = tL_storyAlbum.icon_video;
-        return m8bVar;
-    }
+    boolean c();
+
+    void e(TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, boolean z2, int i, int i2);
 }

@@ -1,38 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum iyb extends izb {
+public enum iyb extends p0c {
     public iyb() {
-        super("CommentEndDash", 47);
+        super("ScriptDataEndTagOpen", 17);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        iwb iwbVar = swbVar.n;
-        char d = kk1Var.d();
-        hyb hybVar = izb.k0;
-        if (d == 0) {
-            swbVar.m(this);
-            StringBuilder sb = iwbVar.e;
-            sb.append('-');
-            sb.append((char) 65533);
-            swbVar.c = hybVar;
-            return;
-        }
-        if (d == '-') {
-            swbVar.c = izb.m0;
-            return;
-        }
-        if (d == 65535) {
-            swbVar.l(this);
-            swbVar.i();
-            swbVar.c = izb.a;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            zxbVar.d(false);
+            zxbVar.c = p0c.I;
         } else {
-            StringBuilder sb2 = iwbVar.e;
-            sb2.append('-');
-            sb2.append(d);
-            swbVar.c = hybVar;
+            zxbVar.h("</");
+            zxbVar.c = p0c.f;
         }
     }
 }

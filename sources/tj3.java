@@ -1,101 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class tj3 extends Drawable {
-    public final /* synthetic */ byte a;
-    public Paint b;
-    public RectF c;
+public final class tj3 extends ih4 {
+    public final /* synthetic */ gk3 I0;
 
-    public tj3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                break;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tj3(gk3 gk3Var, Context context, trb trbVar) {
+        super(context, trbVar);
+        this.I0 = gk3Var;
+    }
+
+    @Override // ih4
+    public final void g() {
+        gk3 gk3Var = this.I0;
+        if (gk3Var.getMessagesController().M3()) {
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - gl.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.b);
-                break;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, gl.M(30.0f), gl.M(30.0f));
-                canvas.drawRoundRect(rectF2, gl.O(8.0f), gl.O(8.0f), this.b);
-                break;
-            default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                break;
+        try {
+            performHapticFeedback(3, 1);
+        } catch (Exception unused) {
         }
+        w21 J = e31.b0(gk3Var).J(R.raw.filter_reorder, hl.T2(xd6.a0(null, null, 2131748690, xd6.M0(2131750764, null))), xd6.M0(2131746754, null), 5000, false, new lh3(this, (byte) 7));
+        J.k(true);
+        gk3Var.q3 = J;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            case 1:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.b.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public tj3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.I0.p3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

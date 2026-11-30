@@ -1,61 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m44 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q44 b;
+public abstract class m44 extends FrameLayout {
+    public boolean a;
+    public final l44 b;
+    public boolean c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public /* synthetic */ m44(q44 q44Var, byte b) {
-        this.a = b;
-        this.b = q44Var;
+    public m44(Context context, l44 l44Var) {
+        super(context);
+        this.b = l44Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q44 q44Var = this.b;
-        switch (b) {
-            case 0:
-                q44Var.g(gl.a2(q44Var.N, q44Var.k0, q44Var.S.getAnimatedFraction()));
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q44Var.p0 = floatValue;
-                q44Var.setAlpha(floatValue);
-                p44 p44Var = q44Var.J;
-                if (p44Var != null) {
-                    p44Var.setScaleX(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, q44Var.l0));
-                    q44Var.J.setScaleY(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, q44Var.l0));
-                    q44Var.J.setAlpha(Math.max(0.0f, q44Var.p0 - 0.8f) * q44Var.l0 * 5.0f);
-                }
-                q44Var.invalidate();
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q44Var.l0 = floatValue2;
-                p44 p44Var2 = q44Var.J;
-                if (p44Var2 != null) {
-                    p44Var2.setScaleX(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, floatValue2));
-                    q44Var.J.setScaleY(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, q44Var.l0));
-                    q44Var.J.setAlpha(Math.max(0.0f, q44Var.p0 - 0.8f) * q44Var.l0 * 5.0f);
-                    break;
-                }
-                break;
-            case 3:
-                q44Var.k();
-                break;
-            case 4:
-                q44Var.k();
-                break;
-            default:
-                float a2 = gl.a2(q44Var.k0, q44Var.N, valueAnimator.getAnimatedFraction());
-                q44Var.Q = a2;
-                q44Var.g(a2);
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (this.a && (view instanceof g79)) {
+            return true;
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        if (!(view instanceof ppb)) {
+            super.measureChildWithMargins(view, i, i2, i3, i4);
+            return;
+        }
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        l44 l44Var = this.b;
+        t44 J = l44Var.J();
+        if (J == null) {
+            return false;
+        }
+        if (motionEvent.getPointerCount() != 1) {
+            J.n = false;
+            J.r = true;
+            this.c = false;
+            this.f = true;
+            invalidate();
+            return true;
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.c = false;
+            J.n = false;
+            J.r = false;
+            this.d = motionEvent.getX();
+            this.e = motionEvent.getY();
+            this.f = false;
+            return true;
+        }
+        if (!this.f && actionMasked == 2) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            if (this.c || vxe.a(x, y, this.d, this.e) > hl.e) {
+                this.c = true;
+                J.n = true;
+                J.e(x - this.d, y - this.e);
+                this.d = x;
+                this.e = y;
+                return true;
+            }
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            J.n = false;
+            J.r = true;
+            if (!this.c) {
+                l44Var.d();
+            }
+            invalidate();
+            return false;
+        }
+        return true;
     }
 }

@@ -11,7 +11,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class hz1 extends View {
     public StaticLayout E;
@@ -41,7 +41,7 @@ public final class hz1 extends View {
         this.s = new SpannableStringBuilder();
         this.w = new SpannableStringBuilder();
         this.x = new SpannableStringBuilder();
-        this.H = gl.M(15.0f);
+        this.H = hl.M(15.0f);
     }
 
     public final void a(long j) {
@@ -78,11 +78,11 @@ public final class hz1 extends View {
         if (textPaint == null) {
             TextPaint textPaint2 = new TextPaint(1);
             this.G = textPaint2;
-            textPaint2.setTextSize(gl.M(14.0f));
-            this.G.setTypeface(gl.o());
+            textPaint2.setTextSize(hl.M(14.0f));
+            this.G.setTypeface(hl.o());
             this.G.setFontFeatureSettings("tnum");
             TextPaint textPaint3 = this.G;
-            int i = pqb.G6;
+            int i = xrb.G6;
             int i2 = ChatActivityEnterView.X7;
             textPaint3.setColor(chatActivityEnterView.J0(i));
         }
@@ -101,27 +101,27 @@ public final class hz1 extends View {
         }
         if (this.a && currentTimeMillis > this.f + 5000) {
             this.f = currentTimeMillis;
-            ce7 s1 = ce7.s1(chatActivityEnterView.R);
+            ef7 s1 = ef7.s1(chatActivityEnterView.R);
             long j5 = chatActivityEnterView.F3;
             threadMessageId = chatActivityEnterView.getThreadMessageId();
             s1.P4(chatActivityEnterView.d1 ? 7 : 1, 0, j5, threadMessageId, null);
         }
         long j6 = (int) j3;
-        Typeface typeface = gl.a;
+        Typeface typeface = hl.a;
         StringBuilder sb = new StringBuilder();
         long j7 = j6 / 60;
         if (j7 >= 60) {
             sb.append(j7 / 60);
             sb.append(":");
-            gl.p2(j7 % 60, sb);
+            hl.p2(j7 % 60, sb);
             sb.append(":");
-            gl.p2(j6 % 60, sb);
+            hl.p2(j6 % 60, sb);
             sb.append(",");
             sb.append(i3 / 10);
         } else {
             sb.append(j7);
             sb.append(":");
-            gl.p2(j6 % 60, sb);
+            hl.p2(j6 % 60, sb);
             sb.append(",");
             sb.append(i3 / 10);
         }
@@ -165,13 +165,13 @@ public final class hz1 extends View {
                     }
                     i8++;
                     if (i7 != 0) {
-                        oy2 oy2Var = new oy2((byte) 1);
+                        qy2 qy2Var = new qy2((byte) 1);
                         if (i6 == length - 2) {
                             i7++;
                         }
                         int i9 = i7 + i4;
-                        spannableStringBuilder2.setSpan(oy2Var, i4, i9, 33);
-                        spannableStringBuilder3.setSpan(oy2Var, i4, i9, 33);
+                        spannableStringBuilder2.setSpan(qy2Var, i4, i9, 33);
+                        spannableStringBuilder3.setSpan(qy2Var, i4, i9, 33);
                         i7 = 0;
                     }
                 } else {
@@ -180,7 +180,7 @@ public final class hz1 extends View {
                     }
                     i7++;
                     if (i8 != 0) {
-                        this.x.setSpan(new oy2((byte) 1), i5, i8 + i5, 33);
+                        this.x.setSpan(new qy2((byte) 1), i5, i8 + i5, 33);
                         i8 = 0;
                     }
                 }
@@ -188,13 +188,13 @@ public final class hz1 extends View {
                 j4 = j;
             }
             if (i7 != 0) {
-                oy2 oy2Var2 = new oy2((byte) 1);
+                qy2 qy2Var2 = new qy2((byte) 1);
                 int i10 = i7 + i4 + 1;
-                spannableStringBuilder2.setSpan(oy2Var2, i4, i10, 33);
-                spannableStringBuilder3.setSpan(oy2Var2, i4, i10, 33);
+                spannableStringBuilder2.setSpan(qy2Var2, i4, i10, 33);
+                spannableStringBuilder3.setSpan(qy2Var2, i4, i10, 33);
             }
             if (i8 != 0) {
-                this.x.setSpan(new oy2((byte) 1), i5, i8 + i5, 33);
+                this.x.setSpan(new qy2((byte) 1), i5, i8 + i5, 33);
             }
             TextPaint textPaint4 = this.G;
             int measuredWidth = getMeasuredWidth();
@@ -220,7 +220,7 @@ public final class hz1 extends View {
             this.x.clearSpans();
             StaticLayout staticLayout = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             canvas.save();
-            ck9.n(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            jl9.m(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout.draw(canvas);
             canvas.restore();
             this.I = staticLayout.getLineWidth(0) + 0.0f;
@@ -237,14 +237,14 @@ public final class hz1 extends View {
             if (this.E != null) {
                 canvas.save();
                 this.G.setAlpha((int) (this.F * 255.0f));
-                canvas.translate(0.0f, me4.A(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
+                canvas.translate(0.0f, se4.A(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
                 this.E.draw(canvas);
                 canvas.restore();
             }
             canvas.save();
-            this.G.setAlpha(ep7.d4);
+            this.G.setAlpha(lq7.d4);
             StaticLayout staticLayout3 = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            ck9.n(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            jl9.m(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout3.draw(canvas);
             canvas.restore();
             this.I = staticLayout3.getLineWidth(0) + 0.0f;

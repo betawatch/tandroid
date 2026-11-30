@@ -7,13 +7,13 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.NinePatchDrawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class gl0 extends zvd {
+public final class gl0 extends yxd {
     public NinePatchDrawable d;
     public long e;
     public final /* synthetic */ jl0 g;
-    public final hhb a = new hhb();
+    public final oib a = new oib();
     public final Paint b = new Paint(1);
     public final Rect c = new Rect();
     public final Bitmap[] f = new Bitmap[1];
@@ -22,11 +22,11 @@ public final class gl0 extends zvd {
         this.g = jl0Var;
     }
 
-    @Override // zvd
-    public final void b(Canvas canvas, j05 j05Var) {
-        j05 w = jl0.w(j05Var);
+    @Override // yxd
+    public final void b(Canvas canvas, e15 e15Var) {
+        e15 w = jl0.w(e15Var);
         jl0 jl0Var = this.g;
-        c(canvas, en2.k(jl0Var.y, (Color.alpha(jl0Var.y) == 255 || !(w instanceof l05)) ? 0 : ((l05) w).b));
+        c(canvas, fn2.k(jl0Var.y, (Color.alpha(jl0Var.y) == 255 || !(w instanceof g15)) ? 0 : ((g15) w).b));
     }
 
     public final void c(Canvas canvas, int i) {
@@ -37,10 +37,10 @@ public final class gl0 extends zvd {
         }
         if (il0Var.e()) {
             float f = jl0Var.c / 255.0f;
-            int p1 = pqb.p1(f, i);
+            int p1 = xrb.p1(f, i);
             Paint paint = this.b;
             paint.setColor(p1);
-            int p12 = pqb.p1(f * jl0Var.X, jl0Var.x);
+            int p12 = xrb.p1(f * jl0Var.X, jl0Var.x);
             if (Color.alpha(p12) != 0) {
                 paint.setShadowLayer(jl0Var.V, 0.0f, jl0Var.W, p12);
             } else {
@@ -49,23 +49,23 @@ public final class gl0 extends zvd {
             canvas.drawPath(il0Var.k, paint);
             return;
         }
-        hhb hhbVar = this.a;
-        hhbVar.a = 0L;
-        hhbVar.b = false;
-        hhbVar.a(i);
-        hhbVar.a(jl0Var.x);
+        oib oibVar = this.a;
+        oibVar.a = 0L;
+        oibVar.b = false;
+        oibVar.a(i);
+        oibVar.a(jl0Var.x);
         for (float f2 : il0Var.b) {
-            hhbVar.c(f2);
+            oibVar.c(f2);
         }
-        hhbVar.c(jl0Var.V);
-        hhbVar.c(0.0f);
-        hhbVar.c(jl0Var.W);
-        long j = hhbVar.b ? -1L : hhbVar.a;
+        oibVar.c(jl0Var.V);
+        oibVar.c(0.0f);
+        oibVar.c(jl0Var.W);
+        long j = oibVar.b ? -1L : oibVar.a;
         NinePatchDrawable ninePatchDrawable = this.d;
         Rect rect = this.c;
         if (ninePatchDrawable == null || this.e != j) {
             this.e = j;
-            NinePatchDrawable b = kxe.b(this.f, i, il0Var.b, jl0Var.V, jl0Var.x, jl0Var.W, Color.alpha(i) == 255 ? i : 1);
+            NinePatchDrawable b = eze.b(this.f, i, il0Var.b, jl0Var.V, jl0Var.x, jl0Var.W, Color.alpha(i) == 255 ? i : 1);
             this.d = b;
             b.getPadding(rect);
         }

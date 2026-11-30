@@ -1,27 +1,38 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class oic extends in2 {
-    public final /* synthetic */ pic E;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oic implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oic(pic picVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.E = picVar;
+    public /* synthetic */ oic(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        pic picVar = this.E;
-        boolean z = picVar.d;
-        float f = picVar.N;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
-        } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                break;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                zq6 zq6Var = MediaController.z().b0;
+                if (zq6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(zq6Var);
+                    break;
+                }
         }
     }
 }

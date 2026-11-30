@@ -8,10 +8,10 @@ import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class s51 {
-    public static final String b = sn2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final String b = tn2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
     public static final AtomicLong c = new AtomicLong(0);
     public final String a;
 
@@ -33,7 +33,7 @@ public final class s51 {
         byte b8 = a2[0];
         byte b9 = a2[1];
         byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = sn2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        String g = tn2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
         Locale locale = Locale.US;
         this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
     }

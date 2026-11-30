@@ -1,87 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.UUID;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class rr3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<rr3> CREATOR = new h31(15);
-    public final qr3[] a;
-    public int b;
-    public final String c;
-    public final int d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class rr3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sr3 b;
 
-    public rr3(Parcel parcel) {
-        this.c = parcel.readString();
-        qr3[] qr3VarArr = (qr3[]) parcel.createTypedArray(qr3.CREATOR);
-        String str = xec.a;
-        this.a = qr3VarArr;
-        this.d = qr3VarArr.length;
+    public /* synthetic */ rr3(sr3 sr3Var, byte b) {
+        this.a = b;
+        this.b = sr3Var;
     }
 
-    public final rr3 a(String str) {
-        return Objects.equals(this.c, str) ? this : new rr3(str, false, this.a);
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        qr3 qr3Var = (qr3) obj;
-        qr3 qr3Var2 = (qr3) obj2;
-        UUID uuid = p51.b;
-        return uuid.equals(qr3Var.b) ? uuid.equals(qr3Var2.b) ? 0 : 1 : qr3Var.b.compareTo(qr3Var2.b);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sr3 sr3Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    int i = sr3Var.x + 0;
+                    Bitmap bitmap = sr3Var.b;
+                    if (bitmap == null || bitmap.getWidth() != sr3Var.y || sr3Var.b.getHeight() != i) {
+                        Bitmap bitmap2 = sr3Var.b;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                        }
+                        sr3Var.b = Bitmap.createBitmap(sr3Var.y, i, Bitmap.Config.ARGB_8888);
+                        sr3Var.c = new Canvas(sr3Var.b);
+                    }
+                    sr3Var.b.eraseColor(0);
+                    sr3Var.c.save();
+                    sr3Var.c.translate(0.0f, 0);
+                    sr3Var.c(sr3Var.c);
+                    sr3Var.c.restore();
+                    sr3Var.b.prepareToDraw();
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    sr3Var.F = true;
+                }
+                hl.d3(sr3Var.I);
+                break;
+            default:
+                sr3Var.f = false;
+                sr3Var.g();
+                if (!sr3Var.a) {
+                    sr3Var.j();
+                    break;
+                } else if (sr3Var.w == sr3Var.K) {
+                    sr3Var.H = true;
+                    break;
+                }
+                break;
         }
-        if (obj != null && rr3.class == obj.getClass()) {
-            rr3 rr3Var = (rr3) obj;
-            if (Objects.equals(this.c, rr3Var.c) && Arrays.equals(this.a, rr3Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
-        }
-        String str = this.c;
-        int hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.a);
-        this.b = hashCode;
-        return hashCode;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
-    }
-
-    public rr3(String str, boolean z, qr3... qr3VarArr) {
-        this.c = str;
-        qr3VarArr = z ? (qr3[]) qr3VarArr.clone() : qr3VarArr;
-        this.a = qr3VarArr;
-        this.d = qr3VarArr.length;
-        Arrays.sort(qr3VarArr, this);
-    }
-
-    public rr3(String str, ArrayList arrayList) {
-        this(str, false, (qr3[]) arrayList.toArray(new qr3[0]));
     }
 }

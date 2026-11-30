@@ -3,28 +3,28 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class li1 implements st4 {
-    public final vx2 a;
+public final class li1 implements xt4 {
+    public final xx2 a;
     public final int b;
     public final y01 c;
     public final /* synthetic */ byte d;
     public final Object e;
 
-    public li1(Object obj, vx2 vx2Var, int i, y01 y01Var, byte b) {
+    public li1(Object obj, xx2 xx2Var, int i, y01 y01Var, byte b) {
         this.d = b;
-        this.a = vx2Var;
+        this.a = xx2Var;
         this.b = i;
         this.c = y01Var;
         this.e = obj;
     }
 
-    @Override // st4
-    public final jn4 D(int i, y01 y01Var) {
+    @Override // xt4
+    public final on4 D(int i, y01 y01Var) {
         y01 y01Var2;
-        vx2 vx2Var = this.a;
-        vx2Var.getClass();
+        xx2 xx2Var = this.a;
+        xx2Var.getClass();
         y01 y01Var3 = y01.a;
         y01 y01Var4 = this.c;
         int i2 = this.b;
@@ -46,30 +46,30 @@ public final class li1 implements st4 {
             }
             y01Var2 = y01Var4;
         }
-        if (vx2Var.equals(vx2Var) && i == i2 && y01Var2 == y01Var4) {
+        if (xx2Var.equals(xx2Var) && i == i2 && y01Var2 == y01Var4) {
             return this;
         }
         byte b = this.d;
         Object obj = this.e;
         switch (b) {
             case 0:
-                return new li1((j83) obj, vx2Var, i, y01Var2, (byte) 0);
+                return new li1((m83) obj, xx2Var, i, y01Var2, (byte) 0);
             default:
-                return new li1((jn4) obj, vx2Var, i, y01Var2, (byte) 1);
+                return new li1((on4) obj, xx2Var, i, y01Var2, (byte) 1);
         }
     }
 
-    public final Object a(kn4 kn4Var, ix2 ix2Var) {
-        Object b = uge.b(new ji1(kn4Var, this, null, (byte) 0), ix2Var);
-        return b == ey2.a ? b : xbc.a;
+    public final Object a(pn4 pn4Var, kx2 kx2Var) {
+        Object b = yie.b(new ji1(pn4Var, this, null, (byte) 0), kx2Var);
+        return b == gy2.a ? b : edc.a;
     }
 
     public final String b() {
         ArrayList arrayList = new ArrayList(4);
-        d34 d34Var = d34.a;
-        vx2 vx2Var = this.a;
-        if (vx2Var != d34Var) {
-            arrayList.add("context=" + vx2Var);
+        g34 g34Var = g34.a;
+        xx2 xx2Var = this.a;
+        if (xx2Var != g34Var) {
+            arrayList.add("context=" + xx2Var);
         }
         int i = this.b;
         if (i != -3) {
@@ -80,53 +80,53 @@ public final class li1 implements st4 {
         if (y01Var2 != y01Var) {
             arrayList.add("onBufferOverflow=" + y01Var2);
         }
-        return getClass().getSimpleName() + '[' + bm2.f(arrayList, ", ", null, null, null, 62) + ']';
+        return getClass().getSimpleName() + '[' + cm2.f(arrayList, ", ", null, null, null, 62) + ']';
     }
 
-    @Override // jn4
-    public final Object k(kn4 kn4Var, ix2 ix2Var) {
+    @Override // on4
+    public final Object j(pn4 pn4Var, kx2 kx2Var) {
         Object a;
         switch (this.d) {
             case 1:
                 int i = this.b;
-                ey2 ey2Var = ey2.a;
-                xbc xbcVar = xbc.a;
+                gy2 gy2Var = gy2.a;
+                edc edcVar = edc.a;
                 if (i == -3) {
-                    vx2 context = ix2Var.getContext();
+                    xx2 context = kx2Var.getContext();
                     Boolean bool = Boolean.FALSE;
-                    gn2 gn2Var = new gn2((byte) 2);
-                    vx2 vx2Var = this.a;
-                    vx2 plus = !((Boolean) vx2Var.fold(bool, gn2Var)).booleanValue() ? context.plus(vx2Var) : d7e.a(context, vx2Var, false);
-                    if (us5.a(plus, context)) {
-                        a = ((jn4) this.e).k(kn4Var, ix2Var);
-                        if (a != ey2Var) {
-                            a = xbcVar;
+                    hn2 hn2Var = new hn2((byte) 2);
+                    xx2 xx2Var = this.a;
+                    xx2 plus = !((Boolean) xx2Var.fold(bool, hn2Var)).booleanValue() ? context.plus(xx2Var) : iie.a(context, xx2Var, false);
+                    if (xt5.a(plus, context)) {
+                        a = ((on4) this.e).j(pn4Var, kx2Var);
+                        if (a != gy2Var) {
+                            a = edcVar;
                         }
-                        if (a != ey2Var) {
-                            return xbcVar;
+                        if (a != gy2Var) {
+                            return edcVar;
                         }
                     } else {
-                        zj2 zj2Var = zj2.b;
-                        if (us5.a(plus.get(zj2Var), context.get(zj2Var))) {
-                            vx2 context2 = ix2Var.getContext();
-                            if (!(kn4Var instanceof qaa)) {
-                                kn4Var = new xn4(kn4Var, context2);
+                        ak2 ak2Var = ak2.b;
+                        if (xt5.a(plus.get(ak2Var), context.get(ak2Var))) {
+                            xx2 context2 = kx2Var.getContext();
+                            if (!(pn4Var instanceof wba)) {
+                                pn4Var = new co4(pn4Var, context2);
                             }
-                            a = gyd.a(plus, kn4Var, ukd.b(plus), new ki1(this, null, (byte) 1), ix2Var);
-                            if (a != ey2Var) {
-                                return xbcVar;
+                            a = d0e.a(plus, pn4Var, smd.b(plus), new ki1(this, null, (byte) 1), kx2Var);
+                            if (a != gy2Var) {
+                                return edcVar;
                             }
                         }
                     }
                     return a;
                 }
-                a = a(kn4Var, ix2Var);
-                if (a != ey2Var) {
-                    return xbcVar;
+                a = a(pn4Var, kx2Var);
+                if (a != gy2Var) {
+                    return edcVar;
                 }
                 return a;
             default:
-                return a(kn4Var, ix2Var);
+                return a(pn4Var, kx2Var);
         }
     }
 
@@ -135,9 +135,9 @@ public final class li1 implements st4 {
         Object obj = this.e;
         switch (b) {
             case 0:
-                return "block[" + ((j83) obj) + "] -> " + b();
+                return "block[" + ((m83) obj) + "] -> " + b();
             default:
-                return ((jn4) obj) + " -> " + b();
+                return ((on4) obj) + " -> " + b();
         }
     }
 }

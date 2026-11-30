@@ -1,45 +1,45 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class he5 implements TextWatcher {
-    public final /* synthetic */ ie5 a;
+public final /* synthetic */ class he5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ te5 b;
 
-    public he5(ie5 ie5Var) {
-        this.a = ie5Var;
+    public /* synthetic */ he5(te5 te5Var, byte b) {
+        this.a = b;
+        this.b = te5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        ie5 ie5Var = this.a;
-        le5 le5Var = ie5Var.h;
-        if (ie5Var.c != 0) {
-            le5Var.getConnectionsManager().cancelRequest(ie5Var.c, true);
-            ie5Var.c = 0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        te5 te5Var = this.b;
+        switch (b) {
+            case 0:
+                te5Var.Y = null;
+                te5Var.a0.b();
+                te5Var.h.b();
+                te5Var.l0();
+                te5Var.v0();
+                te5Var.w0();
+                break;
+            case 1:
+                te5Var.f.r.clearFocus();
+                te5Var.f.r.requestFocus();
+                hl.F3(te5Var.f.r);
+                break;
+            case 2:
+                te5Var.r0();
+                break;
+            case 3:
+                te5Var.q0(te5Var.n0());
+                break;
+            default:
+                te5Var.q0(te5Var.n0());
+                break;
         }
-        pf4 pf4Var = ie5Var.d;
-        if (pf4Var != null) {
-            gl.r(pf4Var);
-        }
-        ie5Var.e = null;
-        if (trim.isEmpty()) {
-            le5Var.g0(null);
-            return;
-        }
-        pf4 pf4Var2 = new pf4(this, trim, (byte) 27);
-        ie5Var.d = pf4Var2;
-        gl.e3(pf4Var2, 300L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

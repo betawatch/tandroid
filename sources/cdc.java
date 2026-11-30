@@ -1,84 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class cdc extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class cdc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public cdc(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
-    }
-
-    public final boolean a() {
-        View view = this.b;
-        return view != null && view.getVisibility() == 0;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float S1 = gl.S1(0.1f, 0.75f, gl.R0(getPaddingBottom()));
-        int w0 = pqb.w0(null, pqb.Fi, false);
-        int k = en2.k(pqb.p1(S1, pqb.w0(null, pqb.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public cdc(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.c = optString;
+        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
+        if (TextUtils.isEmpty(optString)) {
+            wd6.i("Product type cannot be empty.");
+            throw null;
         }
+        jSONObject.optString("serializedDocid");
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        int paddingBottom = a ? getPaddingBottom() + gl.M(44.0f) : 0;
-        setMeasuredDimension(size, paddingBottom);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = zjc.a;
-            pjc.c(this);
+        if (obj instanceof cdc) {
+            return TextUtils.equals(this.a, ((cdc) obj).a);
         }
+        return false;
     }
 
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return jl9.k(sb, this.d, "}");
     }
 }

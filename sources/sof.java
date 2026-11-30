@@ -1,122 +1,29 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sof extends tcc {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sof(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // tcc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+public final class sof extends k8d implements uof {
+    public final qof Z(eu7 eu7Var, apf apfVar) {
+        qof qofVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = cqd.a;
+        obtain.writeStrongBinder(eu7Var);
+        obtain.writeInt(1);
+        apfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            qofVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
+            qofVar = queryLocalInterface instanceof qof ? (qof) queryLocalInterface : new qof(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // tcc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // tcc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!tof.g) {
-                    tof.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    tof.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!tof.g) {
-                    tof.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    tof.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // tcc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!tof.g) {
-                    tof.d(obj, j, b);
-                    break;
-                } else {
-                    tof.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!tof.g) {
-                    tof.d(obj, j, b);
-                    break;
-                } else {
-                    tof.c(obj, j, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // tcc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // tcc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // tcc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!tof.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!tof.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return tof.k(obj, j);
+        T.recycle();
+        return qofVar;
     }
 }

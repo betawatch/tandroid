@@ -1,31 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uz6 b;
-    public final /* synthetic */ qi8 c;
-
-    public /* synthetic */ oz6(uz6 uz6Var, qi8 qi8Var, byte b) {
-        this.a = b;
-        this.b = uz6Var;
-        this.c = qi8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qi8 qi8Var = this.c;
-        uz6 uz6Var = this.b;
-        switch (b) {
-            case 0:
-                uz6Var.p.N(uz6Var.f0(qi8Var));
-                uz6Var.l.w(qi8Var.q().a(17) ? qi8Var.y0() : qub.a);
-                break;
-            default:
-                uz6Var.p.N(uz6Var.f0(qi8Var));
-                break;
-        }
+public class oz6 extends mz6 {
+    @Override // lz6
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return xk1.f(context, str, bundle);
     }
 }

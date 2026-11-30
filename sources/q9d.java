@@ -1,11 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class q9d extends lad {
-    public abstract j94[] f(i9d i9dVar);
+public final class q9d extends v15 {
+    @Override // hg0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = z9d.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof bad ? (bad) queryLocalInterface : new x9d(iBinder);
+    }
 
-    public abstract boolean g(i9d i9dVar);
+    @Override // hg0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
+        }
+        super.e(str, fileDescriptor, printWriter, strArr);
+    }
 
-    public abstract int h(i9d i9dVar);
+    @Override // hg0
+    public final l94[] f() {
+        return cnd.b;
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // hg0
+    public final void j(zk5 zk5Var, Set set) {
+        if (set != null) {
+            super.j(zk5Var, set);
+        }
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override // hg0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // hg0
+    public final boolean x() {
+        return true;
+    }
 }

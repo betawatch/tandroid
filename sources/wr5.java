@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class wr5 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-
-    public wr5(int i, int i2, long j, long j2, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface wr5 {
+    void a(String str, hl6 hl6Var);
 }

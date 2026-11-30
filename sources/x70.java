@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class x70 {
     public final int a;
@@ -8,7 +8,7 @@ public final class x70 {
 
     public x70(int i, long j) {
         if (i == 0) {
-            m6d.h("Null status");
+            p4d.j("Null status");
             throw null;
         }
         this.a = i;
@@ -23,11 +23,11 @@ public final class x70 {
             return false;
         }
         x70 x70Var = (x70) obj;
-        return km8.c(this.a, x70Var.a) && this.b == x70Var.b;
+        return tn8.c(this.a, x70Var.a) && this.b == x70Var.b;
     }
 
     public final int hashCode() {
-        int F = (km8.F(this.a) ^ 1000003) * 1000003;
+        int F = (tn8.F(this.a) ^ 1000003) * 1000003;
         long j = this.b;
         return F ^ ((int) ((j >>> 32) ^ j));
     }
@@ -37,6 +37,6 @@ public final class x70 {
         int i = this.a;
         sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
         sb.append(", nextRequestWaitMillis=");
-        return uv6.p(sb, this.b, "}");
+        return uv6.q(sb, this.b, "}");
     }
 }

@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class rue {
-    public static j36 a(ps4 ps4Var) {
-        og5 og5Var = og5.d;
-        av9 av9Var = new av9();
-        av9Var.a = ps4Var;
-        av9Var.b = og5Var;
-        return av9Var;
+public final class rue implements cu7 {
+    public static final rue a = new rue();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
     }
 
-    public static jjb b(ps4 ps4Var) {
-        ps4Var.getClass();
-        return new jjb(ps4Var);
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

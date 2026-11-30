@@ -1,27 +1,6 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class kmf implements zlf {
-    public final k36 a;
-    public final tlf b;
-
-    public kmf(Context context, tlf tlfVar) {
-        this.b = tlfVar;
-        r51 r51Var = r51.e;
-        y7c.b(context);
-        w7c c = y7c.a().c(r51Var);
-        if (r51.d.contains(new w34("json"))) {
-            new k36(new x5f(c, (byte) 6));
-        }
-        this.a = new k36(new x5f(c, (byte) 7));
-    }
-
-    @Override // zlf
-    public final void a(qx qxVar) {
-        this.b.getClass();
-        ((x7c) this.a.get()).a(qxVar.b ? p90.a(qxVar.k()) : new p90(null, qxVar.k(), uo8.b, null), new wtb((byte) 10));
-    }
+public abstract class kmf {
 }

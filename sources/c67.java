@@ -1,328 +1,138 @@
 // default package
 
-import android.net.Uri;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.text.style.URLSpan;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class c67 {
-    public a67 a;
-    public a67 b;
-    public a67 c;
-    public ru1 d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public final boolean s;
-    public final boolean t;
-    public boolean u;
-    public TLRPC.WebPage v;
-    public URLSpan w;
-    public ms1 x;
+public final class c67 extends FrameLayout {
+    public final Matrix a;
+    public final float[] b;
+    private final Path c;
+    public final /* synthetic */ yz7 d;
 
-    public c67(boolean z, boolean z2, boolean z3) {
-        this.i = z;
-        this.s = z || z2;
-        this.t = z3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c67(yz7 yz7Var, Context context) {
+        super(context);
+        this.d = yz7Var;
+        this.a = new Matrix();
+        this.b = new float[8];
+        this.c = new Path();
     }
 
-    public static boolean a(String str, String str2) {
-        if (str == null) {
-            return true;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        fc2 cell;
+        ImageReceiver photoImage;
+        yz7 yz7Var = this.d;
+        d67 d67Var = yz7Var.t0;
+        if (view != yz7Var.y0) {
+            return super.drawChild(canvas, view, j);
         }
-        if (str2 == null) {
+        cell = yz7Var.getCell();
+        int i = 0;
+        if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
             return false;
         }
-        Uri parse = Uri.parse(str);
-        Uri parse2 = Uri.parse(str2);
-        if (parse == parse2) {
-            return true;
-        }
-        if (parse == null || parse2 == null || parse.getHost() == null || !parse.getHost().equalsIgnoreCase(parse2.getHost()) || parse.getPort() != parse2.getPort()) {
-            return false;
-        }
-        String path = parse.getPath();
-        if (path == null) {
-            path = "";
-        } else if (!path.endsWith("/")) {
-            path = path.concat("/");
-        }
-        String path2 = parse2.getPath();
-        if (path.equals(path2 != null ? path2.endsWith("/") ? path2 : path2.concat("/") : "")) {
-            return parse.getQuery() == null ? parse2.getQuery() == null : parse.getQuery().equals(parse2.getQuery());
-        }
-        return false;
-    }
-
-    public final void b(y57 y57Var) {
-        TLRPC.WebPage webPage;
-        this.w = null;
-        if (y57Var != null) {
-            CharSequence charSequence = y57Var.v;
-            if (!(charSequence instanceof Spanned) || (webPage = this.v) == null || webPage.url == null) {
-                return;
-            }
-            Spanned spanned = (Spanned) charSequence;
-            URLSpan[] uRLSpanArr = (URLSpan[]) spanned.getSpans(0, spanned.length(), URLSpan.class);
-            for (int i = 0; i < uRLSpanArr.length; i++) {
-                if (a(uRLSpanArr[i].getURL(), this.v.url)) {
-                    this.w = uRLSpanArr[i];
-                    return;
-                }
-            }
-        }
-    }
-
-    public final boolean c() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        a67 a67Var = this.b;
-        if (a67Var != null && (arrayList3 = a67Var.e) != null && !arrayList3.isEmpty()) {
-            return false;
-        }
-        a67 a67Var2 = this.a;
-        if (a67Var2 != null && (arrayList2 = a67Var2.e) != null && !arrayList2.isEmpty()) {
-            return false;
-        }
-        a67 a67Var3 = this.c;
-        return a67Var3 == null || (arrayList = a67Var3.e) == null || arrayList.isEmpty();
-    }
-
-    public final void d(ArrayList arrayList, long j) {
-        long j2;
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        this.g = false;
-        this.h = false;
-        this.i = fg3.B(j);
-        this.j = false;
-        if (arrayList == null) {
-            this.b = null;
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            y57 y57Var = (y57) arrayList.get(i);
-            if (!TextUtils.isEmpty(y57Var.z)) {
-                this.g = true;
-            }
-            if (!this.i && (messageFwdHeader = y57Var.k.fwd_from) != null && messageFwdHeader.from_id == null && !arrayList2.contains(messageFwdHeader.from_name)) {
-                arrayList2.add(messageFwdHeader.from_name);
-            }
-        }
-        Boolean bool = Boolean.TRUE;
-        a67 a67Var = this.b;
-        a67 a67Var2 = new a67(this, bool, 0, arrayList, j, a67Var != null ? a67Var.g : null);
-        this.b = a67Var2;
-        if (a67Var2.e.isEmpty()) {
-            this.b = null;
-        }
-        ArrayList arrayList3 = new ArrayList();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            y57 y57Var2 = (y57) arrayList.get(i2);
-            if (y57Var2.p3()) {
-                j2 = y57Var2.k.from_id.user_id;
-            } else {
-                TLRPC.Chat M0 = ce7.s1(y57Var2.K1).M0(Long.valueOf(y57Var2.k.peer_id.channel_id));
-                j2 = -((fd2.T(M0) && M0.megagroup && y57Var2.k3()) ? y57Var2.k.fwd_from.from_id.channel_id : y57Var2.k.peer_id.channel_id);
-            }
-            if (!arrayList3.contains(Long.valueOf(j2))) {
-                arrayList3.add(Long.valueOf(j2));
-            }
-        }
-        if (arrayList2.size() + arrayList3.size() > 1) {
-            this.j = true;
-        }
-    }
-
-    public final void e(int i, TLRPC.WebPage webPage, CharSequence charSequence, y57 y57Var, ru1 ru1Var, y57 y57Var2) {
-        TLRPC.MessageMedia messageMedia;
-        TLRPC.Message message;
-        TLRPC.MessageMedia messageMedia2;
-        TLRPC.Message message2;
-        this.o = false;
-        this.p = false;
-        this.n = true;
-        boolean z = this.v != webPage;
-        this.v = webPage;
-        if (TextUtils.isEmpty(charSequence) && this.v == null) {
-            this.c = null;
-        } else {
-            CharSequence charSequence2 = charSequence == null ? "" : charSequence;
-            a67 a67Var = this.c;
-            boolean z2 = a67Var == null || z;
-            if (a67Var == null && y57Var2 != null && (message2 = y57Var2.k) != null) {
-                this.r = message2.invert_media;
-                TLRPC.MessageMedia messageMedia3 = message2.media;
-                if (messageMedia3 != null && messageMedia3.force_small_media) {
-                    this.q = true;
-                }
-            }
-            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            CharSequence[] charSequenceArr = {new SpannableStringBuilder(gl.n1(charSequence2))};
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_message.peer_id = tL_peerUser;
-            tL_peerUser.user_id = pdc.h(i).e();
-            TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
-            tL_message.from_id = tL_peerUser2;
-            tL_peerUser2.user_id = pdc.h(i).e();
-            tL_message.entities = ot6.d0(i).Y(charSequenceArr, true, true);
-            tL_message.message = charSequenceArr[0].toString();
-            tL_message.invert_media = this.r;
-            if (webPage != null) {
-                tL_message.flags |= 512;
-                TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
-                tL_message.media = tL_messageMediaWebPage;
-                tL_messageMediaWebPage.webpage = webPage;
-                boolean z3 = this.q;
-                tL_messageMediaWebPage.force_large_media = !z3;
-                tL_messageMediaWebPage.force_small_media = z3;
-                this.o = webPage.photo != null;
-                this.p = y57.J4(webPage.document);
-            } else {
-                this.o = false;
-            }
-            tL_message.out = true;
-            tL_message.unread = false;
-            if (y57Var != null) {
-                tL_message.replyMessage = y57Var.k;
-                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
-                tL_message.reply_to = tL_messageReplyHeader;
-                if (ru1Var != null) {
-                    tL_messageReplyHeader.quote_text = ru1Var.i;
-                    int i2 = tL_messageReplyHeader.flags;
-                    tL_messageReplyHeader.flags = i2 | 64;
-                    ArrayList<TLRPC.MessageEntity> arrayList = ru1Var.j;
-                    tL_messageReplyHeader.quote_entities = arrayList;
-                    if (arrayList != null) {
-                        tL_messageReplyHeader.flags = i2 | ep7.V2;
-                    }
-                }
-            }
-            Boolean bool = Boolean.TRUE;
-            y57 y57Var3 = new y57(i, tL_message, true, false);
-            a67 a67Var2 = new a67(this, bool, 2, me4.t(y57Var3), y57.B0(y57Var3.k), null);
-            this.c = a67Var2;
-            if (a67Var2.e.isEmpty()) {
-                this.c = null;
-            } else {
-                y57 y57Var4 = (y57) this.c.e.get(0);
-                CharSequence charSequence3 = y57Var4.v;
-                if (!(charSequence3 instanceof Spanned) || TextUtils.isEmpty(charSequence3)) {
-                    CharSequence charSequence4 = y57Var4.z;
-                    if ((charSequence4 instanceof Spanned) && !TextUtils.isEmpty(charSequence4)) {
-                        URLSpan[] uRLSpanArr = (URLSpan[]) ((Spanned) y57Var4.v).getSpans(0, y57Var4.z.length(), URLSpan.class);
-                        this.n = uRLSpanArr == null || uRLSpanArr.length <= 1;
-                    }
-                } else {
-                    CharSequence charSequence5 = y57Var4.v;
-                    URLSpan[] uRLSpanArr2 = (URLSpan[]) ((Spanned) charSequence5).getSpans(0, charSequence5.length(), URLSpan.class);
-                    this.n = uRLSpanArr2 == null || uRLSpanArr2.length <= 1;
-                }
-                boolean z4 = !y57Var4.G0 && !y57Var4.N2 && (y57.n1(y57Var4.k) instanceof TLRPC.TL_messageMediaWebPage) && (y57.n1(y57Var4.k).webpage instanceof TLRPC.TL_webPage);
-                TLRPC.WebPage webPage2 = z4 ? y57.n1(y57Var4.k).webpage : null;
-                String str = webPage2 != null ? webPage2.type : null;
-                this.o = z4 && !y57Var4.v3() && webPage2 != null && (webPage2.photo != null || y57.J4(webPage2.document)) && !((TextUtils.isEmpty(webPage2.description) && TextUtils.isEmpty(webPage2.title)) || y57Var4.q4() || "telegram_megagroup".equals(str) || "telegram_background".equals(str) || "telegram_voicechat".equals(str) || "telegram_videochat".equals(str) || "telegram_livestream".equals(str) || "telegram_user".equals(str) || "telegram_story".equals(str) || "telegram_channel_boost".equals(str) || "telegram_group_boost".equals(str) || "telegram_chat".equals(str));
-                if (z2 && y57Var2 != null && (message = y57Var2.k) != null && (messageMedia2 = message.media) != null) {
-                    this.q = messageMedia2.force_small_media || (y57Var4.A3() && !y57Var2.k.media.force_large_media);
-                } else if (z2) {
-                    this.q = y57Var4.A3();
-                }
-                TLRPC.Message message3 = y57Var4.k;
-                if (message3 != null && (messageMedia = message3.media) != null) {
-                    boolean z5 = this.q;
-                    messageMedia.force_large_media = !z5;
-                    messageMedia.force_small_media = z5;
-                }
-            }
-        }
-        ms1 ms1Var = this.x;
-        if (ms1Var == null) {
-            return;
-        }
-        c67 c67Var = ms1Var.d;
-        int i3 = 0;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float max = Math.max(photoImage.N0 / yz7Var.A0, photoImage.O0 / yz7Var.B0);
+        matrix.postScale((yz7Var.A0 / yz7Var.y0.getWidth()) * max, (yz7Var.B0 / yz7Var.y0.getHeight()) * max);
+        matrix.postTranslate((photoImage.r() + (cell.getX() + d67Var.getX())) - ((yz7Var.A0 * max) / 2.0f), (photoImage.s() + (cell.getY() + d67Var.getY())) - ((yz7Var.B0 * max) / 2.0f));
+        yz7Var.y0.setTransform(matrix);
+        canvas.save();
+        this.c.rewind();
+        hl.P.set(cell.getX() + d67Var.getX() + photoImage.L0, cell.getY() + d67Var.getY() + photoImage.M0, photoImage.w() + cell.getX() + d67Var.getX(), photoImage.x() + cell.getY() + d67Var.getY());
         while (true) {
-            View[] viewArr = ms1Var.f.e;
-            if (i3 >= viewArr.length) {
-                return;
+            int[] iArr = photoImage.X0;
+            int length = iArr.length;
+            float[] fArr = this.b;
+            if (i >= length) {
+                this.c.addRoundRect(hl.P, fArr, Path.Direction.CW);
+                canvas.clipPath(this.c);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
             }
-            View view = viewArr[i3];
-            if (view != null) {
-                t67 t67Var = (t67) view;
-                FrameLayout frameLayout = t67Var.G;
-                if (t67Var.a == 2) {
-                    y67 y67Var = t67Var.I;
-                    y67 y67Var2 = t67Var.H;
-                    frameLayout.setVisibility((!c67Var.n || c67Var.o) ? 0 : 8);
-                    y67Var2.setVisibility(c67Var.p ? 4 : 0);
-                    y67Var.setVisibility(c67Var.p ? 0 : 4);
-                    frameLayout.animate().alpha(c67Var.o ? 1.0f : 0.5f).start();
-                    y67Var2.a(c67Var.q, true);
-                    y67Var.a(c67Var.q, true);
-                    t67Var.F.a(!c67Var.r, true);
-                    t67Var.i();
-                }
-            }
-            i3++;
+            int i2 = i << 1;
+            float f = iArr[i];
+            fArr[i2] = f;
+            fArr[i2 + 1] = f;
+            i++;
         }
     }
 
-    public final void f(y57 y57Var, t57 t57Var, long j, ru1 ru1Var) {
-        y57 y57Var2;
-        ru1 ru1Var2;
-        a67 a67Var;
-        int i;
-        if (this.i || y57Var == null || (i = y57Var.D) == 10 || i == 11 || i == 22 || i == 21 || i == 18 || i == 25 || i == 16) {
-            y57Var2 = null;
-            ru1Var2 = null;
-        } else {
-            y57Var2 = y57Var;
-            ru1Var2 = ru1Var;
-        }
-        this.u = y57Var2 != null && (y57Var2.R4() || y57Var2.f4() || y57Var2.D == 30);
-        if (y57Var2 == null && ru1Var2 == null) {
-            this.a = null;
-            this.d = null;
-            return;
-        }
-        if (t57Var != null) {
-            a67Var = new a67(this, null, 1, t57Var.d, j, null);
-            this.a = a67Var;
-        } else {
-            y57 y57Var3 = y57Var2;
-            if (y57Var3 == null) {
-                y57Var3 = ru1Var2.a;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        yz7 yz7Var = this.d;
+        d67 d67Var = yz7Var.t0;
+        int measuredWidth = d67Var.getMeasuredWidth();
+        for (int i5 = 0; i5 < d67Var.getChildCount(); i5++) {
+            View childAt = d67Var.getChildAt(i5);
+            int left = childAt.getLeft();
+            childAt.getRight();
+            if (childAt instanceof fc2) {
+                fc2 fc2Var = (fc2) childAt;
+                left = childAt.getLeft() + fc2Var.getBoundsLeft();
+                childAt.getLeft();
+                fc2Var.getBoundsRight();
+            } else if (childAt instanceof fl1) {
+                fl1 fl1Var = (fl1) childAt;
+                left = childAt.getLeft() + fl1Var.getBoundsLeft();
+                childAt.getLeft();
+                fl1Var.getBoundsRight();
             }
-            a67Var = new a67(this, null, 1, me4.t(y57Var3), j, null);
-            this.a = a67Var;
+            measuredWidth = Math.min(left, measuredWidth);
         }
-        if (a67Var.e.isEmpty()) {
-            this.a = null;
-            return;
+        d67Var.layout(-measuredWidth, 0, d67Var.getMeasuredWidth() - measuredWidth, d67Var.getMeasuredHeight());
+        TextureView textureView = yz7Var.y0;
+        if (textureView != null) {
+            textureView.layout(0, 0, getMeasuredWidth(), d67Var.getMeasuredHeight());
         }
-        this.d = ru1Var2;
-        if (ru1Var2 != null) {
-            this.e = ru1Var2.b;
-            this.f = ru1Var2.c;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int left;
+        int boundsRight;
+        yz7 yz7Var = this.d;
+        d67 d67Var = yz7Var.t0;
+        d67Var.measure(i, 0);
+        TextureView textureView = yz7Var.y0;
+        if (textureView != null) {
+            textureView.measure(View.MeasureSpec.makeMeasureSpec(d67Var.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(d67Var.getMeasuredHeight(), TLObject.FLAG_30));
         }
+        int measuredWidth = d67Var.getMeasuredWidth();
+        int i3 = 0;
+        for (int i4 = 0; i4 < d67Var.getChildCount(); i4++) {
+            View childAt = d67Var.getChildAt(i4);
+            int left2 = childAt.getLeft();
+            int right = childAt.getRight();
+            if (childAt instanceof fc2) {
+                fc2 fc2Var = (fc2) childAt;
+                left2 = childAt.getLeft() + fc2Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = fc2Var.getBoundsRight();
+            } else if (childAt instanceof fl1) {
+                fl1 fl1Var = (fl1) childAt;
+                left2 = childAt.getLeft() + fl1Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = fl1Var.getBoundsRight();
+            } else {
+                measuredWidth = Math.min(left2, measuredWidth);
+                i3 = Math.max(right, i3);
+            }
+            right = boundsRight + left;
+            measuredWidth = Math.min(left2, measuredWidth);
+            i3 = Math.max(right, i3);
+        }
+        setMeasuredDimension(i3 - measuredWidth, d67Var.getMeasuredHeight());
     }
 }

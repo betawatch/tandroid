@@ -1,38 +1,55 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class l75 extends x99 {
-    public final /* synthetic */ ha5 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class l75 implements m75 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ v4d b;
 
-    public l75(ha5 ha5Var) {
-        this.a = ha5Var;
+    public l75(boolean[] zArr, v4d v4dVar) {
+        this.a = zArr;
+        this.b = v4dVar;
     }
 
-    @Override // x99
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ka9 ka9Var) {
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            ca5 ca5Var = this.a.I1;
-            int i = ca5Var.H;
-            if (S < i || S >= ca5Var.I) {
-                return;
-            }
-            int i2 = S - i;
-            int i3 = ha5.u5 ? 6 : 2;
-            int i4 = i2 % i3;
-            if (i4 == 0) {
-                rect.right = gl.M(2.0f);
-            } else if (i4 == i3 - 1) {
-                rect.left = gl.M(2.0f);
-            } else {
-                rect.left = gl.M(1.0f);
-            }
+    @Override // m75
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override // m75
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        v4d v4dVar = this.b;
+        v4dVar.b.b(4, null, v4dVar.c);
+    }
+
+    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        v4d v4dVar = this.b;
+        z4d.x(v4dVar.a, v4dVar.b, v4dVar.c, widgetQueryType, v4dVar.d);
     }
 }

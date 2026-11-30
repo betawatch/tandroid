@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yv1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,7 +17,7 @@ public final /* synthetic */ class yv1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        x77 x77Var;
+        z87 z87Var;
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         boolean z = this.c;
@@ -46,14 +46,14 @@ public final /* synthetic */ class yv1 implements Runnable {
                 pv1 pv1Var = chatActivityEnterView2.p6;
                 chatActivityEnterView2.N0 = System.currentTimeMillis();
                 boolean F1 = chatActivityEnterView2.F1(false, 0, 0, 0L, true);
-                if (!z && (x77Var = chatActivityEnterView2.M0) != null) {
-                    x77Var.f(!F1);
+                if (!z && (z87Var = chatActivityEnterView2.M0) != null) {
+                    z87Var.f(!F1);
                     chatActivityEnterView2.M0 = null;
                     break;
                 } else {
                     chatActivityEnterView2.o6 = !F1;
-                    gl.r(pv1Var);
-                    gl.e3(pv1Var, 500L);
+                    hl.r(pv1Var);
+                    hl.e3(pv1Var, 500L);
                     break;
                 }
                 break;

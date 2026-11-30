@@ -1,32 +1,16 @@
 // default package
 
-import android.os.Bundle;
+import android.content.AsyncQueryHandler;
+import android.os.Message;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class aq7 {
-    public rp7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
-
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
+public final class aq7 extends AsyncQueryHandler {
+    @Override // android.content.AsyncQueryHandler, android.os.Handler
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
         }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
-    }
-
-    public abstract void b(r31 r31Var);
-
-    public String c() {
-        return null;
     }
 }

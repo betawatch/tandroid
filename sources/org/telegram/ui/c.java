@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class c extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -21,9 +21,9 @@ public final class c extends AnimatorListenerAdapter {
         oVar.v0[1].a();
         oVar.v0[1].setVisibility(8);
         oVar.Q0.Q(oVar.v0[0].b);
-        qob qobVar = oVar.Q0;
+        ypb ypbVar = oVar.Q0;
         m[] mVarArr = oVar.v0;
-        qobVar.z0 = mVarArr[0].d;
+        ypbVar.z0 = mVarArr[0].d;
         boolean z = this.a;
         mVarArr[z ? 1 : 0].setBackgroundDrawable(null);
         oVar.v0[z ? 1 : 0].setLayerType(0, null);

@@ -18,9 +18,9 @@ import org.telegram.ui.j;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dx extends k99 {
+public final class dx extends qa9 {
     public TLRPC.WebPage F;
     public TL_iv.pageBlockChannel G;
     public boolean H;
@@ -146,9 +146,9 @@ public final class dx extends k99 {
         return 100;
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        int i = na9Var.f;
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
         return i == 23 || i == 24;
     }
 
@@ -160,7 +160,7 @@ public final class dx extends k99 {
             TL_iv.pageBlockPhoto pageblockphoto = (TL_iv.pageBlockPhoto) pageBlock;
             TLRPC.Photo e = cx.e(this.F, pageblockphoto.photo_id);
             if (e != null) {
-                pageblockphoto.thumb = tc4.x(e.sizes, 56, true, null, false);
+                pageblockphoto.thumb = zc4.x(e.sizes, 56, true, null, false);
                 pageblockphoto.thumbObject = e;
                 arrayList.add(pageBlock);
                 return;
@@ -171,7 +171,7 @@ public final class dx extends k99 {
             TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
             TLRPC.Document a = cx.a(this.F, pageblockvideo.video_id);
             if (a != null) {
-                pageblockvideo.thumb = tc4.x(a.thumbs, 56, true, null, false);
+                pageblockvideo.thumb = zc4.x(a.thumbs, 56, true, null, false);
                 pageblockvideo.thumbObject = a;
                 arrayList.add(pageBlock);
                 return;
@@ -251,10 +251,10 @@ public final class dx extends k99 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void H(int i, na9 na9Var, TL_iv.PageBlock pageBlock, int i2, int i3, boolean z) {
+    public final void H(int i, ub9 ub9Var, TL_iv.PageBlock pageBlock, int i2, int i3, boolean z) {
         TLRPC.Photo photo;
-        q57 q57Var;
-        q57 q57Var2;
+        s67 s67Var;
+        s67 s67Var2;
         int i4;
         lu luVar;
         int i5;
@@ -267,31 +267,31 @@ public final class dx extends k99 {
         boolean z3 = pageBlock instanceof TL_iv.pageBlockCover;
         TL_iv.PageBlock pageBlock2 = z3 ? ((TL_iv.pageBlockCover) pageBlock).cover : pageBlock instanceof tw ? ((tw) pageBlock).b : pageBlock;
         if (i == 92) {
-            ((zu) na9Var.a).setBlock((TL_iv.pageBlockMath) pageBlock2);
+            ((zu) ub9Var.a).setBlock((TL_iv.pageBlockMath) pageBlock2);
             return;
         }
         if (i == 100) {
-            ((TextView) na9Var.a).setText("unsupported block " + pageBlock2);
+            ((TextView) ub9Var.a).setText("unsupported block " + pageBlock2);
             return;
         }
         switch (i) {
             case 0:
-                ((bv) na9Var.a).setBlock((TL_iv.pageBlockParagraph) pageBlock2);
+                ((bv) ub9Var.a).setBlock((TL_iv.pageBlockParagraph) pageBlock2);
                 break;
             case 1:
-                ((vu) na9Var.a).setBlock(pageBlock2);
+                ((vu) ub9Var.a).setBlock(pageBlock2);
                 break;
             case 2:
                 break;
             case 3:
-                j jVar = (j) na9Var.a;
+                j jVar = (j) ub9Var.a;
                 TL_iv.pageBlockEmbed pageblockembed = (TL_iv.pageBlockEmbed) pageBlock2;
                 TL_iv.pageBlockEmbed pageblockembed2 = jVar.w;
                 jVar.w = pageblockembed;
                 i iVar = jVar.a;
                 if (iVar != null) {
                     photo = null;
-                    nrb.h(pqb.d6, null, iVar);
+                    vsb.h(xrb.d6, null, iVar);
                 } else {
                     photo = null;
                 }
@@ -314,7 +314,7 @@ public final class dx extends k99 {
                         try {
                             iVar3.loadUrl("about:blank");
                         } catch (Exception e) {
-                            yc4.g(e, true);
+                            ed4.g(e, true);
                         }
                     }
                     try {
@@ -326,9 +326,9 @@ public final class dx extends k99 {
                                 iVar4.loadDataWithBaseURL("https://telegram.org/embed", str, "text/html", "UTF-8", null);
                                 jVar.a.setVisibility(0);
                             }
-                            e1d e1dVar = jVar.b;
-                            if (e1dVar != null) {
-                                e1dVar.setVisibility(4);
+                            w2d w2dVar = jVar.b;
+                            if (w2dVar != null) {
+                                w2dVar.setVisibility(4);
                                 jVar.b.g(null, null, null, null, false);
                             }
                         } else {
@@ -341,9 +341,9 @@ public final class dx extends k99 {
                                     jVar.a.stopLoading();
                                     jVar.a.loadUrl("about:blank");
                                 }
-                                e1d e1dVar2 = jVar.b;
-                                if (e1dVar2 != null) {
-                                    e1dVar2.setVisibility(0);
+                                w2d w2dVar2 = jVar.b;
+                                if (w2dVar2 != null) {
+                                    w2dVar2.setVisibility(0);
                                 }
                             } else {
                                 if (iVar5 != null) {
@@ -352,24 +352,24 @@ public final class dx extends k99 {
                                     hashMap.put("Referer", a.b.getPackageName());
                                     jVar.a.loadUrl(jVar.w.url, hashMap);
                                 }
-                                e1d e1dVar3 = jVar.b;
-                                if (e1dVar3 != null) {
-                                    e1dVar3.setVisibility(4);
+                                w2d w2dVar3 = jVar.b;
+                                if (w2dVar3 != null) {
+                                    w2dVar3.setVisibility(4);
                                     jVar.b.g(null, null, null, null, false);
                                 }
                             }
                         }
                     } catch (Exception e2) {
-                        yc4.g(e2, true);
+                        ed4.g(e2, true);
                     }
                 }
                 jVar.requestLayout();
                 break;
             case 4:
-                ((rv) na9Var.a).setBlock((TL_iv.pageBlockSubtitle) pageBlock2);
+                ((rv) ub9Var.a).setBlock((TL_iv.pageBlockSubtitle) pageBlock2);
                 break;
             case 5:
-                xv xvVar = (xv) na9Var.a;
+                xv xvVar = (xv) ub9Var.a;
                 TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock2;
                 xvVar.b(pageblockvideo, (yv) this.N.E.f(pageblockvideo.video_id), z, i2 == 0);
                 TL_iv.pageBlockChannel pageblockchannel = this.G;
@@ -382,13 +382,13 @@ public final class dx extends k99 {
                 }
                 break;
             case 6:
-                ((hv) na9Var.a).setBlock((TL_iv.pageBlockPullquote) pageBlock2);
+                ((hv) ub9Var.a).setBlock((TL_iv.pageBlockPullquote) pageBlock2);
                 break;
             case 7:
-                ((du) na9Var.a).setBlock((TL_iv.pageBlockBlockquote) pageBlock2);
+                ((du) ub9Var.a).setBlock((TL_iv.pageBlockBlockquote) pageBlock2);
                 break;
             case 8:
-                pv pvVar = (pv) na9Var.a;
+                pv pvVar = (pv) ub9Var.a;
                 pvVar.e = (TL_iv.pageBlockSlideshow) pageBlock2;
                 pvVar.c.g();
                 k kVar = pvVar.b;
@@ -397,33 +397,33 @@ public final class dx extends k99 {
                 pvVar.requestLayout();
                 break;
             case 9:
-                cv cvVar = (cv) na9Var.a;
+                cv cvVar = (cv) ub9Var.a;
                 cvVar.a((TL_iv.pageBlockPhoto) pageBlock2, this.F, z, i2 == 0);
                 cvVar.setParentBlock(pageBlock);
                 break;
             case 10:
-                ((cu) na9Var.a).setBlock((TL_iv.pageBlockAuthorDate) pageBlock2);
+                ((cu) ub9Var.a).setBlock((TL_iv.pageBlockAuthorDate) pageBlock2);
                 break;
             case 11:
-                ((vv) na9Var.a).setBlock((TL_iv.pageBlockTitle) pageBlock2);
+                ((vv) ub9Var.a).setBlock((TL_iv.pageBlockTitle) pageBlock2);
                 break;
             case 12:
-                ((xu) na9Var.a).setBlock((vw) pageBlock2);
+                ((xu) ub9Var.a).setBlock((vw) pageBlock2);
                 break;
             case 13:
-                ((uu) na9Var.a).setBlock((TL_iv.pageBlockFooter) pageBlock2);
+                ((uu) ub9Var.a).setBlock((TL_iv.pageBlockFooter) pageBlock2);
                 break;
             case 14:
-                ((gv) na9Var.a).setBlock((TL_iv.pageBlockPreformatted) pageBlock2);
+                ((gv) ub9Var.a).setBlock((TL_iv.pageBlockPreformatted) pageBlock2);
                 break;
             case 15:
-                ((qv) na9Var.a).setBlock((TL_iv.pageBlockSubheader) pageBlock2);
+                ((qv) ub9Var.a).setBlock((TL_iv.pageBlockSubheader) pageBlock2);
                 break;
             case 16:
-                ((tu) na9Var.a).setBlock((TL_iv.pageBlockEmbedPost) pageBlock2);
+                ((tu) ub9Var.a).setBlock((TL_iv.pageBlockEmbedPost) pageBlock2);
                 break;
             case 17:
-                mu muVar = (mu) na9Var.a;
+                mu muVar = (mu) ub9Var.a;
                 TL_iv.pageBlockCollage pageblockcollage = (TL_iv.pageBlockCollage) pageBlock2;
                 if (muVar.s != pageblockcollage) {
                     muVar.s = pageblockcollage;
@@ -449,11 +449,11 @@ public final class dx extends k99 {
                                 if (pageBlock3 instanceof TL_iv.pageBlockPhoto) {
                                     TLRPC.Photo e3 = cx.e(dxVar.F, ((TL_iv.pageBlockPhoto) pageBlock3).photo_id);
                                     if (e3 != null) {
-                                        x = tc4.x(e3.sizes, gl.Z0(false), false, null, false);
-                                        q57 q57Var3 = new q57();
-                                        q57Var3.h = i6 != size + (-1);
+                                        x = zc4.x(e3.sizes, hl.Z0(false), false, null, false);
+                                        s67 s67Var3 = new s67();
+                                        s67Var3.h = i6 != size + (-1);
                                         f2 = x != null ? 1.0f : x.w / x.h;
-                                        q57Var3.g = f2;
+                                        s67Var3.g = f2;
                                         if (f2 <= 1.2f) {
                                             sb.append("w");
                                         } else if (f2 < 0.8f) {
@@ -461,42 +461,42 @@ public final class dx extends k99 {
                                         } else {
                                             sb.append("q");
                                         }
-                                        f3 = q57Var3.g;
+                                        f3 = s67Var3.g;
                                         f4 += f3;
                                         if (f3 > 2.0f) {
                                             z4 = true;
                                         }
-                                        hashMap2.put(pageBlock3, q57Var3);
-                                        arrayList.add(q57Var3);
+                                        hashMap2.put(pageBlock3, s67Var3);
+                                        arrayList.add(s67Var3);
                                         i6++;
                                     } else {
                                         i6++;
                                     }
                                 } else {
                                     if ((pageBlock3 instanceof TL_iv.pageBlockVideo) && (a = cx.a(dxVar.F, ((TL_iv.pageBlockVideo) pageBlock3).video_id)) != null) {
-                                        x = tc4.x(a.thumbs, 90, false, null, false);
-                                        q57 q57Var32 = new q57();
-                                        q57Var32.h = i6 != size + (-1);
+                                        x = zc4.x(a.thumbs, 90, false, null, false);
+                                        s67 s67Var32 = new s67();
+                                        s67Var32.h = i6 != size + (-1);
                                         if (x != null) {
                                         }
-                                        q57Var32.g = f2;
+                                        s67Var32.g = f2;
                                         if (f2 <= 1.2f) {
                                         }
-                                        f3 = q57Var32.g;
+                                        f3 = s67Var32.g;
                                         f4 += f3;
                                         if (f3 > 2.0f) {
                                         }
-                                        hashMap2.put(pageBlock3, q57Var32);
-                                        arrayList.add(q57Var32);
+                                        hashMap2.put(pageBlock3, s67Var32);
+                                        arrayList.add(s67Var32);
                                     }
                                     i6++;
                                 }
                             } else {
-                                int M = gl.M(120.0f);
-                                float M2 = gl.M(120.0f);
-                                Point point = gl.q;
+                                int M = hl.M(120.0f);
+                                float M2 = hl.M(120.0f);
+                                Point point = hl.q;
                                 int min = (int) (M2 / (Math.min(point.x, point.y) / 1000.0f));
-                                int M3 = (int) (gl.M(40.0f) / (Math.min(point.x, point.y) / 1000.0f));
+                                int M3 = (int) (hl.M(40.0f) / (Math.min(point.x, point.y) / 1000.0f));
                                 float f6 = f4 / size;
                                 int i7 = 3;
                                 if (z4 || !(size == 2 || size == 3 || size == 4)) {
@@ -507,10 +507,10 @@ public final class dx extends k99 {
                                     while (i9 < size) {
                                         if (f6 > 1.1f) {
                                             f = f5;
-                                            fArr[i9] = Math.max(f, ((q57) arrayList.get(i9)).g);
+                                            fArr[i9] = Math.max(f, ((s67) arrayList.get(i9)).g);
                                         } else {
                                             f = f5;
-                                            fArr[i9] = Math.min(f, ((q57) arrayList.get(i9)).g);
+                                            fArr[i9] = Math.min(f, ((s67) arrayList.get(i9)).g);
                                         }
                                         fArr[i9] = Math.max(0.66667f, Math.min(1.7f, fArr[i9]));
                                         i9++;
@@ -652,13 +652,13 @@ public final class dx extends k99 {
                                         while (i31 < iArr2.length) {
                                             int i32 = iArr2[i31];
                                             float f11 = kuVar4.b[i31];
-                                            q57 q57Var4 = null;
+                                            s67 s67Var4 = null;
                                             int i33 = 1000;
                                             int i34 = 0;
                                             while (i34 < i32) {
                                                 int i35 = (int) (fArr[i30] * f11);
                                                 int i36 = i33 - i35;
-                                                q57 q57Var5 = (q57) arrayList.get(i30);
+                                                s67 s67Var5 = (s67) arrayList.get(i30);
                                                 int i37 = i31 == 0 ? 4 : 0;
                                                 if (i31 == iArr2.length - 1) {
                                                     i37 |= 8;
@@ -668,118 +668,118 @@ public final class dx extends k99 {
                                                 }
                                                 if (i34 == i32 - 1) {
                                                     i37 |= 2;
-                                                    q57Var2 = q57Var5;
-                                                    q57Var = q57Var2;
+                                                    s67Var2 = s67Var5;
+                                                    s67Var = s67Var2;
                                                 } else {
-                                                    q57Var = q57Var4;
-                                                    q57Var2 = q57Var5;
+                                                    s67Var = s67Var4;
+                                                    s67Var2 = s67Var5;
                                                 }
-                                                q57Var2.a(f11 / 814.0f, i34, i34, i31, i31, i35, i37);
+                                                s67Var2.a(f11 / 814.0f, i34, i34, i31, i31, i35, i37);
                                                 i30++;
                                                 i34++;
                                                 i33 = i36;
-                                                q57Var4 = q57Var;
+                                                s67Var4 = s67Var;
                                             }
-                                            q57Var4.e += i33;
-                                            q57Var4.i += i33;
+                                            s67Var4.e += i33;
+                                            s67Var4.i += i33;
                                             i31++;
                                         }
                                     }
                                 } else if (size == 2) {
-                                    q57 q57Var6 = (q57) arrayList.get(0);
-                                    q57 q57Var7 = (q57) arrayList.get(1);
+                                    s67 s67Var6 = (s67) arrayList.get(0);
+                                    s67 s67Var7 = (s67) arrayList.get(1);
                                     String sb2 = sb.toString();
                                     if (sb2.equals("ww") && f6 > 1.71990168094635d) {
-                                        float f12 = q57Var6.g;
-                                        float f13 = q57Var7.g;
+                                        float f12 = s67Var6.g;
+                                        float f13 = s67Var7.g;
                                         if (f12 - f13 < 0.2d) {
                                             float round = Math.round(Math.min(1000.0f / f12, Math.min(1000.0f / f13, 407.0f))) / 814.0f;
-                                            q57Var6.a(round, 0, 0, 0, 0, 1000, 7);
-                                            q57Var7.a(round, 0, 0, 1, 1, 1000, 11);
+                                            s67Var6.a(round, 0, 0, 0, 0, 1000, 7);
+                                            s67Var7.a(round, 0, 0, 1, 1, 1000, 11);
                                         }
                                     }
                                     if (sb2.equals("ww") || sb2.equals("qq")) {
-                                        float round2 = Math.round(Math.min(500.0f / q57Var6.g, Math.min(500.0f / q57Var7.g, 814.0f))) / 814.0f;
-                                        q57Var6.a(round2, 0, 0, 0, 0, 500, 13);
-                                        q57Var7.a(round2, 1, 1, 0, 0, 500, 14);
+                                        float round2 = Math.round(Math.min(500.0f / s67Var6.g, Math.min(500.0f / s67Var7.g, 814.0f))) / 814.0f;
+                                        s67Var6.a(round2, 0, 0, 0, 0, 500, 13);
+                                        s67Var7.a(round2, 1, 1, 0, 0, 500, 14);
                                     } else {
-                                        float f14 = q57Var6.g;
-                                        int max = (int) Math.max(400.0f, Math.round((1000.0f / f14) / ((1.0f / q57Var7.g) + (1.0f / f14))));
+                                        float f14 = s67Var6.g;
+                                        int max = (int) Math.max(400.0f, Math.round((1000.0f / f14) / ((1.0f / s67Var7.g) + (1.0f / f14))));
                                         int i38 = 1000 - max;
                                         if (i38 < min) {
                                             max -= min - i38;
                                         } else {
                                             min = i38;
                                         }
-                                        float min2 = Math.min(814.0f, Math.round(Math.min(min / q57Var6.g, max / q57Var7.g))) / 814.0f;
-                                        q57Var6.a(min2, 0, 0, 0, 0, min, 13);
-                                        q57Var7.a(min2, 1, 1, 0, 0, max, 14);
+                                        float min2 = Math.min(814.0f, Math.round(Math.min(min / s67Var6.g, max / s67Var7.g))) / 814.0f;
+                                        s67Var6.a(min2, 0, 0, 0, 0, min, 13);
+                                        s67Var7.a(min2, 1, 1, 0, 0, max, 14);
                                     }
                                 } else if (size == 3) {
-                                    q57 q57Var8 = (q57) arrayList.get(0);
-                                    q57 q57Var9 = (q57) arrayList.get(1);
-                                    q57 q57Var10 = (q57) arrayList.get(2);
+                                    s67 s67Var8 = (s67) arrayList.get(0);
+                                    s67 s67Var9 = (s67) arrayList.get(1);
+                                    s67 s67Var10 = (s67) arrayList.get(2);
                                     if (sb.charAt(0) == 'n') {
-                                        float f15 = q57Var9.g;
-                                        float min3 = Math.min(407.0f, Math.round((f15 * 1000.0f) / (q57Var10.g + f15)));
-                                        int max2 = (int) Math.max(min, Math.min(500.0f, Math.round(Math.min(q57Var10.g * min3, q57Var9.g * r10))));
-                                        int round3 = Math.round(Math.min((q57Var8.g * 814.0f) + M3, 1000 - max2));
-                                        q57Var8.a(1.0f, 0, 0, 0, 1, round3, 13);
+                                        float f15 = s67Var9.g;
+                                        float min3 = Math.min(407.0f, Math.round((f15 * 1000.0f) / (s67Var10.g + f15)));
+                                        int max2 = (int) Math.max(min, Math.min(500.0f, Math.round(Math.min(s67Var10.g * min3, s67Var9.g * r10))));
+                                        int round3 = Math.round(Math.min((s67Var8.g * 814.0f) + M3, 1000 - max2));
+                                        s67Var8.a(1.0f, 0, 0, 0, 1, round3, 13);
                                         float f16 = (814.0f - min3) / 814.0f;
-                                        q57Var9.a(f16, 1, 1, 0, 0, max2, 6);
+                                        s67Var9.a(f16, 1, 1, 0, 0, max2, 6);
                                         float f17 = min3 / 814.0f;
-                                        q57Var10.a(f17, 0, 1, 1, 1, max2, 10);
-                                        q57Var10.i = 1000;
-                                        q57Var8.m = new float[]{f17, f16};
-                                        q57Var9.i = 1000 - round3;
-                                        q57Var10.j = round3;
+                                        s67Var10.a(f17, 0, 1, 1, 1, max2, 10);
+                                        s67Var10.i = 1000;
+                                        s67Var8.m = new float[]{f17, f16};
+                                        s67Var9.i = 1000 - round3;
+                                        s67Var10.j = round3;
                                     } else {
-                                        float round4 = Math.round(Math.min(1000.0f / q57Var8.g, 537.24005f)) / 814.0f;
-                                        q57Var8.a(round4, 0, 1, 0, 0, 1000, 7);
-                                        float min4 = Math.min(814.0f - round4, Math.round(Math.min(500.0f / q57Var9.g, 500.0f / q57Var10.g))) / 814.0f;
-                                        q57Var9.a(min4, 0, 0, 1, 1, 500, 9);
-                                        q57Var10.a(min4, 1, 1, 1, 1, 500, 10);
+                                        float round4 = Math.round(Math.min(1000.0f / s67Var8.g, 537.24005f)) / 814.0f;
+                                        s67Var8.a(round4, 0, 1, 0, 0, 1000, 7);
+                                        float min4 = Math.min(814.0f - round4, Math.round(Math.min(500.0f / s67Var9.g, 500.0f / s67Var10.g))) / 814.0f;
+                                        s67Var9.a(min4, 0, 0, 1, 1, 500, 9);
+                                        s67Var10.a(min4, 1, 1, 1, 1, 500, 10);
                                     }
                                 } else if (size == 4) {
-                                    q57 q57Var11 = (q57) arrayList.get(0);
-                                    q57 q57Var12 = (q57) arrayList.get(1);
-                                    q57 q57Var13 = (q57) arrayList.get(2);
-                                    q57 q57Var14 = (q57) arrayList.get(3);
+                                    s67 s67Var11 = (s67) arrayList.get(0);
+                                    s67 s67Var12 = (s67) arrayList.get(1);
+                                    s67 s67Var13 = (s67) arrayList.get(2);
+                                    s67 s67Var14 = (s67) arrayList.get(3);
                                     if (sb.charAt(0) == 'w') {
-                                        float round5 = Math.round(Math.min(1000.0f / q57Var11.g, 537.24005f)) / 814.0f;
-                                        q57Var11.a(round5, 0, 2, 0, 0, 1000, 7);
-                                        float round6 = Math.round(1000.0f / ((q57Var12.g + q57Var13.g) + q57Var14.g));
+                                        float round5 = Math.round(Math.min(1000.0f / s67Var11.g, 537.24005f)) / 814.0f;
+                                        s67Var11.a(round5, 0, 2, 0, 0, 1000, 7);
+                                        float round6 = Math.round(1000.0f / ((s67Var12.g + s67Var13.g) + s67Var14.g));
                                         float f18 = min;
-                                        int max3 = (int) Math.max(f18, Math.min(400.0f, q57Var12.g * round6));
-                                        int max4 = (int) Math.max(Math.max(f18, 330.0f), q57Var14.g * round6);
+                                        int max3 = (int) Math.max(f18, Math.min(400.0f, s67Var12.g * round6));
+                                        int max4 = (int) Math.max(Math.max(f18, 330.0f), s67Var14.g * round6);
                                         float min5 = Math.min(814.0f - round5, round6) / 814.0f;
-                                        q57Var12.a(min5, 0, 0, 1, 1, max3, 9);
-                                        q57Var13.a(min5, 1, 1, 1, 1, (1000 - max3) - max4, 8);
-                                        q57Var14.a(min5, 2, 2, 1, 1, max4, 10);
+                                        s67Var12.a(min5, 0, 0, 1, 1, max3, 9);
+                                        s67Var13.a(min5, 1, 1, 1, 1, (1000 - max3) - max4, 8);
+                                        s67Var14.a(min5, 2, 2, 1, 1, max4, 10);
                                     } else {
-                                        int max5 = Math.max(min, Math.round(814.0f / ((1.0f / ((q57) arrayList.get(3)).g) + ((1.0f / q57Var13.g) + (1.0f / q57Var12.g)))));
+                                        int max5 = Math.max(min, Math.round(814.0f / ((1.0f / ((s67) arrayList.get(3)).g) + ((1.0f / s67Var13.g) + (1.0f / s67Var12.g)))));
                                         float f19 = M;
                                         float f20 = max5;
-                                        float min6 = Math.min(0.33f, Math.max(f19, f20 / q57Var12.g) / 814.0f);
-                                        float min7 = Math.min(0.33f, Math.max(f19, f20 / q57Var13.g) / 814.0f);
+                                        float min6 = Math.min(0.33f, Math.max(f19, f20 / s67Var12.g) / 814.0f);
+                                        float min7 = Math.min(0.33f, Math.max(f19, f20 / s67Var13.g) / 814.0f);
                                         float f21 = (1.0f - min6) - min7;
-                                        int round7 = Math.round(Math.min((q57Var11.g * 814.0f) + M3, 1000 - max5));
-                                        q57Var11.a(min6 + min7 + f21, 0, 0, 0, 2, round7, 13);
-                                        q57Var12.a(min6, 1, 1, 0, 0, max5, 6);
-                                        q57Var13.a(min7, 0, 1, 1, 1, max5, 2);
-                                        q57Var13.i = 1000;
-                                        q57Var14.a(f21, 0, 1, 2, 2, max5, 10);
-                                        q57Var14.i = 1000;
-                                        q57Var12.i = 1000 - round7;
-                                        q57Var13.j = round7;
-                                        q57Var14.j = round7;
-                                        q57Var11.m = new float[]{min6, min7, f21};
+                                        int round7 = Math.round(Math.min((s67Var11.g * 814.0f) + M3, 1000 - max5));
+                                        s67Var11.a(min6 + min7 + f21, 0, 0, 0, 2, round7, 13);
+                                        s67Var12.a(min6, 1, 1, 0, 0, max5, 6);
+                                        s67Var13.a(min7, 0, 1, 1, 1, max5, 2);
+                                        s67Var13.i = 1000;
+                                        s67Var14.a(f21, 0, 1, 2, 2, max5, 10);
+                                        s67Var14.i = 1000;
+                                        s67Var12.i = 1000 - round7;
+                                        s67Var13.j = round7;
+                                        s67Var14.j = round7;
+                                        s67Var11.m = new float[]{min6, min7, f21};
                                     }
                                 }
                                 for (int i39 = 0; i39 < size; i39++) {
-                                    q57 q57Var15 = (q57) arrayList.get(i39);
-                                    if ((q57Var15.l & 1) != 0) {
-                                        q57Var15.k = true;
+                                    s67 s67Var15 = (s67) arrayList.get(i39);
+                                    if ((s67Var15.l & 1) != 0) {
+                                        s67Var15.k = true;
                                     }
                                 }
                             }
@@ -787,42 +787,42 @@ public final class dx extends k99 {
                     }
                 }
                 muVar.b.f();
-                nrb.H(muVar.a, pqb.d6, null);
+                vsb.H(muVar.a, xrb.d6, null);
                 muVar.requestLayout();
                 break;
             case 18:
-                ((eu) na9Var.a).setBlock((TL_iv.pageBlockChannel) pageBlock2);
+                ((eu) ub9Var.a).setBlock((TL_iv.pageBlockChannel) pageBlock2);
                 break;
             case 19:
-                bu buVar = (bu) na9Var.a;
+                bu buVar = (bu) ub9Var.a;
                 TL_iv.pageBlockAudio pageblockaudio = (TL_iv.pageBlockAudio) pageBlock2;
                 z2 = i2 == 0;
-                wj5 wj5Var = buVar.a;
+                al5 al5Var = buVar.a;
                 buVar.L = pageblockaudio;
-                y57 y57Var = (y57) buVar.b.s.get(pageblockaudio);
-                buVar.N = y57Var;
-                if (y57Var != null) {
-                    buVar.M = y57Var.F0();
+                a77 a77Var = (a77) buVar.b.s.get(pageblockaudio);
+                buVar.N = a77Var;
+                if (a77Var != null) {
+                    buVar.M = a77Var.F0();
                 }
                 buVar.h = z2;
-                c1a c1aVar = buVar.f;
-                int i40 = pqb.le;
-                ((o) wj5Var).getClass();
-                int w0 = pqb.w0(null, i40, false);
-                int w02 = pqb.w0(null, pqb.me, false);
-                int i41 = pqb.oe;
-                c1aVar.f(w0, w02, pqb.w0(null, i41, false), pqb.w0(null, i41, false), pqb.w0(null, pqb.ne, false));
+                j2a j2aVar = buVar.f;
+                int i40 = xrb.le;
+                ((o) al5Var).getClass();
+                int w0 = xrb.w0(null, i40, false);
+                int w02 = xrb.w0(null, xrb.me, false);
+                int i41 = xrb.oe;
+                j2aVar.f(w0, w02, xrb.w0(null, i41, false), xrb.w0(null, i41, false), xrb.w0(null, xrb.ne, false));
                 buVar.a(false);
                 buVar.requestLayout();
                 break;
             case 20:
-                ((wu) na9Var.a).setBlock((TL_iv.pageBlockKicker) pageBlock2);
+                ((wu) ub9Var.a).setBlock((TL_iv.pageBlockKicker) pageBlock2);
                 break;
             case 21:
-                ((av) na9Var.a).setBlock((xw) pageBlock2);
+                ((av) ub9Var.a).setBlock((xw) pageBlock2);
                 break;
             case 22:
-                yu yuVar = (yu) na9Var.a;
+                yu yuVar = (yu) ub9Var.a;
                 TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) pageBlock2;
                 z2 = i2 == 0;
                 yuVar.y = pageblockmap;
@@ -830,20 +830,20 @@ public final class dx extends k99 {
                 yuVar.requestLayout();
                 break;
             case 23:
-                iv ivVar = (iv) na9Var.a;
+                iv ivVar = (iv) ub9Var.a;
                 TLRPC.WebPage webPage = this.F;
                 ivVar.n = (zw) pageBlock2;
                 ivVar.r = webPage;
                 ivVar.requestLayout();
                 break;
             case 24:
-                ((ou) na9Var.a).setBlock((TL_iv.pageBlockDetails) pageBlock2);
+                ((ou) ub9Var.a).setBlock((TL_iv.pageBlockDetails) pageBlock2);
                 break;
             case 25:
-                ((uv) na9Var.a).setBlock((TL_iv.pageBlockTable) pageBlock2);
+                ((uv) ub9Var.a).setBlock((TL_iv.pageBlockTable) pageBlock2);
                 break;
             case 26:
-                ((jv) na9Var.a).setBlock((TL_iv.pageBlockRelatedArticles) pageBlock2);
+                ((jv) ub9Var.a).setBlock((TL_iv.pageBlockRelatedArticles) pageBlock2);
                 break;
             case 27:
                 break;
@@ -1184,7 +1184,7 @@ public final class dx extends k99 {
         }
     }
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         int i;
         TLRPC.WebPage webPage = this.F;
@@ -1199,7 +1199,7 @@ public final class dx extends k99 {
         return this.J ? i + 1 : i;
     }
 
-    @Override // r99
+    @Override // xa9
     public final int d(int i) {
         TL_iv.Page page;
         if (this.J) {
@@ -1216,50 +1216,50 @@ public final class dx extends k99 {
         return (webPage == null || (page = webPage.cached_page) == null || !page.web) ? 90 : 91;
     }
 
-    @Override // r99
+    @Override // xa9
     public final void f() {
         M();
         super.f();
     }
 
-    @Override // r99
+    @Override // xa9
     public final void g(int i) {
         M();
         super.g(i);
     }
 
-    @Override // r99
+    @Override // xa9
     public final void j(int i, int i2) {
         M();
         super.j(i, i2);
     }
 
-    @Override // r99
+    @Override // xa9
     public final void l(int i, int i2) {
         M();
         super.l(i, i2);
     }
 
-    @Override // r99
+    @Override // xa9
     public final void n(int i, int i2, Object obj) {
         M();
         super.n(i, i2, obj);
     }
 
-    @Override // r99
+    @Override // xa9
     public final void p(int i, int i2) {
         M();
         super.p(i, i2);
     }
 
-    @Override // r99
+    @Override // xa9
     public final void q(int i, int i2) {
         M();
         super.q(i, i2);
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
         if (this.J) {
             i--;
         }
@@ -1267,13 +1267,13 @@ public final class dx extends k99 {
         if (i2 >= 0) {
             ArrayList arrayList = this.d;
             if (i2 < arrayList.size()) {
-                H(na9Var.f, na9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
+                H(ub9Var.f, ub9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
             }
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
         View view;
         View bvVar;
         View xvVar;
@@ -1399,13 +1399,13 @@ public final class dx extends k99 {
                     break;
                 default:
                     switch (i) {
-                        case ep7.a1 /* 90 */:
+                        case lq7.a1 /* 90 */:
                             view = new mw(oVar, activity, false);
                             break;
-                        case ep7.b1 /* 91 */:
+                        case lq7.b1 /* 91 */:
                             view = new mw(oVar, activity, true);
                             break;
-                        case ep7.c1 /* 92 */:
+                        case lq7.c1 /* 92 */:
                             view = new zu(activity, oVar);
                             break;
                         default:
@@ -1418,20 +1418,20 @@ public final class dx extends k99 {
                     }
             }
         } else {
-            View z62Var = new z62(activity, b);
-            z62Var.setImportantForAccessibility(2);
-            view = z62Var;
+            View a72Var = new a72(activity, b);
+            a72Var.setImportantForAccessibility(2);
+            view = a72Var;
         }
-        view.setLayoutParams(new z99(-1, -2));
+        view.setLayoutParams(new gb9(-1, -2));
         view.setFocusable(true);
-        return new v89(view);
+        return new ba9(view);
     }
 
-    @Override // r99
-    public final void y(na9 na9Var) {
-        int i = na9Var.f;
+    @Override // xa9
+    public final void y(ub9 ub9Var) {
+        int i = ub9Var.f;
         if (i == 90 || i == 91) {
-            mw mwVar = (mw) na9Var.a;
+            mw mwVar = (mw) ub9Var.a;
             TL_iv.Page page = this.F.cached_page;
             int i2 = page != null ? page.views : 0;
             TextView textView = mwVar.b;
@@ -1444,17 +1444,17 @@ public final class dx extends k99 {
                 mwVar.c = true;
                 textView.setVisibility(0);
                 textView2.setGravity(21);
-                textView.setText(sc6.H(',', "Views", i2));
+                textView.setText(xd6.H(',', "Views", i2));
             }
-            int i3 = pqb.M6;
-            int w0 = pqb.w0(null, i3, false);
-            int i4 = pqb.y6;
-            textView2.setTextColor(pqb.w0(null, i4, false));
-            textView.setTextColor(pqb.w0(null, i4, false));
+            int i3 = xrb.M6;
+            int w0 = xrb.w0(null, i3, false);
+            int i4 = xrb.y6;
+            textView2.setTextColor(xrb.w0(null, i4, false));
+            textView.setTextColor(xrb.w0(null, i4, false));
             textView2.setBackgroundColor(Color.argb(34, Color.red(w0), Color.green(w0), Color.blue(w0)));
-            nrb.X(textView2, i4, null);
-            nrb.X(textView, i4, null);
-            nrb.i(textView2, nrb.g(i3, 34), null);
+            vsb.X(textView2, i4, null);
+            vsb.X(textView, i4, null);
+            vsb.i(textView2, vsb.g(i3, 34), null);
         }
     }
 }

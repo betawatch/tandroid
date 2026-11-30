@@ -1,29 +1,44 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx9 implements View.OnClickListener {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cx9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hx9 b;
+    public final /* synthetic */ ex9 b;
 
-    public /* synthetic */ cx9(hx9 hx9Var, byte b) {
+    public /* synthetic */ cx9(ex9 ex9Var, byte b) {
         this.a = b;
-        this.b = hx9Var;
+        this.b = ex9Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hx9 hx9Var = this.b;
+        ex9 ex9Var = this.b;
         switch (b) {
             case 0:
-                hx9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
+                ex9Var.o = false;
+                ex9Var.l = false;
+                break;
+            case 1:
+                ex9Var.o = false;
+                break;
+            case 2:
+                ex9Var.k();
+                break;
+            case 3:
+                ex9Var.g(false);
                 break;
             default:
-                hx9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
+                if (!ex9Var.o) {
+                    ex9Var.o = true;
+                    ArrayList arrayList = new ArrayList(ex9Var.j);
+                    uh7 a0 = uh7.a0(ex9Var.a);
+                    a0.a.c(new oq9((Object) ex9Var, (Object) a0, (Object) arrayList, (byte) 7));
+                    break;
+                }
                 break;
         }
     }

@@ -1,37 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class s6f {
-    public static l6f a;
-
-    public static synchronized g5f a(v3f v3fVar) {
-        g5f g5fVar;
-        synchronized (s6f.class) {
-            l6f l6fVar = a;
-            if (l6fVar == null) {
-                l6fVar = new l6f((byte) 0);
-                a = l6fVar;
-            }
-            g5fVar = (g5f) l6fVar.c(v3fVar);
+    public static final Object a(ay9 ay9Var, ay9 ay9Var2, kt4 kt4Var) {
+        Object iq2Var;
+        Object C;
+        try {
+            pbc.a(2, kt4Var);
+            iq2Var = kt4Var.invoke(ay9Var2, ay9Var);
+        } catch (Throwable th) {
+            iq2Var = new iq2(th, false);
         }
-        return g5fVar;
-    }
-
-    public static String b(int i) {
-        if (i == 100) {
-            return "HIGH_ACCURACY";
+        gy2 gy2Var = gy2.a;
+        if (iq2Var == gy2Var || (C = ay9Var.C(iq2Var)) == sjd.b) {
+            return gy2Var;
         }
-        if (i == 102) {
-            return "BALANCED_POWER_ACCURACY";
+        if (C instanceof iq2) {
+            throw ((iq2) C).a;
         }
-        if (i == 104) {
-            return "LOW_POWER";
-        }
-        if (i == 105) {
-            return "PASSIVE";
-        }
-        q09.c();
-        return null;
+        return sjd.a(C);
     }
 }

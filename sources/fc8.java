@@ -1,115 +1,115 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
+import java.util.ArrayList;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fc8 implements gj, ed, mz7, no5, it7 {
-    public final /* synthetic */ PhotoViewer a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class fc8 {
+    public float a = 0.0f;
+    public float b = 25.0f;
+    public float c = 50.0f;
+    public float d = 75.0f;
+    public float e = 100.0f;
+    public float[] f;
 
-    public /* synthetic */ fc8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
-    }
-
-    @Override // it7
-    public final i5d S(View view, i5d i5dVar) {
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.a;
-        yb8 yb8Var = photoViewer.u4;
-        Rect rect = photoViewer.t2;
-        Rect rect2 = new Rect(rect);
-        lr5 I0 = gl.I0(i5dVar, false);
-        int i = i5dVar.a.f(647).d;
-        int i2 = I0.a;
-        int i3 = I0.b;
-        int i4 = I0.c;
-        rect.set(i2, i3, i4, i);
-        if (!rect2.equals(rect)) {
-            byte b = photoViewer.m4;
-            if (b == 1 || b == 3) {
-                ClippingImageView clippingImageView = photoViewer.i0;
-                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
-                photoViewer.j4[0][2] = photoViewer.i0.getTranslationX();
+    public final float[] a() {
+        float f = this.a;
+        float f2 = this.b / 100.0f;
+        float f3 = this.c / 100.0f;
+        float f4 = this.d / 100.0f;
+        float f5 = this.e;
+        char c = 2;
+        int i = 5;
+        char c2 = '\f';
+        char c3 = '\r';
+        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, f2, 0.5f, f3, 0.75f, f4, 1.0f, f5 / 100.0f, 1.001f, f5 / 100.0f};
+        int i2 = 100;
+        ArrayList arrayList = new ArrayList(100);
+        ArrayList arrayList2 = new ArrayList(100);
+        arrayList2.add(Float.valueOf(fArr[0]));
+        arrayList2.add(Float.valueOf(fArr[1]));
+        int i3 = 1;
+        while (i3 < i) {
+            int i4 = (i3 - 1) << 1;
+            float f6 = fArr[i4];
+            float f7 = fArr[i4 + 1];
+            int i5 = i3 << 1;
+            float f8 = fArr[i5];
+            float f9 = fArr[i5 + 1];
+            int i6 = i3 + 1;
+            int i7 = i6 << 1;
+            char c4 = c;
+            float f10 = fArr[i7];
+            char c5 = c2;
+            float f11 = fArr[i7 + 1];
+            int i8 = (i3 + 2) << 1;
+            float f12 = fArr[i8];
+            float f13 = fArr[i8 + 1];
+            char c6 = c3;
+            int i9 = 1;
+            while (i9 < i2) {
+                float f14 = i9 * 0.01f;
+                float f15 = f14 * f14;
+                float f16 = f15 * f14;
+                float A = ((((((f8 * 3.0f) - f6) - (f10 * 3.0f)) + f12) * f16) + ((((f10 * 4.0f) + ((f6 * 2.0f) - (f8 * 5.0f))) - f12) * f15) + se4.A(f10, f6, f14, f8 * 2.0f)) * 0.5f;
+                float max = Math.max(0.0f, Math.min(1.0f, ((((((f9 * 3.0f) - f7) - (f11 * 3.0f)) + f13) * f16) + ((((4.0f * f11) + ((2.0f * f7) - (5.0f * f9))) - f13) * f15) + se4.A(f11, f7, f14, f9 * 2.0f)) * 0.5f));
+                if (A > f6) {
+                    arrayList2.add(Float.valueOf(A));
+                    arrayList2.add(Float.valueOf(max));
+                }
+                if ((i9 - 1) % 2 == 0) {
+                    arrayList.add(Float.valueOf(max));
+                }
+                i9++;
+                i2 = 100;
             }
-            z zVar = photoViewer.h0;
-            if (zVar != null) {
-                zVar.requestLayout();
+            arrayList2.add(Float.valueOf(f10));
+            arrayList2.add(Float.valueOf(f11));
+            i3 = i6;
+            c = c4;
+            c2 = c5;
+            c3 = c6;
+            i = 5;
+            i2 = 100;
+        }
+        arrayList2.add(Float.valueOf(fArr[c2]));
+        arrayList2.add(Float.valueOf(fArr[c3]));
+        this.f = new float[arrayList.size()];
+        int i10 = 0;
+        while (true) {
+            float[] fArr2 = this.f;
+            if (i10 >= fArr2.length) {
+                break;
             }
+            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
+            i10++;
         }
-        View view2 = photoViewer.k0;
-        if (view2 != null) {
-            photoViewer.l0 = rect.bottom;
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
-            int i5 = photoViewer.l0;
-            marginLayoutParams.height = i5;
-            marginLayoutParams.bottomMargin = (-i5) / 2;
-            photoViewer.k0.setLayoutParams(marginLayoutParams);
+        int size = arrayList2.size();
+        float[] fArr3 = new float[size];
+        for (int i11 = 0; i11 < size; i11++) {
+            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
         }
-        photoViewer.f0.setPadding(i2, 0, i4, 0);
-        if (photoViewer.G != null) {
-            gl.r(yb8Var);
-            if (photoViewer.e && photoViewer.m4 == 0) {
-                gl.e3(yb8Var, 200L);
-            }
-        }
-        return i5d.b;
+        return fArr3;
     }
 
-    @Override // no5
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ef8 ef8Var;
-        int i;
-        Bitmap n;
-        int i2;
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.a;
-        if (imageReceiver == photoViewer.B4 && z && !z2) {
-            if (!photoViewer.s1 && ((photoViewer.t4 == 1 || (i2 = photoViewer.d2) == 1 || i2 == 11) && photoViewer.D1 != null && (n = imageReceiver.n()) != null)) {
-                ia8 ia8Var = photoViewer.D1;
-                int i3 = imageReceiver.V;
-                int i4 = photoViewer.d2;
-                ia8Var.b(n, i3, (i4 == 1 || i4 == 11) ? false : true, true, photoViewer.E1, null, null);
-            }
-            if (photoViewer.x4.getVisibility() == 0) {
-                photoViewer.f0.requestLayout();
-            }
-            photoViewer.M();
-        }
-        if (imageReceiver != photoViewer.B4 || !z || (ef8Var = photoViewer.d) == null || !ef8Var.J() || photoViewer.j5 || (i = photoViewer.d2) == 1 || i == 11) {
-            return;
-        }
-        if (photoViewer.S5) {
-            photoViewer.W1();
-        } else {
-            photoViewer.T5 = true;
-        }
+    public final boolean b() {
+        return ((double) Math.abs(this.a - 0.0f)) < 1.0E-5d && ((double) Math.abs(this.b - 25.0f)) < 1.0E-5d && ((double) Math.abs(this.c - 50.0f)) < 1.0E-5d && ((double) Math.abs(this.d - 75.0f)) < 1.0E-5d && ((double) Math.abs(this.e - 100.0f)) < 1.0E-5d;
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        Drawable[] drawableArr = PhotoViewer.d9;
-        this.a.o2(0);
+    public final void c(NativeByteBuffer nativeByteBuffer) {
+        this.a = nativeByteBuffer.readFloat(true);
+        this.b = nativeByteBuffer.readFloat(true);
+        this.c = nativeByteBuffer.readFloat(true);
+        this.d = nativeByteBuffer.readFloat(true);
+        this.e = nativeByteBuffer.readFloat(true);
     }
 
-    @Override // gj
-    public final void y(int i, int i2, boolean z) {
-        Drawable[] drawableArr = PhotoViewer.d9;
-        this.a.F1(z, i, i2, false, false, false);
-    }
-
-    @Override // no5
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override // no5
-    public final void z(int i, Drawable drawable) {
+    public final void d(NativeByteBuffer nativeByteBuffer) {
+        nativeByteBuffer.writeFloat(this.a);
+        nativeByteBuffer.writeFloat(this.b);
+        nativeByteBuffer.writeFloat(this.c);
+        nativeByteBuffer.writeFloat(this.d);
+        nativeByteBuffer.writeFloat(this.e);
     }
 }

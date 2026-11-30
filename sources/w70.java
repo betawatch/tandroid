@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class w70 extends bk {
+public final class w70 extends ck {
     public final Integer a;
     public final String b;
     public final String c;
@@ -35,42 +35,42 @@ public final class w70 extends bk {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof bk)) {
+        if (!(obj instanceof ck)) {
             return false;
         }
-        bk bkVar = (bk) obj;
-        if (!this.a.equals(((w70) bkVar).a)) {
+        ck ckVar = (ck) obj;
+        if (!this.a.equals(((w70) ckVar).a)) {
             return false;
         }
-        if (!this.b.equals(((w70) bkVar).b)) {
+        if (!this.b.equals(((w70) ckVar).b)) {
             return false;
         }
-        if (!this.c.equals(((w70) bkVar).c)) {
+        if (!this.c.equals(((w70) ckVar).c)) {
             return false;
         }
-        if (!this.d.equals(((w70) bkVar).d)) {
+        if (!this.d.equals(((w70) ckVar).d)) {
             return false;
         }
-        if (!this.e.equals(((w70) bkVar).e)) {
+        if (!this.e.equals(((w70) ckVar).e)) {
             return false;
         }
-        if (!this.f.equals(((w70) bkVar).f)) {
+        if (!this.f.equals(((w70) ckVar).f)) {
             return false;
         }
-        if (!this.g.equals(((w70) bkVar).g)) {
+        if (!this.g.equals(((w70) ckVar).g)) {
             return false;
         }
-        if (!this.h.equals(((w70) bkVar).h)) {
+        if (!this.h.equals(((w70) ckVar).h)) {
             return false;
         }
-        if (!this.i.equals(((w70) bkVar).i)) {
+        if (!this.i.equals(((w70) ckVar).i)) {
             return false;
         }
-        if (!this.j.equals(((w70) bkVar).j)) {
+        if (!this.j.equals(((w70) ckVar).j)) {
             return false;
         }
-        if (this.k.equals(((w70) bkVar).k)) {
-            return this.l.equals(((w70) bkVar).l);
+        if (this.k.equals(((w70) ckVar).k)) {
+            return this.l.equals(((w70) ckVar).l);
         }
         return false;
     }

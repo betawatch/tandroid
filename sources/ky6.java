@@ -1,61 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class ky6 {
-    public final MediaSession a;
+public final class ky6 {
+    public final qy6 a;
     public final jy6 b;
-    public final ty6 c;
-    public final Bundle e;
-    public uh8 g;
-    public ArrayList h;
-    public tu6 i;
-    public byte j;
-    public int k;
-    public hy6 l;
-    public vz6 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+    public iy6 c = iy6.c;
+    public int d;
+    public long e;
 
-    public ky6(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        jy6 jy6Var = new jy6(this);
+    public ky6(qy6 qy6Var, jy6 jy6Var) {
+        this.a = qy6Var;
         this.b = jy6Var;
-        this.c = new ty6(a.getSessionToken(), jy6Var);
-        this.e = bundle;
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final hy6 b() {
-        hy6 hy6Var;
-        synchronized (this.d) {
-            hy6Var = this.l;
-        }
-        return hy6Var;
-    }
-
-    public vz6 c() {
-        vz6 vz6Var;
-        synchronized (this.d) {
-            vz6Var = this.m;
-        }
-        return vz6Var;
-    }
-
-    public void d(vz6 vz6Var) {
-        synchronized (this.d) {
-            this.m = vz6Var;
-        }
     }
 }

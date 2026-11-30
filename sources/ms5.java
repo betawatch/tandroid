@@ -1,37 +1,63 @@
 // default package
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ms5 implements Parcelable {
-    public static final Parcelable.Creator<ms5> CREATOR = new h31((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
+public final class ms5 {
+    public volatile Bitmap a;
+    public final int b;
     public final int c;
     public final int d;
 
-    public ms5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
-        this.c = i;
-        this.d = i2;
+    public ms5(int i, Bitmap bitmap) {
+        r0f.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        r0f.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
+    public static ms5 a(int i, Bitmap bitmap) {
+        laf b;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        ms5 ms5Var = new ms5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (fbf.class) {
+            b = fbf.b(new q9f());
+        }
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        bve bveVar = bve.b;
+        Task task = b.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b.i;
+        if (hashMap.get(bveVar) != null && elapsedRealtime3 - ((Long) hashMap.get(bveVar)).longValue() <= 30000) {
+            return ms5Var;
+        }
+        hashMap.put(bveVar, Long.valueOf(elapsedRealtime3));
+        hr2 hr2Var = new hr2();
+        hr2Var.c = use.b;
+        hr2Var.b = vte.b;
+        hr2Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        hr2Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        hr2Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        hr2Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        hr2Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        eue eueVar = new eue(hr2Var);
+        jwd jwdVar = new jwd((byte) 8);
+        jwdVar.d = eueVar;
+        irb.c(1, new xy1(b, new ylc(jwdVar), task.isSuccessful() ? (String) task.getResult() : a56.c.a(b.g)));
+        return ms5Var;
     }
 }

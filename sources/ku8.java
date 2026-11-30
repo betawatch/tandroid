@@ -1,57 +1,151 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ku8 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+public final class ku8 extends gg8 {
+    public final /* synthetic */ ProfileActivity a;
+
+    public ku8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
+    }
+
+    @Override // gg8, mg8
+    public final void F() {
+        this.a.f0.getImageReceiver().v0(true, true);
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ku8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
+    /* JADX WARN: Type inference failed for: r12v8, types: [de0] */
+    @Override // gg8, mg8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        boolean z3;
+        xt8 xt8Var;
+        int i2;
+        boolean z4;
+        long j;
+        xt8 xt8Var2;
+        xt8 xt8Var3;
+        sw8 sw8Var;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        if (fileLocation != null) {
+            ProfileActivity profileActivity = this.a;
+            if (profileActivity.Y.getScaleX() <= 0.96f || !z2) {
+                if (profileActivity.e1 != 0) {
+                    TLRPC.FileLocation fileLocation2 = null;
+                    boolean z5 = false;
+                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
+                    xt8Var = profileActivity.o0;
+                    if (xt8Var != null) {
+                        int realCount = xt8Var.getRealCount();
+                        i2 = 0;
+                        while (i2 < realCount) {
+                            mp5 G = profileActivity.o0.G(i2);
+                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
+                                z3 = true;
+                                break;
+                            }
+                            i2++;
+                        }
+                    }
+                    i2 = -1;
+                    if (z3) {
+                        wt8 wt8Var = profileActivity.f0;
+                        if (i2 >= 0 && (xt8Var2 = profileActivity.o0) != null && xt8Var2.getVisibility() == 0) {
+                            if (i2 != profileActivity.o0.getRealPosition() && (sw8Var = (xt8Var3 = profileActivity.o0).E0) != null) {
+                                xt8Var3.x(sw8Var.j() + i2, false);
+                            }
+                            ?? currentItemView = profileActivity.o0.getCurrentItemView();
+                            if (currentItemView != 0) {
+                                wt8Var = currentItemView;
+                                z4 = true;
+                                int[] iArr = new int[2];
+                                wt8Var.getLocationInWindow(iArr);
+                                ng8 ng8Var = new ng8();
+                                ng8Var.b = iArr[0];
+                                ng8Var.c = iArr[1];
+                                ng8Var.d = wt8Var;
+                                ImageReceiver imageReceiver = wt8Var.getImageReceiver();
+                                ng8Var.a = imageReceiver;
+                                j = profileActivity.e1;
+                                if (j == 0) {
+                                    ng8Var.f = j;
+                                } else {
+                                    long j2 = profileActivity.f1;
+                                    if (j2 != 0) {
+                                        ng8Var.f = -j2;
+                                    }
+                                }
+                                ng8Var.e = imageReceiver.p();
+                                ng8Var.g = -1L;
+                                ng8Var.h = wt8Var.getImageReceiver().z();
+                                ng8Var.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
+                                ng8Var.p = profileActivity.e1 != profileActivity.getUserConfig().n;
+                                if (!z4 && profileActivity.Y.getScaleX() > 0.96f) {
+                                    z5 = true;
+                                }
+                                ng8Var.r = z5;
+                                ng8Var.s = z4;
+                                return ng8Var;
+                            }
+                        }
+                        z4 = false;
+                        int[] iArr2 = new int[2];
+                        wt8Var.getLocationInWindow(iArr2);
+                        ng8 ng8Var2 = new ng8();
+                        ng8Var2.b = iArr2[0];
+                        ng8Var2.c = iArr2[1];
+                        ng8Var2.d = wt8Var;
+                        ImageReceiver imageReceiver2 = wt8Var.getImageReceiver();
+                        ng8Var2.a = imageReceiver2;
+                        j = profileActivity.e1;
+                        if (j == 0) {
+                        }
+                        ng8Var2.e = imageReceiver2.p();
+                        ng8Var2.g = -1L;
+                        ng8Var2.h = wt8Var.getImageReceiver().z();
+                        ng8Var2.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
+                        ng8Var2.p = profileActivity.e1 != profileActivity.getUserConfig().n;
+                        if (!z4) {
+                            z5 = true;
+                        }
+                        ng8Var2.r = z5;
+                        ng8Var2.s = z4;
+                        return ng8Var2;
+                    }
+                } else {
+                    TLRPC.FileLocation fileLocation22 = null;
+                    boolean z52 = false;
+                    if (fileLocation22 == null) {
+                    }
+                    xt8Var = profileActivity.o0;
+                    if (xt8Var != null) {
+                    }
+                    i2 = -1;
+                    if (z3) {
+                    }
+                }
             }
         }
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ku8) && this.f == ((ku8) obj).f;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public ku8(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public ku8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public ku8(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
+    @Override // gg8, mg8
+    public final void g(String str, String str2, boolean z) {
+        this.a.r0.p(str, str2, z);
     }
 }

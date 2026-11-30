@@ -1,230 +1,70 @@
 // default package
 
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.graphics.BitmapShader;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class op5 extends ip5 implements List, RandomAccess, j$.util.List {
-    public static final mp5 b = new mp5(rb9.e, 0);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class op5 {
+    public Paint A;
+    private Path B;
+    public boolean a;
+    public float b;
+    public long c;
+    public int d;
+    public BitmapShader e;
+    public lm f;
+    public p59 g;
+    public int[] h;
+    public BitmapShader i;
+    public Drawable j;
+    public BitmapShader k;
+    public Drawable l;
+    public Drawable m;
+    public BitmapShader n;
+    public Drawable o;
+    public float p;
+    public float q;
+    public BitmapShader r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public Drawable x;
+    public RectF y;
+    public ColorFilter z;
 
-    public static rb9 o(int i, Object[] objArr) {
-        return i == 0 ? rb9.e : new rb9(i, objArr);
-    }
-
-    public static lp5 p() {
-        return new lp5(4);
-    }
-
-    public static op5 q(Collection collection) {
-        if (!(collection instanceof ip5)) {
-            Object[] array = collection.toArray();
-            pxe.a(array.length, array);
-            return o(array.length, array);
+    public final void c() {
+        this.f = null;
+        this.g = null;
+        for (int i = 0; i < 4; i++) {
+            int[] iArr = this.h;
+            iArr[i] = iArr[i];
         }
-        op5 h = ((ip5) collection).h();
-        if (!h.m()) {
-            return h;
+        this.j = null;
+        this.i = null;
+        this.l = null;
+        this.k = null;
+        this.m = null;
+        this.n = null;
+        this.e = null;
+        this.o = null;
+        this.x = null;
+        this.z = null;
+    }
+
+    public final void d(Rect rect) {
+        if (rect != null) {
+            this.u = rect.left;
+            this.v = rect.top;
+            this.t = rect.width();
+            this.s = rect.height();
         }
-        Object[] array2 = h.toArray(ip5.a);
-        return o(array2.length, array2);
-    }
-
-    public static rb9 r(Object[] objArr) {
-        if (objArr.length == 0) {
-            return rb9.e;
-        }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        pxe.a(objArr2.length, objArr2);
-        return o(objArr2.length, objArr2);
-    }
-
-    public static rb9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
-        Object[] objArr = {l, l2, l3, l4, l5};
-        pxe.a(5, objArr);
-        return o(5, objArr);
-    }
-
-    public static rb9 u(Object obj) {
-        Object[] objArr = {obj};
-        pxe.a(1, objArr);
-        return o(1, objArr);
-    }
-
-    public static rb9 v(Object obj, Object obj2) {
-        Object[] objArr = {obj, obj2};
-        pxe.a(2, objArr);
-        return o(2, objArr);
-    }
-
-    public static rb9 w(Comparator comparator, List list) {
-        List list2;
-        comparator.getClass();
-        if (list instanceof Collection) {
-            list2 = list;
-        } else {
-            Iterator it = list.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            list2 = arrayList;
-        }
-        Object[] array = list2.toArray();
-        pxe.a(array.length, array);
-        Arrays.sort(array, comparator);
-        return o(array.length, array);
-    }
-
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // ip5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (!(list instanceof RandomAccess)) {
-                        Iterator it = iterator();
-                        Iterator it2 = list.iterator();
-                        while (it.hasNext()) {
-                            if (it2.hasNext() && sxe.a(it.next(), it2.next())) {
-                            }
-                        }
-                        return !it2.hasNext();
-                    }
-                    for (int i = 0; i < size; i++) {
-                        if (sxe.a(get(i), list.get(i))) {
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = ~(~(get(i2).hashCode() + (i * 31)));
-        }
-        return i;
-    }
-
-    @Override // ip5
-    public int i(int i, Object[] objArr) {
-        int size = size();
-        for (int i2 = 0; i2 < size; i2++) {
-            objArr[i + i2] = get(i2);
-        }
-        return i + size;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // ip5
-    /* renamed from: n */
-    public final mcc iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: s, reason: merged with bridge method [inline-methods] */
-    public final mp5 listIterator(int i) {
-        yye.m(i, size());
-        return isEmpty() ? b : new mp5(this, i);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: x, reason: merged with bridge method [inline-methods] */
-    public op5 subList(int i, int i2) {
-        yye.n(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? rb9.e : new np5(this, i, i3);
-    }
-
-    @Override // ip5
-    public final op5 h() {
-        return this;
     }
 }

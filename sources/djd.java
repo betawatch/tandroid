@@ -1,13 +1,35 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface djd {
-    ArrayList a(ir5 ir5Var);
+public final /* synthetic */ class djd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zjd b;
 
-    void zzb();
+    public /* synthetic */ djd(zjd zjdVar, byte b) {
+        this.a = b;
+        this.b = zjdVar;
+    }
 
-    void zzc();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zjd zjdVar = this.b;
+        switch (b) {
+            case 0:
+                gbb gbbVar = zjdVar.e;
+                qy6 qy6Var = (qy6) gbbVar.c;
+                if (qy6Var == null) {
+                    qy6Var = qy6.d((Context) gbbVar.b);
+                    gbbVar.c = qy6Var;
+                }
+                qy6Var.h(zjdVar);
+                break;
+            default:
+                zjdVar.n();
+                break;
+        }
+    }
 }

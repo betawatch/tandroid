@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public enum axb extends izb {
-    public axb() {
-        super("ScriptDataLessthanSign", 16);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class axb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ixb b;
+
+    public /* synthetic */ axb(ixb ixbVar, byte b) {
+        this.a = b;
+        this.b = ixbVar;
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d == '!') {
-            swbVar.h("<!");
-            swbVar.c = izb.J;
-        } else if (d == '/') {
-            swbVar.e();
-            swbVar.c = izb.H;
-        } else {
-            swbVar.h("<");
-            kk1Var.q();
-            swbVar.c = izb.f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ixb ixbVar = this.b;
+        switch (b) {
+            case 0:
+                ixbVar.b(false);
+                break;
+            case 1:
+                ixbVar.c();
+                break;
+            default:
+                ixbVar.b(false);
+                break;
         }
     }
 }

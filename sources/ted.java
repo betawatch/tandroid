@@ -1,61 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ted extends c4 {
-    public static final Parcelable.Creator<ted> CREATOR = new jcd((byte) 19);
-    public final die a;
-    public final die b;
-    public final die c;
-    public final int d;
+public final class ted extends j8d {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    public ted(die dieVar, die dieVar2, die dieVar3, int i) {
-        this.a = dieVar;
-        this.b = dieVar2;
-        this.c = dieVar3;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ted(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ted)) {
-            return false;
+    @Override // j8d
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                n4f.a(status, Boolean.valueOf(z), this.c);
+                break;
         }
-        ted tedVar = (ted) obj;
-        return txe.a(this.a, tedVar.a) && txe.a(this.b, tedVar.b) && txe.a(this.c, tedVar.c) && this.d == tedVar.d;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    @Override // j8d
+    public final void R(Status status, z48 z48Var) {
+        switch (this.b) {
+            case 0:
+                int i = n70.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(nvd.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(z48Var);
+                    break;
+                }
+        }
     }
 
-    public final String toString() {
-        die dieVar = this.a;
-        String b = ivd.b(dieVar == null ? null : dieVar.p());
-        die dieVar2 = this.b;
-        String b2 = ivd.b(dieVar2 == null ? null : dieVar2.p());
-        die dieVar3 = this.c;
-        String b3 = ivd.b(dieVar3 != null ? dieVar3.p() : null);
-        StringBuilder l = mqb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return ck9.l(l, this.d, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        die dieVar = this.a;
-        a1f.c(parcel, 1, dieVar == null ? null : dieVar.p());
-        die dieVar2 = this.b;
-        a1f.c(parcel, 2, dieVar2 == null ? null : dieVar2.p());
-        die dieVar3 = this.c;
-        a1f.c(parcel, 3, dieVar3 != null ? dieVar3.p() : null);
-        a1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        a1f.s(parcel, r);
+    @Override // j8d
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                n4f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

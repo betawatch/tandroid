@@ -1,24 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.lang.ref.WeakReference;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z52 extends qb0 {
-    public final /* synthetic */ a62 F;
+public final class z52 implements qv4 {
+    public final WeakReference a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z52(a62 a62Var, Context context) {
-        super(context);
-        this.F = a62Var;
+    public z52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    @Override // qb0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.w;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, TLObject.FLAG_30));
+    @Override // qv4
+    public final void a(nv4 nv4Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            rv4.a().c(this);
+            return;
+        }
+        boolean z = ChatAttachAlertPhotoLayout.x1;
+        if (chatAttachAlertPhotoLayout.H != null) {
+            if (nv4Var == chatAttachAlertPhotoLayout.X0 && chatAttachAlertPhotoLayout.Y0 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.Y0 = nv4Var;
+            hl.r(chatAttachAlertPhotoLayout.Z0);
+            chatAttachAlertPhotoLayout.S();
+        }
     }
 }

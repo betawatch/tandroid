@@ -1,51 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class rf5 extends AnimatorListenerAdapter {
+public final /* synthetic */ class rf5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ sf5 c;
+    public final /* synthetic */ tf5 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ rf5(sf5 sf5Var, boolean z, byte b) {
+    public /* synthetic */ rf5(tf5 tf5Var, String str, int i, byte b) {
         this.a = b;
-        this.c = sf5Var;
-        this.b = z;
+        this.b = tf5Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        jv1 jv1Var;
-        fu fuVar;
-        byte b = this.a;
-        boolean z = this.b;
-        sf5 sf5Var = this.c;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = null;
+        switch (this.a) {
             case 0:
-                f = z ? 1.0f : 0.0f;
-                sf5Var.x = f;
-                sf5Var.e.setTranslationY(f * gl.M(48.0f));
-                sf5Var.e.setPadding(0, 0, 0, (int) (sf5Var.x * gl.M(48.0f)));
-                break;
-            default:
-                f = z ? 1.0f : 0.0f;
-                sf5Var.F = f;
-                sf5Var.n.setScaleX(gl.S1(0.95f, 1.0f, f));
-                sf5Var.n.setScaleY(gl.S1(0.95f, 1.0f, sf5Var.F));
-                lr1 lr1Var = sf5Var.f;
-                if (lr1Var != null && (jv1Var = lr1Var.a) != null && (fuVar = jv1Var.a4) != null) {
-                    fuVar.setScaleX(gl.S1(1.0f, 0.95f, sf5Var.F));
-                    sf5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, sf5Var.F));
-                }
-                sf5Var.h.setAlpha(sf5Var.F);
-                if (!z) {
-                    sf5Var.h.setVisibility(8);
+                tf5 tf5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (tf5Var.e != null) {
+                    tf5Var.e = null;
+                    hl.d3(new rf5(tf5Var, str, i, (byte) 1));
                     break;
                 }
+                break;
+            default:
+                tf5 tf5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                tf5Var2.e = null;
+                if (!gd2.T(tf5Var2.x.P1) && tf5Var2.x.Q1 != null) {
+                    arrayList = new ArrayList(tf5Var2.x.Q1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.c(new nr6((Object) tf5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
+                } else {
+                    tf5Var2.h = false;
+                }
+                tf5Var2.d.g(str2, gd2.w(3, tf5Var2.x.P1), false, true, false, gd2.T(tf5Var2.x.P1) ? tf5Var2.x.P1.id : 0L, false, 2, i2);
                 break;
         }
     }

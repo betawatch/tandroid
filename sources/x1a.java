@@ -1,19 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class x1a extends y1a {
-    public final long d;
-    public final long e;
+import org.telegram.messenger.MediaController;
 
-    public x1a(v49 v49Var, long j, long j2, long j3, long j4) {
-        super(v49Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x1a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c2a b;
+
+    public /* synthetic */ x1a(c2a c2aVar, byte b) {
+        this.a = b;
+        this.b = c2aVar;
     }
 
-    @Override // y1a
-    public final y1a a() {
-        return new x1a(this.a, this.b, 0L, this.d, this.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c2a c2aVar = this.b;
+        switch (b) {
+            case 0:
+                x1a x1aVar = c2aVar.a0;
+                if (c2aVar.x != null) {
+                    c2aVar.b0 = r1.S() / c2aVar.x.U();
+                    b2a b2aVar = c2aVar.O;
+                    if (b2aVar != null) {
+                        b2aVar.Cc = (c2aVar.x.U() - c2aVar.x.S()) / 1000;
+                        c2aVar.O.W3();
+                        p2a seekBarWaveform = c2aVar.O.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = c2aVar.b0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            fc2 fc2Var = seekBarWaveform.n;
+                            if (fc2Var != null) {
+                                fc2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (c2aVar.x.c0()) {
+                        hl.r(x1aVar);
+                        hl.e3(x1aVar, 16L);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                c2aVar.c();
+                break;
+            case 2:
+                c2aVar.b();
+                break;
+            default:
+                if (c2aVar.d == null) {
+                    hl.d3(new x1a(c2aVar, (byte) 2));
+                    fc2 fc2Var2 = c2aVar.P;
+                    if (fc2Var2 != null) {
+                        fc2Var2.setVisibility(0);
+                        c2aVar.P.invalidate();
+                    }
+                }
+                MediaController.z().J0();
+                break;
+        }
     }
 }

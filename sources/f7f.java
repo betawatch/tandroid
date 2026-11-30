@@ -1,9 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class f7f {
-    public static int a(Object obj) {
-        return (int) (Integer.rotateLeft((int) ((obj == null ? 0 : obj.hashCode()) * (-862048943)), 15) * 461845907);
+public final class f7f {
+    public final sb4 a;
+    public final AtomicLong b;
+
+    public f7f(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new sb4(context, sb4.o, new gob("mlkit:vision"), x15.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new sb4(context, sb4.o, new gob("mlkit:natural_language"), x15.c);
+                break;
+        }
     }
 }

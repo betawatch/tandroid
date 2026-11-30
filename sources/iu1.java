@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class iu1 extends m01 {
-    public final /* synthetic */ ec2 d;
+    public final /* synthetic */ fc2 d;
     public final /* synthetic */ mu1 e;
 
-    public iu1(mu1 mu1Var, ec2 ec2Var) {
+    public iu1(mu1 mu1Var, fc2 fc2Var) {
         this.e = mu1Var;
-        this.d = ec2Var;
+        this.d = fc2Var;
     }
 
     @Override // m01
@@ -16,16 +16,16 @@ public final class iu1 extends m01 {
         if (z) {
             return;
         }
-        gl.e3(new bp1(this.e.a, (byte) 7), 250L);
+        hl.e3(new bp1(this.e.a, (byte) 7), 250L);
     }
 
     @Override // m01
     public final void d() {
         cv1 cv1Var = this.e.a;
-        ec2 ec2Var = this.d;
-        cv1Var.mc = ec2Var.getMessageObject().e1();
-        cv1Var.nc = 2;
-        cv1Var.oc = null;
-        ec2Var.invalidate();
+        fc2 fc2Var = this.d;
+        cv1Var.pc = fc2Var.getMessageObject().e1();
+        cv1Var.qc = 2;
+        cv1Var.rc = null;
+        fc2Var.invalidate();
     }
 }

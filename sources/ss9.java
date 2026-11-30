@@ -1,23 +1,15 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ss9 {
+    public final ts9 a;
+    public final int b;
+    public final float c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ss9 implements ut9 {
-    public final /* synthetic */ us9 a;
-
-    public ss9(us9 us9Var) {
-        this.a = us9Var;
-    }
-
-    @Override // ut9
-    public final void onRejoinRequested() {
-        gl.d3(new d89(this, (byte) 21));
-    }
-
-    @Override // ut9
-    public final void onStreamChannels(ArrayList arrayList) {
-        gl.d3(new ep9(this, arrayList, (byte) 13));
+    public ss9(ts9 ts9Var, ts9 ts9Var2, int i, float f) {
+        this.a = ts9Var;
+        this.b = i;
+        this.c = f;
     }
 }

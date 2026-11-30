@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class n80 extends k03 {
+public final class n80 extends l03 {
     public final String a;
     public final String b;
     public final String c;
@@ -55,10 +55,10 @@ public final class n80 extends k03 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof k03)) {
+        if (!(obj instanceof l03)) {
             return false;
         }
-        n80 n80Var = (n80) ((k03) obj);
+        n80 n80Var = (n80) ((l03) obj);
         if (!this.a.equals(n80Var.a) || !this.b.equals(n80Var.b)) {
             return false;
         }
@@ -167,6 +167,6 @@ public final class n80 extends k03 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return ck9.l(sb, this.l, "}");
+        return jl9.k(sb, this.l, "}");
     }
 }

@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gg1 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -32,7 +32,7 @@ public final /* synthetic */ class gg1 implements Runnable {
     public final /* synthetic */ Object x;
     public final /* synthetic */ Object y;
 
-    public /* synthetic */ gg1(d51 d51Var, TLObject tLObject, int i, long j, nx0 nx0Var, TL_payments.starRefProgram starrefprogram, long j2, boolean z, Context context, kqb kqbVar, TLRPC.User user, TLRPC.TL_error tL_error) {
+    public /* synthetic */ gg1(d51 d51Var, TLObject tLObject, int i, long j, nx0 nx0Var, TL_payments.starRefProgram starrefprogram, long j2, boolean z, Context context, trb trbVar, TLRPC.User user, TLRPC.TL_error tL_error) {
         this.n = d51Var;
         this.d = tLObject;
         this.b = i;
@@ -42,7 +42,7 @@ public final /* synthetic */ class gg1 implements Runnable {
         this.h = j2;
         this.e = z;
         this.w = context;
-        this.x = kqbVar;
+        this.x = trbVar;
         this.y = user;
         this.c = tL_error;
     }
@@ -68,12 +68,12 @@ public final /* synthetic */ class gg1 implements Runnable {
                 nx0 nx0Var = (nx0) obj5;
                 TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj4;
                 Context context = (Context) obj3;
-                kqb kqbVar = (kqb) obj2;
+                trb trbVar = (trb) obj2;
                 TLRPC.User user = (TLRPC.User) obj;
                 ((d51) obj6).setLoading(false);
                 if (!(tLObject instanceof TL_payments.connectedStarRefBots)) {
                     if (tL_error != null) {
-                        km8.u(nx0Var.F, kqbVar, tL_error, false);
+                        tn8.u(nx0Var.F, trbVar, tL_error, false);
                         break;
                     }
                 } else {
@@ -83,7 +83,7 @@ public final /* synthetic */ class gg1 implements Runnable {
                     long j2 = this.f;
                     ht0 d = g.d(j2);
                     int i2 = d.a;
-                    ce7.s1(i2).j4(connectedstarrefbots.users, false);
+                    ef7.s1(i2).j4(connectedstarrefbots.users, false);
                     d.c = 0;
                     d.h = false;
                     d.d = false;
@@ -98,7 +98,7 @@ public final /* synthetic */ class gg1 implements Runnable {
                     arrayList2.addAll(connectedstarrefbots.connected_bots);
                     d.d = connectedstarrefbots.connected_bots.isEmpty() || arrayList2.size() >= d.c;
                     d.h = false;
-                    ep7.f(i2).k(ep7.O3, Long.valueOf(d.b));
+                    lq7.f(i2).k(lq7.N3, Long.valueOf(d.b));
                     d.a();
                     nx0Var.dismiss();
                     int i3 = 0;
@@ -125,13 +125,13 @@ public final /* synthetic */ class gg1 implements Runnable {
                                 if (((TL_payments.starRefProgram) arrayList3.get(i4)).bot_id == j3) {
                                     arrayList3.remove(i4);
                                     e.c--;
-                                    ep7.f(e.a).k(ep7.N3, Long.valueOf(e.b));
+                                    lq7.f(e.a).k(lq7.M3, Long.valueOf(e.b));
                                 } else {
                                     i4++;
                                 }
                             }
                         }
-                        new e31(pg1.J0(context, i, connectedbotstarref, j2, kqbVar).F, kqbVar).V(Arrays.asList(user), sc6.M0(2131754320, null), sc6.M0(2131754321, null), null).j();
+                        new e31(pg1.J0(context, i, connectedbotstarref, j2, trbVar).F, trbVar).V(Arrays.asList(user), xd6.M0(2131754320, null), xd6.M0(2131754321, null), null).j();
                         break;
                     }
                 }
@@ -160,9 +160,9 @@ public final /* synthetic */ class gg1 implements Runnable {
                         y32Var.H = messages_messages.next_rate;
                         int i5 = k5Var.a;
                         n32 n32Var2 = n32Var;
-                        rg7.a0(i5).n1(messages_messages.users, messages_messages.chats, true, true);
-                        ce7.s1(i5).j4(messages_messages.users, false);
-                        ce7.s1(i5).c4(messages_messages.chats, false);
+                        uh7.a0(i5).n1(messages_messages.users, messages_messages.chats, true, true);
+                        ef7.s1(i5).j4(messages_messages.users, false);
+                        ef7.s1(i5).c4(messages_messages.chats, false);
                         if (!z) {
                             arrayList10.clear();
                             sparseArray.clear();
@@ -174,8 +174,8 @@ public final /* synthetic */ class gg1 implements Runnable {
                         int size = arrayList4.size();
                         int i7 = 0;
                         while (i7 < size) {
-                            y57 y57Var = (y57) arrayList4.get(i7);
-                            String str2 = y57Var.Y;
+                            a77 a77Var = (a77) arrayList4.get(i7);
+                            String str2 = a77Var.Y;
                             ArrayList arrayList11 = (ArrayList) hashMap.get(str2);
                             ArrayList arrayList12 = arrayList4;
                             if (arrayList11 == null) {
@@ -185,9 +185,9 @@ public final /* synthetic */ class gg1 implements Runnable {
                             } else {
                                 arrayList = arrayList11;
                             }
-                            arrayList.add(y57Var);
-                            arrayList10.add(y57Var);
-                            sparseArray.put(y57Var.e1(), y57Var);
+                            arrayList.add(a77Var);
+                            arrayList10.add(a77Var);
+                            sparseArray.put(a77Var.e1(), a77Var);
                             i7++;
                             arrayList4 = arrayList12;
                         }
@@ -197,17 +197,17 @@ public final /* synthetic */ class gg1 implements Runnable {
                         y32Var.W = arrayList10.size() >= i6;
                         if (arrayList10.isEmpty()) {
                             if (TextUtils.isEmpty(y32Var.L) && this.f == 0 && j == 0) {
-                                fsa fsaVar = m32Var.d;
-                                s76 s76Var = m32Var.e;
-                                fsaVar.setText(sc6.M0(2131745521, null));
-                                s76Var.setVisibility(0);
-                                s76Var.setText(sc6.M0(2131745526, null));
+                                nta ntaVar = m32Var.d;
+                                v86 v86Var = m32Var.e;
+                                ntaVar.setText(xd6.M0(2131745521, null));
+                                v86Var.setVisibility(0);
+                                v86Var.setText(xd6.M0(2131745526, null));
                             } else {
-                                fsa fsaVar2 = m32Var.d;
-                                s76 s76Var2 = m32Var.e;
-                                fsaVar2.setText(sc6.M0(2131745520, null));
-                                s76Var2.setVisibility(0);
-                                s76Var2.setText(sc6.M0(2131745527, null));
+                                nta ntaVar2 = m32Var.d;
+                                v86 v86Var2 = m32Var.e;
+                                ntaVar2.setText(xd6.M0(2131745520, null));
+                                v86Var2.setVisibility(0);
+                                v86Var2.setText(xd6.M0(2131745527, null));
                             }
                         }
                         if (!z) {
@@ -215,12 +215,12 @@ public final /* synthetic */ class gg1 implements Runnable {
                             if (arrayList5 != null) {
                                 arrayList9.addAll(arrayList5);
                             }
-                            if (str.length() >= 3 && (sc6.M0(2131745621, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
+                            if (str.length() >= 3 && (xd6.M0(2131745621, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
                                 int i8 = 0;
                                 while (true) {
                                     if (i8 >= arrayList9.size()) {
-                                        arrayList9.add(0, pdc.h(pdc.t0).f());
-                                    } else if (!(arrayList9.get(i8) instanceof TLRPC.User) || pdc.h(pdc.t0).f().id != ((TLRPC.User) arrayList9.get(i8)).id) {
+                                        arrayList9.add(0, wec.h(wec.t0).f());
+                                    } else if (!(arrayList9.get(i8) instanceof TLRPC.User) || wec.h(wec.t0).f().id != ((TLRPC.User) arrayList9.get(i8)).id) {
                                         i8++;
                                     }
                                 }
@@ -239,13 +239,13 @@ public final /* synthetic */ class gg1 implements Runnable {
                                     n32Var3.removeView(view);
                                 }
                                 if ((z32Var.K.getVisibility() == 0 && n32Var3.getChildCount() <= 1) || view != null) {
-                                    z32Var.getViewTreeObserver().addOnPreDrawListener(new w32(y32Var, (pl4) view, i9, (byte) 0));
+                                    z32Var.getViewTreeObserver().addOnPreDrawListener(new w32(y32Var, (ul4) view, i9, (byte) 0));
                                 }
                                 y32Var.f();
                                 break;
                             } else {
                                 View childAt = n32Var3.getChildAt(i10);
-                                if (childAt instanceof pl4) {
+                                if (childAt instanceof ul4) {
                                     i9 = RecyclerView.S(childAt);
                                     view = childAt;
                                 }
@@ -254,9 +254,9 @@ public final /* synthetic */ class gg1 implements Runnable {
                             }
                         }
                     } else {
-                        m32Var.d.setText(sc6.M0(2131745520, null));
+                        m32Var.d.setText(xd6.M0(2131745520, null));
                         m32Var.e.setVisibility(0);
-                        m32Var.e.setText(sc6.M0(2131745527, null));
+                        m32Var.e.setText(xd6.M0(2131745527, null));
                         m32Var.e(false, true);
                         break;
                     }

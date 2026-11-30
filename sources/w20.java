@@ -3,8 +3,8 @@
 import java.util.HashMap;
 import org.telegram.utils.recorder.audio.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class w20 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
@@ -20,7 +20,7 @@ public final /* synthetic */ class w20 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        ccc cccVar;
+        jdc jdcVar;
         byte b = 1;
         switch (this.a) {
             case 0:
@@ -82,47 +82,47 @@ public final /* synthetic */ class w20 implements Runnable {
                 }
                 break;
             case 2:
-                ((m92) this.d).h0(this.b, this.c);
+                ((n92) this.d).i0(this.b, this.c);
                 break;
             case 3:
-                ln3 ln3Var = (ln3) this.d;
+                on3 on3Var = (on3) this.d;
                 long j7 = this.b;
-                ln3Var.l(j7, Math.max(120L, this.c - j7));
+                on3Var.l(j7, Math.max(120L, this.c - j7));
                 break;
             case 4:
-                ce7 ce7Var = (ce7) this.d;
+                ef7 ef7Var = (ef7) this.d;
                 long j8 = this.b;
                 long j9 = this.c;
-                ej6 ej6Var = ce7Var.J1;
-                HashMap hashMap = ce7Var.L1;
+                ik6 ik6Var = ef7Var.J1;
+                HashMap hashMap = ef7Var.L1;
                 if (j8 == 0) {
-                    vd7 vd7Var = (vd7) ej6Var.f(j9);
-                    if (vd7Var != null) {
-                        ce7Var.P(vd7Var);
-                        ce7Var.I1.remove(vd7Var);
-                        ej6Var.l(j9);
+                    xe7 xe7Var = (xe7) ik6Var.f(j9);
+                    if (xe7Var != null) {
+                        ef7Var.P(xe7Var);
+                        ef7Var.I1.remove(xe7Var);
+                        ik6Var.l(j9);
                         break;
                     }
                 } else {
                     String str = j9 + "_" + j8;
-                    vd7 vd7Var2 = (vd7) hashMap.get(str);
-                    if (vd7Var2 != null) {
-                        ce7Var.P(vd7Var2);
-                        ce7Var.K1.remove(vd7Var2);
+                    xe7 xe7Var2 = (xe7) hashMap.get(str);
+                    if (xe7Var2 != null) {
+                        ef7Var.P(xe7Var2);
+                        ef7Var.K1.remove(xe7Var2);
                         hashMap.remove(str);
                         break;
                     }
                 }
                 break;
             default:
-                f0d f0dVar = (f0d) this.d;
+                x1d x1dVar = (x1d) this.d;
                 long j10 = this.b;
                 long j11 = this.c;
-                f0dVar.h = j10;
-                f0dVar.n = j11;
-                va vaVar = f0dVar.a;
-                if (vaVar != null && (cccVar = vaVar.g3) != null && vaVar.H) {
-                    cccVar.O(true);
+                x1dVar.h = j10;
+                x1dVar.n = j11;
+                wa waVar = x1dVar.a;
+                if (waVar != null && (jdcVar = waVar.g3) != null && waVar.H) {
+                    jdcVar.O(true);
                     break;
                 }
                 break;

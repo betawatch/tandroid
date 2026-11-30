@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class x50 implements us7 {
+public final class x50 implements cu7 {
     public static final x50 a = new x50();
-    public static final ob4 b = ob4.c("trigger");
+    public static final ub4 b = ub4.c("trigger");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        ((vs7) obj2).e(b, ((l80) ((pz2) obj)).a);
+        ((du7) obj2).e(b, ((l80) ((qz2) obj)).a);
     }
 }

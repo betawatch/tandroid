@@ -1,63 +1,152 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x46 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o56 b;
+public final class x46 extends Drawable {
+    public static final Paint k = new Paint();
+    public static TextPaint l;
+    public static TextPaint m;
+    public static TextPaint n;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public final boolean g;
+    public final TextPaint h;
+    public final trb j;
+    public final RectF a = new RectF();
+    public final StringBuilder f = new StringBuilder(5);
+    public float i = 1.0f;
 
-    public /* synthetic */ x46(o56 o56Var, byte b) {
-        this.a = b;
-        this.b = o56Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public x46(int i, trb trbVar) {
+        this.g = i;
+        this.j = trbVar;
+        if (i == 0) {
+            TextPaint textPaint = l;
+            if (textPaint == null) {
+                textPaint = new TextPaint(1);
+                l = textPaint;
+            }
+            textPaint.setTextSize(hl.M(28.0f));
+            k.setColor(xrb.v0(xrb.Ai, trbVar));
+            l.setColor(xrb.v0(xrb.Bi, trbVar));
+            this.h = l;
+            return;
+        }
+        if (i == 1) {
+            TextPaint textPaint2 = m;
+            if (textPaint2 == null) {
+                textPaint2 = new TextPaint(1);
+                m = textPaint2;
+            }
+            textPaint2.setColor(-1);
+            m.setTextSize(hl.M(13.0f));
+            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
+            this.h = m;
+            return;
+        }
+        TextPaint textPaint3 = n;
+        if (textPaint3 == null) {
+            textPaint3 = new TextPaint(1);
+            n = textPaint3;
+        }
+        textPaint3.setColor(-1);
+        n.setTextSize(xrb.d3.getTextSize() * 0.75f);
+        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
+        this.h = n;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        o56 o56Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new sh5(o56Var, tLObject, (byte) 28));
-                break;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    gl.d3(o56Var.C2);
-                    break;
-                }
-                break;
-            default:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
-                    int i = 0;
-                    while (true) {
-                        o56 o56Var2 = this.b;
-                        if (i >= min) {
-                            gl.d3(new a56((Object) o56Var2, (Object) arrayList, min, (Object) tL_messages_inactiveChats, (byte) 0));
-                            break;
-                        } else {
-                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
-                            int currentTime = (ConnectionsManager.getInstance(o56Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
-                            String G = currentTime < 30 ? sc6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? sc6.G(currentTime / 30, "Months", new Object[0]) : sc6.G(currentTime / 365, "Years", new Object[0]);
-                            if (fd2.n0(chat)) {
-                                arrayList.add(sc6.a0("InactiveChatSignature", null, 2131748957, sc6.G(chat.participants_count, "Members", new Object[0]), G));
-                            } else if (fd2.T(chat)) {
-                                arrayList.add(sc6.a0("InactiveChannelSignature", null, 2131748958, G));
-                            } else {
-                                arrayList.add(sc6.a0("InactiveChatSignature", null, 2131748957, sc6.G(chat.participants_count, "Members", new Object[0]), G));
-                            }
-                            i++;
-                        }
-                    }
-                }
-                break;
+    public final void a(String str) {
+        StringBuilder sb = this.f;
+        sb.setLength(0);
+        if (str != null && str.length() > 0) {
+            sb.append(str.substring(0, 1));
         }
+        if (sb.length() <= 0) {
+            this.b = null;
+            return;
+        }
+        try {
+            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, hl.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.b = staticLayout;
+            if (staticLayout.getLineCount() > 0) {
+                this.e = this.b.getLineLeft(0);
+                this.c = this.b.getLineWidth(0);
+                this.d = this.b.getLineBottom(0);
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds == null) {
+            return;
+        }
+        if (!this.g) {
+            int i = xrb.Ai;
+            trb trbVar = this.j;
+            int v0 = xrb.v0(i, trbVar);
+            Paint paint = k;
+            paint.setColor(v0);
+            this.h.setColor(xrb.v0(xrb.Bi, trbVar));
+            float f = bounds.left;
+            float f2 = bounds.top;
+            float f3 = bounds.right;
+            float f4 = bounds.bottom;
+            RectF rectF = this.a;
+            rectF.set(f, f2, f3, f4);
+            canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), paint);
+        }
+        canvas.save();
+        float f5 = this.i;
+        if (f5 != 1.0f) {
+            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
+        }
+        if (this.b != null) {
+            float width = bounds.width();
+            canvas.translate(dp1.z(width, this.c, 2.0f, bounds.left) - this.e, dp1.z(width, this.d, 2.0f, bounds.top));
+            this.b.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h.setAlpha(i);
+        k.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

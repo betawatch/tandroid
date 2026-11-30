@@ -1,108 +1,63 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class c05 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+public abstract class c05 extends Drawable {
+    public final Rect a = new Rect();
+    public d15 b = n05.f();
+    public int c = lq7.d4;
+    public float d;
+    public float e;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
-        } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
-        }
-        this.b++;
-        return rectF;
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
-    public final void b(float f, float f2, float f3) {
-        int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            }
-            d(i);
-        }
+    public int c() {
+        return 0;
     }
 
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
-        }
-        kr5.g(this.b, ck9.m(i, "index=", ", size="));
-        return null;
+    public int d() {
+        return 0;
     }
 
-    public final void d(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.b)) {
-            kr5.g(this.b, ck9.m(i, "index=", ", size="));
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(d15 d15Var);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
             return;
         }
-        int i3 = i2 - 1;
-        ArrayList arrayList = this.a;
-        RectF rectF = (RectF) arrayList.get(i);
-        if (i != i3) {
-            arrayList.set(i, (RectF) arrayList.get(i3));
-            arrayList.set(i3, rectF);
-        }
-        this.b = i3;
+        this.d = f;
+        this.e = f2;
+        h();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public abstract boolean j();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
         }
-        if (obj instanceof c05) {
-            c05 c05Var = (c05) obj;
-            if (this.b == c05Var.b) {
-                for (int i = 0; i < this.b; i++) {
-                    if (((RectF) this.a.get(i)).equals(c05Var.a.get(i))) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
-        }
-        return i;
+    public abstract void updateColors();
+
+    public void h() {
     }
 }

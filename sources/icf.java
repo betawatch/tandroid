@@ -1,51 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class icf extends imf {
-    private static final icf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        icf icfVar = new icf();
-        zzb = icfVar;
-        imf.e(icf.class, icfVar);
+public abstract class icf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = ocf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    wd6.i(jl9.j(i2, "negative size: "));
+                    return;
+                }
+                a = ocf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public static gcf l() {
-        return (gcf) zzb.j();
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ocf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    public static /* synthetic */ void m(icf icfVar, int i) {
-        icfVar.zzd |= 2;
-        icfVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(icf icfVar, int i) {
-        icfVar.zze = i - 1;
-        icfVar.zzd |= 1;
-    }
-
-    @Override // imf
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return ocf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 2) {
-            return new fof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", cdf.y, "zzf"});
+        if (i2 >= 0) {
+            return ocf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 3) {
-            return new icf();
-        }
-        if (i2 == 4) {
-            return new gcf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        wd6.i(jl9.j(i2, "negative size: "));
+        return null;
     }
 }

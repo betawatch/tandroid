@@ -13,15 +13,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class CastDevice extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<CastDevice> CREATOR = new q7f((byte) 21);
+    public static final Parcelable.Creator<CastDevice> CREATOR = new i9f((byte) 21);
     public final String E;
     public final byte[] F;
     public final String G;
     public final boolean H;
-    public final opf I;
+    public final grf I;
     public final Integer J;
     public final String a;
     public final String b;
@@ -37,7 +37,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
     public final String x;
     public final int y;
 
-    public CastDevice(String str, String str2, String str3, String str4, String str5, int i, ArrayList arrayList, int i2, int i3, String str6, String str7, int i4, String str8, byte[] bArr, String str9, boolean z, opf opfVar, Integer num) {
+    public CastDevice(String str, String str2, String str3, String str4, String str5, int i, ArrayList arrayList, int i2, int i3, String str6, String str7, int i4, String str8, byte[] bArr, String str9, boolean z, grf grfVar, Integer num) {
         this.a = str == null ? "" : str;
         str2 = str2 == null ? "" : str2;
         this.b = str2;
@@ -62,7 +62,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         this.F = bArr;
         this.G = str9;
         this.H = z;
-        this.I = opfVar;
+        this.I = grfVar;
         this.J = num;
     }
 
@@ -79,16 +79,16 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         return (this.r & i) == i;
     }
 
-    public final opf d() {
-        opf opfVar = this.I;
-        if (opfVar == null) {
+    public final grf d() {
+        grf grfVar = this.I;
+        if (grfVar == null) {
             boolean c = c(32);
             boolean c2 = c(64);
             if (c || c2) {
-                return new opf(1, false, false);
+                return new grf(1, false, false);
             }
         }
-        return opfVar;
+        return grfVar;
     }
 
     public final boolean equals(Object obj) {
@@ -139,30 +139,30 @@ public class CastDevice extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.l(parcel, 4, this.d);
-        a1f.l(parcel, 5, this.e);
-        a1f.l(parcel, 6, this.f);
-        a1f.q(parcel, 7, 4);
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.l(parcel, 4, this.d);
+        u2f.l(parcel, 5, this.e);
+        u2f.l(parcel, 6, this.f);
+        u2f.q(parcel, 7, 4);
         parcel.writeInt(this.h);
-        a1f.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
-        a1f.q(parcel, 9, 4);
+        u2f.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
+        u2f.q(parcel, 9, 4);
         parcel.writeInt(this.r);
-        a1f.q(parcel, 10, 4);
+        u2f.q(parcel, 10, 4);
         parcel.writeInt(this.s);
-        a1f.l(parcel, 11, this.w);
-        a1f.l(parcel, 12, this.x);
-        a1f.q(parcel, 13, 4);
+        u2f.l(parcel, 11, this.w);
+        u2f.l(parcel, 12, this.x);
+        u2f.q(parcel, 13, 4);
         parcel.writeInt(this.y);
-        a1f.l(parcel, 14, this.E);
-        a1f.c(parcel, 15, this.F);
-        a1f.l(parcel, 16, this.G);
-        a1f.q(parcel, 17, 4);
+        u2f.l(parcel, 14, this.E);
+        u2f.c(parcel, 15, this.F);
+        u2f.l(parcel, 16, this.G);
+        u2f.q(parcel, 17, 4);
         parcel.writeInt(this.H ? 1 : 0);
-        a1f.k(parcel, 18, d(), i);
-        a1f.i(parcel, 19, this.J);
-        a1f.s(parcel, r);
+        u2f.k(parcel, 18, d(), i);
+        u2f.i(parcel, 19, this.J);
+        u2f.s(parcel, r);
     }
 }

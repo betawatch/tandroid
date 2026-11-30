@@ -1,53 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class k7a extends x99 {
-    public final PointF a = new PointF();
-    public final /* synthetic */ l7a b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class k7a {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public k7a(l7a l7aVar) {
-        this.b = l7aVar;
+    public k7a(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // x99
-    public final void e(Canvas canvas, RecyclerView recyclerView) {
-        float f;
-        vs8 vs8Var;
-        float height = recyclerView.getHeight();
-        float width = recyclerView.getWidth();
-        l7a l7aVar = this.b;
-        g7a g7aVar = l7aVar.o2;
-        f7a f7aVar = l7aVar.c2;
-        l99 l99Var = l7aVar.n1;
-        PointF pointF = this.a;
-        float f2 = 0.0f;
-        if (plc.b(f7aVar, l99Var, pointF)) {
-            float f3 = pointF.x;
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(0.0f, pointF.y + f7aVar.getMeasuredHeight());
-            f = f3;
-            width = f7aVar.getMeasuredWidth() + f3;
-        } else {
-            f = 0.0f;
-        }
-        if (plc.b(g7aVar, l99Var, pointF)) {
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(f2, pointF.y + g7aVar.getMeasuredHeight() + gl.M(12.0f));
-        }
-        if (height >= f2 || (vs8Var = f7aVar.M) == null) {
-            return;
-        }
-        float height2 = (f2 - height) / vs8Var.getHeight();
-        canvas.save();
-        canvas.clipRect(f, height, width, f2);
-        canvas.translate(f, height);
-        canvas.scale(height2, height2);
-        f7aVar.M.draw(canvas);
-        canvas.restore();
+    /* JADX WARN: Multi-variable type inference failed */
+    public k7a(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public k7a(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

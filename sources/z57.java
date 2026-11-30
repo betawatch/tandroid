@@ -1,34 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Path;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class z57 extends y57 {
-    public final /* synthetic */ byte u3;
-    public final /* synthetic */ c67 v3;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class z57 {
+    Path a = new Path();
+    public final Rect b = new Rect();
+    public boolean c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public z57(c67 c67Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.v3 = c67Var;
-        this.u3 = i2;
-    }
-
-    @Override // y57
-    public final boolean m5() {
-        if (this.v3.k) {
-            return false;
-        }
-        return super.m5();
-    }
-
-    @Override // y57
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.u3 == 2) {
-            this.v3.b(this);
-        }
+    public final boolean a(Rect rect, boolean z, boolean z2) {
+        Rect rect2 = this.b;
+        boolean z3 = (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) ? false : true;
+        this.c = z2;
+        this.d = z;
+        rect2.set(rect);
+        return z3;
     }
 }

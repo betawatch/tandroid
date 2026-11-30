@@ -1,87 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class job extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+public final /* synthetic */ class job implements fd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lob b;
 
-    public job(Context context) {
-        super(context);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        km8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((sc6.a0 ? 5 : 3) | 16);
-        addView(textView, que.d(-2, -1.0f, (sc6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((sc6.a0 ? 3 : 5) | 16);
-        addView(textView2, que.d(-2, -1.0f, (sc6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public /* synthetic */ job(lob lobVar, byte b) {
+        this.a = b;
+        this.b = lobVar;
     }
 
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
+    @Override // fd
+    public final void u(id idVar, int i) {
+        byte b = this.a;
+        lob lobVar = this.b;
+        switch (b) {
+            case 0:
+                lobVar.a();
+                break;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lobVar.getContext());
+                String M0 = xd6.M0(2131743623, null);
+                id idVar2 = alertDialog$Builder.a;
+                idVar2.U = M0;
+                idVar2.S = xd6.M0(R.string.AppName, null);
+                alertDialog$Builder.j(xd6.M0(2131751609, null), new job(lobVar, (byte) 2));
+                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                alertDialog$Builder.o();
+                break;
+            default:
+                id idVar3 = new id(3, null, lobVar.getContext());
+                idVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(lobVar.d).sendRequest(deleteaccount, new bwa(lobVar, idVar3, (byte) 12));
+                idVar3.show();
+                break;
         }
-        if (z) {
-            int i = pqb.G6;
-            setTag(Integer.valueOf(i));
-            nrb.X(textView, i, null);
-            nrb.X(textView2, i, null);
-            textView.setTypeface(gl.o());
-            textView2.setTypeface(gl.o());
-        } else {
-            int i2 = pqb.z6;
-            setTag(Integer.valueOf(i2));
-            nrb.X(textView, i2, null);
-            nrb.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
-        }
-        requestLayout();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - gl.M(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
     }
 }

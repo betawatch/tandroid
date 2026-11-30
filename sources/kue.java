@@ -1,66 +1,48 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class kue extends r6d implements IInterface {
-    public final int b;
-
-    public kue(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        vye.b(bArr.length == 25);
-        this.b = Arrays.hashCode(bArr);
+public abstract class kue {
+    public static void a(nob nobVar, nob nobVar2, int i) {
+        if (nobVar == null || nobVar2 == null || nobVar == nobVar2) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(nobVar.g);
+        hl6 hl6Var = (hl6) nobVar.f;
+        hl6 hl6Var2 = (hl6) nobVar2.f;
+        while (hl6Var != hl6Var2) {
+            sb.append(((nob) hl6Var).g);
+            hl6 hl6Var3 = (hl6) hl6Var.f;
+            hl6Var.g();
+            hl6Var = hl6Var3;
+        }
+        nobVar.g = sb.toString();
     }
 
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            l07.e(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
-
-    @Override // r6d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            ws7 ws7Var = new ws7(T());
-            parcel2.writeNoException();
-            aod.b(parcel2, ws7Var);
-            return true;
-        }
-        if (i != 2) {
-            return false;
-        }
-        parcel2.writeNoException();
-        parcel2.writeInt(this.b);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof kue) {
-            try {
-                kue kueVar = (kue) obj;
-                if (kueVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) ws7.U(new ws7(kueVar.T())));
+    public static void b(hl6 hl6Var, hl6 hl6Var2) {
+        nob nobVar = null;
+        nob nobVar2 = null;
+        int i = 0;
+        while (hl6Var != null) {
+            if (hl6Var instanceof nob) {
+                nobVar2 = (nob) hl6Var;
+                if (nobVar == null) {
+                    nobVar = nobVar2;
                 }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
+                i = nobVar2.g.length() + i;
+            } else {
+                a(nobVar, nobVar2, i);
+                nobVar = null;
+                nobVar2 = null;
+                i = 0;
+            }
+            if (hl6Var == hl6Var2) {
+                break;
+            } else {
+                hl6Var = (hl6) hl6Var.f;
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+        a(nobVar, nobVar2, i);
     }
 }

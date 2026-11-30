@@ -1,29 +1,20 @@
 // default package
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class l13 extends c4 {
-    public static final Parcelable.Creator<l13> CREATOR = new h31((byte) 12);
-    public final String a;
+public abstract class l13 {
+    public final Bundle a;
     public final Bundle b;
+    public final j5 c;
 
-    public l13(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        this.a = str;
-        this.b = bundle;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 1, this.a);
-        a1f.b(parcel, 2, this.b);
-        a1f.s(parcel, r);
+    public l13(Bundle bundle, Bundle bundle2, j5 j5Var) {
+        this.a = bundle;
+        this.b = bundle2;
+        this.c = j5Var;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
     }
 }

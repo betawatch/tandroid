@@ -4,7 +4,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bi1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -21,19 +21,19 @@ public final /* synthetic */ class bi1 implements RequestDelegate {
         ii1 ii1Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new a31(ii1Var, tLObject, (byte) 26));
+                hl.d3(new a31(ii1Var, tLObject, (byte) 26));
                 break;
             case 1:
-                gl.d3(new a31(ii1Var, tL_error, (byte) 25));
+                hl.d3(new a31(ii1Var, tL_error, (byte) 25));
                 break;
             case 2:
                 if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    gl.d3(new zh1(ii1Var, (byte) 3));
+                    hl.d3(new zh1(ii1Var, (byte) 3));
                     break;
                 }
                 break;
             default:
-                gl.d3(new tu0(ii1Var, tL_error, tLObject, (byte) 20));
+                hl.d3(new tu0(ii1Var, tL_error, tLObject, (byte) 20));
                 break;
         }
     }

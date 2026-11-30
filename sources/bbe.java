@@ -1,51 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bbe extends hbe {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ hbe w;
+public final class bbe extends uwe {
+    private static final bbe zzf;
+    private static volatile j5f zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bbe(hbe hbeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = hbeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        bbe bbeVar = new bbe();
+        zzf = bbeVar;
+        uwe.g(bbe.class, bbeVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        f9f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // y6d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // y6d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // y6d
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override // hbe, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final hbe subList(int i, int i2) {
-        f9f.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    /* JADX WARN: Type inference failed for: r2v12, types: [j5f, java.lang.Object] */
+    @Override // uwe
+    public final Object d(int i) {
+        j5f j5fVar;
+        switch (sbe.a[i - 1]) {
+            case 1:
+                return new bbe();
+            case 2:
+                return new gae(zzf);
+            case 3:
+                return new y5f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                j5f j5fVar2 = zzg;
+                if (j5fVar2 != null) {
+                    return j5fVar2;
+                }
+                synchronized (bbe.class) {
+                    j5f j5fVar3 = zzg;
+                    j5fVar = j5fVar3;
+                    if (j5fVar3 == null) {
+                        ?? pweVar = new pwe();
+                        zzg = pweVar;
+                        j5fVar = pweVar;
+                    }
+                }
+                return j5fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                p4d.b();
+            case 7:
+                return null;
+        }
     }
 }

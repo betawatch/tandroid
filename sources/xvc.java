@@ -1,41 +1,29 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xvc implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cwc b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class xvc {
+    public final yvc a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile wvc e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    public /* synthetic */ xvc(cwc cwcVar, byte b) {
-        this.a = b;
-        this.b = cwcVar;
-    }
-
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        cwc cwcVar = this.b;
-        switch (b) {
-            case 0:
-                cwcVar.f0((gfc) obj);
-                break;
-            case 1:
-                String str = (String) obj;
-                if (str == null) {
-                    w21 I = e31.b0(cwcVar).I(R.raw.contact_check, sc6.M0(2131742831, null), sc6.M0(2131742829, null));
-                    I.j = 5000;
-                    I.j();
-                    cwcVar.a.g3.O(true);
-                    break;
-                } else {
-                    e31.b0(cwcVar).f0(str, false);
-                    break;
-                }
-            default:
-                cwcVar.c0((Boolean) obj);
-                break;
-        }
+    public xvc(yvc yvcVar, Surface surface, int i) {
+        this.a = yvcVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

@@ -1,39 +1,42 @@
 // default package
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class rba implements View.OnClickListener {
-    public final /* synthetic */ hda a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ SessionsActivity c;
-    public final /* synthetic */ sba d;
+public final class rba extends FrameLayout {
+    public final /* synthetic */ uba a;
 
-    public rba(sba sbaVar, hda hdaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
-        this.d = sbaVar;
-        this.a = hdaVar;
-        this.b = tL_authorization;
-        this.c = sessionsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rba(uba ubaVar, Context context) {
+        super(context);
+        this.a = ubaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.m1.getParentActivity());
-        String M0 = sc6.M0(2131743849, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.U = M0;
-        hdVar.S = sc6.M0(2131754058, null);
-        alertDialog$Builder.j(sc6.M0(2131743854, null), new n68((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
-        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-        this.c.showDialog(hdVar);
-        TextView textView = (TextView) hdVar.c(-1);
-        if (textView != null) {
-            nrb.X(textView, pqb.q7, null);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        uba ubaVar = this.a;
+        View contentView = ubaVar.getContentView();
+        int[] iArr = new int[2];
+        contentView.getLocationInWindow(iArr);
+        iArr[0] = iArr[0] + ubaVar.E;
+        iArr[1] = iArr[1] + ubaVar.F;
+        getLocationInWindow(new int[2]);
+        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
+            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
+                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+                    motionEvent.offsetLocation(r2[0] - iArr[0], (hl.m + r2[1]) - iArr[1]);
+                    return contentView.dispatchTouchEvent(motionEvent);
+                }
+            }
         }
+        if (!ubaVar.A && !ubaVar.D) {
+            ubaVar.D = true;
+            ubaVar.l(new pta[0]);
+        }
+        return true;
     }
 }

@@ -1,6 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface mn3 {
+public final class mn3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
+
+    public mn3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(hl.O(1.25f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + hl.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - hl.M(f2));
+        this.b.lineTo(hl.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + hl.M(f2));
+        canvas.drawPath(this.b, paint2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return hl.M(this.c + 3.0f + 1.0f);
+    }
 }

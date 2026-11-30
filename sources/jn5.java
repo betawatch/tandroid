@@ -1,19 +1,25 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class jn5 extends wh7 implements in5 {
-    public final j94 f;
-
-    public jn5(vj6 vj6Var, Executor executor, j94 j94Var) {
-        super(vj6Var, executor);
-        this.f = j94Var;
+public abstract class jn5 extends j8d {
+    public jn5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
-    @Override // uv7
-    public final j94[] a() {
-        return new j94[]{this.f};
+    public abstract void T(Status status);
+
+    @Override // j8d
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
+        }
+        Status status = (Status) kbd.a(parcel, Status.CREATOR);
+        kbd.d(parcel);
+        T(status);
+        return true;
     }
 }

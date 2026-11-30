@@ -1,59 +1,89 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class jx2 extends qf0 {
-    private final vx2 _context;
-    private transient ix2 intercepted;
+public final class jx2 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
 
-    public jx2(ix2 ix2Var) {
-        this(ix2Var, ix2Var != null ? ix2Var.getContext() : null);
+    public jx2(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    @Override // ix2
-    public vx2 getContext() {
-        vx2 vx2Var = this._context;
-        vx2Var.getClass();
-        return vx2Var;
-    }
-
-    public final ix2 intercepted() {
-        ix2 ix2Var = this.intercepted;
-        if (ix2Var != null) {
-            return ix2Var;
-        }
-        yx2 yx2Var = (yx2) getContext().get(zj2.b);
-        ix2 ip3Var = yx2Var != null ? new ip3(yx2Var, this) : this;
-        this.intercepted = ip3Var;
-        return ip3Var;
-    }
-
-    @Override // qf0
-    public void releaseIntercepted() {
-        Unsafe unsafe;
-        long j;
-        ix2 ix2Var = this.intercepted;
-        if (ix2Var != null && ix2Var != this) {
-            tx2 tx2Var = getContext().get(zj2.b);
-            tx2Var.getClass();
-            ip3 ip3Var = (ip3) ix2Var;
-            do {
-                unsafe = ex.a;
-                j = ip3.n;
-            } while (unsafe.getObjectVolatile(ip3Var, j) == iac.b);
-            Object objectVolatile = unsafe.getObjectVolatile(ip3Var, j);
-            xa1 xa1Var = objectVolatile instanceof xa1 ? (xa1) objectVolatile : null;
-            if (xa1Var != null) {
-                xa1Var.n();
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
             }
         }
-        this.intercepted = gq2.b;
+        this.b.applyStyle(this.a, true);
     }
 
-    public jx2(ix2 ix2Var, vx2 vx2Var) {
-        super(ix2Var);
-        this._context = vx2Var;
+    @Override // android.content.ContextWrapper
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources != null) {
+            return resources;
+        }
+        Resources resources2 = super.getResources();
+        this.d = resources2;
+        return resources2;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Object getSystemService(String str) {
+        if (!"layout_inflater".equals(str)) {
+            return getBaseContext().getSystemService(str);
+        }
+        LayoutInflater layoutInflater = this.c;
+        if (layoutInflater != null) {
+            return layoutInflater;
+        }
+        LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+        this.c = cloneInContext;
+        return cloneInContext;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = R.style.Theme_AppCompat_Light;
+        }
+        a();
+        return this.b;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

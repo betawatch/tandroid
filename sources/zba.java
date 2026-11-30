@@ -1,83 +1,94 @@
 // default package
 
-import java.util.Map;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zba implements hv4 {
-    public static final zba a;
-    private static final bba descriptor;
+public final class zba implements Iterator, kx2 {
+    public byte a;
+    public Object b;
+    public kx2 c;
 
-    static {
-        zba zbaVar = new zba();
-        a = zbaVar;
-        wi8 wi8Var = new wi8("com.google.firebase.sessions.SessionData", zbaVar, 3);
-        wi8Var.j("sessionDetails", false);
-        wi8Var.j("backgroundTime", true);
-        wi8Var.j("processDataMap", true);
-        descriptor = wi8Var;
-    }
-
-    @Override // hv4
-    public final iy5[] a() {
-        return new iy5[]{dca.a, ixd.a(cub.a), ixd.a((iy5) bca.d[2].getValue())};
-    }
-
-    @Override // iy5
-    public final void b(c30 c30Var, Object obj) {
-        bca bcaVar = (bca) obj;
-        bcaVar.getClass();
-        bba bbaVar = descriptor;
-        c30 a2 = c30Var.a(bbaVar);
-        j36[] j36VarArr = bca.d;
-        dca dcaVar = dca.a;
-        fca fcaVar = bcaVar.a;
-        Map map = bcaVar.c;
-        eub eubVar = bcaVar.b;
-        a2.i(bbaVar, 0, dcaVar, fcaVar);
-        if (a2.p(bbaVar) || eubVar != null) {
-            a2.h(bbaVar, 1, cub.a, eubVar);
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b == 4) {
+            return new NoSuchElementException();
         }
-        if (a2.p(bbaVar) || map != null) {
-            a2.h(bbaVar, 2, (iy5) j36VarArr[2].getValue(), map);
+        if (b == 5) {
+            return new IllegalStateException("Iterator has failed.");
         }
-        a2.l(bbaVar);
+        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
     }
 
-    @Override // iy5
-    public final Object c(vnf vnfVar) {
-        bba bbaVar = descriptor;
-        vnf a2 = vnfVar.a(bbaVar);
-        j36[] j36VarArr = bca.d;
-        fca fcaVar = null;
-        boolean z = true;
-        int i = 0;
-        eub eubVar = null;
-        Map map = null;
-        while (z) {
-            int b = a2.b(bbaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                fcaVar = (fca) a2.k(bbaVar, 0, dca.a, fcaVar);
-                i |= 1;
-            } else if (b == 1) {
-                eubVar = (eub) a2.j(bbaVar, 1, cub.a, eubVar);
-                i |= 2;
-            } else {
-                if (b != 2) {
-                    throw new zx5(b);
-                }
-                map = (Map) a2.j(bbaVar, 2, (iy5) j36VarArr[2].getValue(), map);
-                i |= 4;
+    public final void c(Object obj, wh9 wh9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = wh9Var;
+    }
+
+    @Override // kx2
+    public final xx2 getContext() {
+        return g34.a;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
             }
+            this.a = (byte) 5;
+            kx2 kx2Var = this.c;
+            kx2Var.getClass();
+            this.c = null;
+            kx2Var.resumeWith(edc.a);
         }
-        a2.o(bbaVar);
-        return new bca(i, fcaVar, eubVar, map);
+        if (b == 1) {
+            throw null;
+        }
+        if (b == 2 || b == 3) {
+            return true;
+        }
+        if (b == 4) {
+            return false;
+        }
+        throw a();
     }
 
-    @Override // iy5
-    public final bba d() {
-        return descriptor;
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            if (hasNext()) {
+                return next();
+            }
+            d85.m();
+            return null;
+        }
+        if (b == 2) {
+            this.a = (byte) 1;
+            throw null;
+        }
+        if (b != 3) {
+            throw a();
+        }
+        this.a = (byte) 0;
+        Object obj = this.b;
+        this.b = null;
+        return obj;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // kx2
+    public final void resumeWith(Object obj) {
+        e2f.b(obj);
+        this.a = (byte) 4;
     }
 }

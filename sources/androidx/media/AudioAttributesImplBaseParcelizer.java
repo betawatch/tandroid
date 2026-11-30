@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(pgc pgcVar) {
+    public static AudioAttributesImplBase read(xhc xhcVar) {
         AudioAttributesImplBase audioAttributesImplBase = new AudioAttributesImplBase();
-        audioAttributesImplBase.a = pgcVar.f(audioAttributesImplBase.a, 1);
-        audioAttributesImplBase.b = pgcVar.f(audioAttributesImplBase.b, 2);
-        audioAttributesImplBase.c = pgcVar.f(audioAttributesImplBase.c, 3);
-        audioAttributesImplBase.d = pgcVar.f(audioAttributesImplBase.d, 4);
+        audioAttributesImplBase.a = xhcVar.f(audioAttributesImplBase.a, 1);
+        audioAttributesImplBase.b = xhcVar.f(audioAttributesImplBase.b, 2);
+        audioAttributesImplBase.c = xhcVar.f(audioAttributesImplBase.c, 3);
+        audioAttributesImplBase.d = xhcVar.f(audioAttributesImplBase.d, 4);
         return audioAttributesImplBase;
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, pgc pgcVar) {
-        pgcVar.getClass();
-        pgcVar.j(audioAttributesImplBase.a, 1);
-        pgcVar.j(audioAttributesImplBase.b, 2);
-        pgcVar.j(audioAttributesImplBase.c, 3);
-        pgcVar.j(audioAttributesImplBase.d, 4);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, xhc xhcVar) {
+        xhcVar.getClass();
+        xhcVar.j(audioAttributesImplBase.a, 1);
+        xhcVar.j(audioAttributesImplBase.b, 2);
+        xhcVar.j(audioAttributesImplBase.c, 3);
+        xhcVar.j(audioAttributesImplBase.d, 4);
     }
 }

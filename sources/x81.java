@@ -3,26 +3,26 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x81 implements efc, ffc, it7 {
+public final /* synthetic */ class x81 implements lgc, mgc, qu7 {
     public final /* synthetic */ k91 a;
 
     public /* synthetic */ x81(k91 k91Var) {
         this.a = k91Var;
     }
 
-    @Override // it7
-    public final i5d S(View view, i5d i5dVar) {
-        return this.a.onInsetsInternal(view, i5dVar);
+    @Override // qu7
+    public final a7d O(View view, a7d a7dVar) {
+        return this.a.onInsetsInternal(view, a7dVar);
     }
 
-    @Override // ffc
-    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
+    @Override // mgc
+    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
         boolean z;
-        Object obj = tacVar.H;
+        Object obj = accVar.H;
         if (obj instanceof h91) {
-            this.a.Y(((h91) obj).c, (g91) view);
+            this.a.Z(((h91) obj).c, (g91) view);
             z = true;
         } else {
             z = false;
@@ -30,8 +30,8 @@ public final /* synthetic */ class x81 implements efc, ffc, it7 {
         return Boolean.valueOf(z);
     }
 
-    @Override // efc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.h0((tac) obj, (View) obj2);
+    @Override // lgc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.i0((acc) obj, (View) obj2);
     }
 }

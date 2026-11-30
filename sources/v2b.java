@@ -1,93 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class v2b {
-    public static final v2b f = new v2b(owb.b, 0, 0, 0);
-    public final int a;
-    public final owb b;
-    public final int c;
-    public final int d;
-    public final byte e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    public v2b(owb owbVar, int i, int i2, int i3) {
-        this.b = owbVar;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i2 > 62 ? (byte) 21 : i2 > 31 ? (byte) 20 : i2 > 0 ? (byte) 10 : (byte) 0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class v2b extends FrameLayout {
+    public final trb a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final in e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final mm r;
+
+    public v2b(Context context, trb trbVar) {
+        super(context);
+        this.r = new mm(this, 0L, 500L, v43.h);
+        this.a = trbVar;
+        Drawable e = b00.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        vsb.x(this, e, xrb.h5, trbVar, PorterDuff.Mode.SRC_IN);
+        this.c = b00.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        tn8.v(textView, 1, 15.0f);
+        vsb.X(textView, xrb.G6, trbVar);
+        addView(textView, rwe.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        in inVar = new in(context, false, false, false);
+        this.e = inVar;
+        inVar.setTextSize(hl.M(15.0f));
+        vsb.U(inVar, xrb.z6, trbVar);
+        inVar.setGravity(xd6.a0 ? 3 : 5);
+        addView(inVar, rwe.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
-    public final v2b a(int i) {
-        owb owbVar = this.b;
-        int i2 = this.a;
-        int i3 = this.d;
-        if (i2 == 4 || i2 == 2) {
-            int[] iArr = zg5.b[i2];
-            i2 = 0;
-            int i4 = iArr[0];
-            int i5 = 65535 & i4;
-            int i6 = i4 >> 16;
-            owbVar.getClass();
-            i3 += i6;
-            owbVar = new roa(owbVar, i5, i6);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        float f = xd6.a0 ? -1.0f : 1.0f;
+        float M = hl.M(24.0f);
+        float M2 = hl.M(24.0f);
+        float M3 = hl.M(2.5f);
+        float width = xd6.a0 ? (getWidth() - hl.M(19.0f)) - M : hl.M(19.0f);
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            if (ceil < 0) {
+                break;
+            }
+            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * f) + width;
+            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
+            int i2 = (int) f2;
+            int i3 = (int) measuredHeight;
+            int i4 = (int) (f2 + M);
+            int i5 = (int) (measuredHeight + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
         }
-        int i7 = this.c;
-        int i8 = (i7 == 0 || i7 == 31) ? 18 : i7 == 62 ? 9 : 8;
-        int i9 = i7 + 1;
-        v2b v2bVar = new v2b(owbVar, i2, i9, i3 + i8);
-        return i9 == 2078 ? v2bVar.b(i + 1) : v2bVar;
-    }
-
-    public final v2b b(int i) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return this;
+        if (this.h) {
+            trb trbVar = this.a;
+            Paint d = trbVar != null ? trbVar.d("paintDivider") : null;
+            if (d == null) {
+                d = xrb.j0;
+            }
+            canvas.drawRect(xd6.a0 ? 0.0f : hl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(22.0f) : 0), getMeasuredHeight(), d);
         }
-        owb owbVar = this.b;
-        owbVar.getClass();
-        return new v2b(new pi0(owbVar, i - i2, i2), this.a, 0, this.d);
     }
 
-    public final boolean c(v2b v2bVar) {
-        int i = this.d + (zg5.b[this.a][v2bVar.a] >> 16);
-        int i2 = v2bVar.c;
-        int i3 = this.c;
-        if (i3 < i2) {
-            i += v2bVar.e - this.e;
-        } else if (i3 > i2 && i2 > 0) {
-            i += 10;
-        }
-        return i <= v2bVar.d;
-    }
-
-    public final v2b d(int i, int i2) {
-        int i3 = this.d;
-        owb owbVar = this.b;
-        int i4 = this.a;
-        if (i != i4) {
-            int i5 = zg5.b[i4][i];
-            int i6 = 65535 & i5;
-            int i7 = i5 >> 16;
-            owbVar.getClass();
-            i3 += i7;
-            owbVar = new roa(owbVar, i6, i7);
-        }
-        int i8 = i == 2 ? 4 : 5;
-        owbVar.getClass();
-        return new v2b(new roa(owbVar, i2, i8), i, 0, i3 + i8);
-    }
-
-    public final v2b e(int i, int i2) {
-        int i3 = this.a;
-        int i4 = i3 == 2 ? 4 : 5;
-        int i5 = zg5.d[i3][i];
-        owb owbVar = this.b;
-        owbVar.getClass();
-        return new v2b(new roa(new roa(owbVar, i5, i4), i2, 5), i3, 0, this.d + i4 + 5);
-    }
-
-    public final String toString() {
-        return String.format("%s bits=%d bytes=%d", zg5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), TLObject.FLAG_30));
     }
 }

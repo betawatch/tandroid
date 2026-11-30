@@ -1,128 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class h3c {
-    public final Context a;
-    public final bh7 b;
-    public final uq9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final f3c g;
-    public final ps d = new ps(0);
-    public boolean f = false;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class h3c extends la {
+    public final /* synthetic */ r3c d;
 
-    public h3c(bh7 bh7Var, f3c f3cVar, uq9 uq9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = bh7Var;
-        this.g = f3cVar;
-        this.c = uq9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public h3c(r3c r3cVar) {
+        this.d = r3cVar;
     }
 
-    public static boolean a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            return true;
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
+        return i == 0 || i == 3;
+    }
+
+    @Override // xa9
+    public final int b() {
+        return this.d.b.size() + 1;
+    }
+
+    @Override // xa9
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
         }
-        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+        return ((i3c) this.d.b.get(i)).a;
     }
 
-    public final void b(p0c p0cVar) {
-        synchronized (this.d) {
-            String str = p0cVar.c;
-            if (this.d.containsKey(str)) {
-                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-                if (taskCompletionSource != null) {
-                    taskCompletionSource.setResult(null);
-                }
-                if (arrayDeque.isEmpty()) {
-                    this.d.remove(str);
-                }
-            }
-        }
+    @Override // xa9
+    public final void f() {
+        this.d.c = b();
+        super.f();
     }
 
-    public final synchronized void c(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x010b  */
+    @Override // xa9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean d() {
-        p0c a;
-        while (true) {
-            synchronized (this) {
-                a = this.g.a();
-                if (a == null) {
-                    break;
+    public final void t(ub9 ub9Var, int i) {
+        n3c n3cVar;
+        int i2;
+        boolean z;
+        int i3;
+        r3c r3cVar = this.d;
+        ArrayList arrayList = r3cVar.b;
+        long j = r3cVar.a;
+        int i4 = ub9Var.f;
+        View view = ub9Var.a;
+        if (i4 != 0) {
+            boolean z2 = true;
+            if (i4 == 3) {
+                n3c n3cVar2 = (n3c) view;
+                n3cVar2.setCurrentDialogId(-j);
+                if (i == arrayList.size() - 1 && !r3cVar.O.V0()) {
+                    z2 = false;
                 }
+                n3cVar2.b5 = z2;
+                n3cVar2.c5 = i;
+                return;
             }
-            uq9 uq9Var = this.c;
-            try {
-                String str = a.b;
-                String str2 = a.a;
-                int hashCode = str.hashCode();
-                if (hashCode != 83) {
-                    if (hashCode == 85 && str.equals("U")) {
-                        nj4 nj4Var = (nj4) ((oj4) uq9Var.b);
-                        String str3 = ((z90) uq9.f(nj4Var.f())).a;
-                        ((FirebaseMessaging) uq9Var.d).a();
-                        uq9Var.x(str2, str3, (String) uq9.f(nj4Var.e()), "unsubscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
-                    }
-                } else {
-                    if (str.equals("S")) {
-                        nj4 nj4Var2 = (nj4) ((oj4) uq9Var.b);
-                        String str4 = ((z90) uq9.f(nj4Var2.f())).a;
-                        ((FirebaseMessaging) uq9Var.d).a();
-                        uq9Var.x(str2, str4, (String) uq9.f(nj4Var2.e()), "subscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                    }
+            return;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic = ((i3c) r3cVar.b.get(i)).c;
+        int i5 = i + 1;
+        TLRPC.TL_forumTopic tL_forumTopic2 = i5 < r3cVar.b.size() ? ((i3c) r3cVar.b.get(i5)).c : null;
+        n3c n3cVar3 = (n3c) view;
+        TLRPC.Message message = tL_forumTopic.topMessage;
+        TLRPC.TL_forumTopic tL_forumTopic3 = n3cVar3.O;
+        int i6 = tL_forumTopic3 == null ? 0 : tL_forumTopic3.id;
+        int i7 = tL_forumTopic.id;
+        boolean z3 = i6 == i7 && n3cVar3.c5 == i && r3cVar.H;
+        if (message != null) {
+            i3 = ((e) r3cVar).currentAccount;
+            a77 a77Var = new a77(i3, message, false, false);
+            if (!r3cVar.getMessagesController().B2(-j)) {
+                TLRPC.TL_forumTopic tL_forumTopic4 = tL_forumTopic2;
+                n3cVar = n3cVar3;
+                i2 = i7;
+                boolean z4 = z3;
+                n3cVar.h0(tL_forumTopic, -j, a77Var, r3cVar.isInPreviewMode(), z4);
+                z = z4;
+                n3cVar.b5 = i != arrayList.size() - 1 || r3cVar.O.V0();
+                boolean z5 = tL_forumTopic.pinned;
+                n3cVar.u2 = z5 && (tL_forumTopic4 == null || !tL_forumTopic4.pinned);
+                n3cVar.setPinForced(z5 && !tL_forumTopic.hidden);
+                n3cVar.c5 = i;
+                if (!r3cVar.getMessagesController().B2(-j)) {
+                    n3cVar.setTopicIcon(tL_forumTopic);
                 }
-                this.g.c(a);
-                b(a);
-            } catch (IOException e) {
-                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
-                    if (e.getMessage() != null) {
-                        throw e;
-                    }
-                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
-                    return false;
-                }
-                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
-                return false;
+                n3cVar.e0(r3cVar.b0.contains(Integer.valueOf(i2)), z);
+                n3cVar.setDialogSelected(r3cVar.R0 != ((long) i2));
+                n3cVar.c0(r3cVar.c0, true);
             }
+            n3cVar3.r0 = true;
+            n3cVar3.y = true;
+            n3cVar3.O = tL_forumTopic;
+            n3cVar3.J = (byte) 72;
+            n3cVar3.V = 42.0f;
+            n3cVar3.K = (byte) 72;
+            n3cVar3.L = (byte) 78;
+            long n = ig3.n(tL_forumTopic.from_id);
+            int i8 = message.date;
+            i2 = i7;
+            n3cVar3.f0(n, a77Var, i8, false, false);
+            n3cVar3.t0 = true;
+            n3cVar3.t2 = i5 < b();
+            n3cVar = n3cVar3;
+        } else {
+            n3cVar = n3cVar3;
+            i2 = i7;
         }
-        if (a()) {
-            Log.d("FirebaseMessaging", "topic sync succeeded");
+        z = z3;
+        if (!r3cVar.getMessagesController().B2(-j)) {
         }
-        return true;
+        n3cVar.e0(r3cVar.b0.contains(Integer.valueOf(i2)), z);
+        n3cVar.setDialogSelected(r3cVar.R0 != ((long) i2));
+        n3cVar.c0(r3cVar.c0, true);
     }
 
-    public final void e(long j) {
-        this.e.schedule(new j3c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
+        r3c r3cVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                g3c g3cVar = new g3c(this, r3cVar.getParentActivity());
+                r3cVar.F0 = g3cVar;
+                return new ba9(g3cVar);
+            }
+            ul4 ul4Var = new ul4(viewGroup.getContext(), null);
+            ul4Var.setViewType(24);
+            ul4Var.setIsSingleCell(true);
+            ul4Var.x = true;
+            return new ba9(ul4Var);
+        }
+        n3c n3cVar = new n3c(r3cVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) r3cVar).currentAccount;
+            boolean x = jfc.x(ef7.s1(i2).X1(Long.valueOf(-r3cVar.a)));
+            n3cVar.setForumIcon(up4.e(rp4.k[0], ""));
+            n3cVar.setTitleOverride(xd6.M0(!x ? 2131753051 : 2131753053, null));
+            n3cVar.setCustomMessage(xd6.M0(!x ? 2131753052 : 2131753054, null));
+        }
+        z = ((e) r3cVar).inPreviewMode;
+        n3cVar.l0 = z;
+        n3cVar.setArchivedPullAnimation(r3cVar.x);
+        return new ba9(n3cVar);
     }
 }

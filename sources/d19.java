@@ -1,69 +1,93 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class d19 extends r99 {
-    public final /* synthetic */ x19 c;
+public final class d19 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e19 b;
 
-    public d19(x19 x19Var) {
-        this.c = x19Var;
+    public /* synthetic */ d19(e19 e19Var, byte b) {
+        this.a = b;
+        this.b = e19Var;
     }
 
-    @Override // r99
-    public final int b() {
-        return this.c.s;
-    }
-
-    @Override // r99
-    public final int d(int i) {
-        x19 x19Var = this.c;
-        h19 h19Var = (h19) x19Var.n.get(x19Var.f(i));
-        return (h19Var.b == null || i != h19Var.d) ? 1 : 0;
-    }
-
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        x19 x19Var = this.c;
-        h19 h19Var = (h19) x19Var.n.get(x19Var.f(i));
-        int i2 = na9Var.f;
-        View view = na9Var.a;
-        if (i2 != 0) {
-            ((e19) view).set((TLRPC.Document) h19Var.c.get((i - h19Var.d) - (h19Var.b == null ? 0 : 1)));
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        e19 e19Var = this.b;
+        switch (b) {
+            case 0:
+                e19Var.Y(true);
+                break;
+            case 1:
+                if (!e19Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = e19Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    e19Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    e19Var.L = false;
+                    e19Var.Y(true);
+                    break;
+                }
+                break;
+            default:
+                e19Var.Y(true);
+                break;
         }
-        g19 g19Var = (g19) view;
-        String str = h19Var.b;
-        int i3 = (x19Var.x || h19Var.a != 2) ? 0 : 1;
-        TextView textView = g19Var.b;
-        TextView textView2 = g19Var.a;
-        textView2.setText(str != null ? str.replace('\n', ' ') : null);
-        textView2.setTextColor(g19Var.c.y);
-        textView.setVisibility(i3 != 0 ? 0 : 8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M = gl.M(15.0f) + (i3 != 0 ? gl.M(6.0f) + gl.M(20.0f) + gl.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
-        if (layoutParams.rightMargin != M) {
-            layoutParams.rightMargin = M;
-            textView2.setLayoutParams(layoutParams);
-        }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View e19Var;
-        x19 x19Var = this.c;
-        if (i == 0) {
-            e19Var = new g19(x19Var, viewGroup.getContext());
-            e19Var.setLayoutParams(new z99(-1, gl.M(44.0f)));
-        } else {
-            e19Var = new e19(viewGroup.getContext(), x19Var.a);
-            e19Var.setLayoutParams(new z99(-1, -2));
-        }
-        return new c19(e19Var);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

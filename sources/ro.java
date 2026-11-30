@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ro extends ulc {
+public final class ro extends cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,7 +16,7 @@ public final class ro extends ulc {
         this.b = obj;
     }
 
-    @Override // ulc, tlc
+    @Override // cnc, bnc
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -29,15 +29,15 @@ public final class ro extends ulc {
                 bpVar.E.setVisibility(0);
                 if (bpVar.E.getParent() instanceof View) {
                     View view = (View) bpVar.E.getParent();
-                    WeakHashMap weakHashMap = zjc.a;
-                    pjc.c(view);
+                    WeakHashMap weakHashMap = hlc.a;
+                    xkc.c(view);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // tlc
+    @Override // bnc
     public final void c() {
         byte b = this.a;
         Object obj = this.b;
@@ -55,22 +55,22 @@ public final class ro extends ulc {
                 bpVar2.H = null;
                 break;
             default:
-                bp bpVar3 = (bp) ((th2) obj).c;
+                bp bpVar3 = (bp) ((uh2) obj).c;
                 bpVar3.E.setVisibility(8);
                 PopupWindow popupWindow = bpVar3.F;
                 if (popupWindow != null) {
                     popupWindow.dismiss();
                 } else if (bpVar3.E.getParent() instanceof View) {
                     View view = (View) bpVar3.E.getParent();
-                    WeakHashMap weakHashMap = zjc.a;
-                    pjc.c(view);
+                    WeakHashMap weakHashMap = hlc.a;
+                    xkc.c(view);
                 }
                 bpVar3.E.e();
                 bpVar3.H.d(null);
                 bpVar3.H = null;
                 ViewGroup viewGroup = bpVar3.K;
-                WeakHashMap weakHashMap2 = zjc.a;
-                pjc.c(viewGroup);
+                WeakHashMap weakHashMap2 = hlc.a;
+                xkc.c(viewGroup);
                 break;
         }
     }

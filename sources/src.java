@@ -1,61 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
+import android.util.Log;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class src extends nuc {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+public final class src implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wrc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public src(ewc ewcVar, Context context, snc sncVar) {
-        super(context, sncVar, 0);
-        this.F = ewcVar;
+    public /* synthetic */ src(wrc wrcVar, byte b) {
+        this.a = b;
+        this.b = wrcVar;
     }
 
-    @Override // nuc
-    public final void a() {
-        byte b = this.E;
-        Object obj = this.F;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wrc wrcVar = this.b;
         switch (b) {
             case 0:
-                trc trcVar = (trc) obj;
-                trcVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                trcVar.a.invalidate();
+                if (wrcVar.c == 3) {
+                    if (wrcVar.b.c()) {
+                        hl.e3(this, 300L);
+                        break;
+                    } else {
+                        wrcVar.k("draft gone", true);
+                        break;
+                    }
+                }
                 break;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((ewc) obj).a.setVisibility(0);
-                break;
-        }
-    }
-
-    @Override // nuc, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.E) {
             case 1:
-                ImageView imageView = ((ewc) this.F).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
+                float[] fArr = wrcVar.W;
+                if (wrcVar.c == 4) {
+                    if (wrcVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        boolean z = fArr[2] > 0.5f;
+                        if (Math.abs(f - wrcVar.Q) > 5.0E-4f || Math.abs(f2 - wrcVar.R) > 5.0E-4f || z != wrcVar.U) {
+                            if (z && !wrcVar.U) {
+                                wrcVar.S = wrcVar.Q;
+                                wrcVar.T = wrcVar.R;
+                            }
+                            if (z != wrcVar.U) {
+                                StringBuilder sb = new StringBuilder("field: trim ");
+                                sb.append(z ? "drag" : "release");
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(wrcVar.P);
+                                sb.append(" frozen=");
+                                sb.append(wrcVar.g0 != null);
+                                Log.d("VoiceLive", sb.toString());
+                            }
+                            wrcVar.Q = f;
+                            wrcVar.R = f2;
+                            wrcVar.U = z;
+                            wrcVar.q();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z2 : wrcVar.j(wrcVar.b(), wrcVar.Q, wrcVar.R)) {
+                                    if (z2) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder l = jl9.l(i, "field: trim applied, ", " of ");
+                                l.append(wrcVar.b().size());
+                                l.append(" words cut, text ");
+                                l.append(wrcVar.n.length());
+                                l.append(" chars");
+                                Log.d("VoiceLive", l.toString());
+                            }
+                        }
+                    }
+                    hl.e3(this, 50L);
                     break;
                 }
                 break;
             default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (wrcVar.c != 0) {
+                    wrcVar.u();
+                    if (wrcVar.c != 0) {
+                        hl.e3(this, 250L);
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public src(trc trcVar, Context context, prc prcVar) {
-        super(context, prcVar, 2);
-        this.F = trcVar;
     }
 }

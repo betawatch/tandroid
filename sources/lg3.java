@@ -1,97 +1,295 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class lg3 extends FrameLayout {
     public int a;
-    public TextView b;
-    public TextView c;
-    public RadioButton d;
-    public boolean e;
-    public int f;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public int e;
+    public VelocityTracker f;
+    public boolean h;
+    public final /* synthetic */ ng3 n;
 
-    public final void a(boolean z, boolean z2) {
-        RadioButton radioButton = this.d;
-        TextView textView = this.c;
-        setEnabled(z);
-        TextView textView2 = this.b;
-        if (z2) {
-            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
-            textView.animate().alpha(z ? 1.0f : 0.5f).start();
-            radioButton.animate().alpha(z ? 1.0f : 0.5f).start();
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            radioButton.setAlpha(z ? 1.0f : 0.5f);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lg3(ng3 ng3Var, Context context) {
+        super(context);
+        this.n = ng3Var;
     }
 
-    public final void b() {
-        FrameLayout.LayoutParams d;
-        FrameLayout.LayoutParams d2;
-        TextView textView = this.b;
-        TextView textView2 = this.c;
-        int visibility = textView2.getVisibility();
-        boolean z = sc6.a0;
-        if (visibility == 0) {
-            d = que.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? this.f : 61.0f, 0.0f, z ? 61.0f : this.f, 0.0f);
-        } else {
-            d = que.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 61.0f : this.f, 0.0f, z ? this.f : 61.0f, 0.0f);
+    /* JADX WARN: Removed duplicated region for block: B:13:0x005f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a() {
+        AnimatorSet animatorSet;
+        ng3 ng3Var = this.n;
+        mg3[] mg3VarArr = ng3Var.f;
+        if (!ng3Var.n) {
+            return false;
         }
-        textView.setLayoutParams(d);
-        RadioButton radioButton = this.d;
-        int visibility2 = textView2.getVisibility();
-        boolean z2 = sc6.a0;
-        if (visibility2 == 0) {
-            d2 = que.d(22, 22.0f, (z2 ? 5 : 3) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        } else {
-            d2 = que.d(22, 22.0f, (z2 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        if (!ng3Var.s) {
+            if (Math.abs(mg3VarArr[1].getTranslationX()) < 1.0f) {
+                mg3VarArr[0].setTranslationX(r1.getMeasuredWidth() * (ng3Var.r ? -1 : 1));
+                mg3VarArr[1].setTranslationX(0.0f);
+                animatorSet = ng3Var.h;
+                if (animatorSet != null) {
+                }
+                ng3Var.n = false;
+            }
+            return ng3Var.n;
         }
-        radioButton.setLayoutParams(d2);
+        if (Math.abs(mg3VarArr[0].getTranslationX()) < 1.0f) {
+            mg3VarArr[0].setTranslationX(0.0f);
+            mg3VarArr[1].setTranslationX(mg3VarArr[0].getMeasuredWidth() * (ng3Var.r ? 1 : -1));
+            animatorSet = ng3Var.h;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+                ng3Var.h = null;
+            }
+            ng3Var.n = false;
+        }
+        return ng3Var.n;
+    }
+
+    public final boolean b(MotionEvent motionEvent, boolean z) {
+        a aVar;
+        ng3 ng3Var = this.n;
+        mg3[] mg3VarArr = ng3Var.f;
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = ng3Var.e;
+        int i = scrollSlidingTextTabStrip.P.get(scrollSlidingTextTabStrip.n + (z ? 1 : -1), -1);
+        if (i < 0) {
+            return false;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.c = false;
+        this.b = true;
+        this.d = (int) motionEvent.getX();
+        aVar = ((e) ng3Var).actionBar;
+        aVar.setEnabled(false);
+        ng3Var.e.setEnabled(false);
+        mg3 mg3Var = mg3VarArr[1];
+        mg3Var.f = i;
+        mg3Var.setVisibility(0);
+        ng3Var.r = z;
+        ng3Var.q0(true);
+        if (z) {
+            mg3VarArr[1].setTranslationX(mg3VarArr[0].getMeasuredWidth());
+            return true;
+        }
+        mg3VarArr[1].setTranslationX(-mg3VarArr[0].getMeasuredWidth());
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        zm5 zm5Var;
+        zm5 zm5Var2;
+        a aVar;
+        a aVar2;
+        super.dispatchDraw(canvas);
+        ng3 ng3Var = this.n;
+        zm5Var = ((e) ng3Var).parentLayout;
+        if (zm5Var != null) {
+            zm5Var2 = ((e) ng3Var).parentLayout;
+            aVar = ((e) ng3Var).actionBar;
+            int measuredHeight = aVar.getMeasuredHeight();
+            aVar2 = ((e) ng3Var).actionBar;
+            ((ActionBarLayout) zm5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.e) {
-            canvas.drawLine(gl.M(sc6.a0 ? 0.0f : this.f), getHeight() - 1, getMeasuredWidth() - gl.M(sc6.a0 ? this.f : 0.0f), getHeight() - 1, pqb.j0);
-        }
+        a aVar;
+        a aVar2;
+        ng3 ng3Var = this.n;
+        Paint paint = ng3Var.d;
+        paint.setColor(xrb.w0(null, xrb.d6, false));
+        aVar = ((e) ng3Var).actionBar;
+        float measuredHeight = aVar.getMeasuredHeight();
+        aVar2 = ((e) ng3Var).actionBar;
+        canvas.drawRect(0.0f, aVar2.getTranslationY() + measuredHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return a() || this.n.e.I || onTouchEvent(motionEvent);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f) + (this.e ? 1 : 0));
-        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-        int i3 = this.f + 61;
-        TextView textView = this.c;
-        int M = measuredWidth - gl.M(i3 + (textView.getVisibility() == 0 ? 12 : 0));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(gl.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(22.0f), TLObject.FLAG_30));
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-            M = km8.B(12.0f, textView.getMeasuredWidth(), M);
+        a aVar;
+        a aVar2;
+        a aVar3;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        ng3 ng3Var = this.n;
+        mg3[] mg3VarArr = ng3Var.f;
+        aVar = ((e) ng3Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        aVar2 = ((e) ng3Var).actionBar;
+        int measuredHeight = aVar2.getMeasuredHeight();
+        this.h = true;
+        for (int i3 = 0; i3 < mg3VarArr.length; i3++) {
+            mg3 mg3Var = mg3VarArr[i3];
+            if (mg3Var != null) {
+                ra9 ra9Var = mg3Var.d;
+                if (ra9Var != null) {
+                    ra9Var.setPadding(0, measuredHeight, 0, 0);
+                }
+                yz9 yz9Var = mg3VarArr[i3].e;
+                if (yz9Var != null) {
+                    yz9Var.setPadding(0, measuredHeight, 0, 0);
+                }
+            }
         }
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+        this.h = false;
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar3 = ((e) ng3Var).actionBar;
+                if (childAt != aVar3) {
+                    measureChildWithMargins(childAt, i, 0, i2, 0);
+                }
+            }
+        }
     }
 
-    public void setHorizontalPadding(int i) {
-        TextView textView = this.c;
-        if (this.f != i) {
-            this.f = i;
-            float f = i;
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = gl.M(f);
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = gl.M(f);
-            b();
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        zm5 zm5Var;
+        float f;
+        float f2;
+        a aVar;
+        float measuredWidth;
+        ng3 ng3Var = this.n;
+        mg3[] mg3VarArr = ng3Var.f;
+        zm5Var = ((e) ng3Var).parentLayout;
+        if (((ActionBarLayout) zm5Var).h() || a()) {
+            return false;
         }
+        if (motionEvent != null) {
+            VelocityTracker velocityTracker = this.f;
+            if (velocityTracker == null) {
+                velocityTracker = VelocityTracker.obtain();
+                this.f = velocityTracker;
+            }
+            velocityTracker.addMovement(motionEvent);
+        }
+        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b && !this.c) {
+            this.a = motionEvent.getPointerId(0);
+            this.c = true;
+            this.d = (int) motionEvent.getX();
+            this.e = (int) motionEvent.getY();
+            this.f.clear();
+        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a) {
+            int x = (int) (motionEvent.getX() - this.d);
+            int abs = Math.abs(((int) motionEvent.getY()) - this.e);
+            if (this.b && (!ng3Var.r ? x < 0 : x > 0)) {
+                if (!b(motionEvent, x < 0)) {
+                    this.c = true;
+                    this.b = false;
+                    mg3VarArr[0].setTranslationX(0.0f);
+                    mg3VarArr[1].setTranslationX(ng3Var.r ? mg3VarArr[0].getMeasuredWidth() : -mg3VarArr[0].getMeasuredWidth());
+                    ng3Var.e.i(0.0f, mg3VarArr[1].f);
+                }
+            }
+            if (!this.c || this.b) {
+                if (this.b) {
+                    mg3VarArr[0].setTranslationX(x);
+                    if (ng3Var.r) {
+                        mg3VarArr[1].setTranslationX(mg3VarArr[0].getMeasuredWidth() + x);
+                    } else {
+                        mg3VarArr[1].setTranslationX(x - mg3VarArr[0].getMeasuredWidth());
+                    }
+                    ng3Var.e.i(Math.abs(x) / mg3VarArr[0].getMeasuredWidth(), mg3VarArr[1].f);
+                }
+            } else if (Math.abs(x) >= hl.a1(true, 0.3f) && Math.abs(x) > abs) {
+                b(motionEvent, x < 0);
+            }
+        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+            this.f.computeCurrentVelocity(1000, ng3Var.w);
+            if (motionEvent == null || motionEvent.getAction() == 3) {
+                f = 0.0f;
+                f2 = 0.0f;
+            } else {
+                f = this.f.getXVelocity();
+                f2 = this.f.getYVelocity();
+                if (!this.b && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
+                    b(motionEvent, f < 0.0f);
+                }
+            }
+            if (this.b) {
+                float x2 = mg3VarArr[0].getX();
+                ng3Var.h = new AnimatorSet();
+                boolean z = Math.abs(x2) < ((float) mg3VarArr[0].getMeasuredWidth()) / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2));
+                ng3Var.s = z;
+                Property property = View.TRANSLATION_X;
+                if (z) {
+                    measuredWidth = Math.abs(x2);
+                    boolean z2 = ng3Var.r;
+                    AnimatorSet animatorSet = ng3Var.h;
+                    if (z2) {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], (Property<mg3, Float>) property, 0.0f), ObjectAnimator.ofFloat(mg3VarArr[1], (Property<mg3, Float>) property, r1.getMeasuredWidth()));
+                    } else {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], (Property<mg3, Float>) property, 0.0f), ObjectAnimator.ofFloat(mg3VarArr[1], (Property<mg3, Float>) property, -r1.getMeasuredWidth()));
+                    }
+                } else {
+                    measuredWidth = mg3VarArr[0].getMeasuredWidth() - Math.abs(x2);
+                    boolean z3 = ng3Var.r;
+                    AnimatorSet animatorSet2 = ng3Var.h;
+                    if (z3) {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], (Property<mg3, Float>) property, -r7.getMeasuredWidth()), ObjectAnimator.ofFloat(mg3VarArr[1], (Property<mg3, Float>) property, 0.0f));
+                    } else {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], (Property<mg3, Float>) property, r7.getMeasuredWidth()), ObjectAnimator.ofFloat(mg3VarArr[1], (Property<mg3, Float>) property, 0.0f));
+                    }
+                }
+                ng3Var.h.setInterpolator(ng3.y);
+                int measuredWidth2 = getMeasuredWidth();
+                float f3 = measuredWidth2 / 2;
+                float J = (hl.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
+                ng3Var.h.setDuration(Math.max(lq7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
+                ng3Var.h.addListener(new mn2(this, (byte) 5));
+                ng3Var.h.start();
+                ng3Var.n = true;
+                this.b = false;
+            } else {
+                this.c = false;
+                aVar = ((e) ng3Var).actionBar;
+                aVar.setEnabled(true);
+                ng3Var.e.setEnabled(true);
+            }
+            VelocityTracker velocityTracker2 = this.f;
+            if (velocityTracker2 != null) {
+                velocityTracker2.recycle();
+                this.f = null;
+            }
+        }
+        return this.b;
     }
 
-    public void setTextColor(int i) {
-        this.b.setTextColor(i);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h) {
+            return;
+        }
+        super.requestLayout();
     }
 }

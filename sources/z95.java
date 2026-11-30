@@ -1,33 +1,19 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z95 extends xc5 {
-    public final /* synthetic */ ca5 h0;
+public final class z95 extends AnimatorListenerAdapter {
+    public final /* synthetic */ lb5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z95(ca5 ca5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = ca5Var;
+    public z95(lb5 lb5Var) {
+        this.a = lb5Var;
     }
 
-    @Override // xc5
-    public final void d(xc5 xc5Var) {
-        ha5 ha5Var = this.h0.N;
-        ha5 ha5Var2 = ha5.s5;
-        ha5Var.B1(xc5Var);
-    }
-
-    @Override // xc5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (gl.P1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.Q2 = null;
     }
 }

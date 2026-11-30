@@ -1,8 +1,26 @@
 // default package
 
-import android.os.IInterface;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface oif extends IInterface {
+public final class oif implements zh9 {
+    public final Status a;
+    public final wr b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+
+    public oif(Status status, wr wrVar, String str, String str2, boolean z) {
+        this.a = status;
+        this.b = wrVar;
+        this.c = str;
+        this.d = str2;
+        this.e = z;
+    }
+
+    @Override // zh9
+    public final Status a() {
+        return this.a;
+    }
 }

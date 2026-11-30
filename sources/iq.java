@@ -16,7 +16,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class iq {
     public int a;
@@ -25,7 +25,7 @@ public class iq {
     public Object d;
 
     public iq(int[] iArr) {
-        SecureRandom secureRandom = ph7.a;
+        SecureRandom secureRandom = si7.a;
         int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
         for (int i2 : iArr) {
             if (i2 < i) {
@@ -92,7 +92,7 @@ public class iq {
     }
 
     public final void b() {
-        new Handler(Looper.getMainLooper()).post(new uh6((Object) this, (byte) 20));
+        new Handler(Looper.getMainLooper()).post(new zi6((Object) this, (byte) 20));
     }
 
     public final synchronized void c() {
@@ -125,7 +125,7 @@ public class iq {
 
     public final Object f(String str) {
         if (str == null) {
-            m6d.h("key == null");
+            p4d.j("key == null");
             return null;
         }
         synchronized (this) {
@@ -157,7 +157,7 @@ public class iq {
             pqVar.l = typeface;
             TextView textView = (TextView) weakReference.get();
             if (textView != null) {
-                WeakHashMap weakHashMap = zjc.a;
+                WeakHashMap weakHashMap = hlc.a;
                 boolean isAttachedToWindow = textView.isAttachedToWindow();
                 int i2 = pqVar.j;
                 if (isAttachedToWindow) {
@@ -183,7 +183,7 @@ public class iq {
     }
 
     public final Object k() {
-        yye.p(this.b > 0);
+        u0f.p(this.b > 0);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -196,7 +196,7 @@ public class iq {
     public Object l(String str, Object obj) {
         Object put;
         if (str == null || obj == null) {
-            m6d.h("key == null || value == null");
+            p4d.j("key == null || value == null");
             return null;
         }
         synchronized (this) {
@@ -224,7 +224,7 @@ public class iq {
         return put;
     }
 
-    public final int m(dd ddVar, int[] iArr) {
+    public final int m(ed edVar, int[] iArr) {
         int i = this.a;
         while (true) {
             int i2 = 1;
@@ -237,7 +237,7 @@ public class iq {
                 int i5 = i - 1;
                 int i6 = 0;
                 while (i5 >= 0) {
-                    if (ddVar.i0(i4 + i5)) {
+                    if (edVar.i0(i4 + i5)) {
                         i6 += i2;
                     }
                     i5--;
@@ -257,7 +257,7 @@ public class iq {
         Object remove;
         ArrayList arrayList;
         if (str == null) {
-            m6d.h("key == null");
+            p4d.j("key == null");
             return;
         }
         synchronized (this) {
@@ -328,7 +328,7 @@ public class iq {
             this.d = new LinkedHashMap();
             return;
         }
-        kr5.i("maxSize <= 0");
+        wd6.i("maxSize <= 0");
         throw null;
     }
 

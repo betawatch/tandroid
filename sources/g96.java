@@ -1,28 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class g96 {
-    public final Object a;
-    public o31 b = new o31();
-    public boolean c;
-    public boolean d;
+    public final d96 a;
+    public final ygc b = new ygc(0.0f);
+    public final ygc c = new ygc(0.0f);
+    public final ygc d = new ygc(0.0f);
+    public final ygc e = new ygc(0.0f);
+    public final ygc f = new ygc(0.0f);
+    public final ygc g = new ygc(0.0f);
 
-    public g96(Object obj) {
-        this.a = obj;
+    public g96(h96 h96Var, d96 d96Var) {
+        this.a = d96Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(int i, boolean z) {
+        ygc ygcVar = this.c;
+        ygc ygcVar2 = this.b;
+        if (z) {
+            ygcVar2.c = i;
+            ygcVar.c = i > 0 ? 1.0f : 0.0f;
+        } else {
+            ygcVar2.d(i);
+            ygcVar.d(i > 0 ? 1.0f : 0.0f);
         }
-        if (obj == null || g96.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((g96) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

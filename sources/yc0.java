@@ -2,15 +2,15 @@
 
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class yc0 {
     public static final /* synthetic */ AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(yc0.class, "notCompletedCount$volatile");
-    public final ae3[] a;
+    public final de3[] a;
     private volatile /* synthetic */ int notCompletedCount$volatile;
 
-    public yc0(ae3[] ae3VarArr) {
-        this.a = ae3VarArr;
-        this.notCompletedCount$volatile = ae3VarArr.length;
+    public yc0(de3[] de3VarArr) {
+        this.a = de3VarArr;
+        this.notCompletedCount$volatile = de3VarArr.length;
     }
 }

@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class TemplateWrapper {
     private int mCurrentTaskStep;
     private String mId;
     private boolean mIsRefresh;
-    private zmb mTemplate;
+    private hob mTemplate;
     private List<TemplateInfo> mTemplateInfoForScreenStack;
 
     private TemplateWrapper() {
@@ -36,10 +36,10 @@ public final class TemplateWrapper {
         return UUID.randomUUID().toString();
     }
 
-    public static TemplateWrapper wrap(zmb zmbVar, String str) {
-        Objects.requireNonNull(zmbVar);
+    public static TemplateWrapper wrap(hob hobVar, String str) {
+        Objects.requireNonNull(hobVar);
         Objects.requireNonNull(str);
-        return new TemplateWrapper(zmbVar, str);
+        return new TemplateWrapper(hobVar, str);
     }
 
     public int getCurrentTaskStep() {
@@ -52,10 +52,10 @@ public final class TemplateWrapper {
         return str;
     }
 
-    public zmb getTemplate() {
-        zmb zmbVar = this.mTemplate;
-        Objects.requireNonNull(zmbVar);
-        return zmbVar;
+    public hob getTemplate() {
+        hob hobVar = this.mTemplate;
+        Objects.requireNonNull(hobVar);
+        return hobVar;
     }
 
     public List<TemplateInfo> getTemplateInfosForScreenStack() {
@@ -79,8 +79,8 @@ public final class TemplateWrapper {
         this.mIsRefresh = z;
     }
 
-    public void setTemplate(zmb zmbVar) {
-        this.mTemplate = zmbVar;
+    public void setTemplate(hob hobVar) {
+        this.mTemplate = hobVar;
     }
 
     public void setTemplateInfosForScreenStack(List<TemplateInfo> list) {
@@ -94,13 +94,13 @@ public final class TemplateWrapper {
         return b00.k(sb, this.mId, "]");
     }
 
-    public static TemplateWrapper wrap(zmb zmbVar) {
-        return wrap(zmbVar, createRandomId());
+    public static TemplateWrapper wrap(hob hobVar) {
+        return wrap(hobVar, createRandomId());
     }
 
-    private TemplateWrapper(zmb zmbVar, String str) {
+    private TemplateWrapper(hob hobVar, String str) {
         this.mTemplateInfoForScreenStack = new ArrayList();
-        this.mTemplate = zmbVar;
+        this.mTemplate = hobVar;
         this.mId = str;
     }
 }

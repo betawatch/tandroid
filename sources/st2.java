@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class st2 implements k1a {
+public class st2 implements r2a {
     public final long a;
     public final long b;
     public final int c;
@@ -29,23 +29,23 @@ public class st2 implements k1a {
         }
     }
 
-    @Override // k1a
+    @Override // r2a
     public final boolean c() {
         return this.d != -1 || this.g;
     }
 
-    @Override // k1a
+    @Override // r2a
     public final boolean d() {
         return this.h;
     }
 
-    @Override // k1a
-    public j1a e(long j) {
+    @Override // r2a
+    public q2a e(long j) {
         long j2 = this.d;
         long j3 = this.b;
         if (j2 == -1 && !this.g) {
-            m1a m1aVar = new m1a(0L, j3);
-            return new j1a(m1aVar, m1aVar);
+            t2a t2aVar = new t2a(0L, j3);
+            return new q2a(t2aVar, t2aVar);
         }
         int i = this.e;
         long j4 = this.c;
@@ -55,17 +55,17 @@ public class st2 implements k1a {
         }
         long max = Math.max(j5, 0L) + j3;
         long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
-        m1a m1aVar2 = new m1a(max2, max);
+        t2a t2aVar2 = new t2a(max2, max);
         if (j2 != -1 && max2 < j) {
             long j6 = max + j4;
             if (j6 < this.a) {
-                return new j1a(m1aVar2, new m1a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
+                return new q2a(t2aVar2, new t2a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
             }
         }
-        return new j1a(m1aVar2, m1aVar2);
+        return new q2a(t2aVar2, t2aVar2);
     }
 
-    @Override // k1a
+    @Override // r2a
     public long h() {
         return this.f;
     }

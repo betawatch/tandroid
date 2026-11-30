@@ -1,79 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class zcf {
-    public static l6f a;
+public final /* synthetic */ class zcf implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public static String a(klf klfVar) {
-        StringBuilder sb = new StringBuilder(klfVar.j());
-        for (int i = 0; i < klfVar.j(); i++) {
-            byte h = klfVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
+    public /* synthetic */ zcf(xnf xnfVar, o1e o1eVar, long j) {
+        vef vefVar = vef.b;
+        this.c = xnfVar;
+        this.d = o1eVar;
+        this.b = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                fdf fdfVar = (fdf) obj2;
+                iyd iydVar = (iyd) obj;
+                HashMap hashMap = fdfVar.j;
+                l2f l2fVar = l2f.f;
+                if (!hashMap.containsKey(l2fVar)) {
+                    vp2 vp2Var = new vp2((byte) 2);
+                    rgd rgdVar = new rgd();
+                    if (!vp2Var.isEmpty()) {
+                        vd8.d();
+                        throw null;
+                    }
+                    rgdVar.c = vp2Var;
+                    hashMap.put(l2fVar, rgdVar);
                 }
-            } else {
-                sb.append("\\\\");
-            }
+                rgd rgdVar2 = (rgd) hashMap.get(l2fVar);
+                Long valueOf = Long.valueOf(j);
+                vp2 vp2Var2 = rgdVar2.c;
+                Collection collection = (Collection) vp2Var2.get(iydVar);
+                if (collection == null) {
+                    ArrayList arrayList = new ArrayList(3);
+                    if (!arrayList.add(valueOf)) {
+                        j17.c("New Collection violated the Collection spec");
+                        return;
+                    } else {
+                        rgdVar2.d++;
+                        vp2Var2.put(iydVar, arrayList);
+                    }
+                } else if (collection.add(valueOf)) {
+                    rgdVar2.d++;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (fdfVar.c(l2fVar, elapsedRealtime)) {
+                    fdfVar.i.put(l2fVar, Long.valueOf(elapsedRealtime));
+                    irb.c(1, new ixd(fdfVar, (byte) 3));
+                    return;
+                }
+                return;
+            default:
+                xnf xnfVar = (xnf) obj2;
+                vef vefVar = vef.O1;
+                o1e o1eVar = (o1e) obj;
+                HashMap hashMap2 = xnfVar.j;
+                if (!hashMap2.containsKey(vefVar)) {
+                    vp2 vp2Var3 = new vp2((byte) 1);
+                    arf arfVar = new arf();
+                    if (!vp2Var3.isEmpty()) {
+                        vd8.d();
+                        throw null;
+                    }
+                    arfVar.c = vp2Var3;
+                    hashMap2.put(vefVar, arfVar);
+                }
+                arf arfVar2 = (arf) hashMap2.get(vefVar);
+                Long valueOf2 = Long.valueOf(j);
+                vp2 vp2Var4 = arfVar2.c;
+                Collection collection2 = (Collection) vp2Var4.get(o1eVar);
+                if (collection2 == null) {
+                    ArrayList arrayList2 = new ArrayList(3);
+                    if (!arrayList2.add(valueOf2)) {
+                        j17.c("New Collection violated the Collection spec");
+                        return;
+                    }
+                    vp2Var4.put(o1eVar, arrayList2);
+                } else {
+                    collection2.add(valueOf2);
+                }
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                if (xnfVar.d(vefVar, elapsedRealtime2)) {
+                    xnfVar.i.put(vefVar, Long.valueOf(elapsedRealtime2));
+                    irb.c(1, new ixd(xnfVar));
+                    return;
+                }
+                return;
         }
-        return sb.toString();
     }
 
-    public static synchronized nbf b(vaf vafVar) {
-        nbf nbfVar;
-        synchronized (zcf.class) {
-            l6f l6fVar = a;
-            if (l6fVar == null) {
-                l6fVar = new l6f((byte) 2);
-                a = l6fVar;
-            }
-            nbfVar = (nbf) l6fVar.c(vafVar);
-        }
-        return nbfVar;
-    }
-
-    public static synchronized nbf c() {
-        nbf b;
-        synchronized (zcf.class) {
-            b = b(new vaf());
-        }
-        return b;
+    public /* synthetic */ zcf(fdf fdfVar, iyd iydVar, long j) {
+        this.c = fdfVar;
+        this.d = iydVar;
+        this.b = j;
     }
 }

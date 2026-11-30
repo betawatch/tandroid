@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class b4e implements us7 {
-    public static final b4e a = new b4e();
+public interface b4e {
+    Object a();
 
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)));
-    }
+    void b(Object obj);
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, akd akdVar);
+
+    void d(bsd bsdVar, bsd bsdVar2);
+
+    int e(bsd bsdVar);
+
+    boolean f(bsd bsdVar, bsd bsdVar2);
+
+    boolean g(Object obj);
 }

@@ -1,22 +1,43 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class y5c {
+    public static final y5c d = new y5c(new xz1());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class y5c extends i6c {
-    public final /* synthetic */ Runnable T1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y5c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.T1 = runnable;
+    static {
+        String str = egc.a;
+        e = "1";
+        f = "2";
+        g = "3";
     }
 
-    @Override // i6c, nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        super.dismiss();
-        this.T1.run();
+    public y5c(xz1 xz1Var) {
+        this.a = xz1Var.a;
+        this.b = xz1Var.b;
+        this.c = xz1Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && y5c.class == obj.getClass()) {
+            y5c y5cVar = (y5c) obj;
+            if (this.a == y5cVar.a && this.b == y5cVar.b && this.c == y5cVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

@@ -1,32 +1,53 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wm4 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gn4 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class wm4 extends View {
+    public final RectF a;
+    public final qm4 b;
+    public long c;
+    public final /* synthetic */ zm4 d;
 
-    public /* synthetic */ wm4(gn4 gn4Var, byte b) {
-        this.a = b;
-        this.b = gn4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wm4(zm4 zm4Var, Activity activity) {
+        super(activity);
+        this.d = zm4Var;
+        this.a = new RectF();
+        this.b = new qm4(this, (byte) 2);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        gn4 gn4Var = this.b;
-        switch (b) {
-            case 0:
-                gn4Var.f();
-                break;
-            case 1:
-                gn4Var.f();
-                break;
-            default:
-                gn4Var.f();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        zm4 zm4Var = this.d;
+        th8 th8Var = zm4Var.b;
+        long duration = th8Var.getDuration();
+        if (duration > 0 && xrb.k2 != null) {
+            float a = xxe.a(th8Var.k() / duration, 0.0f, 1.0f);
+            float O = hl.O(1.5f);
+            RectF rectF = this.a;
+            rectF.set(O, O, getWidth() - O, getHeight() - O);
+            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, xrb.k2);
+        }
+        qm4 qm4Var = this.b;
+        removeCallbacks(qm4Var);
+        if (zm4Var.N) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.c > 500) {
+            this.c = elapsedRealtime;
+            zm4Var.u();
+        }
+        if (th8Var.i()) {
+            postInvalidateOnAnimation();
+        } else {
+            postDelayed(qm4Var, 250L);
         }
     }
 }

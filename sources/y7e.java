@@ -1,42 +1,40 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class y7e {
-    public static final j8e a;
+public final class y7e extends c4 {
+    public static final Parcelable.Creator<y7e> CREATOR = new xyd((byte) 17);
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
 
-    static {
-        a = (h7e.f && h7e.e) ? new j8e((byte) 1) : new j8e((byte) 0);
-    }
-
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
-        }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                kr5.f();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        int i2 = this.a;
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        boolean z = this.d;
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.e;
+        u2f.q(parcel, 6, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        float f = this.f;
+        u2f.q(parcel, 7, 4);
+        parcel.writeFloat(f);
+        u2f.s(parcel, r);
     }
 }

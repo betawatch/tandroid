@@ -1,0 +1,89 @@
+// default package
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class eb7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ef7 b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
+
+    public /* synthetic */ eb7(ef7 ef7Var, long j, TLObject tLObject) {
+        this.b = ef7Var;
+        this.d = j;
+        this.c = tLObject;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TLObject tLObject = this.c;
+        ef7 ef7Var = this.b;
+        switch (b) {
+            case 0:
+                ef7Var.k0.l(j);
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerSettings tL_messages_peerSettings = (TLRPC.TL_messages_peerSettings) tLObject;
+                    TLRPC.PeerSettings peerSettings = tL_messages_peerSettings.settings;
+                    ef7Var.j4(tL_messages_peerSettings.users, false);
+                    ef7Var.c4(tL_messages_peerSettings.chats, false);
+                    ef7Var.F4(j, peerSettings);
+                    break;
+                }
+                break;
+            default:
+                TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+                TLRPC.User X1 = ef7Var.X1(Long.valueOf(ef7Var.getUserConfig().e()));
+                if (X1 == null) {
+                    X1 = ef7Var.getUserConfig().f();
+                    ef7Var.i4(X1, false, false);
+                } else {
+                    ef7Var.getUserConfig().v(X1);
+                }
+                if (X1 != null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(X1);
+                    ef7Var.getMessagesStorage().n1(arrayList, null, false, true);
+                    if (tL_photos_photo.photo instanceof TLRPC.TL_photo) {
+                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+                        X1.photo = tL_userProfilePhoto;
+                        tL_userProfilePhoto.has_video = !tL_photos_photo.photo.video_sizes.isEmpty();
+                        TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+                        TLRPC.Photo photo = tL_photos_photo.photo;
+                        userProfilePhoto.photo_id = photo.id;
+                        userProfilePhoto.photo_small = zc4.x(photo.sizes, lq7.f2, false, null, false).location;
+                        X1.photo.photo_big = zc4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
+                        X1.photo.dc_id = tL_photos_photo.photo.dc_id;
+                    } else {
+                        X1.photo = new TLRPC.TL_userProfilePhotoEmpty();
+                    }
+                    TLRPC.UserFull Y1 = ef7Var.Y1(j);
+                    if (Y1 != null) {
+                        Y1.profile_photo = tL_photos_photo.photo;
+                        ef7Var.getMessagesStorage().l2(Y1, false);
+                    }
+                    ef7Var.getUserConfig().f().photo = X1.photo;
+                    ef7Var.i4(X1, false, false);
+                    ef7Var.getNotificationCenter().k(47, new Object[0]);
+                    lq7 notificationCenter = ef7Var.getNotificationCenter();
+                    int i = ef7.s5;
+                    notificationCenter.k(2, Integer.valueOf(ef7.s5));
+                    ef7Var.getNotificationCenter().k(2, 2);
+                    ef7Var.getUserConfig().u(true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ eb7(ef7 ef7Var, TLObject tLObject, long j) {
+        this.b = ef7Var;
+        this.c = tLObject;
+        this.d = j;
+    }
+}

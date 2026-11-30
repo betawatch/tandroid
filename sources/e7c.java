@@ -1,64 +1,106 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e7c implements zec {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r7c b;
-    public final /* synthetic */ dfc c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ long g;
+public final class e7c extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ggc d;
 
-    public /* synthetic */ e7c(r7c r7cVar, dfc dfcVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = r7cVar;
-        this.c = dfcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+    public e7c(String str, String str2, String str3, ggc ggcVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = ggcVar;
     }
 
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        long j = this.g;
-        String str = this.f;
-        int i = this.e;
-        boolean z = this.d;
-        dfc dfcVar = this.c;
-        r7c r7cVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 == null) {
-                    r7cVar.K(j, false);
-                    ep7.e().k(ep7.S4, 1, sc6.M0(bool.booleanValue() ? 2131743594 : 2131743593, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    dfcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
-                    break;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        ggc ggcVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
+        }
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", p7c.R1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), nk1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
                 }
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 == null) {
-                    r7cVar.K(j, false);
-                    ep7.e().k(ep7.S4, 1, sc6.M0(bool2.booleanValue() ? 2131743594 : 2131743593, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    dfcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
-                    break;
+            }
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
                 }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            hl.d3(new d7c(ggcVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    hl.d3(new y35(ggcVar, (byte) 7));
+                    return;
+                }
+            }
+            hl.d3(new x68((byte) 23, (Object) ggcVar, z));
         }
     }
 }

@@ -1,126 +1,74 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.os.Looper;
-import android.util.Log;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.Interpolator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class c94 {
-    public final byte a;
-    public final b94 b;
-    public Interpolator c;
-    public long d;
-    public byte e;
-    public float f;
-    public float g;
-    public boolean h;
-    public ValueAnimator i;
+public final class c94 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c94(int i, b94 b94Var, Interpolator interpolator, long j, float f) {
-        this.a = i;
-        this.b = b94Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = f;
+    public /* synthetic */ c94(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    public final void a(float f) {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            kr5.f();
-            return;
-        }
-        if (this.h) {
-            b();
-        }
-        float f2 = this.f;
-        byte b = this.a;
-        b94 b94Var = this.b;
-        if (f2 == f) {
-            b94Var.v0(f2, b);
-            return;
-        }
-        if (!this.h) {
-            this.h = true;
-        }
-        float f3 = f - f2;
-        long j = this.d;
-        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
-            j = 0;
-        }
-        byte b2 = 0;
-        if (j <= 0) {
-            d(f, 1.0f);
-            if (this.h) {
-                this.h = false;
+    public final void a() {
+        e94 e94Var = (e94) this.d;
+        if (e94Var.h) {
+            e94Var.d(this.b + this.c, 1.0f);
+            if (e94Var.h) {
+                e94Var.h = false;
             }
-            b94Var.v0(f, b);
-            return;
-        }
-        this.g = f;
-        DecelerateInterpolator decelerateInterpolator = tn.a;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.i = ofFloat;
-        ofFloat.setDuration(j);
-        this.i.setInterpolator(this.c);
-        this.i.addUpdateListener(new jy1(this, f2, f3, (byte) 3));
-        this.i.addListener(new a94(this, f2, f3, b2));
-        long j2 = this.e;
-        if (j2 != 0) {
-            this.i.setStartDelay(j2);
-        }
-        try {
-            this.i.start();
-        } catch (Throwable th) {
-            Log.e("tgx", "Cannot start animation", th);
-            c(f);
+            e94Var.b.X(e94Var.f, e94Var.a);
         }
     }
 
-    public final boolean b() {
-        if (this.h) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (this.h) {
-                    this.h = false;
-                }
-                ValueAnimator valueAnimator = this.i;
-                if (valueAnimator == null) {
-                    return true;
-                }
-                valueAnimator.cancel();
-                this.i = null;
-                return true;
-            }
-            kr5.f();
-        }
-        return false;
-    }
-
-    public final void c(float f) {
-        boolean b = b();
-        if (d(f, 1.0f) || b) {
-            this.b.v0(f, this.a);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    public final boolean d(float f, float f2) {
-        if (this.f == f) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                vnc vncVar = (vnc) this.d;
+                vncVar.P = false;
+                vncVar.N = true;
+                vncVar.a0 = this.b;
+                vncVar.b0 = this.c;
+                vncVar.requestLayout();
+                break;
         }
-        this.f = f;
-        this.b.t(this.a, f, f2, this);
-        return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c94(int i, b94 b94Var, Interpolator interpolator, long j) {
-        this.a = i;
-        this.b = b94Var;
-        this.c = interpolator;
-        this.d = j;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void b(Animator animator) {
     }
 }

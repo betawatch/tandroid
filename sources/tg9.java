@@ -1,50 +1,37 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class tg9 {
-    public static final tg9 a;
-    public static final tg9 b;
-    public static final tg9 c;
-    public static final tg9 d;
-    public static final tg9 e;
-    public static final tg9 f;
-    public static final /* synthetic */ tg9[] h;
+public final class tg9 extends a8 {
+    public final int W;
+    public long a0;
+    public rg9 b0;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    tg9 EF0;
-
-    static {
-        tg9 tg9Var = new tg9("OTHER", 0);
-        tg9 tg9Var2 = new tg9("ORIENTATION", 1);
-        tg9 tg9Var3 = new tg9("BYTE_SEGMENTS", 2);
-        a = tg9Var3;
-        tg9 tg9Var4 = new tg9("ERROR_CORRECTION_LEVEL", 3);
-        b = tg9Var4;
-        tg9 tg9Var5 = new tg9("ERRORS_CORRECTED", 4);
-        c = tg9Var5;
-        tg9 tg9Var6 = new tg9("ERASURES_CORRECTED", 5);
-        tg9 tg9Var7 = new tg9("ISSUE_NUMBER", 6);
-        tg9 tg9Var8 = new tg9("SUGGESTED_PRICE", 7);
-        tg9 tg9Var9 = new tg9("POSSIBLE_COUNTRY", 8);
-        tg9 tg9Var10 = new tg9("UPC_EAN_EXTENSION", 9);
-        tg9 tg9Var11 = new tg9("PDF417_EXTRA_METADATA", 10);
-        tg9 tg9Var12 = new tg9("STRUCTURED_APPEND_SEQUENCE", 11);
-        d = tg9Var12;
-        tg9 tg9Var13 = new tg9("STRUCTURED_APPEND_PARITY", 12);
-        e = tg9Var13;
-        tg9 tg9Var14 = new tg9("SYMBOLOGY_IDENTIFIER", 13);
-        f = tg9Var14;
-        h = new tg9[]{tg9Var, tg9Var2, tg9Var3, tg9Var4, tg9Var5, tg9Var6, tg9Var7, tg9Var8, tg9Var9, tg9Var10, tg9Var11, tg9Var12, tg9Var13, tg9Var14};
+    public tg9(int i, trb trbVar, Context context) {
+        super(0, trbVar, context, false, false);
+        this.W = i;
+        setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
+        int i2 = xrb.E8;
+        int i3 = xrb.F8;
+        c(i2, i3);
+        g(xrb.v0(i3, trbVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(hl.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new xc(this, (byte) 16));
     }
 
-    public static tg9 valueOf(String str) {
-        return (tg9) Enum.valueOf(tg9.class, str);
-    }
-
-    public static tg9[] values() {
-        return (tg9[]) h.clone();
+    @Override // a8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = hl.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

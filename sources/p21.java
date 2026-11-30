@@ -10,7 +10,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public class p21 extends View {
     public final Paint a;
@@ -26,30 +26,30 @@ public class p21 extends View {
     public long w;
     public final RectF x;
 
-    public p21(Context context, kqb kqbVar) {
+    public p21(Context context, trb trbVar) {
         super(context);
         this.r = 1.0f;
         this.x = new RectF();
         TextPaint textPaint = new TextPaint(1);
         this.s = textPaint;
-        textPaint.setTextSize(gl.M(12.0f));
-        textPaint.setTypeface(gl.o1("fonts/num.otf"));
+        textPaint.setTextSize(hl.M(12.0f));
+        textPaint.setTypeface(hl.o1("fonts/num.otf"));
         Paint paint = new Paint(1);
         this.a = paint;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(pqb.v0(pqb.yj, kqbVar));
+        setColor(xrb.v0(xrb.yj, trbVar));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
-        float M = gl.M(1.0f);
-        float M2 = gl.M(1.0f);
-        float measuredWidth = getMeasuredWidth() - gl.M(1.0f);
-        float measuredHeight = getMeasuredHeight() - gl.M(1.0f);
+        float M = hl.M(1.0f);
+        float M2 = hl.M(1.0f);
+        float measuredWidth = getMeasuredWidth() - hl.M(1.0f);
+        float measuredHeight = getMeasuredHeight() - hl.M(1.0f);
         RectF rectF = this.x;
         rectF.set(M, M2, measuredWidth, measuredHeight);
         int i = this.c;
@@ -82,7 +82,7 @@ public class p21 extends View {
             if (f3 < 1.0f) {
                 textPaint.setAlpha((int) ((1.0f - f3) * alpha));
                 canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((gl.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - gl.M(0.5f));
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((hl.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - hl.M(0.5f));
                 this.h.draw(canvas);
                 textPaint.setAlpha(alpha);
                 canvas.restore();
@@ -94,7 +94,7 @@ public class p21 extends View {
                 textPaint.setAlpha((int) (alpha * f4));
             }
             canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), uv6.B(1.0f, this.r, gl.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - gl.M(0.5f));
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), uv6.B(1.0f, this.r, hl.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - hl.M(0.5f));
             this.f.draw(canvas);
             if (this.r != 1.0f) {
                 textPaint.setAlpha(alpha);

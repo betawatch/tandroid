@@ -16,9 +16,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rn1 implements zec {
+public final /* synthetic */ class rn1 implements ggc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -31,7 +31,7 @@ public final /* synthetic */ class rn1 implements zec {
         this.d = obj2;
     }
 
-    @Override // zec
+    @Override // ggc
     public final void a(Object obj, Object obj2) {
         e S;
         byte b = this.a;
@@ -44,21 +44,21 @@ public final /* synthetic */ class rn1 implements zec {
             case 0:
                 cv1 cv1Var = (cv1) obj4;
                 cv1Var.getClass();
-                gl.d3(new s87((Object) cv1Var, this.b, obj, obj2, obj3, (byte) 8));
+                hl.d3(new u97((Object) cv1Var, this.b, obj, obj2, obj3, (byte) 8));
                 break;
             case 1:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                sh5 sh5Var = (sh5) obj3;
+                qi5 qi5Var = (qi5) obj3;
                 TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 String str = LaunchActivity.C1;
                 if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
                     updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    ce7.s1(launchActivity.P).Y3(updates, false);
+                    ef7.s1(launchActivity.P).Y3(updates, false);
                 } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    gl.d3(new sh5(launchActivity, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, (byte) 18));
+                    hl.d3(new qi5(launchActivity, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, (byte) 19));
                 }
-                gl.d3(new s87((Object) launchActivity, (Object) sh5Var, (Object) tL_error, (Object) updates, this.b, (byte) 17));
+                hl.d3(new u97((Object) launchActivity, (Object) qi5Var, (Object) tL_error, (Object) updates, this.b, (byte) 18));
                 break;
             case 2:
                 PasskeysActivity passkeysActivity = (PasskeysActivity) obj4;
@@ -78,24 +78,24 @@ public final /* synthetic */ class rn1 implements zec {
                 }
                 break;
             case 3:
-                zec zecVar = (zec) obj4;
+                ggc ggcVar = (ggc) obj4;
                 Context context = (Context) obj3;
-                m13 m13Var = (m13) obj;
+                n13 n13Var = (n13) obj;
                 Throwable th = (Throwable) obj2;
-                if ((th instanceof d13) || (th instanceof h13)) {
-                    gl.d3(new d35(zecVar, b2));
+                if ((th instanceof e13) || (th instanceof i13)) {
+                    hl.d3(new y35(ggcVar, b2));
                     break;
-                } else if (th instanceof i13) {
-                    gl.d3(new d35(zecVar, (byte) 2));
+                } else if (th instanceof j13) {
+                    hl.d3(new y35(ggcVar, (byte) 2));
                     break;
                 } else if (th != null) {
-                    yc4.g(th, true);
-                    gl.d3(new an7(zecVar, th, (byte) 23));
+                    ed4.g(th, true);
+                    hl.d3(new co7(ggcVar, th, (byte) 24));
                     break;
                 } else {
                     TL_account.registerPasskey registerpasskey = new TL_account.registerPasskey();
                     try {
-                        JSONObject jSONObject = new JSONObject(m13Var.a.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON"));
+                        JSONObject jSONObject = new JSONObject(n13Var.a.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON"));
                         TL_account.inputPasskeyCredentialPublicKey inputpasskeycredentialpublickey = new TL_account.inputPasskeyCredentialPublicKey();
                         registerpasskey.credential = inputpasskeycredentialpublickey;
                         inputpasskeycredentialpublickey.id = jSONObject.getString("id");
@@ -114,72 +114,72 @@ public final /* synthetic */ class rn1 implements zec {
                             sb2.append(String.format("%02x", Byte.valueOf(b3)));
                         }
                         sb.append(sb2.toString());
-                        yc4.b(sb.toString());
+                        ed4.b(sb.toString());
                         registerpasskey.credential.response = inputpasskeyresponseregister;
-                        gl.d3(new a56((Object) context, this.b, (Object) registerpasskey, (Object) zecVar, (byte) 17));
+                        hl.d3(new d66((Object) context, this.b, (Object) registerpasskey, (Object) ggcVar, (byte) 17));
                         break;
                     } catch (Exception e) {
-                        yc4.g(e, true);
-                        gl.d3(new e35(zecVar, e, (byte) 3));
+                        ed4.g(e, true);
+                        hl.d3(new z35(ggcVar, e, (byte) 3));
                         return;
                     }
                 }
                 break;
             case 4:
-                gfc gfcVar = (gfc) obj3;
+                ngc ngcVar = (ngc) obj3;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                HashSet hashSet = ((r7c) obj4).G;
+                HashSet hashSet = ((y8c) obj4).G;
                 if (tL_textWithEntities != null) {
                     hashSet.remove(Integer.valueOf(i));
-                    gfcVar.a(tL_textWithEntities);
+                    ngcVar.a(tL_textWithEntities);
                     break;
                 } else if (tL_error3 != null) {
                     if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        w21 K = e31.b0(S).K(R.raw.star_premium_2, sc6.M0(2131743976, null), sc6.M0(2131743975, null), new ju8(S, (byte) 28));
+                        w21 K = e31.b0(S).K(R.raw.star_premium_2, xd6.M0(2131743976, null), xd6.M0(2131743975, null), new sv8(S, (byte) 28));
                         K.j = 5000;
                         K.k(true);
                     }
                     hashSet.remove(Integer.valueOf(i));
-                    gfcVar.a(null);
+                    ngcVar.a(null);
                     break;
                 }
                 break;
             default:
-                tvc tvcVar = (tvc) obj4;
+                dxc dxcVar = (dxc) obj4;
                 TL_wallet.card cardVar = (TL_wallet.card) obj3;
                 TL_wallet.card cardVar2 = (TL_wallet.card) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                tvcVar.g1 = 0;
+                dxcVar.g1 = 0;
                 if (cardVar2 != null) {
-                    tvc.g0(i, cardVar2);
-                    if (!tvcVar.b1) {
-                        if (tvcVar.e1) {
-                            tvcVar.c1 = cardVar2;
-                            tvcVar.d1 = tvc.U(cardVar2);
-                            tvcVar.R();
+                    dxc.g0(i, cardVar2);
+                    if (!dxcVar.b1) {
+                        if (dxcVar.e1) {
+                            dxcVar.c1 = cardVar2;
+                            dxcVar.d1 = dxc.U(cardVar2);
+                            dxcVar.R();
                             break;
                         } else {
-                            tvcVar.d(cardVar2);
+                            dxcVar.d(cardVar2);
                             break;
                         }
                     }
                 } else {
                     if (cardVar != null) {
-                        tvc.g0(i, cardVar);
+                        dxc.g0(i, cardVar);
                     }
-                    if (!tvcVar.b1) {
+                    if (!dxcVar.b1) {
                         if (tL_error4 != null) {
-                            e31.b0(tvcVar.a).g0(tL_error4, false);
+                            e31.b0(dxcVar.a).g0(tL_error4, false);
                             if ("WALLET_NFT_NOT_OWNED".equals(tL_error4.text)) {
-                                tvcVar.E1 = true;
-                                c.C(i).A().d();
+                                dxcVar.E1 = true;
+                                c.D(i).B().d();
                             }
                         }
-                        tvcVar.e1 = false;
-                        TL_wallet.card cardVar3 = tvcVar.c1;
+                        dxcVar.e1 = false;
+                        TL_wallet.card cardVar3 = dxcVar.c1;
                         if (cardVar3 != null) {
-                            tvcVar.d(cardVar3);
+                            dxcVar.d(cardVar3);
                             break;
                         }
                     }

@@ -1,111 +1,81 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ContactsActivity;
+import java.nio.charset.Charset;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ru2 extends wu2 {
-    public final /* synthetic */ ContactsActivity P;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ru2 implements fd, NativeLifecycleLock.NativeDisposer, w6c, ha6 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ru2(ContactsActivity contactsActivity, Context context, int i, boolean z, ej6 ej6Var, int i2) {
-        super(context, i, z, ej6Var, i2);
-        this.P = contactsActivity;
+    @Override // w6c
+    public final Object apply(Object obj) {
+        b93.b.getClass();
+        return o03.a.R((m03) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x0031  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
-    @Override // g99
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int R() {
-        int size;
-        boolean z;
-        boolean z2;
-        doa doaVar;
-        boolean z3 = false;
-        this.J = false;
-        byte b = this.G;
-        int i = this.r;
-        int i2 = this.w;
-        int i3 = 2;
-        if (b != 2) {
-            size = (i2 == 2 ? uv2.r(i).k0 : uv2.r(i).i0).size();
-            if (size == 0) {
-                this.J = true;
-            }
-            if (i2 == 0) {
-                size++;
-            }
-            z = this.F;
-            if (z) {
-                size++;
-            }
-            boolean isEmpty = uv2.r(i).b0.isEmpty();
-            this.K = !isEmpty;
-            z2 = !this.J && this.x && !z && i2 == 0;
-            this.L = z2;
-            if (z2) {
-                i3 = size;
-            } else if (isEmpty) {
-                i3 = 1;
-            }
-            ContactsActivity contactsActivity = this.P;
-            contactsActivity.d0();
-            doaVar = contactsActivity.n;
-            if (doaVar != null) {
-                ru2 ru2Var = contactsActivity.b;
-                if (ru2Var != null && !ru2Var.J) {
-                    z3 = true;
-                }
-                doaVar.Y(z3, true);
-            }
-            contactsActivity.e0();
-            return i3;
-        }
-        this.J = this.E.isEmpty();
-        size = 1;
-        if (i2 == 0) {
-        }
-        z = this.F;
-        if (z) {
-        }
-        boolean isEmpty2 = uv2.r(i).b0.isEmpty();
-        this.K = !isEmpty2;
-        if (this.J) {
-        }
-        this.L = z2;
-        if (z2) {
-        }
-        ContactsActivity contactsActivity2 = this.P;
-        contactsActivity2.d0();
-        doaVar = contactsActivity2.n;
-        if (doaVar != null) {
-        }
-        contactsActivity2.e0();
-        return i3;
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
     }
 
-    @Override // g99, r99
-    public final void f() {
-        X(false);
-        ContactsActivity contactsActivity = this.P;
-        l99 l99Var = contactsActivity.d;
-        if (l99Var == null || l99Var.getAdapter() != this) {
-            return;
+    @Override // ha6
+    public final void invoke(Object obj) {
+        vj vjVar = (vj) obj;
+        switch (this.a) {
+            case 17:
+                vjVar.getClass();
+                break;
+            case 18:
+                vjVar.getClass();
+                break;
+            case 19:
+                vjVar.getClass();
+                break;
+            case 20:
+                vjVar.getClass();
+                break;
+            case 21:
+                vjVar.getClass();
+                break;
+            case 22:
+                vjVar.getClass();
+                break;
+            case 23:
+                vjVar.getClass();
+                break;
+            case 24:
+                vjVar.getClass();
+                break;
+            case 25:
+                vjVar.getClass();
+                break;
+            case 26:
+                vjVar.getClass();
+                break;
+            case 27:
+                vjVar.getClass();
+                break;
+            case 28:
+                vjVar.getClass();
+                break;
+            default:
+                vjVar.getClass();
+                break;
         }
-        int b = b();
-        boolean z = contactsActivity.G;
-        l99 l99Var2 = contactsActivity.d;
-        if (z) {
-            l99Var2.setFastScrollVisible(b != 2);
-        } else {
-            l99Var2.setFastScrollVisible(b != 0);
-        }
+    }
+
+    @Override // fd
+    public final void u(id idVar, int i) {
+        idVar.dismiss();
+    }
+
+    public /* synthetic */ ru2(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ ru2(uj ujVar, String str, long j, long j2) {
+        this.a = (byte) 23;
     }
 }

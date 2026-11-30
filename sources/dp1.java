@@ -9,34 +9,34 @@ import java.util.HashMap;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class dp1 {
     public static int A(int i, int i2, Drawable drawable) {
         return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    public static boolean a(y57 y57Var) {
-        return y57Var != null && y57.B0(y57Var.k) == 1271266957;
+    public static boolean a(a77 a77Var) {
+        return a77Var != null && a77.B0(a77Var.k) == 1271266957;
     }
 
-    public static cs2 b() {
-        return new cs2();
+    public static ds2 b() {
+        return new ds2();
     }
 
-    public static fs2 c() {
-        fs2 fs2Var = new fs2();
-        fs2Var.e = -1.7976931348623157E308d;
-        fs2Var.f = Double.MAX_VALUE;
-        return fs2Var;
+    public static gs2 c() {
+        gs2 gs2Var = new gs2();
+        gs2Var.e = -1.7976931348623157E308d;
+        gs2Var.f = Double.MAX_VALUE;
+        return gs2Var;
     }
 
-    public static is2 d() {
-        return new is2();
+    public static js2 d() {
+        return new js2();
     }
 
     public static float e(float f, float f2, float f3) {
-        return (gl.O(f) * f2) + f3;
+        return (hl.O(f) * f2) + f3;
     }
 
     public static float f(float f, float f2, float f3, float f4) {
@@ -55,11 +55,11 @@ public abstract /* synthetic */ class dp1 {
         return (drawable.getIntrinsicHeight() / i) + i2;
     }
 
-    public static isa j(float f, float f2, float f3) {
-        isa isaVar = new isa(f);
-        isaVar.b(f2);
-        isaVar.a(f3);
-        return isaVar;
+    public static qta j(float f, float f2, float f3) {
+        qta qtaVar = new qta(f);
+        qtaVar.b(f2);
+        qtaVar.a(f3);
+        return qtaVar;
     }
 
     public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
@@ -68,7 +68,7 @@ public abstract /* synthetic */ class dp1 {
     }
 
     public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(sc6.M0(i, null));
+        arrayList.add(xd6.M0(i, null));
         arrayList2.add(Integer.valueOf(i2));
         return Integer.valueOf(i3);
     }
@@ -82,11 +82,11 @@ public abstract /* synthetic */ class dp1 {
     }
 
     public static void o(int i, String str, ArrayList arrayList) {
-        arrayList.add(tac.u(sc6.M0(i, str)));
+        arrayList.add(acc.u(xd6.M0(i, str)));
     }
 
     public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(sc6.M0(i, null));
+        arrayList.add(xd6.M0(i, null));
         arrayList2.add(num);
     }
 
@@ -95,13 +95,13 @@ public abstract /* synthetic */ class dp1 {
         hashMap.put(str2, Integer.valueOf(i2));
     }
 
-    public static void r(i1d i1dVar) {
-        je9.a().getClass();
-        je9.b(i1dVar);
+    public static void r(a3d a3dVar) {
+        qf9.a().getClass();
+        qf9.b(a3dVar);
     }
 
     public static void s(String str, String str2, String str3) {
-        bid.f(str3, str + str2);
+        xjd.f(str3, str + str2);
     }
 
     public static boolean t(String str) {

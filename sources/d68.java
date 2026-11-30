@@ -1,75 +1,67 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class d68 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+public final class d68 extends FrameLayout {
+    public final Paint a;
+    public float b;
+    public pta c;
+    public final /* synthetic */ p d;
 
-    public d68(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(pqb.p1(0.3f, pqb.w0(null, pqb.ee, false)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d68(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    public final void a(int i) {
-        a68 a68Var = (a68) this.c;
-        if (a68Var != null) {
-            a68Var.a = i / 2.0f;
-            a68Var.d();
-            this.b = i;
+    public final void a(boolean z, boolean z2) {
+        pta ptaVar = this.c;
+        if (ptaVar != null) {
+            ptaVar.d();
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                a68 a68Var = (a68) obj;
-                if (a68Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    a68Var.setBounds((int) (gl.M(3.0f) + f), i6 - this.b, (int) (f + gl.M(5.0f) + i7), i6 + i7);
-                    a68Var.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                float M = ((i3 + i5) / 2.0f) + gl.M(1.33f);
-                float M2 = gl.M(6.66f);
-                RectF rectF = gl.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(pqb.p1(0.3f, pqb.w0(null, pqb.ee, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
-                break;
+        float f = z ? 1.0f : 0.0f;
+        if (!z2) {
+            this.b = f;
+            TextView textView = this.d.V;
+            if (textView != null) {
+                textView.setAlpha((f * 0.2f) + 0.8f);
+            }
+            invalidate();
+            return;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return gl.M(3.0f) + gl.M(3.0f) + this.b;
-            default:
-                return this.b;
+        float f2 = this.b;
+        if (f2 == f) {
+            return;
         }
+        pta ptaVar2 = new pta(new yl4(f2 * 100.0f));
+        qta qtaVar = new qta(f * 100.0f);
+        qtaVar.b(z ? 500.0f : 650.0f);
+        qtaVar.a(1.0f);
+        ptaVar2.m = qtaVar;
+        this.c = ptaVar2;
+        ptaVar2.b(new h10(this, (byte) 11));
+        this.c.a(new iw0(this, (byte) 6));
+        this.c.h();
     }
 
-    public d68(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = gl.M(21.0f);
-        this.c = z ? a68.c(i, i2) : a68.a(i, i2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = xrb.O6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(xrb.Vi);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        canvas.drawCircle(xd6.a0 ? getWidth() - hl.M(28.0f) : hl.M(28.0f), -hl.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

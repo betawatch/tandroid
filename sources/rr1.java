@@ -6,7 +6,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class rr1 extends nv1 {
     public hf0 e;
@@ -24,13 +24,13 @@ public final class rr1 extends nv1 {
     @Override // nv1
     public final void d() {
         try {
-            int themedColor = this.n.getThemedColor(pqb.nf);
+            int themedColor = this.n.getThemedColor(xrb.nf);
             if (this.e != null) {
                 Drawable background = getBackground();
                 Drawable drawable = this.e;
                 if (background == drawable) {
                     if (themedColor != this.f) {
-                        pqb.F1(drawable, 436207615 & themedColor, true);
+                        xrb.F1(drawable, 436207615 & themedColor, true);
                     }
                     if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
                         getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
@@ -42,7 +42,7 @@ public final class rr1 extends nv1 {
                     return;
                 }
             }
-            hf0 W = pqb.W(gl.M(19.0f), themedColor & 436207615, this.h ? gl.M(4.0f) : 0, gl.M(3.0f), 0, gl.M(3.0f));
+            hf0 W = xrb.W(hl.M(19.0f), themedColor & 436207615, this.h ? hl.M(4.0f) : 0, hl.M(3.0f), 0, hl.M(3.0f));
             this.e = W;
             setBackground(W);
             if (getImageView() != null) {
@@ -52,7 +52,7 @@ public final class rr1 extends nv1 {
             if (getTextView() != null) {
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -60,7 +60,7 @@ public final class rr1 extends nv1 {
     public final void setEditButton(boolean z) {
         super.setEditButton(z);
         if (this.h) {
-            getTextView().setMaxWidth(z ? gl.M(116.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID);
+            getTextView().setMaxWidth(z ? hl.M(116.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
     }
 }

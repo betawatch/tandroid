@@ -1,76 +1,91 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zx6 {
-    public static final vba f;
-    public static final vba g;
-    public static final bi8 h;
-    public static final bi8 i;
-    public final vba a;
-    public final bi8 b;
-    public final op5 c;
-    public final op5 d;
-    public final Bundle e;
+public final class zx6 extends ux6 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final g6 H;
+    public final /* synthetic */ ay6 I;
+    public final View z;
 
-    static {
-        int i2;
-        HashSet hashSet = new HashSet();
-        rb9 rb9Var = uba.d;
-        int i3 = 0;
-        while (true) {
-            int i4 = rb9Var.d;
-            i2 = rb9Var.d;
-            if (i3 >= i4) {
-                break;
-            }
-            hashSet.add(new uba(((Integer) rb9Var.get(i3)).intValue()));
-            i3++;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public zx6(ay6 ay6Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.I = ay6Var;
+        cy6 cy6Var = ay6Var.x;
+        this.H = new g6(this, (byte) 12);
+        this.z = view;
+        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
+        this.B = progressBar;
+        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
+        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
+        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
+        this.E = checkBox;
+        Context context = cy6Var.E;
+        Drawable a = svd.a(context, R.drawable.mr_cast_checkbox);
+        if (hye.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
-        rb9 rb9Var2 = uba.e;
-        for (int i5 = 0; i5 < rb9Var2.d; i5++) {
-            hashSet.add(new uba(((Integer) rb9Var2.get(i5)).intValue()));
-        }
-        f = new vba(hashSet);
-        HashSet hashSet2 = new HashSet();
-        for (int i6 = 0; i6 < i2; i6++) {
-            hashSet2.add(new uba(((Integer) rb9Var.get(i6)).intValue()));
-        }
-        g = new vba(hashSet2);
-        r29 r29Var = new r29();
-        rb9 rb9Var3 = uba.f;
-        r29Var.g(rb9Var3);
-        r29Var.g(uba.g);
-        r29Var.g(uba.d);
-        r29Var.g(uba.e);
-        new vba((HashSet) r29Var.b);
-        HashSet hashSet3 = new HashSet();
-        for (int i7 = 0; i7 < rb9Var3.d; i7++) {
-            hashSet3.add(new uba(((Integer) rb9Var3.get(i7)).intValue()));
-        }
-        for (int i8 = 0; i8 < i2; i8++) {
-            hashSet3.add(new uba(((Integer) rb9Var.get(i8)).intValue()));
-        }
-        new vba(hashSet3);
-        ai8 ai8Var = new ai8();
-        hl4 hl4Var = ai8.b;
-        o31 o31Var = ai8Var.a;
-        o31Var.c(hl4Var);
-        o31Var.c(ai8.c);
-        h = ai8Var.b();
-        ai8 ai8Var2 = new ai8();
-        ai8Var2.a.c(hl4Var);
-        i = ai8Var2.b();
+        checkBox.setButtonDrawable(a);
+        hye.i(context, progressBar);
+        this.F = hye.c(context);
+        Resources resources = context.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
+        this.G = (int) typedValue.getDimension(displayMetrics);
     }
 
-    public zx6(vba vbaVar, bi8 bi8Var, op5 op5Var, op5 op5Var2, Bundle bundle) {
-        this.a = vbaVar;
-        this.b = bi8Var;
-        this.c = op5Var;
-        this.d = op5Var2;
-        this.e = bundle;
+    public final boolean v(oy6 oy6Var) {
+        if (!oy6Var.g()) {
+            zh4 b = this.I.x.r.b(oy6Var);
+            if (b == null) {
+                return false;
+            }
+            ey6 ey6Var = (ey6) b.b;
+            if ((ey6Var != null ? ey6Var.b : 1) != 3) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
+        }
+        if (z2) {
+            this.I.D(z ? this.G : 0, this.D);
+        }
     }
 }

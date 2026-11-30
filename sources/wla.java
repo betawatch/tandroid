@@ -1,155 +1,87 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wla extends FrameLayout implements hqb {
-    public tla[] a;
-    public y57[] b;
-    public int[] c;
-    public ula d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+public final class wla extends FrameLayout implements qrb {
+    public final trb a;
+    public final qy8 b;
+    public final View c;
 
-    public static int a(int i) {
-        if (gl.P1()) {
-            return (gl.M(490.0f) - (gl.M(2.0f) * (i - 1))) / i;
-        }
-        return (gl.q.x - (gl.M(2.0f) * (i - 1))) / i;
+    public wla(int i, Context context, boolean z, trb trbVar, q0a q0aVar) {
+        super(context);
+        this.a = trbVar;
+        qy8 qy8Var = new qy8(context, trbVar);
+        this.b = qy8Var;
+        int i2 = xrb.i6;
+        hf0 f0 = xrb.f0(xrb.v0(i2, trbVar), 2, -1);
+        rsb M = vsb.M(i2);
+        qy8Var.setBackground(f0);
+        vsb.j(qy8Var, f0, null, M, trbVar);
+        addView(qy8Var, rwe.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i3 = xrb.d6;
+        view.setBackground(new GradientDrawable(orientation, new int[]{xrb.p1(0.4f, xrb.v0(i3, trbVar)), xrb.v0(i3, trbVar)}));
+        addView(view, rwe.c(60.0f, -1));
+        d51 d51Var = new d51(trbVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) xd6.M0(z ? 2131748075 : 2131748073, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new gn2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        d51Var.i(spannableStringBuilder, false, true);
+        addView(d51Var, rwe.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        d51Var.setOnClickListener(new cr8(q0aVar, (byte) 26));
+        v86 v86Var = new v86(context, trbVar);
+        v86Var.setTextSize(1, 13.0f);
+        v86Var.setTextAlignment(4);
+        v86Var.setGravity(17);
+        vsb.X(v86Var, xrb.G6, trbVar);
+        vsb.G(v86Var, xrb.n6, trbVar);
+        v86Var.setLineSpacing(hl.M(3.0f), 1.0f);
+        SpannableStringBuilder O2 = hl.O2(xd6.M0(z ? 2131748074 : 2131748072, null), -1, 2, new q0a(q0aVar, (byte) 25), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(ef7.s1(i).l4.a2.f()));
+        spannableString2.setSpan(new xbc(hl.o()), 0, spannableString2.length(), 33);
+        v86Var.setText(hl.H2(O2, spannableString2, "%s"));
+        addView(v86Var, rwe.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    public final void b(int i, boolean z, boolean z2) {
-        tla tlaVar = this.a[i];
-        FrameLayout frameLayout = tlaVar.f;
-        xg2 xg2Var = tlaVar.e;
-        if (xg2Var.getVisibility() != 0) {
-            xg2Var.setVisibility(0);
-        }
-        xg2Var.a(z, true);
-        AnimatorSet animatorSet = tlaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            tlaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        tlaVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        tlaVar.h.setDuration(200L);
-        tlaVar.h.addListener(new zq9(tlaVar, (byte) 14));
-        tlaVar.h.start();
-    }
-
-    public final void c(int i, int i2, y57 y57Var) {
-        y57[] y57VarArr = this.b;
-        y57VarArr[i] = y57Var;
-        this.c[i] = i2;
-        tla[] tlaVarArr = this.a;
-        if (y57Var != null) {
-            tlaVarArr[i].setVisibility(0);
-            tlaVarArr[i].setMessageObject(y57Var);
-        } else {
-            tlaVarArr[i].clearAnimation();
-            tlaVarArr[i].setVisibility(4);
-            y57VarArr[i] = null;
-        }
-    }
-
-    public ula getDelegate() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.d6));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (gl.M(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : gl.M(2.0f);
-            layoutParams.leftMargin = (gl.M(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (gl.P1()) {
-                layoutParams.width = gl.M(490.0f) - ((gl.M(2.0f) + size) * (this.e - 1));
-            } else {
-                layoutParams.width = gl.q.x - ((gl.M(2.0f) + size) * (this.e - 1));
-            }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : gl.M(2.0f)) + size, TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(145.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(ula ulaVar) {
-        this.d = ulaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        tla[] tlaVarArr = this.a;
-        int i2 = 0;
-        while (i2 < tlaVarArr.length) {
-            tlaVarArr[i2].clearAnimation();
-            tlaVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
-        }
-        this.e = i;
-    }
-
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
-        try {
-            this.n.setColor(pqb.w0(null, pqb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+        trb trbVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    GradientDrawable gradientDrawable = (GradientDrawable) view.getBackground();
+                    int i = xrb.d6;
+                    gradientDrawable.setColors(new int[]{xrb.p1(0.4f, xrb.v0(i, trbVar)), xrb.v0(i, trbVar)});
+                }
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
         }
-    }
-
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

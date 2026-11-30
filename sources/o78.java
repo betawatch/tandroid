@@ -1,60 +1,113 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class o78 implements yr5 {
-    public final /* synthetic */ m88 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o78 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
 
-    public o78(m88 m88Var) {
-        this.a = m88Var;
+    public /* synthetic */ o78(PeerConnection peerConnection, byte b) {
+        this.a = b;
+        this.b = peerConnection;
     }
 
-    @Override // yr5
-    public final void F(rp6 rp6Var, fhc fhcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        k5 accountInstance3;
-        m88 m88Var = this.a;
-        TL_stories.StoryItem storyItem = m88Var.y1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
         }
-        storyItem.dialogId = m88Var.l1;
-        if (rp6Var.b) {
-            accountInstance3 = m88Var.getAccountInstance();
-            String str = rp6Var.I;
-            eaa.a0(rp6Var.x, i, m88Var.l1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, fhcVar, rp6Var.a, str, null, rp6Var.n, null, storyItem, z, false, rp6Var.M);
-        } else if (rp6Var.h != null) {
-            accountInstance2 = m88Var.getAccountInstance();
-            eaa.Y(accountInstance2, rp6Var.h, rp6Var.c, null, m88Var.l1, null, null, null, rp6Var.n, rp6Var.r, null, rp6Var.x, null, fhcVar, z, i, false, rp6Var.a, null, 0L, j, 0L, null);
-        } else if (rp6Var.I != null) {
-            accountInstance = m88Var.getAccountInstance();
-            eaa.Y(accountInstance, rp6Var.I, rp6Var.c, null, m88Var.l1, null, null, null, rp6Var.n, rp6Var.r, null, rp6Var.x, null, fhcVar, z, i, false, rp6Var.a, null, 0L, j, 0L, null);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                break;
+            case 6:
+                peerConnection.lambda$close$45();
+                break;
+            default:
+                peerConnection.lambda$restartIce$9();
+                break;
         }
-        m88Var.a0(j <= 0);
     }
 
-    @Override // yr5
-    public final int getClassGuid() {
-        return this.a.j2;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                break;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                break;
+        }
     }
 
-    @Override // yr5
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // yr5
-    public final Activity getParentActivity() {
-        return gl.X(this.a.getContext());
-    }
-
-    @Override // yr5
-    public final boolean y() {
-        return false;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public interface az1 {
     void B(float f, int i);
@@ -77,19 +77,19 @@ public interface az1 {
 
     int j();
 
-    TLRPC.Peer k();
+    TLRPC.Peer l();
+
+    void m0();
 
     void n();
 
     void o(float f);
 
+    void o1();
+
     void p(boolean z);
 
-    void p1();
-
     void s();
-
-    void t0();
 
     void w();
 

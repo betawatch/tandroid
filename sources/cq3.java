@@ -1,30 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class cq3 extends qk1 {
-    public float[] l;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class cq3 implements i09 {
+    public static final Object c = new Object();
+    public volatile i09 a;
+    public volatile Object b;
 
-    @Override // qk1
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((pk1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
+    public static i09 a(i09 i09Var) {
+        if (i09Var instanceof cq3) {
+            return i09Var;
+        }
+        cq3 cq3Var = new cq3();
+        cq3Var.b = c;
+        cq3Var.a = i09Var;
+        return cq3Var;
+    }
+
+    @Override // j09
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
             }
         }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((pk1) this.d.get(i2)).e;
-            float[] fArr = this.l;
-            if (j == j3) {
-                fArr[i2] = 1.0f;
-            } else {
-                fArr[i2] = j / j3;
-            }
-        }
+        return obj;
     }
 }

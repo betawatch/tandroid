@@ -6,7 +6,7 @@ import com.google.android.gms.tasks.CancellationTokenSource;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cs0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -23,29 +23,29 @@ public final /* synthetic */ class cs0 implements DialogInterface.OnCancelListen
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ig7) obj).run();
+                ((lh7) obj).run();
                 break;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
                 break;
             case 2:
                 cv1 cv1Var = (cv1) obj;
-                cv1Var.u9 = true;
-                cv1Var.s9 = 0;
-                cv1Var.gc = 0;
+                cv1Var.v9 = true;
+                cv1Var.t9 = 0;
+                cv1Var.jc = 0;
                 cv1Var.b5 = 0;
-                cv1Var.P7();
+                cv1Var.O7();
                 cv1Var.oc(false);
                 break;
             case 3:
                 s12 s12Var = (s12) obj;
-                hsa hsaVar = s12Var.m4;
-                if (hsaVar != null) {
-                    hsaVar.d();
+                pta ptaVar = s12Var.m4;
+                if (ptaVar != null) {
+                    ptaVar.d();
                 }
-                hsa hsaVar2 = new hsa((Object) s12Var.b, (rl4) hsa.p, 0.0f);
-                s12Var.m4 = hsaVar2;
-                hsaVar2.m.a(1.5f);
+                pta ptaVar2 = new pta((Object) s12Var.b, (wl4) pta.p, 0.0f);
+                s12Var.m4 = ptaVar2;
+                ptaVar2.m.a(1.5f);
                 s12Var.m4.m.b(1500.0f);
                 s12Var.m4.h();
                 break;
@@ -53,37 +53,37 @@ public final /* synthetic */ class cs0 implements DialogInterface.OnCancelListen
                 ((View) obj).setTag(null);
                 break;
             case 5:
-                m92 m92Var = (m92) obj;
-                m92Var.N0 = false;
-                m92Var.b = null;
-                m92Var.O0 = false;
+                n92 n92Var = (n92) obj;
+                n92Var.N0 = false;
+                n92Var.b = null;
+                n92Var.O0 = false;
                 break;
             case 6:
-                ((ua2) obj).n = null;
+                ((va2) obj).n = null;
                 break;
             case 7:
-                op2 op2Var = (op2) obj;
-                ConnectionsManager.getInstance(op2Var.d).cancelRequest(op2Var.r, true);
-                op2Var.q = null;
-                op2Var.r = 0;
+                pp2 pp2Var = (pp2) obj;
+                ConnectionsManager.getInstance(pp2Var.d).cancelRequest(pp2Var.r, true);
+                pp2Var.q = null;
+                pp2Var.r = 0;
                 break;
             case 8:
-                ((k43) obj).J = false;
+                ((m43) obj).J = false;
                 break;
             case 9:
-                ((m45) obj).c("AUTH_CANCELED");
+                ((q55) obj).c("AUTH_CANCELED");
                 break;
             case 10:
-                ((h76) obj).b();
+                ((k86) obj).b();
                 break;
             case 11:
                 ((CancellationTokenSource) obj).cancel();
                 break;
             case 12:
-                ((np6) obj).f = true;
+                ((qq6) obj).f = true;
                 break;
             default:
-                ((ryc) obj).run();
+                ((uyc) obj).run();
                 break;
         }
     }

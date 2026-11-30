@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vda implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gea b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface vda {
+    void c(oca ocaVar, int i);
 
-    public /* synthetic */ vda(gea geaVar, byte b) {
-        this.a = b;
-        this.b = geaVar;
-    }
+    void d(oca ocaVar);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gea geaVar = this.b;
-        switch (b) {
-            case 0:
-                geaVar.a0();
-                break;
-            case 1:
-                n01.u(geaVar.getParentActivity(), sc6.M0(2131752111, null));
-                break;
-            default:
-                geaVar.c.g3.O(true);
-                break;
-        }
-    }
+    void e(oca ocaVar, int i);
+
+    void h(oca ocaVar);
+
+    void j(oca ocaVar, boolean z);
+
+    void l(oca ocaVar, int i);
+
+    void m(oca ocaVar, int i);
+
+    void p(oca ocaVar, String str);
+
+    void q(oca ocaVar, String str);
 }

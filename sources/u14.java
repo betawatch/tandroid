@@ -1,38 +1,50 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class u14 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ wbd b;
-    public final /* synthetic */ g6 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class u14 extends yx7 {
+    public final /* synthetic */ a34 c;
 
-    public u14(g6 g6Var, boolean[] zArr, wbd wbdVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = wbdVar;
+    public u14(a34 a34Var) {
+        this.c = a34Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        x14 x14Var = (x14) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // yx7
+    public final void a(emc emcVar, Object obj) {
+        emcVar.removeView((View) obj);
+    }
+
+    @Override // yx7
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override // yx7
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return xd6.M0(2131751153, null);
         }
-        zArr[0] = true;
-        hd[] hdVarArr = {new hd(3, null, x14Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        x24 x24Var = x14Var.G;
-        String str = x14Var.x;
-        if (str == null) {
-            str = x24Var.X0[0];
+        if (i == 1) {
+            return xd6.M0(2131754875, null);
         }
-        tL_messages_getEmojiURL.lang_code = str;
-        gl.e3(new ig7((Object) this, (Object) hdVarArr, ConnectionsManager.getInstance(x24Var.d1).sendRequest(tL_messages_getEmojiURL, new fn0((Object) this, (Object) hdVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
+        if (i != 2) {
+            return null;
+        }
+        return xd6.M0(2131754751, null);
+    }
+
+    @Override // yx7
+    public final Object e(emc emcVar, int i) {
+        FrameLayout frameLayout = ((w24) this.c.e.get(i)).b;
+        emcVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // yx7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

@@ -10,24 +10,24 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ps extends goa implements Map, j$.util.Map {
+public final class ps extends npa implements Map, j$.util.Map {
     public ls d;
     public ns e;
     public js f;
 
-    @Override // java.util.Map, j$.util.Map
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
     public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
         return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    @Override // java.util.Map, j$.util.Map
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
     public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
         return Map.-CC.$default$computeIfAbsent(this, obj, function);
     }
 
-    @Override // java.util.Map, j$.util.Map
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
     public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
         return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
     }
@@ -43,7 +43,7 @@ public final class ps extends goa implements Map, j$.util.Map {
         return lsVar2;
     }
 
-    @Override // java.util.Map, j$.util.Map
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
     public final /* synthetic */ void forEach(BiConsumer biConsumer) {
         Map.-CC.$default$forEach(this, biConsumer);
     }
@@ -78,7 +78,7 @@ public final class ps extends goa implements Map, j$.util.Map {
         return nsVar2;
     }
 
-    @Override // java.util.Map, j$.util.Map
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
     public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
         return Map.-CC.$default$merge(this, obj, obj2, biFunction);
     }
@@ -93,7 +93,7 @@ public final class ps extends goa implements Map, j$.util.Map {
             this.b = Arrays.copyOf(this.b, size << 1);
         }
         if (this.c != i) {
-            ag.b();
+            bg.b();
             return;
         }
         for (Map.Entry entry : map.entrySet()) {
@@ -101,7 +101,7 @@ public final class ps extends goa implements Map, j$.util.Map {
         }
     }
 
-    @Override // java.util.Map, j$.util.Map
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
     public final /* synthetic */ void replaceAll(BiFunction biFunction) {
         Map.-CC.$default$replaceAll(this, biFunction);
     }

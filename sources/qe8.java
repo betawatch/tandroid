@@ -1,28 +1,26 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class qe8 implements LineHeightSpan {
-    public final /* synthetic */ byte a;
+public final class qe8 implements xf5 {
+    public final /* synthetic */ PhotoViewer a;
 
-    public /* synthetic */ qe8(byte b) {
-        this.a = b;
+    public qe8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                fontMetricsInt.descent = gl.M(4.0f) + fontMetricsInt.descent;
-                fontMetricsInt.ascent = fontMetricsInt.ascent;
-                break;
-            default:
-                fontMetricsInt.ascent -= gl.M(2.0f);
-                fontMetricsInt.top -= gl.M(2.0f);
-                break;
+    public final void a(int i) {
+        PhotoViewer photoViewer = this.a;
+        photoViewer.O4 = -1;
+        pp5 pp5Var = photoViewer.i5;
+        if (pp5Var != null) {
+            pp5Var.a();
+            photoViewer.i5 = null;
         }
+        photoViewer.k5 = true;
+        photoViewer.K1(i);
+        photoViewer.k5 = false;
     }
 }

@@ -6,7 +6,7 @@ import android.window.OnBackInvokedCallback;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class uo implements OnBackInvokedCallback {
     public final /* synthetic */ byte a;
@@ -25,15 +25,15 @@ public final /* synthetic */ class uo implements OnBackInvokedCallback {
                 ((bp) obj).r();
                 break;
             case 1:
-                ((ps4) obj).invoke();
+                ((us4) obj).invoke();
                 break;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
+                Drawable[] drawableArr = PhotoViewer.e9;
                 Activity activity = photoViewer.E;
                 if (!(activity instanceof LaunchActivity)) {
                     if (photoViewer.V0()) {
-                        photoViewer.A(true, false);
+                        photoViewer.z(true, false);
                         break;
                     }
                 } else {
@@ -42,13 +42,13 @@ public final /* synthetic */ class uo implements OnBackInvokedCallback {
                 }
                 break;
             case 3:
-                ((jeb) obj).L();
+                ((qfb) obj).L();
                 break;
             case 4:
-                cfb cfbVar = (cfb) obj;
+                jgb jgbVar = (jgb) obj;
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity == null) {
-                    cfbVar.p();
+                    jgbVar.p();
                     break;
                 } else {
                     launchActivity.onBackPressed();
@@ -58,7 +58,7 @@ public final /* synthetic */ class uo implements OnBackInvokedCallback {
                 ((Runnable) obj).run();
                 break;
             default:
-                ((pmc) obj).run();
+                ((ync) obj).run();
                 break;
         }
     }

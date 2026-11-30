@@ -1,21 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class y1a {
-    public final v49 a;
-    public final long b;
-    public final long c;
+import android.view.View;
 
-    public y1a(v49 v49Var, long j, long j2) {
-        this.a = v49Var;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y1a implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c2a b;
+
+    public /* synthetic */ y1a(c2a c2aVar, byte b) {
+        this.a = b;
+        this.b = c2aVar;
     }
 
-    public abstract y1a a();
-
-    public v49 b(ee9 ee9Var) {
-        return this.a;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        c2a c2aVar = this.b;
+        switch (b) {
+            case 0:
+                if (c2aVar.Z == null) {
+                    c2aVar.dismiss();
+                    break;
+                }
+                break;
+            default:
+                c2aVar.dismiss();
+                break;
+        }
     }
 }

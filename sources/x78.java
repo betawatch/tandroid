@@ -1,46 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x78 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h88 b;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
 
-    public /* synthetic */ x78(h88 h88Var, byte b) {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x78 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ x78(long j, String str, byte b) {
         this.a = b;
-        this.b = h88Var;
+        this.b = j;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h88 h88Var = this.b;
-        switch (b) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
             case 0:
-                m88 m88Var = h88Var.x;
-                i88 i88Var = m88Var.A1;
-                if (i88Var != null) {
-                    cfb cfbVar = ((teb) i88Var).d;
-                    cfbVar.Z0 = false;
-                    cfbVar.U();
-                }
-                m88Var.c1(false);
-                m88Var.R2 = true;
-                m88Var.u0.E(true);
-                break;
-            case 1:
-                m88 m88Var2 = h88Var.x;
-                m88Var2.D3 = true;
-                m88Var2.setActive(false);
-                break;
-            case 2:
-                m88 m88Var3 = h88Var.x;
-                m88Var3.D3 = true;
-                m88Var3.setActive(false);
-                break;
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
             default:
-                ((teb) h88Var.x.A1).g(false);
-                break;
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
     }
 }

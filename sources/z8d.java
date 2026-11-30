@@ -1,22 +1,31 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class z8d extends n6f {
-    public final WeakReference a;
-
-    public z8d(a9d a9dVar) {
-        this.a = new WeakReference(a9dVar);
+public abstract class z8d extends Binder implements IInterface {
+    public z8d(String str) {
+        attachInterface(this, str);
     }
 
-    @Override // n6f
-    public final void a() {
-        a9d a9dVar = (a9d) this.a.get();
-        if (a9dVar == null) {
-            return;
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
         }
-        a9dVar.g();
+        return a(i, parcel, parcel2, i2);
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

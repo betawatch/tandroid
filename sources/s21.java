@@ -6,33 +6,33 @@ import android.text.method.LinkMovementMethod;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class s21 extends r11 {
     public final de0 a;
     public final TextView b;
     public final TextView c;
 
-    public s21(Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        int i = pqb.yj;
+    public s21(Context context, trb trbVar) {
+        super(context, trbVar);
+        int i = xrb.yj;
         getThemedColor(i);
         de0 de0Var = new de0(context);
         this.a = de0Var;
-        addView(de0Var, que.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        addView(de0Var, rwe.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, que.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        addView(linearLayout, rwe.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setSingleLine();
-        me4.w(textView, i, kqbVar, 1, 14.0f);
+        se4.x(textView, i, trbVar, 1, 14.0f);
         linearLayout.addView(textView);
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setMaxLines(2);
-        nrb.X(textView2, i, kqbVar);
-        nrb.G(textView2, pqb.xj, kqbVar);
+        vsb.X(textView2, i, trbVar);
+        vsb.G(textView2, xrb.xj, trbVar);
         textView2.setMovementMethod(new LinkMovementMethod());
         textView2.setTypeface(Typeface.SANS_SERIF);
         textView2.setTextSize(1, 13.0f);

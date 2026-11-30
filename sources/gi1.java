@@ -5,17 +5,17 @@ import android.view.ContextThemeWrapper;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gi1 extends RadialProgressView {
     public final /* synthetic */ byte O;
     public final /* synthetic */ Object P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gi1(xo5 xo5Var, Context context, byte b) {
+    public /* synthetic */ gi1(bq5 bq5Var, Context context, byte b) {
         super(context, null);
         this.O = b;
-        this.P = xo5Var;
+        this.P = bq5Var;
     }
 
     @Override // android.view.View
@@ -23,9 +23,9 @@ public final class gi1 extends RadialProgressView {
         switch (this.O) {
             case 3:
                 super.invalidate();
-                af8 af8Var = ((PhotoViewer) this.P).f0;
-                if (af8Var != null) {
-                    af8Var.invalidate();
+                ig8 ig8Var = ((PhotoViewer) this.P).f0;
+                if (ig8Var != null) {
+                    ig8Var.invalidate();
                     break;
                 }
                 break;
@@ -46,17 +46,17 @@ public final class gi1 extends RadialProgressView {
                 break;
             case 1:
                 super.setAlpha(f);
-                ((vd5) obj).e.invalidate();
+                ((ze5) obj).e.invalidate();
                 break;
             case 2:
                 super.setAlpha(f);
-                ((hh6) obj).h.invalidate();
+                ((mi6) obj).h.invalidate();
                 break;
             default:
                 super.setAlpha(f);
-                af8 af8Var = ((PhotoViewer) obj).f0;
-                if (af8Var != null) {
-                    af8Var.invalidate();
+                ig8 ig8Var = ((PhotoViewer) obj).f0;
+                if (ig8Var != null) {
+                    ig8Var.invalidate();
                     break;
                 }
                 break;
@@ -64,8 +64,8 @@ public final class gi1 extends RadialProgressView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gi1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, kqb kqbVar) {
-        super(contextThemeWrapper, kqbVar);
+    public gi1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, trb trbVar) {
+        super(contextThemeWrapper, trbVar);
         this.O = (byte) 3;
         this.P = photoViewer;
     }

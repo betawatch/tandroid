@@ -1,21 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class zl8 implements x73 {
-    public final x73 a;
+import java.util.Arrays;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-    public zl8(x73 x73Var) {
-        this.a = x73Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class zl8 implements Comparator {
+    public final /* synthetic */ gm8 a;
+
+    public zl8(gm8 gm8Var) {
+        this.a = gm8Var;
     }
 
-    @Override // x73
-    public final Object a(ft4 ft4Var, jx2 jx2Var) {
-        return this.a.a(new yl8(ft4Var, null, (byte) 0), jx2Var);
+    public final int a(fm8 fm8Var) {
+        TLRPC.Poll poll = this.a.s1;
+        int size = poll.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(poll.answers.get(i).option, fm8Var.d)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
-    @Override // x73
-    public final jn4 getData() {
-        return this.a.getData();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int a = a((fm8) obj);
+        int a2 = a((fm8) obj2);
+        if (a > a2) {
+            return 1;
+        }
+        return a < a2 ? -1 : 0;
     }
 }

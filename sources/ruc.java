@@ -1,32 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ruc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uuc b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ ruc(uuc uucVar, byte b) {
-        this.a = b;
-        this.b = uucVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class ruc extends zbc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        zbc.h(new ruc());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uuc uucVar = this.b;
-        switch (b) {
-            case 0:
-                uucVar.i();
-                break;
-            default:
-                Runnable runnable = uucVar.d0;
-                uucVar.d0 = null;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-        }
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        ((suc) view).a(accVar.k, accVar.m, accVar.n);
+    }
+
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new suc(context, trbVar);
+    }
+
+    @Override // zbc
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // zbc
+    public final boolean g() {
+        return true;
     }
 }

@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gf0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -71,64 +71,64 @@ public final class gf0 implements Runnable {
                 break;
             case 2:
                 int i = this.b;
-                xe2 xe2Var = (xe2) obj;
-                y99 layoutManager = xe2Var.v1.getLayoutManager();
+                ye2 ye2Var = (ye2) obj;
+                fb9 layoutManager = ye2Var.v1.getLayoutManager();
                 if (layoutManager != null) {
-                    int min = i > xe2Var.J1 ? Math.min(i + 1, xe2Var.q1.d.size() - 1) : Math.max(i - 1, 0);
-                    se2 se2Var = xe2Var.A1;
-                    se2Var.a = min;
-                    layoutManager.v0(se2Var);
+                    int min = i > ye2Var.J1 ? Math.min(i + 1, ye2Var.q1.d.size() - 1) : Math.max(i - 1, 0);
+                    te2 te2Var = ye2Var.A1;
+                    te2Var.a = min;
+                    layoutManager.v0(te2Var);
                 }
-                xe2Var.J1 = i;
+                ye2Var.J1 = i;
                 break;
             case 3:
                 int i2 = this.b;
-                z08 z08Var = (z08) obj;
-                if (((gf0) z08Var.f) == this) {
+                f28 f28Var = (f28) obj;
+                if (((gf0) f28Var.f) == this) {
                     ArrayList arrayList = new ArrayList();
-                    TextView textView = (TextView) ((ArrayList) z08Var.b).get(i2);
+                    TextView textView = (TextView) ((ArrayList) f28Var.b).get(i2);
                     Property property = View.SCALE_X;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
                     Property property2 = View.SCALE_Y;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
                     Property property3 = View.ALPHA;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
-                    TextView textView2 = (TextView) ((ArrayList) z08Var.c).get(i2);
+                    TextView textView2 = (TextView) ((ArrayList) f28Var.c).get(i2);
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 1.0f));
                     AnimatorSet animatorSet = new AnimatorSet();
-                    z08Var.e = animatorSet;
+                    f28Var.e = animatorSet;
                     animatorSet.setDuration(150L);
-                    ((AnimatorSet) z08Var.e).playTogether(arrayList);
-                    ((AnimatorSet) z08Var.e).addListener(new yd5((Object) this, (byte) 25));
-                    ((AnimatorSet) z08Var.e).start();
+                    ((AnimatorSet) f28Var.e).playTogether(arrayList);
+                    ((AnimatorSet) f28Var.e).addListener(new cf5((Object) this, (byte) 25));
+                    ((AnimatorSet) f28Var.e).start();
                     break;
                 }
                 break;
             case 4:
-                pha phaVar = (pha) obj;
-                if (phaVar.a && phaVar.getParent() != null && this.b == phaVar.c) {
-                    phaVar.a = false;
+                via viaVar = (via) obj;
+                if (viaVar.a && viaVar.getParent() != null && this.b == viaVar.c) {
+                    viaVar.a = false;
                     try {
-                        phaVar.performHapticFeedback(0);
+                        viaVar.performHapticFeedback(0);
                     } catch (Exception unused2) {
                     }
-                    int i3 = phaVar.h;
+                    int i3 = viaVar.h;
                     if (i3 >= 0) {
-                        phaVar.y.c(((CharSequence) phaVar.F.get(i3)).toString(), true);
+                        viaVar.y.c(((CharSequence) viaVar.F.get(i3)).toString(), true);
                     }
                     MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    phaVar.onTouchEvent(obtain2);
+                    viaVar.onTouchEvent(obtain2);
                     obtain2.recycle();
                     break;
                 }
                 break;
             case 5:
-                ((i9d) obj).b(this.b);
+                ((abd) obj).b(this.b);
                 break;
             default:
-                ((lof) obj).H.b(this.b);
+                ((dqf) obj).H.b(this.b);
                 break;
         }
     }

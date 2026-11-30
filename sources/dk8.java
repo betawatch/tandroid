@@ -1,51 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dk8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lk8 b;
+import java.util.ArrayList;
 
-    public /* synthetic */ dk8(lk8 lk8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = lk8Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dk8 implements us4 {
+    public final /* synthetic */ byte a = 1;
+
+    public /* synthetic */ dk8() {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lk8 lk8Var = this.b;
-        switch (b) {
+    @Override // us4
+    public final Object invoke() {
+        hca[] hcaVarArr;
+        switch (this.a) {
             case 0:
-                gl.d3(new dk8(lk8Var, (byte) 3));
-                ec2 ec2Var = lk8Var.M;
-                if (ec2Var != null) {
-                    ec2Var.setVisibility(0);
-                    ec2 ec2Var2 = lk8Var.M;
-                    ec2Var2.d6 = null;
-                    ec2Var2.invalidate();
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
                 }
-                vt1 vt1Var = lk8Var.f0;
-                if (vt1Var != null) {
-                    gl.d3(vt1Var);
-                    lk8Var.f0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                lk8Var.b(false);
-                break;
-            case 2:
-                lk8Var.b(false);
-                break;
+                return (arrayList == null || (hcaVarArr = (hca[]) arrayList.toArray(new hca[0])) == null) ? jld.a : hcaVarArr;
             default:
-                lk8Var.c();
-                break;
+                ygb ygbVar = ygb.a;
+                return new a96(ur8.a);
         }
     }
 
-    public /* synthetic */ dk8(lk8 lk8Var, byte b) {
-        this.a = b;
-        this.b = lk8Var;
+    public /* synthetic */ dk8(ek8 ek8Var) {
     }
 }

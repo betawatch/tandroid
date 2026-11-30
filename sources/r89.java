@@ -1,53 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class r89 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ l99 e;
-
-    public r89(l99 l99Var, View view, Path path, RectF rectF) {
-        this.e = l99Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+public final class r89 implements s11 {
+    @Override // s11
+    public final boolean a() {
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int v0 = pqb.v0(pqb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(en2.o(v0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    @Override // s11
+    public final boolean d() {
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // s11
+    public final int e(int i) {
+        return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    @Override // s11
+    public final boolean f(int i) {
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // s11
+    public final int h(int i) {
+        return hl.m;
+    }
+
+    @Override // s11
+    public final void b(float f) {
+    }
+
+    @Override // s11
+    public final void c(w21 w21Var) {
+    }
+
+    @Override // s11
+    public final void g(w21 w21Var) {
     }
 }

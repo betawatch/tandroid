@@ -1,47 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lka b;
-    public final /* synthetic */ String c;
+public final class kka extends kb9 {
+    public final /* synthetic */ aka a;
+    public final /* synthetic */ bka b;
+    public final /* synthetic */ yma c;
 
-    public /* synthetic */ kka(lka lkaVar, String str, byte b) {
-        this.a = b;
-        this.b = lkaVar;
-        this.c = str;
+    public kka(yma ymaVar, aka akaVar, bka bkaVar) {
+        this.c = ymaVar;
+        this.a = akaVar;
+        this.b = bkaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                lka lkaVar = this.b;
-                String str = this.c;
-                lkaVar.getClass();
-                gl.d3(new kka(lkaVar, str, b));
-                break;
-            default:
-                lka lkaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                lkaVar2.f = null;
-                if (!fd2.T(lkaVar2.n) && lkaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(lkaVar2.s.g1.participants.participants);
-                }
-                lkaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.c(new hp9(lkaVar2, str2, arrayList, (byte) 22));
-                } else {
-                    lkaVar2.r = 1;
-                }
-                lkaVar2.e.g(str2, false, false, true, false, fd2.T(lkaVar2.n) ? lkaVar2.n.id : 0L, false, 2, 1);
-                break;
+    @Override // kb9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.e1 = i != 0;
+    }
+
+    @Override // kb9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        yma ymaVar = this.c;
+        nma[] nmaVarArr = ymaVar.w1;
+        bka bkaVar = this.b;
+        aka akaVar = this.a;
+        ymaVar.z(akaVar, (ra9) recyclerView, bkaVar);
+        if (i2 != 0 && ((i4 = ymaVar.n0[0].F) == 0 || i4 == 5)) {
+            nmaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = akaVar.F) == 0 || yma.j0(i3))) {
+            yma.m1(akaVar, nmaVarArr, true);
+        }
+        akaVar.h.O0(true);
+        if (akaVar.G != null) {
+            akaVar.invalidate();
         }
     }
 }

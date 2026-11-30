@@ -10,7 +10,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class jp0 extends Drawable {
     public final ImageView a;
@@ -21,10 +21,10 @@ public final class jp0 extends Drawable {
     public boolean f;
     public float g;
     public boolean h;
-    public final lm i;
-    public final lm j;
-    public final lm k;
-    public j49 l;
+    public final mm i;
+    public final mm j;
+    public final mm k;
+    public p59 l;
 
     public jp0(Context context, ImageView imageView) {
         Paint paint = new Paint(1);
@@ -32,15 +32,15 @@ public final class jp0 extends Drawable {
         this.c = new RectF();
         this.h = false;
         oz ozVar = new oz(this, (byte) 19);
-        t43 t43Var = t43.h;
-        this.i = new lm(ozVar, 320L, t43Var, 0);
-        this.j = new lm(new oz(this, (byte) 19), 320L, t43Var, 0);
-        this.k = new lm(new oz(this, (byte) 19), 320L, t43Var, 0);
+        v43 v43Var = v43.h;
+        this.i = new mm(ozVar, 320L, v43Var, 0);
+        this.j = new mm(new oz(this, (byte) 19), 320L, v43Var, 0);
+        this.k = new mm(new oz(this, (byte) 19), 320L, v43Var, 0);
         this.a = imageView;
         this.d = System.currentTimeMillis();
         this.e = b00.e(context, R.drawable.search_files_filled);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
     }
@@ -49,7 +49,7 @@ public final class jp0 extends Drawable {
     public final void draw(Canvas canvas) {
         float f;
         float f2;
-        j49 j49Var;
+        p59 p59Var;
         Canvas canvas2 = canvas;
         Rect bounds = getBounds();
         int centerX = bounds.centerX();
@@ -68,13 +68,13 @@ public final class jp0 extends Drawable {
             drawable.setBounds(dp1.A(2, centerX, drawable), dp1.y(2, centerY, drawable), dp1.w(2, centerX, drawable), dp1.i(2, centerY, drawable));
             drawable.setAlpha((int) (f4 * 255.0f));
             drawable.draw(canvas2);
-            float M = gl.M(14.0f);
-            int p1 = pqb.p1(0.2f * f4, -1);
+            float M = hl.M(14.0f);
+            int p1 = xrb.p1(0.2f * f4, -1);
             Paint paint = this.b;
             paint.setColor(p1);
             canvas2.drawCircle(f6, f7, M, paint);
             float f8 = f4 * 1.0f;
-            paint.setColor(pqb.p1(f8, -1));
+            paint.setColor(xrb.p1(f8, -1));
             float f9 = f6 - M;
             f2 = 255.0f;
             float f10 = f7 - M;
@@ -83,7 +83,7 @@ public final class jp0 extends Drawable {
             RectF rectF = this.c;
             rectF.set(f9, f10, f11, f12);
             float d2 = this.i.d(this.f);
-            paint.setColor(pqb.p1((1.0f - d2) * f4 * 0.15f, -1));
+            paint.setColor(xrb.p1((1.0f - d2) * f4 * 0.15f, -1));
             long currentTimeMillis = System.currentTimeMillis();
             long j = this.d;
             canvas2.drawArc(rectF, (-(((((currentTimeMillis - j) % 600) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
@@ -91,16 +91,16 @@ public final class jp0 extends Drawable {
             float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
             int i = 0;
             while (i < 4) {
-                g94 g94Var = li2.h;
+                i94 i94Var = mi2.h;
                 float f13 = f3;
-                g94Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
-                max += g94Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
+                i94Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
+                max += i94Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
                 i++;
                 f3 = f13;
                 c = c;
             }
             f = f3;
-            paint.setColor(pqb.p1(f8, -1));
+            paint.setColor(xrb.p1(f8, -1));
             canvas2 = canvas;
             canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.e(false, this.g)) * (-360.0f) * d2, false, paint);
             invalidateSelf();
@@ -109,24 +109,24 @@ public final class jp0 extends Drawable {
             f = 0.0f;
             f2 = 255.0f;
         }
-        if (d <= f || (j49Var = this.l) == null) {
+        if (d <= f || (p59Var = this.l) == null) {
             return;
         }
-        int i2 = j49Var.b / 2;
-        int i3 = j49Var.c / 2;
-        j49Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
+        int i2 = p59Var.b / 2;
+        int i3 = p59Var.c / 2;
+        p59Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
         this.l.setAlpha((int) (d * f2));
         this.l.draw(canvas2);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return gl.M(40.0f);
+        return hl.M(40.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return gl.M(40.0f);
+        return hl.M(40.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

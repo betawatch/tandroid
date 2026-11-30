@@ -1,47 +1,60 @@
 // default package
 
-import android.content.Context;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class su7 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ kqb d;
-    public final /* synthetic */ hu7 e;
-    public final /* synthetic */ Boolean f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class su7 extends f16 implements us4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ yu7 c;
 
-    public /* synthetic */ su7(Context context, int i, kqb kqbVar, hu7 hu7Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = kqbVar;
-        this.e = hu7Var;
-        this.f = bool;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ su7(yu7 yu7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = yu7Var;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        hu7 hu7Var = this.e;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // us4
+    public final Object invoke() {
+        er4 er4Var;
+        byte b = this.b;
+        edc edcVar = edc.a;
+        yu7 yu7Var = this.c;
         switch (b) {
             case 0:
-                e31 j = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j, (String) obj, this.f);
+                yu7Var.a();
                 break;
             case 1:
-                e31 j2 = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j2, (String) obj, this.f);
-                break;
-            case 2:
-                e31 j3 = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j3, (String) obj, this.f);
+                er4 er4Var2 = yu7Var.c;
+                if (er4Var2 == null) {
+                    ks ksVar = yu7Var.b;
+                    ListIterator listIterator = ksVar.listIterator(ksVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            er4Var = listIterator.previous();
+                            if (((er4) er4Var).a) {
+                            }
+                        } else {
+                            er4Var = 0;
+                        }
+                    }
+                    er4Var2 = er4Var;
+                }
+                yu7Var.c = null;
+                if (er4Var2 != null) {
+                    er4Var2.a();
+                    break;
+                }
                 break;
             default:
-                e31 j4 = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j4, (String) obj, this.f);
+                yu7Var.a();
                 break;
         }
+        return edcVar;
     }
 }

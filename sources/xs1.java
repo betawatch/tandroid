@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class xs1 extends ye8 {
+public final class xs1 extends gg8 {
     public final /* synthetic */ ArrayList a;
     public final /* synthetic */ boolean[] b;
     public final /* synthetic */ cv1 c;
@@ -15,8 +15,8 @@ public final class xs1 extends ye8 {
         this.b = zArr;
     }
 
-    @Override // ye8, ef8
-    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+    @Override // gg8, mg8
+    public final void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2) {
         ArrayList arrayList = this.a;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             if (!this.b[size]) {
@@ -26,23 +26,23 @@ public final class xs1 extends ye8 {
         this.c.Bb(i2, arrayList, z, z2);
     }
 
-    @Override // ye8, ef8
+    @Override // gg8, mg8
     public final boolean T() {
         return false;
     }
 
-    @Override // ye8, ef8
-    public final lo5 k(int i) {
+    @Override // gg8, mg8
+    public final pp5 k(int i) {
         return null;
     }
 
-    @Override // ye8, ef8
+    @Override // gg8, mg8
     public final boolean w(int i) {
         return this.b[i];
     }
 
-    @Override // ye8, ef8
-    public final int D(int i, fhc fhcVar) {
+    @Override // gg8, mg8
+    public final int D(int i, nic nicVar) {
         return i;
     }
 }

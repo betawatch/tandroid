@@ -1,405 +1,224 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Locale;
 import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ed4 {
-    public dp3 a;
-    public final int b;
-    public SQLiteDatabase c;
-    public File d;
+    public static boolean j = false;
+    public static volatile ed4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public gp3 d;
     public File e;
-    public final ConcurrentHashMap f = new ConcurrentHashMap();
-    public final dd4 g = new dd4();
-    public boolean h;
+    public File f;
+    public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    public ed4(int i) {
-        this.b = i;
-    }
-
-    public final void a() {
-        File h = a.h();
-        int i = this.b;
-        if (i != 0) {
-            File file = new File(h, me4.n(i, "account", "/"));
-            file.mkdirs();
-            h = file;
-        }
-        File file2 = new File(h, "file_to_path_backup.db");
-        try {
-            gl.E(this.d, file2);
-            yc4.b("file db backup created " + file2.getAbsolutePath());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0116  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i, boolean z) {
-        boolean E;
-        File h = a.h();
-        int i2 = this.b;
-        if (i2 != 0) {
-            File file = new File(h, me4.n(i2, "account", "/"));
-            file.mkdirs();
-            h = file;
-        }
-        this.d = new File(h, "file_to_path.db");
-        this.e = new File(h, "file_to_path.db-shm");
-        boolean exists = this.d.exists();
-        try {
-            SQLiteDatabase sQLiteDatabase = new SQLiteDatabase(this.d.getPath());
-            this.c = sQLiteDatabase;
-            sQLiteDatabase.executeFast("PRAGMA secure_delete = ON").stepThis().dispose();
-            this.c.executeFast("PRAGMA temp_store = MEMORY").stepThis().dispose();
-            SQLiteDatabase sQLiteDatabase2 = this.c;
-            if (exists) {
-                int intValue = sQLiteDatabase2.executeInt("PRAGMA user_version", new Object[0]).intValue();
-                if (g11.a) {
-                    yc4.b("current files db version = " + intValue);
-                }
-                if (intValue == 0) {
-                    throw new Exception("malformed");
-                }
-                g(intValue);
-            } else {
-                sQLiteDatabase2.executeFast("CREATE TABLE paths(document_id INTEGER, dc_id INTEGER, type INTEGER, path TEXT, flags INTEGER, PRIMARY KEY(document_id, dc_id, type));").stepThis().dispose();
-                this.c.executeFast("CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);").stepThis().dispose();
-                this.c.executeFast("CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER, message_id INTEGER, message_type INTEGER);").stepThis().dispose();
-                this.c.executeFast("PRAGMA user_version = 7").stepThis().dispose();
-            }
-            if (!z) {
-                a();
-            }
-            yc4.b("files db created from_backup= " + z);
-        } catch (Exception e) {
-            if (i < 4) {
-                if (!z) {
-                    File h2 = a.h();
-                    if (i2 != 0) {
-                        File file2 = new File(h2, me4.n(i2, "account", "/"));
-                        file2.mkdirs();
-                        h2 = file2;
-                    }
-                    File file3 = new File(h2, "file_to_path_backup.db");
-                    if (file3.exists()) {
-                        try {
-                            E = gl.E(file3, this.d);
-                        } catch (IOException e2) {
-                            yc4.g(e2, true);
-                            E = false;
-                            if (E) {
-                            }
-                            this.d.delete();
-                            this.e.delete();
-                            b(i + 1, false);
-                            boolean z2 = g11.a;
-                            yc4.g(e, true);
-                        }
-                        if (E) {
-                            b(i + 1, true);
-                            return;
-                        }
-                    }
-                    E = false;
-                    if (E) {
-                    }
-                }
-                this.d.delete();
-                this.e.delete();
-                b(i + 1, false);
-            }
-            boolean z22 = g11.a;
-            yc4.g(e, true);
-        }
-    }
-
-    public final void c() {
-        if (this.h) {
+    public static void a() {
+        File[] listFiles;
+        h();
+        File P0 = hl.P0();
+        if (P0 == null || (listFiles = P0.listFiles()) == null) {
             return;
         }
-        if (!zl7.a) {
-            int i = 0;
-            while (!zl7.a) {
-                try {
-                    Thread.sleep(1000L);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                i++;
-                if (i > 5) {
-                    break;
-                }
-            }
-        }
-        b(0, false);
-        this.h = true;
-    }
-
-    public final void d() {
-        if (this.a == null) {
-            synchronized (this) {
-                if (this.a == null) {
-                    dp3 dp3Var = new dp3("files_database_queue_" + this.b);
-                    this.a = dp3Var;
-                    dp3Var.setPriority(10);
-                }
+        for (File file : listFiles) {
+            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                j();
+                file.delete();
             }
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0055 A[DONT_GENERATE] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final dd4 e(File file, dd4 dd4Var) {
-        int i;
-        int i2;
-        SQLiteCursor sQLiteCursor = null;
-        if (file == null) {
-            return null;
+    public static void b(String str) {
+        if (g11.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new bv2(str, (byte) 4));
+            }
         }
-        if (dd4Var == null) {
-            dd4Var = this.g;
-        }
-        int i3 = 0;
-        long j = 0;
-        try {
+    }
+
+    public static void c(boolean z) {
+        if (z || System.currentTimeMillis() - l >= 30000) {
+            l = System.currentTimeMillis();
             try {
-            } finally {
-                if (0 != 0) {
-                    sQLiteCursor.dispose();
+                Debug.dumpHprofData(new File(hl.P0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+            } catch (Exception e) {
+                g(e, true);
+            }
+        }
+    }
+
+    public static void d(String str) {
+        if (g11.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new bv2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (g11.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.c(new hy3(str, th, (byte) 21));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (g11.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof dd4) && z) {
+                Typeface typeface = hl.a;
+                a.a(th);
+            }
+            byte b = 0;
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                uh7 a0 = uh7.a0(wec.t0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(a0.c);
+                arrayList.add(a0.d);
+                arrayList.add(a0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        hl.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
                 }
             }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            sQLiteCursor = this.c.queryFinalized("SELECT dialog_id, message_id, message_type FROM paths_by_dialog_id WHERE path = ?", file.getPath().replace("'", "").replace("\"", ""));
-            if (sQLiteCursor.next()) {
-                j = sQLiteCursor.longValue(0);
-                i = sQLiteCursor.intValue(1);
-                try {
-                    i3 = i;
-                    i2 = sQLiteCursor.intValue(2);
-                } catch (Exception e2) {
-                    e = e2;
-                    yc4.g(e, true);
-                    i3 = i;
-                    i2 = 0;
-                    dd4Var.a = j;
-                    dd4Var.b = i3;
-                    dd4Var.c = i2;
-                    return dd4Var;
-                }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new cd4(th, b));
             } else {
-                i2 = 0;
+                th.printStackTrace();
             }
-            sQLiteCursor.dispose();
-        } catch (Exception e3) {
-            e = e3;
-            i = 0;
-            yc4.g(e, true);
-            i3 = i;
-            i2 = 0;
-            dd4Var.a = j;
-            dd4Var.b = i3;
-            dd4Var.c = i2;
-            return dd4Var;
-        }
-        dd4Var.a = j;
-        dd4Var.b = i3;
-        dd4Var.c = i2;
-        return dd4Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00c5  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00e7  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0171  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0175  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x017d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String f(final int i, final int i2, final long j, boolean z) {
-        int i3;
-        boolean z2;
-        SQLiteCursor sQLiteCursor;
-        SQLiteCursor sQLiteCursor2;
-        String str;
-        final long currentTimeMillis = System.currentTimeMillis();
-        String str2 = j + "_" + i + "_" + i2;
-        ConcurrentHashMap concurrentHashMap = this.f;
-        String str3 = (String) concurrentHashMap.get(str2);
-        String str4 = null;
-        if (str3 == "~null~") {
-            boolean z3 = g11.a;
-            yc4.b("get file path cached null id=" + j + " dc=" + i + " type=" + i2 + " path=null in " + (System.currentTimeMillis() - currentTimeMillis) + "ms");
-            return null;
-        }
-        if (str3 != null) {
-            boolean z4 = g11.a;
-            yc4.b("get file path cached id=" + j + " dc=" + i + " type=" + i2 + " path=" + str3 + " in " + (System.currentTimeMillis() - currentTimeMillis) + "ms");
-            return str3;
-        }
-        if (this.a != null) {
-            i3 = 0;
-            if (Thread.currentThread() == this.a) {
-                z2 = false;
-                if (!z2) {
-                    final CountDownLatch countDownLatch = new CountDownLatch(1);
-                    final String[] strArr = new String[1];
-                    h(new Runnable() { // from class: ad4
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            long j2 = j;
-                            int i4 = i;
-                            byte b = i2;
-                            String[] strArr2 = strArr;
-                            long j3 = currentTimeMillis;
-                            ed4 ed4Var = ed4.this;
-                            ed4Var.c();
-                            SQLiteDatabase sQLiteDatabase = ed4Var.c;
-                            if (sQLiteDatabase != null) {
-                                SQLiteCursor sQLiteCursor3 = null;
-                                try {
-                                    sQLiteCursor3 = sQLiteDatabase.queryFinalized("SELECT path FROM paths WHERE document_id = " + j2 + " AND dc_id = " + i4 + " AND type = " + ((int) b), new Object[0]);
-                                    if (sQLiteCursor3.next()) {
-                                        strArr2[0] = sQLiteCursor3.stringValue(0);
-                                        boolean z5 = g11.a;
-                                        yc4.b("get file path id=" + j2 + " dc=" + i4 + " type=" + ((int) b) + " path=" + strArr2[0] + " in " + (System.currentTimeMillis() - j3) + "ms");
-                                    }
-                                } catch (Throwable th) {
-                                    try {
-                                        yc4.g(th, true);
-                                    } finally {
-                                        if (sQLiteCursor3 != null) {
-                                            sQLiteCursor3.dispose();
-                                        }
-                                    }
-                                }
-                            }
-                            countDownLatch.countDown();
-                        }
-                    });
-                    try {
-                        countDownLatch.await();
-                    } catch (Exception unused) {
-                    }
-                    String str5 = strArr[i3];
-                    if (str5 != null) {
-                        concurrentHashMap.put(str2, str5);
-                    } else {
-                        concurrentHashMap.put(str2, "~null~");
-                    }
-                    return strArr[i3];
-                }
-                SQLiteDatabase sQLiteDatabase = this.c;
-                if (sQLiteDatabase == null) {
-                    return null;
-                }
-                try {
-                    int i4 = i3;
-                    sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT path FROM paths WHERE document_id = " + j + " AND dc_id = " + i + " AND type = " + i2, new Object[i4]);
-                    try {
-                        try {
-                            if (sQLiteCursor2.next()) {
-                                str = sQLiteCursor2.stringValue(i4);
-                                try {
-                                    boolean z5 = g11.a;
-                                    yc4.b("get file path id=" + j + " dc=" + i + " type=" + i2 + " path=" + str + " in " + (System.currentTimeMillis() - currentTimeMillis) + "ms");
-                                    str4 = str;
-                                } catch (SQLiteException e) {
-                                    e = e;
-                                    yc4.g(e, true);
-                                    if (sQLiteCursor2 != null) {
-                                        sQLiteCursor2.dispose();
-                                    }
-                                    if (str == null) {
-                                    }
-                                    return str;
-                                }
-                            }
-                            sQLiteCursor2.dispose();
-                            str = str4;
-                        } catch (SQLiteException e2) {
-                            e = e2;
-                            str = null;
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor = sQLiteCursor2;
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (SQLiteException e3) {
-                    e = e3;
-                    sQLiteCursor2 = null;
-                    str = null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLiteCursor = null;
-                    if (sQLiteCursor != null) {
-                    }
-                    throw th;
-                }
-                if (str == null) {
-                    concurrentHashMap.put(str2, str);
-                } else {
-                    concurrentHashMap.put(str2, "~null~");
-                }
-                return str;
-            }
-        } else {
-            i3 = 0;
-        }
-        z2 = z;
-        if (!z2) {
         }
     }
 
-    public final void g(int i) {
-        if (i == 1) {
-            ks2.y(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
-            ks2.y(this.c, "PRAGMA user_version = 2");
-            i = 2;
-        }
-        if (i == 2) {
-            ks2.y(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
-            ks2.y(this.c, "PRAGMA user_version = 3");
-            i = 3;
-        }
-        if (i == 3) {
-            ks2.y(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
-            ks2.y(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
-            ks2.y(this.c, "PRAGMA user_version = 4");
-            i = 4;
-        }
-        if (i == 4 || i == 5 || i == 6) {
-            try {
-                this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
-            } catch (Throwable th) {
-                yc4.g(th, true);
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (g11.a) {
+            if (th instanceof OutOfMemoryError) {
+                j();
+                c(false);
             }
-            ks2.y(this.c, "PRAGMA user_version = 7");
+            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof dd4)) {
+                Typeface typeface = hl.a;
+                a.a(th);
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new cd4(th, (byte) 1));
+            } else {
+                th.printStackTrace();
+            }
         }
     }
 
-    public final void h(Runnable runnable) {
-        d();
-        this.a.c(runnable);
+    public static ed4 j() {
+        ed4 ed4Var;
+        ed4 ed4Var2 = k;
+        if (ed4Var2 != null) {
+            return ed4Var2;
+        }
+        synchronized (ed4.class) {
+            ed4Var = k;
+            if (ed4Var == null) {
+                ed4Var = new ed4();
+                ed4Var.a = null;
+                ed4Var.b = null;
+                ed4Var.c = null;
+                ed4Var.d = null;
+                ed4Var.e = null;
+                ed4Var.f = null;
+                ed4Var.h = null;
+                ed4Var.i = null;
+                k = ed4Var;
+                if (g11.a) {
+                    ed4Var.k();
+                }
+            }
+        }
+        return ed4Var;
+    }
+
+    public static void l(String str) {
+        if (g11.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new bv2(str, (byte) 2));
+            }
+        }
+    }
+
+    public final void k() {
+        File P0;
+        if (this.g) {
+            return;
+        }
+        Locale locale = Locale.US;
+        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+        this.c = fastDateFormat;
+        String format = fastDateFormat.format(System.currentTimeMillis());
+        try {
+            P0 = hl.P0();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (P0 == null) {
+            return;
+        }
+        this.e = new File(P0, format + ".txt");
+        this.i = new File(P0, format + "_mtproto.txt");
+        try {
+            this.d = new gp3("logQueue");
+            this.e.createNewFile();
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+            this.a = outputStreamWriter;
+            outputStreamWriter.write("-----start log " + format + "-----\n");
+            this.a.flush();
+            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+            this.h = outputStreamWriter2;
+            outputStreamWriter2.write("-----start log " + format + "-----\n");
+            this.h.flush();
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+        this.g = true;
     }
 }

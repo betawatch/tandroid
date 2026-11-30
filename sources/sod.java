@@ -1,43 +1,33 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sod implements OnCompleteListener, Runnable {
-    public static final jb9 d = new jb9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public uud b;
-    public Task c;
+public final class sod extends vld {
+    public final /* synthetic */ xod h;
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        uud uudVar = this.b;
-        if (uudVar != null) {
-            Task task = this.c;
-            int i = uud.d;
-            uudVar.a(task);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sod(xod xodVar) {
+        super((byte) 1);
+        this.h = xodVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        xod xodVar = this.h;
+        udf.a(i, xodVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = xodVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

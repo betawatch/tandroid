@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class wx0 {
     private final Path A;
@@ -26,8 +26,8 @@ public final class wx0 {
     public final View b;
     public int c;
     public int d;
-    public final lm e;
-    public final lm f;
+    public final mm e;
+    public final mm f;
     public final Paint g = new Paint(1);
     public final Paint h = new Paint(1);
     public final Paint i;
@@ -42,8 +42,8 @@ public final class wx0 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final enb u;
-    public enb v;
+    public final mob u;
+    public mob v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -55,7 +55,7 @@ public final class wx0 {
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        hf0 f0 = pqb.f0(822083583, 1, -1);
+        hf0 f0 = xrb.f0(822083583, 1, -1);
         this.l = f0;
         this.t = -1;
         this.x = new float[8];
@@ -70,16 +70,16 @@ public final class wx0 {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        t43 t43Var = t43.h;
-        this.e = new lm(320L, view, t43Var);
-        this.f = new lm(320L, view, t43Var);
+        v43 v43Var = v43.h;
+        this.e = new mm(320L, view, v43Var);
+        this.f = new mm(320L, view, v43Var);
         this.r = yx0Var.F;
         String b = yx0Var.b();
         textPaint = zx0.getTextPaint();
-        this.u = new enb(yv3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, gl.o());
+        this.u = new mob(bw3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, hl.o());
         int i = yx0Var.q;
         this.n = i;
-        this.p = gl.B(i) < 0.721f;
+        this.p = hl.B(i) < 0.721f;
         o oVar = yx0Var.J;
         if (oVar != null) {
             ArrayList arrayList = oVar.e0;
@@ -93,31 +93,31 @@ public final class wx0 {
         this.q = yx0Var.I;
         path.rewind();
         path.moveTo(0.0f, 0.0f);
-        path.lineTo(gl.M(12.0f), gl.M(12.0f));
-        path.moveTo(gl.M(12.0f), 0.0f);
-        path.lineTo(0.0f, gl.M(12.0f));
+        path.lineTo(hl.M(12.0f), hl.M(12.0f));
+        path.moveTo(hl.M(12.0f), 0.0f);
+        path.lineTo(0.0f, hl.M(12.0f));
         path2.rewind();
-        path2.moveTo(0.0f, gl.M(6.33f) / 2.0f);
-        path2.lineTo(gl.M(12.66f) / 2.0f, (-gl.M(6.33f)) / 2.0f);
-        path2.lineTo(gl.M(12.66f), gl.M(6.33f) / 2.0f);
+        path2.moveTo(0.0f, hl.M(6.33f) / 2.0f);
+        path2.lineTo(hl.M(12.66f) / 2.0f, (-hl.M(6.33f)) / 2.0f);
+        path2.lineTo(hl.M(12.66f), hl.M(6.33f) / 2.0f);
     }
 
     public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
         int i;
         float f4;
-        int f5 = en2.f(this.w, this.m, this.n);
+        int f5 = fn2.f(this.w, this.m, this.n);
         Paint paint = this.g;
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(gl.M(2.33f), 0.0f, gl.M(1.0f), pqb.p1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(hl.M(2.33f), 0.0f, hl.M(1.0f), xrb.p1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
         fArr[1] = f;
         int i2 = 0;
         fArr[0] = f;
-        float S1 = gl.S1(f, 0.0f, this.w);
+        float S1 = hl.S1(f, 0.0f, this.w);
         fArr[7] = S1;
         fArr[6] = S1;
         fArr[5] = S1;
@@ -131,7 +131,7 @@ public final class wx0 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int p1 = pqb.p1(0.07f * f2 * this.w, gl.B(f5) > 0.721f ? -16777216 : -1);
+            int p1 = xrb.p1(0.07f * f2 * this.w, hl.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(p1);
             float f8 = rectF.left;
@@ -141,59 +141,59 @@ public final class wx0 {
             canvas.drawRect(f8, f9, width, rectF.bottom, paint2);
             canvas.restore();
         }
-        float S12 = gl.S1(this.o ? 1.0f : 0.0f, this.p ? 1.0f : 0.0f, this.w);
-        int f10 = en2.f(S12, i, -1);
+        float S12 = hl.S1(this.o ? 1.0f : 0.0f, this.p ? 1.0f : 0.0f, this.w);
+        int f10 = fn2.f(S12, i, -1);
         Paint paint3 = this.i;
         paint3.setColor(f10);
-        paint3.setStrokeWidth(gl.M(2.0f));
+        paint3.setStrokeWidth(hl.M(2.0f));
         canvas.save();
         canvas.translate(rectF.left, rectF.centerY());
-        int f11 = en2.f(S12, 553648127, 553648127);
-        int M = gl.M(25.0f) + (-gl.M(25.0f));
-        int i3 = -gl.M(25.0f);
-        int M2 = gl.M(25.0f) + gl.M(25.0f);
-        int M3 = gl.M(25.0f);
+        int f11 = fn2.f(S12, 553648127, 553648127);
+        int M = hl.M(25.0f) + (-hl.M(25.0f));
+        int i3 = -hl.M(25.0f);
+        int M2 = hl.M(25.0f) + hl.M(25.0f);
+        int M3 = hl.M(25.0f);
         hf0 hf0Var = this.l;
         hf0Var.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            pqb.F1(hf0Var, f11, false);
+            xrb.F1(hf0Var, f11, false);
         }
         hf0Var.draw(canvas);
         canvas.restore();
         canvas.save();
-        canvas.translate(rectF.left + gl.M(18.0f), rectF.centerY() - gl.M(6.0f));
+        canvas.translate(rectF.left + hl.M(18.0f), rectF.centerY() - hl.M(6.0f));
         float f12 = f6 * f3;
         int i4 = (int) f12;
         paint3.setAlpha(i4);
         canvas.drawPath(this.z, paint3);
         canvas.restore();
         canvas.save();
-        canvas.translate(rectF.right - gl.M(30.66f), rectF.centerY());
+        canvas.translate(rectF.right - hl.M(30.66f), rectF.centerY());
         paint3.setAlpha((int) ((1.0f - this.w) * f12));
         canvas.drawPath(this.A, paint3);
         canvas.restore();
         Bitmap bitmap = this.r;
         if (bitmap != null) {
-            int M4 = gl.M(24.0f);
+            int M4 = hl.M(24.0f);
             canvas.save();
-            Rect rect = gl.Q;
+            Rect rect = hl.Q;
             float f13 = M4;
             float f14 = f13 / 2.0f;
-            rect.set((int) (rectF.left + gl.M(56.0f)), (int) (rectF.centerY() - f14), (int) (rectF.left + gl.M(56.0f) + f13), (int) (rectF.centerY() + f14));
+            rect.set((int) (rectF.left + hl.M(56.0f)), (int) (rectF.centerY() - f14), (int) (rectF.left + hl.M(56.0f) + f13), (int) (rectF.centerY() + f14));
             Paint paint4 = this.j;
             paint4.setAlpha(i4);
             canvas.drawBitmap(bitmap, (Rect) null, rect, paint4);
             canvas.restore();
-            i2 = gl.M(4.0f) + M4;
+            i2 = hl.M(4.0f) + M4;
         } else {
             Drawable drawable = this.s;
             if (drawable != null) {
-                float M5 = gl.M(24.0f);
+                float M5 = hl.M(24.0f);
                 int intrinsicHeight = (int) ((M5 / drawable.getIntrinsicHeight()) * drawable.getIntrinsicWidth());
-                Rect rect2 = gl.Q;
+                Rect rect2 = hl.Q;
                 float f15 = (M5 / 2.0f) * 0.7f;
-                rect2.set((int) (rectF.left + gl.M(56.0f)), (int) (rectF.centerY() - f15), (int) ((intrinsicHeight * 0.7f) + rectF.left + gl.M(56.0f)), (int) (rectF.centerY() + f15));
+                rect2.set((int) (rectF.left + hl.M(56.0f)), (int) (rectF.centerY() - f15), (int) ((intrinsicHeight * 0.7f) + rectF.left + hl.M(56.0f)), (int) (rectF.centerY() + f15));
                 if (f10 != this.t) {
                     this.t = f10;
                     drawable.setColorFilter(new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN));
@@ -201,31 +201,31 @@ public final class wx0 {
                 drawable.setAlpha(i4);
                 drawable.setBounds(rect2);
                 drawable.draw(canvas);
-                i2 = intrinsicHeight - gl.M(2.0f);
+                i2 = intrinsicHeight - hl.M(2.0f);
             }
         }
-        enb enbVar = this.v;
-        if (enbVar != null) {
-            enbVar.p = (int) ((rectF.width() - gl.M(100.0f)) - r6);
+        mob mobVar = this.v;
+        if (mobVar != null) {
+            mobVar.p = (int) ((rectF.width() - hl.M(100.0f)) - r6);
             f4 = 1.0f;
-            enbVar.c(rectF.left + gl.M(60.0f) + i2, rectF.centerY(), me4.z(1.0f, this.w, f2, f3), f10, canvas);
+            mobVar.c(rectF.left + hl.M(60.0f) + i2, rectF.centerY(), se4.z(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
-        float width2 = rectF.width() - gl.M(100.0f);
-        enb enbVar2 = this.u;
-        enbVar2.p = (int) (width2 - r6);
-        float M6 = rectF.left + gl.M(60.0f) + i2;
+        float width2 = rectF.width() - hl.M(100.0f);
+        mob mobVar2 = this.u;
+        mobVar2.p = (int) (width2 - r6);
+        float M6 = rectF.left + hl.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        enbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        mobVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {
         float c = c();
-        return this.f.d(this.d >= 0) * (c < 0.0f ? c + 1.0f : (c < 0.0f || c >= 1.0f) ? (1.0f - Math.min(1.0f, c - 1.0f)) * 0.87f : gl.S1(1.0f, 0.87f, c));
+        return this.f.d(this.d >= 0) * (c < 0.0f ? c + 1.0f : (c < 0.0f || c >= 1.0f) ? (1.0f - Math.min(1.0f, c - 1.0f)) * 0.87f : hl.S1(1.0f, 0.87f, c));
     }
 
     public final float c() {

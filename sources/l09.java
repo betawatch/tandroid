@@ -1,72 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class l09 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+public final /* synthetic */ class l09 implements gt7, it7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q09 b;
 
-    public l09() {
-        a();
+    public /* synthetic */ l09(q09 q09Var, byte b) {
+        this.a = b;
+        this.b = q09Var;
     }
 
-    public final void a() {
-        int M = gl.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, gl.O(4.98f));
-        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(f, gl.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.O(1.0f));
-        this.c = gl.p;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c != gl.p) {
-            a();
+    @Override // gt7
+    public final String c(int i) {
+        byte b = this.a;
+        q09 q09Var = this.b;
+        switch (b) {
+            case 0:
+                return q09Var.P ? xd6.a0("MilesShort", null, 2131748173, Integer.valueOf(i)) : xd6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
+            default:
+                if (!q09Var.P) {
+                    if (i == 1) {
+                        return xd6.a0("MetersShort", null, 2131748188, 50);
+                    }
+                    if (i > 1) {
+                        i--;
+                    }
+                    return xd6.a0("MetersShort", null, 2131748188, Integer.valueOf(i * 100));
+                }
+                if (i == 1) {
+                    return xd6.a0("FootsShort", null, 2131750553, Integer.valueOf(lq7.Y3));
+                }
+                if (i > 1) {
+                    i--;
+                }
+                Locale locale = Locale.US;
+                return jl9.j(i, ".");
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // it7
+    public final void e(kt7 kt7Var, int i) {
+        q09 q09Var = this.b;
+        try {
+            q09Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        q09Var.c(true);
     }
 }

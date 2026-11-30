@@ -1,35 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class hr3 implements xx2 {
+    public final /* synthetic */ xx2 a;
+    public final Throwable b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hr3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gfc b;
-    public final /* synthetic */ ArrayList c;
-
-    public /* synthetic */ hr3(gfc gfcVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = gfcVar;
-        this.c = arrayList;
+    public hr3(xx2 xx2Var, Throwable th) {
+        this.a = xx2Var;
+        this.b = th;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        gfc gfcVar = this.b;
-        switch (b) {
-            case 0:
-                gfcVar.a(arrayList);
-                break;
-            default:
-                if (gfcVar != null) {
-                    gfcVar.a(arrayList);
-                    break;
-                }
-                break;
-        }
+    @Override // xx2
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return this.a.fold(obj, kt4Var);
+    }
+
+    @Override // xx2
+    public final vx2 get(wx2 wx2Var) {
+        return this.a.get(wx2Var);
+    }
+
+    @Override // xx2
+    public final xx2 minusKey(wx2 wx2Var) {
+        return this.a.minusKey(wx2Var);
+    }
+
+    @Override // xx2
+    public final xx2 plus(xx2 xx2Var) {
+        return this.a.plus(xx2Var);
     }
 }

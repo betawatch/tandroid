@@ -1,192 +1,203 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Point;
 import android.os.SystemClock;
-import android.view.animation.OvershootInterpolator;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class i14 extends pr3 {
-    public int N;
-    public int O;
-    public ArrayList P;
-    public final ArrayList Q = new ArrayList();
-    public final OvershootInterpolator R = new OvershootInterpolator(3.0f);
-    public final /* synthetic */ k14 S;
+public class i14 extends oy9 {
+    public float A0;
+    public boolean B0;
+    public boolean C0;
+    public VelocityTracker D0;
+    public final /* synthetic */ a34 E0;
+    public final int v0;
+    public boolean w0;
+    public float x0;
+    public boolean y0;
+    public float z0;
 
-    public i14(k14 k14Var) {
-        this.S = k14Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i14(a34 a34Var, Context context, trb trbVar) {
+        super(trbVar, context, a34Var.j2);
+        this.E0 = a34Var;
+        this.y0 = true;
+        this.v0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
-    @Override // pr3
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        int i3;
-        k14 k14Var = this.S;
-        x24 x24Var = k14Var.o3;
-        ArrayList arrayList = this.P;
-        if (arrayList == null) {
-            return;
+    @Override // oy9, android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.s != null) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
-        boolean z = true;
-        boolean z2 = arrayList.size() <= 4 || kha.o() == 0 || !l96.e(16388);
-        if (!z2) {
-            boolean z3 = x24Var.v2 > 0 && SystemClock.elapsedRealtime() - x24Var.v2 < k14Var.C1();
-            for (int i4 = 0; i4 < this.P.size(); i4++) {
-                g24 g24Var = (g24) this.P.get(i4);
-                if (g24Var.h != 0.0f || g24Var.n != null || ((i3 = g24Var.a) > x24Var.t2 && i3 < x24Var.u2 && z3)) {
-                    break;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        if (motionEvent.getAction() == 0) {
+            this.C0 = false;
+            this.B0 = false;
+            this.z0 = motionEvent.getRawX();
+            this.A0 = motionEvent.getRawY();
+        } else if (!this.B0 && !this.C0) {
+            a34 a34Var = this.E0;
+            if (a34Var.P0 != null && Math.abs(motionEvent.getRawY() - this.A0) >= this.v0) {
+                this.B0 = true;
+                this.A0 = motionEvent.getRawY();
+                ((ahc) a34Var.P0).c();
+                if (this.w0) {
+                    a34Var.h.i();
+                    this.w0 = false;
+                }
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // oy9, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a34 a34Var = this.E0;
+        l04 l04Var = a34Var.g2;
+        p04 p04Var = a34Var.h;
+        if (this.s != null) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.y0) {
+            this.y0 = false;
+            this.x0 = motionEvent.getX();
+        }
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            a34Var.X1 = motionEvent.getRawX();
+        }
+        if (motionEvent.getAction() == 0) {
+            this.C0 = false;
+            this.B0 = false;
+            this.z0 = motionEvent.getRawX();
+            this.A0 = motionEvent.getRawY();
+        } else if (!this.B0 && !this.C0 && a34Var.P0 != null) {
+            float abs = Math.abs(motionEvent.getRawX() - this.z0);
+            float f = this.v0;
+            if (abs >= f && canScrollHorizontally((int) (this.z0 - motionEvent.getRawX()))) {
+                this.C0 = true;
+                hl.r(l04Var);
+                a34Var.Y1 = true;
+                a34Var.Z();
+            } else if (Math.abs(motionEvent.getRawY() - this.A0) >= f) {
+                this.B0 = true;
+                this.A0 = motionEvent.getRawY();
+                ((ahc) a34Var.P0).c();
+                if (this.w0) {
+                    p04Var.i();
+                    this.w0 = false;
                 }
             }
         }
-        z = z2;
-        if (!z) {
-            super.a(canvas, j, i, i2, 1.0f);
-            return;
+        if (a34Var.Y1 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
+            hl.e3(l04Var, 1500L);
         }
-        i(System.currentTimeMillis());
-        d(canvas, 1.0f);
-        k();
-    }
-
-    @Override // pr3
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            g24 g24Var = (g24) arrayList.get(i);
-            vl vlVar = g24Var.b;
-            if (vlVar != null) {
-                ko5 ko5Var = g24Var.f[this.L];
-                ml mlVar = vlVar.k;
-                if (mlVar != null) {
-                    mlVar.setAlpha(vlVar.l);
-                    vlVar.k.h(canvas, ko5Var);
+        if (!this.B0) {
+            float translationX = getTranslationX();
+            if (getScrollX() == 0 && translationX == 0.0f) {
+                if (this.w0 || this.x0 - motionEvent.getX() >= 0.0f) {
+                    if (this.w0 && this.x0 - motionEvent.getX() > 0.0f && p04Var.f0) {
+                        p04Var.i();
+                        this.w0 = false;
+                    }
+                } else if (!p04Var.N) {
+                    p04Var.f0 = true;
+                    p04Var.setScrollState(1);
+                    p04Var.S = 0.0f;
+                    p04Var.U = 0.0f;
+                    VelocityTracker velocityTracker = p04Var.a0;
+                    if (velocityTracker == null) {
+                        p04Var.a0 = VelocityTracker.obtain();
+                    } else {
+                        velocityTracker.clear();
+                    }
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 0, 0.0f, 0.0f, 0);
+                    p04Var.a0.addMovement(obtain);
+                    obtain.recycle();
+                    this.w0 = true;
+                    getTranslationX();
                 }
             }
-            i++;
+            if (this.w0) {
+                motionEvent.getX();
+            }
+            this.x0 = motionEvent.getX();
+            if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.y0 = true;
+                this.C0 = false;
+                this.B0 = false;
+                if (this.w0) {
+                    p04Var.i();
+                    this.w0 = false;
+                }
+            }
+            return this.w0 || super.onTouchEvent(motionEvent);
         }
-    }
-
-    @Override // pr3
-    public final void d(Canvas canvas, float f) {
-        int i;
-        float f2;
-        vl vlVar;
-        k14 k14Var = this.S;
-        x24 x24Var = k14Var.o3;
-        if (this.P != null) {
-            canvas.save();
-            float f3 = 0.0f;
-            canvas.translate(-this.O, 0.0f);
-            int i2 = 0;
-            float f4 = f;
-            while (i2 < this.P.size()) {
-                g24 g24Var = (g24) this.P.get(i2);
-                if (g24Var.getSpan() == null || (vlVar = (vl) x24Var.e2.get(g24Var.d.getDocumentId())) == null) {
-                    i = i2;
-                    f2 = f3;
-                } else {
-                    int height = (int) (g24Var.getHeight() * 0.03f);
-                    Rect rect = gl.Q;
-                    rect.set(g24Var.getPaddingLeft() + g24Var.getLeft(), height, g24Var.getRight() - g24Var.getPaddingRight(), ((g24Var.getMeasuredHeight() + height) - g24Var.getPaddingBottom()) - g24Var.getPaddingTop());
-                    float f5 = g24Var.h;
-                    float f6 = f5 != f3 ? (((1.0f - f5) * 0.2f) + 0.8f) * 1.0f : 1.0f;
-                    if (x24Var.v2 > 0) {
-                        i = i2;
-                        if (SystemClock.elapsedRealtime() - x24Var.v2 < k14Var.C1() && x24Var.t2 >= 0 && x24Var.u2 >= 0 && x24Var.v2 > 0) {
-                            int S = RecyclerView.S(g24Var);
-                            int i3 = x24Var.t2;
-                            int i4 = S - i3;
-                            int i5 = x24Var.u2 - i3;
-                            if (i4 >= 0 && i4 < i5) {
-                                float max = Math.max(600L, Math.min(55, r7 - i3) * 40);
-                                SystemClock.elapsedRealtime();
-                                float elapsedRealtime = (SystemClock.elapsedRealtime() - x24Var.v2) / max;
-                                f2 = 0.0f;
-                                float interpolation = t43.g.getInterpolation(bwe.a(elapsedRealtime, 0.0f, 1.0f));
-                                float f7 = i5;
-                                float f8 = f7 / 4.0f;
-                                float s = gl.s(interpolation, i4, f7, f8);
-                                int i6 = i5 / 4;
-                                f6 *= (this.R.getInterpolation(gl.s(interpolation, i4 + i6, i5 + i6, f8)) * 0.5f) + 0.5f;
-                                f4 *= s;
-                            }
+        VelocityTracker velocityTracker2 = this.D0;
+        if (velocityTracker2 == null) {
+            velocityTracker2 = VelocityTracker.obtain();
+            this.D0 = velocityTracker2;
+        }
+        velocityTracker2.addMovement(motionEvent);
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.D0.computeCurrentVelocity(1000);
+            float yVelocity = this.D0.getYVelocity();
+            this.D0.recycle();
+            this.D0 = null;
+            int action = motionEvent.getAction();
+            h14 h14Var = a34Var.P0;
+            if (action == 1) {
+                ahc ahcVar = (ahc) h14Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ahcVar.c;
+                if (ahcVar.a()) {
+                    chatActivityEnterView.t4 = false;
+                    if ((!ahcVar.a || yVelocity < hl.M(200.0f)) && (ahcVar.a || yVelocity > hl.M(-200.0f))) {
+                        boolean z = ahcVar.a;
+                        float f2 = chatActivityEnterView.r4;
+                        if (!z ? f2 < 0.4f : f2 > 0.6f) {
+                            chatActivityEnterView.a2(z, true, true, true);
                         }
-                        f2 = 0.0f;
-                    } else {
-                        i = i2;
-                        f2 = f3;
                     }
-                    vlVar.setAlpha((int) (255.0f * f4));
-                    vlVar.setBounds(rect);
-                    vlVar.setColorFilter(x24Var.f2);
-                    if (f6 != 1.0f) {
-                        canvas.save();
-                        canvas.scale(f6, f6, rect.centerX(), rect.centerY());
-                        vlVar.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        vlVar.draw(canvas);
-                    }
+                    chatActivityEnterView.a2(!ahcVar.a, true, true, true);
                 }
-                float f9 = f2;
-                i2 = i + 1;
-                f3 = f9;
+            } else {
+                ahc ahcVar2 = (ahc) h14Var;
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) ahcVar2.c;
+                if (chatActivityEnterView2.m4) {
+                    chatActivityEnterView2.t4 = false;
+                    chatActivityEnterView2.a2(ahcVar2.a, true, false, true);
+                }
             }
-            canvas.restore();
-        }
-    }
-
-    @Override // pr3
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i >= arrayList.size()) {
-                this.S.o3.Q.invalidate();
-                return;
-            }
-            ko5[] ko5VarArr = ((g24) arrayList.get(i)).f;
-            if (ko5VarArr != null) {
-                ko5VarArr[this.L].c();
-            }
-            i++;
-        }
-    }
-
-    @Override // pr3
-    public final void i(long j) {
-        vl vlVar;
-        x24 x24Var = this.S.o3;
-        ArrayList arrayList = this.Q;
-        arrayList.clear();
-        for (int i = 0; i < this.P.size(); i++) {
-            g24 g24Var = (g24) this.P.get(i);
-            gm span = g24Var.getSpan();
-            ko5[] ko5VarArr = g24Var.f;
-            if (span != null && (vlVar = (vl) x24Var.e2.get(g24Var.d.getDocumentId())) != null && vlVar.k != null) {
-                vlVar.s(j);
-                ml mlVar = vlVar.k;
-                int i2 = this.L;
-                ko5 Q = mlVar.Q(ko5VarArr[i2], i2);
-                ko5VarArr[i2] = Q;
-                Q.c = j;
-                Q.b = 1.0f;
-                vlVar.setAlpha(ep7.d4);
-                int height = (int) (g24Var.getHeight() * 0.03f);
-                Rect rect = gl.Q;
-                rect.set((g24Var.getPaddingLeft() + g24Var.getLeft()) - this.O, height, (g24Var.getRight() - g24Var.getPaddingRight()) - this.O, ((g24Var.getMeasuredHeight() + height) - g24Var.getPaddingTop()) - g24Var.getPaddingBottom());
-                ko5VarArr[i2].d(rect);
-                g24Var.b = vlVar;
-                ko5VarArr[i2].z = vlVar.c() ? x24Var.f2 : null;
-                arrayList.add(g24Var);
+            this.y0 = true;
+            this.C0 = false;
+            this.B0 = false;
+        } else {
+            h14 h14Var2 = a34Var.P0;
+            int round = Math.round(motionEvent.getRawY() - this.A0);
+            ahc ahcVar3 = (ahc) h14Var2;
+            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) ahcVar3.c;
+            if (ahcVar3.a()) {
+                Point point = hl.q;
+                int max = Math.max(Math.min(round + ahcVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
+                if (chatActivityEnterView3.I7 == null) {
+                    float f3 = max;
+                    chatActivityEnterView3.V0.setTranslationY(f3);
+                    chatActivityEnterView3.setTranslationY(f3);
+                }
+                chatActivityEnterView3.r4 = max / (-(chatActivityEnterView3.s4 - r4));
+                chatActivityEnterView3.b2.invalidate();
             }
         }
+        cancelLongPress();
+        return true;
     }
 }

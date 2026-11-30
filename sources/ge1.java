@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ge1 extends Drawable {
     public final /* synthetic */ byte a;
@@ -24,9 +24,9 @@ public final class ge1 extends Drawable {
         this.a = (byte) 2;
         this.b = 0.75f;
         this.c = b00.e(context, R.drawable.filled_stream_crown);
-        enb enbVar = new enb(String.valueOf(i), 8.0f, gl.o1("fonts/num.otf"));
-        this.d = enbVar;
-        enbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        mob mobVar = new mob(String.valueOf(i), 8.0f, hl.o1("fonts/num.otf"));
+        this.d = mobVar;
+        mobVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -40,26 +40,26 @@ public final class ge1 extends Drawable {
                 int i = he1Var.e;
                 Matrix matrix = he1Var.i;
                 he1Var.f = getBounds().width();
-                RectF rectF = gl.P;
+                RectF rectF = hl.P;
                 rectF.set(getBounds());
                 he1Var.a(this.b, canvas, rectF, null);
-                wib wibVar = (wib) drawable;
-                if (wibVar != null) {
-                    wibVar.c = he1Var.a;
+                dkb dkbVar = (dkb) drawable;
+                if (dkbVar != null) {
+                    dkbVar.c = he1Var.a;
                     int i2 = he1Var.f;
                     float f = (((i << 1) + i2) * he1Var.g) - i;
                     int i3 = (int) (i2 * 0.5f);
                     int width = getBounds().width();
-                    float f2 = width / wibVar.e;
-                    float height = getBounds().height() / wibVar.f;
-                    float max = wibVar.s ? Math.max(f2, height) : Math.min(f2, height);
+                    float f2 = width / dkbVar.e;
+                    float height = getBounds().height() / dkbVar.f;
+                    float max = dkbVar.s ? Math.max(f2, height) : Math.min(f2, height);
                     matrix.reset();
                     matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - wibVar.getBounds().left) - (i / max), 0.0f);
+                    matrix.setTranslate((f - dkbVar.getBounds().left) - (i / max), 0.0f);
                     he1Var.b.setLocalMatrix(matrix);
                     int i4 = i3 / 2;
-                    wibVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    wibVar.draw(canvas);
+                    dkbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
+                    dkbVar.draw(canvas);
                 }
                 he1Var.o.invalidate();
                 break;
@@ -70,15 +70,15 @@ public final class ge1 extends Drawable {
                 float f6 = getBounds().bottom;
                 float f7 = this.b;
                 canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
-                lr3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), gl.M(36.0f), gl.M(36.0f), 17);
+                or3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), hl.M(36.0f), hl.M(36.0f), 17);
                 drawable.draw(canvas);
                 break;
             default:
                 Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ep7.d4, 31);
+                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, lq7.d4, 31);
                 drawable.setBounds(bounds);
                 drawable.draw(canvas);
-                ((enb) obj).c(bounds.centerX() - (((enb) obj).c / 2.0f), gl.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
+                ((mob) obj).c(bounds.centerX() - (((mob) obj).c / 2.0f), hl.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
                 canvas.restore();
                 break;
         }
@@ -162,10 +162,10 @@ public final class ge1 extends Drawable {
     private final void c(ColorFilter colorFilter) {
     }
 
-    public ge1(he1 he1Var, wib wibVar) {
+    public ge1(he1 he1Var, dkb dkbVar) {
         this.a = (byte) 0;
         this.d = he1Var;
-        this.c = wibVar;
+        this.c = dkbVar;
     }
 
     public ge1(Context context, float f) {
@@ -173,7 +173,7 @@ public final class ge1 extends Drawable {
         Paint paint = new Paint(1);
         this.d = paint;
         this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
-        paint.setColor(pqb.p1(0.1552f, -16777216));
+        paint.setColor(xrb.p1(0.1552f, -16777216));
         this.b = f;
     }
 }

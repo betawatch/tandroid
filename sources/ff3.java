@@ -1,68 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import java.io.IOException;
-import java.io.InputStream;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ff3 {
-    public String a;
-    public String b;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public ff3(uy6 uy6Var) {
-        Context context = (Context) uy6Var.b;
-        int e = sn2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
-        if (e != 0) {
-            this.a = "Unity";
-            String string = context.getResources().getString(e);
-            this.b = string;
-            String i = b00.i("Unity Editor version is: ", string);
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", i, null);
-                return;
-            }
-            return;
-        }
-        if (context.getAssets() != null) {
-            try {
-                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
-                if (open != null) {
-                    open.close();
-                }
-                this.a = "Flutter";
-                this.b = null;
-                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
-                    return;
-                }
-                return;
-            } catch (IOException unused) {
-            }
-        }
-        this.a = null;
-        this.b = null;
-    }
-
-    public final s29 a() {
-        if ("first_party".equals(this.b)) {
-            kr5.i("Serialized doc id must be provided for first party products.");
-            return null;
-        }
-        if (this.a == null) {
-            kr5.i("Product id must be provided.");
-            return null;
-        }
-        if (this.b != null) {
-            return new s29(this);
-        }
-        kr5.i("Product type must be provided.");
-        return null;
-    }
-
-    public ff3(String str, String str2) {
+    public ff3(String str, String str2, String str3) {
         this.a = str;
         this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ff3.class == obj.getClass()) {
+            ff3 ff3Var = (ff3) obj;
+            if (Objects.equals(this.a, ff3Var.a) && Objects.equals(this.b, ff3Var.b) && Objects.equals(this.c, ff3Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.c;
+        return hashCode2 + (str2 != null ? str2.hashCode() : 0);
     }
 }

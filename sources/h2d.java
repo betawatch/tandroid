@@ -1,75 +1,33 @@
 // default package
 
-import java.util.regex.Pattern;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class h2d {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final b08 a = new b08();
-    public final StringBuilder b = new StringBuilder();
+public final class h2d implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    public static String a(b08 b08Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = b08Var.b;
-        int i2 = b08Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) b08Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        b08Var.O(i - b08Var.b);
-        return sb.toString();
+    public h2d(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static String b(b08 b08Var, StringBuilder sb) {
-        c(b08Var);
-        if (b08Var.a() == 0) {
-            return null;
-        }
-        String a = a(b08Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) b08Var.A());
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
     }
 
-    public static void c(b08 b08Var) {
-        while (true) {
-            for (boolean z = true; b08Var.a() > 0 && z; z = false) {
-                int i = b08Var.b;
-                byte[] bArr = b08Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    b08Var.O(1);
-                } else {
-                    int i2 = b08Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            b08Var.O(i2 - b08Var.b);
-                        }
-                    }
-                }
-            }
-            return;
-        }
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final int getType() {
+        return 1;
     }
 }

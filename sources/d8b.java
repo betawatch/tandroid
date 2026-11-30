@@ -1,24 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class d8b implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ gfc b;
-    public final /* synthetic */ s8b c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class d8b extends dia {
+    public final /* synthetic */ p8b U2;
 
-    public d8b(s8b s8bVar, long j, gfc gfcVar) {
-        this.c = s8bVar;
-        this.a = j;
-        this.b = gfcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d8b(p8b p8bVar, Context context, String str, String str2, trb trbVar) {
+        super(context, null, str, false, str2, false, trbVar);
+        this.U2 = p8bVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        gl.d3(new h39((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // dia, nx0
+    public final void H() {
+        super.H();
+        e eVar = this.U2.F1;
+        if (eVar instanceof cv1) {
+            hl.W2(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((cv1) eVar).a0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
+            }
+        }
+    }
+
+    @Override // dia
+    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            hl.e3(new o69(this, ik6Var, i, (byte) 18), 100L);
+        }
     }
 }

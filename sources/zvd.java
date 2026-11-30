@@ -1,12 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+/* loaded from: classes.dex */
 public abstract class zvd {
-    public abstract void b(Canvas canvas, j05 j05Var);
+    public static final cxd a = new cxd();
+    public static final dxd b = new dxd();
 
-    public void a() {
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) b9e.l(j, obj);
+        if (list instanceof uvd) {
+            unmodifiableList = ((uvd) list).g();
+        } else if (cxd.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        b9e.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(bsd bsdVar, bsd bsdVar2, long j);
 }

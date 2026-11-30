@@ -1,12 +1,10 @@
 // default package
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nu2 implements Runnable {
+public final /* synthetic */ class nu2 implements oh7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ContactsActivity b;
 
@@ -15,35 +13,20 @@ public final /* synthetic */ class nu2 implements Runnable {
         this.b = contactsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // oh7
+    public final void a(int i) {
         byte b = this.a;
         ContactsActivity contactsActivity = this.b;
         switch (b) {
             case 0:
-                contactsActivity.f0 = null;
-                break;
-            default:
-                c94 c94Var = contactsActivity.a;
-                c94Var.c(contactsActivity.r ? 0.0f : 1.0f);
-                ru2 ru2Var = contactsActivity.b;
-                float f = c94Var.f;
-                ArrayList arrayList = ru2Var.O;
-                ru2Var.M = f;
-                byte b2 = 0;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((v36) arrayList.get(i)).setLetterProgress(f);
-                }
-                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
-                contactsActivity.d.y0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(t43.h).withEndAction(new nu2(contactsActivity, b2));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    c94Var.e = (byte) 80;
-                    c94Var.a(1.0f);
+                contactsActivity.Y = i != 0;
+                if (i != 0) {
+                    contactsActivity.b0(false);
                     break;
                 }
+                break;
+            default:
+                contactsActivity.i0(i);
                 break;
         }
     }

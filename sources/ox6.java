@@ -1,32 +1,20 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class ox6 {
-    public static void a(MediaRoute2Info.Builder builder, iw6 iw6Var) {
-        if (iw6Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
+public final class ox6 {
+    public final Object a;
+    public final byte b;
+
+    public ox6(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof oy6) {
+            this.b = (byte) 2;
         } else {
-            builder.setVisibilityRestricted(iw6Var.a());
+            vd8.d();
+            throw null;
         }
-    }
-
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
-
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
-
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
     }
 }

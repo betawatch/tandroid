@@ -1,87 +1,34 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g92 implements ed, mg7, ud6, jg7 {
+public final /* synthetic */ class g92 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m92 b;
+    public final /* synthetic */ n92 b;
 
-    public /* synthetic */ g92(m92 m92Var, byte b) {
+    public /* synthetic */ g92(n92 n92Var, byte b) {
         this.a = b;
-        this.b = m92Var;
+        this.b = n92Var;
     }
 
-    @Override // jg7
-    public final void A(boolean z) {
-        boolean P1 = gl.P1();
-        int i = ep7.s;
-        m92 m92Var = this.b;
-        if (P1) {
-            m92Var.getNotificationCenter().k(i, Long.valueOf(-m92Var.w0));
-        } else {
-            m92Var.getNotificationCenter().k(i, new Object[0]);
-        }
-        m92Var.finishFragment();
-        m92Var.getNotificationCenter().k(ep7.K2, Long.valueOf(-m92Var.x0.id), null, m92Var.x0, Boolean.valueOf(z));
-    }
-
-    @Override // ud6
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-        tL_channelLocation.address = messageMedia.address;
-        tL_channelLocation.geo_point = messageMedia.geo;
-        m92 m92Var = this.b;
-        TLRPC.ChatFull chatFull = m92Var.y0;
-        chatFull.location = tL_channelLocation;
-        chatFull.flags |= 32768;
-        m92Var.s0(false, true);
-        m92Var.getMessagesController().e3(0, m92Var.w0, true);
-    }
-
-    @Override // mg7
-    public final void run(long j) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        m92 m92Var = this.b;
-        switch (b) {
-            case 4:
-                m92Var.x0(Long.valueOf(j));
-                break;
-            default:
-                if (j != 0) {
-                    m92Var.w0 = j;
-                    m92Var.x0 = m92Var.getMessagesController().M0(Long.valueOf(j));
-                    m92Var.O0 = false;
-                    TLRPC.ChatFull chatFull = m92Var.y0;
-                    if (chatFull != null) {
-                        chatFull.hidden_prehistory = true;
-                    }
-                    m92Var.m0();
-                    break;
-                } else {
-                    m92Var.O0 = false;
-                    break;
-                }
-        }
-    }
-
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        m92 m92Var = this.b;
+        n92 n92Var = this.b;
         switch (b) {
             case 0:
-                m92Var.m0();
+                hl.d3(new qn1(n92Var, tL_error, tLObject));
                 break;
             case 1:
-                m92Var.finishFragment();
-                break;
-            case 2:
-                m92Var.m0();
+                hl.d3(new i92(n92Var, (byte) 1));
                 break;
             default:
-                m92Var.finishFragment();
+                n92Var.getClass();
+                hl.d3(new i92(n92Var, (byte) 4));
                 break;
         }
     }

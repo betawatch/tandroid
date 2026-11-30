@@ -1,74 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class grd extends m8f {
-    @Override // m8f
-    public final ard a(gwd gwdVar) {
-        ard ardVar;
-        ard ardVar2 = ard.d;
-        synchronized (gwdVar) {
-            ardVar = gwdVar.b;
-            if (ardVar != ardVar2) {
-                gwdVar.b = ardVar2;
-            }
-        }
-        return ardVar;
+public final class grd {
+    public static final grd a;
+    public static final /* synthetic */ grd[] b;
+
+    static {
+        grd grdVar = new grd("DEFAULT", 0);
+        a = grdVar;
+        b = new grd[]{grdVar, new grd("SIGNED", 1), new grd("FIXED", 2)};
     }
 
-    @Override // m8f
-    public final ird b(gwd gwdVar) {
-        ird irdVar;
-        ird irdVar2 = ird.c;
-        synchronized (gwdVar) {
-            irdVar = gwdVar.c;
-            if (irdVar != irdVar2) {
-                gwdVar.c = irdVar2;
-            }
-        }
-        return irdVar;
-    }
-
-    @Override // m8f
-    public final void c(ird irdVar, ird irdVar2) {
-        irdVar.b = irdVar2;
-    }
-
-    @Override // m8f
-    public final void d(ird irdVar, Thread thread) {
-        irdVar.a = thread;
-    }
-
-    @Override // m8f
-    public final boolean e(gwd gwdVar, ard ardVar, ard ardVar2) {
-        synchronized (gwdVar) {
-            if (gwdVar.b != ardVar) {
-                return false;
-            }
-            gwdVar.b = ardVar2;
-            return true;
-        }
-    }
-
-    @Override // m8f
-    public final boolean f(ord ordVar, Object obj, Object obj2) {
-        synchronized (ordVar) {
-            if (ordVar.a != obj) {
-                return false;
-            }
-            ordVar.a = obj2;
-            return true;
-        }
-    }
-
-    @Override // m8f
-    public final boolean g(ord ordVar, ird irdVar, ird irdVar2) {
-        synchronized (ordVar) {
-            if (ordVar.c != irdVar) {
-                return false;
-            }
-            ordVar.c = irdVar2;
-            return true;
-        }
+    public static grd[] values() {
+        return (grd[]) b.clone();
     }
 }

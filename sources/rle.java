@@ -1,127 +1,70 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
 import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rle extends gne {
-    public final die a;
+public final class rle extends c4 {
+    public static final Parcelable.Creator<rle> CREATOR = new xqe((byte) 4);
+    public final boolean a;
+    public final wje b;
 
-    public rle(die dieVar) {
-        this.a = dieVar;
+    public rle(boolean z, wje wjeVar) {
+        this.a = z;
+        this.b = wjeVar;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        gne gneVar = (gne) obj;
-        int zza = gneVar.zza();
-        int c = gne.c((byte) 64);
-        if (c != zza) {
-            return c - gneVar.zza();
+    public final JSONObject b() {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
+            }
+            wje wjeVar = this.b;
+            byte[] p = wjeVar == null ? null : wjeVar.p();
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+                }
+                jSONObject.put("results", jSONObject2);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            fhc.g("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        die dieVar = ((rle) gneVar).a;
-        die dieVar2 = this.a;
-        byte[] bArr = dieVar2.b;
-        int length = bArr.length;
-        byte[] bArr2 = dieVar.b;
-        if (length != bArr2.length) {
-            return bArr.length - bArr2.length;
-        }
-        return ege.a.compare(dieVar2.p(), dieVar.p());
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || rle.class != obj.getClass()) {
+        if (!(obj instanceof rle)) {
             return false;
         }
-        return this.a.equals(((rle) obj).a);
+        rle rleVar = (rle) obj;
+        return this.a == rleVar.a && nze.a(this.b, rleVar.b);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(gne.c((byte) 64)), this.a});
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final String toString() {
-        cee ceeVar;
-        int i;
-        boolean z;
-        iee ieeVar = zee.d;
-        zee zeeVar = ieeVar.c;
-        if (zeeVar == null) {
-            cee ceeVar2 = ieeVar.a;
-            char[] cArr = ceeVar2.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= cArr.length) {
-                    ceeVar = ceeVar2;
-                    break;
-                }
-                char c = cArr[i2];
-                if (c < 'a' || c > 'z') {
-                    i2++;
-                } else {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= cArr.length) {
-                            z = false;
-                            break;
-                        }
-                        char c2 = cArr[i3];
-                        if (c2 >= 'A' && c2 <= 'Z') {
-                            z = true;
-                            break;
-                        }
-                        i3++;
-                    }
-                    if (z) {
-                        wtb.i("Cannot call upperCase() on a mixed-case alphabet");
-                        return null;
-                    }
-                    char[] cArr2 = new char[cArr.length];
-                    for (int i4 = 0; i4 < cArr.length; i4++) {
-                        char c3 = cArr[i4];
-                        if (c3 >= 97 && c3 <= 122) {
-                            c3 ^= 32;
-                        }
-                        cArr2[i4] = (char) c3;
-                    }
-                    ceeVar = new cee(ceeVar2.a.concat(".upperCase()"), cArr2);
-                    byte[] bArr = ceeVar.g;
-                    if (ceeVar2.h && !ceeVar.h) {
-                        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-                        for (i = 65; i <= 90; i++) {
-                            int i5 = i | 32;
-                            byte b = bArr[i];
-                            byte b2 = bArr[i5];
-                            if (b == -1) {
-                                copyOf[i] = b2;
-                            } else {
-                                char c4 = (char) i;
-                                char c5 = (char) i5;
-                                if (b2 != -1) {
-                                    wtb.i(b8f.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
-                                    return null;
-                                }
-                                copyOf[i5] = b;
-                            }
-                        }
-                        ceeVar = new cee(ceeVar.a.concat(".ignoreCase()"), ceeVar.b, copyOf, true);
-                    }
-                }
-            }
-            zeeVar = ceeVar == ceeVar2 ? ieeVar : new iee(ceeVar);
-            ieeVar.c = zeeVar;
-        }
-        byte[] p = this.a.p();
-        return me4.y("h'", zeeVar.c(p.length, p), "'");
+        return uv6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
     }
 
-    @Override // gne
-    public final int zza() {
-        return gne.c((byte) 64);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wje wjeVar = this.b;
+        u2f.c(parcel, 2, wjeVar == null ? null : wjeVar.p());
+        u2f.s(parcel, r);
     }
 }

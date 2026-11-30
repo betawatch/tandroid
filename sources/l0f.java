@@ -1,30 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class l0f {
-    public static void a(id9 id9Var, kqb kqbVar) {
-        id9Var.p(pqb.v0(pqb.Fi, kqbVar), kqbVar != null ? kqbVar.a() : pqb.I.o());
-    }
+import java.util.List;
 
-    public static int b(mk0 mk0Var) {
-        if (mk0Var == null) {
-            return 0;
-        }
-        return c(mk0Var) + (Math.max(0, mk0Var.c) > 0 ? gl.M(dp1.h(r4, 1, 24, 28)) : 0);
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface l0f extends List {
+    Object d(int i);
 
-    public static int c(mk0 mk0Var) {
-        if ((mk0Var == null ? 0 : mk0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return gl.M(((r1 - 1) << 4) + 12);
-    }
+    void e(yre yreVar);
 
-    public static int d(mk0 mk0Var) {
-        if ((mk0Var == null ? 0 : mk0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return gl.M(((r1 - 1) << 4) + 8);
-    }
+    List zzd();
+
+    l0f zze();
 }

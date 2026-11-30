@@ -1,88 +1,213 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Build;
+import android.util.Log;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yu7 implements gfc {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
-    public final /* synthetic */ TLRPC.InputPeer c;
-    public final /* synthetic */ TLRPC.TL_textWithEntities d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ hu7 g;
-    public final /* synthetic */ Context h;
-    public final /* synthetic */ long i;
-    public final /* synthetic */ kqb j;
-    public final /* synthetic */ hua k;
-    public final /* synthetic */ e31 l;
-    public final /* synthetic */ iua m;
-    public final /* synthetic */ jua n;
-    public final /* synthetic */ long o;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class yu7 {
+    public final Runnable a;
+    public final ks b = new ks();
+    public er4 c;
+    public final OnBackInvokedCallback d;
+    public OnBackInvokedDispatcher e;
+    public boolean f;
+    public boolean g;
 
-    public /* synthetic */ yu7(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.InputPeer inputPeer, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, long j, hu7 hu7Var, Context context, long j2, kqb kqbVar, hua huaVar, e31 e31Var, iua iuaVar, jua juaVar, long j3) {
-        this.a = i;
-        this.b = tL_starGiftUnique;
-        this.c = inputPeer;
-        this.d = tL_textWithEntities;
-        this.e = z;
-        this.f = j;
-        this.g = hu7Var;
-        this.h = context;
-        this.i = j2;
-        this.j = kqbVar;
-        this.k = huaVar;
-        this.l = e31Var;
-        this.m = iuaVar;
-        this.n = juaVar;
-        this.o = j3;
+    public yu7(Runnable runnable) {
+        OnBackInvokedCallback a;
+        this.a = runnable;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            if (i >= 34) {
+                a = vu7.a.a(new ru7(this, (byte) 0), new ru7(this, (byte) 1), new su7(this, (byte) 0), new su7(this, (byte) 1));
+            } else {
+                a = tu7.a.a(new su7(this, (byte) 2));
+            }
+            this.d = a;
+        }
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        final gfc gfcVar = (gfc) obj;
-        final long j = this.f;
-        final hu7 hu7Var = this.g;
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.b;
-        final Context context = this.h;
-        final int i = this.a;
-        final long j2 = this.i;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.d;
-        final boolean z = this.e;
-        final kqb kqbVar = this.j;
-        final hua huaVar = this.k;
-        final e31 e31Var = this.l;
-        final iua iuaVar = this.m;
-        final jua juaVar = this.n;
-        final long j3 = this.o;
-        ev7.r(i, tL_starGiftUnique, this.c, tL_textWithEntities, z, j, null, new zec() { // from class: bv7
-            @Override // zec
-            public final void a(Object obj2, Object obj3) {
-                x35 x35Var = (x35) obj2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
-                gfc gfcVar2 = gfcVar;
-                if (x35Var != null && x35Var.b == j) {
-                    gfcVar2.a(x35Var);
-                    return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    /* JADX WARN: Type inference failed for: r2v7 */
+    /* JADX WARN: Type inference failed for: r2v8, types: [java.lang.Object] */
+    public final void a() {
+        er4 er4Var;
+        er4 er4Var2 = this.c;
+        if (er4Var2 == null) {
+            ks ksVar = this.b;
+            ListIterator listIterator = ksVar.listIterator(ksVar.c);
+            while (true) {
+                if (listIterator.hasPrevious()) {
+                    er4Var = listIterator.previous();
+                    if (((er4) er4Var).a) {
+                        break;
+                    }
+                } else {
+                    er4Var = 0;
+                    break;
                 }
-                gfcVar2.a(null);
-                hu7 hu7Var2 = hu7Var;
-                Context context2 = context;
-                int i2 = i;
-                kqb kqbVar2 = kqbVar;
-                if (x35Var == null && (tL_error == null || !"STARGIFT_ONCHAIN_PRICE_CHANGED".equals(tL_error.text))) {
-                    ev7.w(context2, i2, kqbVar2, hu7Var2.j(), tL_error, j3);
-                    return;
-                }
-                hu7Var2.dismiss();
-                String M0 = sc6.M0(2131749379, null);
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                ev7.v(tL_starGiftUnique2, M0);
-                ev7.e(context2, i2, tL_starGiftUnique2, j2, tL_textWithEntities, z, kqbVar2, huaVar, e31Var, iuaVar, juaVar);
             }
-        });
+            er4Var2 = er4Var;
+        }
+        this.c = null;
+        if (er4Var2 == null) {
+            this.a.run();
+            return;
+        }
+        mr4 mr4Var = er4Var2.d;
+        if (mr4.K(3)) {
+            Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + mr4Var);
+        }
+        er4 er4Var3 = mr4Var.j;
+        ArrayList arrayList = mr4Var.n;
+        mr4Var.i = true;
+        mr4Var.A(true);
+        int i = 0;
+        mr4Var.i = false;
+        if (mr4Var.h == null) {
+            if (er4Var3.a) {
+                if (mr4.K(3)) {
+                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
+                }
+                mr4Var.S();
+                return;
+            } else {
+                if (mr4.K(3)) {
+                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
+                }
+                mr4Var.g.a();
+                return;
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            LinkedHashSet linkedHashSet = new LinkedHashSet(mr4.F(mr4Var.h));
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                if (obj != null) {
+                    fhc.d();
+                    return;
+                }
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
+                }
+            }
+        }
+        ArrayList arrayList2 = mr4Var.h.a;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            jq4 jq4Var = ((cs4) obj2).b;
+            if (jq4Var != null) {
+                jq4Var.y = false;
+            }
+        }
+        Iterator it2 = mr4Var.f(0, 1, new ArrayList(Collections.singletonList(mr4Var.h))).iterator();
+        while (it2.hasNext()) {
+            fd3 fd3Var = (fd3) it2.next();
+            ArrayList arrayList3 = fd3Var.c;
+            if (mr4.K(3)) {
+                Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
+            }
+            fd3Var.d(arrayList3);
+            ArrayList arrayList4 = new ArrayList();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                ((ksa) obj3).getClass();
+                im2.d(null, arrayList4);
+            }
+            List k = cm2.k(cm2.m(arrayList4));
+            int size4 = k.size();
+            for (int i5 = 0; i5 < size4; i5++) {
+                ((jsa) k.get(i5)).a(fd3Var.a);
+            }
+            int size5 = arrayList3.size();
+            for (int i6 = 0; i6 < size5; i6++) {
+                ((ksa) arrayList3.get(i6)).getClass();
+            }
+            List k2 = cm2.k(arrayList3);
+            if (k2.size() > 0) {
+                ((ksa) k2.get(0)).getClass();
+                throw null;
+            }
+        }
+        ArrayList arrayList5 = mr4Var.h.a;
+        int size6 = arrayList5.size();
+        while (i < size6) {
+            Object obj4 = arrayList5.get(i);
+            i++;
+            jq4 jq4Var2 = ((cs4) obj4).b;
+            if (jq4Var2 != null && jq4Var2.W == null) {
+                mr4Var.g(jq4Var2).j();
+            }
+        }
+        mr4Var.h = null;
+        mr4Var.h0();
+        if (mr4.K(3)) {
+            Log.d("FragmentManager", "Op is being set to null");
+            Log.d("FragmentManager", "OnBackPressedCallback enabled=" + er4Var3.a + " for  FragmentManager " + mr4Var);
+        }
+    }
+
+    public final void b(boolean z) {
+        OnBackInvokedCallback onBackInvokedCallback;
+        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
+        if (onBackInvokedDispatcher == null || (onBackInvokedCallback = this.d) == null) {
+            return;
+        }
+        boolean z2 = this.f;
+        tu7 tu7Var = tu7.a;
+        if (z) {
+            if (z2) {
+                return;
+            }
+            tu7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
+            this.f = true;
+            return;
+        }
+        if (z2) {
+            tu7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
+            this.f = false;
+        }
+    }
+
+    public final void c() {
+        boolean z = this.g;
+        boolean z2 = false;
+        ks ksVar = this.b;
+        if (ksVar == null || !ksVar.isEmpty()) {
+            Iterator it = ksVar.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                } else if (((er4) it.next()).a) {
+                    z2 = true;
+                    break;
+                }
+            }
+        }
+        this.g = z2;
+        if (z2 == z || Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        b(z2);
     }
 }

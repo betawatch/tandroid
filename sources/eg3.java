@@ -1,31 +1,45 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
+import android.app.Dialog;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class eg3 {
-    public static final SparseArray a = new SparseArray(6);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class eg3 extends vre {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ jq4 b;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(charSequence);
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
+    public eg3(fg3 fg3Var, eg3 eg3Var) {
+        this.b = fg3Var;
+    }
+
+    @Override // vre
+    public final View b(int i) {
+        byte b = this.a;
+        jq4 jq4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((fg3) jq4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + jq4Var + " does not have a view");
         }
-        SparseArray sparseArray = a;
-        fn2 fn2Var = (fn2) sparseArray.get(i);
-        if (fn2Var == null) {
-            fn2Var = new fn2(i, 0);
-            fn2Var.a(pqb.Zl);
-            sparseArray.put(i, fn2Var);
+    }
+
+    @Override // vre
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((fg3) this.b).A0;
+            default:
+                return false;
         }
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
+    }
+
+    public eg3(jq4 jq4Var) {
+        this.b = jq4Var;
     }
 }

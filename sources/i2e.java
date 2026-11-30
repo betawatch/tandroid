@@ -1,18 +1,19 @@
 // default package
 
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface i2e {
-    Object a();
+public final class i2e implements IInterface {
+    public final IBinder a;
 
-    void b(Object obj);
+    public i2e(IBinder iBinder) {
+        this.a = iBinder;
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, iid iidVar);
-
-    void d(jqd jqdVar, jqd jqdVar2);
-
-    int e(jqd jqdVar);
-
-    boolean f(jqd jqdVar, jqd jqdVar2);
-
-    boolean g(Object obj);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

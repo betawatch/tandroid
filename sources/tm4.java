@@ -1,65 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class tm4 extends ViewGroup {
-    public final /* synthetic */ um4 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class tm4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zm4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tm4(um4 um4Var, Activity activity) {
-        super(activity);
-        this.a = um4Var;
+    public /* synthetic */ tm4(zm4 zm4Var, byte b) {
+        this.a = b;
+        this.b = zm4Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        um4 um4Var = this.a;
-        boolean z = um4Var.d;
-        if (z && pqb.k3 != null) {
-            int M = z ? gl.M(3.0f) : 0;
-            pqb.k3.setAlpha(ep7.d4);
-            pqb.k3.setBounds(M - gl.M(2.0f), M - gl.M(1.0f), gl.M(2.0f) + (um4Var.A - M), gl.M(2.0f) + (um4Var.B - M));
-            pqb.k3.draw(canvas);
-            Paint paint = pqb.S1;
-            if (paint != null) {
-                paint.setColor(pqb.w0(null, pqb.ra, false));
-                canvas.drawCircle(um4Var.A / 2.0f, um4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - gl.M(0.5f), pqb.S1);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zm4 zm4Var = this.b;
+        switch (b) {
+            case 0:
+                zm4Var.a.c(false, true);
+                break;
+            default:
+                zm4Var.y = null;
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        um4 um4Var = this.a;
-        int M = um4Var.d ? gl.M(3.0f) : 0;
-        um4Var.k.layout(M, M, um4Var.A - M, um4Var.B - M);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        um4 um4Var = this.a;
-        int M = (um4Var.d ? gl.M(3.0f) : 0) << 1;
-        um4Var.k.measure(View.MeasureSpec.makeMeasureSpec(um4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(um4Var.B - M, TLObject.FLAG_30));
     }
 }

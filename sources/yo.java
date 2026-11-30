@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class yo {
     public Object a;
@@ -17,10 +17,10 @@ public abstract class yo {
     }
 
     public final void c() {
-        zj zjVar = (zj) this.a;
-        if (zjVar != null) {
+        ak akVar = (ak) this.a;
+        if (akVar != null) {
             try {
-                ((bp) this.b).e.unregisterReceiver(zjVar);
+                ((bp) this.b).e.unregisterReceiver(akVar);
             } catch (IllegalArgumentException unused) {
             }
             this.a = null;
@@ -32,22 +32,22 @@ public abstract class yo {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof kib)) {
+        if (!(menuItem instanceof rjb)) {
             return menuItem;
         }
-        kib kibVar = (kib) menuItem;
-        goa goaVar = (goa) this.b;
-        if (goaVar == null) {
-            goaVar = new goa(0);
-            this.b = goaVar;
+        rjb rjbVar = (rjb) menuItem;
+        npa npaVar = (npa) this.b;
+        if (npaVar == null) {
+            npaVar = new npa(0);
+            this.b = npaVar;
         }
-        MenuItem menuItem2 = (MenuItem) goaVar.get(kibVar);
+        MenuItem menuItem2 = (MenuItem) npaVar.get(rjbVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        r37 r37Var = new r37((Context) this.a, kibVar);
-        ((goa) this.b).put(kibVar, r37Var);
-        return r37Var;
+        t47 t47Var = new t47((Context) this.a, rjbVar);
+        ((npa) this.b).put(rjbVar, t47Var);
+        return t47Var;
     }
 
     public final int g(int i, int i2) {
@@ -102,12 +102,12 @@ public abstract class yo {
         if (d.countActions() == 0) {
             return;
         }
-        zj zjVar = (zj) this.a;
-        if (zjVar == null) {
-            zjVar = new zj(this, (byte) 1);
-            this.a = zjVar;
+        ak akVar = (ak) this.a;
+        if (akVar == null) {
+            akVar = new ak(this, (byte) 1);
+            this.a = akVar;
         }
-        ((bp) this.b).e.registerReceiver(zjVar, d);
+        ((bp) this.b).e.registerReceiver(akVar, d);
     }
 
     public yo(Context context) {

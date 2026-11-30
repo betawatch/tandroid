@@ -1,58 +1,61 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a0a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h0a b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class a0a extends EditTextBoldCursor {
+    public final ll N1;
+    public int O1;
+    public final hn P1;
+    public final /* synthetic */ trb Q1;
 
-    public /* synthetic */ a0a(h0a h0aVar, long j, byte b) {
-        this.a = b;
-        this.b = h0aVar;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a0a(Context context, trb trbVar) {
+        super(context);
+        this.Q1 = trbVar;
+        this.N1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.P1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.setCallback(this);
+        hnVar.b = 5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        h0a h0aVar = this.b;
-        switch (b) {
-            case 0:
-                ej6 ej6Var = h0aVar.getMessagesController().R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) ej6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    h0aVar.getMessagesController().S.l(dialog.id);
-                }
-                h0aVar.getMessagesStorage().a.c(new a0a(h0aVar, j2, b3));
-                rg7 messagesStorage = h0aVar.getMessagesStorage();
-                messagesStorage.a.c(new qe7(messagesStorage, 1, j2, (byte) 0));
-                h0aVar.getNotificationCenter().k(3, new Object[0]);
-                h0aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
-                break;
-            case 1:
-                gl.d3(new a0a(h0aVar, j, b2));
-                break;
-            case 2:
-                dr7 notificationsController = h0aVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                h0aVar.getNotificationsController().J(longSparseIntArray);
-                break;
-            default:
-                h0aVar.getMessagesController().V(0, j, false);
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.N1.a(xrb.v0(this.O1 < 0 ? xrb.p7 : xrb.P5, this.Q1), false);
+        hn hnVar = this.P1;
+        hnVar.u(a);
+        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        hnVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), TLObject.FLAG_30));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        hn hnVar = this.P1;
+        if (hnVar != null) {
+            this.O1 = 12 - charSequence.length();
+            hnVar.a();
+            hnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
         }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.P1 || super.verifyDrawable(drawable);
     }
 }

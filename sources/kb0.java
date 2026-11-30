@@ -4,9 +4,9 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kb0 extends l99 {
+public final class kb0 extends ra9 {
     public final ArrayList f3;
     public final int g3;
     public int h3;
@@ -20,11 +20,11 @@ public final class kb0 extends l99 {
         byte b;
         this.k3 = ob0Var;
         this.f3 = new ArrayList();
-        this.g3 = ep7.d3;
+        this.g3 = lq7.d3;
         this.h3 = -1;
-        a66 a66Var = new a66();
-        a66Var.i1(0);
-        setLayoutManager(a66Var);
+        e76 e76Var = new e76();
+        e76Var.i1(0);
+        setLayoutManager(e76Var);
         int i = 0;
         while (true) {
             b = 1;
@@ -56,7 +56,7 @@ public final class kb0 extends l99 {
             jb0Var2.b = true;
             this.f3.add(jb0Var2);
         }
-        setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        setPadding(hl.M(4.0f), 0, hl.M(4.0f), 0);
         setClipToPadding(false);
         this.g1 = true;
         setOnItemClickListener(new u(this, (byte) 6));
@@ -85,15 +85,15 @@ public final class kb0 extends l99 {
         this.i3.f();
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.i3.b();
         ob0 ob0Var = this.k3;
         ob0Var.Q = size;
-        if (size < gl.M(39.0f)) {
-            ob0Var.Q = gl.M(39.0f);
-        } else if (ob0Var.Q > gl.M(150.0f)) {
-            ob0Var.Q = gl.M(48.0f);
+        if (size < hl.M(39.0f)) {
+            ob0Var.Q = hl.M(39.0f);
+        } else if (ob0Var.Q > hl.M(150.0f)) {
+            ob0Var.Q = hl.M(48.0f);
         }
         super.onMeasure(i, i2);
     }

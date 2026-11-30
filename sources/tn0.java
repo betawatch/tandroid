@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tn0 implements gfc {
+public final /* synthetic */ class tn0 implements ngc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ao0 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class tn0 implements gfc {
         this.b = ao0Var;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
         byte b2 = 1;
@@ -23,7 +23,7 @@ public final /* synthetic */ class tn0 implements gfc {
         switch (b) {
             case 0:
                 ao0Var.dismiss();
-                gl.e3(new rn0(ao0Var, (byte) 2), 220L);
+                hl.e3(new rn0(ao0Var, (byte) 2), 220L);
                 break;
             case 1:
                 ao0Var.l2.b(false);
@@ -36,7 +36,7 @@ public final /* synthetic */ class tn0 implements gfc {
                 break;
             case 3:
                 ao0Var.dismiss();
-                gl.e3(new rn0(ao0Var, b2), 220L);
+                hl.e3(new rn0(ao0Var, b2), 220L);
                 break;
             case 4:
                 ao0Var.l2.b(false);

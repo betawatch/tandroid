@@ -1,305 +1,169 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class jn2 {
-    public int a;
-    public final int b;
-    public final boolean c;
-    public Object d;
-    public final Cloneable e;
-    public Serializable f;
-    public Object g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public class jn2 extends Drawable implements Drawable.Callback {
+    public Drawable a;
+    public final Drawable b;
+    public final int c;
+    public final int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public int s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jn2(nle nleVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
-        int i;
-        int i2;
-        this.d = arrayList;
-        this.e = iArr;
-        this.f = iArr2;
-        Arrays.fill(iArr, 0);
-        Arrays.fill(iArr2, 0);
-        this.g = nleVar;
-        int d = nleVar.d();
-        this.a = d;
-        int c = nleVar.c();
-        this.b = c;
-        this.c = z;
-        vo3 vo3Var = arrayList.isEmpty() ? null : (vo3) arrayList.get(0);
-        if (vo3Var == null || vo3Var.a != 0 || vo3Var.b != 0) {
-            vo3 vo3Var2 = new vo3();
-            vo3Var2.a = 0;
-            vo3Var2.b = 0;
-            vo3Var2.d = false;
-            vo3Var2.c = 0;
-            vo3Var2.e = false;
-            arrayList.add(0, vo3Var2);
-        }
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            vo3 vo3Var3 = (vo3) arrayList.get(size);
-            int i3 = vo3Var3.a;
-            int i4 = vo3Var3.c;
-            int i5 = i3 + i4;
-            int i6 = vo3Var3.b + i4;
-            if (this.c) {
-                while (d > i5) {
-                    if (iArr[d - 1] == 0) {
-                        d(d, c, size, false);
-                    }
-                    d--;
-                }
-                while (c > i6) {
-                    if (iArr2[c - 1] == 0) {
-                        d(d, c, size, true);
-                    }
-                    c--;
-                }
-            }
-            int i7 = 0;
-            while (true) {
-                int i8 = vo3Var3.c;
-                i = vo3Var3.a;
-                i2 = vo3Var3.b;
-                if (i7 < i8) {
-                    int i9 = i + i7;
-                    int i10 = i2 + i7;
-                    int i11 = ((nle) this.g).a(i9, i10) ? 1 : 2;
-                    iArr[i9] = (i10 << 5) | i11;
-                    iArr2[i10] = (i9 << 5) | i11;
-                    i7++;
-                }
-            }
-            size--;
-            d = i;
-            c = i2;
+    public jn2(Drawable drawable, Drawable drawable2, int i, int i2) {
+        this.a = drawable;
+        this.b = drawable2;
+        this.c = i;
+        this.d = i2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
         }
     }
 
-    public static to3 e(int i, ArrayList arrayList, boolean z) {
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            to3 to3Var = (to3) arrayList.get(size);
-            if (to3Var.a == i && to3Var.c == z) {
-                arrayList.remove(size);
-                while (size < arrayList.size()) {
-                    ((to3) arrayList.get(size)).b += z ? 1 : -1;
-                    size++;
-                }
-                return to3Var;
-            }
-            size--;
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(this.y, 0.0f);
+        if (this.r) {
+            Rect bounds = getBounds();
+            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
         }
-        return null;
-    }
-
-    public final kn2 a() {
-        int i;
-        yye.o("Exactly one of sessionCommand and playerCommand should be set", (((uba) this.d) == null) != (this.a == -1));
-        if (((kp5) this.f) == null) {
-            int i2 = this.a;
-            if (i2 != 1) {
-                if (i2 != 11 && i2 != 7) {
-                    i = 6;
-                    if (i2 != 6) {
-                        if (i2 == 12 || i2 == 9 || i2 == 8) {
-                            i = 3;
-                        }
-                    }
-                }
-                i = 2;
-            } else {
-                i = 1;
-            }
-            this.f = new kp5(new int[]{i}, 1);
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.draw(canvas);
         }
-        return new kn2((uba) this.d, this.a, this.b, (Bundle) this.e, this.c, (kp5) this.f, this.g);
-    }
-
-    public final void b(y86 y86Var) {
-        int i;
-        int[] iArr = (int[]) this.e;
-        ArrayList arrayList = (ArrayList) this.d;
-        nle nleVar = (nle) this.g;
-        ch0 ch0Var = y86Var instanceof ch0 ? (ch0) y86Var : new ch0(y86Var);
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = this.a;
-        int size = arrayList.size() - 1;
-        int i3 = this.b;
-        while (size >= 0) {
-            vo3 vo3Var = (vo3) arrayList.get(size);
-            int i4 = vo3Var.c;
-            int i5 = vo3Var.a + i4;
-            int i6 = vo3Var.b + i4;
-            boolean z = this.c;
-            int[] iArr2 = iArr;
-            if (i5 < i2) {
-                int i7 = i2 - i5;
-                if (z) {
-                    int i8 = i7 - 1;
-                    while (i8 >= 0) {
-                        int i9 = i5 + i8;
-                        int i10 = iArr2[i9];
-                        ArrayList arrayList3 = arrayList;
-                        int i11 = i10 & 31;
-                        nle nleVar2 = nleVar;
-                        if (i11 == 0) {
-                            i = i8;
-                            boolean z2 = true;
-                            ch0Var.X(i9, 1);
-                            int size2 = arrayList2.size();
-                            int i12 = 0;
-                            while (i12 < size2) {
-                                Object obj = arrayList2.get(i12);
-                                i12++;
-                                to3 to3Var = (to3) obj;
-                                to3Var.b--;
-                                z2 = true;
-                            }
-                        } else if (i11 == 4 || i11 == 8) {
-                            int i13 = i10 >> 5;
-                            i = i8;
-                            to3 e = e(i13, arrayList2, false);
-                            ch0Var.n(i9, e.b - 1);
-                            if (i11 == 4) {
-                                int i14 = e.b - 1;
-                                nleVar2.getClass();
-                                ch0Var.x0(i14, 1);
-                            }
-                        } else if (i11 != 16) {
-                            wtb.k(ck9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
-                            return;
-                        } else {
-                            arrayList2.add(new to3(i9, i9, true));
-                            i = i8;
-                        }
-                        i8 = i - 1;
-                        arrayList = arrayList3;
-                        nleVar = nleVar2;
-                    }
-                } else {
-                    ch0Var.X(i5, i7);
-                }
-            }
-            ArrayList arrayList4 = arrayList;
-            nle nleVar3 = nleVar;
-            if (i6 < i3) {
-                int i15 = i3 - i6;
-                if (z) {
-                    for (int i16 = i15 - 1; i16 >= 0; i16--) {
-                        int i17 = i6 + i16;
-                        int i18 = ((int[]) this.f)[i17];
-                        int i19 = i18 & 31;
-                        if (i19 == 0) {
-                            boolean z3 = true;
-                            ch0Var.C(i5, 1);
-                            int size3 = arrayList2.size();
-                            int i20 = 0;
-                            while (i20 < size3) {
-                                Object obj2 = arrayList2.get(i20);
-                                i20++;
-                                ((to3) obj2).b++;
-                                z3 = true;
-                            }
-                        } else if (i19 == 4 || i19 == 8) {
-                            ch0Var.n(e(i18 >> 5, arrayList2, true).b, i5);
-                            if (i19 == 4) {
-                                nleVar3.getClass();
-                                ch0Var.x0(i5, 1);
-                            }
-                        } else {
-                            if (i19 != 16) {
-                                wtb.k(ck9.m(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
-                                return;
-                            }
-                            arrayList2.add(new to3(i17, i5, false));
-                        }
-                    }
-                } else {
-                    ch0Var.C(i5, i15);
-                }
-            }
-            while (true) {
-                i4--;
-                i2 = vo3Var.a;
-                if (i4 >= 0) {
-                    int i21 = i2 + i4;
-                    if ((iArr2[i21] & 31) == 2) {
-                        nleVar3.getClass();
-                        ch0Var.x0(i21, 1);
-                    }
-                }
-            }
-            i3 = vo3Var.b;
-            size--;
-            iArr = iArr2;
-            arrayList = arrayList4;
-            nleVar = nleVar3;
-        }
-        ch0Var.a();
-    }
-
-    public final void c(r99 r99Var) {
-        b(new wbd((Object) r99Var, (byte) 4));
-    }
-
-    public final void d(int i, int i2, int i3, boolean z) {
-        int i4;
-        int i5;
-        int i6;
-        int[] iArr = (int[]) this.e;
-        int[] iArr2 = (int[]) this.f;
-        nle nleVar = (nle) this.g;
-        if (z) {
-            i2--;
-            i5 = i;
-            i4 = i2;
-        } else {
-            i4 = i - 1;
-            i5 = i4;
-        }
-        while (i3 >= 0) {
-            vo3 vo3Var = (vo3) ((ArrayList) this.d).get(i3);
-            int i7 = vo3Var.a;
-            int i8 = vo3Var.c;
-            int i9 = i7 + i8;
-            int i10 = vo3Var.b + i8;
+        Drawable drawable2 = this.b;
+        if (drawable2 != null) {
+            boolean z = this.x;
+            int i = this.d;
+            int i2 = this.c;
             if (z) {
-                for (int i11 = i5 - 1; i11 >= i9; i11--) {
-                    if (nleVar.b(i11, i4)) {
-                        i6 = nleVar.a(i11, i4) ? 8 : 4;
-                        iArr2[i4] = (i11 << 5) | 16;
-                        iArr[i11] = (i4 << 5) | i6;
-                        return;
-                    }
+                Rect bounds2 = getBounds();
+                if (i2 != 0) {
+                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
+                } else {
+                    drawable2.setBounds(bounds2);
                 }
+            } else if (this.e != 0) {
+                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
+                int centerY = getBounds().centerY();
+                int i3 = this.f;
+                int i4 = (centerY - (i3 / 2)) + i + this.w;
+                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
             } else {
-                for (int i12 = i2 - 1; i12 >= i10; i12--) {
-                    if (nleVar.b(i4, i12)) {
-                        i6 = nleVar.a(i4, i12) ? 8 : 4;
-                        int i13 = i - 1;
-                        iArr[i13] = (i12 << 5) | 16;
-                        iArr2[i12] = (i13 << 5) | i6;
-                        return;
-                    }
-                }
+                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
+                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
+                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
             }
-            i5 = vo3Var.a;
-            i2 = vo3Var.b;
-            i3--;
+            drawable2.draw(canvas);
         }
+        canvas.restore();
     }
 
-    public jn2() {
-        this.b = 0;
-        this.e = Bundle.EMPTY;
-        this.a = -1;
-        this.c = true;
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        return this.b.getConstantState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getMinimumHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getMinimumWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int[] getState() {
+        return this.b.getState();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.b.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.b.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setState(int[] iArr) {
+        this.b.setState(iArr);
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    public jn2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
     }
 }

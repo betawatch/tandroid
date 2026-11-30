@@ -1,48 +1,107 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zh6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ei6 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ci6 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ Bundle d;
+    public final /* synthetic */ TLObject e;
 
-    public /* synthetic */ zh6(ei6 ei6Var, byte b) {
-        this.a = b;
-        this.b = ei6Var;
+    public /* synthetic */ zh6(ci6 ci6Var, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error) {
+        this.b = ci6Var;
+        this.e = tLObject;
+        this.d = bundle;
+        this.c = tL_error;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
+        String str;
         byte b = this.a;
-        ei6 ei6Var = this.b;
+        TLObject tLObject = this.e;
+        Bundle bundle = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        ci6 ci6Var = this.b;
         switch (b) {
             case 0:
-                ei6Var.o();
-                break;
-            case 1:
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
-                vi6 vi6Var = ei6Var.w;
-                i = ((e) vi6Var).currentAccount;
-                premiumPreviewFragment.setCurrentAccount(i);
-                vi6Var.presentFragment(premiumPreviewFragment);
-                break;
-            case 2:
-                vi6 vi6Var2 = ei6Var.w;
-                vi6Var2.I1(0, true, null, true);
-                vi6Var2.y1(sc6.M0(2131745790, null), sc6.M0(2131751978, null));
-                break;
-            case 3:
-                vi6 vi6Var3 = ei6Var.w;
-                vi6Var3.I1(0, true, null, true);
-                vi6Var3.y1(sc6.M0(2131745790, null), sc6.M0(2131751978, null));
+                ak6 ak6Var = ci6Var.b0;
+                ci6Var.N = false;
+                ci6Var.w.invalidate();
+                if (tLObject == null) {
+                    if (tL_error != null && (str = tL_error.text) != null) {
+                        if (!str.contains("PHONE_NUMBER_INVALID")) {
+                            if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
+                                if (!tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                                        if (tL_error.code != -1000) {
+                                            ak6Var.y1(xd6.M0(2131745790, null), xd6.M0(2131751062, null) + "\n" + tL_error.text);
+                                            break;
+                                        }
+                                    } else {
+                                        ak6Var.y1(xd6.M0(2131745790, null), xd6.M0(2131750639, null));
+                                        break;
+                                    }
+                                } else {
+                                    ci6Var.c(true);
+                                    ak6Var.I1(0, true, null, true);
+                                    ak6Var.y1(xd6.M0(2131745790, null), xd6.M0(2131751978, null));
+                                    break;
+                                }
+                            } else {
+                                ak6Var.y1(xd6.M0(2131745790, null), xd6.M0(2131748929, null));
+                                break;
+                            }
+                        } else {
+                            ak6Var.y1(xd6.M0(2131745790, null), xd6.M0(2131748925, null));
+                            break;
+                        }
+                    }
+                } else {
+                    ci6Var.T = bundle;
+                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
+                    ci6Var.U = tL_auth_sentCode;
+                    ak6Var.p1(bundle, tL_auth_sentCode, true);
+                    break;
+                }
                 break;
             default:
-                ei6Var.b.setLoading(false);
+                ak6 ak6Var2 = ci6Var.b0;
+                ci6Var.S = false;
+                if (tL_error == null) {
+                    ak6Var2.p1(bundle, (TLRPC.TL_auth_sentCode) tLObject, true);
+                } else {
+                    String str2 = tL_error.text;
+                    if (str2 != null) {
+                        if (str2.contains("PHONE_NUMBER_INVALID")) {
+                            ak6Var2.y1(xd6.M0(2131745790, null), xd6.M0(2131748925, null));
+                        } else if (tL_error.text.contains("PHONE_CODE_EMPTY") || tL_error.text.contains("PHONE_CODE_INVALID")) {
+                            ak6Var2.y1(xd6.M0(2131745790, null), xd6.M0(2131748929, null));
+                        } else if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                            ci6Var.c(true);
+                            ak6Var2.I1(0, true, null, true);
+                            ak6Var2.y1(xd6.M0(2131745790, null), xd6.M0(2131751978, null));
+                        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                            ak6Var2.y1(xd6.M0(2131745790, null), xd6.M0(2131750639, null));
+                        } else if (tL_error.code != -1000) {
+                            ak6Var2.y1(xd6.M0(2131745790, null), xd6.M0(2131751062, null) + "\n" + tL_error.text);
+                        }
+                    }
+                }
+                ak6Var2.x1(false, true);
                 break;
         }
+    }
+
+    public /* synthetic */ zh6(ci6 ci6Var, TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject) {
+        this.b = ci6Var;
+        this.c = tL_error;
+        this.d = bundle;
+        this.e = tLObject;
     }
 }

@@ -1,52 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class l1b extends FrameLayout {
-    public final hn a;
-    public final ImageView b;
-    public int c;
-    public boolean d;
+public final /* synthetic */ class l1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nx0[] b;
+    public final /* synthetic */ TL_stars.StarsTransaction c;
+    public final /* synthetic */ long d;
 
-    public l1b(Context context) {
-        super(context);
-        hn hnVar = new hn(context, false, false, false);
-        this.a = hnVar;
-        hnVar.getDrawable().r(true, true);
-        hnVar.setTextSize(gl.M(15.0f));
-        addView(hnVar, que.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.arrow_more);
-        addView(imageView, que.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
+    public /* synthetic */ l1b(nx0[] nx0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = nx0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(sc6.a0 ? 0.0f : gl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (sc6.a0 ? gl.M(22.0f) : 0), getMeasuredHeight(), pqb.j0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        nx0[] nx0VarArr = this.b;
+        switch (b) {
+            case 0:
+                nx0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S.presentFragment(cv1.fa(j));
+                        break;
+                    } else {
+                        S.presentFragment(cv1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                nx0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S2.presentFragment(cv1.fa(j));
+                        break;
+                    } else {
+                        S2.presentFragment(cv1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                nx0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S3.presentFragment(cv1.fa(j));
+                        break;
+                    } else {
+                        S3.presentFragment(cv1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                nx0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    S4.presentFragment(new cv1(bundle));
+                    break;
+                }
+                break;
+            default:
+                nx0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S5.presentFragment(cv1.fa(j));
+                        break;
+                    } else {
+                        S5.presentFragment(cv1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+    public /* synthetic */ l1b(nx0[] nx0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = nx0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

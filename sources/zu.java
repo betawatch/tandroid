@@ -12,24 +12,24 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class zu extends HorizontalScrollView implements hqb, dw {
-    public final wj5 a;
+public final class zu extends HorizontalScrollView implements qrb, dw {
+    public final al5 a;
     public final FrameLayout b;
     public final ImageView c;
     public int d;
 
-    public zu(Activity activity, wj5 wj5Var) {
+    public zu(Activity activity, al5 al5Var) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         FrameLayout frameLayout = new FrameLayout(activity);
         this.b = frameLayout;
-        addView(frameLayout, que.c(-2.0f, -2));
+        addView(frameLayout, rwe.c(-2.0f, -2));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, que.c(-2.0f, -2));
+        frameLayout.addView(imageView, rwe.c(-2.0f, -2));
         updateColors();
     }
 
@@ -73,33 +73,33 @@ public final class zu extends HorizontalScrollView implements hqb, dw {
     }
 
     public void setBlock(TL_iv.pageBlockMath pageblockmath) {
-        s06 a;
+        v16 a;
         ImageView imageView = this.c;
         imageView.setImageBitmap(null);
-        wj5 wj5Var = this.a;
-        wj5Var.getClass();
-        int M = gl.M(18.0f);
-        wj5Var.getClass();
-        imageView.setPadding(M, 0, gl.M(18.0f), 0);
+        al5 al5Var = this.a;
+        al5Var.getClass();
+        int M = hl.M(18.0f);
+        al5Var.getClass();
+        imageView.setPadding(M, 0, hl.M(18.0f), 0);
         imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
-        wj5Var.getClass();
-        this.d = gl.M(36.0f);
-        if (pageblockmath == null || (a = s06.a(pageblockmath.source, gl.M(20.0f), false)) == null) {
+        al5Var.getClass();
+        this.d = hl.M(36.0f);
+        if (pageblockmath == null || (a = v16.a(pageblockmath.source, hl.M(20.0f), false)) == null) {
             return;
         }
         imageView.setImageBitmap(a.a);
-        int C = km8.C(wj5Var, 36.0f, a.b);
+        int C = tn8.C(al5Var, 36.0f, a.b);
         this.d = C;
         imageView.setLayoutParams(new FrameLayout.LayoutParams(C, a.c));
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         ((o) this.a).getClass();
-        this.c.setColorFilter(new PorterDuffColorFilter(pqb.u0(pqb.G6), PorterDuff.Mode.SRC_IN));
+        this.c.setColorFilter(new PorterDuffColorFilter(xrb.u0(xrb.G6), PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,54 +1,34 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class yf3 {
-    public int a;
-    public int b;
-    public enb c;
-    public int d;
-    public boolean e;
-    public int f;
-    public int g;
+public final class yf3 extends ReplacementSpan {
+    public final int a;
 
-    public static yf3 b(xf3 xf3Var, id7 id7Var) {
-        yf3 yf3Var = new yf3();
-        yf3Var.a = id7Var.a;
-        yf3Var.b = id7Var.m;
-        String str = id7Var.b;
-        if (str == null) {
-            str = "";
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
-        enb enbVar = new enb(spannableStringBuilder, 10.0f, gl.o());
-        enbVar.q(xf3Var);
-        yf3Var.c = enbVar;
-        yf3Var.c.p(y57.A5(yv3.m(spannableStringBuilder, enbVar.a.getFontMetricsInt(), false, null, 0), id7Var.c, yf3Var.c.a.getFontMetricsInt(), false));
-        yf3Var.c.n(26);
-        int M = gl.M(9.32f);
-        enb enbVar2 = yf3Var.c;
-        yf3Var.g = M + ((int) enbVar2.c);
-        enbVar2.h();
-        int[] iArr = pqb.r8;
-        int i = iArr[id7Var.m % iArr.length];
-        yf3Var.f = i;
-        yf3Var.e = true;
-        yf3Var.d = pqb.w0(null, i, false);
-        return yf3Var;
+    public yf3(int i) {
+        this.a = i;
     }
 
-    public final void a(Canvas canvas) {
-        if (this.e) {
-            this.d = pqb.w0(null, this.f, false);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
-        pqb.z0.setColor(pqb.p1(pqb.I.o() ? 0.2f : 0.1f, this.d));
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, this.g, gl.M(14.66f));
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), pqb.z0);
-        this.c.c(gl.M(4.66f), gl.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

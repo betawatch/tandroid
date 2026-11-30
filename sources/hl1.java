@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hl1 implements yec {
+public final /* synthetic */ class hl1 implements fgc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cv1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class hl1 implements yec {
         this.b = cv1Var;
     }
 
-    @Override // yec
+    @Override // fgc
     public final Object run() {
         byte b = this.a;
         cv1 cv1Var = this.b;
@@ -19,19 +19,19 @@ public final /* synthetic */ class hl1 implements yec {
             case 0:
                 return cv1Var.getSimpleMenuOverlay();
             default:
-                if (l96.e(65536) && xpb.c()) {
-                    xpb xpbVar = cv1Var.y0;
-                    if (xpbVar == null || xpbVar.e) {
-                        if (cv1Var.getParentActivity() != null && xpb.c() && cv1Var.A0 != null && cv1Var.m1 != null) {
-                            xpb xpbVar2 = cv1Var.y0;
-                            if (xpbVar2 != null) {
-                                gl.C2(xpbVar2);
+                if (oa6.e(65536) && frb.c()) {
+                    frb frbVar = cv1Var.y0;
+                    if (frbVar == null || frbVar.e) {
+                        if (cv1Var.getParentActivity() != null && frb.c() && cv1Var.A0 != null && cv1Var.m1 != null) {
+                            frb frbVar2 = cv1Var.y0;
+                            if (frbVar2 != null) {
+                                hl.C2(frbVar2);
                             }
-                            xpb xpbVar3 = new xpb(cv1Var.getParentActivity(), new lj1(cv1Var, r1, (byte) 4));
-                            cv1Var.y0 = xpbVar3;
-                            xpb[] xpbVarArr = {xpbVar3};
+                            frb frbVar3 = new frb(cv1Var.getParentActivity(), new lj1(cv1Var, r1, (byte) 4));
+                            cv1Var.y0 = frbVar3;
+                            frb[] frbVarArr = {frbVar3};
                             qt1 qt1Var = cv1Var.m1;
-                            qt1Var.addView(xpbVar3, qt1Var.indexOfChild(cv1Var.A0) + 1, que.c(-1.0f, -1));
+                            qt1Var.addView(frbVar3, qt1Var.indexOfChild(cv1Var.A0) + 1, rwe.c(-1.0f, -1));
                         }
                     }
                     return cv1Var.y0;

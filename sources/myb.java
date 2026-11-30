@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum myb extends izb {
+public enum myb extends p0c {
     public myb() {
-        super("Doctype", 50);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        nyb nybVar = izb.p0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            swbVar.c = nybVar;
-            return;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (!kk1Var.m('-')) {
+            zxbVar.c = p0c.f;
+        } else {
+            zxbVar.f('-');
+            zxbVar.a(p0c.N);
         }
-        if (d != '>') {
-            if (d != 65535) {
-                swbVar.m(this);
-                swbVar.c = nybVar;
-                return;
-            }
-            swbVar.l(this);
-        }
-        swbVar.m(this);
-        swbVar.m.s();
-        swbVar.j();
-        swbVar.c = izb.a;
     }
 }

@@ -1,163 +1,75 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class aye extends jbe {
+    private static final aye zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private sue zzg;
+    private eve zzh;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class aye {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                bv3.e("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
+    static {
+        aye ayeVar = new aye();
+        zzb = ayeVar;
+        jbe.k(aye.class, ayeVar);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
-    
-        return r0.toString();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        StringBuilder sb = new StringBuilder();
-        while (true) {
-            bufferedInputStream.mark(1);
-            int read = bufferedInputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0) {
-                    return null;
-                }
-                return sb.toString();
-            }
-            if (Character.isWhitespace(read)) {
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else if (read == 35) {
-                StringBuilder sb2 = new StringBuilder();
-                while (true) {
-                    int read2 = bufferedInputStream.read();
-                    if (read2 == -1 || read2 == 10) {
-                        break;
-                    }
-                    if (read2 != 13) {
-                        sb2.append((char) read2);
-                    }
-                }
-                arrayList.add(sb2.toString());
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else {
-                sb.append((char) read);
-                while (true) {
-                    bufferedInputStream.mark(1);
-                    int read3 = bufferedInputStream.read();
-                    if (read3 == -1 || Character.isWhitespace(read3)) {
-                        break;
-                    }
-                    if (read3 == 35) {
-                        bufferedInputStream.reset();
-                        return sb.toString();
-                    }
-                    sb.append((char) read3);
-                }
-            }
-        }
+    public static /* synthetic */ void n(aye ayeVar, lqe lqeVar) {
+        ayeVar.zzf = lqeVar;
+        ayeVar.zze = 2;
     }
 
-    public static int c(String str, String str2) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
-            }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(me4.q("Invalid ", str2, ": ", str), e);
-        }
+    public static /* synthetic */ void o(aye ayeVar, lre lreVar) {
+        ayeVar.zzf = lreVar;
+        ayeVar.zze = 3;
     }
 
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if (!"P5".equals(b)) {
-            bv3.e(b00.i("Not a binary PGM (P5), got: ", b));
-            return null;
-        }
-        int c = c(a(bufferedInputStream, arrayList), "width");
-        int c2 = c(a(bufferedInputStream, arrayList), "height");
-        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-        if (c3 != 255) {
-            bv3.e(ck9.k(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-        int rowBytes = createBitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * c2];
-        ByteBuffer wrap = ByteBuffer.wrap(bArr);
-        byte[] bArr2 = new byte[c];
-        int i = 0;
-        for (int i2 = 0; i2 < c2; i2++) {
-            int i3 = 0;
-            while (i3 < c) {
-                int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                if (read < 0) {
-                    bv3.e("Unexpected EOF");
-                    return null;
-                }
-                i3 += read;
-            }
-            System.arraycopy(bArr2, 0, bArr, i, c);
-            i += rowBytes;
-        }
-        createBitmap.copyPixelsFromBuffer(wrap);
-        return createBitmap;
+    public static /* synthetic */ void p(aye ayeVar, cte cteVar) {
+        cteVar.getClass();
+        ayeVar.zzf = cteVar;
+        ayeVar.zze = 7;
     }
 
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            kr5.i("Only Bitmap.Config.ALPHA_8 is supported");
-            return;
+    public static /* synthetic */ void q(aye ayeVar, sue sueVar) {
+        sueVar.getClass();
+        ayeVar.zzg = sueVar;
+        ayeVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(aye ayeVar, gze gzeVar) {
+        ayeVar.zzf = gzeVar;
+        ayeVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(aye ayeVar, vze vzeVar) {
+        ayeVar.zzf = vzeVar;
+        ayeVar.zze = 4;
+    }
+
+    public static sxe t() {
+        return (sxe) zzb.f();
+    }
+
+    @Override // jbe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-        if (list != null && !list.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                gZIPOutputStream.write(me4.y("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
-            }
+        if (i2 == 2) {
+            return new bke(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", lqe.class, lre.class, vze.class, cue.class, "zzh", cte.class, gze.class});
         }
-        Charset charset = StandardCharsets.US_ASCII;
-        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-        gZIPOutputStream.write("255\n".getBytes(charset));
-        int rowBytes = bitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * height];
-        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-        int i = 0;
-        int i2 = 0;
-        while (i < height) {
-            gZIPOutputStream.write(bArr, i2, width);
-            i++;
-            i2 += rowBytes;
+        if (i2 == 3) {
+            return new aye();
         }
+        if (i2 == 4) {
+            return new sxe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

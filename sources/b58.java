@@ -1,23 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class b58 extends c4 {
-    public static final Parcelable.Creator<b58> CREATOR = new jcd((byte) 15);
-    public int a;
-    public Bundle b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b58 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        int i2 = this.a;
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        a1f.b(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    public /* synthetic */ b58(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final p pVar = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new Runnable() { // from class: j58
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b3) {
+                            case 0:
+                                pVar2.p0(tLObject2);
+                                break;
+                            default:
+                                pVar2.r0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                hl.d3(new h58(pVar, tL_error, tLObject, b2));
+                break;
+            case 2:
+                hl.d3(new i58(pVar, tL_error, b2));
+                break;
+            default:
+                final byte b3 = 1;
+                hl.d3(new Runnable() { // from class: j58
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b32) {
+                            case 0:
+                                pVar2.p0(tLObject2);
+                                break;
+                            default:
+                                pVar2.r0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

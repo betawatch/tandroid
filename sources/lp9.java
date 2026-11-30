@@ -1,39 +1,84 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import j$.util.Objects;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class lp9 extends c4 {
-    public static final Parcelable.Creator<lp9> CREATOR = new jcd(17);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final int e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class lp9 extends zbc {
+    public static final /* synthetic */ int b = 0;
 
-    public lp9(int i, int i2, int i3, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-        this.d = i2;
-        this.e = i3;
+    static {
+        zbc.h(new lp9());
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        a1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        a1f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        a1f.s(parcel, r);
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        np9 np9Var = (np9) view;
+        mk0 mk0Var = (mk0) accVar.H;
+        ml9 ml9Var = (ml9) accVar.I;
+        pp9 pp9Var = np9Var.w;
+        boolean z2 = true;
+        boolean z3 = np9Var.a != mk0Var;
+        np9Var.a = mk0Var;
+        np9Var.F = ml9Var;
+        np9Var.E = xd6.a0;
+        np9Var.c(mk0Var);
+        TL_iv.PageBlock pageBlock = mk0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockTable) {
+            xmb xmbVar = new xmb((TL_iv.pageBlockTable) pageBlock);
+            np9Var.G = xmbVar;
+            pp9Var.setModel(xmbVar);
+            LinkedHashSet linkedHashSet = np9Var.I;
+            Objects.requireNonNull(linkedHashSet);
+            pp9Var.setSelectionProvider(new pi9(linkedHashSet, (byte) 9));
+            np9Var.B();
+            tj9 tj9Var = np9Var.r;
+            mk0 mk0Var2 = np9Var.a;
+            if (mk0Var2 != null) {
+                TL_iv.PageBlock pageBlock2 = mk0Var2.b;
+                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
+                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
+                    TL_iv.RichText richText = pageblocktable.title;
+                    if (richText == null) {
+                        richText = new TL_iv.textEmpty();
+                        pageblocktable.title = richText;
+                    }
+                    String l = cq9.l(richText);
+                    SpannableStringBuilder r = cq9.r(pageblocktable.title, null, true);
+                    mk0 mk0Var3 = np9Var.a;
+                    if (!mk0Var3.s) {
+                        mk0Var3.s = true;
+                        if (r.length() != 0 && (cq9.q(0, r.length(), r) & 1) == 0) {
+                            z2 = false;
+                        }
+                        mk0Var3.r = z2;
+                    }
+                    tj9Var.setAutoBold(np9Var.a.r);
+                    if (z3 || !String.valueOf(tj9Var.getText()).equals(l)) {
+                        tj9Var.setTextSilently(bw3.m(r, tj9Var.getPaint().getFontMetricsInt(), false, null, 0));
+                        tj9Var.f();
+                    }
+                }
+            }
+            np9Var.updateColors();
+            np9Var.x.requestLayout();
+        }
+    }
+
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        np9 np9Var = new np9(context, trbVar);
+        np9Var.setBackground(new kk9(xrb.v0(xrb.d6, trbVar)));
+        return np9Var;
+    }
+
+    @Override // zbc
+    public final boolean f() {
+        return false;
     }
 }

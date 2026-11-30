@@ -1,36 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class atc extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ otc b;
+public final class atc extends nz4 {
+    public final /* synthetic */ fl1 E;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ atc(otc otcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = otcVar;
+    public atc(fl1 fl1Var, fl1 fl1Var2) {
+        super(fl1Var, 1.0f);
+        this.E = fl1Var2;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        otc otcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                otcVar.a0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - gl.M(24.0f)), TLObject.FLAG_30), 0);
-                setMeasuredDimension(size, gl.M(36.0f) + otcVar.a0.getMeasuredHeight());
-                break;
-            default:
-                otcVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), otcVar.e.getMeasuredHeight());
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.E.invalidate();
     }
 }

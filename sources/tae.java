@@ -1,21 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class tae implements us7 {
-    public static final tae a = new tae();
-    public static final ob4 b = new ob4("errorCode", b00.n(mqb.p(upd.class, new pnd(1))));
-    public static final ob4 c = new ob4("isColdCall", b00.n(mqb.p(upd.class, new pnd(2))));
-    public static final ob4 d = new ob4("imageInfo", b00.n(mqb.p(upd.class, new pnd(3))));
-    public static final ob4 e = new ob4("subjectSegmenterOptions", b00.n(mqb.p(upd.class, new pnd(4))));
+public final class tae extends uwe {
+    private static final tae zzj;
+    private static volatile j5f zzk;
+    private int zzc;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
 
-    @Override // u34
-    public final void a(Object obj, Object obj2) {
-        vzd vzdVar = (vzd) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, vzdVar.a);
-        vs7Var.a(c, vzdVar.b);
-        vs7Var.a(d, null);
-        vs7Var.a(e, vzdVar.c);
+    static {
+        tae taeVar = new tae();
+        zzj = taeVar;
+        uwe.g(tae.class, taeVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [j5f, java.lang.Object] */
+    @Override // uwe
+    public final Object d(int i) {
+        j5f j5fVar;
+        switch (sbe.a[i - 1]) {
+            case 1:
+                return new tae();
+            case 2:
+                return new gae(zzj);
+            case 3:
+                return new y5f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            case 4:
+                return zzj;
+            case 5:
+                j5f j5fVar2 = zzk;
+                if (j5fVar2 != null) {
+                    return j5fVar2;
+                }
+                synchronized (tae.class) {
+                    j5f j5fVar3 = zzk;
+                    j5fVar = j5fVar3;
+                    if (j5fVar3 == null) {
+                        ?? pweVar = new pwe();
+                        zzk = pweVar;
+                        j5fVar = pweVar;
+                    }
+                }
+                return j5fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                p4d.b();
+            case 7:
+                return null;
+        }
     }
 }

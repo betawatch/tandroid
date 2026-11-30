@@ -1,134 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class p04 implements ukc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ x24 b;
+public final class p04 extends emc {
+    public final /* synthetic */ a34 x0;
 
-    public p04(x24 x24Var, boolean z) {
-        this.b = x24Var;
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p04(a34 a34Var, Context context) {
+        super(context);
+        this.x0 = a34Var;
     }
 
-    @Override // ukc
-    public final void a(int i) {
-        x24 x24Var = this.b;
-        m04 m04Var = x24Var.h;
-        boolean z = false;
-        if (m04Var != null) {
-            int currentItem = m04Var.getCurrentItem();
-            int i2 = currentItem == 2 ? 1 : currentItem == 1 ? 2 : 0;
-            if (x24Var.B1 != i2) {
-                x24Var.B1 = i2;
-                ce7.d1().edit().putInt("selected_page", i2).commit();
-            }
+    @Override // emc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.x0.f) {
+            return false;
         }
-        x24Var.K(i == 0, true);
-        if (i == 2 && (this.a || x24Var.w0)) {
-            z = true;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
         }
-        x24Var.P(z, true);
-        if (x24Var.u1.z()) {
-            if (i == 0) {
-                xz3 xz3Var = x24Var.W;
-                if (xz3Var != null) {
-                    xz3Var.d.requestFocus();
-                    return;
-                }
-                return;
-            }
-            if (i == 1) {
-                c04 c04Var = x24Var.p0;
-                if (c04Var != null) {
-                    c04Var.d.requestFocus();
-                    return;
-                }
-                return;
-            }
-            j04 j04Var = x24Var.H0;
-            if (j04Var != null) {
-                j04Var.d.requestFocus();
-            }
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
         }
     }
 
-    @Override // ukc
-    public final void b(float f, int i, int i2) {
-        x24 x24Var = this.b;
-        l24 l24Var = x24Var.H0;
-        l24 l24Var2 = x24Var.p0;
-        l24 l24Var3 = x24Var.W;
-        l04 l04Var = x24Var.D0;
-        f04 f04Var = x24Var.E0;
-        f14 f14Var = x24Var.q0;
-        a04 a04Var = x24Var.i0;
-        k14 k14Var = x24Var.Q;
-        boolean z = true;
-        if (x24Var.y0 != null && x24Var.h0 != null) {
-            if (i == 0) {
-                k14Var.setVisibility(0);
-                a04Var.setVisibility(f == 0.0f ? 8 : 0);
-                f14Var.setVisibility(f == 0.0f ? 8 : 0);
-                f04Var.setVisibility(8);
-                if (l04Var != null) {
-                    l04Var.setVisibility(8);
-                }
-            } else if (i == 1) {
-                k14Var.setVisibility(8);
-                a04Var.setVisibility(0);
-                f14Var.setVisibility(0);
-                f04Var.setVisibility(f == 0.0f ? 8 : 0);
-                if (l04Var != null) {
-                    l04Var.setVisibility(f != 0.0f ? 0 : 8);
-                }
-            } else if (i == 2) {
-                k14Var.setVisibility(8);
-                a04Var.setVisibility(8);
-                f14Var.setVisibility(8);
-                f04Var.setVisibility(0);
-                if (l04Var != null) {
-                    l04Var.setVisibility(0);
-                }
-            }
+    @Override // emc
+    public final void x(int i, boolean z) {
+        a34 a34Var = this.x0;
+        f14 f14Var = a34Var.J;
+        a34Var.Q(i == 1);
+        if (i != getCurrentItem()) {
+            super.x(i, z);
+            return;
         }
-        x24Var.getMeasuredWidth();
-        x24Var.getPaddingLeft();
-        x24Var.getPaddingRight();
-        y14 y14Var = x24Var.u1;
-        if (y14Var != null) {
+        if (i != 0) {
             if (i == 1) {
-                y14Var.r(i2 == 0 ? 0 : 2);
-            } else if (i == 2) {
-                y14Var.r(3);
+                a34Var.i0.B0(0);
+                return;
             } else {
-                y14Var.r(0);
+                a34Var.E0.B0(1);
+                return;
             }
         }
-        x24Var.L(true);
-        int currentItem = x24Var.h.getCurrentItem();
-        l24 l24Var4 = currentItem == 0 ? l24Var3 : currentItem == 1 ? l24Var2 : l24Var;
-        String obj = l24Var4.d.getText().toString();
-        int i3 = 0;
-        while (i3 < 3) {
-            l24 l24Var5 = i3 == 0 ? l24Var3 : i3 == 1 ? l24Var2 : l24Var;
-            if (l24Var5 != null) {
-                j24 j24Var = l24Var5.d;
-                if (l24Var5 != l24Var4 && j24Var != null && !j24Var.getText().toString().equals(obj)) {
-                    j24Var.setText(obj);
-                    j24Var.setSelection(obj.length());
-                }
-            }
-            i3++;
+        a34Var.R0[1] = 0;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(f14Var, (Property<f14, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(v43.h);
+        ofFloat.start();
+        a34Var.E(1, 0);
+        if (f14Var != null) {
+            f14Var.j(0, true);
         }
-        if ((i != 0 || f <= 0.0f) && i != 1) {
-            z = false;
-        }
-        x24Var.Q(z);
-        x24Var.Y();
-    }
-
-    @Override // ukc
-    public final void c(int i) {
     }
 }

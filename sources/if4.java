@@ -1,60 +1,36 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class if4 implements Comparator {
+public final /* synthetic */ class if4 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LongSparseIntArray b;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ if4(LongSparseIntArray longSparseIntArray, byte b) {
+    public /* synthetic */ if4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = longSparseIntArray;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i <= i2) {
-                    if (i < i2) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                hl.u1(editTextBoldCursor);
                 break;
             case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 <= i4) {
-                    if (i3 < i4) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                hl.u1(editTextBoldCursor);
+                break;
+            case 2:
+                hl.u1(editTextBoldCursor);
                 break;
             default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 >= i6) {
-                    if (i5 > i6) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                hl.u1(editTextBoldCursor);
                 break;
         }
-        return -1;
     }
 }

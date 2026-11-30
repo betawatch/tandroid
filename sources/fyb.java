@@ -1,39 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum fyb extends izb {
+public enum fyb extends p0c {
     public fyb() {
-        super("CommentStart", 44);
+        super("RawtextEndTagOpen", 14);
     }
 
-    @Override // izb
-    public final void c(swb swbVar, kk1 kk1Var) {
-        iwb iwbVar = swbVar.n;
-        char d = kk1Var.d();
-        hyb hybVar = izb.k0;
-        if (d == 0) {
-            swbVar.m(this);
-            iwbVar.e.append((char) 65533);
-            swbVar.c = hybVar;
-            return;
-        }
-        if (d == '-') {
-            swbVar.c = izb.j0;
-            return;
-        }
-        dxb dxbVar = izb.a;
-        if (d == '>') {
-            swbVar.m(this);
-            swbVar.i();
-            swbVar.c = dxbVar;
-        } else if (d != 65535) {
-            iwbVar.e.append(d);
-            swbVar.c = hybVar;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            zxbVar.d(false);
+            zxbVar.c = p0c.F;
         } else {
-            swbVar.l(this);
-            swbVar.i();
-            swbVar.c = dxbVar;
+            zxbVar.h("</");
+            zxbVar.c = p0c.e;
         }
     }
 }

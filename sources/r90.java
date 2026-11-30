@@ -3,12 +3,12 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class r90 {
     public final String a;
     public final Integer b;
-    public final s34 c;
+    public final v34 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -17,10 +17,10 @@ public final class r90 {
     public final byte[] i;
     public final byte[] j;
 
-    public r90(String str, Integer num, s34 s34Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public r90(String str, Integer num, v34 v34Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = s34Var;
+        this.c = v34Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -47,7 +47,7 @@ public final class r90 {
         q90 q90Var = new q90();
         String str = this.a;
         if (str == null) {
-            m6d.h("Null transportName");
+            p4d.j("Null transportName");
             return null;
         }
         q90Var.a = str;
@@ -56,12 +56,12 @@ public final class r90 {
         q90Var.b = this.h;
         q90Var.i = this.i;
         q90Var.j = this.j;
-        s34 s34Var = this.c;
-        if (s34Var == null) {
-            m6d.h("Null encodedPayload");
+        v34 v34Var = this.c;
+        if (v34Var == null) {
+            p4d.j("Null encodedPayload");
             return null;
         }
-        q90Var.e = s34Var;
+        q90Var.e = v34Var;
         q90Var.f = Long.valueOf(this.d);
         q90Var.g = Long.valueOf(this.e);
         q90Var.h = new HashMap(this.f);

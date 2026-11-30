@@ -1,15 +1,25 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface ygb {
-    int b(long j);
+public final class ygb implements lz5 {
+    public static final ygb a = new ygb();
+    public static final bq8 b = new bq8("kotlin.String", aq8.f);
 
-    long i(int i);
+    @Override // lz5
+    public final void b(c30 c30Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        c30Var.k(str);
+    }
 
-    List l(long j);
+    @Override // lz5
+    public final Object c(npf npfVar) {
+        return npfVar.m();
+    }
 
-    int q();
+    @Override // lz5
+    public final hca d() {
+        return b;
+    }
 }

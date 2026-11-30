@@ -10,7 +10,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class y51 {
     public float A;
@@ -22,17 +22,17 @@ public final class y51 {
     public Bitmap b;
     public float c;
     public float d;
-    public final lm e;
-    public final lm f;
+    public final mm e;
+    public final mm f;
     public float g;
-    public final lm h;
+    public final mm h;
     public float i;
-    public final lm j;
-    public final gn k;
+    public final mm j;
+    public final hn k;
     public float l;
-    public final lm m;
+    public final mm m;
     public boolean n;
-    public final lm o;
+    public final mm o;
     Path p;
     public final Paint q;
     public final RectF r;
@@ -50,22 +50,22 @@ public final class y51 {
         Paint paint = new Paint(3);
         this.a = paint;
         paint.setColor(-1);
-        t43 t43Var = t43.h;
-        this.e = new lm(650L, a61Var, t43Var);
-        this.f = new lm(650L, a61Var, t43Var);
-        t43 t43Var2 = t43.g;
-        this.h = new lm(a61Var, 0L, 150L, t43Var2);
+        v43 v43Var = v43.h;
+        this.e = new mm(650L, a61Var, v43Var);
+        this.f = new mm(650L, a61Var, v43Var);
+        v43 v43Var2 = v43.g;
+        this.h = new mm(a61Var, 0L, 150L, v43Var2);
         this.i = 1.0f;
-        this.j = new lm(a61Var, 0L, 150L, t43Var2);
-        gn gnVar = new gn(false, true, true);
-        this.k = gnVar;
-        this.m = new lm(a61Var, 0L, 150L, t43Var2);
-        this.o = new lm(a61Var, 0L, 200L, t43Var);
-        gnVar.u(-1);
-        gnVar.n(0.35f, 200L, t43Var);
-        gnVar.x(gl.o());
-        gnVar.w(gl.M(15.0f));
-        gnVar.b = 17;
+        this.j = new mm(a61Var, 0L, 150L, v43Var2);
+        hn hnVar = new hn(false, true, true);
+        this.k = hnVar;
+        this.m = new mm(a61Var, 0L, 150L, v43Var2);
+        this.o = new mm(a61Var, 0L, 200L, v43Var);
+        hnVar.u(-1);
+        hnVar.n(0.35f, 200L, v43Var);
+        hnVar.x(hl.o());
+        hnVar.w(hl.M(15.0f));
+        hnVar.b = 17;
         this.p = new Path();
         Paint paint2 = new Paint(1);
         this.q = paint2;
@@ -80,7 +80,7 @@ public final class y51 {
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
-        if (f10 <= 0.0f || !l96.e(360928)) {
+        if (f10 <= 0.0f || !oa6.e(360928)) {
             return;
         }
         long currentTimeMillis = System.currentTimeMillis();
@@ -94,7 +94,7 @@ public final class y51 {
         if (bitmap != null) {
             int width = bitmap.getWidth();
             float f12 = width;
-            float O = gl.O(15.0f) / f12;
+            float O = hl.O(15.0f) / f12;
             float f13 = 7.0f;
             int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
             int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
@@ -103,15 +103,15 @@ public final class y51 {
                 float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
                 float f15 = 1.4142135f * f12;
                 float f16 = f11;
-                double S1 = gl.S1(f7 - f15, f8 + f15, sin);
-                float d = (float) km8.d(a61.f(f14), S1, f);
+                double S1 = hl.S1(f7 - f15, f8 + f15, sin);
+                float d = (float) tn8.d(a61.f(f14), S1, f);
                 float sin2 = (float) ((Math.sin(a61.f(f14)) * S1) + f2);
                 int i = width;
                 float f17 = O;
-                int max = (int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(awe.a(d, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * mqb.z((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
+                int max = (int) (Math.max(0.0f, Math.min(1.0f, hl.S1(1.0f, Math.min(vxe.a(d, sin2, f3, f4) / hl.O(64.0f), 1.0f), f9) * irb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
                 Paint paint = this.a;
                 paint.setAlpha(max);
-                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * mqb.z((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * irb.A((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                 canvas.save();
                 canvas.translate(d, sin2);
                 canvas.scale(sin3, sin3);

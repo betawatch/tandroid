@@ -1,28 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class eb5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ hb5 a;
-
-    public eb5(hb5 hb5Var) {
-        this.a = hb5Var;
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.m0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            gl.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+public final class eb5 extends tb5 {
+    @Override // tb5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (hl.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
-        arrayList.clear();
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

@@ -1,31 +1,43 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface kj2 {
-    void D1(View view, float f, float f2);
+public final class kj2 {
+    public static final zn j = new zn("ClearcutLogger.API", new ut5(10), new xn());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final nge f;
+    public final sb4 g;
+    public final jfe h;
+    public final ugf i;
 
-    void I(float f, float f2);
-
-    boolean T0(float f, float f2);
-
-    boolean W0(View view, float f, float f2);
-
-    boolean Y1();
-
-    boolean e0();
-
-    long getLongPressDuration();
-
-    void j(View view, float f, float f2);
-
-    void n(float f, float f2);
-
-    void p0();
-
-    void s(View view, float f, float f2);
-
-    void x0();
+    public kj2(Context context) {
+        sb4 sb4Var = new sb4(context, j, null, new jnf((byte) 13));
+        jfe jfeVar = jfe.a;
+        ugf ugfVar = new ugf(context);
+        this.e = -1;
+        nge ngeVar = nge.b;
+        this.f = ngeVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = sb4Var;
+        this.h = jfeVar;
+        this.f = ngeVar;
+        this.i = ugfVar;
+    }
 }

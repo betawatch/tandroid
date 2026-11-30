@@ -6,7 +6,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class vr0 implements SensorEventListener {
     public long a;
@@ -60,7 +60,7 @@ public final class vr0 implements SensorEventListener {
         wr0 wr0Var = this.e;
         oz ozVar = wr0Var.s;
         if (ozVar != null) {
-            gl.r(ozVar);
+            hl.r(ozVar);
             wr0Var.s = null;
         }
         if (wr0Var.l || wr0Var.k == null) {
@@ -71,7 +71,7 @@ public final class vr0 implements SensorEventListener {
         if (currentTimeMillis < j) {
             oz ozVar2 = new oz(this, (byte) 28);
             wr0Var.s = ozVar2;
-            gl.e3(ozVar2, j - currentTimeMillis);
+            hl.e3(ozVar2, j - currentTimeMillis);
         } else {
             if (sensorEvent.sensor.getType() == 15) {
                 this.b = sensorEvent.values;

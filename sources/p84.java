@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.List;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public interface p84 {
-    public static final w9f v = new w9f((byte) 19);
+    p84 a();
 
-    void D();
+    int b(q84 q84Var, w11 w11Var);
 
-    o4c e0(int i, int i2);
+    boolean c(q84 q84Var);
 
-    void m0(k1a k1aVar);
+    void d(long j, long j2);
+
+    List e();
+
+    void f(r84 r84Var);
+
+    void release();
 }

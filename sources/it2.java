@@ -1,49 +1,40 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class it2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public final class it2 extends c4 {
+    public static final Parcelable.Creator<it2> CREATOR = new xqe((byte) 24);
+    public final sq9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public /* synthetic */ it2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public it2(sq9 sq9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = sq9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                break;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 5:
-                String[] strArr = MediaController.W1;
-                ep7.f(i2).k(ep7.m2, Integer.valueOf(i));
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 1, this.a, i);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u2f.g(parcel, 4, this.d);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        u2f.g(parcel, 6, this.f);
+        u2f.s(parcel, r);
     }
 }

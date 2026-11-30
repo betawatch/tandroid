@@ -1,38 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class x04 extends FrameLayout {
-    public final /* synthetic */ x24 a;
+public final class x04 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ a34 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x04(x24 x24Var, Context context) {
-        super(context);
-        this.a = x24Var;
+    public /* synthetic */ x04(a34 a34Var, boolean z, byte b) {
+        this.a = b;
+        this.c = a34Var;
+        this.b = z;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x24 x24Var = this.a;
-        c14 c14Var = x24Var.J;
-        xz3 xz3Var = x24Var.W;
-        k14 k14Var = x24Var.Q;
-        if (view != k14Var && view != xz3Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a34 a34Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    a34Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    a34Var.E.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        canvas.save();
-        float y = c14Var.getY() + c14Var.getMeasuredHeight() + 1.0f;
-        if (view == k14Var && xz3Var != null) {
-            y = Math.max(y, xz3Var.getY() + xz3Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (gl.M(16.0f) * x24Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

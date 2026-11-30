@@ -1,8 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class eq9 implements Runnable {
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class eq9 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ hq9 b;
 
@@ -11,19 +13,18 @@ public final /* synthetic */ class eq9 implements Runnable {
         this.b = hq9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         hq9 hq9Var = this.b;
         switch (b) {
             case 0:
-                if (hq9Var.W != 0) {
-                    hq9Var.V = true;
-                    break;
-                }
+                hq9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq9Var.g();
                 break;
             default:
-                hq9Var.c();
+                hq9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq9Var.g();
                 break;
         }
     }

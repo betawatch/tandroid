@@ -1,295 +1,401 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ig3 extends FrameLayout {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public VelocityTracker f;
-    public boolean h;
-    public final /* synthetic */ kg3 n;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig3(kg3 kg3Var, Context context) {
-        super(context);
-        this.n = kg3Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x005f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a() {
-        AnimatorSet animatorSet;
-        kg3 kg3Var = this.n;
-        jg3[] jg3VarArr = kg3Var.f;
-        if (!kg3Var.n) {
+public abstract class ig3 {
+    public static boolean A(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
             return false;
         }
-        if (!kg3Var.s) {
-            if (Math.abs(jg3VarArr[1].getTranslationX()) < 1.0f) {
-                jg3VarArr[0].setTranslationX(r1.getMeasuredWidth() * (kg3Var.r ? -1 : 1));
-                jg3VarArr[1].setTranslationX(0.0f);
-                animatorSet = kg3Var.h;
-                if (animatorSet != null) {
-                }
-                kg3Var.n = false;
-            }
-            return kg3Var.n;
-        }
-        if (Math.abs(jg3VarArr[0].getTranslationX()) < 1.0f) {
-            jg3VarArr[0].setTranslationX(0.0f);
-            jg3VarArr[1].setTranslationX(jg3VarArr[0].getMeasuredWidth() * (kg3Var.r ? 1 : -1));
-            animatorSet = kg3Var.h;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                kg3Var.h = null;
-            }
-            kg3Var.n = false;
-        }
-        return kg3Var.n;
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        return (tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000));
     }
 
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        a aVar;
-        kg3 kg3Var = this.n;
-        jg3[] jg3VarArr = kg3Var.f;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = kg3Var.e;
-        int i = scrollSlidingTextTabStrip.P.get(scrollSlidingTextTabStrip.n + (z ? 1 : -1), -1);
-        if (i < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.c = false;
-        this.b = true;
-        this.d = (int) motionEvent.getX();
-        aVar = ((e) kg3Var).actionBar;
-        aVar.setEnabled(false);
-        kg3Var.e.setEnabled(false);
-        jg3 jg3Var = jg3VarArr[1];
-        jg3Var.f = i;
-        jg3Var.setVisibility(0);
-        kg3Var.r = z;
-        kg3Var.p0(true);
-        if (z) {
-            jg3VarArr[1].setTranslationX(jg3VarArr[0].getMeasuredWidth());
-            return true;
-        }
-        jg3VarArr[1].setTranslationX(-jg3VarArr[0].getMeasuredWidth());
-        return true;
+    public static boolean B(long j) {
+        return (4611686018427387904L & j) != 0 && (j & Long.MIN_VALUE) == 0;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        vl5 vl5Var;
-        vl5 vl5Var2;
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        kg3 kg3Var = this.n;
-        vl5Var = ((e) kg3Var).parentLayout;
-        if (vl5Var != null) {
-            vl5Var2 = ((e) kg3Var).parentLayout;
-            aVar = ((e) kg3Var).actionBar;
-            int measuredHeight = aVar.getMeasuredHeight();
-            aVar2 = ((e) kg3Var).actionBar;
-            ((ActionBarLayout) vl5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
-        }
+    public static boolean C(long j) {
+        return (2305843009213693952L & j) != 0 && (j & Long.MIN_VALUE) == 0;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        kg3 kg3Var = this.n;
-        Paint paint = kg3Var.d;
-        paint.setColor(pqb.w0(null, pqb.d6, false));
-        aVar = ((e) kg3Var).actionBar;
-        float measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) kg3Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + measuredHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+    public static boolean D(long j) {
+        return (B(j) || C(j) || j <= 0) ? false : true;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return a() || this.n.e.I || onTouchEvent(motionEvent);
+    public static long E(long j) {
+        return (j & 4294967295L) | 4611686018427387904L;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        kg3 kg3Var = this.n;
-        jg3[] jg3VarArr = kg3Var.f;
-        aVar = ((e) kg3Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) kg3Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        this.h = true;
-        for (int i3 = 0; i3 < jg3VarArr.length; i3++) {
-            jg3 jg3Var = jg3VarArr[i3];
-            if (jg3Var != null) {
-                l99 l99Var = jg3Var.d;
-                if (l99Var != null) {
-                    l99Var.setPadding(0, measuredHeight, 0, 0);
-                }
-                ry9 ry9Var = jg3VarArr[i3].e;
-                if (ry9Var != null) {
-                    ry9Var.setPadding(0, measuredHeight, 0, 0);
-                }
+    public static long F(int i) {
+        return i | 2305843009213693952L;
+    }
+
+    public static String G(ImageReceiver imageReceiver, rb0 rb0Var, TLObject tLObject) {
+        if (!(tLObject instanceof TLRPC.User)) {
+            if (!(tLObject instanceof TLRPC.Chat)) {
+                return "";
             }
-        }
-        this.h = false;
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar3 = ((e) kg3Var).actionBar;
-                if (childAt != aVar3) {
-                    measureChildWithMargins(childAt, i, 0, i2, 0);
-                }
+            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+            String str = chat.title;
+            if (rb0Var != null) {
+                rb0Var.p(chat);
             }
+            if (imageReceiver != null) {
+                imageReceiver.U(tLObject, rb0Var, null);
+            }
+            return str;
         }
+        TLRPC.User user = (TLRPC.User) tLObject;
+        if (jfc.B(user)) {
+            String M0 = xd6.M0(2131745985, null);
+            if (rb0Var != null) {
+                rb0Var.f(12);
+            }
+            if (imageReceiver != null) {
+                imageReceiver.U(null, rb0Var, null);
+            }
+            return M0;
+        }
+        if (jfc.D(user)) {
+            String M02 = xd6.M0(2131745621, null);
+            if (rb0Var != null) {
+                rb0Var.f(1);
+            }
+            if (imageReceiver != null) {
+                imageReceiver.U(null, rb0Var, null);
+            }
+            return M02;
+        }
+        String r = jfc.r(user);
+        if (rb0Var != null) {
+            rb0Var.q(user);
+        }
+        if (imageReceiver != null) {
+            imageReceiver.U(tLObject, rb0Var, null);
+        }
+        return r;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        vl5 vl5Var;
-        float f;
-        float f2;
-        a aVar;
-        float measuredWidth;
-        kg3 kg3Var = this.n;
-        jg3[] jg3VarArr = kg3Var.f;
-        vl5Var = ((e) kg3Var).parentLayout;
-        if (((ActionBarLayout) vl5Var).h() || a()) {
-            return false;
+    public static double H(String str, String str2) {
+        if (str.length() < str2.length()) {
+            str2 = str;
+            str = str2;
         }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.f;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.f = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
+        int length = str.length();
+        if (length == 0) {
+            return 1.0d;
         }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b && !this.c) {
-            this.a = motionEvent.getPointerId(0);
-            this.c = true;
-            this.d = (int) motionEvent.getX();
-            this.e = (int) motionEvent.getY();
-            this.f.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a) {
-            int x = (int) (motionEvent.getX() - this.d);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.e);
-            if (this.b && (!kg3Var.r ? x < 0 : x > 0)) {
-                if (!b(motionEvent, x < 0)) {
-                    this.c = true;
-                    this.b = false;
-                    jg3VarArr[0].setTranslationX(0.0f);
-                    jg3VarArr[1].setTranslationX(kg3Var.r ? jg3VarArr[0].getMeasuredWidth() : -jg3VarArr[0].getMeasuredWidth());
-                    kg3Var.e.i(0.0f, jg3VarArr[1].f);
-                }
-            }
-            if (!this.c || this.b) {
-                if (this.b) {
-                    jg3VarArr[0].setTranslationX(x);
-                    if (kg3Var.r) {
-                        jg3VarArr[1].setTranslationX(jg3VarArr[0].getMeasuredWidth() + x);
-                    } else {
-                        jg3VarArr[1].setTranslationX(x - jg3VarArr[0].getMeasuredWidth());
+        String lowerCase = str.toLowerCase();
+        String lowerCase2 = str2.toLowerCase();
+        int[] iArr = new int[lowerCase2.length() + 1];
+        for (int i = 0; i <= lowerCase.length(); i++) {
+            int i2 = i;
+            for (int i3 = 0; i3 <= lowerCase2.length(); i3++) {
+                if (i == 0) {
+                    iArr[i3] = i3;
+                } else if (i3 > 0) {
+                    int i4 = i3 - 1;
+                    int i5 = iArr[i4];
+                    if (lowerCase.charAt(i - 1) != lowerCase2.charAt(i4)) {
+                        i5 = Math.min(Math.min(i5, i2), iArr[i3]) + 1;
                     }
-                    kg3Var.e.i(Math.abs(x) / jg3VarArr[0].getMeasuredWidth(), jg3VarArr[1].f);
-                }
-            } else if (Math.abs(x) >= gl.a1(true, 0.3f) && Math.abs(x) > abs) {
-                b(motionEvent, x < 0);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.f.computeCurrentVelocity(1000, kg3Var.w);
-            if (motionEvent == null || motionEvent.getAction() == 3) {
-                f = 0.0f;
-                f2 = 0.0f;
-            } else {
-                f = this.f.getXVelocity();
-                f2 = this.f.getYVelocity();
-                if (!this.b && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    b(motionEvent, f < 0.0f);
+                    iArr[i4] = i2;
+                    i2 = i5;
                 }
             }
-            if (this.b) {
-                float x2 = jg3VarArr[0].getX();
-                kg3Var.h = new AnimatorSet();
-                boolean z = Math.abs(x2) < ((float) jg3VarArr[0].getMeasuredWidth()) / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2));
-                kg3Var.s = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z2 = kg3Var.r;
-                    AnimatorSet animatorSet = kg3Var.h;
-                    if (z2) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(jg3VarArr[0], (Property<jg3, Float>) property, 0.0f), ObjectAnimator.ofFloat(jg3VarArr[1], (Property<jg3, Float>) property, r1.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(jg3VarArr[0], (Property<jg3, Float>) property, 0.0f), ObjectAnimator.ofFloat(jg3VarArr[1], (Property<jg3, Float>) property, -r1.getMeasuredWidth()));
-                    }
-                } else {
-                    measuredWidth = jg3VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z3 = kg3Var.r;
-                    AnimatorSet animatorSet2 = kg3Var.h;
-                    if (z3) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(jg3VarArr[0], (Property<jg3, Float>) property, -r7.getMeasuredWidth()), ObjectAnimator.ofFloat(jg3VarArr[1], (Property<jg3, Float>) property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(jg3VarArr[0], (Property<jg3, Float>) property, r7.getMeasuredWidth()), ObjectAnimator.ofFloat(jg3VarArr[1], (Property<jg3, Float>) property, 0.0f));
-                    }
-                }
-                kg3Var.h.setInterpolator(kg3.y);
-                int measuredWidth2 = getMeasuredWidth();
-                float f3 = measuredWidth2 / 2;
-                float J = (gl.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
-                kg3Var.h.setDuration(Math.max(ep7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
-                kg3Var.h.addListener(new ln2(this, (byte) 5));
-                kg3Var.h.start();
-                kg3Var.n = true;
-                this.b = false;
-            } else {
-                this.c = false;
-                aVar = ((e) kg3Var).actionBar;
-                aVar.setEnabled(true);
-                kg3Var.e.setEnabled(true);
-            }
-            VelocityTracker velocityTracker2 = this.f;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.f = null;
+            if (i > 0) {
+                iArr[lowerCase2.length()] = i2;
             }
         }
-        return this.b;
+        return (length - iArr[lowerCase2.length()]) / length;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
+    public static boolean a(TLRPC.EmojiStatus emojiStatus, TLRPC.EmojiStatus emojiStatus2) {
+        return f(emojiStatus) == f(emojiStatus2) && e(emojiStatus) == e(emojiStatus2) && g(emojiStatus) == g(emojiStatus2);
+    }
+
+    public static TLRPC.TL_username b(String str, ArrayList arrayList) {
+        if (arrayList == null) {
+            return null;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
+            if (tL_username != null && TextUtils.equals(tL_username.username, str)) {
+                return tL_username;
+            }
+        }
+        return null;
+    }
+
+    public static long c(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.User) {
+            return ((TLRPC.User) tLObject).bot_verification_icon;
+        }
+        if (tLObject instanceof TLRPC.Chat) {
+            return ((TLRPC.Chat) tLObject).bot_verification_icon;
+        }
+        return 0L;
+    }
+
+    public static long d(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.User) {
+            return ((TLRPC.User) tLObject).id;
+        }
+        if (tLObject instanceof TLRPC.Chat) {
+            return -((TLRPC.Chat) tLObject).id;
+        }
+        return 0L;
+    }
+
+    public static long e(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return 0L;
+        }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        if ((tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000))) {
+            return tL_emojiStatusCollectible.collectible_id;
+        }
+        return 0L;
+    }
+
+    public static long f(TLRPC.EmojiStatus emojiStatus) {
+        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
+            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
+            if ((tL_emojiStatus.flags & 1) == 0 || tL_emojiStatus.until > ((int) (System.currentTimeMillis() / 1000))) {
+                return tL_emojiStatus.document_id;
+            }
+            return 0L;
+        }
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return 0L;
+        }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        if ((tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000))) {
+            return tL_emojiStatusCollectible.document_id;
+        }
+        return 0L;
+    }
+
+    public static int g(TLRPC.EmojiStatus emojiStatus) {
+        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
+            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
+            if ((tL_emojiStatus.flags & 1) != 0) {
+                return tL_emojiStatus.until;
+            }
+            return 0;
+        }
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return 0;
+        }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        if ((tL_emojiStatusCollectible.flags & 1) != 0) {
+            return tL_emojiStatusCollectible.until;
+        }
+        return 0;
+    }
+
+    public static int h(long j) {
+        return (int) (j & 4294967295L);
+    }
+
+    public static long i(TLRPC.Dialog dialog, TLRPC.DraftMessage draftMessage) {
+        int i;
+        return (draftMessage == null || (i = draftMessage.date) < dialog.last_message_date) ? dialog.last_message_date : i;
+    }
+
+    public static long j(TL_account.RequirementToContact requirementToContact) {
+        if (requirementToContact instanceof TL_account.requirementToContactPaidMessages) {
+            return ((TL_account.requirementToContactPaidMessages) requirementToContact).stars_amount;
+        }
+        return 0L;
+    }
+
+    public static String k(int i, long j) {
+        return l(ef7.s1(i).b2(j));
+    }
+
+    public static String l(TLObject tLObject) {
+        return tLObject instanceof TLRPC.User ? hl.D2(hl.B2(jfc.r((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
+    }
+
+    public static long m(TLRPC.InputPeer inputPeer) {
+        if (inputPeer == null) {
+            return 0L;
+        }
+        long j = inputPeer.user_id;
+        if (j != 0) {
+            return j;
+        }
+        long j2 = inputPeer.chat_id;
+        return j2 != 0 ? -j2 : -inputPeer.channel_id;
+    }
+
+    public static long n(TLRPC.Peer peer) {
+        if (peer == null) {
+            return 0L;
+        }
+        long j = peer.user_id;
+        if (j != 0) {
+            return j;
+        }
+        long j2 = peer.chat_id;
+        return j2 != 0 ? -j2 : -peer.channel_id;
+    }
+
+    public static String o(String str, ArrayList arrayList) {
+        if (!TextUtils.isEmpty(str)) {
+            return str;
+        }
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                TLRPC.TL_username tL_username = (TLRPC.TL_username) arrayList.get(i);
+                if (tL_username != null && ((tL_username.active || tL_username.editable) && !TextUtils.isEmpty(tL_username.username))) {
+                    return tL_username.username;
+                }
+            }
+        }
+        TextUtils.isEmpty(str);
+        return null;
+    }
+
+    public static String p(String str, TLObject tLObject) {
+        if (tLObject instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+            String str2 = chat.username;
+            ArrayList<TLRPC.TL_username> arrayList = chat.usernames;
+            return str == null ? o(str2, arrayList) : u(str2, arrayList, str);
+        }
+        if (!(tLObject instanceof TLRPC.User)) {
+            return null;
+        }
+        TLRPC.User user = (TLRPC.User) tLObject;
+        String str3 = user.username;
+        ArrayList<TLRPC.TL_username> arrayList2 = user.usernames;
+        return str == null ? o(str3, arrayList2) : u(str3, arrayList2, str);
+    }
+
+    public static String q(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+            return o(chat.username, chat.usernames);
+        }
+        if (!(tLObject instanceof TLRPC.User)) {
+            return null;
+        }
+        TLRPC.User user = (TLRPC.User) tLObject;
+        return o(user.username, user.usernames);
+    }
+
+    public static String r(int i, long j) {
+        return t(ef7.s1(i).b2(j));
+    }
+
+    public static String s(long j) {
+        return t(ef7.s1(wec.t0).b2(j));
+    }
+
+    public static String t(TLObject tLObject) {
+        return tLObject instanceof TLRPC.User ? hl.D2(hl.B2(jfc.l((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? hl.D2(hl.B2(((TLRPC.Chat) tLObject).title)) : "";
+    }
+
+    public static String u(String str, ArrayList arrayList, String str2) {
+        double d = -1.0d;
+        String str3 = null;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                TLRPC.TL_username tL_username = (TLRPC.TL_username) arrayList.get(i);
+                if (tL_username != null && tL_username.active && !TextUtils.isEmpty(tL_username.username)) {
+                    double H = d < 0.0d ? 0.0d : H(tL_username.username, str2);
+                    if (H > d) {
+                        str3 = tL_username.username;
+                        d = H;
+                    }
+                }
+            }
+        }
+        if (!TextUtils.isEmpty(str)) {
+            if ((d >= 0.0d ? H(str, str2) : 0.0d) > d) {
+                return str;
+            }
+        }
+        return str3;
+    }
+
+    public static String v(long j) {
+        int i = wec.t0;
+        TLObject b2 = ef7.s1(i).b2(j);
+        if (b2 instanceof TLRPC.User) {
+            return xd6.d0(i, (TLRPC.User) b2, null, null);
+        }
+        if (!(b2 instanceof TLRPC.Chat)) {
+            return "";
+        }
+        TLRPC.Chat chat = (TLRPC.Chat) b2;
+        if (chat.participants_count <= 1) {
+            return gd2.V(chat) ? xd6.M0(2131751347, null) : xd6.M0(2131754872, null);
+        }
+        boolean V = gd2.V(chat);
+        int i2 = chat.participants_count;
+        return V ? xd6.H(',', "Subscribers", i2) : xd6.H(',', "Members", i2);
+    }
+
+    public static void w(TLRPC.Dialog dialog) {
+        if (dialog == null || dialog.id != 0) {
             return;
         }
-        super.requestLayout();
+        if (!(dialog instanceof TLRPC.TL_dialog)) {
+            if (dialog instanceof TLRPC.TL_dialogFolder) {
+                dialog.id = ((TLRPC.TL_dialogFolder) dialog).folder.id | 2305843009213693952L;
+                return;
+            } else {
+                if (dialog instanceof TLRPC.TL_dialogCommunity) {
+                    dialog.id = -dialog.community_id;
+                    return;
+                }
+                return;
+            }
+        }
+        TLRPC.Peer peer = dialog.peer;
+        if (peer != null) {
+            long j = peer.user_id;
+            if (j != 0) {
+                dialog.id = j;
+                return;
+            }
+            long j2 = peer.chat_id;
+            if (j2 != 0) {
+                dialog.id = -j2;
+            } else {
+                dialog.id = -peer.channel_id;
+            }
+        }
+    }
+
+    public static boolean x(TLRPC.Dialog dialog) {
+        return (dialog == null || (dialog.flags & 1) == 0) ? false : true;
+    }
+
+    public static boolean y(long j) {
+        return (B(j) || C(j) || j >= 0) ? false : true;
+    }
+
+    public static boolean z() {
+        TLRPC.User X1 = ef7.s1(wec.t0).X1(0L);
+        if (X1 == null) {
+            return false;
+        }
+        return A(X1.emoji_status);
     }
 }

@@ -1,64 +1,86 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lp2 implements zec {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ op2 b;
-
-    public /* synthetic */ lp2(op2 op2Var, byte b) {
-        this.a = b;
-        this.b = op2Var;
+public final class lp2 extends zbc {
+    static {
+        zbc.h(new lp2());
     }
 
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        op2 op2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                op2Var.q.dismiss();
-                op2Var.q = null;
-                op2Var.r = 0;
-                if (tL_error == null) {
-                    np2 np2Var = op2Var.h;
-                    if (np2Var != null) {
-                        np2Var.close();
-                        break;
-                    }
-                } else {
-                    op2Var.c.g0(tL_error, false);
-                    break;
-                }
-                break;
-            case 1:
-                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
-                op2Var.m = false;
-                if (peerLinkRequests != null) {
-                    op2Var.j.addAll(peerLinkRequests.requests);
-                    String str = peerLinkRequests.next_offset;
-                    op2Var.k = str;
-                    op2Var.l = peerLinkRequests.total_count;
-                    op2Var.n = str == null;
-                    op2Var.a();
-                    np2 np2Var2 = op2Var.h;
-                    if (np2Var2 != null) {
-                        np2Var2.W();
-                        break;
-                    }
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    op2Var.c.g0(tL_error2, false);
-                    break;
-                }
-                break;
+    public static acc i(je7 je7Var, wf3 wf3Var) {
+        TLRPC.User user = je7Var.c;
+        if (user != null) {
+            acc K = acc.K(lp2.class);
+            long j = user.id;
+            K.C = j;
+            K.d = (int) (j ^ (j >>> 32));
+            K.H = user;
+            K.I = wf3Var;
+            return K;
         }
+        TLRPC.Chat chat = je7Var.b;
+        acc K2 = acc.K(lp2.class);
+        long j2 = chat != null ? -chat.id : 0L;
+        K2.C = j2;
+        K2.d = (int) (j2 ^ (j2 >>> 32));
+        K2.H = chat;
+        K2.I = wf3Var;
+        return K2;
+    }
+
+    @Override // zbc
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        ag3 ag3Var = (ag3) view;
+        ag3Var.setDialogCellDelegate((wf3) accVar.I);
+        Object obj = accVar.H;
+        if (obj instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            ag3Var.R0 = gd2.e0(wec.t0, chat);
+            TLRPC.Dialog S0 = ef7.s1(wec.t0).S0(-chat.id);
+            ag3Var.Q0 = S0 == null;
+            if (S0 != null) {
+                ag3Var.setCustomMessageWithoutRebuild(null);
+                ag3Var.g0(S0, 0, 0);
+                return;
+            } else {
+                ag3Var.setCustomMessageWithoutRebuild(xd6.G(chat.participants_count, "Members", new Object[0]));
+                ag3Var.f0(-chat.id, null, 0, false, false);
+                return;
+            }
+        }
+        if (obj instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) obj;
+            ag3Var.R0 = gd2.f0(wec.t0, user);
+            TLRPC.Dialog S02 = ef7.s1(wec.t0).S0(user.id);
+            ag3Var.Q0 = S02 == null;
+            if (S02 != null) {
+                ag3Var.setCustomMessageWithoutRebuild(null);
+                ag3Var.g0(S02, 0, 0);
+            } else {
+                ag3Var.setCustomMessageWithoutRebuild(xd6.M0(2131753141, null));
+                ag3Var.f0(user.id, null, 0, false, false);
+            }
+        }
+    }
+
+    @Override // zbc
+    public final boolean c(acc accVar, acc accVar2) {
+        return accVar.d == accVar2.d;
+    }
+
+    @Override // zbc
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        ag3 ag3Var = new ag3(null, context, false, i, trbVar);
+        ag3Var.P0 = true;
+        return ag3Var;
+    }
+
+    @Override // zbc
+    public final boolean e(acc accVar, acc accVar2) {
+        return accVar.d == accVar2.d;
     }
 }

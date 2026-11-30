@@ -1,9 +1,63 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
+import android.graphics.Insets;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface os5 extends List, RandomAccess {
+public final class os5 {
+    public static final os5 e = new os5(0, 0, 0, 0);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public os5(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public static os5 a(os5 os5Var, os5 os5Var2) {
+        return b(Math.max(os5Var.a, os5Var2.a), Math.max(os5Var.b, os5Var2.b), Math.max(os5Var.c, os5Var2.c), Math.max(os5Var.d, os5Var2.d));
+    }
+
+    public static os5 b(int i, int i2, int i3, int i4) {
+        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new os5(i, i2, i3, i4);
+    }
+
+    public static os5 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return rr.m(this.a, this.b, this.c, this.d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || os5.class != obj.getClass()) {
+            return false;
+        }
+        os5 os5Var = (os5) obj;
+        return this.d == os5Var.d && this.a == os5Var.a && this.c == os5Var.c && this.b == os5Var.b;
+    }
+
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
+    }
 }

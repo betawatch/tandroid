@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class al0 extends Drawable {
     public final zk0 b;
@@ -18,7 +18,7 @@ public final class al0 extends Drawable {
     public int g;
     public int h;
     public final Paint a = new Paint(2);
-    public int i = ep7.d4;
+    public int i = lq7.d4;
 
     public al0(zk0 zk0Var) {
         this.b = zk0Var;
@@ -54,7 +54,7 @@ public final class al0 extends Drawable {
         this.d.translate(f2, f2);
         float f3 = 1.0f / f;
         this.d.scale(f3, f3);
-        this.b.o(this.d, ep7.d4);
+        this.b.p(this.d, lq7.d4);
         Utilities.stackBlurBitmap(this.c, (int) f2);
         this.d.restore();
     }
@@ -66,7 +66,7 @@ public final class al0 extends Drawable {
         if (i == 255) {
             canvas.save();
             canvas.translate(this.g, this.h);
-            zk0Var.o(canvas, ep7.d4);
+            zk0Var.p(canvas, lq7.d4);
             canvas.restore();
             return;
         }
@@ -75,8 +75,8 @@ public final class al0 extends Drawable {
             double d2 = d / ((1.0d - d) * 6.0d);
             double d3 = 1.0d + d2;
             double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = bwe.b((int) (d2 * sqrt * 255.0d), 0, ep7.d4);
-            int b2 = bwe.b((int) (sqrt * 255.0d), 0, ep7.d4);
+            int b = xxe.b((int) (d2 * sqrt * 255.0d), 0, lq7.d4);
+            int b2 = xxe.b((int) (sqrt * 255.0d), 0, lq7.d4);
             if (b2 > 0 && this.c != null) {
                 Paint paint = this.a;
                 paint.setAlpha(b2);
@@ -92,7 +92,7 @@ public final class al0 extends Drawable {
             if (b > 0) {
                 canvas.save();
                 canvas.translate(this.g, this.h);
-                zk0Var.o(canvas, b);
+                zk0Var.p(canvas, b);
                 canvas.restore();
             }
         }

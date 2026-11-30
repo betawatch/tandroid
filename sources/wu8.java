@@ -1,111 +1,330 @@
 // default package
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.os.Build;
-import android.view.View;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wu8 {
-    public static final float[] m = new ColorMatrix().getArray();
-    public static final float[] n;
-    public static final rlf o;
-    public final gz4 a;
-    public final fz4 b;
-    public final ll0 c;
-    public final ll0 d;
-    public final ll0 e;
-    public final m05 f;
-    public final za9 g;
-    public final za9 h;
-    public int i;
-    public boolean j;
-    public float k;
-    public float l;
+public class wu8 extends de0 implements oqa {
+    public static final qm h0 = new qm("crossfadeProgress", (byte) 10);
+    public boolean H;
+    public float I;
+    public float J;
+    public int K;
+    public int L;
+    public int M;
+    public boolean N;
+    public final Path O;
+    public final RectF P;
+    public final Paint Q;
+    public boolean R;
+    public float S;
+    public float T;
+    public ImageReceiver U;
+    public final ImageReceiver V;
+    public float W;
+    public pp5 a0;
+    public boolean b0;
+    public float c0;
+    public tw8 d0;
+    public boolean e0;
+    public float f0;
+    public Runnable g0;
 
-    static {
-        ColorMatrix colorMatrix = new ColorMatrix();
-        gl.i(colorMatrix, 0.65f);
-        gl.m2(colorMatrix, 0.5f);
-        n = colorMatrix.getArray();
-        o = new rlf((byte) 23);
+    public wu8(Context context) {
+        super(context);
+        this.K = 0;
+        this.L = 0;
+        this.M = 0;
+        this.O = new Path();
+        this.P = new RectF();
+        this.R = true;
+        this.S = 1.0f;
+        this.b0 = true;
+        this.f0 = 1.0f;
+        this.g0 = null;
+        setLayerType(2, null);
+        this.V = new ImageReceiver(this);
+        Paint paint = new Paint(1);
+        this.Q = paint;
+        paint.setColor(-16777216);
     }
 
-    public wu8(sz4 sz4Var, eg0 eg0Var) {
-        za9 za9Var = new za9(0, false);
-        this.g = za9Var;
-        za9 za9Var2 = new za9(0, false);
-        this.h = za9Var2;
-        if (Build.VERSION.SDK_INT >= 31) {
-            eg0Var.l = true;
-            gz4 gz4Var = eg0Var.g;
-            this.a = gz4Var;
-            this.b = gz4Var != null ? gz4Var.d(4) : null;
+    @Override // oqa
+    public final void d(Runnable runnable) {
+        this.g0 = runnable;
+    }
+
+    public float getForegroundAlpha() {
+        return this.W;
+    }
+
+    public nz1 getPrevFragment() {
+        return null;
+    }
+
+    public int getRoundRadiusForExpand() {
+        return !this.N ? getRoundRadius()[0] : this.L;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        tw8 tw8Var = this.d0;
+        if (tw8Var != null) {
+            tw8Var.invalidate();
+        }
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override // de0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.V.I();
+    }
+
+    @Override // de0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.V.K();
+        pp5 pp5Var = this.a0;
+        if (pp5Var != null) {
+            pp5Var.a();
+            this.a0 = null;
+        }
+    }
+
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        lw8 lw8Var;
+        boolean z;
+        float f;
+        int i;
+        float f2;
+        float f3;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        tw8 tw8Var = this.d0;
+        boolean z2 = tw8Var != null && tw8Var.getVisibility() == 0 && this.N && this.I > 0.0f;
+        if (z2) {
+            lw8 blurDrawer = this.d0.getBlurDrawer();
+            lw8Var = blurDrawer;
+            z2 = blurDrawer != null;
         } else {
-            this.a = null;
-            this.b = null;
+            lw8Var = null;
         }
-        vu8 vu8Var = new vu8(this, null);
-        vu8 vu8Var2 = new vu8(this, new uu8(eg0Var.c));
-        ll0 ll0Var = new ll0(vu8Var, vu8Var, vu8Var);
-        ll0Var.j = sz4Var;
-        ll0Var.g = za9Var;
-        ll0Var.f = za9Var2;
-        this.c = ll0Var;
-        ll0 ll0Var2 = new ll0(vu8Var2, vu8Var2, vu8Var2);
-        ll0Var2.j = sz4Var;
-        ll0Var2.g = za9Var;
-        ll0Var2.f = za9Var2;
-        this.d = ll0Var2;
-        ll0Var2.k = true;
-        m05 m05Var = new m05(vu8Var2, new uu8(eg0Var.f));
-        this.f = m05Var;
-        ll0 ll0Var3 = new ll0(m05Var, m05Var, m05Var);
-        ll0Var3.j = sz4Var;
-        ll0Var3.g = za9Var;
-        ll0Var3.f = za9Var2;
-        this.e = ll0Var3;
-        ll0Var3.k = true;
-    }
-
-    public final void a() {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            ((jl0) it.next()).updateColors();
+        float z3 = se4.z(1.0f, this.W, this.f0, (1.0f - this.c0) * (this.e0 ? (int) hl.O(3.5f) : 0.0f));
+        wl wlVar = this.e;
+        ImageReceiver imageReceiver = wlVar != null ? wlVar.k : this.a;
+        int i2 = this.L;
+        if (i2 > 0) {
+            this.O.rewind();
+            RectF rectF = hl.P;
+            rectF.set(z3, z3, measuredWidth - z3, measuredHeight - z3);
+            float f4 = i2;
+            this.O.addRoundRect(rectF, f4, f4, Path.Direction.CW);
+            canvas.clipPath(this.O);
         }
-        Iterator it2 = this.g.iterator();
-        while (it2.hasNext()) {
-            ((View) it2.next()).invalidate();
+        canvas.save();
+        float f5 = this.S;
+        float f6 = measuredWidth;
+        float f7 = measuredHeight;
+        canvas.scale(f5, f5, f6 / 2.0f, f7 / 2.0f);
+        if (z2) {
+            measuredHeight = this.H ? Math.min(measuredHeight, measuredWidth) : (int) (f7 - hl.S1(0.0f, this.M / this.J, this.I));
         }
-    }
-
-    public final void b(float f) {
-        gz4 gz4Var;
-        ColorMatrixColorFilter colorMatrixColorFilter;
-        if (this.k != f) {
-            this.k = f;
-            if (Build.VERSION.SDK_INT >= 31 && (gz4Var = this.a) != null) {
-                if (f > 0.0f) {
-                    float[] fArr = m;
-                    int length = fArr.length;
-                    float[] fArr2 = new float[length];
-                    for (int i = 0; i < length; i++) {
-                        fArr2[i] = gl.S1(fArr[i], n[i], f);
-                    }
-                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
-                } else {
-                    colorMatrixColorFilter = null;
+        ImageReceiver imageReceiver2 = this.U;
+        if (imageReceiver2 != null) {
+            float f8 = this.T;
+            float f9 = (1.0f - f8) * 1.0f;
+            if (f8 > 0.0f) {
+                float f10 = imageReceiver2.L0;
+                float f11 = imageReceiver2.M0;
+                f = 0.0f;
+                float f12 = imageReceiver2.N0;
+                i = 0;
+                float f13 = imageReceiver2.O0;
+                float alpha = imageReceiver2.getAlpha();
+                float f14 = z3 * 2.0f;
+                z = z2;
+                f3 = f9;
+                this.U.i0(z3, z3, f6 - f14, measuredHeight - f14);
+                this.U.setAlpha(f8);
+                this.U.h(canvas, null);
+                this.U.i0(f10, f11, f12, f13);
+                this.U.setAlpha(alpha);
+            } else {
+                z = z2;
+                f = 0.0f;
+                f3 = f9;
+                i = 0;
+            }
+            f2 = f3;
+        } else {
+            z = z2;
+            f = 0.0f;
+            i = 0;
+            f2 = 1.0f;
+        }
+        if (imageReceiver != null && f2 > f && (this.W < 1.0f || !this.b0)) {
+            float f15 = z3 * 2.0f;
+            imageReceiver.i0(z3, z3, f6 - f15, measuredHeight - f15);
+            float alpha2 = imageReceiver.getAlpha();
+            imageReceiver.setAlpha(alpha2 * f2);
+            if (this.R) {
+                int i3 = imageReceiver.X0[i];
+                if (z) {
+                    imageReceiver.q0(i);
                 }
-                if (gz4Var.k != colorMatrixColorFilter) {
-                    gz4Var.k = colorMatrixColorFilter;
-                    for (int i2 = 0; i2 < gz4Var.b; i2++) {
-                        ((ez4) gz4Var.a.get(i2)).c(colorMatrixColorFilter);
-                    }
+                imageReceiver.h(canvas, null);
+                if (z) {
+                    imageReceiver.q0(i3);
                 }
             }
-            a();
+            imageReceiver.setAlpha(alpha2);
+        }
+        if (this.W > f && this.b0 && f2 > f) {
+            ImageReceiver imageReceiver3 = this.V;
+            if (imageReceiver3.t() != null) {
+                float f16 = z3 * 2.0f;
+                imageReceiver3.i0(z3, z3, f6 - f16, measuredHeight - f16);
+                imageReceiver3.setAlpha(this.W * f2);
+                imageReceiver3.h(canvas, null);
+            } else {
+                RectF rectF2 = this.P;
+                float f17 = f;
+                rectF2.set(f17, f17, f6, measuredHeight);
+                int i4 = (int) (this.W * f2 * 255.0f);
+                Paint paint = this.Q;
+                paint.setAlpha(i4);
+                float f18 = imageReceiver3.X0[0];
+                canvas.drawRoundRect(rectF2, f18, f18, paint);
+            }
+        }
+        if (z) {
+            float f19 = measuredHeight;
+            canvas.translate(z3, z3 + f19);
+            float f20 = z3 * 2.0f;
+            lw8Var.d(canvas, this, f6 - f20, f19 - f20, true, (this.H || lw8Var.a || this.d0.getRealPosition() == 0) ? 1.0f - this.I : 1.0f, f2);
+        }
+        canvas.restore();
+    }
+
+    public void setAnimateFromImageReceiver(ImageReceiver imageReceiver) {
+        this.U = imageReceiver;
+    }
+
+    public void setAvatarsViewPager(tw8 tw8Var) {
+        this.d0 = tw8Var;
+    }
+
+    public void setCrossfadeProgress(float f) {
+        this.T = f;
+        invalidate();
+    }
+
+    public void setForegroundAlpha(float f) {
+        this.W = f;
+        invalidate();
+    }
+
+    public void setForegroundImageDrawable(pp5 pp5Var) {
+        if (pp5Var != null) {
+            this.V.g0(pp5Var.d);
+        }
+        pp5 pp5Var2 = this.a0;
+        if (pp5Var2 != null) {
+            pp5Var2.a();
+            this.a0 = null;
+        }
+        this.a0 = pp5Var;
+    }
+
+    public void setHasStories(boolean z) {
+        if (this.e0 == z) {
+            return;
+        }
+        this.e0 = z;
+        invalidate();
+    }
+
+    public void setProgressToExpand(float f) {
+        if (this.c0 == f) {
+            return;
+        }
+        this.c0 = f;
+        invalidate();
+    }
+
+    public void setProgressToStoriesInsets(float f) {
+        if (f == this.f0) {
+            return;
+        }
+        this.f0 = f;
+        invalidate();
+    }
+
+    @Override // de0
+    public void setRoundRadius(int i) {
+        super.setRoundRadius(i);
+        this.V.q0(i);
+    }
+
+    public void setRoundRadiusCollapse(int i) {
+        int i2 = this.K;
+        this.K = i;
+        if (i2 != i) {
+            super.invalidate();
+        }
+    }
+
+    public void setRoundRadiusForExpand(int i) {
+        if (!this.N) {
+            setRoundRadius(i);
+        } else {
+            this.L = i;
+            setRoundRadius(i);
+        }
+    }
+
+    public final void v(int i) {
+        this.M = i;
+        this.N = true;
+    }
+
+    public final void w(mp5 mp5Var, String str, Drawable drawable) {
+        this.V.c0(mp5Var, str, drawable, 0L, null, null, 0);
+        pp5 pp5Var = this.a0;
+        if (pp5Var != null) {
+            pp5Var.a();
+            this.a0 = null;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        super.invalidate(rect);
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

@@ -1,51 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class npc implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class npc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ppc b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public /* synthetic */ npc(ppc ppcVar, byte b) {
+    public /* synthetic */ npc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = ppcVar;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ppc ppcVar = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                ppcVar.getClass();
-                ppcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ppcVar.invalidate();
-                ppcVar.U.c();
+                voIPService.lambda$startGroupCall$31(tL_error);
                 break;
             case 1:
-                ppcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ppcVar.invalidate();
-                ppcVar.U.c();
-                break;
-            case 2:
-                ppcVar.getClass();
-                ppcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ppcVar.invalidate();
-                ppcVar.U.c();
-                break;
-            case 3:
-                ppcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ppcVar.invalidate();
-                break;
-            case 4:
-                ppcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ppcVar.invalidate();
+                voIPService.lambda$startScreenCapture$62(tL_error);
                 break;
             default:
-                ppcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ppcVar.invalidate();
+                voIPService.lambda$startGroupCall$25(tL_error);
                 break;
         }
     }

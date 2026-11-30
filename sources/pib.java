@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class pib {
-    public final float a;
-    public final float b;
-    public final float c;
+public interface pib {
+    fib e(int i, int i2, byte[] bArr);
 
-    public pib(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-    }
+    void l(byte[] bArr, int i, int i2, oib oibVar, xt2 xt2Var);
+
+    int r();
+
+    void reset();
 }

@@ -1,52 +1,31 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class hs5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+public final class hs5 extends InputConnectionWrapper {
+    public final /* synthetic */ js5 a;
 
-    public hs5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hs5(InputConnection inputConnection, js5 js5Var) {
+        super(inputConnection, false);
+        this.a = js5Var;
+    }
+
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+        bj4 bj4Var = null;
+        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
+            bj4Var = new bj4((Object) new ks5(inputContentInfo), (byte) 8);
         }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
+        if (this.a.e(bj4Var, i, bundle)) {
+            return true;
         }
-        if (this.c) {
-            this.c = false;
-            return i;
-        }
-        kr5.n();
-        return 0;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+        return super.commitContent(inputContentInfo, i, bundle);
     }
 }

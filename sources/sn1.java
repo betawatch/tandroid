@@ -4,43 +4,43 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class sn1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gv5 b;
+    public final /* synthetic */ jw5 b;
 
-    public /* synthetic */ sn1(gv5 gv5Var, jc jcVar) {
+    public /* synthetic */ sn1(jw5 jw5Var, kc kcVar) {
         this.a = (byte) 1;
-        this.b = gv5Var;
+        this.b = jw5Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         byte b = this.a;
-        gv5 gv5Var = this.b;
+        jw5 jw5Var = this.b;
         switch (b) {
             case 0:
-                gv5Var.s();
+                jw5Var.s();
                 break;
             case 1:
-                if (gv5Var.O) {
-                    gv5Var.v();
+                if (jw5Var.O) {
+                    jw5Var.v();
                     break;
                 }
                 break;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                gv5Var.s();
+                Drawable[] drawableArr = PhotoViewer.e9;
+                jw5Var.s();
                 break;
             default:
-                gv5Var.s();
+                jw5Var.s();
                 break;
         }
     }
 
-    public /* synthetic */ sn1(gv5 gv5Var, byte b) {
+    public /* synthetic */ sn1(jw5 jw5Var, byte b) {
         this.a = b;
-        this.b = gv5Var;
+        this.b = jw5Var;
     }
 }

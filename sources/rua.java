@@ -1,158 +1,197 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rua implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ kxa b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ Object n;
+public abstract class rua {
+    public static final float[][] a;
+    public static final b6c b;
 
-    public /* synthetic */ rua(kxa kxaVar, hd hdVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
-        this.b = kxaVar;
-        this.n = hdVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.h = j3;
-        this.f = tL_error;
+    static {
+        float[][] fArr = {new float[]{83.33f, 24.0f, 27.33f, 0.22f, 68.66f, 75.33f, 25.33f, 0.21f, 0.0f, 86.0f, 25.33f, 0.12f, -68.66f, 75.33f, 25.33f, 0.21f, -82.66f, 13.66f, 27.33f, 0.22f, -80.0f, -33.33f, 20.0f, 0.24f, -46.5f, -63.16f, 27.0f, 0.21f, 1.0f, -82.66f, 20.0f, 0.15f, 46.5f, -63.16f, 27.0f, 0.21f, 80.0f, -33.33f, 19.33f, 0.24f, 115.66f, -63.0f, 20.0f, 0.15f, 134.0f, -10.66f, 20.0f, 0.18f, 118.66f, 55.66f, 20.0f, 0.15f, 124.33f, 98.33f, 20.0f, 0.11f, -128.0f, 98.33f, 20.0f, 0.11f, -108.0f, 55.66f, 20.0f, 0.15f, -123.33f, -10.66f, 20.0f, 0.18f, -116.0f, -63.33f, 20.0f, 0.15f}, new float[]{27.33f, -57.66f, 20.0f, 0.12f, 59.0f, -32.0f, 19.33f, 0.22f, 77.0f, 4.33f, 22.66f, 0.2f, 100.0f, 40.33f, 18.0f, 0.12f, 58.66f, 59.0f, 20.0f, 0.18f, 73.33f, 100.33f, 22.66f, 0.15f, 75.0f, 155.0f, 22.0f, 0.11f, -27.33f, -57.33f, 20.0f, 0.12f, -59.0f, -32.33f, 19.33f, 0.2f, -77.0f, 4.66f, 23.33f, 0.2f, -98.66f, 41.0f, 18.66f, 0.12f, -58.0f, 59.33f, 19.33f, 0.18f, -73.33f, 100.0f, 22.0f, 0.15f, -75.66f, 155.0f, 22.0f, 0.11f}, new float[]{-0.83f, -52.16f, 12.33f, 0.2f, 26.66f, -40.33f, 16.0f, 0.2f, 44.16f, -20.5f, 12.33f, 0.2f, 53.0f, 7.33f, 16.0f, 0.2f, 31.0f, 23.66f, 14.66f, 0.2f, 0.0f, 32.0f, 13.33f, 0.2f, -29.0f, 23.66f, 14.0f, 0.2f, -53.0f, 7.33f, 16.0f, 0.2f, -44.5f, -20.16f, 12.33f, 0.2f, -27.33f, -40.33f, 16.0f, 0.2f, 43.66f, 50.0f, 14.66f, 0.2f, -41.66f, 48.0f, 14.66f, 0.2f}, new float[]{-0.16f, -103.5f, 20.33f, 0.15f, 39.66f, -77.33f, 26.66f, 0.15f, 70.66f, -46.33f, 21.33f, 0.15f, 84.5f, -3.83f, 29.66f, 0.15f, 65.33f, 56.33f, 24.66f, 0.15f, 0.0f, 67.66f, 24.66f, 0.15f, -65.66f, 56.66f, 24.66f, 0.15f, -85.0f, -4.0f, 29.33f, 0.15f, -70.66f, -46.33f, 21.33f, 0.15f, -40.33f, -77.66f, 26.66f, 0.15f, 62.66f, -109.66f, 21.33f, 0.11f, 103.166f, -67.5f, 20.33f, 0.11f, 110.33f, 37.66f, 20.66f, 0.11f, 94.166f, 91.16f, 20.33f, 0.11f, 38.83f, 91.16f, 20.33f, 0.11f, 0.0f, 112.5f, 20.33f, 0.11f, -38.83f, 91.16f, 20.33f, 0.11f, -94.166f, 91.16f, 20.33f, 0.11f, -110.33f, 37.66f, 20.66f, 0.11f, -103.166f, -67.5f, 20.33f, 0.11f, -62.66f, -109.66f, 21.33f, 0.11f}};
+        a = fArr;
+        short s = 0;
+        for (float[] fArr2 : fArr) {
+            s = (short) Math.max((int) s, fArr2.length / 4);
+        }
+        b = new b6c(s);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                kxa kxaVar = this.b;
-                hd hdVar = (hd) this.n;
-                TLObject tLObject = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                long j3 = this.h;
-                TLRPC.TL_error tL_error = this.f;
-                kxaVar.getClass();
-                hdVar.b(400L);
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
-                        if (tL_error == null) {
-                            kxaVar.j().t(sc6.M0(2131743526, null), null).k(false);
-                            break;
-                        } else {
-                            kxaVar.j().t(e31.W(tL_error.text), null).k(false);
-                            break;
-                        }
-                    } else {
-                        kxaVar.dismiss();
-                        wza.v(kxaVar.a, false).M(j);
-                        if (j < 0) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", -j);
-                            bundle.putBoolean("start_from_monetization", true);
-                            k4b k4bVar = new k4b(bundle);
-                            kt0.g(kxaVar.a).h(j, true);
-                            kt0.g(kxaVar.a).l(j);
-                            k4bVar.whenFullyVisible(new bta(k4bVar, j3, (byte) 2));
-                            S.presentFragment(k4bVar);
-                            break;
-                        } else {
-                            TLRPC.UserFull Y1 = ce7.s1(kxaVar.a).Y1(j2);
-                            if (Y1 != null) {
-                                int max = Math.max(0, Y1.stargifts_count - 1);
-                                Y1.stargifts_count = max;
-                                if (max <= 0) {
-                                    Y1.flags2 &= -257;
-                                }
-                            }
-                            wza.v(kxaVar.a, false).L();
-                            wza.v(kxaVar.a, false).Q(true);
-                            if (!(S instanceof b2b)) {
-                                b2b b2bVar = new b2b();
-                                b2bVar.whenFullyVisible(new bta(b2bVar, j3, (byte) 1));
-                                S.presentFragment(b2bVar);
-                                break;
-                            } else {
-                                e31.b0(S).I(R.raw.stars_topup, sc6.M0(2131750172, null), sc6.H(',', "Gift2Converted", (int) j3)).k(true);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-            default:
-                kxa kxaVar2 = this.b;
-                TLObject tLObject2 = this.c;
-                long j4 = this.d;
-                long j5 = this.e;
-                gfc gfcVar = (gfc) this.n;
-                TLRPC.TL_error tL_error2 = this.f;
-                long j6 = this.h;
-                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
-                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                        if (!ce7.s1(kxaVar2.a).i5()) {
-                            kxaVar2.f2.setLoading(false);
-                            wza.d0(kxaVar2.getContext(), kxaVar2.J0);
-                            break;
-                        } else {
-                            wza v = wza.v(kxaVar2.a, false);
-                            n30 n30Var = new n30(kxaVar2, j6, j4, gfcVar, (byte) 15);
-                            v.e = false;
-                            v.n(n30Var, false, true);
-                            v.e = true;
-                            break;
-                        }
-                    } else {
-                        gfcVar.a(tL_error2);
-                        kxaVar2.j().g0(tL_error2, false);
-                        break;
-                    }
-                } else {
-                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                    ce7.s1(kxaVar2.a).j4(tL_payments_paymentResult.updates.users, false);
-                    ce7.s1(kxaVar2.a).c4(tL_payments_paymentResult.updates.chats, false);
-                    wza.v(kxaVar2.a, false).Q(false);
-                    wza.v(kxaVar2.a, false).M(j4);
-                    wza.v(kxaVar2.a, false).M(j5);
-                    wza.v(kxaVar2.a, false).L();
-                    gfcVar.a(null);
-                    e S2 = LaunchActivity.S();
-                    if (S2 != null) {
-                        if (j4 < 0 || j5 < 0) {
-                            w21 I = e31.b0(S2).I(R.raw.forward, sc6.M0(2131749835, null), gl.T2(sc6.a0(null, null, 2131749836, kxaVar2.t1(), fg3.s(j4))));
-                            I.u = true;
-                            I.j();
-                        } else {
-                            cv1 ga = cv1.ga(j4);
-                            ga.whenFullyVisible(new xua(kxaVar2, ga, j4, (byte) 1));
-                            S2.presentFragment(ga);
-                        }
-                    }
-                    Utilities.d.c(new cva(kxaVar2, tL_payments_paymentResult, b));
-                    break;
-                }
-                break;
+    public static void a(Canvas canvas, int i, Drawable drawable, float f, float f2, float f3, float f4) {
+        if (f3 <= 0.0f) {
+            return;
+        }
+        int i2 = 0;
+        while (true) {
+            float[] fArr = a[i];
+            if (i2 >= fArr.length) {
+                return;
+            }
+            float f5 = fArr[i2];
+            float f6 = fArr[i2 + 1];
+            float f7 = fArr[i2 + 2];
+            float f8 = fArr[i2 + 3];
+            if (f < f2 && i == 0) {
+                f6 = f5;
+                f5 = f6;
+            }
+            float f9 = f5 * f4;
+            float f10 = f6 * f4;
+            float f11 = f7 * f4;
+            drawable.setBounds((int) (hl.M(f9) - (hl.M(f11) / 2.0f)), (int) (hl.M(f10) - (hl.M(f11) / 2.0f)), (int) ((hl.M(f11) / 2.0f) + hl.M(f9)), (int) ((hl.M(f11) / 2.0f) + hl.M(f10)));
+            drawable.setAlpha((int) Utilities.i(f3 * 255.0f * f8, 255.0f, 0.0f));
+            drawable.draw(canvas);
+            i2 += 4;
         }
     }
 
-    public /* synthetic */ rua(kxa kxaVar, TLObject tLObject, long j, long j2, gfc gfcVar, TLRPC.TL_error tL_error, long j3) {
-        this.b = kxaVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.n = gfcVar;
-        this.f = tL_error;
-        this.h = j3;
+    public static void b(Canvas canvas, int i, Paint paint, Bitmap bitmap, float f, float f2, float f3) {
+        b6c b6cVar;
+        if (f3 <= 0.0f) {
+            return;
+        }
+        float width = bitmap.getWidth();
+        float height = bitmap.getHeight();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            b6cVar = b;
+            if (i3 >= b6cVar.b) {
+                break;
+            }
+            b6c.d((float[]) b6cVar.d, i3, 0.0f, 0.0f, width, height);
+            i3++;
+        }
+        while (true) {
+            float[] fArr = a[i];
+            if (i2 >= fArr.length) {
+                t4.b(canvas, b6cVar, fArr.length / 4, paint);
+                return;
+            }
+            float f4 = fArr[i2];
+            float f5 = fArr[i2 + 1];
+            float f6 = fArr[i2 + 2];
+            float f7 = fArr[i2 + 3];
+            if (f < f2 && i == 0) {
+                f5 = f4;
+                f4 = f5;
+            }
+            float f8 = f4 * 1.0f;
+            float f9 = f5 * 1.0f;
+            float f10 = f6 * 1.0f;
+            int i4 = i2 / 4;
+            b6c.d((float[]) b6cVar.c, i4, hl.M(f8) - (hl.M(f10) / 2.0f), hl.M(f9) - (hl.M(f10) / 2.0f), (hl.M(f10) / 2.0f) + hl.M(f8), (hl.M(f10) / 2.0f) + hl.M(f9));
+            b6cVar.s(i4, fn2.o(-1, (int) (255.0f * f3 * f7)));
+            i2 += 4;
+        }
+    }
+
+    public static void c(Canvas canvas, ul ulVar, int i, float f, float f2, RectF rectF, float f3) {
+        float f4;
+        float f5;
+        float f6;
+        float f7 = f2;
+        if (f7 > 0.0f) {
+            float l = Utilities.l(((f7 >= 0.85f ? 1.0f : f7 / 0.85f) - 0.2f) / 0.8f);
+            float f8 = rectF.left;
+            float f9 = rectF.top;
+            float width = rectF.width();
+            float height = rectF.height();
+            float f10 = (width / 2.0f) + f8;
+            float f11 = (height / 2.0f) + f9;
+            float O = hl.O(96.0f);
+            float min = Math.min(f8, (i - O) / 2.0f);
+            float f12 = dp1.f(f, O, 2.0f, f9);
+            float max = Math.max(width, O);
+            float max2 = Math.max(height, O);
+            float f13 = max / 2.0f;
+            float f14 = min + f13;
+            float f15 = max2 / 2.0f;
+            float f16 = f12 + f15;
+            float O2 = hl.O(24.0f);
+            float O3 = hl.O(16.0f);
+            float O4 = hl.O(12.0f);
+            float O5 = hl.O(8.0f);
+            float f17 = O2 * 2.0f;
+            float f18 = f17 * 2.0f;
+            float f19 = (f17 + f13) * (-0.5f);
+            float f20 = (O3 + f15) * (-0.9396926f);
+            float f21 = f12 + max2;
+            float f22 = min - O3;
+            float f23 = max2 / 4.0f;
+            float f24 = (f16 - f23) - O5;
+            float f25 = min + max;
+            float f26 = f25 + O3;
+            float f27 = f16 + f23 + O5;
+            float f28 = min - f17;
+            float f29 = f25 + f17;
+            float f30 = f14 + f19;
+            float f31 = (f12 - f17) + O4;
+            float f32 = f14 - f19;
+            float f33 = (f21 + f17) - O4;
+            float f34 = f28 - O5;
+            float f35 = f16 + f20;
+            float f36 = f29 + O5;
+            float f37 = f16 - f20;
+            int i2 = 0;
+            float f38 = 1.0f;
+            float[] fArr = {f14, f12 - O2, 20.0f, f14, f21 + O2, 20.0f, f22, f24, 23.0f, f26, f24, 18.0f, f22, f27, 24.0f, f26 - hl.O(4.0f), f27, 24.0f, f28, f16, 19.0f, f29, f16, 19.0f, f30, f31, 17.0f, f32, f31, 17.0f, f30, f33, 20.0f, f32, f33, 20.0f, f34, f35, 20.0f, f36, f35, 19.0f, f34, f37, 21.0f, f36, f37, 18.0f, min - f18, f16, 19.0f, f25 + f18, f16, 19.0f};
+            float[] fArr2 = {0.02f, 0.42f, 0.0f, 0.32f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.14f, 0.6f, 0.16f, 0.64f, 0.14f, 0.7f, 0.14f, 0.9f, 0.2f, 0.75f, 0.2f, 0.85f, 0.09f, 0.45f, 0.09f, 0.45f, 0.09f, 0.45f, 0.11f, 0.45f, 0.14f, 0.75f, 0.2f, 0.8f};
+            int i3 = 0;
+            for (int i4 = 54; i3 < i4; i4 = 54) {
+                float f39 = fArr[i3];
+                float f40 = fArr[i3 + 1];
+                float O6 = hl.O(fArr[i3 + 2]) * 0.5f;
+                float f41 = fArr2[i2];
+                float f42 = fArr2[i2 + 1];
+                float f43 = f38 - l;
+                if (f43 < f41) {
+                    f4 = max2;
+                    f5 = f38;
+                } else {
+                    float l2 = f38 - Utilities.l((f43 - f41) / (f42 - f41));
+                    f4 = max2;
+                    f5 = l2;
+                }
+                float[] fArr3 = fArr;
+                if (i3 == 18 || i3 == 19 || i3 == 6 || i3 == 7) {
+                    f5 = v43.i.getInterpolation(f5);
+                }
+                float f44 = l;
+                float f45 = f38;
+                float B = uv6.B(f45, f7, hl.M(12.0f), f40);
+                if (f5 < f45) {
+                    f39 = hl.S1(f10, f39, v43.i.getInterpolation(f5));
+                    B = hl.S1(f11, B, f5);
+                    O6 = hl.S1(hl.O(8.0f), O6, f5);
+                }
+                if (B > f21 + hl.M(8.0f)) {
+                    f38 = 1.0f;
+                    f6 = 1.0f - Utilities.l((((B - f12) - f4) - hl.M(8.0f)) / hl.M(56.0f));
+                } else {
+                    f38 = 1.0f;
+                    f6 = 1.0f;
+                }
+                float l3 = (f38 - Utilities.l(vxe.a(f14, f16, f39, B) / (max * 2.0f))) * f3 * 0.5f * f6;
+                if (f5 < f45) {
+                    l3 = hl.S1(0.0f, l3, f5);
+                }
+                ulVar.setBounds((int) (f39 - O6), (int) (B - O6), (int) (f39 + O6), (int) (B + O6));
+                ulVar.w = (int) (l3 * 255.0f);
+                ulVar.draw(canvas);
+                i3 += 3;
+                i2 += 2;
+                f7 = f2;
+                fArr = fArr3;
+                max2 = f4;
+                l = f44;
+            }
+        }
     }
 }

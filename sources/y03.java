@@ -1,160 +1,75 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.TreeSet;
+import android.content.Context;
+import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y03 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ yd F;
-    public final /* synthetic */ nx0 G;
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ kq6 c;
-    public final /* synthetic */ String[] d;
-    public final /* synthetic */ d51 e;
-    public final /* synthetic */ ju3 f;
-    public final /* synthetic */ TreeSet h;
-    public final /* synthetic */ lv2 n;
-    public final /* synthetic */ xnb r;
-    public final /* synthetic */ kqb s;
-    public final /* synthetic */ int[] w;
-    public final /* synthetic */ Runnable[] x;
-    public final /* synthetic */ int[] y;
+public final /* synthetic */ class y03 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ y03(boolean[] zArr, int[] iArr, kq6 kq6Var, String[] strArr, d51 d51Var, ju3 ju3Var, TreeSet treeSet, lv2 lv2Var, xnb xnbVar, kqb kqbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, yd ydVar, nx0 nx0Var) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = kq6Var;
-        this.d = strArr;
-        this.e = d51Var;
-        this.f = ju3Var;
-        this.h = treeSet;
-        this.n = lv2Var;
-        this.r = xnbVar;
-        this.s = kqbVar;
-        this.w = iArr2;
-        this.x = runnableArr;
-        this.y = iArr3;
-        this.E = i;
-        this.F = ydVar;
-        this.G = nx0Var;
+    public /* synthetic */ y03(boolean[] zArr, nr6 nr6Var, boolean[] zArr2, ngc ngcVar, int[] iArr, int i) {
+        this.b = zArr;
+        this.e = nr6Var;
+        this.c = zArr2;
+        this.f = ngcVar;
+        this.h = iArr;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        final boolean[] zArr = this.a;
-        if (zArr[0] || this.b[0] >= 0) {
-            return;
-        }
-        this.c.run();
-        final String[] strArr = this.d;
-        strArr[0] = null;
-        final d51 d51Var = this.e;
-        d51Var.setLoading(false);
-        d51Var.setEnabled(false);
-        String charSequence = this.f.getText().toString();
-        StringBuilder r = me4.r(charSequence);
-        boolean a = c13.a(charSequence, "bot");
-        final TreeSet treeSet = this.h;
-        r.append((a || c13.c(charSequence, treeSet) != null) ? "" : "bot");
-        final String sb = r.toString();
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        final lv2 lv2Var = this.n;
-        if (isEmpty) {
-            lv2Var.run();
-            return;
-        }
-        int length = sb.length();
-        final xnb xnbVar = this.r;
-        final kqb kqbVar = this.s;
-        if (length < 4 || sb.length() > 32) {
-            xnbVar.setText(sc6.M0(sb.length() < 4 ? 2131743301 : 2131743302, null));
-            nrb.X(xnbVar.getTextView(), pqb.q7, kqbVar);
-            return;
-        }
-        xnbVar.setText(sc6.M0(2131743313, null));
-        nrb.X(xnbVar.getTextView(), pqb.B6, kqbVar);
-        final int[] iArr = this.w;
-        final int i = iArr[0];
-        final Runnable[] runnableArr = this.x;
-        final int[] iArr2 = this.y;
-        final int i2 = this.E;
-        final yd ydVar = this.F;
-        final nx0 nx0Var = this.G;
-        Runnable runnable = new Runnable() { // from class: u03
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b = 0;
-                runnableArr[0] = null;
-                final boolean[] zArr2 = zArr;
-                if (zArr2[0]) {
-                    return;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        int i = this.d;
+        Object obj3 = this.e;
+        boolean[] zArr = this.c;
+        boolean[] zArr2 = this.b;
+        switch (b) {
+            case 0:
+                ngc ngcVar = (ngc) obj2;
+                int[] iArr = (int[]) obj;
+                zArr2[0] = true;
+                ((nr6) obj3).run();
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ngcVar.a(null);
                 }
-                final int[] iArr3 = iArr;
-                int i3 = iArr3[0];
-                final int i4 = i;
-                if (i4 == i3) {
-                    TL_bots.checkUsername checkusername = new TL_bots.checkUsername();
-                    final String str = sb;
-                    checkusername.username = str;
-                    final int i5 = i2;
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
-                    hc hcVar = new hc(b);
-                    final int[] iArr4 = iArr2;
-                    final String[] strArr2 = strArr;
-                    final d51 d51Var2 = d51Var;
-                    final lv2 lv2Var2 = lv2Var;
-                    final TreeSet treeSet2 = treeSet;
-                    final yd ydVar2 = ydVar;
-                    final kqb kqbVar2 = kqbVar;
-                    final xnb xnbVar2 = xnbVar;
-                    final nx0 nx0Var2 = nx0Var;
-                    iArr4[0] = connectionsManager.sendRequestTyped(checkusername, hcVar, new zec() { // from class: w03
-                        @Override // zec
-                        public final void a(Object obj, Object obj2) {
-                            TLRPC.Bool bool = (TLRPC.Bool) obj;
-                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                            if (zArr2[0]) {
-                                return;
-                            }
-                            if (i4 == iArr3[0]) {
-                                iArr4[0] = -1;
-                                boolean z = bool instanceof TLRPC.TL_boolTrue;
-                                String str2 = str;
-                                d51 d51Var3 = d51Var2;
-                                if (z) {
-                                    strArr2[0] = str2;
-                                    d51Var3.setEnabled(true);
-                                    lv2Var2.run();
-                                    return;
-                                }
-                                String str3 = tL_error == null ? "USERNAME_OCCUPIED" : tL_error.text;
-                                int i6 = i5;
-                                TreeSet treeSet3 = treeSet2;
-                                yd ydVar3 = ydVar2;
-                                kqb kqbVar3 = kqbVar2;
-                                CharSequence d = c13.d(i6, str2, treeSet3, str3, ydVar3, kqbVar3);
-                                CharSequence M0 = d != null ? d : sc6.M0(2131751684, null);
-                                xnb xnbVar3 = xnbVar2;
-                                xnbVar3.setText(M0);
-                                nrb.X(xnbVar3.getTextView(), pqb.q7, kqbVar3);
-                                if (d != null || tL_error == null) {
-                                    return;
-                                }
-                                d51Var3.setEnabled(true);
-                                km8.u(nx0Var2.F, kqbVar3, tL_error, false);
-                            }
-                        }
-                    });
+                if (iArr[0] >= 0) {
+                    ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                    iArr[0] = -1;
+                    break;
                 }
-            }
-        };
-        runnableArr[0] = runnable;
-        gl.e3(runnable, 300L);
+                break;
+            default:
+                Context context = (Context) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                yt0 yt0Var = (yt0) obj;
+                if (!zArr2[0] && !zArr[0]) {
+                    zArr[0] = true;
+                    hga.e(context, i, user.id);
+                    yt0Var.a(Boolean.TRUE, "cancelled");
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ y03(boolean[] zArr, boolean[] zArr2, Context context, int i, TLRPC.User user, yt0 yt0Var) {
+        this.b = zArr;
+        this.c = zArr2;
+        this.e = context;
+        this.d = i;
+        this.f = user;
+        this.h = yt0Var;
     }
 }

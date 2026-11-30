@@ -1,39 +1,20 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class lu4 extends su4 {
-    public final /* synthetic */ tu4 y;
+public final class lu4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final ou4 d;
+    public final ou4[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lu4(tu4 tu4Var) {
-        super(tu4Var);
-        this.y = tu4Var;
-    }
-
-    @Override // su4
-    public final void F(boolean z) {
-        tu4 tu4Var = this.y;
-        r7 r7Var = tu4Var.H;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
-        tu4Var.s.e(z, true);
-    }
-
-    @Override // r99
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        o5b o5bVar = this.y.s;
-        if (isEmpty) {
-            o5bVar.setStickerType(11);
-            o5bVar.d.setText(sc6.M0(2131745480, null));
-        } else {
-            o5bVar.setStickerType(1);
-            o5bVar.d.setText(sc6.a0(null, null, 2131747889, this.f));
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public lu4(int i, int i2, String str, ou4 ou4Var, ou4[] ou4VarArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = ou4Var;
+        this.e = ou4VarArr;
     }
 }

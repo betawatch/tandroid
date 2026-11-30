@@ -1,75 +1,26 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ox8 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final lm f;
-    public final lm g;
-    public final lm h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ox8 extends sya {
+    public final /* synthetic */ byte y3;
+    public final /* synthetic */ px8 z3;
 
-    public ox8(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        rb0 rb0Var = new rb0((kqb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        t43 t43Var = t43.h;
-        this.f = new lm(420L, profileStoriesView, t43Var);
-        this.g = new lm(420L, profileStoriesView, t43Var);
-        this.h = new lm(420L, profileStoriesView, t43Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(gl.M(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ox8(px8 px8Var, Context context, int i, long j, trb trbVar, byte b) {
+        super(context, i, j, trbVar, null);
+        this.y3 = b;
+        this.z3 = px8Var;
+    }
+
+    @Override // sya, nx0, ag0
+    public final e31 j() {
+        byte b = this.y3;
+        px8 px8Var = this.z3;
+        switch (b) {
         }
-        l25[] l25VarArr = i9b.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = ce7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            rb0Var.k(b2);
-            imageReceiver.U(b2, rb0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(io5.c(tc4.x(document.thumbs, gl.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, ho5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
-            }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
-        }
-        if (photo == null || (arrayList = photo.sizes) == null) {
-            imageReceiver.f();
-        } else {
-            imageReceiver.Y(null, null, io5.i(tc4.x(arrayList, gl.M(25.0f), false, null, true), photo), "25_25", null, null, ho5.i(photo.sizes), 0L, null, storyItem, 0);
-        }
+        return e31.b0(px8Var.a.a);
     }
 }

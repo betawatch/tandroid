@@ -1,32 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class re6 extends c4 {
-    public static final Parcelable.Creator<re6> CREATOR = new knf((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class re6 extends d6 {
+    public final /* synthetic */ df6 a;
 
-    public re6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
+    public re6(df6 df6Var) {
+        this.a = df6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        a1f.s(parcel, r);
+    @Override // d6
+    public final void b(int i) {
+        df6 df6Var = this.a;
+        if (i == -1) {
+            df6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                df6Var.B0(false);
+                return;
+            }
+            if (i == 6) {
+                df6Var.A0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && df6Var.F != null) {
+                df6Var.C0();
+                df6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = df6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            df6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
     }
 }

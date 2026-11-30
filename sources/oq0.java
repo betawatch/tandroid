@@ -13,10 +13,10 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class oq0 extends LinearLayout implements eq5, ed9 {
-    public final kqb a;
+public abstract class oq0 extends LinearLayout implements ir5, le9 {
+    public final trb a;
     public final FrameLayout b;
     public TLRPC.TL_replyKeyboardMarkup c;
     public lq0 d;
@@ -28,14 +28,14 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
     public int s;
     public final GradientDrawable w;
     public int x;
-    public final fd9 y;
+    public final me9 y;
 
-    public oq0(Context context, kqb kqbVar) {
+    public oq0(Context context, trb trbVar) {
         super(context);
         this.n = new ArrayList();
         this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new fd9(this, t43.h, 320L);
-        this.a = kqbVar;
+        this.y = new me9(this, v43.h, 320L);
+        this.a = trbVar;
         setOrientation(1);
         ScrollView scrollView = new ScrollView(context);
         this.r = scrollView;
@@ -47,7 +47,7 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
         d();
     }
 
-    @Override // eq5
+    @Override // ir5
     public final void a(int i) {
         if (this.s == i) {
             return;
@@ -61,7 +61,7 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
     }
 
     public final void d() {
-        gl.v3(this.r, pqb.v0(pqb.zf, this.a));
+        hl.v3(this.r, xrb.v0(xrb.zf, this.a));
         int i = 0;
         while (true) {
             ArrayList arrayList = this.n;
@@ -78,13 +78,13 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        float R0 = gl.R0(this.s);
+        float R0 = hl.R0(this.s);
         if (R0 > 0.0f) {
-            int p1 = pqb.p1(R0, pqb.v0(pqb.zf, this.a));
+            int p1 = xrb.p1(R0, xrb.v0(xrb.zf, this.a));
             int i = this.x;
             GradientDrawable gradientDrawable = this.w;
             if (i != p1) {
-                gradientDrawable.setColors(new int[]{p1, pqb.p1(0.66f, p1), en2.o(p1, 0)});
+                gradientDrawable.setColors(new int[]{p1, xrb.p1(0.66f, p1), fn2.o(p1, 0)});
                 this.x = p1;
             }
             gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
@@ -92,14 +92,14 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
         }
     }
 
-    @Override // ed9
-    public final void f(fd9 fd9Var) {
+    @Override // le9
+    public final void e(me9 me9Var) {
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
-            b86 b86Var = (b86) it.next();
-            float c = b86Var.c();
-            Object obj = b86Var.a;
-            float S1 = gl.S1(0.7f, 1.0f, c);
+            e96 e96Var = (e96) it.next();
+            float c = e96Var.c();
+            Object obj = e96Var.a;
+            float S1 = hl.S1(0.7f, 1.0f, c);
             ((nq0) obj).setAlpha(c);
             ((nq0) obj).setScaleX(S1);
             ((nq0) obj).setScaleY(S1);
@@ -114,7 +114,7 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
         if (this.f) {
             return this.e;
         }
-        return ck9.y(4.0f, this.c.rows.size() - 1, gl.M(16.0f) + (gl.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
+        return jl9.y(4.0f, this.c.rows.size() - 1, hl.M(16.0f) + (hl.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0040, code lost:
@@ -159,7 +159,7 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
                         }
                     }
                 } catch (Throwable th) {
-                    wtb.m(th);
+                    llb.h(th);
                     return;
                 }
             }
@@ -168,16 +168,16 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
             arrayList.clear();
             ScrollView scrollView = this.r;
             float scrollY = scrollView.getScrollY();
-            fd9 fd9Var = this.y;
-            Iterator it = fd9Var.iterator();
+            me9 me9Var = this.y;
+            Iterator it = me9Var.iterator();
             while (it.hasNext()) {
-                nq0 nq0Var = (nq0) ((b86) it.next()).a;
+                nq0 nq0Var = (nq0) ((e96) it.next()).a;
                 nq0Var.setTranslationY(nq0Var.getTranslationY() - scrollY);
             }
             int i = 0;
             scrollView.scrollTo(0, 0);
             if (tL_replyKeyboardMarkup == null || this.c.rows.isEmpty()) {
-                fd9Var.a.m(null, true);
+                me9Var.a.m(null, true);
                 return;
             }
             nq0 nq0Var2 = new nq0(getContext());
@@ -188,13 +188,13 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
             boolean z = tL_replyKeyboardMarkup.resize;
             this.f = !z;
             float f2 = 4.0f;
-            this.h = z ? 44 : (int) Math.max(44.0f, (((this.e - gl.M(16.0f)) - (gl.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / gl.p);
+            this.h = z ? 44 : (int) Math.max(44.0f, (((this.e - hl.M(16.0f)) - (hl.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / hl.p);
             int i2 = 0;
             while (i2 < tL_replyKeyboardMarkup.rows.size()) {
                 TL_keyboard.KeyboardButtonRow keyboardButtonRow = tL_replyKeyboardMarkup.rows.get(i2);
                 LinearLayout linearLayout = new LinearLayout(getContext());
                 linearLayout.setOrientation(i);
-                nq0Var2.addView(linearLayout, que.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
+                nq0Var2.addView(linearLayout, rwe.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
                 float size = 1.0f / keyboardButtonRow.buttons.size();
                 int i3 = i;
                 while (i3 < keyboardButtonRow.buttons.size()) {
@@ -209,10 +209,10 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
                     mq0Var.h = z5;
                     mq0Var.a();
                     FrameLayout frameLayout = new FrameLayout(getContext());
-                    frameLayout.addView(mq0Var, que.c(-1.0f, -1));
-                    linearLayout.addView(frameLayout, que.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
+                    frameLayout.addView(mq0Var, rwe.c(-1.0f, -1));
+                    linearLayout.addView(frameLayout, rwe.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
                     mq0Var.setOnClickListener(new k1(this, (byte) 18));
-                    g1f.b(mq0Var, 0.02f, 1.5f);
+                    c3f.b(mq0Var, 0.02f, 1.5f);
                     arrayList.add(mq0Var);
                     mq0Var.a();
                     i3++;
@@ -222,7 +222,7 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
                 f = 0.0f;
                 f2 = 4.0f;
             }
-            fd9Var.h(nq0Var2, true);
+            me9Var.h(nq0Var2, true);
         }
     }
 
@@ -236,15 +236,15 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
         if (!this.f || (tL_replyKeyboardMarkup = this.c) == null || tL_replyKeyboardMarkup.rows.isEmpty()) {
             return;
         }
-        int max = !this.f ? 44 : (int) Math.max(44.0f, (((this.e - gl.M(16.0f)) - (gl.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / gl.p);
+        int max = !this.f ? 44 : (int) Math.max(44.0f, (((this.e - hl.M(16.0f)) - (hl.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / hl.p);
         this.h = max;
-        int M = gl.M(max);
+        int M = hl.M(max);
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
-            b86 b86Var = (b86) it.next();
-            int childCount = ((nq0) b86Var.a).getChildCount();
+            e96 e96Var = (e96) it.next();
+            int childCount = ((nq0) e96Var.a).getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = ((nq0) b86Var.a).getChildAt(i2);
+                View childAt = ((nq0) e96Var.a).getChildAt(i2);
                 LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
                 if (layoutParams.height != M) {
                     layoutParams.height = M;
@@ -254,11 +254,11 @@ public abstract class oq0 extends LinearLayout implements eq5, ed9 {
         }
     }
 
-    @Override // ed9
-    public final void c() {
+    @Override // ir5
+    public final void b(float f) {
     }
 
-    @Override // eq5
-    public final void b(float f) {
+    @Override // le9
+    public final void c() {
     }
 }

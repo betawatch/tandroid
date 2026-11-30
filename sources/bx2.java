@@ -1,50 +1,28 @@
 // default package
 
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class bx2 implements e7e {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public volatile Object c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bx2 extends LinearLayout {
+    public final de0 a;
+    public final xpa b;
+    public final trb c;
+    public TLRPC.StickerSetCovered d;
 
-    public bx2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (e7e) this.c;
-                if (obj == zj2.f) {
-                    obj = me4.y("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return me4.y("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override // e7e
-    public final Object zza() {
-        e7e e7eVar = (e7e) this.c;
-        zj2 zj2Var = zj2.f;
-        if (e7eVar != zj2Var) {
-            synchronized (this) {
-                if (((e7e) this.c) != zj2Var) {
-                    Object zza = ((e7e) this.c).zza();
-                    this.b = zza;
-                    this.c = zj2Var;
-                    return zza;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public /* synthetic */ bx2(byte b) {
-        this.a = b;
+    public bx2(Context context, trb trbVar) {
+        super(context);
+        this.c = trbVar;
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        xpa xpaVar = new xpa(context);
+        this.b = xpaVar;
+        xpaVar.setTextSize(16);
+        xpaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(de0Var, rwe.t(24, 24, 17, 17, 0, 17, 0));
+        addView(xpaVar, rwe.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

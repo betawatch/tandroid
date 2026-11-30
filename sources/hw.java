@@ -16,18 +16,18 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class hw extends l99 {
+public final class hw extends ra9 {
     public final /* synthetic */ byte f3 = 1;
     public final Object g3;
     public final /* synthetic */ KeyEvent.Callback h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hw(nl2 nl2Var, Activity activity) {
+    public hw(ol2 ol2Var, Activity activity) {
         super(activity, null);
-        this.h3 = nl2Var;
-        this.g3 = new zm3((byte) 7);
+        this.h3 = ol2Var;
+        this.g3 = new cn3((byte) 8);
     }
 
     public final void C1(boolean z, int i, int i2, int i3, int i4) {
@@ -43,7 +43,7 @@ public final class hw extends l99 {
         }
     }
 
-    @Override // l99, android.view.ViewGroup, android.view.View
+    @Override // ra9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -55,44 +55,44 @@ public final class hw extends l99 {
                 super.dispatchDraw(canvas);
                 break;
             case 1:
-                nl2 nl2Var = (nl2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (nl2Var.d * 255.0f), 31);
+                ol2 ol2Var = (ol2) callback;
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (ol2Var.d * 255.0f), 31);
                 canvas.save();
                 float paddingLeft = getPaddingLeft();
                 float width = getWidth() - getPaddingRight();
                 canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - nl2Var.d) * width, 0.0f);
+                canvas.translate((1.0f - ol2Var.d) * width, 0.0f);
                 super.dispatchDraw(canvas);
                 canvas.restore();
                 canvas.save();
-                RectF rectF = gl.P;
-                rectF.set(paddingLeft, 0.0f, gl.M(12.0f) + paddingLeft, getHeight());
-                zm3 zm3Var = (zm3) obj;
-                zm3Var.r(canvas, rectF, 0, nl2Var.d);
-                rectF.set(width - gl.M(12.0f), 0.0f, width, getHeight());
-                zm3Var.r(canvas, rectF, 2, nl2Var.d);
+                RectF rectF = hl.P;
+                rectF.set(paddingLeft, 0.0f, hl.M(12.0f) + paddingLeft, getHeight());
+                cn3 cn3Var = (cn3) obj;
+                cn3Var.r(canvas, rectF, 0, ol2Var.d);
+                rectF.set(width - hl.M(12.0f), 0.0f, width, getHeight());
+                cn3Var.r(canvas, rectF, 2, ol2Var.d);
                 canvas.restore();
                 canvas.restore();
                 break;
             default:
                 Paint paint = (Paint) obj;
-                uy3 uy3Var = (uy3) callback;
-                lm lmVar = uy3Var.G1;
-                if (lmVar != null && uy3Var.E1 >= 0 && uy3Var.F1 >= 0 && uy3Var.r1 != null && this.H) {
-                    float e = lmVar.e(false, 0.0f);
+                xy3 xy3Var = (xy3) callback;
+                mm mmVar = xy3Var.G1;
+                if (mmVar != null && xy3Var.E1 >= 0 && xy3Var.F1 >= 0 && xy3Var.r1 != null && this.H) {
+                    float e = mmVar.e(false, 0.0f);
                     if (e > 0.0f) {
                         int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
                         int i2 = TLObject.FLAG_31;
                         for (int i3 = 0; i3 < getChildCount(); i3++) {
                             View childAt = getChildAt(i3);
                             int S = RecyclerView.S(childAt);
-                            if (S != -1 && S >= uy3Var.E1 && S <= uy3Var.F1) {
+                            if (S != -1 && S >= xy3Var.E1 && S <= xy3Var.F1) {
                                 i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
                                 i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(pqb.p1(e, pqb.v0(pqb.Ce, this.o2)));
+                            paint.setColor(xrb.p1(e, xrb.v0(xrb.Ce, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -103,7 +103,7 @@ public final class hw extends l99 {
         }
     }
 
-    @Override // l99, android.view.ViewGroup, android.view.View
+    @Override // ra9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 1:
@@ -115,7 +115,7 @@ public final class hw extends l99 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.f3) {
             case 2:
@@ -137,20 +137,20 @@ public final class hw extends l99 {
                 }
                 break;
             case 2:
-                uy3 uy3Var = (uy3) this.h3;
-                uy3Var.p1.a();
-                uy3Var.b.invalidate();
+                xy3 xy3Var = (xy3) this.h3;
+                xy3Var.p1.a();
+                xy3Var.b.invalidate();
                 break;
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.f3) {
             case 2:
                 super.onDetachedFromWindow();
-                uy3 uy3Var = (uy3) this.h3;
-                gm.release(uy3Var.b, (LongSparseArray<vl>) uy3Var.l1);
+                xy3 xy3Var = (xy3) this.h3;
+                hm.release(xy3Var.b, (LongSparseArray<wl>) xy3Var.l1);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -158,7 +158,7 @@ public final class hw extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         MotionEvent motionEvent2;
         m8 m8Var;
@@ -183,13 +183,13 @@ public final class hw extends l99 {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return super.onInterceptTouchEvent(motionEvent);
             default:
-                ax2 e = ax2.e();
-                uy3 uy3Var = (uy3) this.h3;
-                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, uy3Var.q1, uy3Var.H1, this.o2);
+                cx2 e = cx2.e();
+                xy3 xy3Var = (xy3) this.h3;
+                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, xy3Var.q1, xy3Var.H1, this.o2);
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -204,17 +204,17 @@ public final class hw extends l99 {
                 break;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((uy3) callback).p1.a();
+                ((xy3) callback).p1.a();
                 break;
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.f3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((uy3) this.h3).x1.x1(40);
+                ((xy3) this.h3).x1.x1(40);
                 super.onMeasure(i, i2);
                 break;
             default:
@@ -223,7 +223,7 @@ public final class hw extends l99 {
         }
     }
 
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         m8 m8Var;
         switch (this.f3) {
@@ -240,9 +240,9 @@ public final class hw extends l99 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hw(uy3 uy3Var, Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.h3 = uy3Var;
+    public hw(xy3 xy3Var, Context context, trb trbVar) {
+        super(context, trbVar);
+        this.h3 = xy3Var;
         this.g3 = new Paint(1);
     }
 

@@ -1,7 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface mc9 {
-    void call();
+public final class mc9 extends c4 {
+    public static final Parcelable.Creator<mc9> CREATOR = new cpf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
+
+    public mc9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 1, this.a);
+        u2f.l(parcel, 2, this.b);
+        u2f.l(parcel, 3, this.c);
+        u2f.l(parcel, 4, this.d);
+        u2f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        u2f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        u2f.l(parcel, 7, this.h);
+        u2f.s(parcel, r);
+    }
+
+    public mc9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
+    }
 }

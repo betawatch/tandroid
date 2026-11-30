@@ -1,40 +1,52 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u2c implements bfc {
-    public final /* synthetic */ e3c a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Boolean d;
+public final class u2c extends kb9 {
+    public int a;
+    public int b;
+    public final /* synthetic */ r3c c;
 
-    public /* synthetic */ u2c(e3c e3cVar, String str, long j, Boolean bool) {
-        this.a = e3cVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    public u2c(r3c r3cVar) {
+        this.c = r3cVar;
     }
 
-    @Override // bfc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        g1c g1cVar = (g1c) obj2;
-        Integer num = (Integer) obj3;
-        e3c e3cVar = this.a;
-        ArrayList arrayList2 = e3cVar.N;
-        e3cVar.O = 0;
-        if (this.b.equals(e3cVar.M)) {
-            if (this.c == e3cVar.V) {
-                if (Objects.equals(this.d, e3cVar.W)) {
-                    arrayList2.addAll(arrayList);
-                    e3cVar.Q = g1cVar;
-                    e3cVar.R = g1cVar == null || arrayList2.size() >= num.intValue();
-                    e3cVar.n();
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
+    @Override // kb9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        boolean z2;
+        r3c r3cVar = this.c;
+        int K0 = r3cVar.G.K0();
+        if (K0 != -1) {
+            ub9 L = recyclerView.L(K0);
+            int top = L != null ? L.a.getTop() : 0;
+            int i3 = this.a;
+            if (i3 == K0) {
+                int i4 = this.b;
+                int i5 = i4 - top;
+                z = top < i4;
+                if (Math.abs(i5) <= 1) {
+                    z2 = false;
+                    if (z2) {
+                        r3cVar.G0(z || !r3cVar.L, true);
+                    }
+                    this.a = K0;
+                    this.b = top;
                 }
+            } else {
+                z = K0 > i3;
             }
+            z2 = true;
+            if (z2) {
+            }
+            this.a = K0;
+            this.b = top;
         }
     }
 }

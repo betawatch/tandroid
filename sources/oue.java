@@ -1,26 +1,67 @@
 // default package
 
-import android.os.Parcel;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class oue extends r6d implements uze {
-    public oue() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+public abstract class oue {
+    public static int a(int i, int i2) {
+        long j = i + i2;
+        int i3 = (int) j;
+        if (j == ((long) i3)) {
+            return i3;
+        }
+        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
     }
 
-    @Override // r6d
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    public static int b(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
         }
-        jde jdeVar = (jde) fod.a(parcel, jde.CREATOR);
-        fod.b(parcel);
-        t(jdeVar);
-        return true;
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (jt5.a[roundingMode.ordinal()]) {
+            case 1:
+                uxe.b(i4 == 0);
+                return i3;
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                d85.g();
+                return 0;
+        }
+        return i3 + i5;
     }
 }

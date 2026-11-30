@@ -1,63 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class q04 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ ap7 h;
-    public boolean d = false;
-    public long f = -1;
+public final class q04 extends ImageView {
+    public final /* synthetic */ a34 a;
 
-    public q04(ap7 ap7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = ap7Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q04(a34 a34Var, Context context) {
+        super(context);
+        this.a = a34Var;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        ap7 ap7Var = this.h;
-        switch (b) {
-            case 0:
-                x24 x24Var = (x24) ap7Var;
-                if (x24Var.u1 == null || x24Var.getVisibility() != 0 || !x24Var.L0) {
-                    z = false;
-                    break;
-                } else {
-                    z = true;
-                    break;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        b24 b24Var;
+        int action = motionEvent.getAction();
+        a34 a34Var = this.a;
+        if (action == 0) {
+            a34Var.Q1 = true;
+            a34Var.R1 = false;
+            hl.e3(new tl3((Object) a34Var, lq7.U5, (byte) 4), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            a34Var.Q1 = false;
+            if (!a34Var.R1 && (b24Var = a34Var.u1) != null && b24Var.l()) {
+                try {
+                    a34Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
                 }
-                break;
-            default:
-                z = ((v27) ap7Var).N();
-                break;
-        }
-        this.d = z;
-        if (z) {
-            return;
-        }
-        if (this.e) {
-            ce7.s1(this.a).P4(2, 0, this.b, this.c, null);
-        }
-        this.f = -1L;
-    }
-
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                ce7.s1(this.a).P4(10, 0, this.b, this.c, null);
             }
         }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

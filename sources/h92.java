@@ -1,51 +1,87 @@
 // default package
 
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h92 implements Runnable {
+public final /* synthetic */ class h92 implements fd, ph7, ze6, mh7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m92 b;
+    public final /* synthetic */ n92 b;
 
-    public /* synthetic */ h92(m92 m92Var, byte b) {
+    public /* synthetic */ h92(n92 n92Var, byte b) {
         this.a = b;
-        this.b = m92Var;
+        this.b = n92Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // mh7
+    public final void A(boolean z) {
+        boolean P1 = hl.P1();
+        int i = lq7.s;
+        n92 n92Var = this.b;
+        if (P1) {
+            n92Var.getNotificationCenter().k(i, Long.valueOf(-n92Var.w0));
+        } else {
+            n92Var.getNotificationCenter().k(i, new Object[0]);
+        }
+        n92Var.finishFragment();
+        n92Var.getNotificationCenter().k(lq7.J2, Long.valueOf(-n92Var.x0.id), null, n92Var.x0, Boolean.valueOf(z));
+    }
+
+    @Override // ze6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+        tL_channelLocation.address = messageMedia.address;
+        tL_channelLocation.geo_point = messageMedia.geo;
+        n92 n92Var = this.b;
+        TLRPC.ChatFull chatFull = n92Var.y0;
+        chatFull.location = tL_channelLocation;
+        chatFull.flags |= 32768;
+        n92Var.t0(false, true);
+        n92Var.getMessagesController().e3(0, n92Var.w0, true);
+    }
+
+    @Override // ph7
+    public final void run(long j) {
         byte b = this.a;
-        m92 m92Var = this.b;
+        n92 n92Var = this.b;
         switch (b) {
-            case 0:
-                m92Var.j0();
-                break;
-            case 1:
-                m92Var.i0();
-                break;
-            case 2:
-                m92Var.b.dismiss();
-                m92Var.finishFragment();
-                break;
-            case 3:
-                m92Var.N.setChecked(m92Var.x0.autotranslation);
+            case 4:
+                n92Var.x0(Long.valueOf(j));
                 break;
             default:
-                m92Var.e.setImageDrawable(m92Var.r);
-                m92Var.c0.o(R.drawable.msg_addphoto, sc6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = m92Var.D0;
-                if (user != null) {
-                    user.photo = null;
-                    m92Var.getMessagesController().i4(m92Var.D0, true, false);
+                if (j != 0) {
+                    n92Var.w0 = j;
+                    n92Var.x0 = n92Var.getMessagesController().M0(Long.valueOf(j));
+                    n92Var.O0 = false;
+                    TLRPC.ChatFull chatFull = n92Var.y0;
+                    if (chatFull != null) {
+                        chatFull.hidden_prehistory = true;
+                    }
+                    n92Var.n0();
+                    break;
+                } else {
+                    n92Var.O0 = false;
+                    break;
                 }
-                m92Var.P0 = true;
-                if (m92Var.S0 == null) {
-                    m92Var.S0 = new j49(R.raw.camera_outline, gl.M(50.0f), gl.M(50.0f), false, null);
-                }
-                m92Var.c0.e.setTranslationX(-gl.M(8.0f));
-                m92Var.c0.e.setAnimation(m92Var.S0);
+        }
+    }
+
+    @Override // fd
+    public final void u(id idVar, int i) {
+        byte b = this.a;
+        n92 n92Var = this.b;
+        switch (b) {
+            case 0:
+                n92Var.n0();
+                break;
+            case 1:
+                n92Var.finishFragment();
+                break;
+            case 2:
+                n92Var.n0();
+                break;
+            default:
+                n92Var.finishFragment();
                 break;
         }
     }

@@ -1,39 +1,12 @@
 // default package
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class er2 implements bz8 {
-    public final /* synthetic */ byte a;
+public interface er2 {
+    public static final h22 q = new h22((byte) 29);
 
-    public /* synthetic */ er2(byte b) {
-        this.a = b;
-    }
-
-    @Override // bz8
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                k36 k36Var = ExecutorsRegistrar.a;
-                return new ke3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new z53("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                k36 k36Var2 = ExecutorsRegistrar.a;
-                return new ke3(Executors.newCachedThreadPool(new z53("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                k36 k36Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new z53("Firebase Scheduler", 0, null));
-            case 5:
-            default:
-                return null;
-        }
-    }
+    List f(ComponentRegistrar componentRegistrar);
 }

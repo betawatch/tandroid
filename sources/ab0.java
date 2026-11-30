@@ -9,7 +9,7 @@ import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ab0 extends nx0 {
     public final /* synthetic */ byte l1 = 1;
@@ -42,7 +42,7 @@ public final class ab0 extends nx0 {
     }
 
     public final void E0() {
-        Activity parentActivity = ((dk3) this.m1).getParentActivity();
+        Activity parentActivity = ((gk3) this.m1).getParentActivity();
         boolean z = false;
         boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
         int i = Build.VERSION.SDK_INT;
@@ -77,7 +77,7 @@ public final class ab0 extends nx0 {
             case 0:
                 super.H();
                 ob0 ob0Var = (ob0) this.m1;
-                gl.W2(ob0Var.getParentActivity(), ob0Var.getClassGuid());
+                hl.W2(ob0Var.getParentActivity(), ob0Var.getClassGuid());
                 ob0Var.T = null;
                 break;
             default:

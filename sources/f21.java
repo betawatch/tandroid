@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f21 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -19,9 +19,9 @@ public final /* synthetic */ class f21 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ f21(g21 g21Var, e79 e79Var, boolean z, int i, int i2) {
+    public /* synthetic */ f21(g21 g21Var, k89 k89Var, boolean z, int i, int i2) {
         this.e = g21Var;
-        this.f = e79Var;
+        this.f = k89Var;
         this.d = z;
         this.b = i;
         this.c = i2;
@@ -49,17 +49,17 @@ public final /* synthetic */ class f21 implements Runnable {
         switch (b) {
             case 0:
                 g21 g21Var = (g21) obj2;
-                e79 e79Var = (e79) obj;
+                k89 k89Var = (k89) obj;
                 e Q = LaunchActivity.Q();
-                long j = e79Var.g;
-                int i3 = pdc.t0;
+                long j = k89Var.g;
+                int i3 = wec.t0;
                 if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(i3).r.get(e79Var.f);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) qu6.d0(i3).r.get(k89Var.f);
                     if (tL_availableReaction != null) {
                         e = tL_availableReaction.activate_animation;
                     }
                 } else {
-                    e = vl.e(i3, j);
+                    e = wl.e(i3, j);
                 }
                 if (e != null && Q != null) {
                     e31.b0(Q).y(g21Var.a.h, e, z ? new at(i2, i, Q, b2) : null).k(true);
@@ -68,18 +68,18 @@ public final /* synthetic */ class f21 implements Runnable {
                 break;
             case 1:
                 cv1 cv1Var = (cv1) obj2;
-                q69 q69Var = (q69) obj;
-                m8 m8Var = cv1Var.h9;
+                w79 w79Var = (w79) obj;
+                m8 m8Var = cv1Var.i9;
                 if (m8Var != null && cv1Var.fragmentView != null && !m8Var.isShowing()) {
                     Activity parentActivity = cv1Var.getParentActivity();
-                    Typeface typeface = gl.a;
+                    Typeface typeface = hl.a;
                     if (parentActivity != null && !parentActivity.isDestroyed() && !parentActivity.isFinishing()) {
-                        cv1Var.h9.showAtLocation(cv1Var.A0, 51, i2, i);
-                        cv1Var.m8(cv1Var.h9);
-                        if (z && q69Var != null) {
-                            q69Var.p(true);
+                        cv1Var.i9.showAtLocation(cv1Var.A0, 51, i2, i);
+                        cv1Var.l8(cv1Var.i9);
+                        if (z && w79Var != null) {
+                            w79Var.p(true);
                         }
-                        gl.e3(new in1(cv1Var, (byte) 16), 420L);
+                        hl.e3(new in1(cv1Var, (byte) 16), 420L);
                         break;
                     }
                 }
@@ -89,8 +89,8 @@ public final /* synthetic */ class f21 implements Runnable {
                 String str = (String) obj;
                 if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    ce7.s1(i2).j4(tL_payments_uniqueStarGift.users, false);
-                    ce7.s1(i2).c4(tL_payments_uniqueStarGift.chats, false);
+                    ef7.s1(i2).j4(tL_payments_uniqueStarGift.users, false);
+                    ef7.s1(i2).c4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -100,41 +100,41 @@ public final /* synthetic */ class f21 implements Runnable {
                     String str2 = tL_starGiftUnique.owner_address;
                     if (!z) {
                         break;
-                    } else if (c.b(str2, c.C(i2).x())) {
-                        c.C(i2).A().i(tL_starGiftUnique);
-                        wza.v(i2, false).b0(tL_starGiftUnique);
-                        wza.v(i2, false).M(pdc.h(i2).e());
+                    } else if (c.b(str2, c.D(i2).y())) {
+                        c.D(i2).B().i(tL_starGiftUnique);
+                        e1b.v(i2, false).b0(tL_starGiftUnique);
+                        e1b.v(i2, false).M(wec.h(i2).e());
                         break;
                     }
                 }
                 int i4 = i + 1;
-                if (i4 < ev7.c.length) {
-                    gl.e3(new po1(i2, i4, str, z), r0[i4]);
+                if (i4 < lw7.c.length) {
+                    hl.e3(new po1(i2, i4, str, z), r0[i4]);
                     break;
                 }
                 break;
             default:
-                eaa eaaVar = (eaa) obj2;
+                kba kbaVar = (kba) obj2;
                 TLRPC.Message message = (TLRPC.Message) obj;
-                eaaVar.getMediaDataController().x0(message.dialog_id);
-                eaaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
-                eaaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
-                eaaVar.c0(i2);
-                eaaVar.h0(i2, z);
+                kbaVar.getMediaDataController().x0(message.dialog_id);
+                kbaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                kbaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                kbaVar.c0(i2);
+                kbaVar.h0(i2, z);
                 break;
         }
     }
 
-    public /* synthetic */ f21(cv1 cv1Var, int i, int i2, boolean z, q69 q69Var) {
+    public /* synthetic */ f21(cv1 cv1Var, int i, int i2, boolean z, w79 w79Var) {
         this.e = cv1Var;
         this.b = i;
         this.c = i2;
         this.d = z;
-        this.f = q69Var;
+        this.f = w79Var;
     }
 
-    public /* synthetic */ f21(eaa eaaVar, TLRPC.Message message, int i, int i2, boolean z) {
-        this.e = eaaVar;
+    public /* synthetic */ f21(kba kbaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = kbaVar;
         this.f = message;
         this.b = i;
         this.c = i2;

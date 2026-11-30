@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mw4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ow4 b;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    public /* synthetic */ mw4(ow4 ow4Var, byte b) {
-        this.a = b;
-        this.b = ow4Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class mw4 implements g4b {
+    public final rgc a;
+    public final TaskCompletionSource b;
+
+    public mw4(rgc rgcVar, TaskCompletionSource taskCompletionSource) {
+        this.a = rgcVar;
+        this.b = taskCompletionSource;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ow4 ow4Var = this.b;
-        switch (b) {
-            case 0:
-                ow4Var.E();
-                break;
-            default:
-                String str = "https://t.me/giftcode/" + ow4Var.h;
-                dk3 dk3Var = new dk3(me4.j(3, "onlySelect", "dialogsType", true));
-                dk3Var.E2 = new d44(ow4Var, str, (byte) 4);
-                ow4Var.e.presentFragment(dk3Var);
-                ((pw4) ow4Var).r.dismiss();
-                break;
+    @Override // g4b
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // g4b
+    public final boolean b(ia0 ia0Var) {
+        if (ia0Var.b == 4 && !this.a.a(ia0Var)) {
+            String str = ia0Var.c;
+            if (str != null) {
+                this.b.setResult(new z90(ia0Var.e, ia0Var.f, str));
+                return true;
+            }
+            p4d.j("Null token");
         }
+        return false;
     }
 }

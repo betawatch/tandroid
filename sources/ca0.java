@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ca0 extends ff6 {
+public final class ca0 extends kg6 {
     public final long a;
     public final Integer b;
     public final a80 c;
@@ -31,11 +31,11 @@ public final class ca0 extends ff6 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ff6)) {
+        if (!(obj instanceof kg6)) {
             return false;
         }
-        ff6 ff6Var = (ff6) obj;
-        ca0 ca0Var = (ca0) ff6Var;
+        kg6 kg6Var = (kg6) obj;
+        ca0 ca0Var = (ca0) kg6Var;
         if (this.a != ca0Var.a) {
             return false;
         }
@@ -60,7 +60,7 @@ public final class ca0 extends ff6 {
         if (this.d != ca0Var.d) {
             return false;
         }
-        if (!Arrays.equals(this.e, (ff6Var instanceof ca0 ? (ca0) ff6Var : ca0Var).e)) {
+        if (!Arrays.equals(this.e, (kg6Var instanceof ca0 ? (ca0) kg6Var : ca0Var).e)) {
             return false;
         }
         String str = ca0Var.f;

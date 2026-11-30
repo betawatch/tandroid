@@ -1,39 +1,15 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class rg9 implements Serializable {
-    public final Object a;
-
-    public static final Throwable a(Object obj) {
-        if (obj instanceof qg9) {
-            return ((qg9) obj).a;
-        }
-        return null;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class rg9 extends wl {
+    @Override // wl, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return hl.M(24.0f);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rg9) {
-            return us5.a(this.a, ((rg9) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
-    }
-
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof qg9) {
-            return ((qg9) obj).toString();
-        }
-        return "Success(" + obj + ')';
+    @Override // wl, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return hl.M(24.0f);
     }
 }

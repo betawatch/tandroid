@@ -1,36 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l8b b;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ i8b(l8b l8bVar, byte b) {
-        this.a = b;
-        this.b = l8bVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class i8b extends ow5 {
+    public int f;
+    public final /* synthetic */ p8b g;
+
+    public i8b(p8b p8bVar) {
+        this.g = p8bVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l8b l8bVar = this.b;
-        switch (b) {
-            case 0:
-                l8bVar.u = false;
-                l8bVar.w = true;
-                ep7.f(l8bVar.c).k(ep7.A5, l8bVar, Boolean.FALSE);
-                break;
-            case 1:
-                l8bVar.z = false;
-                break;
-            case 2:
-                l8bVar.k.clear();
-                l8bVar.d(true);
-                break;
-            default:
-                ep7.f(l8bVar.c).k(ep7.A5, l8bVar);
-                break;
+    @Override // mw5
+    public final boolean o(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2) {
+        int i = ub9Var.f;
+        if (i == 3 || i != ub9Var2.f) {
+            return false;
         }
+        p8b p8bVar = this.g;
+        if (p8bVar.M1 == null) {
+            return false;
+        }
+        int b = ub9Var.b();
+        int b2 = ub9Var2.b();
+        p8bVar.M1.documents.add(b2, p8bVar.M1.documents.remove(b));
+        p8bVar.n1.j(b, b2);
+        this.f = b2;
+        return true;
+    }
+
+    @Override // mw5
+    public final void q(ub9 ub9Var, int i) {
+        p8b p8bVar = this.g;
+        if (i != 0 || p8bVar.p1 == null || this.f <= 0) {
+            if (i == 2) {
+                p8bVar.p1 = ((s6b) ub9Var.a).getSticker();
+            }
+        } else {
+            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
+            tL_stickers_changeStickerPosition.position = this.f;
+            tL_stickers_changeStickerPosition.sticker = qu6.c0(p8bVar.p1, "").document;
+            this.f = -1;
+            p8bVar.p1 = null;
+        }
+    }
+
+    @Override // mw5
+    public final void r(ub9 ub9Var) {
+    }
+
+    @Override // mw5
+    public final void p(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2, int i, int i2, int i3) {
     }
 }

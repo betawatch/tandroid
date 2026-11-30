@@ -2,18 +2,18 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bn1 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cv1 b;
-    public final /* synthetic */ hd[] c;
+    public final /* synthetic */ id[] c;
     public final /* synthetic */ int d;
 
-    public /* synthetic */ bn1(cv1 cv1Var, hd[] hdVarArr, int i, byte b) {
+    public /* synthetic */ bn1(cv1 cv1Var, id[] idVarArr, int i, byte b) {
         this.a = b;
         this.b = cv1Var;
-        this.c = hdVarArr;
+        this.c = idVarArr;
         this.d = i;
     }
 
@@ -21,14 +21,14 @@ public final /* synthetic */ class bn1 implements Runnable {
     public final void run() {
         byte b = this.a;
         final int i = this.d;
-        hd[] hdVarArr = this.c;
+        id[] idVarArr = this.c;
         final cv1 cv1Var = this.b;
         final byte b2 = 0;
         switch (b) {
             case 0:
-                hd hdVar = hdVarArr[0];
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zn1
+                id idVar = idVarArr[0];
+                if (idVar != null) {
+                    idVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zn1
                         @Override // android.content.DialogInterface.OnCancelListener
                         public final void onCancel(DialogInterface dialogInterface) {
                             byte b3 = b2;
@@ -47,15 +47,15 @@ public final /* synthetic */ class bn1 implements Runnable {
                             }
                         }
                     });
-                    cv1Var.showDialog(hdVarArr[0]);
+                    cv1Var.showDialog(idVarArr[0]);
                     break;
                 }
                 break;
             case 1:
-                hd hdVar2 = hdVarArr[0];
-                if (hdVar2 != null) {
+                id idVar2 = idVarArr[0];
+                if (idVar2 != null) {
                     final byte b3 = 1;
-                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zn1
+                    idVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zn1
                         @Override // android.content.DialogInterface.OnCancelListener
                         public final void onCancel(DialogInterface dialogInterface) {
                             byte b32 = b3;
@@ -74,15 +74,15 @@ public final /* synthetic */ class bn1 implements Runnable {
                             }
                         }
                     });
-                    cv1Var.showDialog(hdVarArr[0]);
+                    cv1Var.showDialog(idVarArr[0]);
                     break;
                 }
                 break;
             default:
-                hd hdVar3 = hdVarArr[0];
-                if (hdVar3 != null) {
+                id idVar3 = idVarArr[0];
+                if (idVar3 != null) {
                     final byte b4 = 2;
-                    hdVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zn1
+                    idVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zn1
                         @Override // android.content.DialogInterface.OnCancelListener
                         public final void onCancel(DialogInterface dialogInterface) {
                             byte b32 = b4;
@@ -101,7 +101,7 @@ public final /* synthetic */ class bn1 implements Runnable {
                             }
                         }
                     });
-                    cv1Var.showDialog(hdVarArr[0]);
+                    cv1Var.showDialog(idVarArr[0]);
                     break;
                 }
                 break;

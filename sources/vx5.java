@@ -1,23 +1,25 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vx5 implements pfc {
-    public static final SimpleDateFormat a;
+public final /* synthetic */ class vx5 extends wt4 implements mt4 {
+    public static final vx5 a = new vx5(3, wx5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-    }
-
-    @Override // u34
-    public final void a(Object obj, Object obj2) {
-        ((qfc) obj2).b(a.format((Date) obj));
+    @Override // mt4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        wx5 wx5Var = (wx5) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
+        }
+        int i = wx5.c;
+        do {
+            v = wx5Var.v();
+            if (!(v instanceof kr5)) {
+                throw null;
+            }
+        } while (wx5Var.K(v) < 0);
+        yue.c(wx5Var, true, new rx5());
+        throw null;
     }
 }

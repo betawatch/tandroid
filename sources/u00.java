@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u00 implements m7, b99 {
+public final /* synthetic */ class u00 implements m7, ha9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ i20 b;
 
@@ -14,8 +14,8 @@ public final /* synthetic */ class u00 implements m7, b99 {
         this.b = i20Var;
     }
 
-    @Override // b99
-    public final boolean e(int i, View view) {
+    @Override // ha9
+    public final boolean d(int i, View view) {
         if (!(view instanceof j20)) {
             return false;
         }
@@ -29,7 +29,7 @@ public final /* synthetic */ class u00 implements m7, b99 {
     }
 
     @Override // m7
-    public final void g(int i) {
+    public final void m(int i) {
         byte b = this.a;
         i20 i20Var = this.b;
         switch (b) {
@@ -37,7 +37,7 @@ public final /* synthetic */ class u00 implements m7, b99 {
                 if (i >= 0) {
                     float[] fArr = i20.T2;
                     if (i < 6) {
-                        MediaController.z().p0(true, fArr[i]);
+                        MediaController.z().o0(true, fArr[i]);
                         i20Var.W0(true);
                         break;
                     }
@@ -45,27 +45,27 @@ public final /* synthetic */ class u00 implements m7, b99 {
                 break;
             case 1:
                 if (i == 1 || i == 2) {
-                    boolean z = kha.K0;
-                    if ((z && i == 1) || (kha.J0 && i == 2)) {
-                        MediaController.z().o0(0);
+                    boolean z = qia.K0;
+                    if ((z && i == 1) || (qia.J0 && i == 2)) {
+                        MediaController.z().n0(0);
                     } else {
-                        MediaController.z().o0(i);
+                        MediaController.z().n0(i);
                     }
                     i20Var.t1.f();
-                    if (z != kha.K0) {
+                    if (z != qia.K0) {
                         i20Var.r1.F0();
                         i20Var.N0(false);
                     }
                 } else if (i == 4) {
-                    if (kha.O0 == 1) {
-                        kha.D(0);
+                    if (qia.O0 == 1) {
+                        qia.D(0);
                     } else {
-                        kha.D(1);
+                        qia.D(1);
                     }
-                } else if (kha.O0 == 2) {
-                    kha.D(0);
+                } else if (qia.O0 == 2) {
+                    qia.D(0);
                 } else {
-                    kha.D(2);
+                    qia.D(2);
                 }
                 i20Var.Y0();
                 break;

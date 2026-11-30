@@ -1,111 +1,114 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class wi7 extends Drawable {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public final lm f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class wi7 implements ExecutorService, AutoCloseable {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final ThreadPoolExecutor a;
 
     public wi7() {
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.f = new lm(new vi7(this, (byte) 0), 320L, t43.h, 0);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint2.setPathEffect(new CornerPathEffect(gl.O(2.0f)));
-        paint2.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        path.moveTo(-gl.O(3.75f), -gl.O(5.4166f));
-        path.lineTo(gl.O(3.75f), 0.0f);
-        path.lineTo(-gl.O(3.75f), gl.O(5.4166f));
-        path.close();
+        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new id3(defaultThreadFactory, (byte) 2));
+        this.a = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float O = gl.O(1.66f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(O);
-        float O2 = gl.O(3.32f);
-        Paint paint2 = this.d;
-        paint2.setStrokeWidth(O2);
-        float d = this.f.d(this.e);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float O3 = gl.O(10.66f);
-        RectF rectF = gl.P;
-        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
-        canvas.drawRoundRect(rectF, gl.O(8.33f), gl.O(8.33f), paint);
-        if (d > 0.0f) {
-            canvas.saveLayerAlpha(rectF, ep7.d4, 31);
-        } else {
-            canvas.save();
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.e(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        Deque deque = (Deque) b.get();
+        if (deque == null || deque.size() > 1) {
+            this.a.execute(new gw9(runnable, (byte) 3));
+            return;
         }
-        canvas.save();
-        canvas.translate(gl.O(1.0f) + centerX, centerY - gl.O(0.5f));
-        canvas.drawPath(this.a, this.c);
-        canvas.restore();
-        if (d <= 0.0f) {
-            canvas2 = canvas;
-        } else if (this.e) {
-            canvas2 = canvas;
-            canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), dp1.e(16.66f, d, centerX - gl.O(8.33f)), dp1.e(16.66f, d, centerY - gl.O(8.33f)), paint2);
-            canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), dp1.e(16.66f, d, centerX - gl.O(8.33f)), dp1.e(16.66f, d, centerY - gl.O(8.33f)), paint);
-        } else {
-            canvas2 = canvas;
-            canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint2);
-            canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint);
+        deque.add(runnable);
+        if (deque.size() <= 1) {
+            do {
+                runnable.run();
+                deque.removeFirst();
+                runnable = (Runnable) deque.peekFirst();
+            } while (runnable != null);
         }
-        canvas2.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.c.setAlpha(i);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
     }
 }

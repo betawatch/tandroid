@@ -1,98 +1,106 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Picture;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kl {
-    public final View a;
-    public final Runnable b;
-    public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final t43 g;
-    public boolean h;
-    public long i;
-    public int j;
+public abstract class kl extends q86 implements d94 {
+    public final e94 Q0;
+    public Picture R0;
+    public float S0;
+    public int T0;
+    public Paint U0;
 
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public kl(View view, long j, t43 t43Var) {
-        this.f = (short) 200;
-        t43 t43Var2 = t43.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = t43Var;
-        this.e = true;
+    public kl(Context context) {
+        super(context);
+        this.Q0 = new e94(0, this, v43.h, 320L, 1.0f);
+        this.T0 = 0;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z || j <= 0 || this.e) {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
-        } else if (this.d != i) {
-            this.h = true;
-            this.d = i;
-            this.j = this.c;
-            this.i = elapsedRealtime;
-        }
-        if (this.h) {
-            float a = bwe.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                t43 t43Var = this.g;
-                if (t43Var == null) {
-                    this.c = en2.f(a, i2, i3);
-                } else {
-                    this.c = en2.f(t43Var.getInterpolation(a), i2, i3);
-                }
+    @Override // d94
+    public final void X(float f, int i) {
+        if (f == 1.0f) {
+            if (this.R0 != null) {
+                this.R0 = null;
+                super.setLayerType(this.T0, this.U0);
             }
-            if (a >= 1.0f) {
-                this.h = false;
-            } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
-                }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-            }
+            invalidate();
         }
-        return this.c;
     }
 
-    public kl(View view) {
-        this.f = (short) 200;
-        this.g = t43.f;
-        this.a = view;
-        this.e = true;
+    @Override // android.view.View
+    public int getLayerType() {
+        return this.T0;
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public kl(View view, long j, t43 t43Var, int i) {
-        this.f = (short) 200;
-        t43 t43Var2 = t43.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = t43Var;
-        this.e = true;
+    public final void n(Canvas canvas, float f, float f2) {
+        if (f >= 1.0f && f2 == 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public kl(Runnable runnable, long j, t43 t43Var) {
-        this.f = (short) 200;
-        t43 t43Var2 = t43.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = t43Var;
-        this.e = true;
+    public final boolean o(CharSequence charSequence, boolean z) {
+        CharSequence text = getText();
+        if (TextUtils.equals(text, charSequence)) {
+            return l(charSequence, false);
+        }
+        e94 e94Var = this.Q0;
+        if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
+            e94Var.c(1.0f);
+            if (this.R0 != null) {
+                this.R0 = null;
+                super.setLayerType(this.T0, this.U0);
+            }
+            invalidate();
+        } else {
+            Picture picture = new Picture();
+            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
+            picture.endRecording();
+            e94Var.c(0.0f);
+            this.R0 = picture;
+            this.S0 = getTranslationX();
+            super.setLayerType(0, null);
+            e94Var.a(1.0f);
+        }
+        invalidate();
+        return l(charSequence, false);
+    }
+
+    @Override // q86, xpa, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.R0 == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        float f = this.Q0.f;
+        int M = hl.M(6.0f);
+        canvas.save();
+        canvas.translate(this.S0 - getTranslationX(), (-M) * f);
+        float f2 = 1.0f - f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.R0.getWidth(), this.R0.getHeight(), (int) (255.0f * f2));
+        canvas.drawPicture(this.R0);
+        canvas.restore();
+        canvas.restore();
+        n(canvas, f, M * f2);
+    }
+
+    @Override // android.view.View
+    public final void setLayerType(int i, Paint paint) {
+        this.T0 = i;
+        this.U0 = paint;
+        if (this.R0 == null) {
+            super.setLayerType(i, paint);
+        }
     }
 }

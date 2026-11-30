@@ -1,34 +1,37 @@
 // default package
 
-import android.view.WindowInsets;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class e5d extends d5d {
-    public static final i5d s;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e5d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f5d b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = i5d.h(null, windowInsets);
+    public /* synthetic */ e5d(f5d f5dVar, byte b) {
+        this.a = b;
+        this.b = f5dVar;
     }
 
-    public e5d(i5d i5dVar, WindowInsets windowInsets) {
-        super(i5dVar, windowInsets);
-    }
-
-    @Override // d5d, z4d, f5d
-    public lr5 f(int i) {
-        return lr5.c(this.c.getInsets(h5d.a(i)));
-    }
-
-    @Override // d5d, z4d, f5d
-    public lr5 g(int i) {
-        return lr5.c(this.c.getInsetsIgnoringVisibility(h5d.a(i)));
-    }
-
-    @Override // d5d, z4d, f5d
-    public boolean p(int i) {
-        return this.c.isVisible(h5d.a(i));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f5d f5dVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = f5dVar.e;
+                if (zVar != null) {
+                    zVar.f(f5dVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = f5dVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(f5dVar.w);
+                    break;
+                }
+                break;
+        }
     }
 }

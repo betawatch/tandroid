@@ -1,59 +1,40 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class njb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+public class njb extends fg3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    public njb(Handler handler) {
-        this.a = handler;
-    }
-
-    public static mjb d() {
-        mjb mjbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            mjbVar = arrayList.isEmpty() ? new mjb() : (mjb) arrayList.remove(arrayList.size() - 1);
+    @Override // fg3
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog != null) {
+            return alertDialog;
         }
-        return mjbVar;
+        this.s0 = false;
+        AlertDialog alertDialog2 = this.D0;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Context n = n();
+        r0f.h(n);
+        AlertDialog create = new AlertDialog.Builder(n).create();
+        this.D0 = create;
+        return create;
     }
 
-    public final mjb a(int i) {
-        mjb d = d();
-        d.a = this.a.obtainMessage(i);
-        return d;
-    }
-
-    public final mjb b(int i, int i2, int i3) {
-        mjb d = d();
-        d.a = this.a.obtainMessage(i, i2, i3);
-        return d;
-    }
-
-    public final mjb c(int i, Object obj) {
-        mjb d = d();
-        d.a = this.a.obtainMessage(i, obj);
-        return d;
-    }
-
-    public final void e(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void f() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void g(int i) {
-        yye.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void h(int i) {
-        this.a.sendEmptyMessage(i);
+    @Override // fg3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 }

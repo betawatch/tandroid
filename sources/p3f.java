@@ -1,18 +1,196 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.Xml;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlSerializer;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class p3f {
-    public static long a(b08 b08Var, int i, int i2) {
-        b08Var.N(i);
-        if (b08Var.a() < 5) {
-            return -9223372036854775807L;
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlPullParser.getAttributeValue(null, str) : attributeValue;
+    }
+
+    public static ps b(File file, Context context) {
+        goa c;
+        ps psVar = new ps(0);
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                if (file.exists()) {
+                    XmlPullParser newPullParser = Xml.newPullParser();
+                    newPullParser.setInput(fileInputStream, "UTF_8");
+                    while (true) {
+                        int next = newPullParser.next();
+                        if (next == 1) {
+                            break;
+                        }
+                        if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
+                            psVar.put(c.c.b, c);
+                        }
+                    }
+                }
+                fileInputStream.close();
+                return psVar;
+            } finally {
+            }
+        } catch (Exception e) {
+            file.delete();
+            Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
+            return psVar;
         }
-        int m = b08Var.m();
-        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || b08Var.A() < 7 || b08Var.a() < 7 || (b08Var.A() & 16) != 16) {
-            return -9223372036854775807L;
+    }
+
+    public static goa c(XmlPullParser xmlPullParser, Context context) {
+        goa goaVar;
+        Intent intent;
+        if (!xmlPullParser.getName().equals("target")) {
+            return null;
         }
-        b08Var.k(0, 6, new byte[6]);
-        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
+        String a = a(xmlPullParser, "id");
+        String a2 = a(xmlPullParser, "short_label");
+        if (TextUtils.isEmpty(a) || TextUtils.isEmpty(a2)) {
+            return null;
+        }
+        int parseInt = Integer.parseInt(a(xmlPullParser, "rank"));
+        String a3 = a(xmlPullParser, "long_label");
+        String a4 = a(xmlPullParser, "disabled_message");
+        String a5 = a(xmlPullParser, "component");
+        ComponentName unflattenFromString = TextUtils.isEmpty(a5) ? null : ComponentName.unflattenFromString(a5);
+        String a6 = a(xmlPullParser, "icon_resource_name");
+        String a7 = a(xmlPullParser, "icon_bitmap_path");
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        while (true) {
+            int next = xmlPullParser.next();
+            if (next == 1) {
+                goaVar = null;
+                break;
+            }
+            if (next != 2) {
+                goaVar = null;
+                if (next == 3 && xmlPullParser.getName().equals("target")) {
+                    break;
+                }
+            } else {
+                String name = xmlPullParser.getName();
+                name.getClass();
+                if (name.equals("intent")) {
+                    String a8 = a(xmlPullParser, "action");
+                    String a9 = a(xmlPullParser, "targetPackage");
+                    String a10 = a(xmlPullParser, "targetClass");
+                    if (a8 == null) {
+                        intent = null;
+                    } else {
+                        intent = new Intent(a8);
+                        if (!TextUtils.isEmpty(a9) && !TextUtils.isEmpty(a10)) {
+                            intent.setClassName(a9, a10);
+                        }
+                    }
+                    if (intent != null) {
+                        arrayList.add(intent);
+                    }
+                } else if (name.equals("categories")) {
+                    String a11 = a(xmlPullParser, "name");
+                    if (!TextUtils.isEmpty(a11)) {
+                        hashSet.add(a11);
+                    }
+                }
+            }
+        }
+        aoa aoaVar = new aoa();
+        aoaVar.a = context;
+        aoaVar.b = a;
+        aoaVar.e = a2;
+        aoaVar.m = parseInt;
+        if (!TextUtils.isEmpty(a3)) {
+            aoaVar.f = a3;
+        }
+        if (!TextUtils.isEmpty(a4)) {
+            aoaVar.g = a4;
+        }
+        if (unflattenFromString != null) {
+            aoaVar.d = unflattenFromString;
+        }
+        if (!arrayList.isEmpty()) {
+            aoaVar.c = (Intent[]) arrayList.toArray(new Intent[0]);
+        }
+        if (!hashSet.isEmpty()) {
+            rs rsVar = new rs(0);
+            rsVar.addAll(hashSet);
+            aoaVar.j = rsVar;
+        }
+        if (TextUtils.isEmpty(aoaVar.e)) {
+            wd6.i("Shortcut must have a non-empty label");
+            return goaVar;
+        }
+        Intent[] intentArr = aoaVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return new goa(aoaVar, a6, a7);
+        }
+        wd6.i("Shortcut must have an intent");
+        return goaVar;
+    }
+
+    public static void d(XmlSerializer xmlSerializer, String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        xmlSerializer.attribute(null, str, str2);
+    }
+
+    public static void e(XmlSerializer xmlSerializer, goa goaVar) {
+        xmlSerializer.startTag(null, "target");
+        aoa aoaVar = goaVar.c;
+        String str = goaVar.b;
+        String str2 = goaVar.a;
+        d(xmlSerializer, "id", aoaVar.b);
+        d(xmlSerializer, "short_label", aoaVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(aoaVar.m));
+        if (!TextUtils.isEmpty(aoaVar.f)) {
+            d(xmlSerializer, "long_label", aoaVar.f.toString());
+        }
+        if (!TextUtils.isEmpty(aoaVar.g)) {
+            d(xmlSerializer, "disabled_message", aoaVar.g.toString());
+        }
+        ComponentName componentName = aoaVar.d;
+        if (componentName != null) {
+            d(xmlSerializer, "component", componentName.flattenToString());
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            d(xmlSerializer, "icon_resource_name", str2);
+        }
+        if (!TextUtils.isEmpty(str)) {
+            d(xmlSerializer, "icon_bitmap_path", str);
+        }
+        Intent[] intentArr = aoaVar.c;
+        for (Intent intent : (Intent[]) Arrays.copyOf(intentArr, intentArr.length)) {
+            xmlSerializer.startTag(null, "intent");
+            d(xmlSerializer, "action", intent.getAction());
+            if (intent.getComponent() != null) {
+                d(xmlSerializer, "targetPackage", intent.getComponent().getPackageName());
+                d(xmlSerializer, "targetClass", intent.getComponent().getClassName());
+            }
+            xmlSerializer.endTag(null, "intent");
+        }
+        for (String str3 : aoaVar.j) {
+            if (!TextUtils.isEmpty(str3)) {
+                xmlSerializer.startTag(null, "categories");
+                d(xmlSerializer, "name", str3);
+                xmlSerializer.endTag(null, "categories");
+            }
+        }
+        xmlSerializer.endTag(null, "target");
     }
 }

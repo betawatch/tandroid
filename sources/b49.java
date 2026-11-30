@@ -1,12 +1,69 @@
 // default package
 
-import android.R;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
 
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class b49 {
-    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
-    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
-    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
-    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
-    public static final int[] e = {R.attr.color, R.attr.offset};
+public final class b49 extends InputStream {
+    public int a;
+    public int b;
+    public final /* synthetic */ d49 c;
+
+    public b49(d49 d49Var, a49 a49Var) {
+        this.c = d49Var;
+        this.a = d49Var.d(a49Var.b + 4);
+        this.b = a49Var.c;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr == null) {
+            p4d.j("buffer");
+            return 0;
+        }
+        if ((i | i2) < 0 || i2 > bArr.length - i) {
+            throw new ArrayIndexOutOfBoundsException();
+        }
+        int i3 = this.b;
+        if (i3 <= 0) {
+            return -1;
+        }
+        if (i2 > i3) {
+            i2 = i3;
+        }
+        int i4 = this.a;
+        d49 d49Var = this.c;
+        int d = d49Var.d(i4);
+        int i5 = d + i2;
+        int i6 = d49Var.b;
+        RandomAccessFile randomAccessFile = d49Var.a;
+        if (i5 <= i6) {
+            randomAccessFile.seek(d);
+            randomAccessFile.readFully(bArr, i, i2);
+        } else {
+            int i7 = i6 - d;
+            randomAccessFile.seek(d);
+            randomAccessFile.readFully(bArr, i, i7);
+            randomAccessFile.seek(16L);
+            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+        }
+        this.a = d49Var.d(this.a + i2);
+        this.b -= i2;
+        return i2;
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        d49 d49Var = this.c;
+        RandomAccessFile randomAccessFile = d49Var.a;
+        if (this.b == 0) {
+            return -1;
+        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = d49Var.d(this.a + 1);
+        this.b--;
+        return read;
+    }
 }

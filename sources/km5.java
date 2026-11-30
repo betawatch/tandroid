@@ -1,33 +1,52 @@
 // default package
 
-import android.os.IInterface;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public interface km5 extends IInterface {
-    void B(int i, byte[] bArr);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class km5 implements mm5 {
+    public IBinder a;
 
-    void E(int i, int i2, byte[] bArr);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 
-    void I(byte[] bArr);
+    @Override // mm5
+    public final void g(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 
-    void J(int i, float f);
+    @Override // mm5
+    public final void i(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 
-    void O(int i);
-
-    void m(int i, int i2, int i3, byte[] bArr);
-
-    byte[] n(int i, int i2, int i3, int i4, int i5);
-
-    void o(int i);
-
-    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
-
-    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
-
-    void w(byte[] bArr);
-
-    float y(int i, byte[] bArr);
-
-    void z(int i, int i2, int i3, int[] iArr);
+    @Override // mm5
+    public final void j(cj8 cj8Var) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(1);
+            cj8Var.writeToParcel(obtain, 0);
+            this.a.transact(3, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 }

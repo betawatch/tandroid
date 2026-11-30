@@ -1,114 +1,16 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.app.Person;
+import android.media.session.MediaSessionManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m55 implements zec {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x55 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-
-    public /* synthetic */ m55(x55 x55Var, Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.b = x55Var;
-        this.e = obj;
-        this.c = j;
-        this.d = i;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class m55 {
+    public static /* synthetic */ Person.Builder a() {
+        return new Person.Builder();
     }
 
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        final long j;
-        final int i;
-        final TL_wallet.tonConnectRequest tonconnectrequest;
-        TL_wallet.tonConnectSession tonconnectsession;
-        byte b = this.a;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                final d55 d55Var = (d55) obj3;
-                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                final x55 x55Var = this.b;
-                c cVar = x55Var.b;
-                if (tL_error == null && tonconnectpending != null) {
-                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (true) {
-                        j = this.c;
-                        i = this.d;
-                        if (i2 < size) {
-                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
-                            i2++;
-                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
-                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
-                                tonconnectrequest = tonconnectrequest3;
-                            }
-                        } else {
-                            tonconnectrequest = null;
-                        }
-                    }
-                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > x55Var.f.getCurrentTime()) {
-                        final String x = cVar.x();
-                        final byte[] bArr = cVar.D() != null ? (byte[]) cVar.D().clone() : null;
-                        cVar.E(true, false, false, new zec() { // from class: n55
-                            @Override // zec
-                            public final void a(Object obj4, Object obj5) {
-                                x55 x55Var2 = x55.this;
-                                d55 d55Var2 = d55Var;
-                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
-                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
-                                String str = x;
-                                byte[] bArr2 = bArr;
-                                long j2 = j;
-                                int i3 = i;
-                                z35 z35Var = (z35) obj4;
-                                String str2 = (String) obj5;
-                                x55Var2.getClass();
-                                if (z35Var != null && str2 == null) {
-                                    z35 b2 = z35Var.b();
-                                    Utilities.e.c(new ds0(x55Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr2, new ze2(b2, d55Var2, (byte) 24), j2, i3));
-                                } else {
-                                    x55Var2.h = false;
-                                    if (str2 == null) {
-                                        str2 = "Recovery phrase is unavailable";
-                                    }
-                                    d55Var2.a(null, str2);
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        x55Var.h = false;
-                        d55Var.a(null, "This request has expired or has already been answered");
-                        break;
-                    }
-                } else {
-                    x55Var.h = false;
-                    d55Var.a(null, x55.z(tL_error, "getPending"));
-                    break;
-                }
-                break;
-            default:
-                gfc gfcVar = (gfc) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null || !(bool instanceof TLRPC.TL_boolTrue)) {
-                    gfcVar.a(x55.z(tL_error2, "closeSession"));
-                    break;
-                } else {
-                    this.b.d(this.d, this.c, gfcVar);
-                    break;
-                }
-                break;
-        }
+    public static /* synthetic */ void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
     }
 }

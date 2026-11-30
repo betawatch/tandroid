@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class pjd implements qg1 {
-    public final hgd a;
+public final class pjd extends c4 {
+    public static final Parcelable.Creator<pjd> CREATOR = new rid((byte) 7);
+    public final String a;
 
-    public pjd(hgd hgdVar) {
-        this.a = hgdVar;
-    }
-
-    @Override // qg1
-    public final void a(cmd cmdVar) {
-        vye.i(cmdVar, "channel must not be null");
-    }
-
-    @Override // qg1
-    public final void b(cmd cmdVar) {
-        vye.i(cmdVar, "channel must not be null");
-    }
-
-    @Override // qg1
-    public final void c(cmd cmdVar) {
-        vye.i(cmdVar, "channel must not be null");
-    }
-
-    @Override // qg1
-    public final void d(cmd cmdVar) {
-        vye.i(cmdVar, "channel must not be null");
+    public pjd(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (obj instanceof pjd) {
+            return nze.a(this.a, ((pjd) obj).a);
         }
-        return obj != null && pjd.class == obj.getClass() && this.a == ((pjd) obj).a;
+        return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 1, this.a);
+        u2f.s(parcel, r);
     }
 }

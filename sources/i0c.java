@@ -1,30 +1,29 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i0c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n0c b;
-
-    public /* synthetic */ i0c(n0c n0cVar, byte b) {
-        this.a = b;
-        this.b = n0cVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public enum i0c extends p0c {
+    public i0c() {
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n0c n0cVar = this.b;
-        switch (b) {
-            case 0:
-                new an8((e) n0cVar, 11, false).show();
-                break;
-            default:
-                n0cVar.e.requestFocus();
-                gl.F3(n0cVar.e);
-                break;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        kyb kybVar = p0c.a;
+        if (d == '>') {
+            zxbVar.j();
+            zxbVar.c = kybVar;
+        } else if (d != 65535) {
+            zxbVar.m(this);
+            zxbVar.c = p0c.D0;
+        } else {
+            zxbVar.l(this);
+            zxbVar.j();
+            zxbVar.c = kybVar;
         }
     }
 }

@@ -1,50 +1,44 @@
 // default package
 
-import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ji2 implements Animator.AnimatorListener {
-    public final /* synthetic */ ki2 a;
-    public final /* synthetic */ mi2 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ji2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public ji2(mi2 mi2Var, ki2 ki2Var) {
-        this.b = mi2Var;
-        this.a = ki2Var;
+    public /* synthetic */ ji2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-        mi2 mi2Var = this.b;
-        ki2 ki2Var = this.a;
-        mi2Var.a(1.0f, ki2Var, true);
-        ki2Var.k = ki2Var.e;
-        ki2Var.l = ki2Var.f;
-        ki2Var.m = ki2Var.g;
-        ki2Var.a((ki2Var.j + 1) % ki2Var.i.length);
-        if (!mi2Var.f) {
-            mi2Var.e += 1.0f;
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ni2 ni2Var = (ni2) obj2;
+                li2 li2Var = (li2) obj;
+                ni2.b(floatValue, li2Var);
+                ni2Var.a(floatValue, li2Var, false);
+                ni2Var.invalidateSelf();
+                break;
+            case 1:
+                q7b q7bVar = (q7b) obj2;
+                q7bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q7bVar.invalidate();
+                ((oy9) obj).invalidate();
+                break;
+            default:
+                ((umc) obj2).G((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        mi2Var.f = false;
-        animator.cancel();
-        animator.setDuration(1332L);
-        animator.start();
-        if (ki2Var.n) {
-            ki2Var.n = false;
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
     }
 }

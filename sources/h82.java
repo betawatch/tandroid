@@ -1,73 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.View;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class h82 extends de0 {
-    public final g82 H;
-    public final /* synthetic */ e I;
-    public final /* synthetic */ boolean J;
-    public final /* synthetic */ kqb K;
-    public final /* synthetic */ l82 L;
+public final class h82 extends mab {
+    public final /* synthetic */ byte S = 0;
+    public final /* synthetic */ View T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h82(l82 l82Var, Context context, e eVar, boolean z, kqb kqbVar) {
-        super(context);
-        this.L = l82Var;
-        this.I = eVar;
-        this.J = z;
-        this.K = kqbVar;
-        this.H = new g82(this);
+    public h82(tec tecVar) {
+        super(null, false);
+        this.T = tecVar;
     }
 
-    @Override // de0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        long j;
-        l82 l82Var = this.L;
-        if (!l82Var.b || this.e != null) {
-            super.onDraw(canvas);
-            return;
-        }
-        g82 g82Var = this.H;
-        g82Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        g82Var.a = true;
-        g82Var.v = true;
-        g82Var.J = this.K;
-        Integer num = l82Var.c;
-        if (num != null) {
-            g82Var.z = num.intValue();
-        }
-        cv1 cv1Var = l82Var.H;
-        if (cv1Var != null) {
-            j = cv1Var.a();
-        } else {
-            e eVar = this.I;
-            j = eVar instanceof k2c ? -((k2c) eVar).a : 0L;
-        }
-        i9b.h(j, canvas, this.a, g82Var);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!this.J || !getImageReceiver().E()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-        } else {
-            accessibilityNodeInfo.setText(sc6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, sc6.M0(2131747536, null)));
+    @Override // mab
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
+        switch (b) {
+            case 0:
+                i82 i82Var = (i82) view;
+                i82Var.I.getOrCreateStoryViewer().H(i82Var.getContext(), j, new ce1(this, (byte) 20));
+                break;
+            case 1:
+                ((s69) view).b(j);
+                break;
+            default:
+                tec tecVar = (tec) view;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.getOrCreateStoryViewer().getClass();
+                    Q.getOrCreateStoryViewer().H(tecVar.getContext(), j, hab.a((ra9) tecVar.getParent()));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.L.b && this.H.a(this, motionEvent)) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h82(s69 s69Var, trb trbVar) {
+        super(trbVar, false);
+        this.T = s69Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h82(i82 i82Var) {
+        super(null, true);
+        this.T = i82Var;
     }
 }

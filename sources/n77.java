@@ -1,48 +1,86 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class n77 extends cw3 {
-    public final int[] O;
-    public final /* synthetic */ x77 P;
+public final /* synthetic */ class n77 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ FrameLayout c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n77(x77 x77Var, m77 m77Var, int i) {
-        super(i, m77Var);
-        this.P = x77Var;
-        this.O = new int[2];
+    public /* synthetic */ n77(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = z;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
     }
 
-    @Override // cw3
-    public final void g(bw3 bw3Var) {
-        x77 x77Var = this.P;
-        t77 t77Var = x77Var.K;
-        if (bw3Var != null) {
-            if (x77Var.l0 != null) {
-                bw3Var.c = true;
-                float f = (cw3.f() * gl.p) / 1.3f;
-                float f2 = f / 3.0f;
-                bw3Var.d = f2;
-                bw3Var.e = f2;
-                bw3Var.a = Utilities.i(x77Var.l0.right - (0.75f * f), gl.q.x - f, 0.0f);
-                bw3Var.b = x77Var.l0.bottom - (f / 2.0f);
-                return;
-            }
-            ec2 ec2Var = x77Var.Q;
-            if (ec2Var == null || !ec2Var.isAttachedToWindow() || x77Var.Q.getMessageObject() == null || x77Var.Q.getMessageObject().e1() != x77Var.R) {
-                return;
-            }
-            x77Var.Q.getLocationOnScreen(this.O);
-            bw3Var.c = true;
-            float f3 = (cw3.f() * gl.p) / 1.3f;
-            float f4 = f3 / 3.0f;
-            bw3Var.d = f4;
-            bw3Var.e = f4;
-            float f5 = f3 / 2.0f;
-            bw3Var.a = Utilities.i(((t77Var.getScaleX() * x77Var.Q.getTimeX()) + r9[0]) - f5, gl.q.x - f3, 0.0f);
-            bw3Var.b = ((t77Var.getScaleY() * x77Var.Q.getTimeY()) + r9[1]) - f5;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.c;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                v77 v77Var = (v77) frameLayout;
+                Context context = (Context) obj3;
+                a87 a87Var = (a87) obj2;
+                a87 a87Var2 = (a87) obj;
+                b87 b87Var = v77Var.d0;
+                e77 e77Var = b87Var.d;
+                if (!z) {
+                    new e31(b87Var, b87Var.G).Q(R.raw.star_premium_2, 36, hl.O2(xd6.M0(2131750535, null), -1, 0, new l77(v77Var, context, b2), null)).j();
+                    break;
+                } else {
+                    boolean z2 = e77Var.k;
+                    e77Var.k = !z2;
+                    b87Var.y = false;
+                    if (z2) {
+                        e77Var.l = false;
+                        if (a87Var != null) {
+                            a87Var.a(false, true);
+                        }
+                    }
+                    a87Var2.a(e77Var.k, true);
+                    v77Var.i();
+                    v77Var.l(true);
+                    break;
+                }
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj3;
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj2;
+                jw5 jw5Var = (jw5) obj;
+                wja wjaVar = ((px8) frameLayout).a;
+                if (z) {
+                    wjaVar.e.k(tL_starGiftCollection.collection_id, savedStarGift);
+                    e31.b0(wjaVar.a).R(savedStarGift.gift.getDocument(), hl.T2(xd6.a0(null, null, 2131749987, sya.u1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                } else {
+                    t0b t0bVar = wjaVar.e;
+                    int i = tL_starGiftCollection.collection_id;
+                    t0bVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(savedStarGift);
+                    t0bVar.a(i, arrayList);
+                    e31.b0(wjaVar.a).R(savedStarGift.gift.getDocument(), hl.T2(xd6.a0(null, null, 2131750346, sya.u1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                }
+                jw5Var.v();
+                wjaVar.o();
+                break;
         }
     }
 }

@@ -1,56 +1,90 @@
 // default package
 
 import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.text.TextPaint;
+import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class c57 extends fl1 {
-    public final TextPaint A2;
-    public final /* synthetic */ e57 B2;
-    public final xl0 z2;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class c57 extends is3 {
+    public final byte E;
+    public o47 F;
+    public p47 G;
+    public final byte y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c57(e57 e57Var, Context context, g57 g57Var) {
-        super(g57Var, context, false);
-        this.B2 = e57Var;
-        this.z2 = new xl0(e57Var.d, this, 10, false);
-        TextPaint textPaint = new TextPaint(1);
-        this.A2 = textPaint;
-        textPaint.setTypeface(gl.o());
-        textPaint.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
-        textPaint.setColor(-1);
+    public c57(Context context, boolean z) {
+        super(context, z);
+        if (1 == b57.a(context.getResources().getConfiguration())) {
+            this.y = (byte) 21;
+            this.E = (byte) 22;
+        } else {
+            this.y = (byte) 22;
+            this.E = (byte) 21;
+        }
     }
 
-    @Override // fl1
-    public final Paint Q(String str) {
-        if ("paintChatActionText".equals(str) || "paintChatActionText2".equals(str)) {
-            return this.A2;
-        }
-        if ("paintChatActionBackground".equals(str)) {
-            ry7 ry7Var = this.B2.h;
-            ry7Var.x0 = true;
-            boolean z = ry7Var.D0;
-            xl0 xl0Var = this.z2;
-            if (xl0Var.r != z) {
-                xl0Var.r = z;
-                if (xl0Var.i == 10) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    colorMatrix.setSaturation(1.6f);
-                    gl.m2(colorMatrix, xl0Var.r ? 0.97f : 0.92f);
-                    gl.h(colorMatrix, xl0Var.r ? 0.12f : -0.06f);
-                    xl0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                    xl0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+    @Override // is3, android.view.View
+    public final boolean onHoverEvent(MotionEvent motionEvent) {
+        i47 i47Var;
+        int i;
+        int pointToPosition;
+        int i2;
+        if (this.F != null) {
+            ListAdapter adapter = getAdapter();
+            if (adapter instanceof HeaderViewListAdapter) {
+                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
+                i = headerViewListAdapter.getHeadersCount();
+                i47Var = (i47) headerViewListAdapter.getWrappedAdapter();
+            } else {
+                i47Var = (i47) adapter;
+                i = 0;
+            }
+            p47 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= i47Var.getCount()) ? null : i47Var.getItem(i2);
+            p47 p47Var = this.G;
+            if (p47Var != item) {
+                l47 l47Var = i47Var.a;
+                if (p47Var != null) {
+                    this.F.B(l47Var, p47Var);
+                }
+                this.G = item;
+                if (item != null) {
+                    this.F.f0(l47Var, item);
                 }
             }
-            Paint c = xl0Var.c(1.0f);
-            if (c != null) {
-                return c;
+        }
+        return super.onHoverEvent(motionEvent);
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
+        if (listMenuItemView != null) {
+            if (i == this.y) {
+                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
+                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
+                }
+                return true;
+            }
+            if (i == this.E) {
+                setSelection(-1);
+                ListAdapter adapter = getAdapter();
+                (adapter instanceof HeaderViewListAdapter ? (i47) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (i47) adapter).a.c(false);
+                return true;
             }
         }
-        return super.Q(str);
+        return super.onKeyDown(i, keyEvent);
+    }
+
+    public void setHoverListener(o47 o47Var) {
+        this.F = o47Var;
+    }
+
+    @Override // is3, android.widget.AbsListView
+    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
+        super.setSelector(drawable);
     }
 }

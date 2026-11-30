@@ -1,39 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class oee extends zee {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oee(String str, String str2) {
-        super(new cee(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        if (charArray.length == 64) {
-            return;
-        }
-        q09.c();
-        throw null;
+public final class oee extends c4 {
+    public static final Parcelable.Creator<oee> CREATOR = new w7e((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
+
+    public oee(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
     }
 
-    @Override // zee
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        a8f.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            cee ceeVar = this.a;
-            char[] cArr = ceeVar.b;
-            char[] cArr2 = ceeVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
-        }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+    public final String toString() {
+        byte[] bArr = this.c;
+        String obj = (bArr == null ? "null" : Integer.valueOf(bArr.length)).toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return b00.k(sb, obj, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.c(parcel, 4, this.c);
+        u2f.l(parcel, 5, this.d);
+        u2f.s(parcel, r);
     }
 }

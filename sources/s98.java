@@ -1,174 +1,398 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class s98 extends jpa {
-    public int g0;
-    public boolean h0;
-    public final /* synthetic */ u98 i0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class s98 {
+    public TL_stories.StoryItem a = null;
+    public y9b b = null;
+    public TL_stories.StoryItem c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public CharSequence h;
+    public xab i;
+    public xab j;
+    public final /* synthetic */ t98 k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s98(u98 u98Var, Context context) {
-        super(context, null);
-        this.i0 = u98Var;
+    public s98(t98 t98Var) {
+        this.k = t98Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0089  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00b5  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c1  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00cb  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00a5  */
-    @Override // jpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        su3 su3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int i11 = this.g0;
-        int i12 = i3 - i;
-        u98 u98Var = this.i0;
-        if (i11 != i12) {
-            this.g0 = i12;
-            m8 m8Var = u98Var.J;
-            if (m8Var != null && m8Var.isShowing()) {
-                u98Var.J.d(true);
+    public final boolean a() {
+        y9b y9bVar = this.b;
+        if (y9bVar != null) {
+            return y9bVar.c.H0;
+        }
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem == null) {
+            return true;
+        }
+        if (storyItem.noforwards) {
+            return false;
+        }
+        if (!storyItem.pinned) {
+            return true;
+        }
+        TLRPC.Chat M0 = ef7.s1(this.k.s2).M0(Long.valueOf(-storyItem.dialogId));
+        return M0 == null || !M0.noforwards;
+    }
+
+    public final String b() {
+        t98 t98Var = this.k;
+        s98 s98Var = t98Var.E1;
+        if (s98Var.a == null) {
+            return null;
+        }
+        long j = t98Var.r1;
+        int i = t98Var.s2;
+        if (j > 0) {
+            TLRPC.User X1 = ef7.s1(i).X1(Long.valueOf(t98Var.r1));
+            if (jfc.p(X1) != null) {
+                return s98Var.f ? String.format(Locale.US, "https://t.me/%1$s/s/live", jfc.p(X1)) : String.format(Locale.US, "https://t.me/%1$s/s/%2$s", jfc.p(X1), Integer.valueOf(s98Var.a.id));
+            }
+            return null;
+        }
+        TLRPC.Chat M0 = ef7.s1(i).M0(Long.valueOf(-t98Var.r1));
+        if (gd2.K(M0, false) == null) {
+            return null;
+        }
+        return s98Var.f ? String.format(Locale.US, "https://t.me/%1$s/s/live", gd2.K(M0, false)) : String.format(Locale.US, "https://t.me/%1$s/s/%2$s", gd2.K(M0, false), Integer.valueOf(s98Var.a.id));
+    }
+
+    public final String c() {
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem != null) {
+            return storyItem.attachPath;
+        }
+        return null;
+    }
+
+    public final String d() {
+        TLRPC.MessageMedia messageMedia;
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem == null || (messageMedia = storyItem.media) == null) {
+            if (this.b == null) {
+                return "unknown";
+            }
+            return "uploading from " + this.b.e;
+        }
+        if (messageMedia.photo != null) {
+            StringBuilder sb = new StringBuilder("photo#");
+            sb.append(this.a.media.photo.id);
+            sb.append("at");
+            return jl9.k(sb, this.a.media.photo.dc_id, "dc");
+        }
+        if (messageMedia.document == null) {
+            return "unknown";
+        }
+        StringBuilder sb2 = new StringBuilder("doc#");
+        sb2.append(this.a.media.document.id);
+        sb2.append("at");
+        return jl9.k(sb2, this.a.media.document.dc_id, "dc");
+    }
+
+    public final xab e() {
+        TL_stories.StoryItem storyItem;
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
+        xab xabVar = this.i;
+        if (xabVar != null || (storyItem = this.a) == null) {
+            return xabVar;
+        }
+        TLRPC.Document document = storyItem.music;
+        xab xabVar2 = null;
+        if (document != null && (tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) hl.W(TLRPC.TL_documentAttributeAudio.class, document.attributes)) != null) {
+            String str = tL_documentAttributeAudio.title;
+            String str2 = tL_documentAttributeAudio.performer;
+            if (!TextUtils.isEmpty(str) || !TextUtils.isEmpty(str2)) {
+                xabVar2 = new xab();
+                xabVar2.f = true;
+                xabVar2.g = document;
+                if (TextUtils.isEmpty(str)) {
+                    xabVar2.k = new SpannableStringBuilder(xab.d()).append((CharSequence) " ").append((CharSequence) str2);
+                } else if (TextUtils.isEmpty(str2)) {
+                    xabVar2.k = new SpannableStringBuilder(xab.d()).append((CharSequence) " ").append((CharSequence) str);
+                } else {
+                    SpannableStringBuilder append = new SpannableStringBuilder(xab.d()).append((CharSequence) " ").append((CharSequence) str2);
+                    xabVar2.k = append;
+                    int length = append.length();
+                    xabVar2.k.append((CharSequence) " ・ ");
+                    xabVar2.k.setSpan(new wab(), length, xabVar2.k.length(), 33);
+                    xabVar2.k.append((CharSequence) str);
+                }
             }
         }
-        int childCount = getChildCount();
-        int emojiPadding = (gl.M(20.0f) < 0 || gl.E || gl.P1()) ? 0 : u98Var.N.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
+        this.i = xabVar2;
+        return xabVar2;
+    }
+
+    public final File f() {
+        TLRPC.Photo photo;
+        if (c() != null) {
+            return new File(c());
+        }
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem != null) {
+            TLRPC.MessageMedia messageMedia = storyItem.media;
+            int i = 0;
+            t98 t98Var = this.k;
+            if (messageMedia != null && messageMedia.getDocument() != null) {
+                zc4.H(t98Var.s2);
+                File J = zc4.J(z9b.B(t98Var.s2, this.a));
+                if (J.exists()) {
+                    return J;
                 }
-                int i15 = i14 & ep7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i15 == 16) {
-                        if (i15 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i15 != 80) {
-                            i10 = layoutParams.topMargin;
+                TLRPC.Document document = this.a.media.document;
+                if (document != null) {
+                    File J2 = zc4.J(document);
+                    if (J2.exists()) {
+                        return J2;
+                    }
+                }
+                ArrayList<TLRPC.Document> arrayList = this.a.media.alt_documents;
+                int size = arrayList.size();
+                while (i < size) {
+                    TLRPC.Document document2 = arrayList.get(i);
+                    i++;
+                    TLRPC.Document document3 = document2;
+                    if (document3 != null) {
+                        File J3 = zc4.J(document3);
+                        if (J3.exists()) {
+                            return J3;
+                        }
+                    }
+                }
+                return zc4.J(this.a.media.getDocument());
+            }
+            TLRPC.MessageMedia messageMedia2 = this.a.media;
+            if (messageMedia2 != null && (photo = messageMedia2.photo) != null) {
+                TLRPC.PhotoSize x = zc4.x(photo.sizes, ConnectionsManager.DEFAULT_DATACENTER_ID, false, null, false);
+                zc4.H(t98Var.s2);
+                File K = zc4.K(x, null, true, true);
+                if (K.exists()) {
+                    return K;
+                }
+                zc4.H(t98Var.s2);
+                return zc4.K(x, null, false, true);
+            }
+        }
+        return null;
+    }
+
+    public final xab g() {
+        ArrayList arrayList;
+        TLRPC.Chat M0;
+        TLRPC.Chat M02;
+        xab xabVar = this.j;
+        if (xabVar == null) {
+            TL_stories.StoryItem storyItem = this.a;
+            xab xabVar2 = null;
+            if (storyItem != null) {
+                int i = this.k.s2;
+                if (storyItem.fwd_from != null) {
+                    xabVar2 = new xab();
+                    xabVar2.a = i;
+                    TL_stories.StoryFwdHeader storyFwdHeader = storyItem.fwd_from;
+                    TLRPC.Peer peer = storyFwdHeader.from;
+                    if (peer != null) {
+                        long n = ig3.n(peer);
+                        xabVar2.b = Long.valueOf(n);
+                        if (n >= 0) {
+                            xabVar2.k = new SpannableStringBuilder(a77.g6()).append((CharSequence) " ").append((CharSequence) jfc.r(ef7.s1(i).X1(Long.valueOf(n))));
                         } else {
-                            i8 = me4.f(i4, emojiPadding, i2, measuredHeight3);
-                            i9 = layoutParams.bottomMargin;
+                            TLRPC.Chat M03 = ef7.s1(i).M0(Long.valueOf(-n));
+                            xabVar2.k = new SpannableStringBuilder(gd2.V(M03) ? a77.F() : a77.m2()).append((CharSequence) " ").append((CharSequence) (M03 != null ? M03.title : ""));
                         }
-                        su3Var = u98Var.N;
-                        if (su3Var != null && su3Var.l(childAt)) {
-                            if (gl.P1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
+                    } else if (storyFwdHeader.from_name != null) {
+                        xabVar2.k = new SpannableStringBuilder(a77.g6()).append((CharSequence) " ").append((CharSequence) storyItem.fwd_from.from_name);
                     }
-                    i10 = i8 - i9;
-                    su3Var = u98Var.N;
-                    if (su3Var != null) {
-                        if (gl.P1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
+                    xabVar2.f = true;
+                    TL_stories.StoryFwdHeader storyFwdHeader2 = storyItem.fwd_from;
+                    if ((storyFwdHeader2.flags & 4) != 0) {
+                        xabVar2.c = Integer.valueOf(storyFwdHeader2.story_id);
                     }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
+                    xabVar2.c();
+                } else if (storyItem.media_areas != null) {
+                    TL_stories.TL_mediaAreaChannelPost tL_mediaAreaChannelPost = null;
+                    while (r2 < storyItem.media_areas.size()) {
+                        if (storyItem.media_areas.get(r2) instanceof TL_stories.TL_mediaAreaChannelPost) {
+                            tL_mediaAreaChannelPost = (TL_stories.TL_mediaAreaChannelPost) storyItem.media_areas.get(r2);
+                        }
+                        r2++;
+                    }
+                    if (tL_mediaAreaChannelPost != null && (M02 = ef7.s1(i).M0(Long.valueOf(tL_mediaAreaChannelPost.channel_id))) != null) {
+                        xabVar2 = new xab();
+                        xabVar2.b = Long.valueOf(-M02.id);
+                        xabVar2.e = true;
+                        xabVar2.a = i;
+                        xabVar2.f = true;
+                        xabVar2.d = Integer.valueOf(tL_mediaAreaChannelPost.msg_id);
+                        xabVar2.k = new SpannableStringBuilder(gd2.V(M02) ? a77.F() : a77.m2()).append((CharSequence) " ").append((CharSequence) M02.title);
+                    }
                 }
-                i7 = i5 - i6;
-                if (i15 == 16) {
+                this.j = xabVar2;
+                return xabVar2;
+            }
+            y9b y9bVar = this.b;
+            if (y9bVar != null) {
+                zbb zbbVar = y9bVar.c;
+                if (zbbVar != null) {
+                    if (zbbVar.n) {
+                        xabVar2 = new xab();
+                        xabVar2.k = zbbVar.p;
+                        String str = zbbVar.s;
+                        xabVar2.l = str;
+                        xabVar2.f = TextUtils.isEmpty(str);
+                    } else if (zbbVar.u && (arrayList = zbbVar.v) != null && arrayList.size() > 0) {
+                        a77 a77Var = (a77) zbbVar.v.get(0);
+                        long p = zbb.p(a77Var);
+                        if (p < 0 && (M0 = ef7.s1(a77Var.K1).M0(Long.valueOf(-p))) != null) {
+                            xabVar2 = new xab();
+                            xabVar2.b = Long.valueOf(p);
+                            xabVar2.e = true;
+                            xabVar2.a = a77Var.K1;
+                            xabVar2.f = true;
+                            Boolean C = zbb.C(a77Var);
+                            xabVar2.d = Integer.valueOf(C != null ? C.booleanValue() ? a77Var.k.fwd_from.channel_post : a77Var.e1() : 0);
+                            xabVar2.k = new SpannableStringBuilder(gd2.V(M0) ? a77.F() : a77.m2()).append((CharSequence) " ").append((CharSequence) M0.title);
+                        }
+                    }
                 }
-                i10 = i8 - i9;
-                su3Var = u98Var.N;
-                if (su3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                this.j = xabVar2;
+                return xabVar2;
             }
         }
-        R();
+        return xabVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        s98 s98Var;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = gl.M(20.0f);
-        int i4 = 0;
-        u98 u98Var = this.i0;
-        if (M < 0) {
-            this.h0 = true;
-            u98Var.N.j();
-            this.h0 = false;
-        } else if (!gl.E) {
-            size2 -= u98Var.N.getEmojiPadding();
-            i2 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
+    public final boolean h() {
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.Document document;
+        if (!this.e) {
+            return false;
         }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                su3 su3Var = u98Var.N;
-                if (su3Var == null || !su3Var.l(childAt)) {
-                    s98Var = this;
-                    i3 = i;
-                    s98Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = s98Var;
-                    i = i3;
-                } else if (!gl.E && !gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(gl.P1() ? 200.0f : 320.0f), this.getPaddingTop() + (size2 - gl.m)), TLObject.FLAG_30));
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - gl.m), TLObject.FLAG_30));
-                }
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem == null || (messageMedia = storyItem.media) == null || (document = messageMedia.getDocument()) == null) {
+            if (this.b != null) {
+                return !r5.c.Y;
             }
-            s98Var = this;
-            i3 = i;
-            i4++;
-            this = s98Var;
-            i = i3;
+            return true;
         }
+        for (int i = 0; i < document.attributes.size(); i++) {
+            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
+            if ((documentAttribute instanceof TLRPC.TL_documentAttributeVideo) && documentAttribute.nosound) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h0) {
+    public final boolean i(long j) {
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem == null) {
+            return false;
+        }
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        return (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) && j == ((TLRPC.TL_messageMediaVideoStream) messageMedia).call.id;
+    }
+
+    public final boolean j() {
+        String str;
+        TLRPC.MessageMedia messageMedia;
+        y9b y9bVar = this.b;
+        if (y9bVar != null) {
+            return y9bVar.s;
+        }
+        TL_stories.StoryItem storyItem = this.a;
+        if (storyItem != null && (messageMedia = storyItem.media) != null && messageMedia.getDocument() != null) {
+            TLRPC.Document document = this.a.media.getDocument();
+            return a77.J4(document) || "video/mp4".equals(document.mime_type);
+        }
+        TL_stories.StoryItem storyItem2 = this.a;
+        if (storyItem2 == null || storyItem2.media != null || (str = storyItem2.attachPath) == null) {
+            return false;
+        }
+        return str.toLowerCase().endsWith(".mp4");
+    }
+
+    public final void k(TL_stories.StoryItem storyItem) {
+        TLRPC.MessageMedia messageMedia;
+        this.a = storyItem;
+        this.j = null;
+        this.i = null;
+        this.b = null;
+        this.d = storyItem instanceof TL_stories.TL_storyItemSkipped;
+        this.e = j();
+        TL_stories.StoryItem storyItem2 = this.a;
+        this.f = (storyItem2 == null || (messageMedia = storyItem2.media) == null || !(messageMedia instanceof TLRPC.TL_messageMediaVideoStream)) ? false : true;
+    }
+
+    public final void l() {
+        int i;
+        this.g = false;
+        t98 t98Var = this.k;
+        d98 d98Var = t98Var.A0;
+        s98 s98Var = t98Var.E1;
+        y9b y9bVar = s98Var.b;
+        if (y9bVar != null) {
+            CharSequence charSequence = y9bVar.c.C0;
+            this.h = charSequence;
+            CharSequence m = bw3.m(charSequence, d98Var.b0.getPaint().getFontMetricsInt(), false, null, 0);
+            this.h = m;
+            SpannableStringBuilder spannableStringBuilder = m == null ? new SpannableStringBuilder() : SpannableStringBuilder.valueOf(m);
+            TLRPC.User X1 = ef7.s1(t98Var.s2).X1(Long.valueOf(t98Var.r1));
+            if (t98Var.r1 < 0 || ef7.s1(t98Var.s2).m5(X1)) {
+                a77.d(spannableStringBuilder, true);
+                return;
+            }
             return;
         }
-        super.requestLayout();
+        TL_stories.StoryItem storyItem = s98Var.a;
+        if (storyItem != null) {
+            if (!storyItem.translated || storyItem.translatedText == null || !TextUtils.equals(storyItem.translatedLng, p7c.H0())) {
+                String str = s98Var.a.caption;
+                this.h = str;
+                CharSequence m2 = bw3.m(str, d98Var.b0.getPaint().getFontMetricsInt(), false, null, 0);
+                this.h = m2;
+                if (m2 == null || s98Var.a.entities == null) {
+                    return;
+                }
+                SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a77.A5(new SpannableStringBuilder(s98Var.a.caption), s98Var.a.entities, d98Var.b0.getPaint().getFontMetricsInt(), false));
+                SpannableStringBuilder.valueOf(bw3.m(valueOf, d98Var.b0.getPaint().getFontMetricsInt(), false, null, 0));
+                i = (t98Var.r1 < 0 || ef7.s1(t98Var.s2).m5(ef7.s1(t98Var.s2).X1(Long.valueOf(t98Var.r1)))) ? 1 : 0;
+                if (i != 0) {
+                    a77.d(valueOf, true);
+                }
+                a77.b(valueOf, s98Var.a.entities, false, true, true, false, i ^ 1);
+                this.h = valueOf;
+                return;
+            }
+            this.g = true;
+            TLRPC.TL_textWithEntities tL_textWithEntities = s98Var.a.translatedText;
+            String str2 = tL_textWithEntities.text;
+            this.h = str2;
+            CharSequence m3 = bw3.m(str2, d98Var.b0.getPaint().getFontMetricsInt(), false, null, 0);
+            this.h = m3;
+            if (m3 == null || tL_textWithEntities.entities == null) {
+                return;
+            }
+            SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(a77.A5(new SpannableStringBuilder(tL_textWithEntities.text), tL_textWithEntities.entities, d98Var.b0.getPaint().getFontMetricsInt(), false));
+            SpannableStringBuilder.valueOf(bw3.m(valueOf2, d98Var.b0.getPaint().getFontMetricsInt(), false, null, 0));
+            i = (t98Var.r1 < 0 || ef7.s1(t98Var.s2).m5(ef7.s1(t98Var.s2).X1(Long.valueOf(t98Var.r1)))) ? 1 : 0;
+            if (i != 0) {
+                a77.d(valueOf2, true);
+            }
+            a77.b(valueOf2, tL_textWithEntities.entities, false, true, true, false, i ^ 1);
+            this.h = valueOf2;
+        }
     }
 }

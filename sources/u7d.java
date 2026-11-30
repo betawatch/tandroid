@@ -1,50 +1,148 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class u7d extends h7d {
-    @Override // h7d
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) m7d.a(parcel);
-            m7d.b(parcel);
-            e(bundle);
-            return true;
-        }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) m7d.a(parcel);
-            m7d.b(parcel);
-            c(bundle2);
-            return true;
-        }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) m7d.a(parcel);
-            m7d.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) m7d.a(parcel);
-        m7d.b(parcel);
-        b(bundle4);
-        return true;
+public final class u7d implements ServiceConnection {
+    public final Context a;
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
+    public r7d e;
+    public boolean f;
+
+    public u7d(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new nt7("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
     }
 
-    public abstract void b(Bundle bundle);
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
+        }
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
+            }
+            r7d r7dVar = this.e;
+            if (r7dVar == null || !r7dVar.isBinderAlive()) {
+                c();
+                return;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
+            }
+            this.e.a((t7d) this.d.poll());
+        }
+    }
 
-    public abstract void c(Bundle bundle);
+    public final synchronized Task b(Intent intent) {
+        t7d t7dVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+        }
+        t7dVar = new t7d(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        t7dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dxb(scheduledThreadPoolExecutor.schedule(new s7d(t7dVar, (byte) 0), 20L, TimeUnit.SECONDS), (byte) 26));
+        this.d.add(t7dVar);
+        a();
+        return t7dVar.b.getTask();
+    }
 
-    public abstract void d(Bundle bundle);
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        u7d u7dVar;
+        ArrayDeque arrayDeque;
+        o15 F;
+        Context context;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
+            sb.append(!this.f);
+            Log.d("FirebaseMessaging", sb.toString());
+        }
+        if (this.f) {
+            return;
+        }
+        this.f = true;
+        try {
+            F = o15.F();
+            context = this.a;
+            u7dVar = this;
+            try {
+            } catch (SecurityException e) {
+                e = e;
+                Log.e("FirebaseMessaging", "Exception while binding the service", e);
+                u7dVar.f = false;
+                while (true) {
+                    arrayDeque = u7dVar.d;
+                    if (!arrayDeque.isEmpty()) {
+                    }
+                    ((t7d) arrayDeque.poll()).b.trySetResult(null);
+                }
+            }
+        } catch (SecurityException e2) {
+            e = e2;
+            u7dVar = this;
+        }
+        if (F.L(context, context.getClass().getName(), this.b, u7dVar, 65)) {
+            return;
+        }
+        Log.e("FirebaseMessaging", "binding to the service failed");
+        u7dVar.f = false;
+        while (true) {
+            arrayDeque = u7dVar.d;
+            if (!arrayDeque.isEmpty()) {
+                return;
+            } else {
+                ((t7d) arrayDeque.poll()).b.trySetResult(null);
+            }
+        }
+    }
 
-    public abstract void e(Bundle bundle);
+    @Override // android.content.ServiceConnection
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+        }
+        this.f = false;
+        if (iBinder instanceof r7d) {
+            this.e = (r7d) iBinder;
+            a();
+            return;
+        }
+        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+        ArrayDeque arrayDeque = this.d;
+        while (!arrayDeque.isEmpty()) {
+            ((t7d) arrayDeque.poll()).b.trySetResult(null);
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+        }
+        a();
+    }
 }

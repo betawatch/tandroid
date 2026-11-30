@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class cae implements us7 {
-    public static final cae a = new cae();
+public final class cae extends dbf {
+    public final gbb a = new gbb((byte) 17);
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // dbf
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        gbb gbbVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) gbbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) gbbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw null;
+        List<Throwable> list = (List) concurrentHashMap.get(new r9e(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

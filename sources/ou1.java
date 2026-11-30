@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ou1 extends View {
     public final ArrayList a;
@@ -47,7 +47,7 @@ public final class ou1 extends View {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         cv1 cv1Var = this.c;
-        cv1Var.od = true;
+        cv1Var.rd = true;
         ArrayList arrayList = this.b;
         int size = arrayList.size();
         int i = 0;
@@ -57,7 +57,7 @@ public final class ou1 extends View {
             ((View) obj).setVisibility(0);
         }
         arrayList.clear();
-        cv1Var.od = false;
+        cv1Var.rd = false;
     }
 
     @Override // android.view.View
@@ -65,7 +65,7 @@ public final class ou1 extends View {
         super.onDetachedFromWindow();
         a();
         cv1 cv1Var = this.c;
-        cv1Var.od = true;
+        cv1Var.rd = true;
         ArrayList arrayList = this.a;
         int size = arrayList.size();
         int i = 0;
@@ -78,7 +78,7 @@ public final class ou1 extends View {
                 this.b.add(view);
             }
         }
-        cv1Var.od = false;
+        cv1Var.rd = false;
     }
 
     @Override // android.view.View

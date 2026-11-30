@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class e1f implements us7 {
-    public static final e1f a = new e1f();
-
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
+public final class e1f extends g0f {
+    @Override // g0f
+    public final void a(uwe uweVar, uwe uweVar2, long j) {
+        rye ryeVar = (rye) p9f.l(uweVar, j);
+        rye ryeVar2 = (rye) p9f.l(uweVar2, j);
+        int size = ryeVar.size();
+        int size2 = ryeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!ryeVar.zza()) {
+                ryeVar = ryeVar.zza(size2 + size);
+            }
+            ryeVar.addAll(ryeVar2);
+        }
+        if (size > 0) {
+            ryeVar2 = ryeVar;
+        }
+        p9f.d(j, uweVar, ryeVar2);
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // g0f
+    public final void b(long j, Object obj) {
+        ((rye) p9f.l(obj, j)).zzb();
     }
 }

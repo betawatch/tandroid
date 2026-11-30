@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class r50 implements us7 {
+public final class r50 implements cu7 {
     public static final r50 a = new r50();
-    public static final ob4 b = ob4.c("pid");
-    public static final ob4 c = ob4.c("processName");
-    public static final ob4 d = ob4.c("reasonCode");
-    public static final ob4 e = ob4.c("importance");
-    public static final ob4 f = ob4.c("pss");
-    public static final ob4 g = ob4.c("rss");
-    public static final ob4 h = ob4.c("timestamp");
-    public static final ob4 i = ob4.c("traceFile");
-    public static final ob4 j = ob4.c("buildIdMappingForArch");
+    public static final ub4 b = ub4.c("pid");
+    public static final ub4 c = ub4.c("processName");
+    public static final ub4 d = ub4.c("reasonCode");
+    public static final ub4 e = ub4.c("importance");
+    public static final ub4 f = ub4.c("pss");
+    public static final ub4 g = ub4.c("rss");
+    public static final ub4 h = ub4.c("timestamp");
+    public static final ub4 i = ub4.c("traceFile");
+    public static final ub4 j = ub4.c("buildIdMappingForArch");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        lz2 lz2Var = (lz2) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.e(b, ((f80) lz2Var).a);
-        f80 f80Var = (f80) lz2Var;
-        vs7Var.a(c, f80Var.b);
-        vs7Var.e(d, f80Var.c);
-        vs7Var.e(e, f80Var.d);
-        vs7Var.g(f, f80Var.e);
-        vs7Var.g(g, f80Var.f);
-        vs7Var.g(h, f80Var.g);
-        vs7Var.a(i, f80Var.h);
-        vs7Var.a(j, f80Var.i);
+        mz2 mz2Var = (mz2) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.e(b, ((f80) mz2Var).a);
+        f80 f80Var = (f80) mz2Var;
+        du7Var.a(c, f80Var.b);
+        du7Var.e(d, f80Var.c);
+        du7Var.e(e, f80Var.d);
+        du7Var.g(f, f80Var.e);
+        du7Var.g(g, f80Var.f);
+        du7Var.g(h, f80Var.g);
+        du7Var.a(i, f80Var.h);
+        du7Var.a(j, f80Var.i);
     }
 }

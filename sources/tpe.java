@@ -1,67 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class tpe extends p9e {
-    private static final tpe zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        tpe tpeVar = new tpe();
-        zzb = tpeVar;
-        p9e.k(tpe.class, tpeVar);
-    }
-
-    public static void o(tpe tpeVar, rre rreVar) {
-        tpeVar.zzh = rreVar.a;
-        tpeVar.zzd |= 2;
-    }
-
-    public static /* synthetic */ void p(tpe tpeVar, tve tveVar) {
-        tpeVar.zzf = tveVar;
-        tpeVar.zze = 4;
-    }
-
-    public static /* synthetic */ void q(tpe tpeVar, rye ryeVar) {
-        tpeVar.zzf = ryeVar;
-        tpeVar.zze = 3;
-    }
-
-    public static /* synthetic */ void r(tpe tpeVar, int i) {
-        tpeVar.zzg = i - 1;
-        tpeVar.zzd |= 1;
-    }
-
-    public static bpe s() {
-        return (bpe) zzb.f();
-    }
-
-    @Override // p9e
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class tpe {
+    public static ib4 a(long j, int i, long j2, float f, float f2, float f3, float f4, hb4 hb4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 <= 0.0f || max >= min) {
+            return null;
         }
-        if (i2 == 2) {
-            return new iie(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", lyd.c, zte.class, rye.class, tve.class, "zzh", lyd.e});
+        float f6 = f2 - f;
+        if (min - max >= Math.min(f6, f5) / 2.0f) {
+            return new ib4(j, i, j2, max - f, min - f, f6, f5, hb4Var);
         }
-        if (i2 == 3) {
-            return new tpe();
-        }
-        if (i2 == 4) {
-            return new bpe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return null;
     }
 
-    public final tve n() {
-        return this.zze == 4 ? (tve) this.zzf : tve.o();
+    public static String b(String str, boolean z) {
+        if (str == null) {
+            return null;
+        }
+        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
+        String lowerCase2 = str.toLowerCase();
+        if (str.startsWith("@") || lowerCase.equals("tg")) {
+            return "in_app";
+        }
+        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
+            return null;
+        }
+        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
     }
 }

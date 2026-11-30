@@ -1,30 +1,38 @@
 // default package
 
-import com.google.android.gms.location.LocationRequest;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class q15 implements pk5 {
-    public LocationRequest a;
+public final /* synthetic */ class q15 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ az3 b;
+    public final /* synthetic */ int c;
 
-    public final void a() {
-        this.a.c = 1000L;
+    public /* synthetic */ q15(az3 az3Var, int i, byte b) {
+        this.a = b;
+        this.b = az3Var;
+        this.c = i;
     }
 
-    public final void b() {
-        LocationRequest locationRequest = this.a;
-        long j = locationRequest.c;
-        long j2 = locationRequest.b;
-        if (j == j2 / 6) {
-            locationRequest.c = 166L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        az3 az3Var = this.b;
+        switch (b) {
+            case 0:
+                oy6 oy6Var = ((s15) ((cn3) az3Var.f).d).d;
+                if (oy6Var != null) {
+                    oy6Var.j(i);
+                    break;
+                }
+                break;
+            default:
+                oy6 oy6Var2 = ((s15) ((cn3) az3Var.f).d).d;
+                if (oy6Var2 != null) {
+                    oy6Var2.k(i);
+                    break;
+                }
+                break;
         }
-        if (locationRequest.r == j2) {
-            locationRequest.r = 1000L;
-        }
-        locationRequest.b = 1000L;
-    }
-
-    public final void c() {
-        this.a.a = 100;
     }
 }

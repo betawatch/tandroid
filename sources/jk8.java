@@ -2,75 +2,96 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class jk8 extends ec2 {
-    private final Path Md;
-    public final Paint Nd;
-    public final /* synthetic */ byte[] Od;
-    public final /* synthetic */ int Pd;
-    public final /* synthetic */ int Qd;
-    public final /* synthetic */ lk8 Rd;
+public final class jk8 extends View {
+    public final Drawable a;
+    public final fm0 b;
+    public final byte c;
+    public kk8 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jk8(lk8 lk8Var, Context context, int i, kqb kqbVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, kqbVar);
-        this.Rd = lk8Var;
-        this.Od = bArr;
-        this.Pd = i2;
-        this.Qd = i3;
-        this.Md = new Path();
-        this.Nd = new Paint(1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public jk8(Context context, int i) {
+        super(context);
+        this.b = new fm0(380L, this, v43.h);
+        this.c = i;
+        Drawable e = b00.e(context, R.drawable.outline_poll_attach_24);
+        this.a = e;
+        vsb.x(this, e, xrb.o7, null, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // ec2
-    public final void j1(Canvas canvas) {
-        this.S4 = 0;
-        this.T4 = this.Q4.size() - 1;
-        this.U4 = (-gl.M(7.0f)) * this.Rd.E;
-        super.j1(canvas);
-    }
-
-    @Override // ec2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int Y1 = Y1(this.Od);
-        float X1 = X1(Y1);
-        float W1 = W1(Y1);
-        RectF rectF = gl.P;
-        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
-        float f = rectF.top;
-        float M = gl.M(3.0f);
-        lk8 lk8Var = this.Rd;
-        rectF.top = gl.S1(M, lk8Var.W ? -gl.M(3.0f) : 0.0f, lk8Var.E) + f;
-        float f2 = rectF.bottom;
-        boolean z = lk8Var.W;
-        float M2 = gl.M(3.0f);
-        if (!z) {
-            M2 = gl.S1(M2, 0.0f, lk8Var.E);
+    public final void a(kk8 kk8Var, boolean z) {
+        kk8 kk8Var2;
+        kk8 kk8Var3;
+        this.b.a(kk8Var != null, z);
+        if (isAttachedToWindow() && (kk8Var3 = this.d) != null) {
+            kk8Var3.b();
         }
-        rectF.bottom = f2 + M2;
-        this.Md.rewind();
-        this.Md.addRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Nd;
-        paint.setColor(0);
-        paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(0.66f), pqb.p1(lk8Var.E * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
-        canvas.clipPath(this.Md);
-        d1(canvas);
-        canvas.restore();
+        this.d = kk8Var;
+        if (!isAttachedToWindow() || (kk8Var2 = this.d) == null) {
+            return;
+        }
+        kk8Var2.a(this);
     }
 
-    @Override // ec2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Pd, this.Qd);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kk8 kk8Var = this.d;
+        if (kk8Var != null) {
+            kk8Var.a(this);
+        }
     }
 
-    @Override // ec2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        kk8 kk8Var = this.d;
+        if (kk8Var != null) {
+            kk8Var.b();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = hl.M(f3);
+            int width2 = (getWidth() - M) / 2;
+            int height2 = (getHeight() - M) / 2;
+            canvas.save();
+            canvas.translate(width2, height2);
+            canvas.scale(f, f, hl.M(f3) / 2.0f, hl.M(f3) / 2.0f);
+            kk8 kk8Var = this.d;
+            if (kk8Var != null) {
+                kk8Var.c(canvas, hl.M(f3), hl.M(f3));
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = hl.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

@@ -1,87 +1,110 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ho8 extends FrameLayout {
-    public float a;
-    public final go8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final /* synthetic */ um8 w;
+public final class ho8 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final v86 c;
+    public LinearLayout d;
+    public final zx7 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final /* synthetic */ io8 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ho8(um8 um8Var, Context context) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, ho8] */
+    /* JADX WARN: Type inference failed for: r15v10, types: [qp8] */
+    /* JADX WARN: Type inference failed for: r15v9, types: [wn8] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [xjc] */
+    public ho8(io8 io8Var, Context context, int i) {
         super(context);
-        this.w = um8Var;
-        this.f = true;
-        go8 go8Var = new go8(this, context);
-        this.b = go8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(go8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(go8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
+        lg0 lg0Var;
+        this.n = io8Var;
+        byte b = 1;
+        setOrientation(1);
+        fp8 fp8Var = (fp8) io8Var.n1.get(i);
+        byte b2 = fp8Var.a;
+        byte b3 = 0;
+        if (b2 == 0) {
+            lg0 eq3Var = new eq3(context, io8Var.J0);
+            eq3Var.b.setOnScrollListener(new bo8(io8Var, b));
+            lg0Var = eq3Var;
+        } else if (b2 == 14 || b2 == 28) {
+            lg0 x94Var = new x94(b2 == 28 ? 1 : 0, io8Var.J0, context);
+            x94Var.b.setOnScrollListener(new bo8(io8Var, b3));
+            lg0Var = x94Var;
+        } else {
+            lg0Var = b2 == 5 ? new co8(context, io8Var.a) : b2 == 10 ? new wn8(context, io8Var.J0) : new xjc(context, io8Var.w1, io8Var.a, fp8Var.a, io8Var.J0);
+        }
+        this.f = lg0Var;
+        addView(lg0Var);
+        this.e = lg0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i2 = xrb.j5;
+        se4.x(textView, i2, io8Var.J0, 1, 20.0f);
+        addView(textView, rwe.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        v86 v86Var = new v86(context, null);
+        this.c = v86Var;
+        v86Var.setGravity(1);
+        v86Var.setTextSize(1, 15.0f);
+        vsb.X(v86Var, i2, io8Var.J0);
+        if (!io8Var.y1) {
+            v86Var.setLines(2);
+        }
+        addView(v86Var, rwe.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
         setClipChildren(false);
-        addView(go8Var, que.e(-1, -2, 21));
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.e;
-        go8 go8Var = this.b;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                this.h = z2 ? 1.0f : 0.0f;
-            }
-            go8Var.invalidate();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.f) {
+            return super.drawChild(canvas, view, j);
         }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                this.n = z ? 1.0f : 0.0f;
-            }
-            go8Var.invalidate();
+        if (view instanceof lg0) {
+            setTranslationY(0.0f);
+            return super.drawChild(canvas, view, j);
         }
+        setTranslationY(this.n.F1);
+        canvas.save();
+        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.s3 * 0.6f);
-        go8 go8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = go8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = go8Var.getLayoutParams();
-        int M = i3 - gl.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof lg0;
+        io8 io8Var = this.n;
+        if (z) {
+            ((lg0) viewGroup).setTopOffset(io8Var.F1);
+        }
+        viewGroup.getLayoutParams().height = io8Var.t1;
+        v86 v86Var = this.c;
+        v86Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - hl.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = hl.M(16.0f);
+            textView.setVisibility(8);
+            v86Var.setVisibility(8);
+            super.onMeasure(i, i2);
+        }
     }
 }

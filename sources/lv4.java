@@ -1,42 +1,54 @@
 // default package
 
-import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class lv4 extends vm5 {
-    public final String b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class lv4 {
+    public final byte a;
+    public final int b;
     public final String c;
-    public final String d;
-    public final byte[] e;
+    public final ou4 d;
+    public ou4[] e;
+    public int f;
+    public int g = -1;
 
-    public lv4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lv4(int i, int i2, String str, ou4 ou4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = ou4Var;
+        this.e = new ou4[Math.max(1, i3)];
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(ou4 ou4Var) {
+        if (ou4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        if (obj == null || lv4.class != obj.getClass()) {
-            return false;
+        int i = this.f;
+        ou4[] ou4VarArr = this.e;
+        if (i == ou4VarArr.length) {
+            ou4VarArr = (ou4[]) Arrays.copyOf(ou4VarArr, i << 1);
+            this.e = ou4VarArr;
         }
-        lv4 lv4Var = (lv4) obj;
-        return Objects.equals(this.b, lv4Var.b) && this.c.equals(lv4Var.c) && this.d.equals(lv4Var.d) && Arrays.equals(this.e, lv4Var.e);
+        int i2 = this.f;
+        this.f = i2 + 1;
+        ou4VarArr[i2] = ou4Var;
     }
 
-    public final int hashCode() {
-        String str = this.b;
-        return Arrays.hashCode(this.e) + ks2.j(ks2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
-    }
-
-    @Override // vm5
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    public final lu4 b(boolean z) {
+        ou4[] ou4VarArr;
+        int i;
+        int i2;
+        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
+            int i3 = this.f;
+            ou4[] ou4VarArr2 = this.e;
+            ou4VarArr = i3 == ou4VarArr2.length ? ou4VarArr2 : (ou4[]) Arrays.copyOf(ou4VarArr2, i3);
+        } else {
+            ou4[] ou4VarArr3 = this.e;
+            ou4VarArr = nv4.d(ou4VarArr3, i, ou4VarArr3, i, i2);
+        }
+        return new lu4(this.a, this.b, this.c, this.d, ou4VarArr);
     }
 }

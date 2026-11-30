@@ -1,116 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class j19 extends HorizontalScrollView {
-    public ka8 a;
-    public r19 b;
-    public final drb c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final /* synthetic */ x19 h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class j19 extends c4 {
+    public static final Parcelable.Creator<j19> CREATOR = new bed(24);
+    public final String a;
+    public final String b;
+    public final wje c;
+    public final b50 d;
+    public final a50 e;
+    public final c50 f;
+    public final y40 h;
+    public final String n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j19(x19 x19Var, Activity activity) {
-        super(activity);
-        this.h = x19Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        drb drbVar = new drb((byte) 12, activity, this);
-        this.c = drbVar;
-        drbVar.setOrientation(0);
-        drbVar.setGravity(16);
-        drbVar.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        addView(drbVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public j19(String str, String str2, byte[] bArr, b50 b50Var, a50 a50Var, c50 c50Var, y40 y40Var, String str3) {
+        wje o = bArr == null ? null : wje.o(bArr.length, bArr);
+        boolean z = false;
+        r0f.a("Must provide a response object.", (b50Var != null && a50Var == null && c50Var == null) || (b50Var == null && a50Var != null && c50Var == null) || (b50Var == null && a50Var == null && c50Var != null));
+        if (c50Var != null || (str != null && o != null)) {
+            z = true;
+        }
+        r0f.a("Must provide id and rawId if not an error response.", z);
+        this.a = str;
+        this.b = str2;
+        this.c = o;
+        this.d = b50Var;
+        this.e = a50Var;
+        this.f = c50Var;
+        this.h = y40Var;
+        this.n = str3;
     }
 
-    public final void a(int i, boolean z) {
-        if (i == this.e || i < 0) {
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof j19)) {
+            return false;
         }
-        drb drbVar = this.c;
-        if (i < drbVar.getChildCount()) {
-            this.e = i;
-            if (!z) {
-                this.f = Float.NaN;
-            }
-            View childAt = drbVar.getChildAt(i);
-            int left = childAt.getLeft() - gl.M(30.0f);
-            int M = gl.M(30.0f) + childAt.getRight();
-            if (left >= getScrollX()) {
-                if (M > getWidth() + getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(M - getWidth(), 0);
-                    } else {
-                        scrollTo(M - getWidth(), 0);
-                    }
-                }
-            } else if (z) {
-                smoothScrollTo(left, 0);
-            } else {
-                scrollTo(left, 0);
-            }
-            drbVar.invalidate();
-        }
+        j19 j19Var = (j19) obj;
+        return nze.a(this.a, j19Var.a) && nze.a(this.b, j19Var.b) && nze.a(this.c, j19Var.c) && nze.a(this.d, j19Var.d) && nze.a(this.e, j19Var.e) && nze.a(this.f, j19Var.f) && nze.a(this.h, j19Var.h) && nze.a(this.n, j19Var.n);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        ka8 ka8Var = this.a;
-        if (ka8Var != null) {
-            canvas2 = canvas;
-            ((z19) ka8Var.b).i0(canvas2, (j19) ka8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        r19 r19Var = this.b;
-        if (r19Var != null) {
-            float scrollX = getScrollX();
-            float width = getWidth() + getScrollX();
-            float height = getHeight();
-            z19 z19Var = r19Var.a;
-            RectF rectF = z19Var.q0;
-            float f = z19Var.b0;
-            rectF.set(scrollX + f, 0.0f + z19Var.c0, width - f, height - z19Var.d0);
-            z19Var.p0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
     }
 
-    public void setSections(ArrayList<h19> arrayList) {
-        drb drbVar = this.c;
-        drbVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            h19 h19Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = h19Var.a;
-            i19 i19Var = new i19(this.h, context, b, b == 2 ? (TLRPC.Document) h19Var.c.get(0) : null);
-            i19Var.setOnClickListener(new w0(this, i, (byte) 20));
-            i19Var.setContentDescription(h19Var.b);
-            drbVar.addView(i19Var, new LinearLayout.LayoutParams(gl.M(34.0f), gl.M(30.0f)));
-        }
-        this.e = -1;
-        this.f = Float.NaN;
+    public final String toString() {
+        wje wjeVar = this.c;
+        String b = hxd.b(wjeVar == null ? null : wjeVar.p());
+        String valueOf = String.valueOf(this.d);
+        String valueOf2 = String.valueOf(this.e);
+        String valueOf3 = String.valueOf(this.f);
+        String valueOf4 = String.valueOf(this.h);
+        StringBuilder m = irb.m("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
+        uv6.v(m, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
+        uv6.v(m, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
+        m.append(valueOf4);
+        m.append(", \n authenticatorAttachment='");
+        m.append(this.n);
+        m.append("'}");
+        return m.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        tre.a.a();
+        throw null;
     }
 }

@@ -1,18 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class sl6 implements bt4 {
-    public final /* synthetic */ hk4 a;
-    public final /* synthetic */ Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public sl6(hk4 hk4Var, Object obj) {
-        this.a = hk4Var;
-        this.b = obj;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class sl6 extends de0 {
+    public final /* synthetic */ trb H;
+    public final /* synthetic */ ul6 I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sl6(ul6 ul6Var, Context context, trb trbVar) {
+        super(context);
+        this.I = ul6Var;
+        this.H = trbVar;
     }
 
-    @Override // bt4
-    public final Object apply(Object obj) {
-        return ((bt4) this.a.b).apply(obj);
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        ul6 ul6Var = this.I;
+        mab mabVar = ul6Var.O;
+        if (ul6Var.r == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        float M = hl.M(1.0f);
+        mabVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
+        mabVar.a = false;
+        mabVar.b = false;
+        mabVar.v = true;
+        mabVar.o = false;
+        mabVar.J = this.H;
+        TL_stories.StoryItem storyItem = ul6Var.r;
+        mabVar.d = storyItem;
+        pab.h(storyItem.dialogId, canvas, this.a, mabVar);
     }
 }

@@ -1,62 +1,28 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wt3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ hu3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ yt3 d;
+public final class wt3 extends bb9 {
+    public final vt3[] a = new vt3[4];
+    public final ArrayList b = new ArrayList();
 
-    public wt3(yt3 yt3Var, int i, hu3 hu3Var, boolean z) {
-        this.d = yt3Var;
-        this.a = i;
-        this.b = hu3Var;
-        this.c = z;
+    @Override // bb9
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        vt3 vt3Var = new vt3(recyclerView, i, new ut3(this, (byte) 0));
+        this.a[i] = vt3Var;
+        return vt3Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        yt3 yt3Var = this.d;
-        boolean z = yt3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                yt3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                hu3 hu3Var = this.b;
-                hu3Var.setText(subSequence);
-                hu3Var.setSelection(hu3Var.length());
-                yt3Var.a = false;
-            }
-            yt3Var.b(editable);
+    public final float b(int i) {
+        vt3 vt3Var = this.a[i];
+        if (Build.VERSION.SDK_INT < 31 || vt3Var == null || vt3Var.isFinished()) {
+            return 0.0f;
         }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
-                }
-            }
-        }
-        gn gnVar = yt3Var.y;
-        if (gnVar == null || i <= 0) {
-            return;
-        }
-        gnVar.a();
-        yt3Var.c();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return vt3Var.getDistance();
     }
 }

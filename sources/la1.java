@@ -11,26 +11,26 @@ import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class la1 extends TextView {
-    public i76 a;
-    public t76 b;
-    public final p76 c;
+    public l86 a;
+    public w86 b;
+    public final s86 c;
     public final /* synthetic */ Paint d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public la1(Context context, Paint paint) {
         super(context);
         this.d = paint;
-        this.c = new p76(this);
+        this.c = new s86(this);
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
-        i76 i76Var = this.a;
-        if (i76Var != null) {
-            canvas.drawPath(i76Var, this.d);
+        l86 l86Var = this.a;
+        if (l86Var != null) {
+            canvas.drawPath(l86Var, this.d);
         }
         if (this.c.g(canvas)) {
             invalidate();
@@ -43,20 +43,20 @@ public final class la1 extends TextView {
         super.onMeasure(i, i2);
         if (getText() instanceof Spanned) {
             Spanned spanned = (Spanned) getText();
-            xac[] xacVarArr = (xac[]) spanned.getSpans(0, spanned.length(), xac.class);
-            if (xacVarArr == null || xacVarArr.length <= 0) {
+            ecc[] eccVarArr = (ecc[]) spanned.getSpans(0, spanned.length(), ecc.class);
+            if (eccVarArr == null || eccVarArr.length <= 0) {
                 return;
             }
-            i76 i76Var = new i76(true);
-            this.a = i76Var;
-            i76Var.n = false;
-            for (int i3 = 0; i3 < xacVarArr.length; i3++) {
-                int spanStart = spanned.getSpanStart(xacVarArr[i3]);
-                int spanEnd = spanned.getSpanEnd(xacVarArr[i3]);
+            l86 l86Var = new l86(true);
+            this.a = l86Var;
+            l86Var.n = false;
+            for (int i3 = 0; i3 < eccVarArr.length; i3++) {
+                int spanStart = spanned.getSpanStart(eccVarArr[i3]);
+                int spanEnd = spanned.getSpanEnd(eccVarArr[i3]);
                 this.a.d(getLayout(), spanStart, 0.0f);
                 int i4 = getText() != null ? getPaint().baselineShift : 0;
-                i76 i76Var2 = this.a;
-                i76Var2.o = i4 != 0 ? gl.M(i4 > 0 ? 5.0f : -2.0f) + i4 : 0;
+                l86 l86Var2 = this.a;
+                l86Var2.o = i4 != 0 ? hl.M(i4 > 0 ? 5.0f : -2.0f) + i4 : 0;
                 getLayout().getSelectionPath(spanStart, spanEnd, this.a);
             }
             this.a.n = true;
@@ -69,7 +69,7 @@ public final class la1 extends TextView {
         int x = (int) (motionEvent.getX() - 0.0f);
         int y = (int) (motionEvent.getY() - 0.0f);
         int action = motionEvent.getAction();
-        p76 p76Var = this.c;
+        s86 s86Var = this.c;
         if (action == 0 || motionEvent.getAction() == 1) {
             int lineForVertical = layout.getLineForVertical(y);
             float f = x;
@@ -79,12 +79,12 @@ public final class la1 extends TextView {
                 Spannable spannable = (Spannable) layout.getText();
                 ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                 if (clickableSpanArr.length != 0) {
-                    p76Var.e(true);
+                    s86Var.e(true);
                     if (motionEvent.getAction() != 0) {
                         if (motionEvent.getAction() == 1) {
-                            t76 t76Var = this.b;
-                            if (t76Var != null) {
-                                CharacterStyle characterStyle = t76Var.i;
+                            w86 w86Var = this.b;
+                            if (w86Var != null) {
+                                CharacterStyle characterStyle = w86Var.i;
                                 ClickableSpan clickableSpan = clickableSpanArr[0];
                                 if (characterStyle == clickableSpan) {
                                     clickableSpan.onClick(this);
@@ -94,13 +94,13 @@ public final class la1 extends TextView {
                         }
                         return true;
                     }
-                    t76 t76Var2 = new t76(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                    this.b = t76Var2;
-                    t76Var2.d(771751935);
-                    p76Var.a(this.b, null);
+                    w86 w86Var2 = new w86(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
+                    this.b = w86Var2;
+                    w86Var2.d(771751935);
+                    s86Var.a(this.b, null);
                     int spanStart = spannable.getSpanStart(this.b.i);
                     int spanEnd = spannable.getSpanEnd(this.b.i);
-                    i76 b = this.b.b();
+                    l86 b = this.b.b();
                     b.d(layout, spanStart, 0.0f);
                     layout.getSelectionPath(spanStart, spanEnd, b);
                     return true;
@@ -108,7 +108,7 @@ public final class la1 extends TextView {
             }
         }
         if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            p76Var.e(true);
+            s86Var.e(true);
             this.b = null;
         }
         return super.onTouchEvent(motionEvent);

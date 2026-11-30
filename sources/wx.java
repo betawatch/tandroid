@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class wx implements hqa {
+public final class wx implements pra {
     public final /* synthetic */ byte a = 2;
     public final long b;
     public final int c;
@@ -41,11 +41,11 @@ public final class wx implements hqa {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(xec.f0(this.c));
+                sb.append(egc.f0(this.c));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return ck9.l(sb, this.d, "}");
+                return jl9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

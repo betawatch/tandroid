@@ -1,80 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class fb2 extends AnimatorListenerAdapter {
+public final class fb2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gc3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ jb2 c;
     public final /* synthetic */ View d;
-    public final /* synthetic */ ib2 e;
 
-    public /* synthetic */ fb2(ib2 ib2Var, gc3 gc3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+    public /* synthetic */ fb2(jb2 jb2Var, View view, float f, byte b) {
         this.a = b;
-        this.e = ib2Var;
-        this.b = gc3Var;
-        this.c = viewPropertyAnimator;
+        this.c = jb2Var;
         this.d = view;
+        this.b = f;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
+        float f = this.b;
         View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        ib2 ib2Var = this.e;
-        gc3 gc3Var = this.b;
+        jb2 jb2Var = this.c;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleX(1.0f);
-                if (view instanceof ec2) {
-                    ((ec2) view).setAnimationOffsetX(0.0f);
-                } else {
-                    view.setTranslationX(0.0f);
-                }
-                view.setTranslationY(0.0f);
-                if (ib2Var.B.remove(gc3Var.a)) {
-                    ib2Var.d(gc3Var.a);
-                    ib2Var.G();
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight = jb2Var.G.getMeasuredHeight();
+                cv1 cv1Var = jb2Var.F;
+                eq0 eq0Var = (eq0) view;
+                float measuredHeight2 = ((((measuredHeight - cv1Var.R9) - cv1Var.ab) / 2.0f) - (eq0Var.getMeasuredHeight() / 2.0f)) + cv1Var.R9;
+                eq0Var.setTranslationY(((((float) eq0Var.getTop()) > measuredHeight2 ? measuredHeight2 - eq0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
                 break;
             default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleX(1.0f);
-                if (view instanceof ec2) {
-                    ((ec2) view).setAnimationOffsetX(0.0f);
-                } else {
-                    view.setTranslationX(0.0f);
-                }
-                view.setTranslationY(0.0f);
-                if (ib2Var.B.remove(gc3Var.b)) {
-                    ib2Var.d(gc3Var.b);
-                    ib2Var.G();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                na9 na9Var = this.b.a;
-                break;
-            default:
-                na9 na9Var2 = this.b.b;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight3 = jb2Var.G.getMeasuredHeight();
+                cv1 cv1Var2 = jb2Var.F;
+                efc efcVar = (efc) view;
+                float measuredHeight4 = ((((measuredHeight3 - cv1Var2.R9) - cv1Var2.ab) / 2.0f) - (efcVar.getMeasuredHeight() / 2.0f)) + cv1Var2.R9;
+                efcVar.setTranslationY(((((float) efcVar.getTop()) > measuredHeight4 ? measuredHeight4 - efcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
                 break;
         }
     }

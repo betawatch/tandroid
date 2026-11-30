@@ -1,51 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ked extends qed {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ qed w;
+public final class ked extends oqf {
+    public final transient ngd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ked(qed qedVar, int i, int i2) {
+    public ked(ngd ngdVar, Object[] objArr) {
         super((byte) 3);
-        this.w = qedVar;
-        this.r = i;
-        this.s = i2;
+        this.h = ngdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        sbf.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // y6d
-    public final Object[] r() {
-        return this.w.r();
+    @Override // fid
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
     }
 
-    @Override // y6d
-    public final int s() {
-        return this.w.s() + this.r;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return l().listIterator(0);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.s;
-    }
-
-    @Override // y6d
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // qed, java.util.List
-    /* renamed from: z */
-    public final qed subList(int i, int i2) {
-        sbf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        return this.r ? 1 : 0;
     }
 }

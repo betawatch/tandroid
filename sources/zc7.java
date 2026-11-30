@@ -1,108 +1,109 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zc7 implements RequestDelegate {
+public final /* synthetic */ class zc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b71 b;
+    public final /* synthetic */ ef7 b;
 
-    public /* synthetic */ zc7(b71 b71Var, byte b) {
+    public /* synthetic */ zc7(ef7 ef7Var, byte b) {
         this.a = b;
-        this.b = b71Var;
+        this.b = ef7Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        int i2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = true;
-        String str = "";
-        b71 b71Var = this.b;
+        ef7 ef7Var = this.b;
         switch (b) {
             case 0:
-                if (!(tLObject instanceof TLRPC.TL_help_appConfigNotModified)) {
-                    if (!(tLObject instanceof TLRPC.TL_help_appConfig)) {
-                        if (tL_error != null) {
-                            str = tL_error.code + " " + tL_error.text;
-                        }
-                        yc4.d("getting appconfig error ".concat(str));
-                        Boolean bool = Boolean.FALSE;
-                        if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                            z = false;
-                        }
-                        b71Var.a(bool, null, 0L, Boolean.valueOf(z));
-                        break;
-                    } else {
-                        b71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool2 = Boolean.TRUE;
-                    b71Var.a(bool2, null, 0L, bool2);
-                    break;
-                }
+                ef7Var.p3();
                 break;
             case 1:
-                if (!(tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified)) {
-                    if (!(tLObject instanceof TLRPC.TL_messages_availableEffects)) {
-                        if (tL_error != null) {
-                            str = tL_error.code + " " + tL_error.text;
-                        }
-                        yc4.d("getting available effects error ".concat(str));
-                        Boolean bool3 = Boolean.FALSE;
-                        if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                            z = false;
-                        }
-                        b71Var.a(bool3, null, 0L, Boolean.valueOf(z));
-                        break;
-                    } else {
-                        b71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool4 = Boolean.TRUE;
-                    b71Var.a(bool4, null, 0L, bool4);
-                    break;
-                }
+                ef7Var.p3();
                 break;
             case 2:
-                if (!(tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified)) {
-                    boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
-                    Boolean bool5 = Boolean.FALSE;
-                    if (!z2) {
-                        b71Var.a(bool5, null, 0L, Boolean.TRUE);
-                        break;
-                    } else {
-                        b71Var.a(bool5, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool6 = Boolean.TRUE;
-                    b71Var.a(bool6, null, 0L, bool6);
-                    break;
-                }
+                ef7Var.getMessagesStorage().u1(false);
+                hl.d3(new zc7(ef7Var, (byte) 10));
+                break;
+            case 3:
+                ef7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
+                break;
+            case 4:
+                ef7Var.X1 = false;
+                break;
+            case 5:
+                ef7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
+                break;
+            case 6:
+                ef7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
+                break;
+            case 7:
+                ef7Var.G(true);
+                break;
+            case 8:
+                ef7Var.X1 = false;
+                break;
+            case 9:
+                ef7Var.L(true);
+                break;
+            case 10:
+                ef7Var.getMessagesController().h5(null);
+                ef7Var.getNotificationCenter().k(3, Boolean.TRUE);
+                break;
+            case 11:
+                ef7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
+                break;
+            case 12:
+                ef7Var.getNotificationCenter().k(2, 4);
+                break;
+            case 13:
+                ef7Var.I1.clear();
+                ef7Var.J1.b();
+                ef7Var.K1.clear();
+                ef7Var.L1.clear();
+                ef7Var.V0.clear();
+                ef7Var.W0.clear();
+                ef7Var.X0.clear();
+                ef7Var.S0.b();
+                ef7Var.T0.b();
+                ef7Var.Y0 = 0L;
+                ef7Var.Z0 = 0L;
+                ef7Var.a1 = 0L;
+                ef7Var.l0.clear();
+                ef7Var.m0.clear();
+                ef7Var.Y1 = false;
+                ef7Var.f2 = null;
+                ef7Var.g2 = null;
+                break;
+            case 14:
+                ed4.b("cleanup: isUpdating = false");
+                ef7Var.getConnectionsManager().setIsUpdating(false);
+                ef7Var.N0.b();
+                ef7Var.O0.clear();
+                ef7Var.Q0.b();
+                ef7Var.P0.clear();
+                ef7Var.q0.clear();
+                ef7Var.r0.b();
+                ef7Var.s0.clear();
+                ef7Var.t0.b();
+                break;
+            case 15:
+                ef7Var.getNotificationCenter().k(lq7.R2, new Object[0]);
+                ef7Var.getNotificationCenter().k(lq7.N2, new Object[0]);
+                ef7Var.getNotificationCenter().k(3, new Object[0]);
+                break;
+            case 16:
+                ef7Var.u4();
+                break;
+            case 17:
+                ef7Var.getNotificationCenter().k(2, 4);
+                break;
             default:
-                if (!(tLObject instanceof TLRPC.TL_emojiListNotModified)) {
-                    boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
-                    Boolean bool7 = Boolean.FALSE;
-                    if (!z3) {
-                        b71Var.a(bool7, null, 0L, Boolean.TRUE);
-                        break;
-                    } else {
-                        TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
-                        b71Var.a(bool7, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool8 = Boolean.TRUE;
-                    b71Var.a(bool8, null, 0L, bool8);
-                    break;
-                }
+                ef7Var.c2 = false;
+                break;
         }
     }
 }

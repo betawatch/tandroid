@@ -1,62 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v58 extends y3a {
-    public final /* synthetic */ y58 f2;
-    public final /* synthetic */ o3a[] g2;
-    public final /* synthetic */ z58 h2;
+public final class v58 implements f68 {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ p b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v58(z58 z58Var, e eVar, Context context, Integer num, int i, kqb kqbVar, int i2, int i3, y58 y58Var, o3a[] o3aVarArr) {
-        super(eVar, context, true, num, i, true, kqbVar, i2, i3);
-        this.h2 = z58Var;
-        this.f2 = y58Var;
-        this.g2 = o3aVarArr;
+    public v58(p pVar, Runnable runnable) {
+        this.b = pVar;
+        this.a = runnable;
     }
 
-    @Override // y3a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // y3a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        z58 z58Var = this.h2;
-        if (tL_starGiftUnique != null) {
-            if (z58Var.n0) {
-                z58Var.s = null;
-                z58Var.r = ce7.p0(tL_starGiftUnique);
+    @Override // f68
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        String str3;
+        p pVar = this.b;
+        pVar.z0 = tL_paymentSavedCredentialsCard;
+        pVar.x0 = str;
+        pVar.V0 = z;
+        pVar.y0 = str2;
+        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
+        apb[] apbVarArr = pVar.Z;
+        apb apbVar = apbVarArr[0];
+        if (apbVar != null) {
+            apbVar.setVisibility(0);
+            apb apbVar2 = apbVarArr[0];
+            String str4 = pVar.y0;
+            if (str4 == null || str4.length() <= 1) {
+                str3 = pVar.y0;
             } else {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
-                    return;
-                }
-                z58Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                z58Var.r = null;
+                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
             }
-            z58Var.J = null;
-            z58Var.h = -1;
-        } else {
-            z58Var.n = l == null ? 0L : l.longValue();
-            z58Var.r = null;
-            z58Var.s = null;
-            z58Var.J = null;
+            apbVar2.b(R.drawable.msg_payment_card, str3, xd6.M0(2131747133, null), true);
+            apb apbVar3 = apbVarArr[1];
+            if (apbVar3 != null) {
+                apbVar3.setVisibility(0);
+            }
         }
-        this.f2.b(true);
-        z58Var.j(true);
-        z58Var.i();
-        z58Var.f(true);
-        o3a o3aVar = this.g2[0];
-        if (o3aVar != null) {
-            z58Var.p0 = null;
-            o3aVar.dismiss();
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
         }
+        return false;
+    }
+
+    @Override // f68
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override // f68
+    public final void b() {
+    }
+
+    @Override // f68
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

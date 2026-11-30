@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.view.DisplayCutout;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class pp3 extends jw5 {
-    public final op3 e;
+public final class pp3 {
+    public final DisplayCutout a;
 
-    public pp3(op3 op3Var) {
-        this.e = op3Var;
+    public pp3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override // jw5
-    public final boolean k() {
-        return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || pp3.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((pp3) obj).a);
     }
 
-    @Override // jw5
-    public final void l(Throwable th) {
-        this.e.dispose();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

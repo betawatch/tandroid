@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -38,52 +38,52 @@ public final /* synthetic */ class eu0 implements RequestDelegate {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new rt((rv0) obj4, (String) obj, tLObject, tL_error, this.b, (nv0) obj2, (pv0) obj3));
+                hl.d3(new rt((rv0) obj4, (String) obj, tLObject, tL_error, this.b, (nv0) obj2, (pv0) obj3));
                 break;
             case 1:
-                gl.d3(new se(tLObject, this.b, (hd) obj4, (Context) obj, (kqb) obj2, (ed5) obj3));
+                hl.d3(new te(tLObject, this.b, (id) obj4, (Context) obj, (trb) obj2, (ie5) obj3));
                 break;
             case 2:
-                gl.d3(new se(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
+                hl.d3(new te(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
                 break;
             case 3:
-                gl.d3(new rt(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (qn1) obj3));
+                hl.d3(new rt(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (qn1) obj3));
                 break;
             case 4:
-                gl.d3(new rt((hd) obj4, (m01) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
+                hl.d3(new rt((id) obj4, (m01) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
                 break;
             case 5:
                 String str = LaunchActivity.C1;
-                gl.d3(new rt((ap7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
+                hl.d3(new rt((hq7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
                 break;
             case 6:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (sh5) obj3, this.b, (String) obj));
+                hl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (qi5) obj3, this.b, (String) obj));
                 break;
             case 7:
                 String str3 = LaunchActivity.C1;
-                gl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, this.b, (hd) obj2, (sh5) obj3, (String) obj));
+                hl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, this.b, (id) obj2, (qi5) obj3, (String) obj));
                 break;
             case 8:
-                gl.d3(new rt((r27) obj4, this.b, (ArrayList) obj, (ej6) obj2, tL_error, tLObject, (ce7) obj3));
+                hl.d3(new rt((t37) obj4, this.b, (ArrayList) obj, (ik6) obj2, tL_error, tLObject, (ef7) obj3));
                 break;
             case 9:
-                gl.d3(new se((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 8));
+                hl.d3(new te((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 8));
                 break;
             case 10:
-                gl.d3(new se((KeyEvent.Callback) obj4, obj, this.b, (Object) tLObject, obj2, (TLObject) obj3, (byte) 9));
+                hl.d3(new te((KeyEvent.Callback) obj4, obj, this.b, (Object) tLObject, obj2, (TLObject) obj3, (byte) 9));
                 break;
             case 11:
-                gl.d3(new se((d51) obj4, tLObject, (nx0[]) obj, (kqb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                hl.d3(new te((d51) obj4, tLObject, (nx0[]) obj, (trb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 break;
             case 12:
-                gl.d3(new s87(obj4, obj2, this.b, obj3, obj, (byte) 26));
+                hl.d3(new u97(obj4, obj2, this.b, obj3, obj, (byte) 27));
                 break;
             case 13:
-                gl.d3(new rt((hd) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
+                hl.d3(new rt((id) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 break;
             default:
-                gl.d3(new se((jab) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                hl.d3(new te((rbb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 break;
         }
     }
@@ -97,18 +97,18 @@ public final /* synthetic */ class eu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ eu0(d51 d51Var, nx0[] nx0VarArr, kqb kqbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public /* synthetic */ eu0(d51 d51Var, nx0[] nx0VarArr, trb trbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = d51Var;
         this.d = nx0VarArr;
-        this.e = kqbVar;
+        this.e = trbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public /* synthetic */ eu0(jab jabVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public /* synthetic */ eu0(rbb rbbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = jabVar;
+        this.c = rbbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -133,12 +133,12 @@ public final /* synthetic */ class eu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ eu0(LaunchActivity launchActivity, int i, hd hdVar, sh5 sh5Var, String str) {
+    public /* synthetic */ eu0(LaunchActivity launchActivity, int i, id idVar, qi5 qi5Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
-        this.e = hdVar;
-        this.f = sh5Var;
+        this.e = idVar;
+        this.f = qi5Var;
         this.d = str;
     }
 

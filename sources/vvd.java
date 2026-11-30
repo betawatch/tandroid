@@ -1,23 +1,19 @@
 // default package
 
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vvd {
-    public static final gqd b = new gqd((byte) 1);
-    public final kwd a;
+public final class vvd implements cu7 {
+    public static final vvd a = new vvd();
 
-    public vvd() {
-        cyd cydVar;
-        try {
-            cydVar = (cyd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            cydVar = b;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        cyd[] cydVarArr = {gqd.b, cydVar};
-        kwd kwdVar = new kwd();
-        kwdVar.a = cydVarArr;
-        Charset charset = sqd.a;
-        this.a = kwdVar;
+        throw null;
     }
 }

@@ -1,163 +1,242 @@
 // default package
 
-import java.util.NoSuchElementException;
-import org.telegram.tgnet.TLObject;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.EOFException;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class npe {
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(jn4 jn4Var, jx2 jx2Var) {
-        bo4 bo4Var;
-        int i;
-        px5 px5Var;
-        xa9 xa9Var;
-        j1 e;
-        ao4 ao4Var;
-        Object obj;
-        if (jx2Var instanceof bo4) {
-            bo4Var = (bo4) jx2Var;
-            int i2 = bo4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                bo4Var.d = i2 - TLObject.FLAG_31;
-                Object obj2 = bo4Var.c;
-                i = bo4Var.d;
-                px5Var = pid.a;
-                if (i != 0) {
-                    k0f.b(obj2);
-                    xa9 xa9Var2 = new xa9();
-                    xa9Var2.a = px5Var;
-                    ao4 ao4Var2 = new ao4(xa9Var2, (byte) 0);
-                    try {
-                        bo4Var.a = xa9Var2;
-                        bo4Var.b = ao4Var2;
-                        bo4Var.d = 1;
-                        Object k = jn4Var.k(ao4Var2, bo4Var);
-                        Object obj3 = ey2.a;
-                        if (k == obj3) {
-                            return obj3;
-                        }
-                        xa9Var = xa9Var2;
-                    } catch (j1 e2) {
-                        xa9Var = xa9Var2;
-                        e = e2;
-                        ao4Var = ao4Var2;
-                        if (e.a != ao4Var) {
-                            throw e;
-                        }
-                        obj = xa9Var.a;
-                        if (obj == px5Var) {
-                        }
-                    }
-                } else {
-                    if (i != 1) {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    ao4Var = bo4Var.b;
-                    xa9Var = bo4Var.a;
-                    try {
-                        k0f.b(obj2);
-                    } catch (j1 e3) {
-                        e = e3;
-                        if (e.a != ao4Var) {
-                        }
-                        obj = xa9Var.a;
-                        if (obj == px5Var) {
-                        }
-                    }
-                }
-                obj = xa9Var.a;
-                if (obj == px5Var) {
-                    return obj;
-                }
-                throw new NoSuchElementException("Expected at least one element");
-            }
-        }
-        bo4Var = new bo4(jx2Var);
-        Object obj22 = bo4Var.c;
-        i = bo4Var.d;
-        px5Var = pid.a;
-        if (i != 0) {
-        }
-        obj = xa9Var.a;
-        if (obj == px5Var) {
-        }
+public final class npe implements Closeable {
+    public final ByteArrayInputStream a;
+    public vhc b;
+    public final byte[] c = new byte[8];
+    public final fge d;
+
+    public npe(ByteArrayInputStream byteArrayInputStream) {
+        fge fgeVar = new fge();
+        fgeVar.a = new ArrayDeque(16);
+        this.d = fgeVar;
+        this.a = byteArrayInputStream;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    public final long a() {
+        h(Byte.MIN_VALUE);
+        g();
+        long f = f();
+        if (f < 0) {
+            fhc.f("the maximum supported array length is 9223372036854775807");
+            return 0L;
+        }
+        if (f > 0) {
+            ((ArrayDeque) this.d.a).push(Long.valueOf(f));
+        }
+        return f;
+    }
+
+    public final long b() {
+        boolean z;
+        d();
+        byte b = this.b.a;
+        if (b == 0) {
+            z = true;
+        } else {
+            if (b != 32) {
+                llb.g(jl9.j((b >> 5) & 7, "expected major type 0 or 1 but found "));
+                return 0L;
+            }
+            z = false;
+        }
+        long f = f();
+        if (f >= 0) {
+            return z ? f : ~f;
+        }
+        fhc.f("the maximum supported unsigned/negative integer is 9223372036854775807");
+        return 0L;
+    }
+
+    public final long c() {
+        h((byte) -96);
+        g();
+        long f = f();
+        if (f < 0 || f > 4611686018427387903L) {
+            fhc.f("the maximum supported map length is 4611686018427387903L");
+            return 0L;
+        }
+        if (f > 0) {
+            ((ArrayDeque) this.d.a).push(Long.valueOf(f << 1));
+        }
+        return f;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+        this.d.a();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x008d, code lost:
+    
+        if (r2 != (-2)) goto L42;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object b(jn4 jn4Var, jx2 jx2Var) {
-        co4 co4Var;
-        int i;
-        xa9 xa9Var;
-        j1 e;
-        ao4 ao4Var;
-        if (jx2Var instanceof co4) {
-            co4Var = (co4) jx2Var;
-            int i2 = co4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                co4Var.d = i2 - TLObject.FLAG_31;
-                Object obj = co4Var.c;
-                i = co4Var.d;
-                if (i != 0) {
-                    k0f.b(obj);
-                    xa9 xa9Var2 = new xa9();
-                    ao4 ao4Var2 = new ao4(xa9Var2, (byte) 1);
-                    try {
-                        co4Var.a = xa9Var2;
-                        co4Var.b = ao4Var2;
-                        co4Var.d = 1;
-                        Object k = jn4Var.k(ao4Var2, co4Var);
-                        Object obj2 = ey2.a;
-                        if (k == obj2) {
-                            return obj2;
+    public final vhc d() {
+        fge fgeVar = this.d;
+        ArrayDeque arrayDeque = (ArrayDeque) fgeVar.a;
+        if (this.b == null) {
+            int read = this.a.read();
+            if (read == -1) {
+                fgeVar.a();
+                return null;
+            }
+            vhc vhcVar = new vhc(read);
+            this.b = vhcVar;
+            long j = -2;
+            byte b = vhcVar.a;
+            if (b != Byte.MIN_VALUE && b != -96 && b != -64) {
+                if (b != -32) {
+                    if (b != 0 && b != 32) {
+                        if (b == 64) {
+                            fgeVar.c(-1L);
+                        } else {
+                            if (b != 96) {
+                                llb.g(jl9.j((b >> 5) & 7, "invalid major type: "));
+                                return null;
+                            }
+                            fgeVar.c(-2L);
                         }
-                        xa9Var = xa9Var2;
-                    } catch (j1 e2) {
-                        xa9Var = xa9Var2;
-                        e = e2;
-                        ao4Var = ao4Var2;
-                        if (e.a != ao4Var) {
+                        long d = fgeVar.d();
+                        if (d == 1) {
+                            arrayDeque.pop();
+                        } else if (d > 1) {
+                            arrayDeque.pop();
+                            arrayDeque.push(Long.valueOf(d - 1));
+                        } else if (d == -4) {
+                            arrayDeque.pop();
+                            arrayDeque.push(-5L);
+                        } else if (d == -5) {
+                            arrayDeque.pop();
+                            arrayDeque.push(-4L);
                         }
-                        return xa9Var.a;
                     }
-                } else {
-                    if (i != 1) {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
+                } else if (vhcVar.b == 31) {
+                    long d2 = fgeVar.d();
+                    if (d2 >= 0) {
+                        js3.e(uv6.n(d2, "expected indefinite length scope but found "));
                         return null;
                     }
-                    ao4Var = co4Var.b;
-                    xa9Var = co4Var.a;
-                    try {
-                        k0f.b(obj);
-                    } catch (j1 e3) {
-                        e = e3;
-                        if (e.a != ao4Var) {
-                            throw e;
-                        }
-                        return xa9Var.a;
+                    if (d2 == -5) {
+                        js3.e("expected a value for dangling key in indefinite-length map");
+                        return null;
                     }
+                    arrayDeque.pop();
                 }
-                return xa9Var.a;
             }
+            long d3 = fgeVar.d();
+            if (d3 == -1) {
+                j = d3;
+            }
+            js3.e(uv6.n(j, "expected non-string scope but found "));
+            return null;
         }
-        co4Var = new co4(jx2Var);
-        Object obj3 = co4Var.c;
-        i = co4Var.d;
-        if (i != 0) {
+        return this.b;
+    }
+
+    public final boolean e() {
+        h((byte) -32);
+        if (this.b.b > 24) {
+            llb.g("expected simple value");
+            return false;
         }
-        return xa9Var.a;
+        int f = (int) f();
+        if (f == 20) {
+            return false;
+        }
+        if (f == 21) {
+            return true;
+        }
+        llb.g("expected FALSE or TRUE");
+        return false;
+    }
+
+    public final long f() {
+        vhc vhcVar = this.b;
+        byte b = vhcVar.b;
+        if (b < 24) {
+            long j = b;
+            this.b = null;
+            return j;
+        }
+        if (b == 24) {
+            int read = this.a.read();
+            if (read == -1) {
+                throw new EOFException();
+            }
+            this.b = null;
+            return read & 255;
+        }
+        byte[] bArr = this.c;
+        if (b == 25) {
+            i(2, bArr);
+            return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+        }
+        if (b == 26) {
+            i(4, bArr);
+            return ((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
+        }
+        if (b != 27) {
+            js3.e(b00.h(b, (vhcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
+            return 0L;
+        }
+        i(8, bArr);
+        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
+    }
+
+    public final void g() {
+        d();
+        byte b = this.b.b;
+        if (b != 31) {
+            return;
+        }
+        llb.g(jl9.j(b, "expected definite length but found "));
+    }
+
+    public final void h(byte b) {
+        d();
+        byte b2 = this.b.a;
+        if (b2 == b) {
+            return;
+        }
+        llb.g(b00.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
+    }
+
+    public final void i(int i, byte[] bArr) {
+        int i2 = 0;
+        while (i2 != i) {
+            int read = this.a.read(bArr, i2, i - i2);
+            if (read == -1) {
+                throw new EOFException();
+            }
+            i2 += read;
+        }
+        this.b = null;
+    }
+
+    public final byte[] j() {
+        g();
+        long f = f();
+        if (f < 0 || f > 2147483647L) {
+            fhc.f("the maximum supported byte/text string length is 2147483647 bytes");
+            return null;
+        }
+        if (this.a.available() < f) {
+            throw new EOFException();
+        }
+        int i = (int) f;
+        byte[] bArr = new byte[i];
+        i(i, bArr);
+        return bArr;
     }
 }

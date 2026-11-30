@@ -1,36 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ig5 {
+    public final v5c a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ig5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ float[] a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ jg5 e;
-
-    public ig5(jg5 jg5Var, float[] fArr, float f, float f2, boolean z) {
-        this.e = jg5Var;
-        this.a = fArr;
-        this.b = f;
-        this.c = f2;
-        this.d = z;
+    public ig5(v5c v5cVar) {
+        this.a = v5cVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float[] fArr = this.a;
-        float f = 1.0f - fArr[0];
-        fArr[0] = 1.0f;
-        this.e.a.b.l = gl.S1(this.b, this.c, 1.0f);
-        vt4 vt4Var = this.e.a.b;
-        vt4Var.f = (f * 360.0f * (this.d ? 1 : -1)) + vt4Var.f;
-        this.e.a.b.b();
-        jg5 jg5Var = this.e;
-        jg5Var.a(jg5Var.a.b.l);
-        this.e.a.j(750L);
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                int i2 = (int) (j2 - j3);
+                this.a.a(j, this.m ? 1 : 0, i2, i, null);
+            }
+        }
     }
 }

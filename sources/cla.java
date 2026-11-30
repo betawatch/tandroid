@@ -1,38 +1,43 @@
 // default package
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class cla extends xf3 {
-    public final /* synthetic */ dla b5;
+public final class cla implements uia {
+    public final /* synthetic */ yma a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cla(dla dlaVar, Context context) {
-        super(context, true);
-        this.b5 = dlaVar;
+    public cla(yma ymaVar) {
+        this.a = ymaVar;
     }
 
-    @Override // xf3
-    public final boolean Y() {
-        return false;
+    @Override // uia
+    public final void a(TLRPC.WebPage webPage, a77 a77Var) {
+        yma ymaVar = this.a;
+        uv3.J0(ymaVar.y1, a77Var, ymaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
-    @Override // xf3
-    public final boolean getIsPinned() {
-        dla dlaVar = this.b5;
-        ArrayList arrayList = dlaVar.f;
-        xia xiaVar = dlaVar.s;
-        if (xiaVar == null || xiaVar.getAdapter() != dlaVar) {
-            return false;
+    @Override // uia
+    public final boolean b() {
+        return !this.a.F1;
+    }
+
+    @Override // uia
+    public final void c(String str, boolean z) {
+        yma ymaVar = this.a;
+        e eVar = ymaVar.y1;
+        if (!z) {
+            ymaVar.Y0(str);
+            return;
         }
-        dlaVar.s.getClass();
-        int S = RecyclerView.S(this);
-        if (S < 0 || S >= arrayList.size()) {
-            return false;
-        }
-        return ((vv9) arrayList.get(S)).b;
+        nx0 i = tn8.i(eVar.getParentActivity(), false, 1, null);
+        i.P = str;
+        i.Q = false;
+        CharSequence[] charSequenceArr = {xd6.M0(2131747536, "Open"), xd6.M0(2131751724, "Copy")};
+        oh ohVar = new oh((Object) this, (Object) str, (byte) 13);
+        i.M = charSequenceArr;
+        i.L = ohVar;
+        eVar.showDialog(i);
     }
 }

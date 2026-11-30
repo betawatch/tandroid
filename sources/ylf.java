@@ -1,51 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ylf extends wmf {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ wmf r;
+public abstract class ylf extends fid implements Set {
+    public transient lgf f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ylf(wmf wmfVar, int i, int i2) {
-        super((byte) 3);
-        this.r = wmfVar;
-        this.h = i;
-        this.n = i2;
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        oaf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // ngd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // ngd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // ngd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // wmf, java.util.List
-    /* renamed from: l */
-    public final wmf subList(int i, int i2) {
-        oaf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

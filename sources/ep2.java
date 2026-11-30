@@ -1,69 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public abstract class ep2 extends FrameLayout {
-    public a a;
-    public final mz1 b;
-    public final FrameLayout c;
-    public hcc d;
-    public boolean e;
-    public final /* synthetic */ gp2 f;
+public final class ep2 extends lc3 {
+    public final /* synthetic */ fp2 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ep2(gp2 gp2Var, Context context) {
-        super(context);
-        this.f = gp2Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setPadding(0, 0, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, que.e(-1, -1, ep7.D1));
-        mz1 mz1Var = new mz1(getContext());
-        this.b = mz1Var;
-        mz1Var.setupColorKey(pqb.a7);
-        mz1Var.setFadeZoneBottom(gl.M(72.0f) + gl.n);
-        mz1Var.setFadeHeightBottom(gl.M(24.0f));
-        mz1Var.setFadeZoneTop(gl.M(64.0f) + gl.m);
-        mz1Var.a.b(-gl.M(20.0f), false);
-        frameLayout.addView(mz1Var, que.g());
+    public ep2(fp2 fp2Var) {
+        this.F = fp2Var;
     }
 
-    public final void a() {
-        this.d.j(new cp2(this, (byte) 0));
-        dp2 dp2Var = new dp2(this);
-        dp2Var.n(350L);
-        dp2Var.o(t43.h);
-        dp2Var.C = false;
-        dp2Var.m = false;
-        this.d.setItemAnimator(dp2Var);
+    @Override // lc3
+    public final void M() {
+        fp2 fp2Var = this.F;
+        hp2 hp2Var = fp2Var.f;
+        int i = hp2.P1;
+        hp2Var.b.invalidate();
+        fp2Var.c.invalidate();
     }
 
-    public float b() {
-        float f = gl.q.y;
-        for (int i = 0; i < this.d.getChildCount(); i++) {
-            View childAt = this.d.getChildAt(i);
-            na9 U = this.d.U(childAt);
-            if (U != null) {
-                tac G = this.d.g3.G(U.b());
-                if (G != null && G.d != 99) {
-                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
-                }
-            }
-        }
-        return f;
+    @Override // lc3
+    public final void O() {
+        fp2 fp2Var = this.F;
+        hp2 hp2Var = fp2Var.f;
+        int i = hp2.P1;
+        hp2Var.b.invalidate();
+        fp2Var.c.invalidate();
     }
 
-    public void c() {
-        float b = b();
-        a aVar = this.a;
-        if (aVar != null) {
-            aVar.setTranslationY(Math.max(gl.m, b));
-        }
+    @Override // lc3
+    public final void P(ub9 ub9Var) {
+        fp2 fp2Var = this.F;
+        hp2 hp2Var = fp2Var.f;
+        int i = hp2.P1;
+        hp2Var.b.invalidate();
+        fp2Var.c.invalidate();
+        fp2Var.d.invalidate();
+    }
+
+    @Override // lc3
+    public final void Q() {
+        fp2 fp2Var = this.F;
+        hp2 hp2Var = fp2Var.f;
+        int i = hp2.P1;
+        hp2Var.b.invalidate();
+        fp2Var.c.invalidate();
+    }
+
+    @Override // vpa
+    public final boolean t(ub9 ub9Var) {
+        return true;
     }
 }

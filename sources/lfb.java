@@ -1,52 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
 public abstract class lfb {
-    public o4c b;
-    public p84 c;
-    public gt7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final et7 a = new et7();
-    public z9b j = new z9b((byte) 1, false);
+    public float b;
+    public fia d;
+    public ImageReceiver e;
+    public z88 f;
+    public boolean a = false;
+    public final RectF c = new RectF();
 
-    public void a(long j) {
-        this.g = j;
+    public static jfb b(gia giaVar) {
+        if (giaVar == null) {
+            return null;
+        }
+        de0 imageView = giaVar.getImageView();
+        jfb jfbVar = new jfb(imageView, (byte) 2);
+        int[] iArr = new int[2];
+        imageView.getLocationOnScreen(iArr);
+        int i = iArr[0];
+        float f = i;
+        float f2 = iArr[1];
+        float width = imageView.getWidth() + i;
+        float height = imageView.getHeight() + iArr[1];
+        RectF rectF = jfbVar.c;
+        rectF.set(f, f2, width, height);
+        jfbVar.d = new fia(imageView.getContext(), null, false, R.drawable.large_repost_story, giaVar.E);
+        jfbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return jfbVar;
     }
 
-    public long b(b08 b08Var) {
-        byte[] bArr = b08Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
+    public static kfb c(ah3 ah3Var) {
+        if (ah3Var == null) {
+            return null;
         }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            b08Var.O(4);
-            b08Var.I();
+        ImageReceiver imageReceiver = ah3Var.r;
+        if (ah3Var.getRootView() == null) {
+            return null;
         }
-        int b = eoe.b(i, b08Var);
-        b08Var.N(0);
-        return b;
+        float f = imageReceiver.N0;
+        kfb kfbVar = new kfb(ah3Var, f / 2.0f);
+        float[] fArr = new float[2];
+        ah3Var.getRootView().getLocationOnScreen(new int[2]);
+        hl.q1(ah3Var, (ViewGroup) ah3Var.getRootView(), fArr);
+        float f2 = r5[0] + fArr[0] + imageReceiver.L0;
+        float f3 = r5[1] + fArr[1] + imageReceiver.M0;
+        RectF rectF = kfbVar.c;
+        rectF.set(f2, f3, f2 + f, f + f3);
+        kfbVar.e = imageReceiver;
+        kfbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return kfbVar;
     }
 
-    public abstract boolean c(b08 b08Var, long j, z9b z9bVar);
-
-    public void d(boolean z) {
-        if (z) {
-            this.j = new z9b((byte) 1, false);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
+    public static jfb d(jgb jgbVar) {
+        t98 currentPeerView;
+        z88 z88Var;
+        if (jgbVar == null) {
+            return null;
         }
-        this.e = -1L;
-        this.g = 0L;
+        jfb jfbVar = new jfb(jgbVar, (byte) 1);
+        zfb zfbVar = jgbVar.o0;
+        if (zfbVar == null || (currentPeerView = zfbVar.getCurrentPeerView()) == null || (z88Var = currentPeerView.S0) == null) {
+            return null;
+        }
+        xfb xfbVar = jgbVar.s;
+        float x = xfbVar == null ? 0.0f : xfbVar.getX();
+        xfb xfbVar2 = jgbVar.s;
+        float y = xfbVar2 != null ? xfbVar2.getY() : 0.0f;
+        jfbVar.c.set(z88Var.getX() + currentPeerView.getX() + jgbVar.Y + x + jgbVar.w.getLeft(), z88Var.getY() + currentPeerView.getY() + jgbVar.X + y + jgbVar.w.getTop(), (((x + jgbVar.Y) + jgbVar.w.getRight()) - (jgbVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - z88Var.getRight()), (((y + jgbVar.X) + jgbVar.w.getBottom()) - (jgbVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - z88Var.getBottom()));
+        jfbVar.a = true;
+        jfbVar.b = hl.M(8.0f);
+        t98 w = jgbVar.w();
+        if (w != null) {
+            jfbVar.f = w.S0;
+        }
+        return jfbVar;
+    }
+
+    public abstract void e();
+
+    public abstract void f(boolean z);
+
+    public void a(Canvas canvas, float f) {
     }
 }

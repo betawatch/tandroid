@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ch1 implements gfc {
+public final /* synthetic */ class ch1 implements ngc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yh1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class ch1 implements gfc {
         this.b = yh1Var;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
         yh1 yh1Var = this.b;
@@ -26,7 +26,7 @@ public final /* synthetic */ class ch1 implements gfc {
                 yh1Var.H = wallPaper;
                 yh1Var.d1(false);
                 yh1Var.g1(false);
-                gl.e3(new dh1(yh1Var, (byte) 0), 350L);
+                hl.e3(new dh1(yh1Var, (byte) 0), 350L);
                 break;
             case 1:
                 yh1Var.W0((yg1) obj);

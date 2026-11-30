@@ -1,37 +1,51 @@
 // default package
 
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b0a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h0a b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class b0a implements TextView.OnEditorActionListener {
+    public final /* synthetic */ a0a a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Reaction c;
+    public final /* synthetic */ id[] d;
+    public final /* synthetic */ View e;
 
-    public /* synthetic */ b0a(h0a h0aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = h0aVar;
-        this.c = encryptedChat;
+    public b0a(a0a a0aVar, int i, TLRPC.Reaction reaction, id[] idVarArr, View view) {
+        this.a = a0aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = idVarArr;
+        this.e = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        h0a h0aVar = this.b;
-        switch (b) {
-            case 0:
-                h0aVar.getNotificationCenter().k(36, encryptedChat);
-                h0aVar.w(encryptedChat, null);
-                break;
-            case 1:
-                h0aVar.getNotificationCenter().k(36, encryptedChat);
-                h0aVar.w(encryptedChat, null);
-                break;
-            default:
-                h0aVar.getNotificationCenter().k(36, encryptedChat);
-                break;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        a0a a0aVar = this.a;
+        String obj = a0aVar.getText().toString();
+        if (obj.length() > 12) {
+            hl.A3(a0aVar);
+            return true;
+        }
+        ef7.s1(this.b).w4(k89.d(this.c), obj);
+        id[] idVarArr = this.d;
+        id idVar = idVarArr[0];
+        if (idVar != null) {
+            idVar.dismiss();
+        }
+        if (idVarArr[0] == g0a.I) {
+            g0a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

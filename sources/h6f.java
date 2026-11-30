@@ -1,27 +1,13 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class h6f implements d5f {
-    public final k36 a;
-    public final v3f b;
+public final class h6f {
+    public final q6f a;
+    public final nod b;
 
-    public h6f(Context context, v3f v3fVar) {
-        this.b = v3fVar;
-        r51 r51Var = r51.e;
-        y7c.b(context);
-        w7c c = y7c.a().c(r51Var);
-        if (r51.d.contains(new w34("json"))) {
-            new k36(new x5f(c, (byte) 0));
-        }
-        this.a = new k36(new x5f(c, (byte) 1));
-    }
-
-    @Override // d5f
-    public final void a(qx qxVar) {
-        this.b.getClass();
-        ((x7c) this.a.get()).a(qxVar.b ? p90.a(qxVar.k()) : new p90(null, qxVar.k(), uo8.b, null), new wtb((byte) 10));
+    public /* synthetic */ h6f(ylc ylcVar) {
+        this.a = (q6f) ylcVar.b;
+        this.b = (nod) ylcVar.c;
     }
 }

@@ -1,34 +1,43 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zf6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ig6 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class zf6 extends c4 {
+    public static final Parcelable.Creator<zf6> CREATOR = new bed((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public /* synthetic */ zf6(ig6 ig6Var, String str, byte b) {
-        this.a = b;
-        this.b = ig6Var;
-        this.c = str;
+    public zf6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        String str = this.c;
-        ig6 ig6Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new bg6(ig6Var, tL_error, str, tLObject));
-                break;
-            default:
-                gl.d3(new bg6(ig6Var, tL_error, tLObject, str));
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        u2f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

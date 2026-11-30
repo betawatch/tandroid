@@ -1,31 +1,39 @@
 // default package
 
-import android.view.DisplayCutout;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class mp3 {
-    public final DisplayCutout a;
+public final class mp3 extends ay9 {
+    public static final /* synthetic */ long f = ex.a.objectFieldOffset(mp3.class.getDeclaredField("_decision$volatile"));
+    private volatile /* synthetic */ int _decision$volatile;
 
-    public mp3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
+    @Override // ay9, wx5
+    public final void f(Object obj) {
+        g(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ay9, wx5
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = ex.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    pbc.c(pue.a(this.e), d3e.a(obj));
+                    return;
+                } else {
+                    llb.g("Already resumed");
+                    return;
+                }
+            }
+            mp3 mp3Var = this;
+            if (unsafe.compareAndSwapInt(mp3Var, j, 0, 2)) {
+                return;
+            } else {
+                this = mp3Var;
+            }
         }
-        if (obj == null || mp3.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((mp3) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

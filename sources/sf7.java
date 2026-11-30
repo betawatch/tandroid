@@ -1,115 +1,144 @@
 // default package
 
 import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sf7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rg7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ lg7 d;
+    public final /* synthetic */ uh7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ sf7(rg7 rg7Var, long j, lg7 lg7Var, byte b) {
+    public /* synthetic */ sf7(uh7 uh7Var, int i, long j, byte b) {
         this.a = b;
-        this.b = rg7Var;
-        this.c = j;
-        this.d = lg7Var;
+        this.b = uh7Var;
+        this.c = i;
+        this.d = j;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        final lg7 lg7Var = this.d;
-        long j = this.c;
-        rg7 rg7Var = this.b;
-        Object[] objArr = 0;
-        final byte b2 = 1;
-        switch (b) {
-            case 0:
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
+        int i = this.c;
+        uh7 uh7Var = this.b;
+        try {
+            try {
                 try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = rg7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
-                        final int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
-                        sQLiteCursor.dispose();
-                        gl.d3(new Runnable() { // from class: hf7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b3 = b2;
-                                int i = intValue;
-                                lg7 lg7Var2 = lg7Var;
-                                switch (b3) {
-                                    case 0:
-                                        lg7Var2.a(i);
-                                        break;
-                                    default:
-                                        lg7Var2.a(i);
-                                        break;
+                    switch (b) {
+                        case 0:
+                            uh7Var.A0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = uh7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                uh7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = uh7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e2) {
+                                uh7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
                                 }
                             }
-                        });
-                    } catch (Exception e) {
-                        rg7Var.p(e, true);
-                        if (sQLiteCursor == null) {
                             return;
-                        }
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = uh7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e3) {
+                                uh7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 4:
+                            uh7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = uh7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                uh7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = uh7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                uh7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = uh7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                uh7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = uh7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e7) {
+                                uh7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
                     }
-                    sQLiteCursor.dispose();
-                    return;
                 } catch (Throwable th) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
                     }
                     throw th;
                 }
-            default:
-                try {
-                    try {
-                        if (rg7Var.K.f(j) == null) {
-                            sQLiteCursor = rg7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
-                            r7 = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : -1;
-                            sQLiteCursor.dispose();
-                        }
-                        final Object[] objArr2 = objArr == true ? 1 : 0;
-                        gl.d3(new Runnable() { // from class: hf7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b3 = objArr2;
-                                int i = r2;
-                                lg7 lg7Var2 = lg7Var;
-                                switch (b3) {
-                                    case 0:
-                                        lg7Var2.a(i);
-                                        break;
-                                    default:
-                                        lg7Var2.a(i);
-                                        break;
-                                }
-                            }
-                        });
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    } catch (Exception e2) {
-                        rg7Var.p(e2, true);
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    }
-                    sQLiteCursor.dispose();
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th2;
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
                 }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
         }
     }
 }

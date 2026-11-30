@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class q3f implements us7 {
-    public static final q3f a = new q3f();
-
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
+public abstract class q3f {
+    public final fi7 a(hi7 hi7Var) {
+        ByteBuffer byteBuffer = hi7Var.c;
+        byteBuffer.getClass();
+        u0f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(hi7Var, byteBuffer);
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    public abstract fi7 b(hi7 hi7Var, ByteBuffer byteBuffer);
 }

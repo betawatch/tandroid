@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzll extends oib implements ft4 {
+final class zzll extends vjb implements kt4 {
     int zza;
     final /* synthetic */ zzxn zzb;
     final /* synthetic */ zzly zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzll(zzxn zzxnVar, zzly zzlyVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzll(zzxn zzxnVar, zzly zzlyVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzb = zzxnVar;
         this.zzc = zzlyVar;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzll zzllVar = new zzll(this.zzb, this.zzc, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzll zzllVar = new zzll(this.zzb, this.zzc, kx2Var);
         zzllVar.zzd = obj;
         return zzllVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzll) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzll) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0053, code lost:
@@ -45,11 +45,11 @@ final class zzll extends oib implements ft4 {
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
-        Object qg9Var;
+        Object xh9Var;
         int i = this.zza;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         if (i == 0) {
-            k0f.b(obj);
+            e2f.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzxn zzxnVar = this.zzb;
             if (zzxnVar.zzV() && zzxnVar.zzT() && zzxnVar.zzS()) {
@@ -63,20 +63,20 @@ final class zzll extends oib implements ft4 {
                 zzmc zzmcVar = zzmc.zzd;
                 this.zza = 1;
             }
-            return ey2Var;
+            return gy2Var;
         }
         if (i == 1) {
-            k0f.b(obj);
-            qg9Var = new qg9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null));
-            return new rg9(qg9Var);
+            e2f.b(obj);
+            xh9Var = new xh9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null));
+            return new yh9(xh9Var);
         }
         if (i != 2) {
-            k0f.b(obj);
-            qg9Var = xbc.a;
-            return new rg9(qg9Var);
+            e2f.b(obj);
+            xh9Var = edc.a;
+            return new yh9(xh9Var);
         }
         zzhkVar = (zzhk) this.zzd;
-        k0f.b(obj);
+        e2f.b(obj);
         this.zzd = null;
         this.zza = 3;
     }

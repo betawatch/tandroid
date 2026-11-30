@@ -1,196 +1,31 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.Build;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class e62 extends ye8 {
-    public ArrayList a = new ArrayList();
-    public final /* synthetic */ h62 b;
+public final /* synthetic */ class e62 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i62 b;
 
-    public e62(h62 h62Var) {
-        this.b = h62Var;
+    public /* synthetic */ e62(i62 i62Var, byte b) {
+        this.a = b;
+        this.b = i62Var;
     }
 
-    @Override // ye8, ef8
-    public final void C() {
-        h62 h62Var = this.b;
-        h62Var.c();
-        h62Var.i(h62Var.Q.Q, false);
-    }
-
-    @Override // ye8, ef8
-    public final int D(int i, fhc fhcVar) {
-        if (i < 0 || i >= this.a.size()) {
-            return -1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        i62 i62Var = this.b;
+        switch (b) {
+            case 0:
+                i62Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i62Var.invalidate();
+                break;
+            default:
+                i62Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i62Var.invalidate();
+                break;
         }
-        Integer valueOf = Integer.valueOf(((rp6) this.a.get(i)).C);
-        h62 h62Var = this.b;
-        int indexOf = h62Var.h.indexOf(valueOf);
-        ArrayList arrayList = h62Var.h;
-        if (indexOf < 0) {
-            arrayList.add(valueOf);
-            h62Var.c();
-            return h62Var.h.size() - 1;
-        }
-        if (arrayList.size() <= 1) {
-            return -1;
-        }
-        h62Var.h.remove(indexOf);
-        h62Var.c();
-        return indexOf;
-    }
-
-    @Override // ye8, ef8
-    public final int G() {
-        return this.b.h.size();
-    }
-
-    @Override // ye8, ef8
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        rp6 rp6Var;
-        ArrayList arrayList;
-        h62 h62Var = this.b;
-        ArrayList arrayList2 = h62Var.b;
-        i62 i62Var = h62Var.Q;
-        if (i >= 0 && i < this.a.size() && w(i) && (rp6Var = (rp6) this.a.get(i)) != null) {
-            int size = arrayList2.size();
-            g62 g62Var = null;
-            f62 f62Var = null;
-            for (int i2 = 0; i2 < size; i2++) {
-                g62Var = (g62) arrayList2.get(i2);
-                if (g62Var != null && (arrayList = g62Var.h) != null) {
-                    int size2 = arrayList.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= size2) {
-                            break;
-                        }
-                        f62 f62Var2 = (f62) arrayList.get(i3);
-                        if (f62Var2 != null && f62Var2.b == rp6Var && f62Var2.k > 0.5d) {
-                            f62Var = (f62) arrayList.get(i3);
-                            break;
-                        }
-                        i3++;
-                    }
-                    if (f62Var != null) {
-                        break;
-                    }
-                }
-            }
-            if (g62Var != null && f62Var != null) {
-                ff8 ff8Var = new ff8();
-                int[] iArr = new int[2];
-                h62Var.getLocationInWindow(iArr);
-                if (Build.VERSION.SDK_INT < 26) {
-                    iArr[0] = iArr[0] - i62Var.b.Q();
-                }
-                ff8Var.b = iArr[0];
-                ff8Var.c = iArr[1] + ((int) g62Var.a);
-                ff8Var.k = 1.0f;
-                ff8Var.d = h62Var;
-                ImageReceiver imageReceiver = f62Var.c;
-                ff8Var.a = imageReceiver;
-                ff8Var.e = imageReceiver.p();
-                ff8Var.h = new int[]{(int) r7.left, (int) r7.top, (int) r7.right, (int) r7.bottom};
-                RectF rectF = f62Var.q;
-                ff8Var.j = (int) (-h62Var.getY());
-                ff8Var.i = h62Var.getHeight() - ((int) (((-h62Var.getY()) + i62Var.r.getHeight()) - i62Var.b.U0()));
-                return ff8Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // ye8, ef8
-    public final int R(Object obj) {
-        int indexOf;
-        Integer valueOf = Integer.valueOf(((rp6) obj).C);
-        h62 h62Var = this.b;
-        if (h62Var.h.size() <= 1 || (indexOf = h62Var.h.indexOf(valueOf)) < 0) {
-            return -1;
-        }
-        h62Var.h.remove(indexOf);
-        h62Var.c();
-        return indexOf;
-    }
-
-    @Override // ye8, ef8
-    public final int S(int i) {
-        rp6 rp6Var;
-        if (i < 0 || i >= this.a.size() || (rp6Var = (rp6) this.a.get(i)) == null) {
-            return -1;
-        }
-        return this.b.h.indexOf(Integer.valueOf(rp6Var.C));
-    }
-
-    @Override // ye8, ef8
-    public final void X(int i) {
-        rp6 rp6Var;
-        ArrayList arrayList;
-        boolean z;
-        h62 h62Var = this.b;
-        ArrayList arrayList2 = h62Var.b;
-        if (i < 0 || i >= this.a.size() || (rp6Var = (rp6) this.a.get(i)) == null) {
-            return;
-        }
-        int i2 = rp6Var.C;
-        h62Var.invalidate();
-        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            g62 g62Var = (g62) arrayList2.get(i3);
-            if (g62Var != null && (arrayList = g62Var.h) != null) {
-                for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                    f62 f62Var = (f62) arrayList.get(i4);
-                    if (f62Var != null && f62Var.b.C == i2) {
-                        f62Var.f(rp6Var);
-                    }
-                }
-                c62 c62Var = g62Var.k;
-                if (c62Var == null || ((ArrayList) c62Var.f) == null) {
-                    z = false;
-                } else {
-                    z = false;
-                    for (int i5 = 0; i5 < ((ArrayList) g62Var.k.f).size(); i5++) {
-                        if (((rp6) ((ArrayList) g62Var.k.f).get(i5)).C == i2) {
-                            ((ArrayList) g62Var.k.f).set(i5, rp6Var);
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    g62Var.b(g62Var.k, true);
-                }
-            }
-        }
-        h62Var.g();
-        h62Var.invalidate();
-    }
-
-    @Override // ye8, ef8
-    public final ArrayList d() {
-        return this.b.h;
-    }
-
-    @Override // ye8, ef8
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // ye8, ef8
-    public final HashMap u() {
-        return this.b.d;
-    }
-
-    @Override // ye8, ef8
-    public final boolean w(int i) {
-        if (i < 0 || i >= this.a.size()) {
-            return false;
-        }
-        return this.b.h.contains(Integer.valueOf(((rp6) this.a.get(i)).C));
     }
 }

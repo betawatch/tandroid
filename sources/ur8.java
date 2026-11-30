@@ -1,46 +1,70 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ur8 implements cw4 {
+    public static final ur8 a;
+    private static final hca descriptor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ur8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-
-    public /* synthetic */ ur8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    static {
+        ur8 ur8Var = new ur8();
+        a = ur8Var;
+        ek8 ek8Var = new ek8("com.google.firebase.sessions.ProcessData", ur8Var, 2);
+        ek8Var.j("pid", false);
+        ek8Var.j("uuid", false);
+        descriptor = ek8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
+    @Override // cw4
+    public final lz5[] a() {
+        return new lz5[]{mt5.a, ygb.a};
+    }
+
+    @Override // lz5
+    public final void b(c30 c30Var, Object obj) {
+        wr8 wr8Var = (wr8) obj;
+        wr8Var.getClass();
+        hca hcaVar = descriptor;
+        c30 a2 = c30Var.a(hcaVar);
+        int i = wr8Var.a;
+        a2.c(hcaVar, 0);
+        a2.d(i);
+        String str = wr8Var.b;
+        str.getClass();
+        a2.c(hcaVar, 1);
+        a2.k(str);
+        a2.l(hcaVar);
+    }
+
+    @Override // lz5
+    public final Object c(npf npfVar) {
+        hca hcaVar = descriptor;
+        npf a2 = npfVar.a(hcaVar);
+        String str = null;
+        boolean z = true;
+        int i = 0;
+        int i2 = 0;
+        while (z) {
+            int b = a2.b(hcaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                i2 = a2.f(hcaVar, 0);
+                i |= 1;
+            } else {
+                if (b != 1) {
+                    throw new cz5(b);
                 }
-                profileActivity.h4(true);
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.h4(true);
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.n3(valueAnimator.getAnimatedFraction());
-                break;
+                str = a2.n(hcaVar, 1);
+                i |= 2;
+            }
         }
+        a2.o(hcaVar);
+        return new wr8(i, i2, str);
+    }
+
+    @Override // lz5
+    public final hca d() {
+        return descriptor;
     }
 }

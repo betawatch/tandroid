@@ -2,251 +2,438 @@
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.util.Property;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ku5 extends ViewGroup {
-    public boolean a;
-    public final ArrayList b;
-    public xd5 c;
-    public boolean d;
-    public final /* synthetic */ lu5 e;
+public final class ku5 extends e implements hq7, View.OnClickListener, d94, x5d {
+    public final HashMap E;
+    public final ArrayList F;
+    public bf5 G;
+    public int H;
+    public int I;
+    public int J;
+    public final e94 a;
+    public br4 b;
+    public kpa c;
+    public iu5 d;
+    public ScrollView e;
+    public ju5 f;
+    public ra9 h;
+    public e76 n;
+    public u6b r;
+    public hu5 s;
+    public ArrayList w;
+    public int x;
+    public boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ku5(lu5 lu5Var, Context context) {
-        super(context);
-        this.e = lu5Var;
-        this.b = new ArrayList();
+    public ku5() {
+        super(null);
+        this.a = new e94(3, this, v43.h, 350L, 0.0f);
+        this.E = new HashMap();
+        this.F = new ArrayList();
     }
 
-    public final void a(xd5 xd5Var, boolean z) {
-        byte b = 1;
-        this.d = true;
-        lu5 lu5Var = this.e;
-        lu5Var.Z1.k(xd5Var.getUid(), xd5Var);
-        AnimatorSet animatorSet = lu5Var.X1;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            lu5Var.X1.cancel();
+    @Override // d94
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        if (i == 3) {
+            int paddingTop = this.h.getPaddingTop();
+            this.d.invalidate();
+            a0();
+            int paddingTop2 = this.h.getPaddingTop();
+            if (paddingTop2 != paddingTop) {
+                this.h.scrollBy(0, paddingTop - paddingTop2);
+            }
         }
-        this.a = false;
-        if (z) {
+    }
+
+    @Override // x5d
+    public final View Q() {
+        return this.fragmentView;
+    }
+
+    public final void a0() {
+        int i;
+        if (this.h == null) {
+            return;
+        }
+        float f = this.a.f;
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        if (f > 0.0f) {
+            i = hl.M(4.0f) + ((int) f);
+        } else {
+            i = 0;
+        }
+        eg0.g(this.h, this.H, this.I, currentActionBarHeight + i, 0);
+        this.r.setPadding(0, a.getCurrentActionBarHeight() + this.H, 0, this.I);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(xrb.T7));
+        hashSet.add(Integer.valueOf(xrb.Si));
+        hashSet.add(Integer.valueOf(xrb.U7));
+        hashSet.add(Integer.valueOf(xrb.S7));
+        hashSet.add(Integer.valueOf(xrb.R7));
+        hashSet.add(Integer.valueOf(xrb.Q7));
+        hashSet.add(Integer.valueOf(xrb.P7));
+        hashSet.add(Integer.valueOf(xrb.O7));
+        hashSet.add(Integer.valueOf(xrb.J7));
+        hashSet.add(Integer.valueOf(xrb.y6));
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.Ri));
+        hashSet.add(Integer.valueOf(xrb.d7));
+        hashSet.add(Integer.valueOf(xrb.i6));
+    }
+
+    public final void b0() {
+        this.y = false;
+        hu5 hu5Var = this.s;
+        if (hu5Var.h) {
+            hu5Var.h = false;
+            hu5Var.f();
+        }
+        this.s.E(null);
+        this.h.setFastScrollVisible(true);
+        this.h.setVerticalScrollBarEnabled(false);
+        this.r.e(false, true);
+        this.r.setStickerType(0);
+        this.r.d.setText(xd6.M0(2131747946, null));
+        this.r.e.setText("");
+    }
+
+    public final void c0() {
+        ArrayList arrayList = new ArrayList(wv2.r(this.currentAccount).b0);
+        this.w = arrayList;
+        Collections.sort(arrayList, new p03((byte) 26));
+        u6b u6bVar = this.r;
+        if (u6bVar != null) {
+            u6bVar.e(false, true);
+        }
+        hu5 hu5Var = this.s;
+        if (hu5Var != null) {
+            hu5Var.f();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.y = false;
+        this.F.clear();
+        this.E.clear();
+        this.G = null;
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(xd6.M0(2131748897, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new co5(this, (byte) 1));
+        kpa a = this.simpleActionBar.u().a(1, R.drawable.outline_header_search);
+        this.c = a;
+        a.setContentDescription(xd6.M0(2131745556, null));
+        kpa kpaVar = this.c;
+        kpaVar.N();
+        kpaVar.C0 = new q10(this, (byte) 13);
+        this.c.setSearchFieldHint(xd6.M0(2131745556, null));
+        zc zcVar = new zc((byte) 28, context, (Object) this);
+        this.fragmentView = zcVar;
+        ScrollView scrollView = new ScrollView(context);
+        this.e = scrollView;
+        scrollView.setVerticalScrollBarEnabled(false);
+        this.e.setClipToPadding(false);
+        ju5 ju5Var = new ju5(this, context);
+        this.f = ju5Var;
+        this.e.addView(ju5Var, rwe.c(-2.0f, -1));
+        this.d = new iu5(this, context);
+        ul4 ul4Var = new ul4(context, null);
+        byte b = 6;
+        ul4Var.setViewType(6);
+        ul4Var.x = false;
+        u6b u6bVar = new u6b(context, ul4Var, 0, null);
+        this.r = u6bVar;
+        u6bVar.addView(ul4Var, 0);
+        this.r.setAnimateLayoutChange(true);
+        this.r.d.setText(xd6.M0(2131747946, null));
+        this.r.e.setText("");
+        this.r.e(wv2.r(this.currentAccount).y(), true);
+        this.n = new e76(1, false);
+        this.s = new hu5(this, context);
+        ra9 ra9Var = new ra9(context, null);
+        this.h = ra9Var;
+        ra9Var.u1();
+        this.h.setSectionsDrawBackground(true);
+        this.h.setEmptyView(this.r);
+        this.h.setAdapter(this.s);
+        this.h.setLayoutManager(this.n);
+        this.h.setVerticalScrollBarEnabled(false);
+        this.h.setVerticalScrollbarPosition(xd6.a0 ? (byte) 1 : (byte) 2);
+        zcVar.addView(this.h, rwe.c(-1.0f, -1));
+        zcVar.addView(this.r);
+        this.h.setOnItemClickListener(new di4(this, b));
+        this.h.setOnScrollListener(new dp2(this, (byte) 21));
+        gd0 gd0Var = new gd0(false);
+        gd0Var.l = (short) 180;
+        gd0Var.invalidateSelf();
+        br4 br4Var = new br4(this.resourceProvider, context, false);
+        this.b = br4Var;
+        br4Var.c.setImageDrawable(gd0Var);
+        this.b.e(false, false);
+        this.b.setContentDescription(xd6.M0(2131747973, null));
+        this.b.setOnClickListener(new uc5(this, (byte) 10));
+        hu5 hu5Var = this.s;
+        if (hu5Var != null && !this.y) {
+            this.r.setVisibility(hu5Var.b() != 2 ? 4 : 0);
+        }
+        zcVar.addView(this.d, rwe.d(-1, -2.0f, 48, 6.0f, 0.0f, 6.0f, 0.0f));
+        zcVar.addView(this.b, br4.b());
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity != null) {
+            launchActivity.g1.d.add(this);
+        }
+        return this.fragmentView;
+    }
+
+    public final void d0(int i, View view) {
+        pv5 pv5Var;
+        tv2 contact;
+        if (i == 0 && !this.y) {
+            try {
+                Intent intent = new Intent("android.intent.action.SEND");
+                intent.setType("text/plain");
+                String s = wv2.r(this.currentAccount).s(0);
+                intent.putExtra("android.intent.extra.TEXT", s);
+                getParentActivity().startActivityForResult(Intent.createChooser(intent, s), 500);
+                return;
+            } catch (Exception e) {
+                ed4.g(e, true);
+                return;
+            }
+        }
+        if (!(view instanceof pv5) || (contact = (pv5Var = (pv5) view).getContact()) == null) {
+            return;
+        }
+        bf5 bf5Var = (bf5) this.E.get(contact.b);
+        if (bf5Var != null) {
+            this.f.a(bf5Var);
+        } else {
+            bf5 bf5Var2 = new bf5(getParentActivity(), null, contact, true, this.resourceProvider);
+            ju5 ju5Var = this.f;
+            ArrayList arrayList = ju5Var.c;
+            ku5 ku5Var = ju5Var.f;
+            ku5Var.F.add(bf5Var2);
+            ku5Var.E.put(bf5Var2.getKey(), bf5Var2);
+            AnimatorSet animatorSet = ju5Var.a;
+            if (animatorSet != null) {
+                animatorSet.setupEndValues();
+                ju5Var.a.cancel();
+            }
+            ju5Var.b = false;
             AnimatorSet animatorSet2 = new AnimatorSet();
-            lu5Var.X1 = animatorSet2;
-            animatorSet2.addListener(new ju5(this, b));
-            lu5Var.X1.setDuration(150L);
-            lu5Var.X1.setInterpolator(t43.f);
-            ArrayList arrayList = this.b;
+            ju5Var.a = animatorSet2;
+            animatorSet2.addListener(new cf5((Object) ju5Var, (byte) 4));
+            ju5Var.a.setInterpolator(v43.h);
+            ju5Var.a.setDuration(320L);
             arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(xd5Var, (Property<xd5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(xd5Var, (Property<xd5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(xd5Var, (Property<xd5, Float>) View.ALPHA, 0.0f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(bf5Var2, (Property<bf5, Float>) View.SCALE_X, 0.75f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(bf5Var2, (Property<bf5, Float>) View.SCALE_Y, 0.75f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(bf5Var2, (Property<bf5, Float>) View.ALPHA, 0.0f, 1.0f));
+            ju5Var.addView(bf5Var2);
+            ku5Var.e.post(new ub5(ju5Var, (byte) 19));
+            bf5Var2.setOnClickListener(this);
         }
-        addView(xd5Var);
-    }
-
-    public final void b(xd5 xd5Var) {
-        this.d = false;
-        lu5 lu5Var = this.e;
-        lu5Var.Z1.l(xd5Var.getUid());
-        xd5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = lu5Var.X1;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            lu5Var.X1.cancel();
-        }
-        this.a = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        lu5Var.X1 = animatorSet2;
-        animatorSet2.addListener(new v5(this, xd5Var, (byte) 27));
-        lu5Var.X1.setDuration(150L);
-        this.c = xd5Var;
-        ArrayList arrayList = this.b;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<xd5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<xd5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<xd5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        this.b.e(!this.F.isEmpty(), true);
+        boolean z = bf5Var == null;
+        yg2 yg2Var = pv5Var.e;
+        if (yg2Var != null) {
+            yg2Var.a(z, true);
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        na9 L;
-        AnimatorSet animatorSet;
-        xc xcVar;
-        int i3;
-        lu5 lu5Var = this.e;
-        xc xcVar2 = lu5Var.P1;
-        ry9 ry9Var = lu5Var.n1;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(26.0f);
-        int M2 = gl.M(10.0f);
-        int M3 = gl.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i4 >= childCount) {
-                break;
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        u6b u6bVar;
+        if (i == lq7.O) {
+            c0();
+        } else {
+            if (i != lq7.N || (u6bVar = this.r) == null) {
+                return;
             }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof xd5) {
-                xcVar = xcVar2;
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.c && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = ck9.w(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = ck9.w(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = gl.M(13.0f) + i5;
-                if (!this.a) {
-                    xd5 xd5Var = this.c;
-                    if (childAt == xd5Var) {
-                        childAt.setTranslationX(gl.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (xd5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                    }
-                }
-                if (childAt != this.c) {
-                    i5 = ck9.w(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = ck9.w(9.0f, childAt.getMeasuredWidth(), i6);
-            } else {
-                xcVar = xcVar2;
-            }
-            i4++;
-            xcVar2 = xcVar;
+            u6bVar.e(false, true);
         }
-        xc xcVar3 = xcVar2;
-        int M5 = gl.M(42.0f) + M3;
-        final int M6 = gl.M(42.0f) + M2;
-        int min = lu5Var.g2 != null ? lu5Var.a2 ? Math.min(lu5Var.m2, M6) : 0 : b00.d(52.0f, Math.min(lu5Var.m2, M6), 0);
-        int i7 = lu5Var.o2;
-        int M7 = (lu5Var.g2 != null || lu5Var.Z1.m() <= 0) ? 0 : gl.M(56.0f);
-        lu5Var.o2 = M7;
-        if (min != lu5Var.i2 || i7 != M7) {
-            lu5Var.i2 = min;
-            if (ry9Var.getAdapter() != null && ry9Var.getAdapter().b() > 0 && (L = ry9Var.L(0)) != null) {
-                ry9Var.getAdapter().g(0);
-                lu5Var.L1.g1(0, L.a.getTop() - ry9Var.getPaddingTop());
-                if (ry9Var.getItemAnimator() != null) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new ce0(this, (byte) 6));
-                    ofFloat.setDuration(ry9Var.getItemAnimator().i()).start();
+    }
+
+    public final void e0() {
+        ArrayList arrayList = this.F;
+        try {
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                tv2 contact = ((bf5) arrayList.get(i2)).getContact();
+                if (sb.length() != 0) {
+                    sb.append(';');
+                }
+                sb.append((String) contact.e.get(0));
+                if (i2 == 0 && arrayList.size() == 1) {
+                    i = contact.l;
                 }
             }
+            Intent intent = new Intent("android.intent.action.SENDTO", Uri.parse("smsto:" + sb.toString()));
+            intent.putExtra("sms_body", wv2.r(this.currentAccount).s(i));
+            getParentActivity().startActivityForResult(intent, 500);
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        int min2 = Math.min(lu5Var.m2, M6);
-        int i8 = lu5Var.e2;
-        if (i8 != min2) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i8, min2);
-            ofInt.addUpdateListener(new zh4((Object) this, (byte) 14));
-            arrayList.add(ofInt);
+        finishFragment();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ra9 getListViewForSimpleGlass() {
+        return this.h;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new xsb(this.h, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.l7));
+        arrayList.add(new xsb(this.h, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.m7));
+        arrayList.add(new xsb(this.h, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.n7));
+        arrayList.add(new xsb(this.h, 4, new Class[]{pv5.class}, new String[]{"textView"}, (Drawable[]) null, (wsb) null, xrb.Ri));
+        arrayList.add(new xsb(this.h, 4, new Class[]{pv5.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, xrb.i7));
+        arrayList.add(new xsb(this.h, 4, new Class[]{pv5.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, xrb.k7));
+        arrayList.add(new xsb(this.h, 262148, new Class[]{pv5.class}, new String[]{"statusTextView"}, (Drawable[]) null, (wsb) null, xrb.n6));
+        arrayList.add(new xsb(this.f, 0, new Class[]{bf5.class}, (Paint) null, (Drawable[]) null, (wsb) null, xrb.Ti));
+        arrayList.add(new xsb(this.f, 0, new Class[]{bf5.class}, (Paint) null, (Drawable[]) null, (wsb) null, xrb.Ui));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // x5d
+    public final void o(a7d a7dVar) {
+        this.J = a7dVar.a.f(8).d;
+        br4 br4Var = this.b;
+        if (br4Var != null) {
+            br4Var.setTranslationY(-Math.max(this.I, r2));
         }
-        if (this.d) {
-            if (M6 > lu5Var.m2) {
-                final byte b = 0;
-                gl.d3(new Runnable(this) { // from class: iu5
-                    public final /* synthetic */ ku5 b;
+    }
 
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        int i9 = M6;
-                        ku5 ku5Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                lu5 lu5Var2 = ku5Var.e;
-                                lu5Var2.P1.smoothScrollTo(0, i9 - lu5Var2.m2);
-                                break;
-                            default:
-                                lu5 lu5Var3 = ku5Var.e;
-                                lu5Var3.P1.smoothScrollTo(0, i9 - lu5Var3.m2);
-                                break;
-                        }
-                    }
-                });
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        pv5 pv5Var;
+        tv2 contact;
+        bf5 bf5Var = (bf5) view;
+        if (!bf5Var.E) {
+            bf5 bf5Var2 = this.G;
+            if (bf5Var2 != null) {
+                bf5Var2.a();
             }
-        } else if (xcVar3.getMeasuredHeight() + xcVar3.getScrollY() > M6) {
-            final byte b2 = 1;
-            gl.d3(new Runnable(this) { // from class: iu5
-                public final /* synthetic */ ku5 b;
-
-                {
-                    this.b = this;
+            this.G = bf5Var;
+            bf5Var.b();
+            return;
+        }
+        this.G = null;
+        this.f.a(bf5Var);
+        this.b.e(!this.F.isEmpty(), true);
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            if ((childAt instanceof pv5) && (contact = (pv5Var = (pv5) childAt).getContact()) != null) {
+                boolean containsKey = this.E.containsKey(contact.b);
+                yg2 yg2Var = pv5Var.e;
+                if (yg2Var != null) {
+                    yg2Var.a(containsKey, true);
                 }
+            }
+        }
+    }
 
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    int i9 = M6;
-                    ku5 ku5Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            lu5 lu5Var2 = ku5Var.e;
-                            lu5Var2.P1.smoothScrollTo(0, i9 - lu5Var2.m2);
-                            break;
-                        default:
-                            lu5 lu5Var3 = ku5Var.e;
-                            lu5Var3.P1.smoothScrollTo(0, i9 - lu5Var3.m2);
-                            break;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        lq7.f(this.currentAccount).b(this, lq7.O);
+        lq7.f(this.currentAccount).b(this, lq7.N);
+        c0();
+        if (!wec.h(this.currentAccount).I) {
+            wv2.r(this.currentAccount).l();
+            wec.h(this.currentAccount).I = true;
+            wec.h(this.currentAccount).u(false);
+        }
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        lq7.f(this.currentAccount).n(this, lq7.O);
+        lq7.f(this.currentAccount).n(this, lq7.N);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.H = i2;
+        this.I = i4;
+        a0();
+        iu5 iu5Var = this.d;
+        if (iu5Var != null) {
+            iu5Var.setTranslationY(hl.M(4.0f) + a.getCurrentActionBarHeight() + this.H);
+        }
+        br4 br4Var = this.b;
+        if (br4Var != null) {
+            br4Var.setTranslationY(-Math.max(this.I, this.J));
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            ra9 ra9Var = this.h;
+            if (ra9Var != null) {
+                ra9Var.A1();
+            }
+            if (this.f != null) {
+                for (int i = 0; i < this.f.getChildCount(); i++) {
+                    View childAt = this.f.getChildAt(i);
+                    if (childAt instanceof bf5) {
+                        childAt.invalidate();
                     }
                 }
-            });
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        if (!this.a && (animatorSet = lu5Var.X1) != null) {
-            animatorSet.playTogether(arrayList);
-            lu5Var.X1.addListener(new ju5(this, (byte) 0));
-            lu5Var.X1.start();
-            this.a = true;
-        }
-        if (lu5Var.X1 == null) {
-            lu5Var.e2 = min2;
-            lu5Var.b.invalidate();
-        }
-        setMeasuredDimension(size, Math.max(M6, M5));
-        ry9Var.setTranslationY(0.0f);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override // x5d
+    public final void O() {
+    }
+
+    @Override // x5d
+    public final void v() {
+    }
+
+    @Override // d94
+    public final void X(float f, int i) {
     }
 }

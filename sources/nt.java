@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nt implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
@@ -18,9 +18,9 @@ public final /* synthetic */ class nt implements RequestDelegate {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ nt(m01 m01Var, hd[] hdVarArr, int i, Uri uri, Context context, boolean z) {
+    public /* synthetic */ nt(m01 m01Var, id[] idVarArr, int i, Uri uri, Context context, boolean z) {
         this.d = m01Var;
-        this.e = hdVarArr;
+        this.e = idVarArr;
         this.b = i;
         this.f = uri;
         this.g = context;
@@ -36,19 +36,19 @@ public final /* synthetic */ class nt implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                gl.d3(new dt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (y57) obj2, this.c, (String) obj));
+                hl.d3(new dt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (a77) obj2, this.c, (String) obj));
                 break;
             default:
-                gl.d3(new dt((m01) obj4, (hd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                hl.d3(new dt((m01) obj4, (id[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 break;
         }
     }
 
-    public /* synthetic */ nt(o oVar, int i, TLRPC.WebPage webPage, y57 y57Var, boolean z, String str) {
+    public /* synthetic */ nt(o oVar, int i, TLRPC.WebPage webPage, a77 a77Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = y57Var;
+        this.f = a77Var;
         this.c = z;
         this.g = str;
     }

@@ -1,80 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class a5c extends sac {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class a5c extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    static {
-        sac.h(new a5c());
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(hl.M(1.0f), (rectF.height() - hl.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, hl.M(14.0f), hl.M(14.0f), this.a);
     }
 
-    public static tac i(TL_wallet.walletTransaction wallettransaction, b5c b5cVar) {
-        tac K = tac.K(a5c.class);
-        z4c z4cVar = new z4c(wallettransaction);
-        z4cVar.set(wallettransaction);
-        z4cVar.id = wallettransaction.id;
-        z4cVar.random_id = wallettransaction.random_id;
-        z4cVar.gasless = wallettransaction.gasless;
-        z4cVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        z4cVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        z4cVar.nft = wallettransaction.nft;
-        K.H = z4cVar;
-        K.I = b5cVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        K.m = walletTransactionPeer == null ? null : b5cVar.a(walletTransactionPeer.address);
-        return K;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof z4c ? ((z4c) wallettransaction).a : wallettransaction;
-        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof z4c ? ((z4c) wallettransaction2).a : wallettransaction2;
-        return wallettransaction3 == wallettransaction4 || c.w0(wallettransaction, wallettransaction2) || c.w0(wallettransaction3, wallettransaction4);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ((c5c) view).h((TL_wallet.walletTransaction) tacVar.H, (b5c) tacVar.I, z);
-    }
-
-    @Override // sac
-    public final boolean c(tac tacVar, tac tacVar2) {
-        Object obj = tacVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
-        }
-        Object obj2 = tacVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-        }
-        return false;
-    }
-
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new c5c(i, kqbVar, context);
-    }
-
-    @Override // sac
-    public final boolean e(tac tacVar, tac tacVar2) {
-        Object obj = tacVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
-        }
-        Object obj2 = tacVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
-        }
-        return false;
-    }
-
-    @Override // sac
-    public final boolean f() {
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

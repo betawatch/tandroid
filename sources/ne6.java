@@ -1,70 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ne6 extends FrameLayout implements hqb {
-    public final kqb a;
-    public final FrameLayout b;
-    public int c;
-    public boolean d;
+public final /* synthetic */ class ne6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df6 b;
+    public final /* synthetic */ am5 c;
 
-    public ne6(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setBackground(gqb.e(pqb.v0(pqb.Fi, kqbVar), 8.0f));
-        addView(frameLayout, que.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
-        qoa qoaVar = new qoa(context);
-        qoaVar.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
-        qoaVar.setGravity(17);
-        qoaVar.setDrawablePadding(gl.M(8.0f));
-        nrb.W(qoaVar, pqb.Ji, kqbVar);
-        qoaVar.setTextSize(14);
-        qoaVar.l(sc6.M0(2131751393, null), false);
-        qoaVar.setLeftDrawable(R.drawable.filled_directions);
-        qoaVar.setTypeface(gl.o());
-        frameLayout.addView(qoaVar, que.c(-1.0f, -1));
-        frameLayout.setOutlineProvider(pkc.b);
-        frameLayout.setClipToOutline(true);
-        g1f.b(frameLayout, 0.02f, 1.2f);
+    public /* synthetic */ ne6(df6 df6Var, am5 am5Var, byte b) {
+        this.a = b;
+        this.b = df6Var;
+        this.c = am5Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(73.0f), TLObject.FLAG_30));
-    }
-
-    public void setOnButtonClick(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override // hqb
-    public final void updateColors() {
-        try {
-            int v0 = pqb.v0(pqb.Fi, this.a);
-            FrameLayout frameLayout = this.b;
-            if (frameLayout != null && (v0 != this.c || this.d != pqb.I.o())) {
-                this.d = pqb.I.o();
-                this.c = v0;
-                pqb.F1(frameLayout.getBackground(), v0, false);
-                pqb.F1(frameLayout.getBackground(), gqb.b(v0), true);
-                frameLayout.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                df6 df6Var = this.b;
+                am5 am5Var = this.c;
+                if (df6Var.H != null && df6Var.getParentActivity() != null) {
+                    try {
+                        ((km2) am5Var).w();
+                        ((o8f) a.j()).initializeMaps(a.b);
+                        ((km2) df6Var.H).n(new gw(df6Var, (byte) 9));
+                        df6Var.x0 = true;
+                        if (df6Var.y0) {
+                            ((km2) df6Var.H).A();
+                            break;
+                        }
+                    } catch (Exception e) {
+                        ed4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                df6 df6Var2 = this.b;
+                am5 am5Var2 = this.c;
+                try {
+                    ((km2) am5Var2).w();
+                } catch (Exception unused) {
+                }
+                hl.d3(new ne6(df6Var2, am5Var2, (byte) 0));
+                break;
         }
-    }
-
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

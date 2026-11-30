@@ -1,39 +1,16 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class iw2 implements jw2 {
-    public final ContentInfo a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public interface iw2 {
+    mw2 build();
 
-    public iw2(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
-    }
+    void c(Uri uri);
 
-    @Override // jw2
-    public final int a() {
-        return this.a.getFlags();
-    }
+    void d(int i);
 
-    @Override // jw2
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override // jw2
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override // jw2
-    public final int f() {
-        return this.a.getSource();
-    }
-
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
-    }
+    void setExtras(Bundle bundle);
 }

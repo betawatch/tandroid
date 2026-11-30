@@ -1,9 +1,45 @@
 // default package
 
-import android.os.IBinder;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface m8d {
-    Object a(IBinder iBinder);
+public final class m8d extends y9d {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
+
+    public /* synthetic */ m8d(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
+    }
+
+    @Override // y9d
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                n8d n8dVar = (n8d) ((mca) this.n).b;
+                n8dVar.b.b("unlinkToDeath", new Object[0]);
+                n8dVar.n.asBinder().unlinkToDeath(n8dVar.k, 0);
+                n8dVar.n = null;
+                n8dVar.g = false;
+                return;
+            default:
+                synchronized (((n8d) this.n).f) {
+                    if (((n8d) this.n).l.get() > 0 && ((n8d) this.n).l.decrementAndGet() > 0) {
+                        ((n8d) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
+                    }
+                    n8d n8dVar2 = (n8d) this.n;
+                    if (n8dVar2.n != null) {
+                        n8dVar2.b.b("Unbind from service.", new Object[0]);
+                        n8d n8dVar3 = (n8d) this.n;
+                        n8dVar3.a.unbindService(n8dVar3.m);
+                        n8dVar2 = (n8d) this.n;
+                        n8dVar2.g = false;
+                        n8dVar2.n = null;
+                        n8dVar2.m = null;
+                    }
+                    n8dVar2.e();
+                    return;
+                }
+        }
+    }
 }

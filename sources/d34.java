@@ -1,40 +1,45 @@
 // default package
 
-import java.io.Serializable;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class d34 implements vx2, Serializable {
-    public static final d34 a = new d34();
-
-    @Override // vx2
-    public final tx2 get(ux2 ux2Var) {
-        ux2Var.getClass();
-        return null;
+public abstract class d34 implements Application.ActivityLifecycleCallbacks {
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
-    @Override // vx2
-    public final vx2 minusKey(ux2 ux2Var) {
-        ux2Var.getClass();
-        return this;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
     }
 
-    @Override // vx2
-    public final vx2 plus(vx2 vx2Var) {
-        vx2Var.getClass();
-        return vx2Var;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
     }
 
-    @Override // vx2
-    public final Object fold(Object obj, ft4 ft4Var) {
-        return obj;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

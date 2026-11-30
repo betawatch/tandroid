@@ -1,41 +1,39 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class ep5 extends sp5 {
-    public static ep5 g(HashMap hashMap) {
-        Set entrySet = hashMap.entrySet();
-        dp5 dp5Var = new dp5(entrySet != null ? entrySet.size() : 4);
-        dp5Var.G(entrySet);
-        return dp5Var.D();
+public final /* synthetic */ class ep5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gp5 b;
+    public final /* synthetic */ Boolean c;
+
+    public /* synthetic */ ep5(gp5 gp5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = gp5Var;
+        this.c = bool;
     }
 
-    @Override // sp5
-    /* renamed from: f */
-    public final ip5 values() {
-        qb9 qb9Var = ((qb9) this).n;
-        aq5 aq5Var = qb9Var.b;
-        if (aq5Var != null) {
-            return aq5Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        gp5 gp5Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                gp5Var.h.u.remove(gp5Var.a.e);
+                hl.d3(new ep5(gp5Var, bool, b2));
+                break;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                zo5 zo5Var = gp5Var.a;
+                if (!booleanValue) {
+                    lq7.f(zo5Var.o).k(lq7.Z1, zo5Var.e, 2);
+                    break;
+                } else {
+                    lq7.f(zo5Var.o).k(lq7.Y1, zo5Var.e, zo5Var.p);
+                    break;
+                }
         }
-        ub9 d = qb9Var.d();
-        qb9Var.b = d;
-        return d;
-    }
-
-    @Override // sp5, java.util.Map
-    public final Collection values() {
-        qb9 qb9Var = ((qb9) this).n;
-        aq5 aq5Var = qb9Var.b;
-        if (aq5Var != null) {
-            return aq5Var;
-        }
-        ub9 d = qb9Var.d();
-        qb9Var.b = d;
-        return d;
     }
 }

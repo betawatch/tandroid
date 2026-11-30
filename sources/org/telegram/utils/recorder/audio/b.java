@@ -3,7 +3,7 @@ package org.telegram.utils.recorder.audio;
 import java.io.File;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class b implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -93,7 +93,7 @@ public final /* synthetic */ class b implements Runnable {
                     q20Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
                 }
                 long j = this.b;
-                StringBuilder o = km8.o(j, "capture stopped: samples=", ", durationMs=");
+                StringBuilder o = tn8.o(j, "capture stopped: samples=", ", durationMs=");
                 o.append((1000 * j) / 48000);
                 o.append(", bytes=");
                 o.append(length);
@@ -106,7 +106,7 @@ public final /* synthetic */ class b implements Runnable {
                     h30Var.a((f30) m20Var.b, length);
                     h30Var.i.post(new w20(m20Var, m20Var.a, j, (byte) 1));
                 } else {
-                    h30Var.i.post(new df2(m20Var, m20Var.a, exc3, (byte) 11));
+                    h30Var.i.post(new ef2(m20Var, m20Var.a, exc3, (byte) 11));
                 }
                 dVar.j.quitSafely();
                 dVar.l.clear();
@@ -119,7 +119,7 @@ public final /* synthetic */ class b implements Runnable {
                 } catch (Throwable th3) {
                     h30Var2.h.a("final waveform extraction failed", th3);
                 }
-                h30Var2.i.post(new jb7((Object) h30Var2, (Object) f30Var, this.b, (Object) bArr, (byte) 2));
+                h30Var2.i.post(new lc7((Object) h30Var2, (Object) f30Var, this.b, (Object) bArr, (byte) 2));
                 return;
         }
     }

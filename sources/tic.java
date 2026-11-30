@@ -1,523 +1,300 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextPaint;
-import android.view.View;
-import j$.util.Comparator$-CC;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.AnimatedFileDrawableStream;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.hardware.display.DisplayManager;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class tic extends View implements ap7 {
-    public String E;
-    public int F;
-    public final TextPaint G;
-    public BitmapShader H;
-    public final RectF I;
-    public final Paint J;
-    public final Paint K;
-    public final RectF L;
-    public final Matrix M;
-    public final fc8 N;
-    public ne8 O;
-    public double P;
-    public boolean Q;
-    public final ImageReceiver R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    private final Path W;
-    public boolean a;
-    public long a0;
-    public km b;
-    public long b0;
-    public long c;
-    public int c0;
-    public Uri d;
-    public int d0;
-    public Runnable e;
-    public ArrayList e0;
-    public ric f;
-    public TLRPC.Document f0;
-    public String g0;
-    public float h;
-    public int h0;
-    public int n;
-    public int r;
-    public boolean s;
-    public Bitmap w;
-    public Bitmap x;
-    public final Drawable y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class tic {
+    public final jp6 a;
+    public final yic b;
+    public final short c;
+    public boolean d;
+    public long g;
+    public boolean i;
+    public boolean l;
+    public boolean m;
+    public int e = 0;
+    public long f = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public float j = 1.0f;
+    public skb k = skb.a;
 
-    public tic(Context context, fc8 fc8Var) {
-        super(context);
-        this.n = -1;
-        TextPaint textPaint = new TextPaint(1);
-        this.G = textPaint;
-        this.I = new RectF();
-        this.J = new Paint(2);
-        this.K = new Paint(2);
-        this.L = new RectF();
-        this.M = new Matrix();
-        this.W = new Path();
-        this.h0 = -1;
-        setVisibility(4);
-        this.y = context.getResources().getDrawable(R.drawable.videopreview);
-        textPaint.setTextSize(gl.M(13.0f));
-        textPaint.setColor(-1);
-        this.N = fc8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.R = imageReceiver;
-        imageReceiver.p0(this);
-        imageReceiver.h1 = new lvb(this, (byte) 12);
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public tic(Context context, jp6 jp6Var, long j) {
+        this.a = jp6Var;
+        this.c = (int) j;
+        this.b = new yic(context);
     }
 
-    public final void a() {
-        if (this.e != null) {
-            Utilities.e.a(this.e);
-            this.e = null;
-        }
-        if (this.f != null) {
-            Utilities.e.a(this.f);
-            this.f = null;
-        }
-        km kmVar = this.b;
-        if (kmVar != null) {
-            AnimatedFileDrawableStream animatedFileDrawableStream = kmVar.v0;
-            if (animatedFileDrawableStream != null) {
-                animatedFileDrawableStream.b(true);
-            }
-            if (kmVar.e0 != null) {
-                kmVar.e0.h();
-            }
-        }
-        Utilities.e.c(new l1c(this, (byte) 21));
-        setVisibility(4);
-        this.x = null;
-        this.H = null;
-        invalidate();
-        this.n = -1;
-        this.d = null;
-        this.s = false;
-        this.a = false;
-        if (this.a0 != 0) {
-            this.a0 = 0L;
-            this.g0 = null;
-            this.f0 = null;
-            this.e0 = null;
-            b(-1);
-        }
-    }
-
-    public final void b(int i) {
-        int i2 = this.h0;
-        if (i2 == i) {
-            return;
-        }
-        int i3 = ep7.Z1;
-        int i4 = ep7.Y1;
-        if (i == -1) {
-            ep7.f(i2).n(this, i4);
-            ep7.f(this.h0).n(this, i3);
-        } else {
-            ep7.f(i).b(this, i4);
-            ep7.f(i).b(this, i3);
-        }
-        this.h0 = i;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:62:0x010a  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:77:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x010d  */
+    /* JADX WARN: Code restructure failed: missing block: B:113:0x00ac, code lost:
+    
+        if (r18 > 100000) goto L49;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:119:0x00b7, code lost:
+    
+        if (r31 >= r35) goto L49;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c(y57 y57Var, bic bicVar) {
-        TLRPC.Document document;
-        long j;
-        if (bicVar == null) {
-            return;
+    public final int a(long j, long j2, long j3, long j4, boolean z, boolean z2, long j5, long j6, sy0 sy0Var) {
+        long j7;
+        boolean z3;
+        long j8;
+        long j9;
+        long j10;
+        long j11;
+        float f;
+        float f2;
+        sy0Var.a = -9223372036854775807L;
+        sy0Var.b = -9223372036854775807L;
+        boolean z4 = this.d;
+        if (z4 && this.f == -9223372036854775807L) {
+            this.f = j2;
         }
-        if (bicVar.Y() > 0) {
-            aic aicVar = null;
-            for (int i = 0; i < bicVar.Y(); i++) {
-                ArrayList arrayList = bicVar.Z(i).d;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    aic aicVar2 = (aic) obj;
-                    if (aicVar == null || ((!aicVar.b() && aicVar2.b()) || (aicVar.b() == aicVar2.b() && aicVar2.i * aicVar2.j < aicVar.i * aicVar.j))) {
-                        aicVar = aicVar2;
-                    }
-                }
-            }
-            if (aicVar != null && !aicVar.b()) {
-                int T = bicVar.T();
-                yhc Z = (T < 0 || T >= bicVar.Y()) ? null : bicVar.Z(T);
-                if (Z != null) {
-                    aicVar = Z.a();
-                }
-            }
-            if (aicVar != null) {
-                if (!aicVar.b()) {
-                    a();
-                    return;
-                }
-                aicVar.b();
-                if (!aicVar.d.equals(this.d)) {
-                    if (this.a) {
-                        a();
-                    }
-                    this.d = aicVar.d;
-                    dp3 dp3Var = Utilities.e;
-                    nvb nvbVar = new nvb(this, (Object) aicVar, (Object) y57Var, (byte) 17);
-                    this.e = nvbVar;
-                    dp3Var.c(nvbVar);
-                }
-            }
-        } else {
-            Uri uri = bicVar.G;
-            if (uri != null) {
-                "file".equalsIgnoreCase(uri.getScheme());
-                if (!uri.equals(this.d)) {
-                    if (this.a) {
-                        a();
-                    }
-                    this.d = uri;
-                    dp3 dp3Var2 = Utilities.e;
-                    nvb nvbVar2 = new nvb(this, (Object) uri, (Object) y57Var, (byte) 16);
-                    this.e = nvbVar2;
-                    dp3Var2.c(nvbVar2);
-                }
-            }
+        long j12 = (long) ((j - j2) / this.j);
+        if (z4) {
+            this.k.getClass();
+            j12 -= egc.T(SystemClock.elapsedRealtime()) - j3;
         }
-        TLRPC.MessageMedia m1 = y57.m1(y57Var);
-        if (m1 != null) {
-            TLRPC.Document document2 = m1.document;
-            if (document2 == null || !"application/x-tgstoryboardmap".equalsIgnoreCase(document2.mime_type)) {
-                ArrayList<TLRPC.Document> arrayList2 = m1.alt_documents;
-                int size2 = arrayList2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    TLRPC.Document document3 = arrayList2.get(i3);
-                    i3++;
-                    TLRPC.Document document4 = document3;
-                    if ("application/x-tgstoryboardmap".equalsIgnoreCase(document4.mime_type)) {
-                        document = document4;
-                        break;
-                    }
-                }
-            } else {
-                document = m1.document;
-            }
-            j = document != null ? 0L : document.id;
-            if (this.a0 == j) {
-                this.a0 = j;
-                this.e0 = null;
-                if (document == null) {
-                    this.g0 = null;
-                    this.f0 = null;
-                    b(-1);
-                    this.e0 = null;
-                    return;
-                }
-                tc4.H(y57Var.K1);
-                File J = tc4.J(document);
-                if (J == null || !J.exists()) {
-                    this.g0 = tc4.s(null, document);
-                    this.f0 = document;
-                    b(y57Var.K1);
-                    tc4.H(y57Var.K1).Y(document, y57Var, 2, 0);
-                    return;
-                }
-                this.g0 = null;
-                this.f0 = null;
-                b(-1);
-                d(J);
-                return;
-            }
-            return;
-        }
-        document = null;
-        if (document != null) {
-        }
-        if (this.a0 == j) {
-        }
-    }
-
-    public final void d(File file) {
-        try {
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-            ArrayList arrayList = new ArrayList();
-            long j = 0;
-            int i = 0;
-            int i2 = 0;
-            while (true) {
-                String readLine = randomAccessFile.readLine();
-                if (readLine == null) {
-                    Collections.sort(arrayList, Comparator$-CC.comparingDouble(new hr7((byte) 6)));
-                    this.b0 = j;
-                    this.c0 = i;
-                    this.d0 = i2;
-                    this.e0 = arrayList;
-                    return;
-                }
-                if (readLine.startsWith("file=mtproto:")) {
-                    j = Long.parseLong(readLine.substring(13));
-                } else if (readLine.startsWith("frame_width=")) {
-                    i = Integer.parseInt(readLine.substring(12));
-                } else if (readLine.startsWith("frame_height=")) {
-                    i2 = Integer.parseInt(readLine.substring(13));
-                } else {
-                    String[] split = readLine.split(",");
-                    if (split.length == 3) {
-                        arrayList.add(new sic(Integer.parseInt(split[1]), Integer.parseInt(split[2]), Double.parseDouble(split[0])));
-                    }
-                }
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
-            this.e0 = null;
-        }
-    }
-
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ep7.Y1) {
-            if (i == ep7.Z1 && ((String) objArr[0]).equals(this.g0)) {
-                this.g0 = null;
-                this.f0 = null;
-                b(-1);
-                return;
-            }
-            return;
-        }
-        if (((String) objArr[0]).equals(this.g0)) {
-            tc4.H(i2);
-            File J = tc4.J(this.f0);
-            if (J != null && J.exists()) {
-                d(J);
-            }
-            this.g0 = null;
-            this.f0 = null;
-            b(-1);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x003d  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:32:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x005c  */
-    /* JADX WARN: Type inference failed for: r3v3, types: [java.lang.Runnable, ric] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(y57 y57Var, final float f, int i) {
-        boolean z;
-        TLRPC.Document document;
-        this.O = null;
-        if (this.e0 != null) {
-            long j = this.b0;
-            TLRPC.MessageMedia m1 = y57.m1(y57Var);
-            if (m1 != null) {
-                document = m1.document;
-                if (document == null || document.id != j) {
-                    ArrayList<TLRPC.Document> arrayList = m1.alt_documents;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.Document document2 = arrayList.get(i2);
-                        i2++;
-                        TLRPC.Document document3 = document2;
-                        if (document3.id == j) {
-                            document = document3;
-                            break;
-                        }
-                    }
-                }
-                if (document == null) {
-                    this.P = (this.c * f) / 1000.0d;
-                    this.R.d0(io5.b(document), null, null, null, y57Var, 0);
-                    z = true;
-                    this.Q = z;
+        sy0Var.a = j12;
+        if (!z || z2) {
+            if (this.l) {
+                if (this.h == -9223372036854775807L || this.i) {
+                    int i = this.e;
                     if (i != 0) {
-                        this.r = i;
-                        int i3 = ((int) (i * f)) / 5;
-                        if (this.n == i3) {
-                            return;
+                        if (i == 1) {
+                            j7 = -9223372036854775807L;
+                        } else if (i == 2) {
+                            j7 = -9223372036854775807L;
                         } else {
-                            this.n = i3;
-                        }
-                    }
-                    final long j2 = (long) (this.c * f);
-                    this.E = gl.h0((int) (j2 / 1000), false, false);
-                    this.F = (int) Math.ceil(this.G.measureText(r2));
-                    invalidate();
-                    if (this.f != null) {
-                        Utilities.e.a(this.f);
-                    }
-                    if (z) {
-                        km kmVar = this.b;
-                        if (kmVar != null) {
-                            AnimatedFileDrawableStream animatedFileDrawableStream = kmVar.v0;
-                            if (animatedFileDrawableStream != null) {
-                                animatedFileDrawableStream.b(true);
+                            if (i != 3) {
+                                llb.c();
+                                return 0;
                             }
-                            if (kmVar.e0 != null) {
-                                kmVar.e0.e();
-                            }
-                        }
-                        dp3 dp3Var = Utilities.e;
-                        ?? r3 = new Runnable() { // from class: ric
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                int i4;
-                                tic ticVar = tic.this;
-                                RectF rectF = ticVar.I;
-                                if (ticVar.b == null) {
-                                    ticVar.h = f;
-                                    return;
-                                }
-                                int max = Math.max(ep7.d3, gl.M(100.0f));
-                                Bitmap q = ticVar.b.q(j2, false);
-                                if (q != null) {
-                                    int width = q.getWidth();
-                                    int height = q.getHeight();
-                                    if (width > height) {
-                                        i4 = (int) (height / (width / max));
-                                    } else {
-                                        int i5 = (int) (width / (height / max));
-                                        i4 = max;
-                                        max = i5;
-                                    }
-                                    try {
-                                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                                        Bitmap a = nc1.a(max, i4);
-                                        rectF.set(0.0f, 0.0f, max, i4);
-                                        Canvas canvas = new Canvas(a);
-                                        canvas.drawBitmap(q, (Rect) null, rectF, ticVar.J);
-                                        canvas.setBitmap(null);
-                                        q = a;
-                                    } catch (Throwable unused) {
-                                        q = null;
+                            this.k.getClass();
+                            j7 = -9223372036854775807L;
+                            long T = egc.T(SystemClock.elapsedRealtime()) - this.g;
+                            if (this.d) {
+                                long j13 = this.f;
+                                if (j13 != -9223372036854775807L) {
+                                    if (j13 != j2) {
+                                        if (j12 < -30000) {
+                                        }
                                     }
                                 }
-                                gl.d3(new n9c(ticVar, q, (byte) 27));
                             }
-                        };
-                        this.f = r3;
-                        dp3Var.c(r3);
-                        return;
+                            z3 = false;
+                        }
+                        z3 = true;
+                    } else {
+                        j7 = -9223372036854775807L;
+                        z3 = this.d;
                     }
-                    return;
+                } else {
+                    z3 = false;
+                    j7 = -9223372036854775807L;
                 }
-                this.R.g0(null);
+                if (z3) {
+                    return 0;
+                }
+                if (!this.d || j2 == this.f) {
+                    return 5;
+                }
+                this.k.getClass();
+                long nanoTime = System.nanoTime();
+                yic yicVar = this.b;
+                long j14 = (sy0Var.a * 1000) + nanoTime;
+                long j15 = yicVar.n;
+                if (j != j15) {
+                    yicVar.o = yicVar.l;
+                    yicVar.p = yicVar.m;
+                    yicVar.q = j15;
+                    yicVar.j = yicVar.k;
+                }
+                long j16 = yicVar.o;
+                if (j16 != -1) {
+                    if (j5 != j7) {
+                        f = (j6 - j16) * j5;
+                        f2 = yicVar.h;
+                    } else {
+                        f = (j - yicVar.q) * 1000;
+                        f2 = yicVar.h;
+                    }
+                    long j17 = yicVar.p + ((long) (f / f2));
+                    if (Math.abs(j14 - j17) <= 20000000) {
+                        j14 = j17;
+                    } else {
+                        yicVar.b();
+                    }
+                }
+                yicVar.l = j6;
+                yicVar.m = j14;
+                yicVar.n = j;
+                vic vicVar = yicVar.c;
+                if (vicVar != null) {
+                    long j18 = vicVar.c;
+                    long j19 = yicVar.c.d;
+                    if (j18 != j7 && j19 != j7) {
+                        long j20 = (((j14 - j18) / j19) * j19) + j18;
+                        if (j14 <= j20) {
+                            j8 = j20 - j19;
+                        } else {
+                            j20 += j19;
+                            j8 = j20;
+                        }
+                        long j21 = j20 - j14;
+                        long j22 = j14 - j8;
+                        long abs = Math.abs(j21 - j22);
+                        if (abs < j19 / 2) {
+                            j10 = j19;
+                            long j23 = j10 / 4;
+                            j9 = j8;
+                            if (abs < j23) {
+                                j11 = yicVar.j;
+                                if (j11 != 0) {
+                                    yicVar.k = j11;
+                                } else {
+                                    if (j21 < j22) {
+                                        j23 = -j23;
+                                    }
+                                    yicVar.k = j23;
+                                    j11 = j23;
+                                }
+                            } else {
+                                j11 = 0;
+                                yicVar.k = 0L;
+                            }
+                        } else {
+                            j9 = j8;
+                            j10 = j19;
+                            j11 = yicVar.j;
+                            yicVar.k = j11;
+                        }
+                        if (j21 + j11 >= j22) {
+                            j20 = j9;
+                        }
+                        j14 = j20 - ((j10 * 80) / 100);
+                    }
+                }
+                sy0Var.b = j14;
+                long j24 = (j14 - nanoTime) / 1000;
+                sy0Var.a = j24;
+                boolean z5 = (this.h == j7 || this.i) ? false : true;
+                if (this.a.U0(j24, j2, z2, z5)) {
+                    return 4;
+                }
+                long j25 = sy0Var.a;
+                return (j25 >= -30000 || z2) ? j25 <= 50000 ? 1 : 5 : z5 ? 3 : 2;
             }
-            document = null;
-            if (document == null) {
+            if (this.a.U0(j12, j2, z2, true)) {
+                return 4;
             }
+            if (!this.d || sy0Var.a >= 30000) {
+                this.m = true;
+                return 5;
+            }
+        }
+        return 3;
+    }
+
+    public final boolean b(boolean z) {
+        if (z && (this.e == 3 || (this.m && !this.l))) {
+            this.h = -9223372036854775807L;
+            return true;
+        }
+        if (this.h == -9223372036854775807L) {
+            return false;
+        }
+        this.k.getClass();
+        if (SystemClock.elapsedRealtime() < this.h) {
+            return true;
+        }
+        this.h = -9223372036854775807L;
+        return false;
+    }
+
+    public final void c(boolean z) {
+        long j;
+        this.i = z;
+        long j2 = this.c;
+        if (j2 > 0) {
+            this.k.getClass();
+            j = SystemClock.elapsedRealtime() + j2;
         } else {
-            this.R.g0(null);
+            j = -9223372036854775807L;
         }
-        z = false;
-        this.Q = z;
-        if (i != 0) {
-        }
-        final long j22 = (long) (this.c * f);
-        this.E = gl.h0((int) (j22 / 1000), false, false);
-        this.F = (int) Math.ceil(this.G.measureText(r2));
-        invalidate();
-        if (this.f != null) {
-        }
-        if (z) {
-        }
+        this.h = j;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.R.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.R.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Bitmap bitmap = this.w;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.w = null;
+    public final void d() {
+        this.d = true;
+        this.k.getClass();
+        this.g = egc.T(SystemClock.elapsedRealtime());
+        yic yicVar = this.b;
+        yicVar.d = true;
+        yicVar.b();
+        if (!yicVar.b) {
+            DisplayManager displayManager = (DisplayManager) yicVar.a.getSystemService("display");
+            vic vicVar = null;
+            if (displayManager != null) {
+                try {
+                    Choreographer choreographer = Choreographer.getInstance();
+                    vicVar = Build.VERSION.SDK_INT >= 33 ? new xic(choreographer, displayManager) : new wic(choreographer, displayManager);
+                } catch (RuntimeException e) {
+                    xjd.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+                }
+            }
+            yicVar.c = vicVar;
+            yicVar.b = true;
         }
-        boolean z = this.Q;
-        TextPaint textPaint = this.G;
-        Drawable drawable = this.y;
-        if (z) {
-            canvas.save();
-            this.W.rewind();
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            this.W.addRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), Path.Direction.CW);
-            canvas.clipPath(this.W);
-            canvas.scale(getWidth() / this.U, getHeight() / this.V);
-            canvas.translate(-this.S, -this.T);
-            ImageReceiver imageReceiver = this.R;
-            imageReceiver.i0(0.0f, 0.0f, imageReceiver.q(), imageReceiver.o());
-            imageReceiver.h(canvas, null);
-            canvas.restore();
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            drawable.draw(canvas);
-            canvas.drawText(this.E, (getMeasuredWidth() - this.F) / 2.0f, getMeasuredHeight() - gl.M(9.0f), textPaint);
+        vic vicVar2 = yicVar.c;
+        if (vicVar2 != null) {
+            vicVar2.a();
+        }
+        yicVar.c(false);
+    }
+
+    public final void e(int i) {
+        if (i == 0) {
+            this.e = 1;
+        } else if (i == 1) {
+            this.e = 0;
+        } else {
+            if (i != 2) {
+                llb.c();
+                return;
+            }
+            this.e = Math.min(this.e, 2);
+        }
+        this.b.b();
+    }
+
+    public final void f(Surface surface) {
+        this.l = surface != null;
+        this.m = false;
+        yic yicVar = this.b;
+        if (yicVar.e != surface) {
+            yicVar.a();
+            yicVar.e = surface;
+            yicVar.c(true);
+        }
+        this.e = Math.min(this.e, 1);
+    }
+
+    public final void g(float f) {
+        u0f.f(f > 0.0f);
+        if (f == this.j) {
             return;
         }
-        if (this.x == null || this.H == null) {
-            return;
-        }
-        Matrix matrix = this.M;
-        matrix.reset();
-        float measuredWidth = getMeasuredWidth() / this.x.getWidth();
-        matrix.preScale(measuredWidth, measuredWidth);
-        float measuredWidth2 = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF2 = this.L;
-        rectF2.set(0.0f, 0.0f, measuredWidth2, measuredHeight);
-        canvas.drawRoundRect(rectF2, gl.M(6.0f), gl.M(6.0f), this.K);
-        drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
-        canvas.drawText(this.E, (getMeasuredWidth() - this.F) / 2.0f, getMeasuredHeight() - gl.M(9.0f), textPaint);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setPivotY(getMeasuredHeight());
+        this.j = f;
+        yic yicVar = this.b;
+        yicVar.h = f;
+        yicVar.c(false);
     }
 }

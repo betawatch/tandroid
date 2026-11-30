@@ -1,52 +1,14 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class b86 implements Comparable {
-    public final Object a;
-    public int b;
-    public final rfc c;
-    public final rfc d;
-    public final sfc e;
-    public final rfc f;
-    public boolean h = false;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public interface b86 {
+    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
 
-    public b86(int i, Object obj, boolean z) {
-        this.a = obj;
-        this.b = i;
-        this.d = new rfc(z ? 1.0f : 0.0f);
-        this.c = new rfc(i);
-        this.e = new sfc();
-        this.f = new rfc(0.0f);
-        a(false);
-    }
+    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
 
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof sfc) {
-            ((sfc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        sfc sfcVar = this.e;
-        RectF rectF = sfcVar.e;
-        rectF.set(sfcVar.a.a, sfcVar.b.a, sfcVar.c.a, sfcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return bwe.a(this.d.a, 0.0f, 1.0f);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((b86) obj).b);
-    }
+    void c(TLObject tLObject);
 }

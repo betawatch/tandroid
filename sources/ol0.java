@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class ol0 implements bl0 {
-    public final kqb a;
+    public final trb a;
     public nl0 b;
     public nl0 c;
     public nl0 d;
@@ -13,14 +13,14 @@ public class ol0 implements bl0 {
     public float n;
     public float r;
 
-    public ol0(kqb kqbVar) {
-        this.a = kqbVar;
-        float O = gl.O(1.0f);
-        float O2 = gl.O(0.33333334f);
+    public ol0(trb trbVar) {
+        this.a = trbVar;
+        float O = hl.O(1.0f);
+        float O2 = hl.O(0.33333334f);
         this.n = O;
         this.r = O2;
-        float O3 = gl.O(1.0f);
-        float O4 = gl.O(0.6666667f);
+        float O3 = hl.O(1.0f);
+        float O4 = hl.O(0.6666667f);
         this.f = O3;
         this.h = O4;
     }
@@ -50,11 +50,11 @@ public class ol0 implements bl0 {
         if (nl0Var == null) {
             return 0;
         }
-        kqb kqbVar = this.a;
-        if ((kqbVar instanceof g63) || (kqbVar == null ? pqb.I.o() : kqbVar.a())) {
+        trb trbVar = this.a;
+        if ((trbVar instanceof j63) || (trbVar == null ? xrb.I.o() : trbVar.a())) {
             z = true;
         }
-        return nl0Var.k(kqbVar, z);
+        return nl0Var.k(trbVar, z);
     }
 
     public float b() {
@@ -78,17 +78,17 @@ public class ol0 implements bl0 {
     }
 
     @Override // bl0
-    public int m0() {
-        return 0;
-    }
-
-    @Override // bl0
     public float m1() {
         return 0.0f;
     }
 
     @Override // bl0
-    public int o1() {
+    public int p0() {
+        return 0;
+    }
+
+    @Override // bl0
+    public int p1() {
         return 0;
     }
 

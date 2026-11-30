@@ -5,7 +5,7 @@ import android.view.View;
 import android.webkit.JsPromptResult;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class iv0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -37,23 +37,23 @@ public final class iv0 implements TextView.OnEditorActionListener {
                 boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((hu3) obj2).getText().toString());
-                    ((hd) obj).dismiss();
+                    ((JsPromptResult) obj3).confirm(((lu3) obj2).getText().toString());
+                    ((id) obj).dismiss();
                 }
                 return true;
             default:
-                vv8 vv8Var = (vv8) obj4;
+                ex8 ex8Var = (ex8) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = vv8Var.getText().toString();
+                String obj5 = ex8Var.getText().toString();
                 if (obj5.length() <= 0 || obj5.length() > 12) {
-                    gl.A3(vv8Var);
+                    hl.A3(ex8Var);
                 } else {
-                    ((gfc) obj3).a(obj5);
-                    hd hdVar = ((hd[]) obj2)[0];
-                    if (hdVar != null) {
-                        hdVar.dismiss();
+                    ((ngc) obj3).a(obj5);
+                    id idVar = ((id[]) obj2)[0];
+                    if (idVar != null) {
+                        idVar.dismiss();
                     }
                     View view = (View) obj;
                     if (view != null) {

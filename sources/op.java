@@ -9,25 +9,25 @@ import android.util.AttributeSet;
 import android.widget.RadioButton;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class op extends RadioButton implements rvb {
+public final class op extends RadioButton implements xwb {
     public final oo a;
-    public final ko b;
+    public final sv4 b;
     public final pq c;
     public ip d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public op(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.radioButtonStyle);
-        pvb.a(context);
-        rtb.a(getContext(), this);
+        vwb.a(context);
+        zub.a(getContext(), this);
         oo ooVar = new oo(this);
         this.a = ooVar;
         ooVar.e(attributeSet, R.attr.radioButtonStyle);
-        ko koVar = new ko(this);
-        this.b = koVar;
-        koVar.g(attributeSet, R.attr.radioButtonStyle);
+        sv4 sv4Var = new sv4(this);
+        this.b = sv4Var;
+        sv4Var.h(attributeSet, R.attr.radioButtonStyle);
         pq pqVar = new pq(this);
         this.c = pqVar;
         pqVar.f(attributeSet, R.attr.radioButtonStyle);
@@ -47,9 +47,9 @@ public final class op extends RadioButton implements rvb {
     @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         pq pqVar = this.c;
         if (pqVar != null) {
@@ -68,17 +68,17 @@ public final class op extends RadioButton implements rvb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.b;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.b;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
@@ -116,18 +116,18 @@ public final class op extends RadioButton implements rvb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
@@ -169,20 +169,20 @@ public final class op extends RadioButton implements rvb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((sme) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((uoe) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 
@@ -204,14 +204,14 @@ public final class op extends RadioButton implements rvb {
         }
     }
 
-    @Override // rvb
+    @Override // xwb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pq pqVar = this.c;
         pqVar.l(colorStateList);
         pqVar.b();
     }
 
-    @Override // rvb
+    @Override // xwb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pq pqVar = this.c;
         pqVar.m(mode);
@@ -220,6 +220,6 @@ public final class op extends RadioButton implements rvb {
 
     @Override // android.widget.CompoundButton
     public void setButtonDrawable(int i) {
-        setButtonDrawable(vtd.a(getContext(), i));
+        setButtonDrawable(svd.a(getContext(), i));
     }
 }

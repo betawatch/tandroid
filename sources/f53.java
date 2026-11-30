@@ -1,65 +1,81 @@
 // default package
 
-import android.database.Cursor;
-import android.util.Log;
-import android.widget.Filter;
-import androidx.appcompat.widget.SearchView;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class f53 extends Filter {
-    public e53 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class f53 extends DataSetObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // android.widget.Filter
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
+    public /* synthetic */ f53(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
-    @Override // android.widget.Filter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
-        Cursor cursor;
-        whb whbVar = (whb) this.a;
-        SearchView searchView = whbVar.w;
-        String charSequence2 = charSequence == null ? "" : charSequence.toString();
-        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
-            try {
-                cursor = whbVar.f(whbVar.x, charSequence2);
-            } catch (RuntimeException e) {
-                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
-            }
-            if (cursor != null) {
-                cursor.getCount();
-                Filter.FilterResults filterResults = new Filter.FilterResults();
-                if (cursor == null) {
-                    filterResults.count = cursor.getCount();
-                    filterResults.values = cursor;
-                } else {
-                    filterResults.count = 0;
-                    filterResults.values = null;
+    @Override // android.database.DataSetObserver
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                djb djbVar = (djb) obj;
+                djbVar.a = true;
+                djbVar.notifyDataSetChanged();
+                break;
+            case 1:
+                y96 y96Var = (y96) obj;
+                if (y96Var.P.isShowing()) {
+                    y96Var.g();
+                    break;
                 }
-                return filterResults;
-            }
+                break;
+            case 2:
+                nv8 nv8Var = (nv8) obj;
+                ProfileActivity profileActivity = nv8Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
+                }
+                nv8Var.a(false);
+                nv8Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        nv8Var.c();
+                        break;
+                    } else {
+                        hl.e3(new hk8(nv8Var, (byte) 11), 500L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ((emc) obj).f();
+                break;
         }
-        cursor = null;
-        Filter.FilterResults filterResults2 = new Filter.FilterResults();
-        if (cursor == null) {
-        }
-        return filterResults2;
     }
 
-    @Override // android.widget.Filter
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        e53 e53Var = this.a;
-        Cursor cursor = e53Var.c;
-        Object obj = filterResults.values;
-        if (obj == null || obj == cursor) {
-            return;
+    @Override // android.database.DataSetObserver
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                djb djbVar = (djb) obj;
+                djbVar.a = false;
+                djbVar.notifyDataSetInvalidated();
+                break;
+            case 1:
+                ((y96) obj).dismiss();
+                break;
+            case 2:
+            default:
+                super.onInvalidated();
+                break;
+            case 3:
+                ((emc) obj).f();
+                break;
         }
-        e53Var.b((Cursor) obj);
     }
 }

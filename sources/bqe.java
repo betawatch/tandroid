@@ -1,14 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bqe {
-    public static final p4a a;
+public enum bqe implements fhd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    b(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-    static {
-        int i = aqd.r;
-        Object[] objArr = gtd.F;
-        new nud("FIDO");
-        a = new p4a(Boolean.FALSE);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    bqe(int i) {
+        this.a = i;
+    }
+
+    @Override // fhd
+    public final int zza() {
+        return this.a;
     }
 }

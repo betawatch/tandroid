@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ly1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -30,11 +30,11 @@ public final class ly1 extends AnimatorListenerAdapter {
         boolean z = this.a;
         if (z) {
             int i = ChatActivityEnterView.X7;
-            chatActivityEnterView.h0();
+            chatActivityEnterView.i0();
         }
-        paa paaVar = chatActivityEnterView.q0;
-        if (paaVar != null) {
-            paaVar.setVisibility(z ? 0 : 8);
+        vba vbaVar = chatActivityEnterView.q0;
+        if (vbaVar != null) {
+            vbaVar.setVisibility(z ? 0 : 8);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -53,9 +53,9 @@ public final class ly1 extends AnimatorListenerAdapter {
             return;
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
-        paa paaVar = chatActivityEnterView.q0;
-        if (paaVar != null) {
-            paaVar.setVisibility(8);
+        vba vbaVar = chatActivityEnterView.q0;
+        if (vbaVar != null) {
+            vbaVar.setVisibility(8);
         }
         chatActivityEnterView.R0.setTranslationX(0.0f);
         chatActivityEnterView.H = 0.0f;
@@ -69,12 +69,12 @@ public final class ly1 extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.f;
         if (z) {
             int i = ChatActivityEnterView.X7;
-            chatActivityEnterView.h0();
+            chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        paa paaVar = chatActivityEnterView.q0;
-        if (paaVar != null) {
-            paaVar.setAlpha(this.b);
+        vba vbaVar = chatActivityEnterView.q0;
+        if (vbaVar != null) {
+            vbaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {

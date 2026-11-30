@@ -1,56 +1,67 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class vxd {
-    public static final xa1 a(ix2 ix2Var) {
-        Unsafe unsafe;
-        xa1 xa1Var;
-        xa1 xa1Var2;
-        if (!(ix2Var instanceof ip3)) {
-            return new xa1(1, ix2Var);
+public final class vxd {
+    public static final rg6 j = new rg6("ConnectivityMonitor", null);
+    public final slf a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final oxd b = new oxd(this);
+
+    public vxd(Context context, slf slfVar) {
+        this.a = slfVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    }
+
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d == null || this.e == null) {
+                return;
+            }
+            j.b("a new network is available", new Object[0]);
+            if (this.d.containsKey(network)) {
+                this.e.remove(network);
+            }
+            this.d.put(network, linkProperties);
+            this.e.add(network);
+            b();
         }
-        ip3 ip3Var = (ip3) ix2Var;
-        long j = ip3.n;
-        loop0: while (true) {
-            unsafe = ex.a;
-            Object objectVolatile = unsafe.getObjectVolatile(ip3Var, j);
-            xa1Var = null;
-            px5 px5Var = iac.b;
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(ip3Var, j, px5Var);
-                xa1Var2 = null;
-                break;
-            }
-            if (objectVolatile instanceof xa1) {
-                do {
-                    unsafe = ex.a;
-                    if (unsafe.compareAndSwapObject(ip3Var, ip3.n, objectVolatile, px5Var)) {
-                        xa1Var2 = (xa1) objectVolatile;
-                        break loop0;
-                    }
-                } while (unsafe.getObjectVolatile(ip3Var, j) == objectVolatile);
-            } else if (objectVolatile != px5Var && !(objectVolatile instanceof Throwable)) {
-                kr5.h(objectVolatile, "Inconsistent state ");
-                return null;
+    }
+
+    public final void b() {
+        if (this.a == null) {
+            return;
+        }
+        synchronized (this.i) {
+            Iterator it = this.i.iterator();
+            while (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                if (!this.a.a.isShutdown()) {
+                    this.a.execute(new ixd((Object) this, (byte) 0));
+                }
             }
         }
-        if (xa1Var2 != null) {
-            long j2 = xa1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(xa1Var2, j2);
-            if (!(objectVolatile2 instanceof fq2) || ((fq2) objectVolatile2).d == null) {
-                unsafe.putIntVolatile(xa1Var2, xa1.f, 536870911);
-                unsafe.putObjectVolatile(xa1Var2, j2, h9.a);
-                xa1Var = xa1Var2;
-            } else {
-                xa1Var2.n();
-            }
-            if (xa1Var != null) {
-                return xa1Var;
-            }
-        }
-        return new xa1(2, ix2Var);
     }
 }

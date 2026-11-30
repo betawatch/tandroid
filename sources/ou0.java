@@ -4,25 +4,25 @@ import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ou0 implements ap7, bp7 {
+public final class ou0 implements hq7, iq7 {
     public final /* synthetic */ byte a;
     public final Object b;
     public final Object c;
 
-    public ou0(ep7 ep7Var, ap7 ap7Var) {
+    public ou0(lq7 lq7Var, hq7 hq7Var) {
         this.a = (byte) 2;
-        this.b = new hba(ep7Var, this);
-        this.c = new WeakReference(ap7Var);
+        this.b = new nca(lq7Var, this);
+        this.c = new WeakReference(hq7Var);
     }
 
-    @Override // bp7
+    @Override // iq7
     public final void a() {
-        ((hba) this.b).a();
+        ((nca) this.b).a();
     }
 
-    @Override // ap7
+    @Override // hq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         byte b = this.a;
         Object obj = this.b;
@@ -33,7 +33,7 @@ public final class ou0 implements ap7, bp7 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        ep7.e().n(this, ep7.g5);
+                        lq7.e().n(this, lq7.g5);
                         rv0 rv0Var = (rv0) obj2;
                         if (iArr[0] != 0) {
                             rv0Var.u((pv0) obj, "scan_qr_popup_closed", new JSONObject());
@@ -41,7 +41,7 @@ public final class ou0 implements ap7, bp7 {
                         } else {
                             Activity activity = rv0Var.a0;
                             if (activity != null) {
-                                rv0Var.h0 = na1.h0(activity, 3, new wj6(rv0Var, (byte) 11));
+                                rv0Var.h0 = na1.i0(activity, 3, new al6(rv0Var, (byte) 10));
                                 break;
                             }
                         }
@@ -50,28 +50,28 @@ public final class ou0 implements ap7, bp7 {
                 break;
             case 1:
                 if (i == 278) {
-                    ((hd) obj).dismiss();
-                    ep7.e().n(this, i);
-                    gl.e3(new ib5(this, (byte) 15), 100L);
+                    ((id) obj).dismiss();
+                    lq7.e().n(this, i);
+                    hl.e3(new ub5(this, (byte) 17), 100L);
                     break;
                 }
                 break;
             default:
-                ap7 ap7Var = (ap7) ((WeakReference) obj2).get();
-                if (ap7Var == null) {
-                    yc4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                hq7 hq7Var = (hq7) ((WeakReference) obj2).get();
+                if (hq7Var == null) {
+                    ed4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
                     a();
                     break;
                 } else {
-                    ap7Var.didReceivedNotification(i, i2, objArr);
+                    hq7Var.didReceivedNotification(i, i2, objArr);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ ou0(ap7 ap7Var, Object obj, byte b) {
+    public /* synthetic */ ou0(hq7 hq7Var, Object obj, byte b) {
         this.a = b;
-        this.c = ap7Var;
+        this.c = hq7Var;
         this.b = obj;
     }
 }

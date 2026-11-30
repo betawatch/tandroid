@@ -1,246 +1,196 @@
 // default package
 
-import android.graphics.RectF;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.Collections;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacySettingsActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qp8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public abstract class qp8 extends ra9 implements hq7, zx7 {
+    public final ArrayList f3;
+    public final e76 g3;
+    public boolean h3;
+    public boolean i3;
+    public final int j3;
+    public boolean k3;
+    public boolean l3;
+    public final wk7 m3;
+    public final v43 n3;
+    public final ArrayList o3;
+    public final xo7 p3;
+    public View q3;
+    public boolean r3;
+    public int s3;
+    public int t3;
+    public boolean u3;
+    public boolean v3;
 
-    public /* synthetic */ qp8(boolean[] zArr, yt0 yt0Var, TLRPC.UserFull userFull) {
-        this.a = (byte) 14;
-        this.b = zArr;
-        this.d = yt0Var;
-        this.c = userFull;
+    public qp8(Context context, int i) {
+        super(context, null);
+        ArrayList arrayList = new ArrayList();
+        this.f3 = arrayList;
+        this.h3 = true;
+        this.i3 = true;
+        co8 co8Var = (co8) this;
+        this.m3 = new wk7(co8Var, (byte) 9);
+        this.n3 = new v43(0.0f, 0.5f, 0.5f, 1.0f);
+        this.o3 = new ArrayList();
+        this.p3 = new xo7((byte) 8);
+        this.t3 = -1;
+        this.j3 = i;
+        e76 e76Var = new e76();
+        this.g3 = e76Var;
+        setLayoutManager(e76Var);
+        setAdapter(new np8(co8Var));
+        setClipChildren(false);
+        setOnScrollListener(new jc8(co8Var, (byte) 4));
+        setOnItemClickListener(new di4(co8Var, (byte) 23));
+        qu6.d0(i).q1();
+        arrayList.clear();
+        arrayList.addAll(qu6.d0(i).C0);
+        getAdapter().f();
+        invalidate();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        y57 y57Var = null;
-        r1 = null;
-        r1 = null;
-        qk1 qk1Var = null;
-        y57Var = null;
-        char c = 1;
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                gl.d3(new xq7(this.b, (Object) tLObject, this.c, this.d, (Object) tL_error, (byte) 9));
-                break;
-            case 1:
-                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
-                hd hdVar = (hd) this.c;
-                TL_account.setAccountTTL setaccountttl = (TL_account.setAccountTTL) this.d;
-                privacySettingsActivity.getClass();
-                gl.d3(new sz6(privacySettingsActivity, hdVar, tLObject, setaccountttl, (byte) 27));
-                break;
-            case 2:
-                ProfileActivity profileActivity = (ProfileActivity) this.b;
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) this.c;
-                at8 at8Var = (at8) this.d;
-                RectF rectF = ProfileActivity.Z6;
-                gl.d3(new xq7((Object) profileActivity, (Object) tLObject, (Object) tL_username, (Object) at8Var, (Object) tL_error, (byte) 11));
-                break;
-            case 3:
-                ProfileActivity profileActivity2 = (ProfileActivity) this.b;
-                String str = (String) this.c;
-                TLRPC.User user = (TLRPC.User) this.d;
-                RectF rectF2 = ProfileActivity.Z6;
-                gl.d3(new xq7((Object) profileActivity2, (Object) tLObject, (Object) str, (Object) user, (Object) tL_error, (byte) 12));
-                break;
-            case 4:
-                ProfileActivity profileActivity3 = (ProfileActivity) this.b;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) this.c;
-                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) this.d;
-                RectF rectF3 = ProfileActivity.Z6;
-                gl.d3(new xq7((Object) profileActivity3, (Object) tLObject, (Object) userFull, (Object) tL_birthday, (Object) tL_error, (byte) 13));
-                break;
-            case 5:
-                gl.d3(new rr8(this.b, (Object) tLObject, this.c, this.d, (byte) 3));
-                break;
-            case 6:
-                gl.d3(new xq7(this.b, (Object) tLObject, (ArrayList) this.c, this.d, (Object) tL_error, (byte) 16));
-                break;
-            case 7:
-                gl.d3(new xq7(this.b, (Object) tL_error, (Object) tLObject, this.c, this.d, (byte) 19));
-                break;
-            case 8:
-                gl.d3(new xq7(this.b, (Object) tLObject, this.c, (Object) tL_error, this.d, (byte) 21));
-                break;
-            case 9:
-                gl.d3(new rr8(this.b, (Object) tLObject, this.c, this.d, (byte) 17));
-                break;
-            case 10:
-                eaa eaaVar = (eaa) this.b;
-                e eVar = (e) this.c;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.d;
-                if (tL_error != null) {
-                    gl.d3(new l9a(eaaVar, tL_error, eVar, tL_messages_editMessage, (byte) 1));
-                    break;
-                } else {
-                    eaaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-            case 11:
-                gl.d3(new i8a((eaa) this.b, (String) this.c, (List) this.d, c == true ? 1 : 0));
-                break;
-            case 12:
-                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
-                hd hdVar2 = (hd) this.c;
-                TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) this.d;
-                sessionsActivity.getClass();
-                gl.d3(new rr8((Object) sessionsActivity, (Object) hdVar2, (Object) tL_error, (Object) tL_authorization, (byte) 21));
-                break;
-            case 13:
-                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
-                hd hdVar3 = (hd) this.c;
-                TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) this.d;
-                sessionsActivity2.getClass();
-                gl.d3(new rr8((Object) sessionsActivity2, (Object) hdVar3, (Object) tL_error, (Object) tL_webAuthorization, (byte) 20));
-                break;
-            case 14:
-                gl.d3(new rr8(tLObject, (boolean[]) this.b, (yt0) this.d, (TLRPC.UserFull) this.c));
-                break;
-            case 15:
-                kxa kxaVar = (kxa) this.b;
-                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) this.c;
-                hd hdVar4 = (hd) this.d;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    ce7.s1(kxaVar.a).j4(messages_messages.users, false);
-                    ce7.s1(kxaVar.a).c4(messages_messages.chats, false);
-                    int i = 0;
-                    while (true) {
-                        if (i < messages_messages.messages.size()) {
-                            TLRPC.Message message = messages_messages.messages.get(i);
-                            if (message == null || (message instanceof TLRPC.TL_messageEmpty) || message.id != tL_messageActionStarGift.upgrade_msg_id) {
-                                i++;
-                            } else {
-                                y57Var = new y57(kxaVar.a, message, false, false);
-                                y57Var.K5();
-                            }
-                        }
-                    }
-                }
-                if (y57Var == null) {
-                    gl.d3(new tc(hdVar4, (byte) 6));
-                    break;
-                } else {
-                    gl.d3(new dva((Object) kxaVar, (Object) hdVar4, (Object) y57Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 16:
-                kxa kxaVar2 = (kxa) this.b;
-                m01 m01Var = (m01) this.c;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
-                            gl.d3(new hp9((Object) kxaVar2, (Object) m01Var, (Object) tL_error, (byte) 29));
-                            break;
-                        } else {
-                            gl.d3(new fr6((Object) kxaVar2, (Object) m01Var, Long.parseLong(tL_error.text.substring(26)), (byte) 27));
-                            break;
-                        }
-                    }
-                } else {
-                    ce7.s1(kxaVar2.a).Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new hp9((Object) kxaVar2, (Object) m01Var, (Object) tL_starGiftUnique, (byte) 28));
-                    break;
-                }
-                break;
-            case 17:
-                gl.d3(new rr8(this.b, (Object) tLObject, this.c, this.d, (byte) 27));
-                break;
-            case 18:
-                gl.d3(new xq7(this.b, (Object) tL_error, this.c, (Object) tLObject, this.d, (byte) 29));
-                break;
-            case 19:
-                gl.d3(new xq7(this.b, (Object) tL_error, this.c, (Object) tLObject, this.d, (byte) 26));
-                break;
-            case 20:
-                gl.d3(new xq7(this.b, (Object) tL_error, this.c, (Object) tLObject, this.d, (byte) 25));
-                break;
-            case 21:
-                v3b v3bVar = (v3b) this.b;
-                String str2 = (String) this.c;
-                j4b j4bVar = (j4b) this.d;
-                if (tLObject instanceof TL_stats.TL_statsGraph) {
-                    try {
-                        JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
-                        w3b w3bVar = v3bVar.r;
-                        qk1Var = k4b.d0(jSONObject, w3bVar.i, w3bVar == v3bVar.x.x);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                    Toast.makeText(v3bVar.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
-                }
-                gl.d3(new uua((Object) v3bVar, (Object) qk1Var, (Object) str2, (Object) j4bVar, (byte) 2));
-                break;
-            case 22:
-                gl.d3(new hza((i7b) this.b, (String) this.c, tL_error, tLObject, (TextView) this.d, (byte) 2));
-                break;
-            case 23:
-                gl.d3(new hza((jcb) this.b, (hd) this.c, tLObject, (TL_phone.getGroupCallStreamRtmpUrl) this.d, tL_error, (byte) 4));
-                break;
-            case 24:
-                gl.d3(new hza((lhb) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error, (byte) 5));
-                break;
-            case 25:
-                gl.d3(new uua(tLObject, (nqb) this.b, (oqb) this.c, (TLRPC.TL_theme) this.d));
-                break;
-            case 26:
-                gl.d3(new uua(this.b, tLObject, this.c, this.d, (byte) 14));
-                break;
-            case 27:
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.b;
-                byte[] bArr = (byte[]) this.c;
-                byte[] bArr2 = (byte[]) this.d;
-                if (tL_error != null) {
-                    gl.d3(new n9c(twoStepVerificationActivity, tL_error, b));
-                    break;
-                } else {
-                    Utilities.e.c(new uua((Object) twoStepVerificationActivity, (Object) bArr, (Object) tLObject, (Object) bArr2, (byte) 19));
-                    break;
-                }
-            case 28:
-                ((VoIPService) this.b).lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) this.c, (TL_phone.exportGroupCallInvite) this.d, tLObject, tL_error);
-                break;
-            default:
-                VoIPService.lambda$startConferenceGroupCall$52((ArrayList) this.b, (ArrayList) this.c, (ioc) this.d, tLObject, tL_error);
-                break;
+    public final void C1(View view, boolean z) {
+        this.k3 = view != null;
+        for (int i = 0; i < getChildCount(); i++) {
+            pp8 pp8Var = (pp8) getChildAt(i);
+            if (pp8Var == view) {
+                pp8Var.a(true, true, z);
+            } else {
+                pp8Var.a(!this.k3, false, z);
+            }
         }
     }
 
-    public /* synthetic */ qp8(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public final void D1() {
+        if (this.v3) {
+            wk7 wk7Var = this.m3;
+            hl.r(wk7Var);
+            hl.e3(wk7Var, 2700L);
+        }
+    }
+
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.o5) {
+            ArrayList arrayList = this.f3;
+            arrayList.clear();
+            arrayList.addAll(qu6.d0(this.j3).C0);
+            getAdapter().f();
+            invalidate();
+        }
+    }
+
+    @Override // ra9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.u3) {
+            ArrayList arrayList = this.o3;
+            arrayList.clear();
+            for (int i = 0; i < getChildCount(); i++) {
+                pp8 pp8Var = (pp8) getChildAt(i);
+                float measuredHeight = ((pp8Var.getMeasuredHeight() + pp8Var.getTop()) + (pp8Var.getMeasuredHeight() >> 1)) / (pp8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
+                if (measuredHeight > 1.0f) {
+                    measuredHeight = 2.0f - measuredHeight;
+                }
+                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
+                pp8Var.a = i2;
+                pp8Var.b.setTranslationX((1.0f - this.n3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
+                arrayList.add(pp8Var);
+            }
+            Collections.sort(arrayList, this.p3);
+            if ((this.i3 || this.r3) && arrayList.size() > 0 && !this.f3.isEmpty()) {
+                View view = (View) b00.g(1, arrayList);
+                this.q3 = view;
+                C1(view, !this.i3);
+                this.i3 = false;
+                this.r3 = false;
+            } else if (this.q3 != b00.g(1, arrayList)) {
+                this.q3 = (View) b00.g(1, arrayList);
+                if (this.l3) {
+                    try {
+                        performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
+                }
+            }
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                canvas.save();
+                canvas.translate(((pp8) arrayList.get(i3)).getX(), ((pp8) arrayList.get(i3)).getY());
+                ((pp8) arrayList.get(i3)).draw(canvas);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return true;
+    }
+
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        lq7.f(this.j3).b(this, lq7.o5);
+        D1();
+    }
+
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        lq7.f(this.j3).n(this, lq7.o5);
+    }
+
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.h3 && !this.f3.isEmpty() && getChildCount() > 0) {
+            this.h3 = false;
+            hl.d3(new hk8(this, (byte) 4));
+        }
+        int i5 = this.t3;
+        if (i5 > 0) {
+            ub9 L = L(i5);
+            if (L != null) {
+                C1(L.a, false);
+            }
+            this.t3 = -1;
+        }
+    }
+
+    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
+            this.s3 = View.MeasureSpec.getSize(i);
+        } else {
+            this.s3 = View.MeasureSpec.getSize(i2);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setAutoPlayEnabled(boolean z) {
+        if (this.v3 != z) {
+            this.v3 = z;
+            if (!z) {
+                hl.r(this.m3);
+                C1(null, true);
+            } else {
+                D1();
+                this.r3 = true;
+                invalidate();
+            }
+        }
+    }
+
+    public void setOffset(float f) {
+        boolean z = Math.abs(f / ((float) getMeasuredWidth())) < 1.0f;
+        if (this.u3 != z) {
+            this.u3 = z;
+            invalidate();
+        }
     }
 }

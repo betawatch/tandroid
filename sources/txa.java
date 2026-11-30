@@ -1,62 +1,126 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class txa extends a59 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class txa extends View implements qrb {
+    public final gya a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    static {
-        String str = xec.a;
-        d = "1";
-        e = "2";
+    public txa(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        usb usbVar = vsb.a;
+        gya gyaVar = new gya(this, starGift, 60, 0.27f);
+        this.a = gyaVar;
+        gyaVar.L = (byte) 3;
+        rb0 rb0Var = new rb0((trb) null);
+        rb0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(hl.M(30.0f));
+        imageReceiver.U(tLObject, rb0Var, null);
+        paint.setColor(xrb.w0(null, xrb.E6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(hl.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -hl.M(8.0f));
+        path.lineTo(hl.M(6.166f), 0.0f);
+        path.lineTo(0.0f, hl.M(8.0f));
     }
 
-    public txa(int i, float f) {
-        boolean z = false;
-        yye.e("maxStars must be a positive integer", i > 0);
-        if (f >= 0.0f && f <= i) {
-            z = true;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (hl.M(156.0f) / 2);
+        int height = (getHeight() / 2) - hl.M(30.0f);
+        int M = hl.M(60.0f) + width;
+        int M2 = hl.M(60.0f) + height;
+        gya gyaVar = this.a;
+        gyaVar.setBounds(width, height, M, M2);
+        gyaVar.draw(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (hl.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = hl.M(60.0f);
+        float M4 = hl.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(hl.M(96.0f) + width, height, M3, M4);
+        imageReceiver.h(canvas, null);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // qrb
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = xrb.E6;
+            paint.setColor(xrb.w0(null, i, false));
+            paint.setColor(xrb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        yye.e("starRating is out of range [0, maxStars]", z);
-        this.b = i;
-        this.c = f;
     }
 
-    @Override // a59
-    public final boolean b() {
-        return this.c != -1.0f;
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override // a59
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(a59.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof txa)) {
-            return false;
-        }
-        txa txaVar = (txa) obj;
-        return this.b == txaVar.b && this.c == txaVar.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public txa(int i) {
-        yye.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    public txa(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        usb usbVar = vsb.a;
+        gya gyaVar = new gya(this, starGift, 60, 0.27f);
+        this.a = gyaVar;
+        gyaVar.L = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(hl.M(30.0f));
+        imageReceiver.g0(zca.a(60, "fragment"));
+        paint.setColor(xrb.w0(null, xrb.E6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(hl.M(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -hl.M(8.0f));
+        path.lineTo(hl.M(6.166f), 0.0f);
+        path.lineTo(0.0f, hl.M(8.0f));
     }
 }

@@ -1,74 +1,102 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class eaf extends imf {
-    private static final mmf zzb = new xjd();
-    private static final eaf zzd;
-    private int zze;
-    private xaf zzf;
-    private sff zzg;
-    private qmf zzh = eof.d;
-    private lmf zzi = jmf.d;
+public abstract class eaf {
+    public static Context a;
+    public static o2e b;
 
-    static {
-        eaf eafVar = new eaf();
-        zzd = eafVar;
-        imf.e(eaf.class, eafVar);
-    }
-
-    public static baf l() {
-        return (baf) zzd.j();
-    }
-
-    public static /* synthetic */ void m(eaf eafVar, xaf xafVar) {
-        eafVar.zzf = xafVar;
-        eafVar.zze |= 1;
-    }
-
-    public static void n(eaf eafVar, ArrayList arrayList) {
-        List list = eafVar.zzi;
-        if (!((ykf) list).a) {
-            int size = list.size();
-            int i = size == 0 ? 10 : size << 1;
-            jmf jmfVar = (jmf) list;
-            if (i < jmfVar.c) {
-                q09.c();
-                return;
+    public static o2e a(Context context) {
+        o2e o2eVar;
+        r0f.h(context);
+        Log.d("eaf", "preferredRenderer: null");
+        o2e o2eVar2 = b;
+        if (o2eVar2 != null) {
+            return o2eVar2;
+        }
+        int i = u25.e;
+        int c = u25.c(context, 13400000);
+        if (c != 0) {
+            throw new t25(c);
+        }
+        Log.i("eaf", "Making Creator dynamically");
+        ClassLoader classLoader = b(context).getClassLoader();
+        try {
+            r0f.h(classLoader);
+            Class<?> loadClass = classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl");
+            try {
+                try {
+                    IBinder iBinder = (IBinder) loadClass.newInstance();
+                    if (iBinder == null) {
+                        o2eVar = null;
+                    } else {
+                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
+                        o2eVar = queryLocalInterface instanceof o2e ? (o2e) queryLocalInterface : new o2e(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
+                    }
+                    b = o2eVar;
+                    try {
+                        Context b2 = b(context);
+                        b2.getClass();
+                        eu7 eu7Var = new eu7(b2.getResources());
+                        Parcel R = o2eVar.R();
+                        ypd.c(R, eu7Var);
+                        R.writeInt(12451000);
+                        o2eVar.V(R, 6);
+                        return b;
+                    } catch (RemoteException e) {
+                        p4d.k(e);
+                        return null;
+                    }
+                } catch (InstantiationException unused) {
+                    throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(loadClass.getName()));
+                }
+            } catch (IllegalAccessException unused2) {
+                throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
             }
-            eafVar.zzi = new jmf(Arrays.copyOf(jmfVar.b, i), jmfVar.c, true);
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((jmf) eafVar.zzi).zzh(((y8f) obj).a);
-        }
-    }
-
-    @Override // imf
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new fof(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", mff.class, "zzi", w6f.E});
-        }
-        if (i2 == 3) {
-            return new eaf();
-        }
-        if (i2 == 4) {
-            return new baf(zzd);
-        }
-        if (i2 != 5) {
+        } catch (ClassNotFoundException unused3) {
+            llb.g("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
             return null;
         }
-        return zzd;
+    }
+
+    public static Context b(Context context) {
+        Context context2;
+        Context context3 = a;
+        if (context3 != null) {
+            return context3;
+        }
+        context.getApplicationContext();
+        try {
+            context2 = jt3.c(context, jt3.b, "com.google.android.gms.maps_dynamite").a;
+        } catch (Exception e) {
+            try {
+                if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
+                    Log.e("eaf", "Failed to load maps module, use pre-Chimera", e);
+                    int i = u25.e;
+                    context2 = context.createPackageContext("com.google.android.gms", 3);
+                } else {
+                    try {
+                        Log.d("eaf", "Attempting to load maps_dynamite again.");
+                        context2 = jt3.c(context, jt3.b, "com.google.android.gms.maps_dynamite").a;
+                    } catch (Exception e2) {
+                        Log.e("eaf", "Failed to load maps module, use pre-Chimera", e2);
+                        int i2 = u25.e;
+                        context2 = context.createPackageContext("com.google.android.gms", 3);
+                    }
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                context2 = null;
+            }
+        }
+        a = context2;
+        return context2;
     }
 }

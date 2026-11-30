@@ -1,42 +1,97 @@
 // default package
 
-import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class bcd {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ hg0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ hg0 f;
+public final class bcd extends ibd {
+    public final unb b;
+    public final TaskCompletionSource c;
+    public final jnf d;
 
-    public bcd(hg0 hg0Var, int i, Bundle bundle) {
-        this.f = hg0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = hg0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
-    }
-
-    public abstract boolean a();
-
-    public abstract void b(ft2 ft2Var);
-
-    public final void c() {
-        d();
-        hg0 hg0Var = this.c;
-        synchronized (hg0Var.q) {
-            hg0Var.q.remove(this);
+    public bcd(int i, unb unbVar, TaskCompletionSource taskCompletionSource, jnf jnfVar) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = unbVar;
+        this.d = jnfVar;
+        if (i == 2 && unbVar.b) {
+            wd6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
         }
     }
 
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
+    @Override // dcd
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 13:
+                a = nvd.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i != 8) {
+                    if (str == null) {
+                        str = n1e.a(i2);
+                    }
+                    a = new ij4(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = n1e.a(i2);
+                    }
+                    a = new v30(str);
+                    break;
+                }
         }
+        this.c.trySetException(a);
+    }
+
+    @Override // dcd
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
+
+    @Override // dcd
+    public final void c(ylc ylcVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) ylcVar.c;
+        TaskCompletionSource taskCompletionSource = this.c;
+        map.put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new gbb(ylcVar, taskCompletionSource));
+    }
+
+    @Override // dcd
+    public final void d(abd abdVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(abdVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(dcd.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
+        }
+    }
+
+    @Override // ibd
+    public final l94[] f(abd abdVar) {
+        return this.b.a;
+    }
+
+    @Override // ibd
+    public final boolean g(abd abdVar) {
+        return this.b.b;
+    }
+
+    @Override // ibd
+    public final int h(abd abdVar) {
+        return this.b.c;
     }
 }

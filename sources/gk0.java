@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import java.util.Random;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class gk0 {
     public float a;
@@ -57,7 +57,7 @@ public class gk0 {
 
     public final void a(float f, float f2, Canvas canvas, Paint paint) {
         int i = this.r;
-        if (i >= 0 && !l96.e(i)) {
+        if (i >= 0 && !oa6.e(i)) {
             return;
         }
         this.c.reset();
@@ -137,7 +137,7 @@ public class gk0 {
     public final void d(boolean z, float f) {
         this.s = f;
         int i = this.r;
-        if (i < 0 || l96.e(i)) {
+        if (i < 0 || oa6.e(i)) {
             float f2 = this.s;
             float f3 = this.t;
             if (z) {
@@ -161,7 +161,7 @@ public class gk0 {
 
     public final void e(float f, float f2) {
         int i = this.r;
-        if (i < 0 || l96.e(i)) {
+        if (i < 0 || oa6.e(i)) {
             for (int i2 = 0; i2 < this.n; i2++) {
                 float[] fArr = this.i;
                 float f3 = fArr[i2];

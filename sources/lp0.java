@@ -10,7 +10,7 @@ import java.io.File;
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class lp0 {
     public Long a;
@@ -32,10 +32,10 @@ public final class lp0 {
         this.n = mp0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = ce7.s1(mp0Var.b).X1(Long.valueOf(mp0Var.c));
+        TLRPC.User X1 = ef7.s1(mp0Var.b).X1(Long.valueOf(mp0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(cec.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : me4.y("Downloading ", str2, "..."));
+        request.setTitle(jfc.r(X1));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : uv6.o("Downloading ", str2, "..."));
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(mp0Var.d.enqueue(request));
@@ -85,7 +85,7 @@ public final class lp0 {
             return;
         }
         Runnable runnable = this.m;
-        gl.r(runnable);
+        hl.r(runnable);
         this.j = System.currentTimeMillis();
         DownloadManager.Query query = new DownloadManager.Query();
         query.setFilterById(this.a.longValue());
@@ -112,13 +112,13 @@ public final class lp0 {
                     } else {
                         this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
                         this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
-                        gl.e3(runnable, 160L);
+                        hl.e3(runnable, 160L);
                     }
                 } else if (!this.h) {
                     a();
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
             cursor.close();
             mp0Var.e();

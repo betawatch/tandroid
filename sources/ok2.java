@@ -1,79 +1,25 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import java.util.HashMap;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class ok2 {
+    public final String a;
+    public final String b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ok2 extends CharacterStyle {
-    public final int a;
-
-    public ok2(int i) {
-        this.a = i;
+    public ok2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        HashMap hashMap = cp8.b;
-        int i2 = this.a & ep7.d4;
-        switch (i2) {
-            case 8:
-            case 18:
-                i2 = 1;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 15:
-                i2 = 3;
-                break;
-            case 11:
-            case 13:
-                i2 = 7;
-                break;
-            case 12:
-            case 16:
-            case 17:
-            case 19:
-                i2 = 4;
-                break;
-            case 20:
-                i2 = 6;
-                break;
-            case 21:
-                i2 = 2;
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ok2)) {
+            return false;
         }
-        switch (i2) {
-            case 1:
-                i = pqb.zl;
-                break;
-            case 2:
-                i = pqb.Al;
-                break;
-            case 3:
-                i = pqb.Bl;
-                break;
-            case 4:
-                i = pqb.Cl;
-                break;
-            case 5:
-                i = pqb.Dl;
-                break;
-            case 6:
-                i = pqb.El;
-                break;
-            case 7:
-                i = pqb.Fl;
-                break;
-            default:
-                i = -1;
-                break;
-        }
-        if (i >= 0) {
-            textPaint.setColor(pqb.w0(null, i, false));
-        }
+        ok2 ok2Var = (ok2) obj;
+        return this.a.equals(ok2Var.a) && this.b.equals(ok2Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

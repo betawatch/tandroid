@@ -2,20 +2,20 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class mx1 implements ViewTreeObserver.OnDrawListener {
-    public final /* synthetic */ ioa a;
-    public final /* synthetic */ naa b;
+    public final /* synthetic */ ppa a;
+    public final /* synthetic */ tba b;
 
-    public mx1(ioa ioaVar, naa naaVar) {
-        this.a = ioaVar;
-        this.b = naaVar;
+    public mx1(ppa ppaVar, tba tbaVar) {
+        this.a = ppaVar;
+        this.b = tbaVar;
     }
 
     @Override // android.view.ViewTreeObserver.OnDrawListener
     public final void onDraw() {
-        ioa ioaVar = this.a;
-        ioaVar.post(new qn1(this, ioaVar, this.b, (byte) 10));
+        ppa ppaVar = this.a;
+        ppaVar.post(new qn1(this, ppaVar, this.b, (byte) 10));
     }
 }

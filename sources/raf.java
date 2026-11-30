@@ -1,21 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class raf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public /* synthetic */ raf(vwe vweVar) {
-        this.a = vweVar.a;
-        this.b = vweVar.b;
-        this.c = vweVar.c;
-        this.d = vweVar.d;
-        this.e = vweVar.e;
-        this.f = vweVar.f;
+public abstract class raf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

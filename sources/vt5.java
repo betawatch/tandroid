@@ -1,70 +1,19 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class vt5 implements k66 {
-    public final /* synthetic */ wt5 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class vt5 extends j8d implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public vt5(wt5 wt5Var) {
-        this.a = wt5Var;
-    }
-
-    @Override // k66
-    public final void b() {
-        bu5 bu5Var = this.a.c;
-        e eVar = bu5Var.O1;
-        if (eVar instanceof hl6) {
-            hl6 hl6Var = (hl6) eVar;
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = bu5Var.l1;
-            y66 y66Var = new y66(1, hl6Var.n);
-            y66Var.T = hl6Var.t0;
-            y66Var.b0(tL_chatInviteExported);
-            hl6Var.presentFragment(y66Var);
-        } else {
-            y66 y66Var2 = new y66(1, bu5Var.a2);
-            y66Var2.b0(bu5Var.l1);
-            y66Var2.T = new ut5(this);
-            bu5Var.O1.presentFragment(y66Var2);
-        }
-        bu5Var.dismiss();
-    }
-
-    @Override // k66
-    public final void d() {
-        bu5 bu5Var = this.a.c;
-        e eVar = bu5Var.O1;
-        if (eVar instanceof hl6) {
-            ((hl6) eVar).h0(bu5Var.l1);
-        } else {
-            TLRPC.TL_messages_editExportedChatInvite tL_messages_editExportedChatInvite = new TLRPC.TL_messages_editExportedChatInvite();
-            tL_messages_editExportedChatInvite.link = bu5Var.l1.link;
-            tL_messages_editExportedChatInvite.revoked = true;
-            tL_messages_editExportedChatInvite.peer = ce7.s1(bu5Var.a).j1(-bu5Var.a2);
-            ConnectionsManager.getInstance(bu5Var.a).sendRequest(tL_messages_editExportedChatInvite, new tt5(this, (byte) 0));
-        }
-        bu5Var.dismiss();
-    }
-
-    @Override // k66
-    public final void g() {
-        bu5 bu5Var = this.a.c;
-        e eVar = bu5Var.O1;
-        if (eVar instanceof hl6) {
-            ((hl6) eVar).c0(bu5Var.l1);
-        } else {
-            TLRPC.TL_messages_deleteExportedChatInvite tL_messages_deleteExportedChatInvite = new TLRPC.TL_messages_deleteExportedChatInvite();
-            tL_messages_deleteExportedChatInvite.link = bu5Var.l1.link;
-            tL_messages_deleteExportedChatInvite.peer = ce7.s1(bu5Var.a).j1(-bu5Var.a2);
-            ConnectionsManager.getInstance(bu5Var.a).sendRequest(tL_messages_deleteExportedChatInvite, new tt5(this, (byte) 1));
-        }
-        bu5Var.dismiss();
-    }
-
-    @Override // k66
-    public final void f() {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vt5(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
     }
 }

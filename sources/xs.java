@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xs implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,14 +27,14 @@ public final /* synthetic */ class xs implements Runnable {
                 float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    q56 q56Var = oVar.i0.e0;
-                    q56Var.a(true, q56Var.getCurrentProgress() + f);
-                    gl.e3(oVar.k0, 100L);
+                    u66 u66Var = oVar.i0.e0;
+                    u66Var.a(true, u66Var.getCurrentProgress() + f);
+                    hl.e3(oVar.k0, 100L);
                     break;
                 }
                 break;
             case 1:
-                gl.d3(new xs(oVar, b2));
+                hl.d3(new xs(oVar, b2));
                 break;
             case 2:
                 oVar.L.a(true);
@@ -43,7 +43,7 @@ public final /* synthetic */ class xs implements Runnable {
                 oVar.L.a(true);
                 break;
             case 4:
-                gl.d3(new xs(oVar, b2));
+                hl.d3(new xs(oVar, b2));
                 break;
             case 5:
                 oVar.a0();
@@ -65,7 +65,7 @@ public final /* synthetic */ class xs implements Runnable {
                 if (S != null) {
                     bg0 bg0Var = new bg0();
                     bg0Var.a = true;
-                    S.showAsSheet(new f0d(new us(oVar, (byte) 3)), bg0Var);
+                    S.showAsSheet(new x1d(new us(oVar, (byte) 3)), bg0Var);
                     break;
                 }
                 break;
@@ -74,7 +74,7 @@ public final /* synthetic */ class xs implements Runnable {
                 if (aVar2 != null && oVar.g0 != null) {
                     aVar2.setLayerType(0, null);
                     oVar.a0 = (byte) 0;
-                    gl.u1(oVar.M.getCurrentFocus());
+                    hl.u1(oVar.M.getCurrentFocus());
                     break;
                 }
                 break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class xs implements Runnable {
                         break;
                     }
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
                 break;

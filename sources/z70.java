@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class z70 extends pj2 {
+public final class z70 extends qj2 {
     public final w70 a;
 
     public z70(w70 w70Var) {
@@ -13,22 +13,22 @@ public final class z70 extends pj2 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof pj2)) {
+        if (!(obj instanceof qj2)) {
             return false;
         }
-        pj2 pj2Var = (pj2) obj;
-        Object obj2 = oj2.a;
+        qj2 qj2Var = (qj2) obj;
+        Object obj2 = pj2.a;
         if (obj2.equals(obj2)) {
-            return this.a.equals(((z70) pj2Var).a);
+            return this.a.equals(((z70) qj2Var).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((oj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+        return ((pj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ClientInfo{clientType=" + oj2.a + ", androidClientInfo=" + this.a + "}";
+        return "ClientInfo{clientType=" + pj2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

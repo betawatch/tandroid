@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class l80 extends pz2 {
+public final class l80 extends qz2 {
     public final int a;
 
     public l80(int i) {
@@ -13,8 +13,8 @@ public final class l80 extends pz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pz2) {
-            if (this.a == ((l80) ((pz2) obj)).a) {
+        if (obj instanceof qz2) {
+            if (this.a == ((l80) ((qz2) obj)).a) {
                 return true;
             }
         }
@@ -26,6 +26,6 @@ public final class l80 extends pz2 {
     }
 
     public final String toString() {
-        return ck9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return jl9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

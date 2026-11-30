@@ -1,38 +1,20 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ghc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ghc extends ImageReceiver {
+    public final /* synthetic */ hhc K1;
 
-    public /* synthetic */ ghc(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ghc(hhc hhcVar) {
+        super(null);
+        this.K1 = hhcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                break;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                wp6 wp6Var = MediaController.z().b0;
-                if (wp6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(wp6Var);
-                    break;
-                }
-        }
+    @Override // org.telegram.messenger.ImageReceiver, em
+    public final void invalidate() {
+        this.K1.invalidate();
     }
 }

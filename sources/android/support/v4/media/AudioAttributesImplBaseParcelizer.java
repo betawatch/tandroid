@@ -2,14 +2,14 @@ package android.support.v4.media;
 
 import androidx.media.AudioAttributesImplBase;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class AudioAttributesImplBaseParcelizer extends androidx.media.AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(pgc pgcVar) {
-        return androidx.media.AudioAttributesImplBaseParcelizer.read(pgcVar);
+    public static AudioAttributesImplBase read(xhc xhcVar) {
+        return androidx.media.AudioAttributesImplBaseParcelizer.read(xhcVar);
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, pgc pgcVar) {
-        androidx.media.AudioAttributesImplBaseParcelizer.write(audioAttributesImplBase, pgcVar);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, xhc xhcVar) {
+        androidx.media.AudioAttributesImplBaseParcelizer.write(audioAttributesImplBase, xhcVar);
     }
 }

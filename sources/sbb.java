@@ -1,58 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class sbb extends FrameLayout {
-    public final Paint a;
-    public final lm b;
-    public final /* synthetic */ kqb c;
-    public final /* synthetic */ vbb d;
+public final class sbb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sbb(vbb vbbVar, Context context, kqb kqbVar) {
-        super(context);
-        this.d = vbbVar;
-        this.c = kqbVar;
-        this.a = new Paint(1);
-        this.b = new lm(this, 0L, 350L, t43.h);
+    public sbb(TL_stories.StoryItem storyItem) {
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
+        this.b = i;
+        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
+        this.b = i2;
+        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int v0 = pqb.v0(pqb.h5, this.c);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        vbb vbbVar = this.d;
-        float max = Math.max(0.0f, vbbVar.E0());
-        boolean z = max < ((float) gl.m);
-        lm lmVar = this.b;
-        float S1 = gl.S1(max, 0.0f, lmVar.d(z));
-        RectF rectF = gl.P;
-        rectF.set(vbbVar.u0, S1, getWidth() - vbbVar.u0, gl.M(14.0f) + getHeight());
-        float M = (1.0f - lmVar.c) * gl.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        vbbVar.q1.setTranslationY(Math.max(gl.M(8.0f) + gl.m, gl.M(14.0f) + S1));
-        canvas.save();
-        canvas.clipRect(vbbVar.u0, gl.M(14.0f) + gl.m, getWidth() - vbbVar.u0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        vbb vbbVar = this.d;
-        if (y >= vbbVar.E0()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        boolean z2 = (readInt32 & 1) != 0;
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
         }
-        vbbVar.dismiss();
-        return true;
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
+        }
     }
 }

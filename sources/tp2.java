@@ -1,72 +1,183 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
+import java.util.AbstractMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class tp2 extends n3 {
-    public final Object b;
+public abstract class tp2 implements Iterator {
+    public final /* synthetic */ byte a = 0;
+    public int b;
     public int c;
-    public final /* synthetic */ up2 d;
+    public int d;
+    public final /* synthetic */ AbstractMap e;
 
-    public tp2(up2 up2Var, int i) {
-        super((byte) 0, false);
-        this.d = up2Var;
-        Object obj = up2.w;
-        this.b = up2Var.g(i);
-        this.c = i;
+    public tp2(vp2 vp2Var, byte b) {
+        this.e = vp2Var;
+        this.b = vp2Var.f;
+        this.c = vp2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        up2 up2Var = this.d;
-        if (i == -1 || i >= up2Var.size() || !sxe.a(obj, up2Var.g(this.c))) {
-            Object obj2 = up2.w;
-            this.c = up2Var.f(obj);
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.c >= 0) {
+                }
+                break;
+            case 1:
+                if (this.c >= 0) {
+                }
+                break;
+            default:
+                if (this.c >= 0) {
+                }
+                break;
+        }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
+        switch (b) {
+            case 0:
+                vp2 vp2Var = (vp2) abstractMap;
+                if (vp2Var.f != this.b) {
+                    bg.b();
+                    break;
+                } else if (!hasNext()) {
+                    d85.m();
+                    break;
+                } else {
+                    int i = this.c;
+                    this.d = i;
+                    obj = a(i);
+                    int i2 = this.c + 1;
+                    this.c = i2 < vp2Var.h ? i2 : -1;
+                    break;
+                }
+            case 1:
+                vp2 vp2Var2 = (vp2) abstractMap;
+                if (vp2Var2.f != this.b) {
+                    bg.b();
+                    break;
+                } else if (!hasNext()) {
+                    d85.m();
+                    break;
+                } else {
+                    int i3 = this.c;
+                    this.d = i3;
+                    obj = b(i3);
+                    int i4 = this.c + 1;
+                    this.c = i4 < vp2Var2.h ? i4 : -1;
+                    break;
+                }
+            default:
+                vp2 vp2Var3 = (vp2) abstractMap;
+                if (vp2Var3.f != this.b) {
+                    bg.b();
+                    break;
+                } else if (!hasNext()) {
+                    d85.m();
+                    break;
+                } else {
+                    int i5 = this.c;
+                    this.d = i5;
+                    obj = b(i5);
+                    int i6 = this.c + 1;
+                    this.c = i6 < vp2Var3.h ? i6 : -1;
+                    break;
+                }
+        }
+        return obj;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        byte b = this.a;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                vp2 vp2Var = (vp2) abstractMap;
+                if (vp2Var.f != this.b) {
+                    bg.b();
+                    break;
+                } else {
+                    u0f.o("no calls to next() since the last call to remove()", this.d >= 0);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = vp2.w;
+                    vp2Var.remove(vp2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    break;
+                }
+            case 1:
+                vp2 vp2Var2 = (vp2) abstractMap;
+                int i2 = vp2Var2.f;
+                int i3 = this.b;
+                if (i2 != i3) {
+                    bg.b();
+                    break;
+                } else {
+                    int i4 = this.d;
+                    if (!(i4 >= 0)) {
+                        llb.g("no calls to next() since the last call to remove()");
+                        break;
+                    } else {
+                        this.b = i3 + 32;
+                        Object[] objArr = vp2Var2.d;
+                        objArr.getClass();
+                        vp2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        break;
+                    }
+                }
+            default:
+                vp2 vp2Var3 = (vp2) abstractMap;
+                int i5 = vp2Var3.f;
+                int i6 = this.b;
+                if (i5 != i6) {
+                    bg.b();
+                    break;
+                } else {
+                    int i7 = this.d;
+                    if (!(i7 >= 0)) {
+                        llb.g("no calls to next() since the last call to remove()");
+                        break;
+                    } else {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = vp2Var3.d;
+                        objArr2.getClass();
+                        vp2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        break;
+                    }
+                }
         }
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    public tp2(vp2 vp2Var, char c) {
+        this.e = vp2Var;
+        this.b = vp2Var.f;
+        this.c = vp2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        up2 up2Var = this.d;
-        Map d = up2Var.d();
-        if (d != null) {
-            return d.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return up2Var.l(i);
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        up2 up2Var = this.d;
-        Map d = up2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            up2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = up2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = up2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
+    public tp2(vp2 vp2Var) {
+        this.e = vp2Var;
+        this.b = vp2Var.f;
+        this.c = vp2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

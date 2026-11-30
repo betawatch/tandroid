@@ -1,37 +1,32 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class q67 implements z89 {
-    public final /* synthetic */ t67 a;
+public final /* synthetic */ class q67 implements tl {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public q67(t67 t67Var) {
-        this.a = t67Var;
+    public /* synthetic */ q67(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // z89
-    public final void e(int i, View view) {
-        t67 t67Var = this.a;
-        if (t67Var.a != 1 || t67Var.r.f.size() <= 1) {
-            return;
+    @Override // tl
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new vp6(obj, (Object) document, (byte) 18));
+                break;
+            case 1:
+                hl.d3(new h29((r29) obj, document));
+                break;
+            default:
+                hl.d3(new u0b((l7b) obj, document, (byte) 5));
+                break;
         }
-        int e1 = ((y57) t67Var.r.f.get(i)).e1();
-        boolean z = t67Var.r.g.get(e1, false);
-        boolean z2 = !z;
-        if (t67Var.r.g.size() == 1 && z) {
-            return;
-        }
-        a67 a67Var = t67Var.r;
-        if (z) {
-            a67Var.g.delete(e1);
-        } else {
-            a67Var.g.put(e1, z2);
-        }
-        if (view instanceof ec2) {
-            ((ec2) view).o3(z2, z2, true);
-        }
-        t67Var.l(true);
     }
 }

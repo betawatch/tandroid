@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class tme implements us7 {
-    public static final tme a = new tme();
-
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
+public abstract class tme {
+    public static final Object a(long j, kx2 kx2Var) {
+        if (j > 0) {
+            xa1 xa1Var = new xa1(1, pue.a(kx2Var));
+            xa1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(xa1Var.e).b(j, xa1Var);
+            }
+            Object q = xa1Var.q();
+            if (q == gy2.a) {
+                return q;
+            }
+        }
+        return edc.a;
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final he3 b(xx2 xx2Var) {
+        vx2 vx2Var = xx2Var.get(ak2.b);
+        he3 he3Var = vx2Var instanceof he3 ? (he3) vx2Var : null;
+        return he3Var == null ? nb3.a : he3Var;
     }
 }

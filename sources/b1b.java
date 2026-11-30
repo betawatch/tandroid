@@ -1,31 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class b1b extends ClickableSpan {
-    public final /* synthetic */ nx0[] a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ boolean c;
+public final /* synthetic */ class b1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c1b b;
+    public final /* synthetic */ long c;
 
-    public b1b(nx0[] nx0VarArr, Context context, boolean z) {
-        this.a = nx0VarArr;
-        this.b = context;
-        this.c = z;
+    public /* synthetic */ b1b(c1b c1bVar, long j, byte b) {
+        this.a = b;
+        this.b = c1bVar;
+        this.c = j;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        n01.u(this.b, sc6.M0(this.c ? 2131744576 : 2131744573, null));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c1b c1bVar = this.b;
+        switch (b) {
+            case 0:
+                c1bVar.q.c0(c1bVar.b, c1bVar.c, this.c, true, true, c1bVar.n);
+                break;
+            default:
+                c1bVar.q.c0(c1bVar.b, c1bVar.c, this.c, true, true, c1bVar.n);
+                break;
+        }
     }
 }

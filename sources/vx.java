@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vx implements ty8 {
+public final class vx implements c09 {
     public final byte a;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -12,7 +12,7 @@ public final class vx implements ty8 {
 
     @Override // java.lang.annotation.Annotation
     public final Class annotationType() {
-        return ty8.class;
+        return c09.class;
     }
 
     @Override // java.lang.annotation.Annotation
@@ -20,30 +20,30 @@ public final class vx implements ty8 {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof ty8)) {
+        if (!(obj instanceof c09)) {
             return false;
         }
-        ty8 ty8Var = (ty8) obj;
-        return this.a == ty8Var.tag() && sy8.a.equals(ty8Var.intEncoding());
+        c09 c09Var = (c09) obj;
+        return this.a == c09Var.tag() && b09.a.equals(c09Var.intEncoding());
     }
 
     @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (sy8.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (b09.a.hashCode() ^ 2041407134);
     }
 
-    @Override // ty8
-    public final sy8 intEncoding() {
-        return sy8.a;
+    @Override // c09
+    public final b09 intEncoding() {
+        return b09.a;
     }
 
-    @Override // ty8
+    @Override // c09
     public final int tag() {
         return this.a;
     }
 
     @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + sy8.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + b09.a + ')';
     }
 }

@@ -1,55 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class zg4 extends AnimatorListenerAdapter {
+public final /* synthetic */ class zg4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+    public final /* synthetic */ gh4 b;
 
-    public zg4(p2b p2bVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = p2bVar;
-        this.b = f;
-        this.c = i;
+    public /* synthetic */ zg4(gh4 gh4Var, byte b) {
+        this.a = b;
+        this.b = gh4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
+        gh4 gh4Var = this.b;
         switch (b) {
             case 0:
-                ah4 ah4Var = (ah4) view;
-                ah4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                ah4Var.E = 0.0f;
-                ah4Var.invalidate();
-                break;
-            case 1:
-                p2b p2bVar = (p2b) view;
-                p2bVar.d0 = f;
-                if (p2bVar.getValue() != i) {
-                    p2bVar.e(p2bVar.getValue());
-                }
-                p2bVar.invalidate();
+                gh4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gh4Var.invalidate();
                 break;
             default:
-                ((a0d) view).c(i, f, false);
+                gh4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gh4Var.invalidate();
                 break;
         }
-    }
-
-    public /* synthetic */ zg4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
     }
 }

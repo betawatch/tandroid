@@ -1,67 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ar1 extends ib2 {
+public final class ar1 extends jb2 {
     public Runnable W;
     public final /* synthetic */ cv1 X;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar1(cv1 cv1Var, cv1 cv1Var2, yq1 yq1Var, kqb kqbVar) {
-        super(cv1Var2, yq1Var, kqbVar);
+    public ar1(cv1 cv1Var, cv1 cv1Var2, yq1 yq1Var, trb trbVar) {
+        super(cv1Var2, yq1Var, trbVar);
         this.X = cv1Var;
     }
 
-    @Override // ic3
+    @Override // lc3
     public final void F() {
         cv1 cv1Var = this.X;
-        if (cv1Var.fa == -1) {
-            cv1Var.fa = cv1Var.getNotificationCenter().p(cv1.Hd, cv1Var.fa, false);
+        if (cv1Var.ga == -1) {
+            cv1Var.ga = cv1Var.getNotificationCenter().p(cv1.Kd, cv1Var.ga, false);
         }
     }
 
-    @Override // ib2, ic3
+    @Override // jb2, lc3
     public final void N() {
         super.N();
         Runnable runnable = this.W;
         if (runnable != null) {
-            gl.r(runnable);
+            hl.r(runnable);
             this.W = null;
         }
         zq1 zq1Var = new zq1(this, (byte) 1);
         this.W = zq1Var;
-        gl.d3(zq1Var);
+        hl.d3(zq1Var);
     }
 
-    @Override // ib2
+    @Override // jb2
     public final void V() {
         cv1 cv1Var = this.X;
-        cv1Var.fa = cv1Var.getNotificationCenter().p(cv1.Hd, cv1Var.fa, false);
+        cv1Var.ga = cv1Var.getNotificationCenter().p(cv1.Kd, cv1Var.ga, false);
         Runnable runnable = this.W;
         if (runnable != null) {
-            gl.r(runnable);
+            hl.r(runnable);
             this.W = null;
         }
         if (g11.a) {
-            yc4.b("chatItemAnimator disable notifications");
+            ed4.b("chatItemAnimator disable notifications");
         }
         p1 p1Var = cv1Var.a0.getAdjustPanLayoutHelper().h;
-        gl.r(p1Var);
+        hl.r(p1Var);
         p1Var.run();
         gx1 gx1Var = cv1Var.a0.M4;
-        gl.r(gx1Var);
+        hl.r(gx1Var);
         gx1Var.run();
     }
 
-    @Override // ib2, ic3, w99
+    @Override // jb2, lc3, cb9
     public final void g() {
         super.g();
         Runnable runnable = this.W;
         if (runnable != null) {
-            gl.r(runnable);
+            hl.r(runnable);
         }
         zq1 zq1Var = new zq1(this, (byte) 0);
         this.W = zq1Var;
-        gl.d3(zq1Var);
+        hl.d3(zq1Var);
     }
 }

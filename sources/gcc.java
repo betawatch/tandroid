@@ -1,45 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class gcc extends ic3 {
-    public final /* synthetic */ hcc F;
+public final class gcc extends URLSpan {
+    public final pqb a;
+    public boolean b;
 
-    public gcc(hcc hccVar) {
-        this.F = hccVar;
+    public gcc(String str, pqb pqbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = pqbVar;
     }
 
-    @Override // ic3
-    public final void M() {
-        hcc hccVar = this.F;
-        if (hccVar.f1()) {
-            hccVar.invalidate();
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
         }
-        hccVar.I1();
+        n01.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    @Override // ic3
-    public final void O() {
-        hcc hccVar = this.F;
-        if (hccVar.f1()) {
-            hccVar.invalidate();
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        pqb pqbVar = this.a;
+        if (pqbVar != null) {
+            pqbVar.a(textPaint);
+            textPaint.setUnderlineText(textPaint.linkColor == color);
         }
-        hccVar.I1();
-    }
-
-    @Override // ic3
-    public final void P(na9 na9Var) {
-        hcc hccVar = this.F;
-        hccVar.invalidate();
-        hccVar.I1();
-    }
-
-    @Override // ic3
-    public final void Q() {
-        hcc hccVar = this.F;
-        if (hccVar.f1()) {
-            hccVar.invalidate();
-        }
-        hccVar.I1();
     }
 }

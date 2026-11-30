@@ -1,39 +1,39 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k68 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k68 implements ngc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ RTCStatsCollectorCallback c;
+    public final /* synthetic */ n78 b;
 
-    public /* synthetic */ k68(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+    public /* synthetic */ k68(n78 n78Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
+        this.b = n78Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
+    @Override // ngc
+    public final void a(Object obj) {
         byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
+        n78 n78Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                Integer num = (Integer) obj;
+                kr1 kr1Var = n78Var.J;
+                if (kr1Var != null) {
+                    kr1Var.F(num.intValue());
+                    break;
+                }
                 break;
             default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                n78Var.r = false;
+                n78Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    n78Var.z0();
+                    n78Var.finishFragment();
+                    n78Var.H0();
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        this.b.lambda$getStats$33(this.c);
     }
 }

@@ -1,23 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class sp6 {
-    public final String a;
-    public final mi4 b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-    public sp6(String str, long j, long j2, long j3, mi4 mi4Var) {
-        this.b = mi4Var;
-        this.a = str;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sp6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ngc b;
+    public final /* synthetic */ Uri c;
+
+    public /* synthetic */ sp6(ngc ngcVar, Uri uri, byte b) {
+        this.a = b;
+        this.b = ngcVar;
+        this.c = uri;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Uri uri = this.c;
+        ngc ngcVar = this.b;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                ngcVar.a(uri);
+                break;
+            default:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                ngcVar.a(uri);
+                break;
+        }
     }
 }

@@ -1,30 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ad8 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fd8 b;
-    public final /* synthetic */ boolean c;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ad8(fd8 fd8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = fd8Var;
-        this.c = z;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class ad8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+        boolean z2 = false;
+        TLRPC.PhotoSize x = zc4.x(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize x2 = zc4.x(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
+            z2 = true;
+        }
+        tL_userProfilePhoto.has_video = z2;
+        if (x != null) {
+            user.photo.photo_small = x.location;
+        }
+        if (x2 != null) {
+            user.photo.photo_big = x2.location;
+        }
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        fd8 fd8Var = this.b;
-        switch (b) {
-            case 0:
-                e31.F(fd8Var.b.f0, z).j();
-                break;
-            default:
-                e31.F(fd8Var.b.f0, z).j();
-                break;
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize x = zc4.x(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x2 = zc4.x(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize x3 = zc4.x(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x4 = zc4.x(photo2.sizes, 1000, false, null, false);
+        if (x3 != null && x != null) {
+            zc4.H(i);
+            File K = zc4.K(x3, null, true, true);
+            zc4.H(i);
+            zc4.K(x, null, true, true).renameTo(K);
+            StringBuilder sb = new StringBuilder();
+            sb.append(x.location.volume_id);
+            sb.append("_");
+            String k = jl9.k(sb, x.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(x3.location.volume_id);
+            sb2.append("_");
+            lp5.z().O(k, jl9.k(sb2, x3.location.local_id, "@50_50"), mp5.i(x, photo));
         }
+        if (x4 == null || x2 == null) {
+            return;
+        }
+        zc4.H(i);
+        File K2 = zc4.K(x4, null, true, true);
+        zc4.H(i);
+        zc4.K(x2, null, true, true).renameTo(K2);
+        StringBuilder sb3 = new StringBuilder();
+        sb3.append(x2.location.volume_id);
+        sb3.append("_");
+        String k2 = jl9.k(sb3, x2.location.local_id, "@150_150");
+        StringBuilder sb4 = new StringBuilder();
+        sb4.append(x4.location.volume_id);
+        sb4.append("_");
+        lp5.z().O(k2, jl9.k(sb4, x4.location.local_id, "@150_150"), mp5.i(x2, photo));
     }
 }

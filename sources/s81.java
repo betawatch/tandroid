@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.WallpapersListActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s81 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -50,71 +50,71 @@ public final /* synthetic */ class s81 implements RequestDelegate {
                 }
                 break;
             case 1:
-                gl.d3(new hb7(obj, (Object) tLObject, z, (byte) 10));
+                hl.d3(new jc7(obj, (Object) tLObject, z, (byte) 10));
                 break;
             case 2:
-                m92 m92Var = (m92) obj;
+                n92 n92Var = (n92) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    m92Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new odc(b2, m92Var, z));
+                    n92Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    hl.d3(new vec(b2, n92Var, z));
                     break;
                 } else {
-                    gl.d3(new h92(m92Var, (byte) 3));
+                    hl.d3(new i92(n92Var, (byte) 3));
                     break;
                 }
             case 3:
-                gl.d3(new kg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
+                hl.d3(new lg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 4:
-                gl.d3(new hb7(obj, (Object) tLObject, z, (byte) 21));
+                hl.d3(new jc7(obj, (Object) tLObject, z, (byte) 21));
                 break;
             case 5:
-                gl.d3(new kg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
+                hl.d3(new lg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
                 break;
             case 6:
-                ce7 ce7Var = (ce7) obj;
+                ef7 ef7Var = (ef7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                ce7Var.D0 = System.currentTimeMillis() - 4000;
+                                ef7Var.D0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    ce7Var.Y3(updates, false);
+                    ef7Var.Y3(updates, false);
                     break;
                 }
                 break;
             case 7:
-                gl.d3(new tc7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 7));
+                hl.d3(new vd7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 7));
                 break;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                gl.d3(new tc7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
+                hl.d3(new vd7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 9:
-                gl.d3(new a88((u88) obj, tL_error, tLObject, z));
+                hl.d3(new h98((ba8) obj, tL_error, tLObject, z));
                 break;
             case 10:
-                jb8 jb8Var = (jb8) obj;
+                qc8 qc8Var = (qc8) obj;
                 if (tLObject != null) {
-                    gl.d3(new zs6(jb8Var, tLObject, z, b2));
+                    hl.d3(new bu6(qc8Var, tLObject, z, b2));
                     break;
                 }
                 break;
             case 11:
-                gac gacVar = (gac) obj;
-                gacVar.getClass();
-                gl.d3(new tc7((Object) gacVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                nbc nbcVar = (nbc) obj;
+                nbcVar.getClass();
+                hl.d3(new vd7((Object) nbcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
                 break;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                gl.d3(new nyc((WallpapersListActivity) obj, tLObject, z, b3));
+                hl.d3(new f0d((WallpapersListActivity) obj, tLObject, z, b3));
                 break;
         }
     }

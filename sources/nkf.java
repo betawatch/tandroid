@@ -1,47 +1,42 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nkf extends akf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class nkf extends aof {
+    private static final eof zzb = new gfd();
+    private static final nkf zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzi;
+    private long zzk;
+    private dof zzh = bof.d;
+    private iof zzj = wpf.d;
 
-    public nkf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    static {
+        nkf nkfVar = new nkf();
+        zzd = nkfVar;
+        aof.e(nkf.class, nkfVar);
     }
 
-    @Override // akf, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        rkf rkfVar = new rkf(Executors.callable(runnable, null));
-        return new ckf(rkfVar, this.b.schedule(rkfVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        mkf mkfVar = new mkf(runnable);
-        return new ckf(mkfVar, this.b.scheduleAtFixedRate(mkfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        mkf mkfVar = new mkf(runnable);
-        return new ckf(mkfVar, this.b.scheduleWithFixedDelay(mkfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        rkf rkfVar = new rkf(callable);
-        return new ckf(rkfVar, this.b.schedule(rkfVar, j, timeUnit));
+    @Override // aof
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xpf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", jfe.x, "zzg", ak2.r, "zzh", cj7.y, "zzi", cj7.n, "zzj", ckf.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new nkf();
+        }
+        if (i2 == 4) {
+            return new bif(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

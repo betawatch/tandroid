@@ -1,18 +1,9 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public abstract class ike {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
-        }
-        if (w6f.G == null) {
-            w6f.G = new w6f((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", ks2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    public static String a(int i) {
+        return se4.o(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

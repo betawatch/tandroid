@@ -1,39 +1,17 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class cnd extends ysd implements Serializable {
-    public final Comparator a;
+public abstract class cnd {
+    public static final l94 a;
+    public static final l94[] b;
 
-    public cnd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof cnd) {
-            return this.a.equals(((cnd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    static {
+        l94 l94Var = new l94("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        l94 l94Var2 = new l94("fpnv_get_consent_screen_intent", -1, 1L, true);
+        l94 l94Var3 = new l94("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        l94 l94Var4 = new l94("fpnv_get_verification_support_info", -1, 1L, true);
+        a = l94Var4;
+        b = new l94[]{l94Var, l94Var2, l94Var3, l94Var4, new l94("fpnv_test_sessions", -1, 1L, true), new l94("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

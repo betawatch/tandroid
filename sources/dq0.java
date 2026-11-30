@@ -12,7 +12,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class dq0 extends Drawable {
     public final Drawable a;
@@ -28,7 +28,7 @@ public final class dq0 extends Drawable {
         Paint paint2 = new Paint(1);
         this.c = paint2;
         this.d = new Paint();
-        this.e = ep7.d4;
+        this.e = lq7.d4;
         Drawable e = b00.e(context, R.drawable.msg_folders_bots);
         this.a = e;
         e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
@@ -128,12 +128,12 @@ public final class dq0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return gl.M(427.0f);
+        return hl.M(427.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return gl.M(800.0f);
+        return hl.M(800.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -143,7 +143,7 @@ public final class dq0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        int max = Math.max(0, Math.min(ep7.d4, i));
+        int max = Math.max(0, Math.min(lq7.d4, i));
         if (this.e != max) {
             this.e = max;
             invalidateSelf();

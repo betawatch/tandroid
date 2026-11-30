@@ -1,18 +1,13 @@
 // default package
 
-import android.widget.PopupWindow;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class u37 {
+    public final String a;
+    public final long b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class u37 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ w37 a;
-
-    public u37(w37 w37Var) {
-        this.a = w37Var;
-    }
-
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.a.c();
+    public u37(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

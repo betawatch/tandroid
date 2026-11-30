@@ -1,20 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class mw6 {
-    public final Object a;
-    public final byte b;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
 
-    public mw6(Object obj) {
-        this.a = obj;
-        if (obj instanceof String) {
-            this.b = (byte) 1;
-        } else if (obj instanceof nx6) {
-            this.b = (byte) 2;
-        } else {
-            q09.c();
-            throw null;
-        }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class mw6 extends MediaRouter2$ControllerCallback {
+    public final /* synthetic */ rw6 a;
+
+    public mw6(rw6 rw6Var) {
+        this.a = rw6Var;
+    }
+
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

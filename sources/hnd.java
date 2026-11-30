@@ -1,16 +1,14 @@
 // default package
 
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class hnd {
-    public static final xmd a = new xmd();
-    public static final xmd b;
+    public static final l94 a;
+    public static final l94[] b;
 
     static {
-        xmd xmdVar = null;
-        try {
-            xmdVar = (xmd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = xmdVar;
+        l94 l94Var = new l94("moduleinstall", 7L);
+        a = l94Var;
+        b = new l94[]{l94Var};
     }
 }

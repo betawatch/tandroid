@@ -1,78 +1,34 @@
 // default package
 
-import android.os.Handler;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class t14 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class t14 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public /* synthetic */ t14(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public t14(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
+        }
+        this.e = document;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                x24 x24Var = ((x14) obj).G;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        x24Var.f = false;
-                        break;
-                    }
-                } else {
-                    x24Var.f = true;
-                    break;
-                }
-                break;
-            case 1:
-                x24 x24Var2 = ((l24) obj).H;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        x24Var2.f = false;
-                        break;
-                    }
-                } else {
-                    x24Var2.f = true;
-                    break;
-                }
-                break;
-            case 2:
-                x24 x24Var3 = ((s24) obj).R;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        x24Var3.f = false;
-                        break;
-                    }
-                } else {
-                    x24Var3.f = true;
-                    break;
-                }
-                break;
-            default:
-                v86 v86Var = (v86) obj;
-                t86 t86Var = v86Var.H;
-                Handler handler = v86Var.L;
-                np npVar = v86Var.P;
-                int action = motionEvent.getAction();
-                int x = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                if (action == 0 && npVar != null && npVar.isShowing() && x >= 0 && x < npVar.getWidth() && y >= 0 && y < npVar.getHeight()) {
-                    handler.postDelayed(t86Var, 250L);
-                    break;
-                } else if (action == 1) {
-                    handler.removeCallbacks(t86Var);
-                    break;
-                }
-                break;
-        }
-        return false;
+    public t14(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

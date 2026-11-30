@@ -1,17 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class waa extends u2 {
-    public final int n;
-    public final tca r;
-
-    public waa(int i, tca tcaVar) {
-        this.n = i;
-        this.r = tcaVar;
-    }
-
-    public final void o() {
-        super.l(this.r);
-    }
+public final class waa {
+    public TLObject a;
+    public a77 b;
+    public ArrayList c;
+    public String d;
+    public ArrayList e;
+    public ArrayList f;
+    public vaa g;
+    public Object h;
+    public boolean i;
 }

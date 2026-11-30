@@ -2,22 +2,26 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class y43 {
-    public final op5 a;
+    public static final e51 c = new e51(new q31(2), cn7.b);
+    public static final y43 d;
+    public static final String e;
+    public static final String f;
+    public final yc9 a;
     public final long b;
-    public final long c;
-    public final long d;
 
-    public y43(long j, long j2, List list) {
-        this.a = op5.q(list);
+    static {
+        qq5 qq5Var = sq5.b;
+        d = new y43(0L, yc9.e);
+        String str = egc.a;
+        e = "0";
+        f = "1";
+    }
+
+    public y43(long j, List list) {
+        this.a = sq5.w(c, list);
         this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
-        }
-        this.d = j3;
     }
 }

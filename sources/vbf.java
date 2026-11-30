@@ -1,63 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vbf extends imf {
-    private static final vbf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        vbf vbfVar = new vbf();
-        zzb = vbfVar;
-        imf.e(vbf.class, vbfVar);
-    }
-
-    public static tbf l() {
-        return (tbf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(vbf vbfVar, int i) {
-        vbfVar.zzd |= 2;
-        vbfVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(vbf vbfVar, int i) {
-        vbfVar.zzd |= 4;
-        vbfVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(vbf vbfVar, boolean z) {
-        vbfVar.zzd |= 8;
-        vbfVar.zzh = z;
-    }
-
-    public static /* synthetic */ void p(vbf vbfVar, int i) {
-        vbfVar.zze = i - 1;
-        vbfVar.zzd |= 1;
-    }
-
-    @Override // imf
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class vbf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = gcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    wd6.i(jl9.j(i2, "negative size: "));
+                    return;
+                }
+                a = gcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        if (i2 == 2) {
-            return new fof(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", zj2.x, "zzf", "zzg", "zzh"});
+    }
+
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : gcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 3) {
-            return new vbf();
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return gcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 4) {
-            return new tbf(zzb);
+        if (i2 >= 0) {
+            return gcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        wd6.i(jl9.j(i2, "negative size: "));
+        return null;
     }
 }

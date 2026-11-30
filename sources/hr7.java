@@ -1,35 +1,32 @@
 // default package
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hr7 implements ToDoubleFunction {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class hr7 {
+    public yq7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public /* synthetic */ hr7(byte b) {
-        this.a = b;
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    @Override // java.util.function.ToDoubleFunction
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return sta.a1((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return sta.a1((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return sta.a1((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((sic) obj).a;
-        }
+    public abstract void b(r31 r31Var);
+
+    public String c() {
+        return null;
     }
 }

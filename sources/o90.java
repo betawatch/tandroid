@@ -2,34 +2,34 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class o90 extends j23 {
+public final class o90 extends k23 {
     public final Context a;
-    public final xj2 b;
-    public final xj2 c;
+    public final yj2 b;
+    public final yj2 c;
     public final String d;
 
-    public o90(Context context, xj2 xj2Var, xj2 xj2Var2, String str) {
+    public o90(Context context, yj2 yj2Var, yj2 yj2Var2, String str) {
         if (context == null) {
-            m6d.h("Null applicationContext");
+            p4d.j("Null applicationContext");
             throw null;
         }
         this.a = context;
-        if (xj2Var == null) {
-            m6d.h("Null wallClock");
+        if (yj2Var == null) {
+            p4d.j("Null wallClock");
             throw null;
         }
-        this.b = xj2Var;
-        if (xj2Var2 == null) {
-            m6d.h("Null monotonicClock");
+        this.b = yj2Var;
+        if (yj2Var2 == null) {
+            p4d.j("Null monotonicClock");
             throw null;
         }
-        this.c = xj2Var2;
+        this.c = yj2Var2;
         if (str != null) {
             this.d = str;
         } else {
-            m6d.h("Null backendName");
+            p4d.j("Null backendName");
             throw null;
         }
     }
@@ -38,8 +38,8 @@ public final class o90 extends j23 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j23) {
-            o90 o90Var = (o90) ((j23) obj);
+        if (obj instanceof k23) {
+            o90 o90Var = (o90) ((k23) obj);
             if (this.a.equals(o90Var.a) && this.b.equals(o90Var.b) && this.c.equals(o90Var.c) && this.d.equals(o90Var.d)) {
                 return true;
             }

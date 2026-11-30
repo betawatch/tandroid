@@ -1,35 +1,60 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class t58 extends da9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ z58 b;
+public final class t58 extends d6 {
+    public final /* synthetic */ p a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t58(z58 z58Var, int i) {
-        this.b = z58Var;
-        this.a = i;
+    public t58(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // da9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        z58 z58Var = this.b;
-        z58Var.h();
-        if (z58Var.L != null) {
-            if (z58Var.K == null || !z58Var.b()) {
+    @Override // d6
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (pVar.Q0) {
                 return;
             }
-            z58Var.K.o(false);
+            pVar.finishFragment();
             return;
         }
-        g68 g68Var = z58Var.q0;
-        nza nzaVar = this.a ? g68Var.c : g68Var.b;
-        if (nzaVar == null || !z58Var.b()) {
+        if (i != 1 || pVar.Q0) {
             return;
         }
-        nzaVar.a();
+        if (pVar.v0 != 3) {
+            hl.u1(pVar.getParentActivity().getCurrentFocus());
+        }
+        byte b = pVar.v0;
+        if (b == 0) {
+            pVar.I0(true);
+            pVar.E0();
+            return;
+        }
+        int i2 = 0;
+        if (b == 1) {
+            while (true) {
+                w59[] w59VarArr = pVar.h;
+                if (i2 >= w59VarArr.length) {
+                    break;
+                }
+                if (w59VarArr[i2].b.f) {
+                    pVar.H0 = pVar.F0.shipping_options.get(i2);
+                    break;
+                }
+                i2++;
+            }
+            pVar.h0();
+            return;
+        }
+        if (b == 2) {
+            pVar.C0();
+        } else if (b == 3) {
+            pVar.Z();
+        } else if (b == 6) {
+            pVar.F0(false);
+        }
     }
 }

@@ -1,129 +1,110 @@
 // default package
 
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class i47 implements x43 {
-    public static final tr2 b = new tr2(new e51(new q31((byte) 14), am7.b), new e51(new q31((byte) 15), am7.c));
-    public final ArrayList a = new ArrayList();
+public final class i47 extends BaseAdapter {
+    public final l47 a;
+    public int b = -1;
+    public boolean c;
+    public final boolean d;
+    public final LayoutInflater e;
+    public final int f;
 
-    @Override // x43
-    public final long a(long j) {
-        int i = 0;
-        long j2 = -9223372036854775807L;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            long j3 = ((y43) arrayList.get(i)).b;
-            long j4 = ((y43) arrayList.get(i)).d;
-            if (j < j3) {
-                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
-            } else {
-                if (j < j4) {
-                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+    public i47(l47 l47Var, LayoutInflater layoutInflater, boolean z, int i) {
+        this.d = z;
+        this.e = layoutInflater;
+        this.a = l47Var;
+        this.f = i;
+        a();
+    }
+
+    public final void a() {
+        l47 l47Var = this.a;
+        p47 p47Var = l47Var.v;
+        if (p47Var != null) {
+            l47Var.i();
+            ArrayList arrayList = l47Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((p47) arrayList.get(i)) == p47Var) {
+                    this.b = i;
+                    return;
                 }
-                i++;
             }
         }
-        if (j2 != -9223372036854775807L) {
-            return j2;
-        }
-        return Long.MIN_VALUE;
+        this.b = -1;
     }
 
-    @Override // x43
-    public final boolean b(y43 y43Var, long j) {
-        long j2 = y43Var.b;
-        yye.f(j2 != -9223372036854775807L);
-        yye.f(y43Var.c != -9223372036854775807L);
-        boolean z = j2 <= j && j < y43Var.d;
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (j2 >= ((y43) arrayList.get(size)).b) {
-                arrayList.add(size + 1, y43Var);
-                return z;
-            }
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final p47 getItem(int i) {
+        ArrayList l;
+        boolean z = this.d;
+        l47 l47Var = this.a;
+        if (z) {
+            l47Var.i();
+            l = l47Var.j;
+        } else {
+            l = l47Var.l();
         }
-        arrayList.add(0, y43Var);
-        return z;
-    }
-
-    @Override // x43
-    public final op5 c(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((y43) arrayList.get(0)).b) {
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    y43 y43Var = (y43) arrayList.get(i);
-                    if (j >= y43Var.b && j < y43Var.d) {
-                        arrayList2.add(y43Var);
-                    }
-                    if (j < y43Var.b) {
-                        break;
-                    }
-                }
-                rb9 w = op5.w(b, arrayList2);
-                lp5 p = op5.p();
-                for (int i2 = 0; i2 < w.d; i2++) {
-                    p.d(((y43) w.get(i2)).a);
-                }
-                return p.f();
-            }
-        }
-        mp5 mp5Var = op5.b;
-        return rb9.e;
-    }
-
-    @Override // x43
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // x43
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return -9223372036854775807L;
-        }
-        if (j < ((y43) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        long j2 = ((y43) arrayList.get(0)).b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            long j3 = ((y43) arrayList.get(i)).b;
-            long j4 = ((y43) arrayList.get(i)).d;
-            if (j4 > j) {
-                if (j3 > j) {
-                    break;
-                }
-                j2 = Math.max(j2, j3);
-            } else {
-                j2 = Math.max(j2, j4);
-            }
-        }
-        return j2;
-    }
-
-    @Override // x43
-    public final void e(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            long j2 = ((y43) arrayList.get(i)).b;
-            if (j > j2 && j > ((y43) arrayList.get(i)).d) {
-                arrayList.remove(i);
-                i--;
-            } else if (j < j2) {
-                return;
-            }
+        int i2 = this.b;
+        if (i2 >= 0 && i >= i2) {
             i++;
         }
+        return (p47) l.get(i);
+    }
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        ArrayList l;
+        boolean z = this.d;
+        l47 l47Var = this.a;
+        if (z) {
+            l47Var.i();
+            l = l47Var.j;
+        } else {
+            l = l47Var.l();
+        }
+        return this.b < 0 ? l.size() : l.size() - 1;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        boolean z = false;
+        if (view == null) {
+            view = this.e.inflate(this.f, viewGroup, false);
+        }
+        int i2 = getItem(i).b;
+        int i3 = i - 1;
+        int i4 = i3 >= 0 ? getItem(i3).b : i2;
+        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
+        if (this.a.m() && i2 != i4) {
+            z = true;
+        }
+        listMenuItemView.setGroupDividerEnabled(z);
+        h57 h57Var = (h57) view;
+        if (this.c) {
+            listMenuItemView.setForceShowIcon(true);
+        }
+        h57Var.a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

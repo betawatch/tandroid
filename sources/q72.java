@@ -1,57 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q72 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b82 b;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ q72(b82 b82Var, byte b) {
-        this.a = b;
-        this.b = b82Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class q72 implements ggc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ d51 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ trb e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
+    public final /* synthetic */ KeyEvent.Callback j;
+
+    public /* synthetic */ q72(String str, String[] strArr, ImageView imageView, trb trbVar, boolean z, int[] iArr, d51 d51Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
+        this.f = str;
+        this.g = strArr;
+        this.h = imageView;
+        this.e = trbVar;
+        this.d = z;
+        this.i = iArr;
+        this.c = d51Var;
+        this.j = horizontalScrollView;
+        this.b = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ggc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        b82 b82Var = this.b;
+        trb trbVar = this.e;
+        KeyEvent.Callback callback = this.j;
+        Object obj3 = this.i;
+        Object obj4 = this.h;
+        boolean z = this.d;
+        d51 d51Var = this.c;
+        Object obj5 = this.g;
+        Object obj6 = this.f;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                b82 b82Var2 = this.b;
-                b82Var2.L(true, 2147483646, 0, 0L, false);
-                x77 x77Var = b82Var2.P;
-                if (x77Var != null) {
-                    x77Var.f(false);
-                    b82Var2.P = null;
-                    break;
-                }
-                break;
-            case 1:
-                b82 b82Var3 = this.b;
-                b82Var3.L(false, 0, 0, 0L, false);
-                x77 x77Var2 = b82Var3.P;
-                if (x77Var2 != null) {
-                    x77Var2.f(true);
-                    b82Var3.P = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (!pdc.h(b82Var.n).p()) {
-                    new an8(b82Var.b.Z1, b82Var.getContext(), b82Var.n, 43, true).show();
-                    break;
-                }
-                break;
-            case 3:
-                cl9 cl9Var = b82Var.s;
-                if (cl9Var != null) {
-                    cl9Var.setSendEnabled(b82Var.r.L3());
+                ImageView imageView = (ImageView) obj4;
+                int[] iArr = (int[]) obj3;
+                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) callback;
+                Bitmap bitmap = (Bitmap) obj;
+                Boolean bool = (Boolean) obj2;
+                if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
+                    if (bool.booleanValue()) {
+                        vsb.s(imageView, xrb.q7, trbVar, PorterDuff.Mode.SRC_IN);
+                        if (!z) {
+                            int i = -iArr[0];
+                            iArr[0] = i;
+                            hl.B3(i, imageView, null);
+                        }
+                    } else {
+                        vsb.s(imageView, xrb.G6, trbVar, PorterDuff.Mode.SRC_IN);
+                    }
+                    if (bitmap != null) {
+                        imageView.setImageBitmap(bitmap);
+                    }
+                    d51Var.setEnabled(!bool.booleanValue());
+                    horizontalScrollView.setVisibility(bitmap != null ? 0 : 8);
+                    zArr[0] = bool.booleanValue();
                     break;
                 }
                 break;
             default:
-                b82Var.e0();
+                w65 w65Var = (w65) obj6;
+                boolean[] zArr2 = (boolean[]) obj5;
+                c cVar = (c) obj4;
+                TextView textView = (TextView) obj3;
+                fn7 fn7Var = (fn7) callback;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str = (String) obj2;
+                if (!zArr[0] && !w65Var.m && !w65Var.n) {
+                    boolean z2 = w65Var.p;
+                    zArr2[0] = z2;
+                    d51Var.setEnabled(z2);
+                    if (!zArr2[0]) {
+                        if (str == null) {
+                            str = xd6.M0(2131742550, null);
+                            a75.m("preview", str);
+                        }
+                        e31.d0(str, fn7Var.F, trbVar);
+                        break;
+                    } else if (!z) {
+                        SpannableStringBuilder r = c.r(wallettransaction.fee, true);
+                        CharSequence q = cVar.q(wallettransaction.fee, true);
+                        textView.setText(TextUtils.isEmpty(q) ? xd6.V(null, null, 2131742762, r) : xd6.V(null, null, 2131742761, r, q));
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ q72(boolean[] zArr, w65 w65Var, boolean[] zArr2, d51 d51Var, boolean z, c cVar, TextView textView, fn7 fn7Var, trb trbVar) {
+        this.b = zArr;
+        this.f = w65Var;
+        this.g = zArr2;
+        this.c = d51Var;
+        this.d = z;
+        this.h = cVar;
+        this.i = textView;
+        this.j = fn7Var;
+        this.e = trbVar;
     }
 }

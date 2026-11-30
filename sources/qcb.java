@@ -1,162 +1,162 @@
 // default package
 
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public abstract class qcb extends View {
-    public static final /* synthetic */ int a = 0;
+public class qcb extends View {
+    public final boolean E;
+    public boolean F;
+    public long G;
+    private final Path H;
+    public final qbb I;
+    public final mm a;
+    public final TL_stories.MediaArea b;
+    public final Paint c;
+    public final Paint d;
+    public LinearGradient e;
+    public LinearGradient f;
+    public final Matrix h;
+    public final hf0 n;
+    public final w41 r;
+    public final boolean s;
+    public final boolean w;
+    public final boolean x;
+    public final boolean y;
 
-    public static void a(int i, rab rabVar) {
-        mcb mcbVar;
-        if (rabVar != null) {
-            try {
-                String string = ce7.s1(i).Y3.getString("story_privacy2", null);
-                if (string == null) {
-                    mcbVar = new mcb();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    mcbVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (mcbVar.f.isEmpty() && mcbVar.b.isEmpty()) {
-                        mcbVar = new mcb();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(mcbVar.c);
-                        Iterator it = mcbVar.d.values().iterator();
-                        while (it.hasNext()) {
-                            hashSet.addAll((ArrayList) it.next());
-                        }
-                        if (!hashSet.isEmpty()) {
-                            rg7 a0 = rg7.a0(i);
-                            a0.a.c(new i59((Object) a0, (Object) hashSet, i, (byte) 20));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                yc4.g(e, true);
-                mcbVar = new mcb();
-            }
-            rabVar.E0 = mcbVar;
-            rabVar.F0.clear();
-            rabVar.F0.addAll(rabVar.E0.b);
-            if (pdc.h(i).p()) {
-                rabVar.I0 = ce7.s1(i).Y3.getInt("story_period", 86400);
-            } else {
-                rabVar.I0 = 86400;
-            }
-        }
-    }
-
-    public static mcb b(SerializedData serializedData) {
+    public qcb(Context context, FrameLayout frameLayout, TL_stories.MediaArea mediaArea) {
+        super(context);
         boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) != 481674261) {
-            uj4.l("wrong Vector magic in TL_StoryPrivacy");
-            return null;
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.h = new Matrix();
+        hf0 f0 = xrb.f0(1174405119, 2, -1);
+        this.n = f0;
+        this.r = new w41(this);
+        this.s = false;
+        this.w = false;
+        this.F = false;
+        this.H = new Path();
+        this.I = new qbb(this, (byte) 2);
+        this.b = mediaArea;
+        boolean z2 = mediaArea instanceof TL_stories.TL_mediaAreaGeoPoint;
+        this.s = z2 || (mediaArea instanceof TL_stories.TL_mediaAreaVenue) || (mediaArea instanceof TL_stories.TL_mediaAreaUrl);
+        this.w = z2 || (mediaArea instanceof TL_stories.TL_mediaAreaVenue);
+        if (!z2 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && (mediaArea.coordinates.flags & 1) == 0) {
+            z = false;
         }
-        int readInt322 = serializedData.readInt32(true);
-        ArrayList arrayList = new ArrayList(readInt322);
-        for (int i = 0; i < readInt322; i++) {
-            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            uj4.l("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        int readInt323 = serializedData.readInt32(true);
-        ArrayList arrayList2 = new ArrayList(readInt323);
-        for (int i2 = 0; i2 < readInt323; i2++) {
-            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            uj4.l("wrong Vector magic in TL_StoryPrivacy (3)");
-            return null;
-        }
-        int readInt324 = serializedData.readInt32(true);
-        HashMap hashMap = new HashMap();
-        int i3 = 0;
-        while (i3 < readInt324) {
-            long readInt64 = serializedData.readInt64(z);
-            if (serializedData.readInt32(z) != 481674261) {
-                uj4.l("wrong Vector magic in TL_StoryPrivacy (4)");
-                return null;
-            }
-            int readInt325 = serializedData.readInt32(z);
-            ArrayList arrayList3 = new ArrayList(readInt325);
-            int i4 = 0;
-            while (i4 < readInt325) {
-                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                i4++;
-                z = true;
-            }
-            hashMap.put(Long.valueOf(readInt64), arrayList3);
-            i3++;
-            z = true;
-        }
-        HashSet hashSet = new HashSet();
-        hashSet.addAll(arrayList2);
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            hashSet.addAll((ArrayList) it.next());
-        }
-        mcb mcbVar = new mcb(readInt32, arrayList, 0);
-        ArrayList arrayList4 = mcbVar.c;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList2);
-        HashMap hashMap2 = mcbVar.d;
-        hashMap2.clear();
-        hashMap2.putAll(hashMap);
-        return mcbVar;
+        this.x = z;
+        this.E = z;
+        this.y = z;
+        this.a = new mm(frameLayout, 0L, 120L, new LinearInterpolator());
+        paint.setStyle(Paint.Style.STROKE);
+        f0.setCallback(this);
     }
 
-    public static void c(SerializedData serializedData, mcb mcbVar) {
-        int i = mcbVar.a;
-        HashMap hashMap = mcbVar.d;
-        ArrayList arrayList = mcbVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(Vector.constructor);
-        ArrayList arrayList2 = mcbVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+    public final void b(Canvas canvas) {
+        if (this.E) {
+            float innerRadius = getInnerRadius();
+            RectF rectF = hl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.H.rewind();
+            this.H.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.H);
+            int width = getWidth();
+            int height = getHeight();
+            hf0 hf0Var = this.n;
+            hf0Var.setBounds(0, 0, width, height);
+            hf0Var.draw(canvas);
+            canvas.restore();
         }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
-        }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(Vector.constructor);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        hf0 hf0Var = this.n;
+        w41 w41Var = this.r;
+        if (action == 0) {
+            if (getParent() instanceof View) {
+                View view = (View) getParent();
+                Objects.requireNonNull(view);
+                w41Var.f = new vc(view, (byte) 6);
             }
+            w41Var.c(true);
+            hf0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            hf0Var.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            w41Var.c(false);
+            hf0Var.setState(new int[0]);
         }
+        super.dispatchTouchEvent(motionEvent);
+        return true;
+    }
+
+    public float getInnerRadius() {
+        TL_stories.MediaArea mediaArea;
+        TL_stories.MediaAreaCoordinates mediaAreaCoordinates;
+        return (!(getParent() instanceof View) || (mediaArea = this.b) == null || (mediaAreaCoordinates = mediaArea.coordinates) == null) ? getMeasuredHeight() * 0.2f : (mediaAreaCoordinates.flags & 1) != 0 ? (float) (((mediaAreaCoordinates.radius / 100.0d) * getWidth()) / getScaleX()) : getMeasuredHeight() * 0.2f;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float innerRadius = getInnerRadius();
+        b(canvas);
+        if (this.w && this.F && this.e != null) {
+            float measuredWidth = getMeasuredWidth() * 0.7f;
+            float currentTimeMillis = (System.currentTimeMillis() - this.G) / 600.0f;
+            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
+            if (currentTimeMillis >= 1.0f) {
+                this.F = false;
+                return;
+            }
+            Matrix matrix = this.h;
+            matrix.reset();
+            matrix.postScale(measuredWidth / 40.0f, 1.0f);
+            matrix.postTranslate(measuredWidth2, 0.0f);
+            this.e.setLocalMatrix(matrix);
+            LinearGradient linearGradient = this.e;
+            Paint paint = this.c;
+            paint.setShader(linearGradient);
+            RectF rectF = hl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
+            this.f.setLocalMatrix(matrix);
+            LinearGradient linearGradient2 = this.f;
+            Paint paint2 = this.d;
+            paint2.setShader(linearGradient2);
+            float O = hl.O(1.5f);
+            paint2.setStrokeWidth(O);
+            float f = O / 2.0f;
+            rectF.inset(f, f);
+            float f2 = innerRadius - f;
+            canvas.drawRoundRect(rectF, f2, f2, paint2);
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.n || super.verifyDrawable(drawable);
+    }
+
+    public void a(Canvas canvas) {
     }
 }

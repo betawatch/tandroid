@@ -1,115 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.text.Editable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class twc extends EditTextBoldCursor {
-    public final lm N1;
-    public final lm O1;
-    public float P1;
-    public float Q1;
-    public final /* synthetic */ ywc R1;
+public final /* synthetic */ class twc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dxc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public twc(ywc ywcVar, Context context) {
-        super(context);
-        this.R1 = ywcVar;
-        this.N1 = new lm(180L, this, t43.h);
-        this.O1 = new lm(320L, this, ywc.T);
-        this.P1 = 1.0f;
+    public /* synthetic */ twc(dxc dxcVar, byte b) {
+        this.a = b;
+        this.b = dxcVar;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(gl.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.Q1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        rwc j;
+        byte b = this.a;
+        dxc dxcVar = this.b;
+        switch (b) {
+            case 0:
+                dxcVar.t0 = false;
+                dxcVar.h0 = null;
+                dxcVar.h0();
+                break;
+            case 1:
+                dxcVar.R();
+                break;
+            case 2:
+                cxc cxcVar = dxcVar.h0;
+                if (cxcVar != null && !dxcVar.n0) {
+                    if (!dxcVar.v0) {
+                        if (dxcVar.q0 && (j = dxcVar.j(cxcVar)) != null) {
+                            dxcVar.T(j);
+                            break;
+                        }
+                    } else {
+                        dxcVar.o0 = true;
+                        dxcVar.i0 = cxcVar;
+                        dxcVar.C0 = Float.NaN;
+                        dxcVar.F0 = Float.NaN;
+                        dxcVar.D0 = 0.0f;
+                        dxcVar.M0 = false;
+                        dxcVar.E0 = cxcVar.i.b;
+                        cxcVar.q.a(0.0f);
+                        cxc cxcVar2 = dxcVar.h0;
+                        bxc bxcVar = cxcVar2.l;
+                        bxcVar.d = 260.0f;
+                        bxcVar.e = 0.58f;
+                        bxcVar.b = 1.0f;
+                        long j2 = dxcVar.O0 + 1;
+                        dxcVar.O0 = j2;
+                        cxcVar2.I = j2;
+                        nl nlVar = cxcVar2.c;
+                        nlVar.v0 = true;
+                        nlVar.w0(false);
+                        dxcVar.performHapticFeedback(0);
+                        dxcVar.h0();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (dxcVar.r0 && dxcVar.h0 != null) {
+                    dxcVar.r0 = false;
+                    dxcVar.q0 = true;
+                    dxcVar.removeCallbacks(dxcVar.C1);
+                    ((bf6) dxcVar.d.b).X();
+                    dxcVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    dxcVar.performHapticFeedback(4);
+                    rwc j3 = dxcVar.j(dxcVar.h0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    dxcVar.h0();
+                    break;
+                }
+                break;
         }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, lu3, android.widget.TextView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float lineLeft;
-        int size;
-        Editable text = getText();
-        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
-        int i = 0;
-        this.P1 = this.N1.e(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
-        this.Q1 = this.O1.d(length() == 0);
-        super.onDraw(canvas);
-        ywc ywcVar = this.R1;
-        if (ywcVar.J >= 1.0f) {
-            return;
-        }
-        TextPaint paint = getPaint();
-        float textSize = paint.getTextSize();
-        float compoundPaddingLeft = getCompoundPaddingLeft();
-        if (length() != 0) {
-            if (getLayout() != null) {
-                lineLeft = getLayout().getLineLeft(0);
-            }
-            float f = compoundPaddingLeft;
-            int baseline = getBaseline();
-            ArrayList arrayList = ywcVar.M;
-            size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                wwc wwcVar = (wwc) obj;
-                paint.setTextSize(wwcVar.b ? (28.0f * textSize) / 44.0f : textSize);
-                wwcVar.c.b(canvas, paint, wwcVar.a, f, baseline);
-            }
-            paint.setTextSize(textSize);
-        }
-        lineLeft = getScrollX() + ywcVar.O;
-        compoundPaddingLeft += lineLeft;
-        float f2 = compoundPaddingLeft;
-        int baseline2 = getBaseline();
-        ArrayList arrayList2 = ywcVar.M;
-        size = arrayList2.size();
-        while (i < size) {
-        }
-        paint.setTextSize(textSize);
-    }
-
-    @Override // lu3, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.R1.b();
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.R1.b();
-            this.O1.a(length() == 0);
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

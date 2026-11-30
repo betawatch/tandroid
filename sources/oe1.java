@@ -4,22 +4,22 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class oe1 implements z89 {
+public final class oe1 implements fa9 {
     public final /* synthetic */ xe1 a;
 
     public oe1(xe1 xe1Var) {
         this.a = xe1Var;
     }
 
-    @Override // z89
-    public final void e(int i, View view) {
+    @Override // fa9
+    public final void d(int i, View view) {
         boolean z = view instanceof te1;
         xe1 xe1Var = this.a;
         if (!z) {
             if (view instanceof re1) {
-                xe1Var.b0(true);
+                xe1Var.c0(true);
                 return;
             }
             return;
@@ -31,16 +31,16 @@ public final class oe1 implements z89 {
         }
         if (tL_username.editable && xe1Var.y == 0) {
             xe1Var.b.B0(0);
-            xe1Var.b0(true);
+            xe1Var.c0(true);
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xe1Var.getResourceProvider(), xe1Var.getParentActivity());
-        String M0 = sc6.M0(tL_username.active ? 2131743311 : 2131743318, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = sc6.M0(tL_username.active ? 2131743309 : 2131743316, null);
-        alertDialog$Builder.j(sc6.M0(tL_username.active ? 2131749071 : 2131745073, null), new zm((Object) this, (Object) tL_username, i, (Object) view, (byte) 2));
-        alertDialog$Builder.g(sc6.M0(2131752562, null), new rm0((byte) 20));
+        String M0 = xd6.M0(tL_username.active ? 2131743311 : 2131743318, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        idVar.U = xd6.M0(tL_username.active ? 2131743309 : 2131743316, null);
+        alertDialog$Builder.j(xd6.M0(tL_username.active ? 2131749071 : 2131745073, null), new an((Object) this, (Object) tL_username, i, (Object) view, (byte) 2));
+        alertDialog$Builder.g(xd6.M0(2131752562, null), new rm0((byte) 20));
         alertDialog$Builder.o();
     }
 }

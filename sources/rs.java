@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class rs implements Collection, Set {
     public int[] a;
@@ -15,8 +15,8 @@ public final class rs implements Collection, Set {
     public int c;
 
     public rs(int i) {
-        this.a = zq3.c;
-        this.b = zq3.e;
+        this.a = cr3.c;
+        this.b = cr3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -29,12 +29,12 @@ public final class rs implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = aud.a(this, null, 0);
+            a = yvd.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = aud.a(this, obj, hashCode);
+            a = yvd.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -53,7 +53,7 @@ public final class rs implements Collection, Set {
             this.a = iArr2;
             this.b = new Object[i4];
             if (i2 != this.c) {
-                ag.b();
+                bg.b();
                 return false;
             }
             if (iArr2.length != 0) {
@@ -78,7 +78,7 @@ public final class rs implements Collection, Set {
                 return true;
             }
         }
-        ag.b();
+        bg.b();
         return false;
     }
 
@@ -100,7 +100,7 @@ public final class rs implements Collection, Set {
             }
         }
         if (this.c != i) {
-            ag.b();
+            bg.b();
             return false;
         }
         Iterator it = collection.iterator();
@@ -114,20 +114,20 @@ public final class rs implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = zq3.c;
-            this.b = zq3.e;
+            this.a = cr3.c;
+            this.b = cr3.e;
             i = 0;
             this.c = 0;
         }
         if (i == 0) {
             return;
         }
-        ag.b();
+        bg.b();
     }
 
     @Override // java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return (obj == null ? aud.a(this, null, 0) : aud.a(this, obj, obj.hashCode())) >= 0;
+        return (obj == null ? yvd.a(this, null, 0) : yvd.a(this, obj, obj.hashCode())) >= 0;
     }
 
     @Override // java.util.Collection, java.util.Set
@@ -199,7 +199,7 @@ public final class rs implements Collection, Set {
         if (i2 == this.c) {
             this.c = i3;
         } else {
-            ag.b();
+            bg.b();
         }
     }
 
@@ -226,7 +226,7 @@ public final class rs implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        int a = obj == null ? aud.a(this, null, 0) : aud.a(this, obj, obj.hashCode());
+        int a = obj == null ? yvd.a(this, null, 0) : yvd.a(this, obj, obj.hashCode());
         if (a < 0) {
             return false;
         }
@@ -272,7 +272,7 @@ public final class rs implements Collection, Set {
                         if (i3 < 0) {
                             throw new ArithmeticException("Index overflow has happened.");
                         }
-                        if (us5.a(obj, next)) {
+                        if (xt5.a(obj, next)) {
                             i2 = i3;
                             break;
                         }

@@ -1,19 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ind implements us7 {
-    public static final ind a = new ind();
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ind extends dkd {
+    public final transient ngd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public ind(ngd ngdVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = ngdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    @Override // fid
+    public final int h(Object[] objArr) {
+        ijd ijdVar = this.f;
+        if (ijdVar == null) {
+            ijdVar = new dnd(this);
+            this.f = ijdVar;
+        }
+        return ijdVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        ijd ijdVar = this.f;
+        if (ijdVar == null) {
+            ijdVar = new dnd(this);
+            this.f = ijdVar;
+        }
+        return ijdVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

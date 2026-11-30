@@ -1,26 +1,16 @@
 // default package
 
-import android.view.MotionEvent;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x15 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ st b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class x15 {
+    public static final x15 c = new x15(new jnf(13), Looper.getMainLooper());
+    public final jnf a;
+    public final Looper b;
 
-    public /* synthetic */ x15(st stVar, byte b) {
-        this.a = b;
-        this.b = stVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        st stVar = this.b;
-        switch (b) {
-            case 0:
-                return stVar.c(motionEvent);
-            default:
-                return stVar.d(motionEvent);
-        }
+    public x15(jnf jnfVar, Looper looper) {
+        this.a = jnfVar;
+        this.b = looper;
     }
 }

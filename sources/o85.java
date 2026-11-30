@@ -1,39 +1,31 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class o85 implements TextWatcher {
-    public final /* synthetic */ ha5 a;
+public final class o85 extends yo {
+    public final /* synthetic */ lb5 c;
 
-    public o85(ha5 ha5Var) {
-        this.a = ha5Var;
+    public o85(lb5 lb5Var) {
+        this.c = lb5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ha5 ha5Var = this.a;
-        hn hnVar = ha5Var.F1;
-        ha5Var.p5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i = ha5Var.W1;
-        String valueOf = codePointCount + 25 > i ? String.valueOf(i - codePointCount) : null;
-        hnVar.a();
-        hnVar.setText(valueOf);
-        hnVar.setTextColor(codePointCount >= i ? -1280137 : -1);
-        if (codePointCount > i) {
-            yw0.E.a();
+    @Override // yo
+    public final int i(int i) {
+        gb5 gb5Var;
+        int i2;
+        int i3;
+        int i4 = lb5.u5 ? 6 : 2;
+        if (lb5.v5 || i < (i2 = (gb5Var = this.c.I1).H) || i >= (i3 = gb5Var.I)) {
+            return i4;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int i5 = i3 - i2;
+        int i6 = (i != i3 - 1 || (!lb5.u5 && i5 % 2 == 0)) ? 1 : 2;
+        if (!lb5.u5) {
+            return i6;
+        }
+        if (i5 == 1) {
+            return 6;
+        }
+        return i5 == 2 ? 3 : 2;
     }
 }

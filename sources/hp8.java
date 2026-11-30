@@ -1,37 +1,34 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hp8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
+    public final /* synthetic */ jp8 b;
 
-    public /* synthetic */ hp8(PrivacyControlActivity privacyControlActivity, byte b) {
+    public /* synthetic */ hp8(jp8 jp8Var, byte b) {
         this.a = b;
-        this.b = privacyControlActivity;
+        this.b = jp8Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
+        jp8 jp8Var = this.b;
         switch (b) {
             case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            case 1:
-                privacyControlActivity.F0();
-                break;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                String str = "https://t.me/giftcode/" + jp8Var.M2;
+                gk3 gk3Var = new gk3(se4.j(3, "onlySelect", "dialogsType", true));
+                gk3Var.E2 = new rb8(jp8Var, str, (byte) 9);
+                jp8Var.r1.presentFragment(gk3Var);
+                jp8Var.dismiss();
                 break;
             default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                wo8 wo8Var = new wo8(jp8Var.r1, wec.t0, null, null, null, jp8Var.J0);
+                wo8Var.E2 = true;
+                wo8Var.F2 = true;
+                wo8Var.X1 = true;
+                jp8Var.r1.showDialog(wo8Var);
                 break;
         }
     }

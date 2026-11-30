@@ -1,41 +1,30 @@
 // default package
 
-import java.util.Comparator;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zfe implements Comparator {
-    public static final zfe a;
-    public static final /* synthetic */ zfe[] b;
+public final class zfe extends bde {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    static {
-        zfe zfeVar = new zfe("INSTANCE", 0);
-        a = zfeVar;
-        b = new zfe[]{zfeVar};
+    /* JADX WARN: Multi-variable type inference failed */
+    public zfe(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
-    public static zfe[] values() {
-        return (zfe[]) b.clone();
+    @Override // java.util.List
+    public final Object get(int i) {
+        yaf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    @Override // java.util.Comparator
-    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
-            }
-        }
-        return bArr.length - bArr2.length;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.w;
     }
 }

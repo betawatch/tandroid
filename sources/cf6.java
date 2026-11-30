@@ -1,220 +1,322 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.text.InputFilter;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class cf6 {
-    public static final px5 e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ long _state$volatile;
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final /* synthetic */ AtomicReferenceArray d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class cf6 extends e implements hq7 {
+    public boolean E;
+    public int F;
+    public boolean G;
+    public odc a;
+    public fpa b;
+    public boolean c;
+    public FrameLayout d;
+    public k42 e;
+    public FrameLayout f;
+    public ue6 h;
+    public sj2 n;
+    public mb0 r;
+    public boolean s;
+    public TLRPC.TL_businessLocation w;
+    public TLRPC.GeoPoint x;
+    public String y;
 
-    static {
-        Unsafe unsafe = ex.a;
-        f = unsafe.objectFieldOffset(cf6.class.getDeclaredField("_next$volatile"));
-        g = unsafe.objectFieldOffset(cf6.class.getDeclaredField("_state$volatile"));
-        e = new px5("REMOVE_FROZEN", (byte) 1);
+    public cf6() {
+        super(null);
+        this.F = -4;
     }
 
-    public cf6(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        int i2 = i - 1;
-        this.c = i2;
-        this.d = new AtomicReferenceArray(i);
-        if (i2 > 1073741823) {
-            wtb.i("Check failed.");
-            throw null;
+    public final void Y(boolean z) {
+        if (this.b != null) {
+            this.b.a(Z(), z);
+            odc odcVar = this.a;
+            if (odcVar == null || odcVar.g3 == null) {
+                return;
+            }
+            if (this.G != ((this.w == null || (this.x == null && TextUtils.isEmpty(this.y))) ? false : true)) {
+                this.a.g3.O(true);
+            }
         }
-        if ((i & i2) == 0) {
+    }
+
+    public final boolean Z() {
+        TLRPC.GeoPoint geoPoint;
+        if (((this.x == null && TextUtils.isEmpty(this.y)) ? false : true) != (this.w != null)) {
+            return true;
+        }
+        boolean z = (this.x == null && TextUtils.isEmpty(this.y)) ? false : true;
+        TLRPC.TL_businessLocation tL_businessLocation = this.w;
+        if (z != ((tL_businessLocation == null || (tL_businessLocation.geo_point instanceof TLRPC.TL_geoPointEmpty)) ? false : true)) {
+            return true;
+        }
+        if (!TextUtils.equals(this.y, tL_businessLocation != null ? tL_businessLocation.address : "")) {
+            return true;
+        }
+        TLRPC.GeoPoint geoPoint2 = this.x;
+        boolean z2 = geoPoint2 != null;
+        TLRPC.TL_businessLocation tL_businessLocation2 = this.w;
+        if (z2 != ((tL_businessLocation2 == null || tL_businessLocation2.geo_point == null) ? false : true)) {
+            return true;
+        }
+        return geoPoint2 != null && (tL_businessLocation2 == null || (geoPoint = tL_businessLocation2.geo_point) == null || !((geoPoint instanceof TLRPC.TL_geoPointEmpty) || (geoPoint2.lat == geoPoint.lat && geoPoint2._long == geoPoint._long)));
+    }
+
+    public final void a0() {
+        if (this.b.y.f) {
             return;
         }
-        wtb.i("Check failed.");
-        throw null;
+        byte b = 0;
+        boolean z = this.x == null && TextUtils.isEmpty(this.y);
+        if (!z) {
+            if (!Z()) {
+                finishFragment();
+                return;
+            }
+            String str = this.y;
+            String trim = str == null ? "" : str.trim();
+            if (TextUtils.isEmpty(trim) || trim.length() > 96) {
+                yw0.E.a();
+                k42 k42Var = this.e;
+                int i = -this.F;
+                this.F = i;
+                hl.B3(i, k42Var, null);
+                return;
+            }
+        }
+        this.b.b(true);
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+        if (!z) {
+            if (this.x != null) {
+                updatebusinesslocation.flags |= 2;
+                TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+                updatebusinesslocation.geo_point = tL_inputGeoPoint;
+                TLRPC.GeoPoint geoPoint = this.x;
+                tL_inputGeoPoint.lat = geoPoint.lat;
+                tL_inputGeoPoint._long = geoPoint._long;
+            }
+            updatebusinesslocation.flags |= 1;
+            updatebusinesslocation.address = this.y;
+            if (Y1 != null) {
+                Y1.flags2 |= 2;
+                TLRPC.TL_businessLocation tL_businessLocation = new TLRPC.TL_businessLocation();
+                Y1.business_location = tL_businessLocation;
+                tL_businessLocation.address = this.y;
+                if (this.x != null) {
+                    tL_businessLocation.flags |= 1;
+                    tL_businessLocation.geo_point = new TLRPC.TL_geoPoint();
+                    TLRPC.GeoPoint geoPoint2 = Y1.business_location.geo_point;
+                    TLRPC.GeoPoint geoPoint3 = this.x;
+                    geoPoint2.lat = geoPoint3.lat;
+                    geoPoint2._long = geoPoint3._long;
+                }
+            }
+        } else if (Y1 != null) {
+            Y1.flags2 &= -3;
+            Y1.business_location = null;
+        }
+        getConnectionsManager().sendRequest(updatebusinesslocation, new pe6(this, b));
+        getMessagesStorage().l2(Y1, false);
     }
 
-    public final int a(Runnable runnable) {
-        cf6 cf6Var = this;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(cf6Var, j);
-            if ((3458764513820540928L & longVolatile) != 0) {
-                return (longVolatile & 2305843009213693952L) != 0 ? 2 : 1;
-            }
-            int i = (int) (1073741823 & longVolatile);
-            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
-            int i3 = cf6Var.c;
-            if (((i2 + 2) & i3) == (i & i3)) {
-                return 1;
-            }
-            boolean z = cf6Var.b;
-            AtomicReferenceArray atomicReferenceArray = cf6Var.d;
-            if (z || atomicReferenceArray.get(i2 & i3) == null) {
-                if (unsafe.compareAndSwapLong(cf6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
-                    atomicReferenceArray.set(i3 & i2, runnable);
-                    cf6 cf6Var2 = this;
-                    while ((ex.a.getLongVolatile(cf6Var2, j) & 1152921504606846976L) != 0) {
-                        cf6Var2 = cf6Var2.c();
-                        AtomicReferenceArray atomicReferenceArray2 = cf6Var2.d;
-                        int i4 = cf6Var2.c & i2;
-                        Object obj = atomicReferenceArray2.get(i4);
-                        if ((obj instanceof bf6) && ((bf6) obj).a == i2) {
-                            atomicReferenceArray2.set(i4, runnable);
-                        } else {
-                            cf6Var2 = null;
-                        }
-                        if (cf6Var2 == null) {
-                            return 0;
-                        }
-                    }
-                    return 0;
-                }
-                cf6Var = this;
-            } else {
-                int i5 = cf6Var.a;
-                if (i5 < 1024 || ((i2 - i) & 1073741823) > (i5 >> 1)) {
-                    return 1;
-                }
-            }
+    public final void b0() {
+        String str;
+        jdc jdcVar;
+        if (this.s) {
+            return;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        if (Y1 == null) {
+            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TLRPC.TL_businessLocation tL_businessLocation = Y1.business_location;
+        this.w = tL_businessLocation;
+        if (tL_businessLocation != null) {
+            this.x = tL_businessLocation.geo_point;
+            str = tL_businessLocation.address;
+            this.y = str;
+        } else {
+            this.x = null;
+            str = "";
+            this.y = "";
+        }
+        k42 k42Var = this.e;
+        if (k42Var != null) {
+            this.c = true;
+            k42Var.setText(str);
+            k42 k42Var2 = this.e;
+            k42Var2.setSelection(k42Var2.getText().length());
+            this.c = false;
+        }
+        c0();
+        odc odcVar = this.a;
+        if (odcVar != null && (jdcVar = odcVar.g3) != null) {
+            jdcVar.O(true);
+        }
+        this.s = true;
+    }
+
+    public final void c0() {
+        mb0 mb0Var;
+        ue6 ue6Var = this.h;
+        if (ue6Var == null || (mb0Var = this.r) == null) {
+            return;
+        }
+        if (this.x == null) {
+            mb0Var.setImageBitmap(null);
+            return;
+        }
+        ue6Var.setAlpha(0.0f);
+        this.h.setTranslationY(-hl.M(12.0f));
+        int measuredWidth = this.r.getMeasuredWidth() <= 0 ? hl.q.x : this.r.getMeasuredWidth();
+        float f = hl.p;
+        int i = (int) (measuredWidth / f);
+        int min = Math.min(2, (int) Math.ceil(f));
+        mb0 mb0Var2 = this.r;
+        TLRPC.GeoPoint geoPoint = this.x;
+        mb0Var2.q(mp5.p(y1d.a(geoPoint.lat, geoPoint._long, 0L, min * i, min * lq7.O3, 15, min)), dp1.n(i, "_240"), this.n, null);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(xd6.M0(2131752671, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new co5(this, (byte) 5));
+        this.b = this.simpleActionBar.t(xd6.M0(2131745666, null));
+        byte b = 0;
+        Y(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        k42 k42Var = new k42(this, getParentActivity());
+        this.e = k42Var;
+        k42Var.setTextSize(1, 17.0f);
+        vsb.D(this.e, xrb.H6, null);
+        k42 k42Var2 = this.e;
+        int i = xrb.G6;
+        vsb.X(k42Var2, i, null);
+        this.e.setBackgroundDrawable(null);
+        this.e.setMaxLines(5);
+        this.e.setSingleLine(false);
+        this.e.setPadding(0, 0, hl.M(42.0f), 0);
+        this.e.setGravity((xd6.a0 ? (byte) 5 : (byte) 3) | 48);
+        this.e.setInputType(180225);
+        this.e.setHint(xd6.M0(2131752670, null));
+        vsb.v(this.e, i, null);
+        this.e.setCursorSize(hl.M(19.0f));
+        this.e.setCursorWidth(1.5f);
+        this.e.addTextChangedListener(new b7(this, (byte) 26));
+        this.e.setFilters(new InputFilter[]{new se6((byte) 0)});
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.d = frameLayout2;
+        frameLayout2.addView(this.e, rwe.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        FrameLayout frameLayout3 = this.d;
+        int i2 = xrb.d6;
+        vsb.h(i2, getResourceProvider(), frameLayout3);
+        k42 k42Var3 = this.e;
+        if (k42Var3 != null) {
+            this.c = true;
+            k42Var3.setText(this.y);
+            k42 k42Var4 = this.e;
+            k42Var4.setSelection(k42Var4.getText().length());
+            this.c = false;
+        }
+        this.r = new mb0((byte) 6, context, this);
+        dkb c = yp3.c(0.2f, xrb.Gc);
+        trb resourceProvider = getResourceProvider();
+        c.m = i;
+        c.o = resourceProvider;
+        c.t = true;
+        c.k = this.r.getImageReceiver();
+        sj2 sj2Var = new sj2(c);
+        this.n = sj2Var;
+        sj2Var.setCallback(this.r);
+        vsb.h(i2, getResourceProvider(), this.r);
+        this.h = new ue6(this, context);
+        FrameLayout frameLayout4 = new FrameLayout(context);
+        this.f = frameLayout4;
+        frameLayout4.addView(this.r, rwe.c(-1.0f, -1));
+        this.f.addView(this.h, rwe.d(-2, -2.0f, 17, 0.0f, -31.0f, 0.0f, 0.0f));
+        c0();
+        odc odcVar = new odc(this, new iv4((Object) this, (byte) 15), new ie6(this, b), null);
+        this.a = odcVar;
+        odcVar.u1();
+        this.a.setSectionsDrawBackground(true);
+        odc odcVar2 = this.a;
+        odcVar2.g3.r = false;
+        frameLayout.addView(odcVar2, rwe.c(-1.0f, -1));
+        b0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.E0) {
+            b0();
         }
     }
 
-    public final boolean b() {
-        while (true) {
-            long longVolatile = ex.a.getLongVolatile(this, g);
-            if ((longVolatile & 2305843009213693952L) != 0) {
-                return true;
-            }
-            if ((1152921504606846976L & longVolatile) != 0) {
-                return false;
-            }
-            cf6 cf6Var = this;
-            if (ex.a.compareAndSwapLong(cf6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
-                return true;
-            }
-            this = cf6Var;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final ra9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    public final cf6 c() {
-        long j;
-        Unsafe unsafe;
-        while (true) {
-            Unsafe unsafe2 = ex.a;
-            long j2 = g;
-            long longVolatile = unsafe2.getLongVolatile(this, j2);
-            if ((longVolatile & 1152921504606846976L) != 0) {
-                j = longVolatile;
-                break;
-            }
-            j = 1152921504606846976L | longVolatile;
-            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
-                break;
-            }
-        }
-        while (true) {
-            Unsafe unsafe3 = ex.a;
-            long j3 = f;
-            cf6 cf6Var = (cf6) unsafe3.getObjectVolatile(this, j3);
-            if (cf6Var != null) {
-                return cf6Var;
-            }
-            cf6 cf6Var2 = new cf6(this.a << 1, this.b);
-            int i = (int) (1073741823 & j);
-            int i2 = (int) ((1152921503533105152L & j) >> 30);
-            while (true) {
-                int i3 = this.c;
-                int i4 = i & i3;
-                if (i4 == (i3 & i2)) {
-                    break;
-                }
-                Object obj = this.d.get(i4);
-                if (obj == null) {
-                    obj = new bf6(i);
-                }
-                cf6Var2.d.set(cf6Var2.c & i, obj);
-                i++;
-            }
-            ex.a.putLongVolatile(cf6Var2, g, j & (-1152921504606846977L));
-            do {
-                unsafe = ex.a;
-                if (!unsafe.compareAndSwapObject(this, f, (Object) null, cf6Var2)) {
-                }
-            } while (unsafe.getObjectVolatile(this, j3) == null);
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0043, code lost:
-    
-        return null;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object d() {
-        cf6 cf6Var = this;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(cf6Var, j);
-            if ((longVolatile & 1152921504606846976L) == 0) {
-                int i = (int) (longVolatile & 1073741823);
-                int i2 = cf6Var.c;
-                int i3 = ((int) ((1152921503533105152L & longVolatile) >> 30)) & i2;
-                int i4 = i2 & i;
-                if (i3 == i4) {
-                    break;
-                }
-                AtomicReferenceArray atomicReferenceArray = cf6Var.d;
-                Object obj = atomicReferenceArray.get(i4);
-                boolean z = cf6Var.b;
-                if (obj == null) {
-                    if (z) {
-                        break;
-                    }
-                } else {
-                    if (obj instanceof bf6) {
-                        break;
-                    }
-                    long j2 = (i + 1) & 1073741823;
-                    if (unsafe.compareAndSwapLong(cf6Var, j, longVolatile, (longVolatile & (-1073741824)) | j2)) {
-                        atomicReferenceArray.set(i4, null);
-                        return obj;
-                    }
-                    cf6Var = this;
-                    if (z) {
-                        while (true) {
-                            Unsafe unsafe2 = ex.a;
-                            long j3 = g;
-                            long longVolatile2 = unsafe2.getLongVolatile(cf6Var, j3);
-                            int i5 = (int) (longVolatile2 & 1073741823);
-                            if ((longVolatile2 & 1152921504606846976L) != 0) {
-                                cf6Var = cf6Var.c();
-                            } else {
-                                if (unsafe2.compareAndSwapLong(cf6Var, j3, longVolatile2, (longVolatile2 & (-1073741824)) | j2)) {
-                                    cf6Var.d.set(i5 & cf6Var.c, null);
-                                    cf6Var = null;
-                                } else {
-                                    continue;
-                                }
-                            }
-                            if (cf6Var == null) {
-                                return obj;
-                            }
-                        }
-                    }
-                }
-            } else {
-                return e;
-            }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return !Z();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        byte b = 1;
+        boolean z2 = this.x == null && TextUtils.isEmpty(this.y);
+        if (!Z() || z2) {
+            return super.onBackPressed(z);
         }
+        if (z) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = xd6.M0(2131743482, null);
+            id idVar = alertDialog$Builder.a;
+            idVar.S = M0;
+            idVar.U = xd6.M0(2131752663, null);
+            alertDialog$Builder.j(xd6.M0(2131754201, null), new ie6(this, b));
+            alertDialog$Builder.g(xd6.M0(2131747299, null), new ie6(this, (byte) 2));
+            showDialog(idVar);
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, lq7.E0);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, lq7.E0);
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

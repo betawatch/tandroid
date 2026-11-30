@@ -1,13 +1,65 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.lang.ref.ReferenceQueue;
-import java.util.HashSet;
-import java.util.Set;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class xi2 {
-    public final ReferenceQueue a = new ReferenceQueue();
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+public final class xi2 extends FilterInputStream {
+    public int a;
+    public int b;
+
+    public xi2(InputStream inputStream) {
+        super(inputStream);
+        this.a = -1;
+        this.b = -1;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final boolean markSupported() {
+        return false;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        if (i < 0 || i2 < 0 || i2 > bArr.length - i) {
+            throw new IndexOutOfBoundsException();
+        }
+        if (i2 == 0) {
+            return 0;
+        }
+        int read = read();
+        if (read == -1) {
+            return -1;
+        }
+        bArr[i] = (byte) read;
+        int i3 = 1;
+        while (i3 < i2) {
+            try {
+                int read2 = read();
+                if (read2 == -1) {
+                    break;
+                }
+                bArr[i + i3] = (byte) read2;
+                i3++;
+            } catch (IOException unused) {
+            }
+        }
+        return i3;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        int read = super.read();
+        if (read == 3 && this.a == 0 && this.b == 0) {
+            this.a = -1;
+            this.b = -1;
+            read = super.read();
+        }
+        this.a = this.b;
+        this.b = read;
+        return read;
+    }
 }

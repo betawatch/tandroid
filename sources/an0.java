@@ -7,32 +7,32 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class an0 extends mlc {
+public final class an0 extends umc {
     private final Path W;
     public final Paint a0;
     public boolean b0;
     public boolean c0;
     public final boolean d0;
-    public final /* synthetic */ e5a e0;
-    public final /* synthetic */ kqb f0;
+    public final /* synthetic */ l6a e0;
+    public final /* synthetic */ trb f0;
     public final /* synthetic */ ao0 g0;
     public final /* synthetic */ dn0 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public an0(dn0 dn0Var, Context context, e5a e5aVar, kqb kqbVar, ao0 ao0Var) {
+    public an0(dn0 dn0Var, Context context, l6a l6aVar, trb trbVar, ao0 ao0Var) {
         super(context, null);
         this.h0 = dn0Var;
-        this.e0 = e5aVar;
-        this.f0 = kqbVar;
+        this.e0 = l6aVar;
+        this.f0 = trbVar;
         this.g0 = ao0Var;
         this.W = new Path();
         this.a0 = new Paint(1);
-        this.d0 = gl.P1();
+        this.d0 = hl.P1();
     }
 
-    @Override // mlc
+    @Override // umc
     public final boolean c(MotionEvent motionEvent) {
         return this.h0.l1.getCurrentPosition() == 1;
     }
@@ -42,7 +42,7 @@ public final class an0 extends mlc {
         float f;
         dn0 dn0Var = this.h0;
         an0 an0Var = dn0Var.l1;
-        int v0 = pqb.v0(pqb.h5, this.f0);
+        int v0 = xrb.v0(xrb.h5, this.f0);
         Paint paint = this.a0;
         paint.setColor(v0);
         if (!this.b0) {
@@ -52,11 +52,11 @@ public final class an0 extends mlc {
             super.dispatchDraw(canvas);
             return;
         }
-        int i = -gl.M(16.0f);
+        int i = -hl.M(16.0f);
         ao0 ao0Var = this.g0;
-        int M = gl.M(10.0f) + Math.max(i, ao0Var.n2 - (ao0Var.o1.getVisibility() == 0 ? gl.M(16.0f) + gl.m : 0));
-        e5a e5aVar = this.e0;
-        int max = Math.max(0, e5aVar.o2 - (e5aVar.h2.c == 1.0f ? gl.m : 0));
+        int M = hl.M(10.0f) + Math.max(i, ao0Var.n2 - (ao0Var.o1.getVisibility() == 0 ? hl.M(16.0f) + hl.m : 0));
+        l6a l6aVar = this.e0;
+        int max = Math.max(0, l6aVar.o2 - (l6aVar.h2.c == 1.0f ? hl.m : 0));
         float abs = Math.abs(M - max);
         if (an0Var.getCurrentPosition() == 0) {
             float positionAnimated = an0Var.getPositionAnimated() * abs;
@@ -66,9 +66,9 @@ public final class an0 extends mlc {
             f = max < M ? max + positionAnimated2 : max - positionAnimated2;
         }
         int i2 = (int) f;
-        float M2 = gl.M(14.0f);
-        RectF rectF = gl.P;
-        rectF.set(0.0f, i2, getWidth(), gl.M(8.0f) + getHeight());
+        float M2 = hl.M(14.0f);
+        RectF rectF = hl.P;
+        rectF.set(0.0f, i2, getWidth(), hl.M(8.0f) + getHeight());
         canvas.drawRoundRect(rectF, M2, M2, paint);
         canvas.save();
         this.W.rewind();
@@ -78,7 +78,7 @@ public final class an0 extends mlc {
         canvas.restore();
     }
 
-    @Override // mlc
+    @Override // umc
     public final float getAvailableTranslationX() {
         return (this.d0 || this.h0.n1) ? getMeasuredWidth() : super.getAvailableTranslationX();
     }
@@ -96,13 +96,13 @@ public final class an0 extends mlc {
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void v() {
         this.b0 = false;
         this.h0.l1.invalidate();
     }
 
-    @Override // mlc
+    @Override // umc
     public final void x(boolean z) {
         dn0 dn0Var = this.h0;
         an0 an0Var = dn0Var.l1;
@@ -112,7 +112,7 @@ public final class an0 extends mlc {
         } else if (!this.b0) {
             this.b0 = true;
             if (dn0Var.d) {
-                gl.u1(dn0Var.m1.b);
+                hl.u1(dn0Var.m1.b);
             }
         }
         an0Var.invalidate();

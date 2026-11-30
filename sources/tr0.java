@@ -5,7 +5,7 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tr0 implements SensorEventListener {
     public final /* synthetic */ byte a;
@@ -79,7 +79,7 @@ public final class tr0 implements SensorEventListener {
             case 0:
                 oz ozVar = wr0Var.m;
                 if (ozVar != null) {
-                    gl.r(ozVar);
+                    hl.r(ozVar);
                     wr0Var.m = null;
                 }
                 if (!wr0Var.l && wr0Var.k != null) {
@@ -92,7 +92,7 @@ public final class tr0 implements SensorEventListener {
                     } else {
                         oz ozVar2 = new oz(this, (byte) 25);
                         wr0Var.m = ozVar2;
-                        gl.e3(ozVar2, j - currentTimeMillis);
+                        hl.e3(ozVar2, j - currentTimeMillis);
                         break;
                     }
                 }
@@ -100,7 +100,7 @@ public final class tr0 implements SensorEventListener {
             default:
                 oz ozVar3 = wr0Var.o;
                 if (ozVar3 != null) {
-                    gl.r(ozVar3);
+                    hl.r(ozVar3);
                     wr0Var.o = null;
                 }
                 if (!wr0Var.l && wr0Var.k != null) {
@@ -118,7 +118,7 @@ public final class tr0 implements SensorEventListener {
                     } else {
                         oz ozVar4 = new oz(this, (byte) 26);
                         wr0Var.o = ozVar4;
-                        gl.e3(ozVar4, j2 - currentTimeMillis2);
+                        hl.e3(ozVar4, j2 - currentTimeMillis2);
                         break;
                     }
                 }

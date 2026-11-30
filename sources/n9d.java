@@ -1,22 +1,20 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface n9d {
-    void a();
+public final class n9d implements ck4 {
+    public static final mh0 b = new mh0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final i8d a;
 
-    boolean b(jbd jbdVar);
-
-    jg0 c(jg0 jg0Var);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    public n9d(Context context, i8d i8dVar, vj0 vj0Var, g9d g9dVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = i8dVar;
+        ijb ijbVar = new ijb();
+        cd3 cd3Var = op3.a;
+        cie.c(ijbVar, il6.a);
+    }
 }

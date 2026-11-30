@@ -8,21 +8,21 @@ import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v10 extends qn {
+public final class v10 extends rn {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v10(ayc aycVar) {
+    public v10(szc szcVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = aycVar;
+        this.c = szcVar;
     }
 
-    @Override // qn
-    public final void c(Object obj, float f) {
+    @Override // rn
+    public final void b(Object obj, float f) {
         byte b = this.b;
         Object obj2 = this.c;
         switch (b) {
@@ -30,70 +30,70 @@ public final class v10 extends qn {
                 a aVar = (a) obj;
                 i20 i20Var = (i20) obj2;
                 i20Var.K2 = f;
-                qoa titleTextView = aVar.getTitleTextView();
+                xpa titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f2 = 1.0f - f;
-                titleTextView.setTranslationX(gl.M(-52.0f) * f2);
-                backButton.setTranslationX(gl.M(-52.0f) * f2);
+                titleTextView.setTranslationX(hl.M(-52.0f) * f2);
+                backButton.setTranslationX(hl.M(-52.0f) * f2);
                 r7 r7Var = i20Var.e2;
                 if (r7Var != null && r7Var.getSearchContainer() != null) {
                     r7Var.getSearchContainer().setClipChildren(false);
                     r7Var.getSearchContainer().setClipToPadding(false);
-                    r7Var.getSearchContainer().setPadding(0, 0, gl.M(gl.P1() ? 74.0f : 66.0f), 0);
-                    r7Var.getSearchContainer().setTranslationX((gl.M(-52.0f) * f2) + gl.M(gl.P1() ? 74.0f : 66.0f));
+                    r7Var.getSearchContainer().setPadding(0, 0, hl.M(hl.P1() ? 74.0f : 66.0f), 0);
+                    r7Var.getSearchContainer().setTranslationX((hl.M(-52.0f) * f2) + hl.M(hl.P1() ? 74.0f : 66.0f));
                     if (r7Var.getSearchClearButton() != null) {
-                        r7Var.getSearchClearButton().setTranslationX(gl.M(52.0f) * f2);
+                        r7Var.getSearchClearButton().setTranslationX(hl.M(52.0f) * f2);
                     }
                 }
-                backButton.setScaleX(gl.S1(0.6f, 1.0f, f));
-                backButton.setScaleY(gl.S1(0.6f, 1.0f, f));
-                backButton.setAlpha(gl.S1(0.0f, 1.0f, f));
+                backButton.setScaleX(hl.S1(0.6f, 1.0f, f));
+                backButton.setScaleY(hl.S1(0.6f, 1.0f, f));
+                backButton.setAlpha(hl.S1(0.0f, 1.0f, f));
                 i20Var.b.invalidate();
                 break;
             case 1:
-                cv1.Cd = f;
+                cv1.Fd = f;
                 cv1 cv1Var = (cv1) obj2;
                 ColorMatrix colorMatrix = cv1Var.j7;
                 colorMatrix.setSaturation(f);
                 cv1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             case 2:
-                ex2 ex2Var = (ex2) obj2;
-                ex2Var.i0 = f;
-                ex2Var.invalidate();
+                gx2 gx2Var = (gx2) obj2;
+                gx2Var.i0 = f;
+                gx2Var.invalidate();
                 break;
             case 3:
-                ch4 ch4Var = (ch4) obj2;
-                ch4Var.y0 = f;
-                int i = ch4Var.W;
-                kqb kqbVar = ch4Var.a;
-                ch4Var.V.setColor(en2.f(f, pqb.v0(i, kqbVar), pqb.v0(ch4Var.e0, kqbVar)));
-                fu fuVar = ch4Var.G;
+                ih4 ih4Var = (ih4) obj2;
+                ih4Var.y0 = f;
+                int i = ih4Var.W;
+                trb trbVar = ih4Var.a;
+                ih4Var.V.setColor(fn2.f(f, xrb.v0(i, trbVar), xrb.v0(ih4Var.e0, trbVar)));
+                fu fuVar = ih4Var.G;
                 fuVar.k1();
                 fuVar.invalidate();
-                ((ch4) obj).invalidate();
+                ((ih4) obj).invalidate();
                 break;
             case 4:
                 ((View) obj).setAlpha(f);
-                ia8 ia8Var = ((PhotoViewer) obj2).D1;
-                if (ia8Var != null) {
-                    ia8Var.setVideoThumbFlashAlpha(f);
+                pb8 pb8Var = ((PhotoViewer) obj2).D1;
+                if (pb8Var != null) {
+                    pb8Var.setVideoThumbFlashAlpha(f);
                     break;
                 }
                 break;
             case 5:
-                ayc aycVar = (ayc) obj2;
-                aycVar.y = f;
-                aycVar.invalidate();
+                szc szcVar = (szc) obj2;
+                szcVar.y = f;
+                szcVar.invalidate();
                 break;
             default:
-                o6d o6dVar = (o6d) obj2;
-                o6dVar.F = f;
-                n6d n6dVar = o6dVar.M;
-                if (n6dVar != null) {
-                    n6dVar.b(f);
+                g8d g8dVar = (g8d) obj2;
+                g8dVar.F = f;
+                f8d f8dVar = g8dVar.M;
+                if (f8dVar != null) {
+                    f8dVar.b(f);
                 }
-                o6dVar.invalidate();
+                g8dVar.invalidate();
                 break;
         }
     }
@@ -106,17 +106,17 @@ public final class v10 extends qn {
             case 0:
                 return Float.valueOf(((i20) obj2).K2);
             case 1:
-                return Float.valueOf(cv1.Cd);
+                return Float.valueOf(cv1.Fd);
             case 2:
-                return Float.valueOf(((ex2) obj2).i0);
+                return Float.valueOf(((gx2) obj2).i0);
             case 3:
-                return Float.valueOf(((ch4) obj2).y0);
+                return Float.valueOf(((ih4) obj2).y0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((ayc) obj2).y);
+                return Float.valueOf(((szc) obj2).y);
             default:
-                return Float.valueOf(((o6d) obj2).F);
+                return Float.valueOf(((g8d) obj2).F);
         }
     }
 
@@ -128,10 +128,10 @@ public final class v10 extends qn {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v10(o6d o6dVar) {
+    public v10(g8d g8dVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = o6dVar;
+        this.c = g8dVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

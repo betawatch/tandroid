@@ -1,19 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class ka extends k99 {
-    public final ia c = new ia();
+public abstract class ka {
+    public int a;
+    public boolean b;
 
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList2 == null) {
-            arrayList2 = new ArrayList();
-        }
-        ia iaVar = this.c;
-        iaVar.b = arrayList;
-        iaVar.c = arrayList2;
-        zz7.a(iaVar, true).c(this);
+    public ka(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
+
+    public boolean a(ka kaVar) {
+        return false;
     }
 }

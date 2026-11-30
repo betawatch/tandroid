@@ -1,60 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class wnb extends xnb {
-    public Drawable E;
-    public int F;
-    public boolean G;
-    public final kqb x;
-    public ColorDrawable y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class wnb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final obf f;
 
-    public wnb(Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.x = kqbVar;
-    }
-
-    public void setBackground(boolean z) {
-        Context context = getContext();
-        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
-        int i2 = pqb.b7;
-        kqb kqbVar = this.x;
-        Drawable V0 = pqb.V0(context, i, pqb.v0(i2, kqbVar));
-        ColorDrawable colorDrawable = new ColorDrawable(pqb.v0(pqb.a7, kqbVar));
-        this.y = colorDrawable;
-        this.E = V0;
-        in2 in2Var = new in2(colorDrawable, V0, 0, 0);
-        in2Var.x = true;
-        setBackground(in2Var);
-    }
-
-    @Override // xnb, hqb
-    public final void updateColors() {
-        super.updateColors();
+    static {
+        String str;
+        int i = zkb.a;
         try {
-            ColorDrawable colorDrawable = this.y;
-            kqb kqbVar = this.x;
-            if (colorDrawable != null) {
-                colorDrawable.setColor(pqb.v0(pqb.a7, kqbVar));
-            }
-            if (this.E != null) {
-                int v0 = pqb.v0(pqb.b7, kqbVar);
-                if (v0 == this.F && this.G) {
-                    return;
-                }
-                this.F = v0;
-                this.G = true;
-                this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
         }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = i4f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = zkb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = i4f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = i4f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(i4f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = obf.d;
     }
 }

@@ -1,44 +1,61 @@
 // default package
 
-import org.json.JSONException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a33 implements Runnable {
+public final /* synthetic */ class a33 implements us4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e33 b;
-    public final /* synthetic */ JSONException c;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ a33(e33 e33Var, JSONException jSONException, byte b) {
+    public /* synthetic */ a33(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = e33Var;
-        this.c = jSONException;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // us4
+    public final Object invoke() {
+        String[] names;
         byte b = this.a;
-        JSONException jSONException = this.c;
-        e33 e33Var = this.b;
+        edc edcVar = edc.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                q23 q23Var = e33Var.f;
-                if (q23Var != null) {
-                    q23Var.B(new b23(new i1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    us5.e("callback");
-                    throw null;
-                }
+                ((ws4) obj2).invoke(((ec9) obj).a);
+                return edcVar;
+            case 1:
+                ((ws4) obj2).invoke(((ec9) obj).a);
+                return edcVar;
             default:
-                q23 q23Var2 = e33Var.f;
-                if (q23Var2 == null) {
-                    us5.e("callback");
-                    throw null;
+                hca hcaVar = (hca) obj2;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                tjd.a((uy5) obj, hcaVar);
+                int f = hcaVar.f();
+                for (int i = 0; i < f; i++) {
+                    List h = hcaVar.h(i);
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj3 : h) {
+                        if (obj3 instanceof dz5) {
+                            arrayList.add(obj3);
+                        }
+                    }
+                    dz5 dz5Var = (dz5) (arrayList.size() == 1 ? arrayList.get(0) : null);
+                    if (dz5Var != null && (names = dz5Var.names()) != null) {
+                        for (String str : names) {
+                            String str2 = xt5.a(hcaVar.e(), jca.c) ? "enum value" : "property";
+                            if (linkedHashMap.containsKey(str)) {
+                                throw new cz5("The suggested name '" + str + "' for " + str2 + ' ' + hcaVar.g(i) + " is already one of the names for " + str2 + ' ' + hcaVar.g(((Number) dn6.a(linkedHashMap, str)).intValue()) + " in " + hcaVar);
+                            }
+                            linkedHashMap.put(str, Integer.valueOf(i));
+                        }
+                    }
                 }
-                String message = jSONException.getMessage();
-                q23Var2.B((message == null || message.length() <= 0) ? new b23(new i1((byte) 4), "Unknown error") : new b23(new i1((byte) 4), message));
-                return;
+                return linkedHashMap.isEmpty() ? k34.a : linkedHashMap;
         }
     }
 }

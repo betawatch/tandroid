@@ -1,62 +1,23 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class i7f extends AbstractList implements sye, RandomAccess {
-    public final dye a;
+public final class i7f implements cu7 {
+    public static final i7f a = new i7f();
+    public static final ub4 b = new ub4("isForegroundConfidenceMaskEnabled", b00.n(irb.q(mrd.class, new hpd(1))));
+    public static final ub4 c = new ub4("isForegroundBitmapEnabled", b00.n(irb.q(mrd.class, new hpd(2))));
+    public static final ub4 d = new ub4("isMultipleSubjectsEnabled", b00.n(irb.q(mrd.class, new hpd(3))));
+    public static final ub4 e = new ub4("isSubjectConfidenceMaskEnabled", b00.n(irb.q(mrd.class, new hpd(4))));
+    public static final ub4 f = new ub4("isSubjectBitmapEnabled", b00.n(irb.q(mrd.class, new hpd(5))));
 
-    public i7f(dye dyeVar) {
-        this.a = dyeVar;
-    }
-
-    @Override // sye
-    public final Object d(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override // sye
-    public final void e(gqe gqeVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        tjd tjdVar = new tjd((byte) 3);
-        tjdVar.b = this.a.iterator();
-        return tjdVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        s6e s6eVar = new s6e((byte) 1);
-        s6eVar.b = this.a.listIterator(i);
-        return s6eVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // sye
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // sye
-    public final sye zze() {
-        return this;
+    @Override // x34
+    public final void a(Object obj, Object obj2) {
+        tlf tlfVar = (tlf) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, tlfVar.a);
+        du7Var.a(c, tlfVar.b);
+        du7Var.a(d, tlfVar.c);
+        du7Var.a(e, tlfVar.d);
+        du7Var.a(f, tlfVar.e);
     }
 }

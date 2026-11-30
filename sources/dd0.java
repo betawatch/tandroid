@@ -10,14 +10,14 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dd0 extends e implements ap7 {
+public final class dd0 extends e implements hq7 {
     public int E;
     public int F;
     public int G;
-    public yna a;
-    public hcc b;
+    public fpa a;
+    public odc b;
     public v41 c;
     public boolean d;
     public boolean e;
@@ -30,75 +30,75 @@ public final class dd0 extends e implements ap7 {
     public byte x;
     public int y;
 
-    public final void X(boolean z) {
+    public final void Y(boolean z) {
         if (this.a == null) {
             return;
         }
-        this.a.a(Z(), z);
+        this.a.a(a0(), z);
     }
 
-    public final void Y(ArrayList arrayList, ccc cccVar) {
-        String M0 = sc6.M0(2131752811, null);
-        String M02 = sc6.M0(2131752808, null);
-        tac tacVar = new tac(2);
-        tacVar.m = M0;
-        tacVar.p = M02;
-        tacVar.n = "RestrictedEmoji";
-        tacVar.o = "💤";
-        arrayList.add(tacVar);
-        tac i = tac.i(1, sc6.M0(2131752794, null));
+    public final void Z(ArrayList arrayList, jdc jdcVar) {
+        String M0 = xd6.M0(2131752811, null);
+        String M02 = xd6.M0(2131752808, null);
+        acc accVar = new acc(2);
+        accVar.m = M0;
+        accVar.p = M02;
+        accVar.n = "RestrictedEmoji";
+        accVar.o = "💤";
+        arrayList.add(accVar);
+        acc i = acc.i(1, xd6.M0(2131752794, null));
         i.L(this.r);
         arrayList.add(i);
-        arrayList.add(tac.C(null));
+        arrayList.add(acc.C(null));
         if (this.r) {
-            i39 d = j39.f(this.currentAccount).d("away");
+            o49 d = p49.f(this.currentAccount).d("away");
             if (d != null) {
-                tac tacVar2 = new tac(17);
-                tacVar2.H = d;
-                arrayList.add(tacVar2);
+                acc accVar2 = new acc(17);
+                accVar2.H = d;
+                arrayList.add(accVar2);
             } else {
-                tac c = tac.c(2, R.drawable.msg2_chats_add, sc6.M0(2131752810, null));
+                acc c = acc.c(2, R.drawable.msg2_chats_add, xd6.M0(2131752810, null));
                 c.r = true;
                 arrayList.add(c);
             }
-            arrayList.add(tac.C(null));
-            arrayList.add(tac.u(sc6.M0(2131752803, null)));
-            tac x = tac.x(3, sc6.M0(2131752802, null));
+            arrayList.add(acc.C(null));
+            arrayList.add(acc.u(xd6.M0(2131752803, null)));
+            acc x = acc.x(3, xd6.M0(2131752802, null));
             x.L(this.x == 0);
             arrayList.add(x);
             if (this.d) {
-                tac x2 = tac.x(4, sc6.M0(2131752795, null));
+                acc x2 = acc.x(4, xd6.M0(2131752795, null));
                 x2.L(this.x == 1);
                 arrayList.add(x2);
             }
-            tac x3 = tac.x(5, sc6.M0(2131752801, null));
+            acc x3 = acc.x(5, xd6.M0(2131752801, null));
             x3.L(this.x == 2);
             arrayList.add(x3);
             if (this.x == 2) {
-                arrayList.add(tac.C(null));
-                arrayList.add(tac.u(sc6.M0(2131752803, null)));
-                arrayList.add(tac.f(sc6.M0(2131752797, null), sc6.Q(this.F), 8));
-                arrayList.add(tac.f(sc6.M0(2131752800, null), sc6.Q(this.G), 9));
+                arrayList.add(acc.C(null));
+                arrayList.add(acc.u(xd6.M0(2131752803, null)));
+                arrayList.add(acc.f(xd6.M0(2131752797, null), xd6.Q(this.F), 8));
+                arrayList.add(acc.f(xd6.M0(2131752800, null), xd6.Q(this.G), 9));
             }
-            arrayList.add(tac.C(null));
-            tac i2 = tac.i(10, sc6.M0(2131752805, null));
+            arrayList.add(acc.C(null));
+            acc i2 = acc.i(10, xd6.M0(2131752805, null));
             i2.L(this.w);
             arrayList.add(i2);
-            arrayList.add(tac.C(sc6.M0(2131752804, null)));
-            arrayList.add(tac.u(sc6.M0(2131752661, null)));
-            tac x4 = tac.x(6, sc6.M0(2131752754, null));
+            arrayList.add(acc.C(xd6.M0(2131752804, null)));
+            arrayList.add(acc.u(xd6.M0(2131752661, null)));
+            acc x4 = acc.x(6, xd6.M0(2131752754, null));
             x4.L(this.s);
             arrayList.add(x4);
-            tac x5 = tac.x(7, sc6.M0(2131752749, null));
+            acc x5 = acc.x(7, xd6.M0(2131752749, null));
             x5.L(!this.s);
             arrayList.add(x5);
-            arrayList.add(tac.C(null));
-            this.c.a(arrayList, cccVar, true);
-            arrayList.add(tac.C(null));
+            arrayList.add(acc.C(null));
+            this.c.a(arrayList, jdcVar, true);
+            arrayList.add(acc.C(null));
         }
     }
 
-    public final boolean Z() {
+    public final boolean a0() {
         v41 v41Var;
         if (this.e) {
             boolean z = this.r;
@@ -118,15 +118,15 @@ public final class dd0 extends e implements ap7 {
         return false;
     }
 
-    public final void a0() {
+    public final void b0() {
         if (this.a.y.f) {
             return;
         }
-        if (!Z()) {
+        if (!a0()) {
             finishFragment();
             return;
         }
-        i39 d = j39.f(this.currentAccount).d("away");
+        o49 d = p49.f(this.currentAccount).d("away");
         byte b = 2;
         if (this.r) {
             if (d == null) {
@@ -134,9 +134,9 @@ public final class dd0 extends e implements ap7 {
                 View E1 = this.b.E1(2);
                 int i = -this.f;
                 this.f = i;
-                gl.B3(i, E1, null);
-                hcc hccVar = this.b;
-                hccVar.B0(hccVar.D1(2));
+                hl.B3(i, E1, null);
+                odc odcVar = this.b;
+                odcVar.B0(odcVar.D1(2));
                 return;
             }
             if (!this.c.k(this.b)) {
@@ -177,7 +177,7 @@ public final class dd0 extends e implements ap7 {
             Y1.flags2 &= -9;
             Y1.business_away_message = null;
         }
-        getConnectionsManager().sendRequest(updatebusinessawaymessage, new xe(this, b));
+        getConnectionsManager().sendRequest(updatebusinessawaymessage, new ye(this, b));
         getMessagesStorage().l2(Y1, false);
     }
 
@@ -185,9 +185,9 @@ public final class dd0 extends e implements ap7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b0() {
-        hcc hccVar;
-        ccc cccVar;
+    public final void c0() {
+        odc odcVar;
+        jdc jdcVar;
         if (this.e) {
             return;
         }
@@ -219,11 +219,11 @@ public final class dd0 extends e implements ap7 {
                 int i2 = tL_businessAwayMessageScheduleCustom.end_date;
                 this.E = i2;
                 this.G = i2;
-                hccVar = this.b;
-                if (hccVar != null && (cccVar = hccVar.g3) != null) {
-                    cccVar.O(true);
+                odcVar = this.b;
+                if (odcVar != null && (jdcVar = odcVar.g3) != null) {
+                    jdcVar.O(true);
                 }
-                X(true);
+                Y(true);
                 this.e = true;
             }
         }
@@ -239,19 +239,19 @@ public final class dd0 extends e implements ap7 {
                 this.n = (byte) 1;
                 this.x = (byte) 1;
             }
-            hccVar = this.b;
-            if (hccVar != null) {
-                cccVar.O(true);
+            odcVar = this.b;
+            if (odcVar != null) {
+                jdcVar.O(true);
             }
-            X(true);
+            Y(true);
             this.e = true;
         }
         this.n = (byte) 0;
         this.x = (byte) 0;
-        hccVar = this.b;
-        if (hccVar != null) {
+        odcVar = this.b;
+        if (odcVar != null) {
         }
-        X(true);
+        Y(true);
         this.e = true;
     }
 
@@ -259,48 +259,48 @@ public final class dd0 extends e implements ap7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(sc6.M0(2131752811, null));
+        this.simpleActionBar.setTitle(xd6.M0(2131752811, null));
         byte b = 6;
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, b));
-        this.a = this.simpleActionBar.u(sc6.M0(2131745666, null));
+        this.a = this.simpleActionBar.t(xd6.M0(2131745666, null));
         byte b2 = 0;
-        X(false);
+        Y(false);
         FrameLayout frameLayout = new FrameLayout(context);
         v41 v41Var = new v41(this, new oz(this, b));
         this.c = v41Var;
         v41Var.h = this.s;
         TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
         v41Var.j(tL_businessAwayMessage == null ? null : tL_businessAwayMessage.recipients);
-        hcc hccVar = new hcc(this, new c(this, (byte) 14), new bd0(this, b2), null);
-        this.b = hccVar;
-        hccVar.u1();
+        odc odcVar = new odc(this, new c(this, (byte) 14), new bd0(this, b2), null);
+        this.b = odcVar;
+        odcVar.u1();
         this.b.setSectionsDrawBackground(true);
-        hcc hccVar2 = this.b;
-        hccVar2.g3.r = false;
-        frameLayout.addView(hccVar2, que.c(-1.0f, -1));
-        b0();
+        odc odcVar2 = this.b;
+        odcVar2.g3.r = false;
+        frameLayout.addView(odcVar2, rwe.c(-1.0f, -1));
+        c0();
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
-    @Override // ap7
+    @Override // hq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ccc cccVar;
-        if (i != ep7.F1) {
-            if (i == ep7.E0) {
-                b0();
+        jdc jdcVar;
+        if (i != lq7.F1) {
+            if (i == lq7.E0) {
+                c0();
             }
         } else {
-            hcc hccVar = this.b;
-            if (hccVar != null && (cccVar = hccVar.g3) != null) {
-                cccVar.O(true);
+            odc odcVar = this.b;
+            if (odcVar != null && (jdcVar = odcVar.g3) != null) {
+                jdcVar.O(true);
             }
-            X(true);
+            Y(true);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final l99 getListViewForSimpleGlass() {
+    public final ra9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -311,39 +311,39 @@ public final class dd0 extends e implements ap7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onBackPressed(boolean z) {
-        if (!Z()) {
+        if (!a0()) {
             return super.onBackPressed(z);
         }
         if (z) {
             if (!this.r) {
-                a0();
+                b0();
                 return false;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = sc6.M0(2131743482, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M0;
-            hdVar.U = sc6.M0(2131752793, null);
-            alertDialog$Builder.j(sc6.M0(2131754201, null), new bd0(this, (byte) 1));
-            alertDialog$Builder.g(sc6.M0(2131747299, null), new bd0(this, (byte) 2));
-            showDialog(hdVar);
+            String M0 = xd6.M0(2131743482, null);
+            id idVar = alertDialog$Builder.a;
+            idVar.S = M0;
+            idVar.U = xd6.M0(2131752793, null);
+            alertDialog$Builder.j(xd6.M0(2131754201, null), new bd0(this, (byte) 1));
+            alertDialog$Builder.g(xd6.M0(2131747299, null), new bd0(this, (byte) 2));
+            showDialog(idVar);
         }
         return false;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ep7.F1);
-        getNotificationCenter().b(this, ep7.E0);
-        j39.f(this.currentAccount).h();
-        b0();
+        getNotificationCenter().b(this, lq7.F1);
+        getNotificationCenter().b(this, lq7.E0);
+        p49.f(this.currentAccount).h();
+        c0();
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ep7.F1);
-        getNotificationCenter().n(this, ep7.E0);
+        getNotificationCenter().n(this, lq7.F1);
+        getNotificationCenter().n(this, lq7.E0);
         super.onFragmentDestroy();
     }
 

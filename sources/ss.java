@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class ss extends fud {
+public abstract class ss extends cwd {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class ss extends fud {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            vfb.a(sb, obj, null);
+            chb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,16 +76,16 @@ public abstract class ss extends fud {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return g34.a;
+            return j34.a;
         }
         int i = 0;
         if (length == 1) {
-            return cm2.a(Long.valueOf(jArr[0]));
+            return dm2.a(Long.valueOf(jArr[0]));
         }
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = a2f.c(i, 1, jArr[i], arrayList);
+            i = rse.c(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class ss extends fud {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new js(objArr)) : cm2.a(objArr[0]) : g34.a;
+        return length != 0 ? length != 1 ? new ArrayList(new js(objArr)) : dm2.a(objArr[0]) : j34.a;
     }
 }

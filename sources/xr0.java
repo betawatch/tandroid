@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xr0 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -23,12 +23,12 @@ public final /* synthetic */ class xr0 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ xr0(int i, hd hdVar, Context context, long j, kqb kqbVar, bu0 bu0Var, p pVar) {
+    public /* synthetic */ xr0(int i, id idVar, Context context, long j, trb trbVar, bu0 bu0Var, p pVar) {
         this.b = i;
-        this.d = hdVar;
+        this.d = idVar;
         this.e = context;
         this.c = j;
-        this.f = kqbVar;
+        this.f = trbVar;
         this.g = bu0Var;
         this.h = pVar;
     }
@@ -44,61 +44,61 @@ public final /* synthetic */ class xr0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                gl.d3(new as0(tLObject, this.b, (hd) obj5, (Context) obj3, this.c, (kqb) obj4, (bu0) obj2, (p) obj));
+                hl.d3(new as0(tLObject, this.b, (id) obj5, (Context) obj3, this.c, (trb) obj4, (bu0) obj2, (p) obj));
                 break;
             case 1:
-                gl.d3(new as0(this.b, tL_error, (qs0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (vy) obj2, (e) obj, this.c));
+                hl.d3(new as0(this.b, tL_error, (qs0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (vy) obj2, (e) obj, this.c));
                 break;
             case 2:
-                ha5 ha5Var = (ha5) obj5;
+                lb5 lb5Var = (lb5) obj5;
                 HashSet hashSet = (HashSet) obj3;
                 AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                dd2 dd2Var = (dd2) obj2;
+                ed2 ed2Var = (ed2) obj2;
                 String str = (String) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 long j = this.c;
                 if (z) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ce7.s1(ha5Var.a).Y3(updates, false);
-                    gl.d3(new df2(ha5Var, updates, j, (byte) 24));
+                    ef7.s1(lb5Var.a).Y3(updates, false);
+                    hl.d3(new ef2(lb5Var, updates, j, (byte) 24));
                 } else {
-                    ha5Var.getClass();
+                    lb5Var.getClass();
                     if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
                         hashSet.add(Long.valueOf(j));
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    gl.d3(new d75(ha5Var, hashSet, dd2Var, str, (byte) 1));
+                    hl.d3(new h85(lb5Var, hashSet, ed2Var, str, (byte) 1));
                     break;
                 }
                 break;
             case 3:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new as0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
+                hl.d3(new as0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
                 break;
             default:
                 Activity activity = (Activity) obj5;
-                kqb kqbVar = (kqb) obj4;
+                trb trbVar = (trb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 cv1 cv1Var = (cv1) obj2;
-                y57 y57Var = (y57) obj;
+                a77 a77Var = (a77) obj;
                 if (tLObject == null) {
                     if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        gl.e3(new md9(cv1Var, activity, kqbVar, y57Var, (byte) 1), 200L);
+                        hl.e3(new ue9(cv1Var, activity, trbVar, a77Var, (byte) 1), 200L);
                         break;
                     }
                 } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
                     if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
                         if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                            gl.e3(new vl1(cv1Var, i, y57Var), 200L);
+                            hl.e3(new vl1(cv1Var, i, a77Var), 200L);
                             break;
                         }
                     } else {
-                        gl.e3(new md9(cv1Var, activity, kqbVar, y57Var, (byte) 0), 200L);
+                        hl.e3(new ue9(cv1Var, activity, trbVar, a77Var, (byte) 0), 200L);
                         break;
                     }
                 } else {
-                    gl.d3(new wq6(tLObject, (Object) activity, (Object) kqbVar, this.c, (Object) bArr, (Object) cv1Var, (Object) y57Var, (byte) 4));
+                    hl.d3(new zr6(tLObject, (Object) activity, (Object) trbVar, this.c, (Object) bArr, (Object) cv1Var, (Object) a77Var, (byte) 4));
                     break;
                 }
                 break;
@@ -115,23 +115,23 @@ public final /* synthetic */ class xr0 implements RequestDelegate {
         this.c = j;
     }
 
-    public /* synthetic */ xr0(ha5 ha5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, dd2 dd2Var, String str) {
-        this.d = ha5Var;
+    public /* synthetic */ xr0(lb5 lb5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ed2 ed2Var, String str) {
+        this.d = lb5Var;
         this.c = j;
         this.e = hashSet;
         this.f = atomicInteger;
         this.b = i;
-        this.g = dd2Var;
+        this.g = ed2Var;
         this.h = str;
     }
 
-    public /* synthetic */ xr0(Activity activity, kqb kqbVar, long j, byte[] bArr, cv1 cv1Var, y57 y57Var, int i) {
+    public /* synthetic */ xr0(Activity activity, trb trbVar, long j, byte[] bArr, cv1 cv1Var, a77 a77Var, int i) {
         this.d = activity;
-        this.f = kqbVar;
+        this.f = trbVar;
         this.c = j;
         this.e = bArr;
         this.g = cv1Var;
-        this.h = y57Var;
+        this.h = a77Var;
         this.b = i;
     }
 

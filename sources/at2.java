@@ -1,66 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class at2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cz6 b;
-    public final /* synthetic */ by6 c;
+public final class at2 extends l3d {
+    public final /* synthetic */ byte b;
 
-    public /* synthetic */ at2(cz6 cz6Var, by6 by6Var, byte b) {
-        this.a = b;
-        this.b = cz6Var;
-        this.c = by6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ at2(String str, f3d f3dVar, int i, byte b) {
+        super(str, f3dVar, i);
+        this.b = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 27;
-        by6 by6Var = this.c;
-        cz6 cz6Var = this.b;
+    @Override // l3d
+    public final void a() {
+        byte b = this.b;
+        f3d f3dVar = this.a;
         switch (b) {
             case 0:
-                if (!cz6Var.i()) {
-                    if (cz6Var.x) {
-                        if (!cz6.j(by6Var)) {
-                            if (cz6Var.h(by6Var)) {
-                                cz6Var.x = false;
+                try {
+                    f3dVar.b();
+                    break;
+                } catch (g3d e) {
+                    zi4 zi4Var = f3dVar.d;
+                    zi4Var.d(e);
+                    ArrayList arrayList = (ArrayList) zi4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        t55 t55Var = (t55) obj;
+                        try {
+                            try {
+                                hl.d3(new nr6((Object) t55Var.c, zi4Var.b, t55Var.a, (Object) "connect error: ".concat(u55.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
                             }
+                        } catch (Throwable unused2) {
+                            t55Var.getClass();
                         }
                     }
-                    cz6Var.e.getClass();
-                    break;
+                    return;
                 }
-                break;
-            case 1:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 1, w07.X(new wr6(b2)));
-                break;
-            case 2:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 9, w07.X(new l07((byte) 2)));
-                break;
-            case 3:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 7, w07.X(new wr6((byte) 29)));
-                break;
-            case 4:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 12, w07.X(new l07((byte) 1)));
-                break;
-            case 5:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 11, w07.X(new wr6((byte) 28)));
-                break;
-            case 6:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 3, w07.X(new l07((byte) 3)));
-                break;
-            case 7:
-                cz6Var.g.S(by6Var, TLObject.FLAG_31, 1, w07.X(new wr6(b2)));
-                break;
-            case 8:
-                cz6Var.g.Q(by6Var, TLObject.FLAG_31);
-                break;
             default:
-                cz6Var.g.Q(by6Var, TLObject.FLAG_31);
+                f3dVar.d();
                 break;
         }
     }

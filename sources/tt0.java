@@ -7,9 +7,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tt0 implements ed {
+public final /* synthetic */ class tt0 implements fd {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
@@ -17,16 +17,16 @@ public final /* synthetic */ class tt0 implements ed {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ tt0(long j, hua huaVar, int i, long j2, x16 x16Var) {
+    public /* synthetic */ tt0(long j, pva pvaVar, int i, long j2, a36 a36Var) {
         this.b = j;
-        this.e = huaVar;
+        this.e = pvaVar;
         this.c = i;
         this.d = j2;
-        this.f = x16Var;
+        this.f = a36Var;
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // fd
+    public final void u(id idVar, int i) {
         byte b = this.a;
         Object obj = this.f;
         Object obj2 = this.e;
@@ -40,41 +40,41 @@ public final /* synthetic */ class tt0 implements ed {
                     setcustomverification.enabled = false;
                     setcustomverification.flags |= 1;
                     int i2 = this.c;
-                    setcustomverification.bot = ce7.s1(i2).o1(this.b);
-                    setcustomverification.peer = ce7.s1(i2).j1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new pl(zArr, qt0Var, (byte) 7));
+                    setcustomverification.bot = ef7.s1(i2).o1(this.b);
+                    setcustomverification.peer = ef7.s1(i2).j1(this.d);
+                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new ql(zArr, qt0Var, (byte) 7));
                     break;
                 }
                 break;
             default:
-                final hua huaVar = (hua) obj2;
-                final x16 x16Var = (x16) obj;
+                final pva pvaVar = (pva) obj2;
+                final a36 a36Var = (a36) obj;
                 final e S = LaunchActivity.S();
                 if (S != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    s9c s9cVar = new s9c() { // from class: s25
-                        @Override // s9c
-                        public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            hua huaVar2 = huaVar;
+                    zac zacVar = new zac() { // from class: n35
+                        @Override // zac
+                        public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+                            pva pvaVar2 = pvaVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            vy vyVar = new vy(huaVar2, i4, j3, eVar, x16Var, (byte) 4);
+                            vy vyVar = new vy(pvaVar2, i4, j3, eVar, a36Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = w25.a;
+                            boolean[] zArr2 = r35.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            w25.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, vyVar);
+                            r35.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, vyVar);
                         }
                     };
                     twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = s9cVar;
-                    twoStepVerificationActivity.w0(new m25(S, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.c0 = zacVar;
+                    twoStepVerificationActivity.w0(new h35(S, twoStepVerificationActivity, (byte) 1));
                     break;
                 }
                 break;

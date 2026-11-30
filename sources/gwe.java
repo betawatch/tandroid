@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class gwe implements us7 {
-    public static final gwe a = new gwe();
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+/* loaded from: classes.dex */
+public final class gwe extends v15 {
+    @Override // hg0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof pef ? (pef) queryLocalInterface : new pef(iBinder);
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // hg0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

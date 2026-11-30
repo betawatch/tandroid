@@ -1,58 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class peb implements s11 {
-    public final float[] a = new float[2];
+public final /* synthetic */ class peb implements Runnable {
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ qeb b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ boolean d;
 
-    public peb(qeb qebVar) {
+    public /* synthetic */ peb(qeb qebVar, Runnable runnable, boolean z) {
         this.b = qebVar;
+        this.c = runnable;
+        this.d = z;
     }
 
-    @Override // s11
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // s11
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // s11
-    public final int e(int i) {
-        cfb cfbVar = this.b.s0;
-        m88 w = cfbVar.w();
-        if (w == null) {
-            return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        qeb qebVar = this.b;
+        switch (b) {
+            case 0:
+                qebVar.g(runnable, z);
+                break;
+            default:
+                runnable.run();
+                qfb qfbVar = qebVar.a;
+                ji5 ji5Var = qfbVar.U0;
+                ji5Var.a.t(xd6.M0(z ? 2131744306 : 2131744307, null), false, true);
+                ji5Var.invalidate();
+                qfbVar.f(true, true);
+                qfbVar.d0(true);
+                qfbVar.J0.a(false, true);
+                qfbVar.K0.b(true, true);
+                qfbVar.i0(true, true);
+                break;
         }
-        s78 s78Var = w.M0;
-        qeb qebVar = cfbVar.s;
-        float[] fArr = this.a;
-        gl.q1(s78Var, qebVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + s78Var.getMeasuredHeight()));
     }
 
-    @Override // s11
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // s11
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // s11
-    public final void b(float f) {
-    }
-
-    @Override // s11
-    public final void c(w21 w21Var) {
-    }
-
-    @Override // s11
-    public final void g(w21 w21Var) {
+    public /* synthetic */ peb(qeb qebVar, boolean z, Runnable runnable) {
+        this.b = qebVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

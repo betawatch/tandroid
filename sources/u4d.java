@@ -1,90 +1,101 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class u4d extends y4d {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public lr5 d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class u4d implements j5d {
+    public final gx2 a;
+    public final String b;
+    public final f5d c;
+    public final trb d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public k5d h;
+    public int n;
+    public boolean r;
 
-    public u4d() {
-        this.c = j();
+    public u4d(gx2 gx2Var, int i, TLRPC.BotInlineResult botInlineResult, trb trbVar) {
+        this.a = gx2Var;
+        this.d = trbVar;
+        String w = z4d.w(i, botInlineResult);
+        this.b = w;
+        this.c = z4d.h(w);
     }
 
-    private static WindowInsets j() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        f5d f5dVar = this.c;
+        if (f5dVar == null || (i = this.n) <= 0) {
+            return;
         }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
+        int min = Math.min(z4d.c(this.b, f5dVar, i), hl.M(320.0f));
+        float M = hl.M(qia.U0);
+        canvas.save();
+        canvas.translate(f, f2);
+        this.f.rewind();
+        RectF rectF = hl.P;
+        rectF.set(0.0f, 0.0f, this.n, min);
+        this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.f);
+        int v0 = xrb.v0(xrb.rb, this.d) | (-16777216);
+        Paint paint = this.e;
+        paint.setColor(v0);
+        canvas.drawRect(rectF, paint);
+        k5d k5dVar = this.h;
+        if (k5dVar != null && k5dVar.c(canvas, this.n)) {
+            this.a.postInvalidateOnAnimation();
         }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
+        canvas.restore();
     }
 
-    @Override // y4d
-    public i5d b() {
-        a();
-        i5d h2 = i5d.h(null, this.c);
-        lr5[] lr5VarArr = this.b;
-        f5d f5dVar = h2.a;
-        f5dVar.q(lr5VarArr);
-        f5dVar.s(this.d);
-        return h2;
-    }
-
-    @Override // y4d
-    public void e(lr5 lr5Var) {
-        this.d = lr5Var;
-    }
-
-    @Override // y4d
-    public void g(lr5 lr5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(lr5Var.a, lr5Var.b, lr5Var.c, lr5Var.d);
+    public final void c(int i) {
+        f5d f5dVar = this.c;
+        if (f5dVar == null || i <= 0) {
+            return;
         }
+        this.n = i;
+        f5dVar.m(i);
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        f5dVar.k(r5d.a(this.d, true));
+        k5d k5dVar = this.h;
+        if (k5dVar == null) {
+            k5dVar = new k5d(this, hl.p);
+            this.h = k5dVar;
+        }
+        k5dVar.b(f5dVar);
+        this.h.q(true);
+        z4d.u(f5dVar);
     }
 
-    public u4d(i5d i5dVar) {
-        super(i5dVar);
-        this.c = i5dVar.g();
+    @Override // j5d
+    public final void i() {
+        this.a.invalidate();
+    }
+
+    @Override // j5d
+    public final void k() {
+        gx2 gx2Var = this.a;
+        gx2Var.requestLayout();
+        gx2Var.invalidate();
+    }
+
+    @Override // j5d
+    public final void b(boolean z) {
+    }
+
+    @Override // j5d
+    public final void d() {
+    }
+
+    @Override // j5d
+    public final void setCursor(String str) {
     }
 }

@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gy0 {
     public final RectF a = new RectF();
@@ -67,9 +67,9 @@ public final class gy0 {
         float abs = Math.abs(f);
         ValueAnimator valueAnimator2 = this.j;
         if (abs < 0.1f) {
-            gl.n(valueAnimator2, 285.0d, 20.0d);
+            hl.n(valueAnimator2, 285.0d, 20.0d);
         } else {
-            valueAnimator2.setInterpolator(t43.h);
+            valueAnimator2.setInterpolator(v43.h);
         }
         this.j.start();
     }
@@ -80,18 +80,18 @@ public final class gy0 {
             return;
         }
         float f4 = f2 * 1.0f;
-        float S1 = gl.S1(1.0f, 1.3f, f4);
-        float currentActionBarHeight = ((a.getCurrentActionBarHeight() + gl.m) - gl.M(50.0f)) * 0.0f;
+        float S1 = hl.S1(1.0f, 1.3f, f4);
+        float currentActionBarHeight = ((a.getCurrentActionBarHeight() + hl.m) - hl.M(50.0f)) * 0.0f;
         canvas.save();
-        canvas.rotate(this.i * 20.0f, (gl.M(50.0f) * this.i) + rectF.centerX(), rectF.bottom + gl.M(350.0f));
+        canvas.rotate(this.i * 20.0f, (hl.M(50.0f) * this.i) + rectF.centerX(), rectF.bottom + hl.M(350.0f));
         float a = this.k.a(0.01f);
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float V1 = gl.V1(f2, gl.M(18.0f), gl.M(18.0f));
+        float V1 = hl.V1(f2, hl.M(18.0f), hl.M(18.0f));
         Paint paint = this.e;
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(gl.M(30.0f), 0.0f, gl.M(10.0f), pqb.p1(f2 * i * 1.0f, TLObject.FLAG_29));
+            paint2.setShadowLayer(hl.M(30.0f), 0.0f, hl.M(10.0f), xrb.p1(f2 * i * 1.0f, TLObject.FLAG_29));
             canvas.drawRoundRect(rectF, V1, V1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, V1, V1, paint);
@@ -102,7 +102,7 @@ public final class gy0 {
         this.n.addRoundRect(rectF, V1, V1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(gl.M(30.0f), 0.0f, gl.M(10.0f), pqb.p1(i * f2 * 1.0f, TLObject.FLAG_29));
+        paint2.setShadowLayer(hl.M(30.0f), 0.0f, hl.M(10.0f), xrb.p1(i * f2 * 1.0f, TLObject.FLAG_29));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;
@@ -110,8 +110,8 @@ public final class gy0 {
         paint.setAlpha(i2);
         canvas.drawRoundRect(rectF, V1, V1, paint);
         canvas.save();
-        canvas.translate(rectF.left, ks2.i(gl.M(50.0f), S1, rectF.top, currentActionBarHeight));
-        canvas.scale(1.0f, gl.S1(1.0f, 1.25f, f4));
+        canvas.translate(rectF.left, ls2.i(hl.M(50.0f), S1, rectF.top, currentActionBarHeight));
+        canvas.scale(1.0f, hl.S1(1.0f, 1.25f, f4));
         yx0 yx0Var = this.c;
         if (yx0Var != null && yx0Var.m != null) {
             float width = rectF.width() / yx0Var.m.getWidth();
@@ -136,7 +136,7 @@ public final class gy0 {
         canvas.restore();
         RectF rectF2 = this.m;
         rectF2.set(rectF);
-        rectF2.bottom = Math.min(rectF.height(), gl.M(50.0f)) + rectF2.top;
+        rectF2.bottom = Math.min(rectF.height(), hl.M(50.0f)) + rectF2.top;
         rectF2.offset(0.0f, currentActionBarHeight);
         wx0 wx0Var = this.d;
         wx0Var.w = f2;

@@ -1,43 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class ewe {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
-        }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
-        }
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public static String b(Integer num) {
-        if (num == null) {
-            return null;
-        }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
-        }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
-        }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
-        }
-        if (intValue != 3) {
-            return null;
-        }
-        return "REPEAT_ALL_AND_SHUFFLE";
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ewe extends c4 {
+    public static final Parcelable.Creator<ewe> CREATOR = new xqe((byte) 17);
+    public Bundle a;
+    public l94[] b;
+    public int c;
+    public it2 d;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.b(parcel, 1, this.a);
+        u2f.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        u2f.k(parcel, 4, this.d, i);
+        u2f.s(parcel, r);
     }
 }

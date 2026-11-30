@@ -1,26 +1,38 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
+import android.util.Property;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class rn {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final pn b = new pn("alpha", (byte) 0);
-    public static final pm c;
-    public static final pn d;
-    public static final pn e;
-    public static final pm f;
-    public static final pm g;
-    public static final pm h;
+public abstract class rn extends Property {
+    public final /* synthetic */ byte a;
 
-    static {
-        new pn("color", (byte) 1);
-        c = new pm("currentAlpha", (byte) 1);
-        d = new pn("alpha", (byte) 2);
-        e = new pn("alpha", (byte) 3);
-        f = new pm("animationProgress", (byte) 2);
-        g = new pm("animationValue", (byte) 3);
-        h = new pm("clipProgress", (byte) 4);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rn(String str, byte b) {
+        super(Float.class, str);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(Integer.class, str);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public abstract void a(int i, Object obj);
+
+    public abstract void b(Object obj, float f);
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                b(obj, ((Float) obj2).floatValue());
+                break;
+            default:
+                a(((Integer) obj2).intValue(), obj);
+                break;
+        }
     }
 }

@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class hk0 extends dk6 {
-    @Override // dk6
-    public final void e(dk6 dk6Var) {
-        if (dk6Var instanceof hk0) {
-            this.b = dk6Var;
+public abstract class hk0 extends hl6 {
+    @Override // hl6
+    public final void e(hl6 hl6Var) {
+        if (hl6Var instanceof hk0) {
+            this.b = hl6Var;
         } else {
-            kr5.i("Parent of block must also be block (can not be inline)");
+            wd6.i("Parent of block must also be block (can not be inline)");
         }
     }
 }

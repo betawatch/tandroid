@@ -11,7 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class sk1 extends FrameLayout {
     public final TextView a;
@@ -22,63 +22,63 @@ public class sk1 extends FrameLayout {
     public boolean f;
     public final Drawable h;
     public final int n;
-    public final kqb r;
+    public final trb r;
 
-    public sk1(Context context, kqb kqbVar) {
+    public sk1(Context context, trb trbVar) {
         super(context);
         this.e = true;
         new SimpleDateFormat("d MMM yyyy");
-        this.r = kqbVar;
+        this.r = trbVar;
         TextPaint textPaint = new TextPaint();
         textPaint.setTextSize(14.0f);
-        textPaint.setTypeface(gl.o());
+        textPaint.setTypeface(hl.o());
         int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
         this.n = measureText;
         TextView textView = new TextView(context);
         this.a = textView;
-        ks2.t(textView, 1, 15.0f);
-        addView(textView, que.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        ls2.s(textView, 1, 15.0f);
+        addView(textView, rwe.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 15.0f);
         textView2.setTypeface(Typeface.DEFAULT_BOLD);
         textView2.setGravity(8388627);
-        addView(textView2, que.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView2, rwe.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.b = textView3;
         textView3.setTextSize(1, 13.0f);
-        textView3.setTypeface(gl.o());
+        textView3.setTypeface(hl.o());
         textView3.setGravity(8388629);
-        addView(textView3, que.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView3, rwe.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
         TextView textView4 = new TextView(context);
         this.c = textView4;
         textView4.setTextSize(1, 13.0f);
-        textView4.setTypeface(gl.o());
+        textView4.setTypeface(hl.o());
         textView4.setGravity(8388629);
-        addView(textView4, que.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView4, rwe.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
         textView4.setVisibility(8);
         textView2.setVisibility(8);
-        textView2.setText(sc6.M0(2131742410, null));
+        textView2.setText(xd6.M0(2131742337, null));
         Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
         this.h = drawable;
         textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView2.setCompoundDrawablePadding(gl.M(4.0f));
-        textView2.setPadding(gl.M(8.0f), gl.M(4.0f), gl.M(8.0f), gl.M(4.0f));
-        textView2.setBackground(pqb.H0(gl.M(3.0f), pqb.v0(pqb.Ii, kqbVar)));
+        textView2.setCompoundDrawablePadding(hl.M(4.0f));
+        textView2.setPadding(hl.M(8.0f), hl.M(4.0f), hl.M(8.0f), hl.M(4.0f));
+        textView2.setBackground(xrb.H0(hl.M(3.0f), xrb.v0(xrb.Ii, trbVar)));
         textView4.addOnLayoutChangeListener(new rk1(this, (byte) 0));
         a();
     }
 
     public final void a() {
-        int i = pqb.j5;
+        int i = xrb.j5;
         TextView textView = this.a;
-        kqb kqbVar = this.r;
-        nrb.X(textView, i, kqbVar);
-        nrb.X(this.b, i, kqbVar);
-        nrb.X(this.c, i, kqbVar);
-        int i2 = pqb.Wj;
-        nrb.X(this.d, i2, kqbVar);
-        nrb.x(this, this.h, i2, kqbVar, PorterDuff.Mode.SRC_IN);
+        trb trbVar = this.r;
+        vsb.X(textView, i, trbVar);
+        vsb.X(this.b, i, trbVar);
+        vsb.X(this.c, i, trbVar);
+        int i2 = xrb.Wj;
+        vsb.X(this.d, i2, trbVar);
+        vsb.x(this, this.h, i2, trbVar, PorterDuff.Mode.SRC_IN);
     }
 
     public final void b(long j, long j2) {
@@ -94,9 +94,9 @@ public class sk1 extends FrameLayout {
             j2 += 604800000;
         }
         if (j2 - j >= 86400000) {
-            format = sc6.D0().B0().format(new Date(j)) + " — " + sc6.D0().B0().format(new Date(j2));
+            format = xd6.D0().B0().format(new Date(j)) + " — " + xd6.D0().B0().format(new Date(j2));
         } else {
-            format = sc6.D0().B0().format(new Date(j));
+            format = xd6.D0().B0().format(new Date(j));
         }
         textView.setText(format);
         textView.setVisibility(0);
@@ -106,12 +106,12 @@ public class sk1 extends FrameLayout {
         this.e = z;
         TextView textView = this.a;
         if (z) {
-            textView.setLayoutParams(que.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+            textView.setLayoutParams(rwe.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
             return;
         }
         this.c.setVisibility(8);
         this.b.setVisibility(8);
-        textView.setLayoutParams(que.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView.setLayoutParams(rwe.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
         textView.requestLayout();
     }
 
@@ -133,7 +133,7 @@ public class sk1 extends FrameLayout {
         textView.setScaleX(0.3f);
         textView.setScaleY(0.3f);
         textView.setPivotX(0.0f);
-        textView.setPivotY(gl.M(40.0f));
+        textView.setPivotY(hl.M(40.0f));
         textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
         textView2.setAlpha(1.0f);
         textView2.setTranslationX(0.0f);

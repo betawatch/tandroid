@@ -9,63 +9,63 @@ import java.nio.charset.StandardCharsets;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class k42 extends EditTextBoldCursor {
     public final /* synthetic */ byte N1 = 2;
-    public final kl O1;
+    public final ll O1;
     public int P1;
-    public final gn Q1;
+    public final hn Q1;
     public final /* synthetic */ Object R1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k42(zwc zwcVar, Activity activity) {
+    public k42(kyc kycVar, Activity activity) {
         super(activity);
-        this.R1 = zwcVar;
+        this.R1 = kycVar;
         this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.b = 5;
+        hnVar.setCallback(this);
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.N1;
         Object obj = this.R1;
-        kl klVar = this.O1;
-        gn gnVar = this.Q1;
+        ll llVar = this.O1;
+        hn hnVar = this.Q1;
         switch (b) {
             case 0:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(pqb.v0(this.P1 <= 0 ? pqb.p7 : pqb.P5, ((m42) obj).a), false));
-                int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                hnVar.u(llVar.a(xrb.v0(this.P1 <= 0 ? xrb.p7 : xrb.P5, ((m42) obj).a), false));
+                int M = hl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height = getHeight() + getScrollY();
-                gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
-                gnVar.draw(canvas);
+                hnVar.setBounds(M - hl.M(48.0f), height - Math.min(hl.M(44.0f), getHeight()), M, height);
+                hnVar.draw(canvas);
                 break;
             case 1:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(pqb.v0(this.P1 < 0 ? pqb.p7 : pqb.P5, ((xd6) obj).getResourceProvider()), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
+                hnVar.u(llVar.a(xrb.v0(this.P1 < 0 ? xrb.p7 : xrb.P5, ((cf6) obj).getResourceProvider()), false));
+                hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                hnVar.draw(canvas);
                 break;
             case 2:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(pqb.v0(this.P1 < 0 ? pqb.p7 : pqb.P5, (kqb) obj), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
+                hnVar.u(llVar.a(xrb.v0(this.P1 < 0 ? xrb.p7 : xrb.P5, (trb) obj), false));
+                hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                hnVar.draw(canvas);
                 break;
             default:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(pqb.v0(this.P1 <= 0 ? pqb.p7 : pqb.P5, ((zwc) obj).getResourceProvider()), false));
-                int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                hnVar.u(llVar.a(xrb.v0(this.P1 <= 0 ? xrb.p7 : xrb.P5, ((kyc) obj).getResourceProvider()), false));
+                int M2 = hl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height2 = getHeight() + getScrollY();
-                gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
-                gnVar.draw(canvas);
+                hnVar.setBounds(M2 - hl.M(48.0f), height2 - Math.min(hl.M(44.0f), getHeight()), M2, height2);
+                hnVar.draw(canvas);
                 break;
         }
     }
@@ -74,7 +74,7 @@ public final class k42 extends EditTextBoldCursor {
     public final void onMeasure(int i, int i2) {
         switch (this.N1) {
             case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -82,47 +82,47 @@ public final class k42 extends EditTextBoldCursor {
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, lu3, android.widget.TextView
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.N1;
-        gn gnVar = this.Q1;
+        hn hnVar = this.Q1;
         switch (b) {
             case 0:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
+                    hnVar.a();
                     int i4 = this.P1;
-                    gnVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+                    hnVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
                     invalidate();
                     break;
                 }
                 break;
             case 1:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 96 - charSequence.length();
-                    gnVar.a();
-                    gnVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
+                    hnVar.a();
+                    hnVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
                     break;
                 }
                 break;
             case 2:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 32 - charSequence.length();
-                    gnVar.a();
-                    gnVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
+                    hnVar.a();
+                    hnVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
                     break;
                 }
                 break;
             default:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
+                    hnVar.a();
                     int i5 = this.P1;
-                    gnVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
+                    hnVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
                     invalidate();
                     break;
                 }
@@ -154,16 +154,16 @@ public final class k42 extends EditTextBoldCursor {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k42(Activity activity, kqb kqbVar) {
+    public k42(Activity activity, trb trbVar) {
         super(activity);
-        this.R1 = kqbVar;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+        this.R1 = trbVar;
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.setCallback(this);
+        hnVar.b = 5;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -171,25 +171,25 @@ public final class k42 extends EditTextBoldCursor {
         super(context);
         this.R1 = m42Var;
         this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.b = 5;
+        hnVar.setCallback(this);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k42(xd6 xd6Var, Activity activity) {
+    public k42(cf6 cf6Var, Activity activity) {
         super(activity);
-        this.R1 = xd6Var;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+        this.R1 = cf6Var;
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.setCallback(this);
+        hnVar.b = 5;
     }
 }

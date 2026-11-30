@@ -1,329 +1,112 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import j$.util.DesugarCollections;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public class pk4 extends View {
-    public static final byte E;
-    public static final int[] F;
-    public static final int[] G;
-    public static final int[] H;
-    public static final Paint[] s;
-    public static Drawable[] w;
-    public static Drawable[] x;
-    public static final byte y;
-    public final RectF a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public float e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public final ArrayList r;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class pk4 {
+    public static final pk4 a = new pk4();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    static {
-        y = kha.o() == 0 ? (byte) 50 : (byte) 60;
-        E = kha.o() == 0 ? (byte) 20 : (byte) 30;
-        F = new int[]{-13845272, -6421296, -79102, -187561, -14185218, -10897300};
-        G = new int[]{-1944197, -10498574, -9623, -2399389, -1870160};
-        H = new int[]{-14778113, -15677815, -42601, -26844, -13639175};
-        s = new Paint[6];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = s;
-            if (i >= paintArr.length) {
-                return;
-            }
-            Paint paint = new Paint(1);
-            paintArr[i] = paint;
-            paint.setColor(F[i]);
-            i++;
+    public static nk4 a(bea beaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(beaVar);
+        if (obj != null) {
+            return (nk4) obj;
         }
+        oj4.g(beaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
     }
 
-    public pk4(Context context) {
-        super(context);
-        this.a = new RectF();
-        this.e = 1.0f;
-        this.r = new ArrayList(y + E);
-    }
-
-    private int getHeightForAnimation() {
-        return getMeasuredHeight() == 0 ? ((View) getParent()).getHeight() : getMeasuredHeight();
-    }
-
-    private int getWidthForAnimation() {
-        return getMeasuredWidth() == 0 ? ((View) getParent()).getWidth() : getMeasuredWidth();
-    }
-
-    public final ok4 a(boolean z) {
-        ok4 ok4Var = new ok4(this);
-        try {
-            SecureRandom secureRandom = Utilities.b;
-            byte nextInt = (byte) secureRandom.nextInt(2);
-            ok4Var.a = nextInt;
-            if (this.h && nextInt == 0) {
-                ok4Var.a = (byte) 2;
-                ok4Var.b = (byte) secureRandom.nextInt(G.length);
-            } else if (this.n && secureRandom.nextBoolean()) {
-                ok4Var.a = (byte) 2;
-                ok4Var.b = (byte) secureRandom.nextInt(H.length);
-            } else {
-                ok4Var.b = (byte) secureRandom.nextInt(F.length);
-            }
-            ok4Var.c = (byte) secureRandom.nextInt(2);
-            ok4Var.f = (byte) (secureRandom.nextInt(2) + 1);
-            byte b = ok4Var.a;
-            if (b == 0 || b == 2) {
-                ok4Var.d = (byte) ((secureRandom.nextFloat() * 2.0f) + 4.0f);
-            } else {
-                ok4Var.d = (byte) ((secureRandom.nextFloat() * 4.0f) + 4.0f);
-            }
-            if (z) {
-                ok4Var.h = (-secureRandom.nextFloat()) * getHeightForAnimation() * 1.2f;
-                ok4Var.g = gl.M(5.0f) + secureRandom.nextInt(Math.max(1, getWidthForAnimation() - gl.M(10.0f)));
-                ok4Var.e = ok4Var.f;
-                return ok4Var;
-            }
-            int M = gl.M(secureRandom.nextInt(10) + 4);
-            int heightForAnimation = getHeightForAnimation() / 4;
-            if (ok4Var.c == 0) {
-                ok4Var.g = -M;
-            } else {
-                ok4Var.g = getWidthForAnimation() + M;
-            }
-            ok4Var.j = ((secureRandom.nextFloat() * gl.M(4.0f)) + gl.M(1.2f)) * (ok4Var.c == 0 ? 1 : -1);
-            ok4Var.k = -((secureRandom.nextFloat() * gl.M(4.0f)) + gl.M(4.0f));
-            ok4Var.h = (heightForAnimation / 2) + secureRandom.nextInt(Math.max(1, heightForAnimation << 1));
-            return ok4Var;
-        } catch (Exception e) {
-            yc4.g(e, true);
-            return ok4Var;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x002d, code lost:
-    
-        if (r4 != 14) goto L6;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00ab A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00a3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0036  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0092 -> B:10:0x0093). Please report as a decompilation issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void c(boolean z) {
-        this.n = z;
-        setLayerType(2, null);
-        boolean z2 = true;
-        this.c = true;
-        this.d = false;
-        this.f = 0;
-        this.e = 1.0f;
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(System.currentTimeMillis());
-        int i = calendar.get(5);
-        if (calendar.get(2) == 1) {
-            boolean z3 = g11.a;
-        }
-        z2 = false;
-        this.h = z2;
-        if (z2) {
-            if (w == null) {
-                w = new Drawable[G.length];
-                int i2 = 0;
-                while (true) {
-                    Drawable[] drawableArr = w;
-                    if (i2 >= drawableArr.length) {
-                        break;
+    public final Object b(kx2 kx2Var) {
+        ok4 ok4Var;
+        int i;
+        Iterator it;
+        LinkedHashMap linkedHashMap;
+        if (kx2Var instanceof ok4) {
+            ok4Var = (ok4) kx2Var;
+            int i2 = ok4Var.n;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                ok4Var.n = i2 - TLObject.FLAG_31;
+                Object obj = ok4Var.f;
+                i = ok4Var.n;
+                kx2 kx2Var2 = null;
+                byte b2 = 1;
+                if (i != 0) {
+                    e2f.b(obj);
+                    Map map = b;
+                    map.getClass();
+                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(dn6.b(map.size()));
+                    it = map.entrySet().iterator();
+                    linkedHashMap = linkedHashMap2;
+                    if (it.hasNext()) {
                     }
-                    drawableArr[i2] = b00.e(a.b, R.drawable.heart_confetti);
-                    w[i2].setColorFilter(new PorterDuffColorFilter(G[i2], PorterDuff.Mode.MULTIPLY));
-                    i2++;
-                }
-            }
-        } else if (z && x == null) {
-            x = new Drawable[H.length];
-            int i3 = 0;
-            while (true) {
-                Drawable[] drawableArr2 = x;
-                if (i3 >= drawableArr2.length) {
-                    break;
-                }
-                drawableArr2[i3] = b00.e(a.b, R.drawable.msg_settings_premium);
-                x[i3].setColorFilter(new PorterDuffColorFilter(H[i3], PorterDuff.Mode.MULTIPLY));
-                i3++;
-            }
-        }
-        byte b = y;
-        int j = Utilities.j(b - this.r.size(), b, b / 3);
-        for (int i4 = 0; i4 < j; i4++) {
-            this.r.add(a(false));
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float B;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        int i = (int) (elapsedRealtime - this.b);
-        this.b = elapsedRealtime;
-        if (i > 18) {
-            i = 16;
-        }
-        ArrayList arrayList = this.r;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            ok4 ok4Var = (ok4) arrayList.get(i2);
-            pk4 pk4Var = ok4Var.l;
-            byte b = ok4Var.a;
-            Paint[] paintArr = s;
-            if (b == 0) {
-                f = 2.0f;
-                canvas.drawCircle(ok4Var.g, ok4Var.h, gl.M(ok4Var.d), paintArr[ok4Var.b]);
-                f2 = 16.0f;
-            } else {
-                f = 2.0f;
-                if (b == 1) {
-                    RectF rectF = pk4Var.a;
-                    f2 = 16.0f;
-                    rectF.set(ok4Var.g - gl.M(ok4Var.d), ok4Var.h - gl.M(2.0f), ok4Var.g + gl.M(ok4Var.d), ok4Var.h + gl.M(2.0f));
-                    canvas.save();
-                    canvas.rotate(ok4Var.i, rectF.centerX(), rectF.centerY());
-                    canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paintArr[ok4Var.b]);
-                    canvas.restore();
                 } else {
-                    f2 = 16.0f;
-                    if (b == 2) {
-                        Drawable[] drawableArr = x;
-                        Drawable drawable = drawableArr != null ? drawableArr[ok4Var.b] : null;
-                        Drawable[] drawableArr2 = w;
-                        if (drawableArr2 != null) {
-                            drawable = drawableArr2[ok4Var.b];
+                    if (i != 1) {
+                        llb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    Object key = ok4Var.e;
+                    linkedHashMap = ok4Var.d;
+                    bea beaVar = ok4Var.c;
+                    it = ok4Var.b;
+                    LinkedHashMap linkedHashMap3 = ok4Var.a;
+                    e2f.b(obj);
+                    beaVar.getClass();
+                    ez2 ez2Var = a(beaVar).b;
+                    if (ez2Var == null) {
+                        linkedHashMap.put(key, ez2Var);
+                        linkedHashMap = linkedHashMap3;
+                        if (it.hasNext()) {
+                            return linkedHashMap;
                         }
-                        if (drawable != null) {
-                            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-                            int intrinsicHeight = drawable.getIntrinsicHeight() / 2;
-                            int i3 = (int) ok4Var.g;
-                            int i4 = (int) ok4Var.h;
-                            drawable.setBounds(i3 - intrinsicWidth, i4 - intrinsicHeight, i3 + intrinsicWidth, i4 + intrinsicHeight);
-                            canvas.save();
-                            canvas.rotate(ok4Var.i, ok4Var.g, ok4Var.h);
-                            float f3 = ok4Var.d / 6.0f;
-                            canvas.scale(f3, f3, ok4Var.g, ok4Var.h);
-                            drawable.draw(canvas);
-                            canvas.restore();
+                        Map.Entry entry = (Map.Entry) it.next();
+                        key = entry.getKey();
+                        beaVar = (bea) entry.getKey();
+                        qq2 qq2Var = new qq2((nk4) entry.getValue(), (byte) 1);
+                        ok4Var.a = linkedHashMap;
+                        ok4Var.b = it;
+                        ok4Var.c = beaVar;
+                        ok4Var.d = linkedHashMap;
+                        ok4Var.e = key;
+                        ok4Var.n = 1;
+                        Object c = czd.c(g34.a, new i83(qq2Var, kx2Var2, b2), ok4Var);
+                        gy2 gy2Var = gy2.a;
+                        if (c == gy2Var) {
+                            return gy2Var;
+                        }
+                        linkedHashMap3 = linkedHashMap;
+                        beaVar.getClass();
+                        ez2 ez2Var2 = a(beaVar).b;
+                        if (ez2Var2 == null) {
+                            oj4.g(beaVar, " has not been registered.", "Subscriber ");
+                            return null;
                         }
                     }
                 }
             }
-            pk4 pk4Var2 = ok4Var.l;
-            float f4 = i / f2;
-            float f5 = ok4Var.g;
-            float f6 = ok4Var.j;
-            ok4Var.g = (f6 * f4) + f5;
-            ok4Var.h = (ok4Var.k * f4) + ok4Var.h;
-            if (ok4Var.e != 0) {
-                float M = gl.M(1.0f) * 0.5f;
-                byte b2 = ok4Var.e;
-                float f7 = ok4Var.j;
-                if (b2 == 1) {
-                    float x2 = b00.x(M, f4, 0.05f, f7);
-                    ok4Var.j = x2;
-                    if (x2 >= M) {
-                        ok4Var.e = (byte) 2;
-                    }
-                } else {
-                    float v = dp1.v(M, f4, 0.05f, f7);
-                    ok4Var.j = v;
-                    if (v <= (-M)) {
-                        ok4Var.e = (byte) 1;
-                    }
-                }
-            } else if (ok4Var.c == 0) {
-                if (f6 > 0.0f) {
-                    float f8 = f6 - (0.05f * f4);
-                    ok4Var.j = f8;
-                    if (f8 <= 0.0f) {
-                        ok4Var.j = 0.0f;
-                        ok4Var.e = ok4Var.f;
-                    }
-                }
-            } else if (f6 < 0.0f) {
-                float f9 = (0.05f * f4) + f6;
-                ok4Var.j = f9;
-                if (f9 >= 0.0f) {
-                    ok4Var.j = 0.0f;
-                    ok4Var.e = ok4Var.f;
-                }
-            }
-            float f10 = (-gl.M(1.0f)) / f;
-            float f11 = ok4Var.k;
-            boolean z = f11 < f10;
-            if (f11 > f10) {
-                B = ((gl.M(1.0f) / 3.0f) * f4 * pk4Var2.e) + f11;
-                ok4Var.k = B;
-            } else {
-                B = b00.B(gl.M(1.0f), 3.0f, f4, f11);
-                ok4Var.k = B;
-            }
-            if (z && B > f10) {
-                pk4Var2.f++;
-            }
-            byte b3 = ok4Var.a;
-            if (b3 == 1 || b3 == 2) {
-                short s2 = (short) ((f4 * 10.0f) + ok4Var.i);
-                ok4Var.i = s2;
-                if (s2 > 360) {
-                    ok4Var.i = (short) (s2 - 360);
-                }
-            }
-            if (ok4Var.h >= pk4Var2.getHeightForAnimation()) {
-                arrayList.remove(i2);
-                i2--;
-                size--;
-            }
-            i2++;
         }
-        if (this.f >= y / 2 && this.e > 0.2f) {
-            if (!this.d) {
-                this.d = true;
-                for (int i5 = 0; i5 < E; i5++) {
-                    arrayList.add(a(true));
-                }
-            }
-            float x3 = ck9.x(i, 16.0f, 0.15f, this.e);
-            this.e = x3;
-            if (x3 < 0.2f) {
-                this.e = 0.2f;
-            }
+        ok4Var = new ok4(this, kx2Var);
+        Object obj2 = ok4Var.f;
+        i = ok4Var.n;
+        kx2 kx2Var22 = null;
+        byte b22 = 1;
+        if (i != 0) {
         }
-        if (!arrayList.isEmpty()) {
-            invalidate();
-            return;
-        }
-        this.c = false;
-        gl.d3(new uw3((Object) this, (byte) 29));
-        b();
-    }
-
-    public void b() {
     }
 }

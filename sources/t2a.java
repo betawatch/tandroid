@@ -1,36 +1,38 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class t2a {
+    public static final t2a c = new t2a(0, 0);
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class t2a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ y3a c;
-
-    public t2a(y3a y3aVar, Integer num) {
-        this.c = y3aVar;
-        this.b = num;
+    public t2a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        y3a y3aVar = this.c;
-        byte b = y3aVar.e1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + gl.M(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = y3aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            rect.set((int) ((width - (y3aVar.b1 * width)) + view.getPaddingLeft()), (int) me4.A(1.0f, y3aVar.c1, gl.M(b), me4.A(1.0f, y3aVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * y3aVar.b1) + view.getPaddingLeft() + width), (int) me4.A(1.0f, y3aVar.c1, gl.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (y3aVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * y3aVar.b1) + view.getPaddingLeft() + width), (int) ((height * y3aVar.c1) + view.getPaddingTop()));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        outline.setRoundRect(rect, gl.M(12.0f));
+        if (obj != null && t2a.class == obj.getClass()) {
+            t2a t2aVar = (t2a) obj;
+            if (this.a == t2aVar.a && this.b == t2aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return uv6.q(sb, this.b, "]");
     }
 }

@@ -9,19 +9,19 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class CarResultStub<T> extends ICarHardwareResult.Stub {
     private final i31 mBundle;
-    private final uc1 mHostDispatcher;
+    private final vc1 mHostDispatcher;
     private final boolean mIsSingleShot;
-    private final Map<rt7, Executor> mListeners = new HashMap();
+    private final Map<zu7, Executor> mListeners = new HashMap();
     private final int mResultType;
     private final T mUnsupportedValue;
 
-    public CarResultStub(int i, i31 i31Var, boolean z, T t, uc1 uc1Var) {
-        Objects.requireNonNull(uc1Var);
-        this.mHostDispatcher = uc1Var;
+    public CarResultStub(int i, i31 i31Var, boolean z, T t, vc1 vc1Var) {
+        Objects.requireNonNull(vc1Var);
+        this.mHostDispatcher = vc1Var;
         this.mResultType = i;
         this.mBundle = i31Var;
         this.mIsSingleShot = z;
@@ -47,7 +47,7 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
 
     private void notifyResults(boolean z, i31 i31Var) {
         T convertAndRecast = z ? convertAndRecast(i31Var) : this.mUnsupportedValue;
-        for (Map.Entry<rt7, Executor> entry : this.mListeners.entrySet()) {
+        for (Map.Entry<zu7, Executor> entry : this.mListeners.entrySet()) {
             entry.getValue().execute(new a31(entry, convertAndRecast, (byte) 16));
         }
         if (this.mIsSingleShot) {
@@ -55,32 +55,32 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
         }
     }
 
-    public void addListener(Executor executor, rt7 rt7Var) {
+    public void addListener(Executor executor, zu7 zu7Var) {
         this.mListeners.isEmpty();
-        Objects.requireNonNull(rt7Var);
+        Objects.requireNonNull(zu7Var);
         throw new ClassCastException();
     }
 
     @Override // androidx.car.app.hardware.ICarHardwareResult
     public void onCarHardwareResult(int i, boolean z, i31 i31Var, IBinder iBinder) {
-        e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new ah((Object) this, z, (Object) i31Var, (byte) 3));
+        e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new bh((Object) this, z, (Object) i31Var, (byte) 3));
     }
 
-    public boolean removeListener(rt7 rt7Var) {
-        Map<rt7, Executor> map = this.mListeners;
-        Objects.requireNonNull(rt7Var);
-        map.remove(rt7Var);
+    public boolean removeListener(zu7 zu7Var) {
+        Map<zu7, Executor> map = this.mListeners;
+        Objects.requireNonNull(zu7Var);
+        map.remove(zu7Var);
         if (!this.mListeners.isEmpty()) {
             return false;
         }
         if (this.mIsSingleShot) {
             return true;
         }
-        uc1 uc1Var = this.mHostDispatcher;
+        vc1 vc1Var = this.mHostDispatcher;
         int i = this.mResultType;
         i31 i31Var = this.mBundle;
-        uc1Var.getClass();
-        e.d("unsubscribeCarHardwareResult", new rm0(uc1Var, i, i31Var));
+        vc1Var.getClass();
+        e.d("unsubscribeCarHardwareResult", new rm0(vc1Var, i, i31Var));
         return true;
     }
 }

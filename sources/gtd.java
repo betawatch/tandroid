@@ -1,101 +1,88 @@
 // default package
 
-import java.util.Iterator;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class gtd extends aqd {
-    public static final Object[] F;
-    public static final gtd G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+public abstract class gtd implements ewd {
+    public static final Object d = new Object();
+    public static final o46 e = new o46(zxd.class, (byte) 3);
+    public static final boolean f;
+    public static final gaf h;
+    public volatile Object a;
+    public volatile ssd b;
+    public volatile atd c;
 
     static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new gtd(0, 0, 0, objArr, objArr);
-    }
-
-    public gtd(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 4);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override // aqd
-    public final lpd B() {
-        return lpd.A(this.E, this.s);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+        boolean z;
+        gaf ysdVar;
+        Throwable th;
+        Throwable th2;
+        try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
         }
-        Object[] objArr = this.x;
-        if (objArr.length == 0) {
-            return false;
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property == null || property.contains("Android")) {
+            try {
+                ysdVar = new zsd();
+            } catch (Error | Exception e2) {
+                try {
+                    ysdVar = new xsd();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    ysdVar = new ysd();
+                }
+                th = th3;
+                th2 = e2;
+            }
+        } else {
+            try {
+                ysdVar = new xsd();
+            } catch (NoClassDefFoundError unused2) {
+                ysdVar = new ysd();
+            }
         }
-        int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
+        th = null;
+        th2 = null;
+        h = ysdVar;
+        if (th != null) {
+            o46 o46Var = e;
+            Logger c = o46Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            o46Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
+        }
+    }
+
+    public final void a(atd atdVar) {
+        atdVar.a = null;
         while (true) {
-            int i = rotateLeft & this.y;
-            Object obj2 = objArr[i];
-            if (obj2 == null) {
-                return false;
+            atd atdVar2 = this.c;
+            if (atdVar2 != atd.c) {
+                atd atdVar3 = null;
+                while (atdVar2 != null) {
+                    atd atdVar4 = atdVar2.b;
+                    if (atdVar2.a != null) {
+                        atdVar3 = atdVar2;
+                    } else if (atdVar3 != null) {
+                        atdVar3.b = atdVar4;
+                        if (atdVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, atdVar2, atdVar4)) {
+                    }
+                    atdVar2 = atdVar4;
+                }
+                return;
             }
-            if (obj2.equals(obj)) {
-                return true;
-            }
-            rotateLeft = i + 1;
+            return;
         }
     }
 
-    @Override // aqd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override // y6d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // y6d
-    public final int q() {
-        return this.E;
-    }
-
-    @Override // y6d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.E;
-    }
-
-    @Override // y6d
-    public final mcc u() {
-        return A().listIterator(0);
-    }
-
-    @Override // y6d
-    public final Object[] v() {
-        return this.s;
-    }
+    public abstract Throwable d();
 }

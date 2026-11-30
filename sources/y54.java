@@ -1,107 +1,33 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class y54 extends x54 implements ee3 {
-    public final Executor c;
-
-    public y54(Executor executor) {
-        this.c = executor;
-        if (executor instanceof ScheduledThreadPoolExecutor) {
-            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
-        }
-    }
-
-    @Override // ee3
-    public final op3 a(long j, dvb dvbVar, vx2 vx2Var) {
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
-        if (scheduledExecutorService != null) {
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(dvbVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                fw5 fw5Var = (fw5) vx2Var.get(og5.c);
-                if (fw5Var != null) {
-                    fw5Var.cancel(cancellationException);
-                }
-            }
-        }
-        return scheduledFuture != null ? new np3(scheduledFuture) : jb3.w.a(j, dvbVar, vx2Var);
-    }
-
-    @Override // ee3
-    public final void b(long j, xa1 xa1Var) {
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
-        if (scheduledExecutorService != null) {
-            ftd ftdVar = new ftd(this, xa1Var, (byte) 8);
-            vx2 vx2Var = xa1Var.e;
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(ftdVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                fw5 fw5Var = (fw5) vx2Var.get(og5.c);
-                if (fw5Var != null) {
-                    fw5Var.cancel(cancellationException);
-                }
-            }
-        }
-        if (scheduledFuture != null) {
-            xa1Var.v(new sa1(scheduledFuture, (byte) 0));
-        } else {
-            jb3.w.b(j, xa1Var);
-        }
-    }
-
-    @Override // yx2
-    public final void c(vx2 vx2Var, Runnable runnable) {
-        try {
-            this.c.execute(runnable);
-        } catch (RejectedExecutionException e) {
-            CancellationException cancellationException = new CancellationException("The task was rejected");
-            cancellationException.initCause(e);
-            fw5 fw5Var = (fw5) vx2Var.get(og5.c);
-            if (fw5Var != null) {
-                fw5Var.cancel(cancellationException);
-            }
-            zc3 zc3Var = lp3.a;
-            zb3.c.c(vx2Var, runnable);
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        Executor executor = this.c;
-        ExecutorService executorService = executor instanceof ExecutorService ? (ExecutorService) executor : null;
-        if (executorService != null) {
-            executorService.shutdown();
-        }
-    }
+public final class y54 extends c4 {
+    public static final Parcelable.Creator<y54> CREATOR = new opd((byte) 19);
+    public String a;
 
     public final boolean equals(Object obj) {
-        return (obj instanceof y54) && ((y54) obj).c == this.c;
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof y54) {
+            return nze.a(this.a, ((y54) obj).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return System.identityHashCode(this.c);
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // yx2
-    public final String toString() {
-        return this.c.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 1, this.a);
+        u2f.s(parcel, r);
     }
 }

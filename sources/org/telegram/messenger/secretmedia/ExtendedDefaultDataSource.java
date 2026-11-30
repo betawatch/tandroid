@@ -11,43 +11,43 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSource implements q73 {
+public final class ExtendedDefaultDataSource implements t73 {
     private static final String SCHEME_ASSET = "asset";
     private static final String SCHEME_CONTENT = "content";
     private static final String SCHEME_RAW = "rawresource";
     private static final String SCHEME_RTMP = "rtmp";
     private static final String TAG = "ExtendedDefaultDataSource";
-    private q73 assetDataSource;
-    private final q73 baseDataSource;
-    private q73 contentDataSource;
+    private t73 assetDataSource;
+    private final t73 baseDataSource;
+    private t73 contentDataSource;
     private final Context context;
-    private q73 dataSchemeDataSource;
-    private q73 dataSource;
-    private q73 encryptedFileDataSource;
-    private q73 fileDataSource;
+    private t73 dataSchemeDataSource;
+    private t73 dataSource;
+    private t73 encryptedFileDataSource;
+    private t73 fileDataSource;
     private final LongSparseArray<Uri> mtprotoUris;
-    private q73 rawResourceDataSource;
-    private q73 rtmpDataSource;
-    private de4 streamLoadOperation;
-    private final List<m5c> transferListeners;
+    private t73 rawResourceDataSource;
+    private t73 rtmpDataSource;
+    private je4 streamLoadOperation;
+    private final List<t6c> transferListeners;
 
-    public ExtendedDefaultDataSource(Context context, q73 q73Var, LongSparseArray<Uri> longSparseArray) {
+    public ExtendedDefaultDataSource(Context context, t73 t73Var, LongSparseArray<Uri> longSparseArray) {
         this.context = context.getApplicationContext();
-        q73Var.getClass();
-        this.baseDataSource = q73Var;
+        t73Var.getClass();
+        this.baseDataSource = t73Var;
         this.transferListeners = new ArrayList();
         this.mtprotoUris = longSparseArray;
     }
 
-    private void addListenersToDataSource(q73 q73Var) {
+    private void addListenersToDataSource(t73 t73Var) {
         for (int i = 0; i < this.transferListeners.size(); i++) {
-            q73Var.addTransferListener(this.transferListeners.get(i));
+            t73Var.addTransferListener(this.transferListeners.get(i));
         }
     }
 
-    private q73 getAssetDataSource() {
+    private t73 getAssetDataSource() {
         if (this.assetDataSource == null) {
             kx kxVar = new kx(this.context);
             this.assetDataSource = kxVar;
@@ -56,25 +56,25 @@ public final class ExtendedDefaultDataSource implements q73 {
         return this.assetDataSource;
     }
 
-    private q73 getContentDataSource() {
+    private t73 getContentDataSource() {
         if (this.contentDataSource == null) {
-            cw2 cw2Var = new cw2(this.context);
-            this.contentDataSource = cw2Var;
-            addListenersToDataSource(cw2Var);
+            ew2 ew2Var = new ew2(this.context);
+            this.contentDataSource = ew2Var;
+            addListenersToDataSource(ew2Var);
         }
         return this.contentDataSource;
     }
 
-    private q73 getDataSchemeDataSource() {
+    private t73 getDataSchemeDataSource() {
         if (this.dataSchemeDataSource == null) {
-            j73 j73Var = new j73(false);
-            this.dataSchemeDataSource = j73Var;
-            addListenersToDataSource(j73Var);
+            m73 m73Var = new m73(false);
+            this.dataSchemeDataSource = m73Var;
+            addListenersToDataSource(m73Var);
         }
         return this.dataSchemeDataSource;
     }
 
-    private q73 getEncryptedFileDataSource() {
+    private t73 getEncryptedFileDataSource() {
         if (this.encryptedFileDataSource == null) {
             EncryptedFileDataSource encryptedFileDataSource = new EncryptedFileDataSource();
             this.encryptedFileDataSource = encryptedFileDataSource;
@@ -83,115 +83,115 @@ public final class ExtendedDefaultDataSource implements q73 {
         return this.encryptedFileDataSource;
     }
 
-    private q73 getFileDataSource() {
+    private t73 getFileDataSource() {
         if (this.fileDataSource == null) {
-            sb4 sb4Var = new sb4(false);
-            this.fileDataSource = sb4Var;
-            addListenersToDataSource(sb4Var);
+            yb4 yb4Var = new yb4(false);
+            this.fileDataSource = yb4Var;
+            addListenersToDataSource(yb4Var);
         }
         return this.fileDataSource;
     }
 
-    private q73 getRawResourceDataSource() {
+    private t73 getRawResourceDataSource() {
         if (this.rawResourceDataSource == null) {
-            f59 f59Var = new f59(this.context);
-            this.rawResourceDataSource = f59Var;
-            addListenersToDataSource(f59Var);
+            l69 l69Var = new l69(this.context);
+            this.rawResourceDataSource = l69Var;
+            addListenersToDataSource(l69Var);
         }
         return this.rawResourceDataSource;
     }
 
-    private q73 getRtmpDataSource() {
-        q73 q73Var = this.rtmpDataSource;
-        if (q73Var != null) {
-            return q73Var;
+    private t73 getRtmpDataSource() {
+        t73 t73Var = this.rtmpDataSource;
+        if (t73Var != null) {
+            return t73Var;
         }
         try {
-            q73 q73Var2 = (q73) Class.forName("com.google.android.exoplayer2.ext.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
-            this.rtmpDataSource = q73Var2;
-            addListenersToDataSource(q73Var2);
+            t73 t73Var2 = (t73) Class.forName("com.google.android.exoplayer2.ext.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+            this.rtmpDataSource = t73Var2;
+            addListenersToDataSource(t73Var2);
         } catch (ClassNotFoundException unused) {
             Log.w(TAG, "Attempting to play RTMP stream without depending on the RTMP extension");
         } catch (Exception e) {
-            wtb.j("Error instantiating RTMP extension", e);
+            fhc.g("Error instantiating RTMP extension", e);
             return null;
         }
-        q73 q73Var3 = this.rtmpDataSource;
-        if (q73Var3 != null) {
-            return q73Var3;
+        t73 t73Var3 = this.rtmpDataSource;
+        if (t73Var3 != null) {
+            return t73Var3;
         }
-        q73 q73Var4 = this.baseDataSource;
-        this.rtmpDataSource = q73Var4;
-        return q73Var4;
+        t73 t73Var4 = this.baseDataSource;
+        this.rtmpDataSource = t73Var4;
+        return t73Var4;
     }
 
-    private q73 getStreamDataSource() {
+    private t73 getStreamDataSource() {
         if (this.streamLoadOperation == null) {
-            de4 de4Var = new de4();
-            this.streamLoadOperation = de4Var;
-            addListenersToDataSource(de4Var);
+            je4 je4Var = new je4();
+            this.streamLoadOperation = je4Var;
+            addListenersToDataSource(je4Var);
         }
         return this.streamLoadOperation;
     }
 
-    private void maybeAddListenerToDataSource(q73 q73Var, m5c m5cVar) {
-        if (q73Var != null) {
-            q73Var.addTransferListener(m5cVar);
+    private void maybeAddListenerToDataSource(t73 t73Var, t6c t6cVar) {
+        if (t73Var != null) {
+            t73Var.addTransferListener(t6cVar);
         }
     }
 
-    @Override // q73
-    public void addTransferListener(m5c m5cVar) {
-        this.baseDataSource.addTransferListener(m5cVar);
-        this.transferListeners.add(m5cVar);
-        maybeAddListenerToDataSource(this.fileDataSource, m5cVar);
-        maybeAddListenerToDataSource(this.assetDataSource, m5cVar);
-        maybeAddListenerToDataSource(this.contentDataSource, m5cVar);
-        maybeAddListenerToDataSource(this.rtmpDataSource, m5cVar);
-        maybeAddListenerToDataSource(this.dataSchemeDataSource, m5cVar);
-        maybeAddListenerToDataSource(this.rawResourceDataSource, m5cVar);
+    @Override // t73
+    public void addTransferListener(t6c t6cVar) {
+        this.baseDataSource.addTransferListener(t6cVar);
+        this.transferListeners.add(t6cVar);
+        maybeAddListenerToDataSource(this.fileDataSource, t6cVar);
+        maybeAddListenerToDataSource(this.assetDataSource, t6cVar);
+        maybeAddListenerToDataSource(this.contentDataSource, t6cVar);
+        maybeAddListenerToDataSource(this.rtmpDataSource, t6cVar);
+        maybeAddListenerToDataSource(this.dataSchemeDataSource, t6cVar);
+        maybeAddListenerToDataSource(this.rawResourceDataSource, t6cVar);
     }
 
-    @Override // q73
+    @Override // t73
     public void close() {
-        q73 q73Var = this.dataSource;
-        if (q73Var != null) {
+        t73 t73Var = this.dataSource;
+        if (t73Var != null) {
             try {
-                q73Var.close();
+                t73Var.close();
             } finally {
                 this.dataSource = null;
             }
         }
     }
 
-    @Override // q73
+    @Override // t73
     public Map<String, List<String>> getResponseHeaders() {
-        q73 q73Var = this.dataSource;
-        return q73Var == null ? Collections.EMPTY_MAP : q73Var.getResponseHeaders();
+        t73 t73Var = this.dataSource;
+        return t73Var == null ? Collections.EMPTY_MAP : t73Var.getResponseHeaders();
     }
 
-    @Override // q73
+    @Override // t73
     public Uri getUri() {
-        q73 q73Var = this.dataSource;
-        if (q73Var == null) {
+        t73 t73Var = this.dataSource;
+        if (t73Var == null) {
             return null;
         }
-        return q73Var.getUri();
+        return t73Var.getUri();
     }
 
-    @Override // q73
-    public long open(w73 w73Var) {
-        q73 fileDataSource;
-        yye.p(this.dataSource == null);
-        Uri uri = w73Var.a;
+    @Override // t73
+    public long open(z73 z73Var) {
+        t73 fileDataSource;
+        u0f.p(this.dataSource == null);
+        Uri uri = z73Var.a;
         if ("mtproto".equals(uri.getScheme())) {
-            uri = this.mtprotoUris.get(Long.parseLong(w73Var.a.toString().substring(8)));
-            v73 a = w73Var.a();
+            uri = this.mtprotoUris.get(Long.parseLong(z73Var.a.toString().substring(8)));
+            y73 a = z73Var.a();
             a.a = uri;
-            w73Var = a.a();
+            z73Var = a.a();
         }
         String scheme = uri.getScheme();
-        String str = xec.a;
+        String str = egc.a;
         String scheme2 = uri.getScheme();
         if (TextUtils.isEmpty(scheme2) || Objects.equals(scheme2, "file")) {
             String path = uri.getPath();
@@ -227,18 +227,18 @@ public final class ExtendedDefaultDataSource implements q73 {
             fileDataSource = this.baseDataSource;
             this.dataSource = fileDataSource;
         }
-        return fileDataSource.open(w73Var);
+        return fileDataSource.open(z73Var);
     }
 
-    @Override // i73
+    @Override // l73
     public int read(byte[] bArr, int i, int i2) {
-        q73 q73Var = this.dataSource;
-        q73Var.getClass();
-        return q73Var.read(bArr, i, i2);
+        t73 t73Var = this.dataSource;
+        t73Var.getClass();
+        return t73Var.read(bArr, i, i2);
     }
 
     public ExtendedDefaultDataSource(Context context, String str, int i, int i2, boolean z) {
-        this(context, new yb3(str, i, i2, z, new rn4()), (LongSparseArray<Uri>) null);
+        this(context, new bc3(str, i, i2, z, new wn4()), (LongSparseArray<Uri>) null);
     }
 
     public ExtendedDefaultDataSource(Context context, String str, boolean z) {
@@ -246,11 +246,11 @@ public final class ExtendedDefaultDataSource implements q73 {
     }
 
     @Deprecated
-    public ExtendedDefaultDataSource(Context context, m5c m5cVar, q73 q73Var, LongSparseArray<Uri> longSparseArray) {
-        this(context, q73Var, longSparseArray);
-        if (m5cVar != null) {
-            this.transferListeners.add(m5cVar);
-            q73Var.addTransferListener(m5cVar);
+    public ExtendedDefaultDataSource(Context context, t6c t6cVar, t73 t73Var, LongSparseArray<Uri> longSparseArray) {
+        this(context, t73Var, longSparseArray);
+        if (t6cVar != null) {
+            this.transferListeners.add(t6cVar);
+            t73Var.addTransferListener(t6cVar);
         }
     }
 }

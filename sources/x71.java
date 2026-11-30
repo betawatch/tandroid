@@ -17,45 +17,45 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class x71 extends FrameLayout implements hqb, nm7 {
+public abstract class x71 extends FrameLayout implements qrb, pn7 {
     public static final /* synthetic */ int H = 0;
     public boolean E;
-    public final fb F;
+    public final gb F;
     public m71 G;
     public final gd0 a;
     public final ArrayList b;
     public final FrameLayout c;
-    public final llc d;
+    public final tmc d;
     public final e e;
     public final ArrayList f;
     public e71 h;
-    public final mlc n;
+    public final umc n;
     public final v71[] r;
     public l71 s;
     public int w;
-    public final ina x;
+    public final poa x;
     public int y;
 
-    public x71(Context context, e eVar, sz4 sz4Var, ina inaVar) {
+    public x71(Context context, e eVar, n05 n05Var, poa poaVar) {
         super(context);
         this.b = new ArrayList();
         this.f = new ArrayList();
         v71[] v71VarArr = new v71[5];
         this.r = v71VarArr;
         final byte b = 1;
-        this.F = new fb(this, b);
+        this.F = new gb(this, b);
         this.e = eVar;
-        this.x = inaVar;
-        if (inaVar != null) {
+        this.x = poaVar;
+        if (poaVar != null) {
             setClipChildren(false);
             setClipToPadding(false);
         }
-        v71VarArr[0] = new v71(sc6.M0(2131750753, null), 0, new n71(this));
-        v71VarArr[1] = new v71(sc6.M0(2131748397, null), 1, new s71(this));
-        v71VarArr[2] = new v71(sc6.M0(2131745134, null), 2, new p71(this));
-        v71VarArr[3] = new v71(sc6.M0(2131748065, null), 3, new u71(this));
+        v71VarArr[0] = new v71(xd6.M0(2131750753, null), 0, new n71(this));
+        v71VarArr[1] = new v71(xd6.M0(2131748397, null), 1, new s71(this));
+        v71VarArr[2] = new v71(xd6.M0(2131745134, null), 2, new p71(this));
+        v71VarArr[3] = new v71(xd6.M0(2131748065, null), 3, new u71(this));
         int i = 0;
         while (true) {
             v71[] v71VarArr2 = this.r;
@@ -70,41 +70,41 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        mlc mlcVar = inaVar == null ? new mlc(getContext(), null) : new p99(context, eVar.getResourceProvider(), inaVar);
-        this.n = mlcVar;
-        mlcVar.setAllowDisallowInterceptTouch(false);
-        if (sz4Var != null) {
-            sz4Var.c(mlcVar);
+        umc umcVar = poaVar == null ? new umc(getContext(), null) : new va9(context, eVar.getResourceProvider(), poaVar);
+        this.n = umcVar;
+        umcVar.setAllowDisallowInterceptTouch(false);
+        if (n05Var != null) {
+            n05Var.c(umcVar);
         }
-        addView(mlcVar, que.d(-1, -1.0f, 48, 0.0f, (sz4Var == null && inaVar == null) ? 48.0f : 0.0f, 0.0f, 0.0f));
-        llc l = mlcVar.l(sz4Var != null ? -2 : 3, true);
+        addView(umcVar, rwe.d(-1, -1.0f, 48, 0.0f, (n05Var == null && poaVar == null) ? 48.0f : 0.0f, 0.0f, 0.0f));
+        tmc l = umcVar.l(n05Var != null ? -2 : 3, true);
         this.d = l;
-        frameLayout.addView(l, que.c(48.0f, -1));
-        if (sz4Var != null) {
-            frameLayout.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        frameLayout.addView(l, rwe.c(48.0f, -1));
+        if (n05Var != null) {
+            frameLayout.setPadding(hl.M(4.0f), hl.M(4.0f), hl.M(4.0f), hl.M(4.0f));
         }
-        addView(frameLayout, que.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        mlcVar.setAdapter(new i71(this, context, sz4Var, eVar, inaVar));
+        addView(frameLayout, rwe.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        umcVar.setAdapter(new i71(this, context, n05Var, eVar, poaVar));
         LinearLayout linearLayout = new LinearLayout(context);
-        nrb.h(pqb.d6, null, linearLayout);
+        vsb.h(xrb.d6, null, linearLayout);
         linearLayout.setAlpha(0.0f);
         linearLayout.setClickable(true);
-        addView(linearLayout, que.c(48.0f, -1));
-        gl.U3(linearLayout, false, 1.0f, true, false);
+        addView(linearLayout, rwe.c(48.0f, -1));
+        hl.U3(linearLayout, false, 1.0f, true, false);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         gd0 gd0Var = new gd0(true);
         this.a = gd0Var;
         imageView.setImageDrawable(gd0Var);
-        int i2 = pqb.y8;
-        gd0Var.a(pqb.w0(null, i2, false));
-        int i3 = pqb.z8;
-        hf0 f0 = pqb.f0(pqb.w0(null, i3, false), 1, -1);
-        jrb M = nrb.M(i3);
+        int i2 = xrb.y8;
+        gd0Var.a(xrb.w0(null, i2, false));
+        int i3 = xrb.z8;
+        hf0 f0 = xrb.f0(xrb.w0(null, i3, false), 1, -1);
+        rsb M = vsb.M(i3);
         imageView.setBackground(f0);
-        nrb.j(imageView, f0, null, M, null);
-        imageView.setContentDescription(sc6.M0(2131751998, null));
-        linearLayout.addView(imageView, new LinearLayout.LayoutParams(gl.M(54.0f), -1));
+        vsb.j(imageView, f0, null, M, null);
+        imageView.setContentDescription(xd6.M0(2131751998, null));
+        linearLayout.addView(imageView, new LinearLayout.LayoutParams(hl.M(54.0f), -1));
         this.b.add(imageView);
         final byte b2 = 0;
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: f71
@@ -128,26 +128,26 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
                 }
             }
         });
-        hn hnVar = new hn(context, true, true, true);
-        hnVar.setTextSize(gl.M(18.0f));
-        hnVar.setTypeface(gl.o());
-        nrb.U(hnVar, i2, null);
-        linearLayout.addView(hnVar, que.m(1.0f, 0, -1, 18, 0, 0));
-        this.b.add(hnVar);
-        r7 r7Var = new r7(context, null, pqb.w0(null, i3, false), pqb.w0(null, i2, false), false, null);
+        in inVar = new in(context, true, true, true);
+        inVar.setTextSize(hl.M(18.0f));
+        inVar.setTypeface(hl.o());
+        vsb.U(inVar, i2, null);
+        linearLayout.addView(inVar, rwe.m(1.0f, 0, -1, 18, 0, 0));
+        this.b.add(inVar);
+        r7 r7Var = new r7(context, null, xrb.w0(null, i3, false), xrb.w0(null, i2, false), false, null);
         r7Var.setIcon(R.drawable.msg_clear);
         if (r7Var.getBackground() != null) {
             Drawable background = r7Var.getBackground();
-            jrb M2 = nrb.M(i3);
+            rsb M2 = vsb.M(i3);
             r7Var.setBackground(background);
-            nrb.j(r7Var, background, null, M2, null);
+            vsb.j(r7Var, background, null, M2, null);
         }
         if (r7Var.getIconView() != null) {
-            nrb.s(r7Var.getIconView(), i2, null, PorterDuff.Mode.SRC_IN);
+            vsb.s(r7Var.getIconView(), i2, null, PorterDuff.Mode.SRC_IN);
         }
-        r7Var.setContentDescription(sc6.M0(2131751555, null));
+        r7Var.setContentDescription(xd6.M0(2131751555, null));
         r7Var.setDuplicateParentStateEnabled(false);
-        linearLayout.addView(r7Var, new LinearLayout.LayoutParams(gl.M(54.0f), -1));
+        linearLayout.addView(r7Var, new LinearLayout.LayoutParams(hl.M(54.0f), -1));
         this.b.add(r7Var);
         r7Var.setOnClickListener(new View.OnClickListener(this) { // from class: f71
             public final /* synthetic */ x71 b;
@@ -172,22 +172,22 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
         });
     }
 
-    public final l99 a(View view) {
+    public final ra9 a(View view) {
         if (view == null) {
             return null;
         }
-        return view instanceof w71 ? ((w71) view).a : (l99) view;
+        return view instanceof w71 ? ((w71) view).a : (ra9) view;
     }
 
     public final void b(d71 d71Var, o71 o71Var) {
-        l99 listView = getListView();
+        ra9 listView = getListView();
         if (o71Var.e == 2) {
             if (!(listView.getAdapter() instanceof p71)) {
                 return;
             }
-            PhotoViewer q0 = PhotoViewer.q0();
+            PhotoViewer r0 = PhotoViewer.r0();
             e eVar = this.e;
-            q0.T1(null, eVar, null);
+            r0.T1(null, eVar, null);
             l71 l71Var = this.s;
             if (l71Var == null) {
                 l71Var = new l71(this);
@@ -199,34 +199,34 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
             String lowerCase = file.getName().toLowerCase();
             if (file.getName().endsWith("mp4") || file.getName().endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
                 ArrayList arrayList = new ArrayList();
-                arrayList.add(new rp6(0, file2.getPath(), 0, d71Var.d == 1, 0, 0));
-                PhotoViewer.q0().o1(arrayList, 0, -1, false, this.s, null);
+                arrayList.add(new uq6(0, file2.getPath(), 0, d71Var.d == 1, 0, 0));
+                PhotoViewer.r0().o1(arrayList, 0, -1, false, this.s, null);
             } else {
-                gl.t2(file2, file2.getName(), null, eVar.getParentActivity(), null, false);
+                hl.t2(file2, file2.getName(), null, eVar.getParentActivity(), null, false);
             }
         }
         if (o71Var.e == 3) {
             if (!MediaController.z().H(d71Var.f)) {
-                MediaController.z().W(d71Var.f);
+                MediaController.z().V(d71Var.f);
             } else if (MediaController.z().G()) {
-                MediaController.z().W(d71Var.f);
+                MediaController.z().V(d71Var.f);
             } else {
-                MediaController.z().V(d71Var.f, true);
+                MediaController.z().U(d71Var.f, true);
             }
         }
     }
 
-    public final void c(q71 q71Var, s71 s71Var, l99 l99Var) {
+    public final void c(q71 q71Var, s71 s71Var, ra9 ra9Var) {
         ArrayList arrayList = s71Var.e;
-        PhotoViewer.q0().T1(null, this.e, null);
+        PhotoViewer.r0().T1(null, this.e, null);
         l71 l71Var = this.s;
         if (l71Var == null) {
             l71Var = new l71(this);
             this.s = l71Var;
         }
-        l71Var.a = l99Var;
+        l71Var.a = ra9Var;
         if (arrayList.indexOf(q71Var) >= 0) {
-            PhotoViewer.q0().o1(s71Var.r, arrayList.indexOf(q71Var), -1, false, this.s, null);
+            PhotoViewer.r0().o1(s71Var.r, arrayList.indexOf(q71Var), -1, false, this.s, null);
         }
     }
 
@@ -268,14 +268,14 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
             }
         }
         int size = arrayList2.size();
-        mlc mlcVar = this.n;
+        umc umcVar = this.n;
         if (size == 1 && this.h.a) {
             this.d.setVisibility(8);
-            ((ViewGroup.MarginLayoutParams) mlcVar.getLayoutParams()).topMargin = 0;
+            ((ViewGroup.MarginLayoutParams) umcVar.getLayoutParams()).topMargin = 0;
         }
         int size2 = arrayList.size();
         int size3 = arrayList2.size();
-        ina inaVar = this.x;
+        poa poaVar = this.x;
         if (size2 == size3) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 if (((v71) arrayList.get(i2)).b == ((v71) arrayList2.get(i2)).b) {
@@ -285,39 +285,39 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
                 j71 j71Var = ((v71) arrayList2.get(i3)).c;
                 ((v71) arrayList2.get(i3)).c.F();
             }
-            if (inaVar == null) {
-                inaVar.s();
+            if (poaVar == null) {
+                poaVar.s();
                 return;
             }
             return;
         }
-        mlcVar.E(inaVar == null);
+        umcVar.E(poaVar == null);
         while (i3 < arrayList2.size()) {
         }
-        if (inaVar == null) {
+        if (poaVar == null) {
         }
     }
 
     public final void e() {
         int i = 0;
         while (true) {
-            mlc mlcVar = this.n;
-            if (i >= mlcVar.getViewPages().length) {
+            umc umcVar = this.n;
+            if (i >= umcVar.getViewPages().length) {
                 return;
             }
-            l99 a = a(mlcVar.getViewPages()[i]);
+            ra9 a = a(umcVar.getViewPages()[i]);
             if (a != null) {
-                gl.W3(a);
+                hl.W3(a);
             }
             i++;
         }
     }
 
-    public l99 getListView() {
+    public ra9 getListView() {
         return a(this.n.getCurrentView());
     }
 
-    public mlc getViewPager() {
+    public umc getViewPager() {
         return this.n;
     }
 
@@ -351,17 +351,17 @@ public abstract class x71 extends FrameLayout implements hqb, nm7 {
         this.y = i;
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         try {
-            this.a.a(pqb.w0(null, pqb.y8, false));
+            this.a.a(xrb.w0(null, xrb.y8, false));
             invalidate();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

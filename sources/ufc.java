@@ -1,59 +1,29 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ufc extends c4 {
-    public static final Parcelable.Creator<ufc> CREATOR = new exd(7);
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ufc extends tr4 {
+    public final l7 L;
+    public final /* synthetic */ vfc M;
 
-    public ufc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ufc(vfc vfcVar, Context context, trb trbVar) {
+        super(context, trbVar);
+        this.M = vfcVar;
+        l7 l7Var = this.r;
+        this.L = l7Var;
+        l7Var.setImeOptions(268435459);
+        l7Var.setHint(xd6.M0(2131742983, null));
+        l7Var.addTextChangedListener(new xj6(this, (byte) 22));
+        l7Var.setOnEditorActionListener(new j(this, (byte) 28));
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ufc)) {
-            return false;
-        }
-        ufc ufcVar = (ufc) obj;
-        return sd1.d(this.a, ufcVar.a) && sd1.d(this.b, ufcVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.F0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

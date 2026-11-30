@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class gyd {
-    public static final Object a(vx2 vx2Var, Object obj, Object obj2, ft4 ft4Var, ix2 ix2Var) {
-        Object c = ukd.c(vx2Var, obj2);
-        try {
-            tsa tsaVar = new tsa(ix2Var, vx2Var);
-            iac.a(2, ft4Var);
-            Object invoke = ft4Var.invoke(obj, tsaVar);
-            ukd.a(vx2Var, c);
-            if (invoke == ey2.a) {
-                ix2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            ukd.a(vx2Var, c);
-            throw th;
+public final class gyd implements cu7 {
+    public static final gyd a = new gyd();
+
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

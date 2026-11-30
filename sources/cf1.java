@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cf1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class cf1 implements RequestDelegate {
                 if (tLObject != null) {
                     final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
                     final byte b3 = 1;
-                    gl.d3(new Runnable() { // from class: af1
+                    hl.d3(new Runnable() { // from class: af1
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b4 = b3;
@@ -62,12 +62,12 @@ public final /* synthetic */ class cf1 implements RequestDelegate {
                 break;
             case 2:
                 yf1Var.getClass();
-                gl.d3(new a31(yf1Var, tLObject, (byte) 19));
+                hl.d3(new a31(yf1Var, tLObject, (byte) 19));
                 break;
             case 3:
                 if (tLObject != null) {
                     final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    gl.d3(new Runnable() { // from class: af1
+                    hl.d3(new Runnable() { // from class: af1
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b4 = b2;
@@ -87,7 +87,7 @@ public final /* synthetic */ class cf1 implements RequestDelegate {
                 }
                 break;
             default:
-                gl.d3(new tu0(yf1Var, tL_error, tLObject, (byte) 16));
+                hl.d3(new tu0(yf1Var, tL_error, tLObject, (byte) 16));
                 break;
         }
     }

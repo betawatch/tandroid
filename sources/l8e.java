@@ -1,69 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+
 /* loaded from: classes.dex */
-public final class l8e extends bve {
-    private static final l8e zzf;
-    private static volatile r3f zzg;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
+public final class l8e extends AbstractList implements uvd, RandomAccess {
+    public final jvd a;
 
-    static {
-        l8e l8eVar = new l8e();
-        zzf = l8eVar;
-        bve.g(l8e.class, l8eVar);
+    public l8e(jvd jvdVar) {
+        this.a = jvdVar;
     }
 
-    public static k8e k() {
-        return (k8e) ((xue) zzf.d(5));
+    @Override // uvd
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, r3f] */
-    @Override // bve
-    public final Object d(int i) {
-        r3f r3fVar;
-        switch (y9e.a[i - 1]) {
-            case 1:
-                return new l8e();
-            case 2:
-                return new k8e(zzf);
-            case 3:
-                return new g4f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                r3f r3fVar2 = zzg;
-                if (r3fVar2 != null) {
-                    return r3fVar2;
-                }
-                synchronized (l8e.class) {
-                    r3f r3fVar3 = zzg;
-                    r3fVar = r3fVar3;
-                    if (r3fVar3 == null) {
-                        ?? wueVar = new wue();
-                        zzg = wueVar;
-                        r3fVar = wueVar;
-                    }
-                }
-                return r3fVar;
-            case 6:
-                return (byte) 1;
-            default:
-                m6d.a();
-            case 7:
-                return null;
-        }
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
     }
 
-    public final void j(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        lld lldVar = new lld((byte) 2);
+        lldVar.b = this.a.iterator();
+        return lldVar;
     }
 
-    public final void m(String str) {
-        this.zzc |= 2;
-        this.zze = str;
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        m8e m8eVar = new m8e((byte) 0);
+        m8eVar.b = this.a.listIterator(i);
+        return m8eVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // uvd
+    public final uvd g() {
+        return this;
     }
 }

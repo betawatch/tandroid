@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class z80 extends wz2 {
+public final class z80 extends xz2 {
     public final String a;
     public final String b;
     public final long c;
@@ -17,8 +17,8 @@ public final class z80 extends wz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof wz2) {
-            z80 z80Var = (z80) ((wz2) obj);
+        if (obj instanceof xz2) {
+            z80 z80Var = (z80) ((xz2) obj);
             if (this.a.equals(z80Var.a) && this.b.equals(z80Var.b) && this.c == z80Var.c) {
                 return true;
             }
@@ -38,6 +38,6 @@ public final class z80 extends wz2 {
         sb.append(", code=");
         sb.append(this.b);
         sb.append(", address=");
-        return uv6.p(sb, this.c, "}");
+        return uv6.q(sb, this.c, "}");
     }
 }

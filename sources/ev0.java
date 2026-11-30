@@ -1,27 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ev0 implements gfc {
+public final /* synthetic */ class ev0 implements ngc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hu3 b;
+    public final /* synthetic */ lu3 b;
 
-    public /* synthetic */ ev0(hu3 hu3Var, byte b) {
+    public /* synthetic */ ev0(lu3 lu3Var, byte b) {
         this.a = b;
-        this.b = hu3Var;
+        this.b = lu3Var;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
-        hu3 hu3Var = this.b;
+        lu3 lu3Var = this.b;
         switch (b) {
             case 0:
-                gl.u1(hu3Var);
-                gl.e3((Runnable) obj, 80L);
+                hl.u1(lu3Var);
+                hl.e3((Runnable) obj, 80L);
                 break;
             default:
-                hu3Var.H(((Integer) obj).intValue());
+                lu3Var.H(((Integer) obj).intValue());
                 break;
         }
     }

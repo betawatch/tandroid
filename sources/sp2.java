@@ -1,183 +1,127 @@
 // default package
 
-import java.util.AbstractMap;
+import j$.util.Objects;
+import java.util.AbstractSet;
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class sp2 implements Iterator {
-    public final /* synthetic */ byte a = 0;
-    public int b;
-    public int c;
-    public int d;
-    public final /* synthetic */ AbstractMap e;
+public final class sp2 extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vp2 b;
 
-    public sp2(up2 up2Var, byte b) {
-        this.e = up2Var;
-        this.b = up2Var.f;
-        this.c = up2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
+    public /* synthetic */ sp2(vp2 vp2Var, byte b) {
+        this.a = b;
+        this.b = vp2Var;
     }
 
-    public abstract Object a(int i);
-
-    public abstract Object b(int i);
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.c >= 0) {
-                }
-                break;
-            case 1:
-                if (this.c >= 0) {
-                }
-                break;
-            default:
-                if (this.c >= 0) {
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
         byte b = this.a;
-        AbstractMap abstractMap = this.e;
-        Object obj = null;
+        vp2 vp2Var = this.b;
         switch (b) {
             case 0:
-                up2 up2Var = (up2) abstractMap;
-                if (up2Var.f != this.b) {
-                    ag.b();
-                    break;
-                } else if (!hasNext()) {
-                    kr5.n();
-                    break;
-                } else {
-                    int i = this.c;
-                    this.d = i;
-                    obj = a(i);
-                    int i2 = this.c + 1;
-                    this.c = i2 < up2Var.h ? i2 : -1;
-                    break;
-                }
-            case 1:
-                up2 up2Var2 = (up2) abstractMap;
-                if (up2Var2.f != this.b) {
-                    ag.b();
-                    break;
-                } else if (!hasNext()) {
-                    kr5.n();
-                    break;
-                } else {
-                    int i3 = this.c;
-                    this.d = i3;
-                    obj = b(i3);
-                    int i4 = this.c + 1;
-                    this.c = i4 < up2Var2.h ? i4 : -1;
-                    break;
-                }
+                vp2Var.clear();
+                break;
             default:
-                up2 up2Var3 = (up2) abstractMap;
-                if (up2Var3.f != this.b) {
-                    ag.b();
-                    break;
-                } else if (!hasNext()) {
-                    kr5.n();
-                    break;
-                } else {
-                    int i5 = this.c;
-                    this.d = i5;
-                    obj = b(i5);
-                    int i6 = this.c + 1;
-                    this.c = i6 < up2Var3.h ? i6 : -1;
-                    break;
-                }
+                vp2Var.clear();
+                break;
         }
-        return obj;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
         byte b = this.a;
-        AbstractMap abstractMap = this.e;
+        vp2 vp2Var = this.b;
         switch (b) {
             case 0:
-                up2 up2Var = (up2) abstractMap;
-                if (up2Var.f != this.b) {
-                    ag.b();
-                    break;
-                } else {
-                    yye.o("no calls to next() since the last call to remove()", this.d >= 0);
-                    this.b += 32;
-                    int i = this.d;
-                    Object obj = up2.w;
-                    up2Var.remove(up2Var.g(i));
-                    this.c--;
-                    this.d = -1;
-                    break;
+                Map d = vp2Var.d();
+                if (d != null) {
+                    return d.entrySet().contains(obj);
                 }
-            case 1:
-                up2 up2Var2 = (up2) abstractMap;
-                int i2 = up2Var2.f;
-                int i3 = this.b;
-                if (i2 != i3) {
-                    ag.b();
-                    break;
-                } else {
-                    int i4 = this.d;
-                    if (!(i4 >= 0)) {
-                        wtb.i("no calls to next() since the last call to remove()");
-                        break;
-                    } else {
-                        this.b = i3 + 32;
-                        Object[] objArr = up2Var2.d;
-                        objArr.getClass();
-                        up2Var2.remove(objArr[i4]);
-                        this.c--;
-                        this.d = -1;
-                        break;
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int f = vp2Var.f(entry.getKey());
+                    if (f != -1 && mze.a(vp2Var.l(f), entry.getValue())) {
+                        return true;
                     }
                 }
+                return false;
             default:
-                up2 up2Var3 = (up2) abstractMap;
-                int i5 = up2Var3.f;
-                int i6 = this.b;
-                if (i5 != i6) {
-                    ag.b();
-                    break;
-                } else {
-                    int i7 = this.d;
-                    if (!(i7 >= 0)) {
-                        wtb.i("no calls to next() since the last call to remove()");
-                        break;
-                    } else {
-                        this.b = i6 + 32;
-                        Object[] objArr2 = up2Var3.d;
-                        objArr2.getClass();
-                        up2Var3.remove(objArr2[i7]);
-                        this.c--;
-                        this.d = -1;
-                        break;
-                    }
-                }
+                return vp2Var.containsKey(obj);
         }
     }
 
-    public sp2(up2 up2Var, char c) {
-        this.e = up2Var;
-        this.b = up2Var.f;
-        this.c = up2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        vp2 vp2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = vp2Var.d();
+                return d != null ? d.entrySet().iterator() : new rp2(vp2Var, (byte) 1);
+            default:
+                Map d2 = vp2Var.d();
+                return d2 != null ? d2.keySet().iterator() : new rp2(vp2Var, (byte) 0);
+        }
     }
 
-    public sp2(up2 up2Var) {
-        this.e = up2Var;
-        this.b = up2Var.f;
-        this.c = up2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        vp2 vp2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = vp2Var.d();
+                if (d == null) {
+                    if (obj instanceof Map.Entry) {
+                        Map.Entry entry = (Map.Entry) obj;
+                        if (!vp2Var.i()) {
+                            int e = vp2Var.e();
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            Object obj2 = vp2Var.b;
+                            Objects.requireNonNull(obj2);
+                            int[] iArr = vp2Var.c;
+                            Objects.requireNonNull(iArr);
+                            Object[] objArr = vp2Var.d;
+                            Objects.requireNonNull(objArr);
+                            Object[] objArr2 = vp2Var.e;
+                            Objects.requireNonNull(objArr2);
+                            int c = f2e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                            if (c != -1) {
+                                vp2Var.h(c, e);
+                                vp2Var.h--;
+                                vp2Var.f += 32;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    break;
+                }
+                break;
+            default:
+                Map d2 = vp2Var.d();
+                if (d2 == null) {
+                    if (vp2Var.j(obj) != vp2.w) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        vp2 vp2Var = this.b;
+        switch (b) {
+        }
+        return vp2Var.size();
     }
 }

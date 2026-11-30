@@ -1,15 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kdc extends ul {
-    @Override // ul, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, gl.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+public final /* synthetic */ class kdc implements lgc, mgc {
+    public final /* synthetic */ ldc a;
+
+    @Override // mgc
+    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.b0(accVar, view));
+    }
+
+    @Override // lgc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.a0((acc) obj, (View) obj2);
     }
 }

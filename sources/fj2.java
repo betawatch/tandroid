@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.app.Activity;
+import android.widget.LinearLayout;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class fj2 implements lpa {
-    public final /* synthetic */ dj2 a;
-    public final /* synthetic */ hj2 b;
+public final class fj2 extends LinearLayout {
+    public final /* synthetic */ ij2 a;
 
-    public fj2(hj2 hj2Var, dj2 dj2Var) {
-        this.b = hj2Var;
-        this.a = dj2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fj2(ij2 ij2Var, Activity activity) {
+        super(activity);
+        this.a = ij2Var;
     }
 
-    @Override // lpa
-    public final void l(int i) {
-        hj2 hj2Var = this.b;
-        hj2Var.t1 = i;
-        hj2Var.F0(true);
-    }
-
-    @Override // lpa
-    public final void n() {
-        int measuredHeight = this.b.n1.getMeasuredHeight();
-        dj2 dj2Var = this.a;
-        dj2Var.z(0 - dj2Var.getScrollX(), measuredHeight - dj2Var.getScrollY(), false);
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.E0();
     }
 }

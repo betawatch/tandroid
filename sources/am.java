@@ -1,42 +1,81 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class am extends AnimatorListenerAdapter {
+public final /* synthetic */ class am implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gm b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ am(gm gmVar, byte b) {
+    public /* synthetic */ am(Object obj, float f, float f2, float f3, float f4, byte b) {
         this.a = b;
-        this.b = gmVar;
+        this.f = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        Runnable runnable;
-        Runnable runnable2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        gm gmVar = this.b;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                gmVar.scaleAnimator = null;
-                gm.lockPositionChanging = false;
+                hm hmVar = (hm) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hmVar.lastDrawnCy = hl.S1(f4, f3, floatValue);
+                hmVar.lastDrawnCx = hl.S1(f2, f, floatValue);
                 break;
             case 1:
-                gmVar.scaleAnimator = null;
-                runnable = gmVar.removedAction;
-                if (runnable != null) {
-                    runnable2 = gmVar.removedAction;
-                    runnable2.run();
-                    gmVar.removedAction = null;
-                    break;
+                wk1 wk1Var = (wk1) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wk1Var.k = se4.A(f3, f4, floatValue2, f4);
+                wk1Var.l = se4.A(f, f2, floatValue2, f2);
+                wk1Var.a.a(f3, f, false);
+                break;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                int i = ChatActivityEnterView.X7;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float A = se4.A(f3, f4, floatValue3, f4);
+                vba vbaVar = chatActivityEnterView.q0;
+                if (vbaVar != null) {
+                    vbaVar.setAlpha(((f - f2) * floatValue3) + f2);
+                    chatActivityEnterView.q0.setTranslationX(A);
                 }
+                chatActivityEnterView.R0.setTranslationX(A);
+                chatActivityEnterView.H = A;
+                chatActivityEnterView.B2();
+                break;
+            case 3:
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                au4 au4Var = ((lm3) ((km3) obj).b).a;
+                au4Var.d = se4.A(f3, f4, floatValue4, f4);
+                au4Var.i = se4.A(f, f2, floatValue4, f2);
                 break;
             default:
-                gmVar.moveAnimator = null;
+                zb1 zb1Var = (zb1) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fs9 fs9Var = zb1Var.a;
+                fs9Var.setScaleX(hl.S1(f4, f3, floatValue5));
+                fs9Var.setScaleY(hl.S1(f4, f3, floatValue5));
+                fs9Var.setTranslationX(f2 * floatValue5);
+                fs9Var.setTranslationY(f * floatValue5);
+                float f5 = 1.0f - floatValue5;
+                fs9Var.setAlpha(f5);
+                zb1Var.s = f5;
+                zb1Var.invalidate();
                 break;
         }
     }

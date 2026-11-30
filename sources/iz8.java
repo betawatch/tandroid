@@ -1,158 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import org.telegram.messenger.beta.R;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class iz8 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
-    public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class iz8 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public iz8(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = b00.e(context, R.drawable.outline_shield_plain_24);
-        this.b = b00.e(context, R.drawable.outline_shield_check);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
+    public iz8(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(dp1.A(2, bounds.centerX(), drawable), dp1.y(2, bounds.centerY(), drawable), dp1.w(2, bounds.centerX(), drawable), dp1.i(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            this.g = this.h ? 1.0f : 0.0f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        invalidateSelf();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00b6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.f;
-        this.f = elapsedRealtime;
-        boolean z2 = this.i;
-        Drawable drawable = this.a;
-        if (!z2) {
-            a(drawable);
-            drawable.draw(canvas);
-        } else if (!this.h || this.g != 1.0f) {
-            a(drawable);
-            drawable.draw(canvas);
-            int i = (int) ((1.0f - this.g) * 255.0f);
-            Paint paint = this.c;
-            paint.setAlpha(i);
-            this.e += (int) ((360 * j) / 1000.0f);
-            int width = getBounds().width();
-            int height = getBounds().height();
-            int M = gl.M(4.0f);
-            RectF rectF = this.d;
-            rectF.set((width / 2) - M, (height / 2) - M, r0 + M + M, r4 + M + M);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, this.e - 90, 90.0f, false, paint);
-            invalidateSelf();
-            if (this.i && (this.h || this.g != 0.0f)) {
-                int i2 = (int) (this.g * 255.0f);
-                Drawable drawable2 = this.b;
-                drawable2.setAlpha(i2);
-                a(drawable2);
-                drawable2.draw(canvas2);
-            }
-            z = this.h;
-            float f = this.g;
-            if (z) {
-                if (f != 0.0f) {
-                    float f2 = f - (j / 300.0f);
-                    this.g = f2;
-                    if (f2 < 0.0f) {
-                        this.g = 0.0f;
-                    }
-                    invalidateSelf();
-                    return;
-                }
-                return;
-            }
-            if (f != 1.0f) {
-                float f3 = (j / 300.0f) + f;
-                this.g = f3;
-                if (f3 > 1.0f) {
-                    this.g = 1.0f;
-                }
-                invalidateSelf();
-                return;
-            }
-            return;
+        if (!(obj instanceof iz8)) {
+            return false;
         }
-        canvas2 = canvas;
-        if (this.i) {
-            int i22 = (int) (this.g * 255.0f);
-            Drawable drawable22 = this.b;
-            drawable22.setAlpha(i22);
-            a(drawable22);
-            drawable22.draw(canvas2);
-        }
-        z = this.h;
-        float f4 = this.g;
-        if (z) {
-        }
+        iz8 iz8Var = (iz8) obj;
+        return Objects.equals(this.a, iz8Var.a) && Objects.equals(this.b, iz8Var.b) && Objects.equals(this.c, iz8Var.c) && Objects.equals(this.d, iz8Var.d) && Objects.equals(this.e, iz8Var.e);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

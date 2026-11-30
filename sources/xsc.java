@@ -1,18 +1,45 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class xsc {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ TL_wallet.nftItem b;
-    public final /* synthetic */ otc c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xsc implements et3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dtc b;
 
-    public xsc(otc otcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = otcVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public /* synthetic */ xsc(dtc dtcVar, byte b) {
+        this.a = b;
+        this.b = dtcVar;
+    }
+
+    @Override // et3
+    public final void a(pta ptaVar, float f, float f2) {
+        byte b = this.a;
+        dtc dtcVar = this.b;
+        switch (b) {
+            case 0:
+                dtcVar.C = f;
+                dtcVar.a.invalidate();
+                break;
+            case 1:
+                dtcVar.c0 = f;
+                fl1 fl1Var = dtcVar.a;
+                fl1Var.invalidate();
+                if (fl1Var.getParent() instanceof View) {
+                    ((View) fl1Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                dtcVar.a0 = f;
+                fl1 fl1Var2 = dtcVar.a;
+                fl1Var2.invalidate();
+                if (fl1Var2.getParent() instanceof View) {
+                    ((View) fl1Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,35 +1,44 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gn3 implements Runnable {
+public final /* synthetic */ class gn3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ln3 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ on3 b;
 
-    public /* synthetic */ gn3(ln3 ln3Var, String str, byte b) {
+    public /* synthetic */ gn3(on3 on3Var, byte b) {
         this.a = b;
-        this.b = ln3Var;
-        this.c = str;
+        this.b = on3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        String str = this.c;
-        ln3 ln3Var = this.b;
+        on3 on3Var = this.b;
         switch (b) {
             case 0:
-                ln3Var.D(str);
+                d dVar = on3Var.f;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = dVar.a;
+                chatActivityEnterView.A1 = floatValue;
+                chatActivityEnterView.x2();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                on3Var.c0 = floatValue2;
+                on3Var.f.e(floatValue2);
                 break;
             default:
-                ln3Var.L = str;
-                mm3 mm3Var = new mm3(i6c.F0(i6c.K0(str, null, null)), 0L, null, false);
-                mm3Var.e = str;
-                mm3Var.f = R.drawable.outline_ai_translate2;
-                ln3Var.c(mm3Var);
+                on3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ut1 ut1Var = on3Var.F0;
+                if (ut1Var != null && !ut1Var.e0()) {
+                    on3Var.F0.c0();
+                    break;
+                }
                 break;
         }
     }

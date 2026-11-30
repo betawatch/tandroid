@@ -2,9 +2,9 @@
 
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h02 implements dfc {
+public final /* synthetic */ class h02 implements kgc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ KeyEvent.Callback b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class h02 implements dfc {
         this.b = callback;
     }
 
-    @Override // dfc
+    @Override // kgc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
         KeyEvent.Callback callback = this.b;
@@ -41,7 +41,7 @@ public final /* synthetic */ class h02 implements dfc {
                 mb1Var.d();
                 mb1Var.k(true);
                 jb1 jb1Var = wb1Var.d0;
-                gl.r(jb1Var);
+                hl.r(jb1Var);
                 jb1Var.run();
                 break;
         }

@@ -1,77 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class cp7 extends ArrayList {
-    public HashSet a;
+public final class cp7 {
+    public float a;
+    public float b;
+    public pta c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ ep7 f;
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
-        }
-        return false;
+    public cp7(ep7 ep7Var, float f, float f2) {
+        this.f = ep7Var;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            if (add(it.next())) {
-                z = true;
+    public final void a(float f) {
+        this.b = f;
+        if (this.c == null) {
+            pta ptaVar = new pta(new yl4(this.a));
+            this.c = ptaVar;
+            ptaVar.m = dp1.j(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new h10(this, (byte) 8));
+            this.c.a(new iw0(this, (byte) 5));
+        }
+        pta ptaVar2 = this.c;
+        if (!ptaVar2.f) {
+            float f2 = this.a;
+            if (f2 == f) {
+                return;
             }
+            ptaVar2.b = f2;
+            ptaVar2.c = true;
         }
-        return z;
+        boolean z = f > this.a;
+        this.d = z;
+        ptaVar2.c(z ? f + 0.004f : f - 0.004f);
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        this.a.clear();
-        super.clear();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
-        }
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
-        }
-        return remove;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final boolean b() {
+        pta ptaVar = this.c;
+        return ptaVar != null && ptaVar.f;
     }
 }

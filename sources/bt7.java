@@ -1,36 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class bt7 extends c4 {
-    public static final Parcelable.Creator<bt7> CREATOR = new knf((byte) 3);
-    public final int a;
-    public final String b;
-    public final CommonWalletObject c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class bt7 {
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public TLRPC.Document e;
+    public String f;
+    public String g;
 
-    public bt7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
-        this.a = i;
-        this.b = str2;
-        if (i >= 3) {
-            this.c = commonWalletObject;
-            return;
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
         }
-        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
-        commonWalletObject2.a = str;
-        this.c = commonWalletObject2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.k(parcel, 4, this.c, i);
-        a1f.s(parcel, r);
+        TLRPC.Document document = this.e;
+        if (document == null) {
+            return null;
+        }
+        String str = document.file_name_fixed;
+        String B = zc4.B(document);
+        if (B == null) {
+            return null;
+        }
+        String lowerCase = B.toLowerCase();
+        if (!str.endsWith(lowerCase)) {
+            str = uv6.o(str, ".", lowerCase);
+        }
+        File file = new File(hl.E0(), str);
+        if (!file.exists()) {
+            try {
+                zc4.H(i);
+                hl.E(zc4.J(this.e), file);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return Uri.fromFile(file);
     }
 }

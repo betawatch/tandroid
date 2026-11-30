@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public abstract class g11 {
     public static boolean a = true;
     public static final boolean b;
@@ -39,7 +39,7 @@ public abstract class g11 {
             Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: f11
                 @Override // java.lang.Thread.UncaughtExceptionHandler
                 public final void uncaughtException(Thread thread, Throwable th) {
-                    yc4.i(th, false);
+                    ed4.i(th, false);
                     Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
                     if (uncaughtExceptionHandler != null) {
                         uncaughtExceptionHandler.uncaughtException(thread, th);
@@ -59,30 +59,30 @@ public abstract class g11 {
     }
 
     public static boolean b() {
-        cr8 cr8Var;
+        ls8 ls8Var;
         if (di0.n) {
             return true;
         }
         a.t();
         a();
         a.q();
-        if (di0.h().j() && (cr8Var = di0.l) != null) {
-            ArrayList arrayList = cr8Var.h;
+        if (di0.h().j() && (ls8Var = di0.l) != null) {
+            ArrayList arrayList = ls8Var.h;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                ArrayList arrayList2 = ((br8) obj).b.a;
+                ArrayList arrayList2 = ((ks8) obj).b.a;
                 int size2 = arrayList2.size();
                 int i3 = 0;
                 while (i3 < size2) {
                     Object obj2 = arrayList2.get(i3);
                     i3++;
-                    ar8 ar8Var = (ar8) obj2;
-                    Iterator it = ce7.s1(pdc.t0).l4.I3.f.iterator();
+                    js8 js8Var = (js8) obj2;
+                    Iterator it = ef7.s1(wec.t0).l4.J3.f.iterator();
                     while (it.hasNext()) {
-                        if (Objects.equals(ar8Var.c, (String) it.next())) {
+                        if (Objects.equals(js8Var.c, (String) it.next())) {
                             return true;
                         }
                     }

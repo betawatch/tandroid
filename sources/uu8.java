@@ -1,53 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class uu8 implements j05, tz4 {
-    public final ll0 a;
+public final class uu8 implements hfb {
+    public final /* synthetic */ ProfileActivity a;
 
-    public uu8(ll0 ll0Var) {
-        this.a = ll0Var;
+    public uu8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // tz4
-    public final int a() {
-        return ((tz4) b()).a();
+    @Override // hfb
+    public final lfb b(long j) {
+        ProfileActivity profileActivity = this.a;
+        if (j != profileActivity.a()) {
+            return null;
+        }
+        profileActivity.f0.setRoundRadiusForExpand((int) hl.S1(profileActivity.l2(), 0.0f, profileActivity.l2));
+        wt8 wt8Var = profileActivity.f0;
+        boolean c0 = gd2.c0(profileActivity.F2);
+        if (wt8Var == null || wt8Var.getRootView() == null) {
+            return null;
+        }
+        float scaleX = ((View) wt8Var.getParent()).getScaleX();
+        float f = wt8Var.getImageReceiver().N0 * scaleX;
+        float f2 = c0 ? 0.32f * f : f;
+        jfb jfbVar = new jfb(wt8Var, (byte) 0);
+        float[] fArr = new float[2];
+        wt8Var.getRootView().getLocationOnScreen(new int[2]);
+        hl.q1(wt8Var, (ViewGroup) wt8Var.getRootView(), fArr);
+        float f3 = (wt8Var.getImageReceiver().L0 * scaleX) + r4[0] + fArr[0];
+        float f4 = (wt8Var.getImageReceiver().M0 * scaleX) + r4[1] + fArr[1];
+        jfbVar.c.set(f3, f4, f3 + f, f + f4);
+        jfbVar.e = wt8Var.getImageReceiver();
+        jfbVar.b = f2;
+        return jfbVar;
     }
 
-    public final j05 b() {
-        i05 f = sz4.f();
-        boolean z = f.a;
-        ll0 ll0Var = this.a;
-        return !z ? ll0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? ll0Var.b : ll0Var.a;
-    }
-
-    @Override // tz4
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((tz4) b()).d(f, f2, i, canvas, rectF);
-    }
-
-    @Override // j05
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().e(f, f2, f3, f4, canvas);
-    }
-
-    @Override // tz4
-    public final int f() {
-        return ((tz4) b()).f();
-    }
-
-    @Override // tz4
-    public final int g() {
-        return ((tz4) b()).g();
-    }
-
-    @Override // tz4
-    public final boolean h() {
-        j05 b = b();
-        return (b instanceof tz4) && ((tz4) b).h();
+    @Override // hfb
+    public final void c(long j, jua juaVar) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.f0.setHasStories(profileActivity.M2());
+        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
+            profileActivity.c.g1(0, profileActivity.c2() - profileActivity.a.getPaddingTop());
+            profileActivity.a.post(new f86(profileActivity, (byte) 15));
+        }
+        hl.e3(juaVar, 30L);
     }
 }

@@ -1,15 +1,59 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ad9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+public final class ad9 extends er5 {
+    public final transient wq5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((ad9) obj).b);
+    /* JADX WARN: Multi-variable type inference failed */
+    public ad9(wq5 wq5Var, Object[] objArr, int i, int i2) {
+        this.d = wq5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
+    }
+
+    @Override // mq5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // mq5
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override // mq5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final tdc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // er5
+    public final sq5 r() {
+        return new zc9(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.h;
     }
 }

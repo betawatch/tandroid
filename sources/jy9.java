@@ -1,30 +1,30 @@
 // default package
 
 import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class jy9 implements View.OnClickListener {
-    public final /* synthetic */ ox0 a;
+public final /* synthetic */ class jy9 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oy9 b;
 
-    public jy9(ox0 ox0Var) {
-        this.a = ox0Var;
+    public /* synthetic */ jy9(oy9 oy9Var, byte b) {
+        this.a = b;
+        this.b = oy9Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        ky9 ky9Var = (ky9) this.a.d;
-        for (int i = 0; i < ky9Var.e.size(); i++) {
-            y57 y57Var = (y57) ky9Var.e.get(i);
-            boolean z = ky9Var.I;
-            int i2 = pdc.t0;
-            if (z) {
-                tc4.H(k5.a(i2).a).g(y57Var.F0());
-            } else {
-                tc4.H(k5.a(i2).a).Y(y57Var.F0(), y57Var, 0, 0);
-                vq3.q(ky9Var.d).y();
-            }
+        byte b = this.a;
+        oy9 oy9Var = this.b;
+        switch (b) {
+            case 0:
+                oy9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
+                break;
+            default:
+                oy9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
+                break;
         }
-        ky9Var.d(true);
     }
 }

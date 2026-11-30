@@ -1,68 +1,32 @@
 // default package
 
-import androidx.appcompat.widget.ActionBarContextView;
-import java.util.ArrayList;
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.FirebaseMessagingRegistrar;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rb3 implements tlc {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+public final /* synthetic */ class rb3 implements dr2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y39 b;
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= 7) {
-                i2 = -1;
-                break;
-            } else if (d[i2] == i) {
-                break;
-            } else {
-                i2++;
-            }
-        }
-        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
+    public /* synthetic */ rb3(y39 y39Var, byte b) {
+        this.a = b;
+        this.b = y39Var;
     }
 
-    @Override // tlc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // tlc
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
-    }
-
-    @Override // tlc
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // dr2
+    public final Object b0(km2 km2Var) {
+        FirebaseMessaging lambda$getComponents$0;
+        byte b = this.a;
+        y39 y39Var = this.b;
+        switch (b) {
+            case 0:
+                return new tb3((Context) km2Var.a(Context.class), ((mj4) km2Var.a(mj4.class)).d(), km2Var.G(sh5.class), km2Var.d(yd3.class), (Executor) km2Var.h(y39Var));
+            default:
+                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(y39Var, km2Var);
+                return lambda$getComponents$0;
         }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
-    }
-
-    public final ip4 e(ip4 ip4Var) {
-        if (!this.a || !((rlf) this.c).j(ip4Var)) {
-            return ip4Var;
-        }
-        hp4 a = ip4Var.a();
-        String str = ip4Var.l;
-        a.s = lh7.n("application/x-media3-cues");
-        a.T = ((rlf) this.c).y(ip4Var);
-        StringBuilder sb = new StringBuilder();
-        sb.append(ip4Var.t);
-        sb.append(str != null ? " ".concat(str) : "");
-        a.k = sb.toString();
-        a.x = Long.MAX_VALUE;
-        return new ip4(a);
     }
 }

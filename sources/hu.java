@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class hu extends s65 {
+public final class hu extends v75 {
     public final /* synthetic */ mu S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,27 +14,27 @@ public final class hu extends s65 {
         this.S = muVar;
     }
 
-    @Override // r65, a66, y99
+    @Override // u75, e76, fb9
     public final boolean x0() {
         return false;
     }
 
-    @Override // s65
+    @Override // v75
     public final boolean z1(int i) {
         byte b;
         mu muVar = this.S;
         ArrayList<TL_iv.PageBlock> arrayList = muVar.s.items;
         TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
         lu luVar = muVar.w;
-        q57 q57Var = (q57) luVar.b.get(pageBlock);
-        if (q57Var.a != q57Var.b && (b = q57Var.c) == q57Var.d && b != 0) {
+        s67 s67Var = (s67) luVar.b.get(pageBlock);
+        if (s67Var.a != s67Var.b && (b = s67Var.c) == s67Var.d && b != 0) {
             int size = luVar.a.size();
             for (int i2 = 0; i2 < size; i2++) {
-                q57 q57Var2 = (q57) luVar.a.get(i2);
-                if (q57Var2 != q57Var) {
-                    byte b2 = q57Var2.c;
-                    byte b3 = q57Var.c;
-                    if (b2 <= b3 && q57Var2.d >= b3) {
+                s67 s67Var2 = (s67) luVar.a.get(i2);
+                if (s67Var2 != s67Var) {
+                    byte b2 = s67Var2.c;
+                    byte b3 = s67Var.c;
+                    if (b2 <= b3 && s67Var2.d >= b3) {
                         return true;
                     }
                 }

@@ -1,38 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class tw7 extends TextView {
-    public final /* synthetic */ uw7 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class tw7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tw7(uw7 uw7Var, Context context, int i) {
-        super(context);
-        this.a = uw7Var;
+    public tw7(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        uw7 uw7Var = this.a;
-        if (uw7Var.e.getAdapter() instanceof r14) {
-            ((r14) uw7Var.e.getAdapter()).getClass();
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
+        return true;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void setSelected(boolean z) {
-        super.setSelected(z);
-        Drawable background = getBackground();
-        uw7 uw7Var = this.a;
-        if (background != null) {
-            pqb.F1(background, uw7Var.b(z ? 0.1f : 0.05f), true);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
         }
-        setTextColor(uw7Var.b(z ? 0.8f : 0.6f));
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

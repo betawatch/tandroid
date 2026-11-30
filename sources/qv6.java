@@ -1,108 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qv6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class qv6 extends c4 {
+    public final MediaInfo a;
+    public final kw6 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final rg6 E = new rg6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<qv6> CREATOR = new opd(9);
 
-    public qv6(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = vtd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = vtd.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = vtd.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = vtd.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public qv6(MediaInfo mediaInfo, kw6 kw6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = kw6Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qv6)) {
+            return false;
+        }
+        qv6 qv6Var = (qv6) obj;
+        return ez5.a(this.n, qv6Var.n) && nze.a(this.a, qv6Var.a) && nze.a(this.b, qv6Var.b) && nze.a(this.c, qv6Var.c) && this.d == qv6Var.d && this.e == qv6Var.e && Arrays.equals(this.f, qv6Var.f) && nze.a(this.r, qv6Var.r) && nze.a(this.s, qv6Var.s) && nze.a(this.w, qv6Var.w) && nze.a(this.x, qv6Var.x) && this.y == qv6Var.y;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
-        }
-        nx6 nx6Var = (nx6) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(nx6Var.d);
-        String str = nx6Var.e;
-        int i2 = nx6Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
-        } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
-        }
-        view.setEnabled(nx6Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = nx6Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
-                }
-            }
-            int i3 = nx6Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? nx6Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
-        }
-        return view;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((nx6) getItem(i)).g;
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        nx6 nx6Var = (nx6) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
-        }
-        nx6Var.l();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.n;
+        this.h = jSONObject == null ? null : jSONObject.toString();
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 2, this.a, i);
+        u2f.k(parcel, 3, this.b, i);
+        u2f.a(parcel, 4, this.c);
+        u2f.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        u2f.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        u2f.j(parcel, 7, this.f);
+        u2f.l(parcel, 8, this.h);
+        u2f.l(parcel, 9, this.r);
+        u2f.l(parcel, 10, this.s);
+        u2f.l(parcel, 11, this.w);
+        u2f.l(parcel, 12, this.x);
+        u2f.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        u2f.s(parcel, r);
     }
 }

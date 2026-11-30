@@ -1,14 +1,43 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public enum szb extends p0c {
+    public szb() {
+        super("CommentEndBang", 49);
+    }
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class szb extends FrameLayout {
-    public TextView a;
-
-    public void setMessageText(String str) {
-        this.a.setText(str);
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        pxb pxbVar = zxbVar.n;
+        char d = kk1Var.d();
+        ozb ozbVar = p0c.k0;
+        if (d == 0) {
+            zxbVar.m(this);
+            StringBuilder sb = pxbVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            zxbVar.c = ozbVar;
+            return;
+        }
+        if (d == '-') {
+            pxbVar.e.append("--!");
+            zxbVar.c = p0c.l0;
+            return;
+        }
+        kyb kybVar = p0c.a;
+        if (d == '>') {
+            zxbVar.i();
+            zxbVar.c = kybVar;
+        } else if (d == 65535) {
+            zxbVar.l(this);
+            zxbVar.i();
+            zxbVar.c = kybVar;
+        } else {
+            StringBuilder sb2 = pxbVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            zxbVar.c = ozbVar;
+        }
     }
 }

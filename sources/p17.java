@@ -1,35 +1,26 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p17 implements u17, xt2 {
+    public final /* synthetic */ ln2 a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p17 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ VideoTrack d;
-
-    public /* synthetic */ p17(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+    public /* synthetic */ p17(ln2 ln2Var) {
+        this.a = ln2Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
-            case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
-            default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
-        }
+    @Override // xt2
+    public final void accept(Object obj) {
+        this.a.e((yj8) obj);
+    }
+
+    @Override // u17
+    public final Object l(d07 d07Var, cz6 cz6Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        hof hofVar = d07Var.e;
+        d07Var.q(cz6Var);
+        hofVar.getClass();
+        return zre.c(new zda(-6));
     }
 }

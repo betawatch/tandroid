@@ -6,22 +6,22 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class iy0 extends om7 {
-    public final /* synthetic */ boolean m0;
-    public final /* synthetic */ oy0 n0;
+public final class iy0 extends qn7 {
+    public final /* synthetic */ boolean s0;
+    public final /* synthetic */ oy0 t0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public iy0(oy0 oy0Var, Context context, boolean z, boolean z2) {
         super(context);
-        this.n0 = oy0Var;
-        this.m0 = z;
+        this.t0 = oy0Var;
+        this.s0 = z;
     }
 
-    @Override // jpa, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        oy0 oy0Var = this.n0;
+        oy0 oy0Var = this.t0;
         oy0Var.S0(canvas, this);
         super.dispatchDraw(canvas);
         oy0Var.R0(canvas, this);
@@ -31,7 +31,7 @@ public final class iy0 extends om7 {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0) {
             float y = motionEvent.getY();
-            oy0 oy0Var = this.n0;
+            oy0 oy0Var = this.t0;
             if (y < oy0Var.s0.getBounds().top) {
                 oy0Var.dismiss();
             }
@@ -44,13 +44,13 @@ public final class iy0 extends om7 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // om7, android.widget.FrameLayout, android.view.View
+    @Override // qn7, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i2);
-        oy0 oy0Var = this.n0;
+        oy0 oy0Var = this.t0;
         oy0Var.q1 = size;
         oy0Var.O0(i, i2);
-        if (this.m0) {
+        if (this.s0) {
             i2 = View.MeasureSpec.makeMeasureSpec(oy0Var.q1, TLObject.FLAG_30);
         }
         super.onMeasure(i, i2);

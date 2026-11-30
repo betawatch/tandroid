@@ -1,39 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
+import android.media.LoudnessCodecController;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ok6 extends de0 {
-    public final /* synthetic */ kqb H;
-    public final /* synthetic */ qk6 I;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ok6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ok6(qk6 qk6Var, Context context, kqb kqbVar) {
-        super(context);
-        this.I = qk6Var;
-        this.H = kqbVar;
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
+            u0f.p(this.a.add(mediaCodec));
+        }
     }
 
-    @Override // de0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        qk6 qk6Var = this.I;
-        f9b f9bVar = qk6Var.O;
-        if (qk6Var.r == null) {
-            super.onDraw(canvas);
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+        }
+    }
+
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (!this.a.remove(mediaCodec) || (loudnessCodecController = this.b) == null) {
             return;
         }
-        float M = gl.M(1.0f);
-        f9bVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
-        f9bVar.a = false;
-        f9bVar.b = false;
-        f9bVar.v = true;
-        f9bVar.o = false;
-        f9bVar.J = this.H;
-        TL_stories.StoryItem storyItem = qk6Var.r;
-        f9bVar.d = storyItem;
-        i9b.h(storyItem.dialogId, canvas, this.a, f9bVar);
+        loudnessCodecController.removeMediaCodec(mediaCodec);
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, zo3.a, new nk6());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

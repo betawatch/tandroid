@@ -1,33 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class iee extends zee {
-    public final char[] e;
+public abstract class iee {
+    public static final /* synthetic */ int a = 0;
 
-    public iee(cee ceeVar) {
-        super(ceeVar, (Character) null);
-        this.e = new char[512];
-        if (ceeVar.b.length != 16) {
-            q09.c();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = ceeVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
-    }
-
-    @Override // zee
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        a8f.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
-        }
+    static {
+        System.currentTimeMillis();
     }
 }

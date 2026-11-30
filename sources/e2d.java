@@ -1,29 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class e2d extends d6 {
-    public final /* synthetic */ g2d a;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    public e2d(g2d g2dVar) {
-        this.a = g2dVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class e2d {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e;
+    public boolean f;
+    public boolean g;
+    public TLRPC.WebPage h;
+    public boolean i;
+    public TLRPC.TL_webPage j;
+    public int k;
+    public qm1 l;
+    public final ArrayList m = new ArrayList();
+
+    public e2d(int i) {
+        this.a = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        g2d g2dVar = this.a;
-        y57 y57Var = g2dVar.n;
-        if (i == -1) {
-            g2dVar.finishFragment();
+    public final void a() {
+        qm1 qm1Var;
+        if (this.c) {
             return;
         }
-        if (i != 1) {
-            if (i == 2) {
-                g2d.Y(g2dVar.d, y57Var, g2dVar.getParentActivity(), g2dVar.r, g2dVar.e);
-            }
-        } else if (y57Var != null) {
-            y57Var.k.with_my_score = false;
-            g2dVar.showDialog(xga.H0(g2dVar.getParentActivity(), y57Var, null, false, g2dVar.h));
+        this.c = true;
+        if (!this.g) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
         }
+        if (this.i || (qm1Var = this.l) == null) {
+            return;
+        }
+        qm1Var.run();
+    }
+
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!qia.t0 && (webPage = this.h) != null) {
+            return webPage;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
+        }
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void d(nv0 nv0Var) {
+        if (this.c) {
+            return;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            g2d.o(tL_webPage);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = nv0Var.getUrl();
+        this.e = nv0Var.getProgress();
+        this.f = nv0Var.b;
+        qm1 qm1Var = this.l;
+        if (qm1Var != null) {
+            qm1Var.run();
+        }
+        this.l = g2d.e(nv0Var, new d2d(this, (byte) 1));
     }
 }

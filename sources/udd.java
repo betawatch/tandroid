@@ -1,32 +1,42 @@
 // default package
 
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class udd implements SuccessContinuation, cpe, OnFailureListener {
-    public static final /* synthetic */ udd a = new udd();
+public abstract class udd {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ hg0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ hg0 f;
 
-    @Override // cpe
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public udd(hg0 hg0Var, int i, Bundle bundle) {
+        this.f = hg0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = hg0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    public abstract boolean a();
+
+    public abstract void b(gt2 gt2Var);
+
+    public final void c() {
+        d();
+        hg0 hg0Var = this.c;
+        synchronized (hg0Var.q) {
+            hg0Var.q.remove(this);
+        }
     }
 
-    @Override // com.google.android.gms.tasks.SuccessContinuation
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = es9.h;
-        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

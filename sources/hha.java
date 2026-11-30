@@ -1,56 +1,116 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class hha extends sac {
-    public static final /* synthetic */ int b = 0;
+public final class hha extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dia b;
 
-    static {
-        sac.h(new hha());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hha(dia diaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = diaVar;
     }
 
-    public static tac i(ip6 ip6Var, hfc hfcVar) {
-        tac K = tac.K(hha.class);
-        K.H = ip6Var;
-        K.I = hfcVar;
-        return K;
-    }
-
-    @Override // sac
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        iha ihaVar = (iha) view;
-        Object obj = tacVar.H;
-        if (obj instanceof y57) {
-            ihaVar.f((y57) obj, z);
-        } else if (obj instanceof ip6) {
-            ip6 ip6Var = (ip6) obj;
-            ihaVar.setTag(ip6Var);
-            ihaVar.f(ip6Var.e, z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                dia diaVar = this.b;
+                jl0 jl0Var = diaVar.R2;
+                jl0Var.setBounds(0, (int) diaVar.p2, getMeasuredWidth(), getMeasuredHeight());
+                jl0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, diaVar.p2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        Object obj2 = tacVar.I;
-        if (obj2 instanceof hfc) {
-            ihaVar.setNeedPlayMessageListener((hfc) obj2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                dia diaVar = this.b;
+                hha hhaVar = diaVar.m1;
+                float f = diaVar.q2;
+                if (f != 0.0f && f != hhaVar.getTop() + diaVar.q2) {
+                    ValueAnimator valueAnimator = diaVar.r2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    float top = diaVar.q2 - (hhaVar.getTop() + diaVar.p2);
+                    diaVar.p2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    diaVar.r2 = ofFloat;
+                    ofFloat.addUpdateListener(new q79(this, (byte) 25));
+                    diaVar.r2.setInterpolator(v43.f);
+                    diaVar.r2.setDuration(200L);
+                    diaVar.r2.start();
+                    diaVar.q2 = 0.0f;
+                }
+                diaVar.N1[1].setTranslationY((-(hhaVar.getMeasuredHeight() - hl.M(48.0f))) + diaVar.p2 + diaVar.o2 + ((1.0f - getAlpha()) * (hhaVar.getMeasuredHeight() - hl.M(48.0f))));
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        ihaVar.e(tacVar.e, false);
     }
 
-    @Override // sac
-    public final boolean c(tac tacVar, tac tacVar2) {
-        return tacVar.d == tacVar2.d && tacVar.H == tacVar2.H;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(xd6.G(this.b.P1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
     }
 
-    @Override // sac
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        iha ihaVar = new iha(0, kqbVar, context);
-        ihaVar.setCheckForButtonPress(true);
-        return ihaVar;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
     }
 
-    @Override // sac
-    public final boolean e(tac tacVar, tac tacVar2) {
-        return tacVar.d == tacVar2.d && tacVar.H == tacVar2.H;
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.N1[1].setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
     }
 }

@@ -1,17 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class p9d {
-    public final jh7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public p9d(jh7 jh7Var, int i, long j, int i2) {
-        this.a = jh7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class p9d extends c4 {
+    public static final Parcelable.Creator<p9d> CREATOR = new rz6((byte) 25);
+    public final String a;
+
+    public p9d(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 1, this.a);
+        u2f.s(parcel, r);
     }
 }

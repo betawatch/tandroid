@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public interface ob6 {
-    boolean a();
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-    void setLoading(boolean z);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ob6 extends CharacterStyle {
+    public final float a = 0.75f;
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    }
 }

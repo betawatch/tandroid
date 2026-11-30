@@ -1,61 +1,56 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class a46 {
-    private static final /* synthetic */ a46[] $VALUES;
-    public static final y36 Companion;
-    public static final a46 ON_ANY;
-    public static final a46 ON_CREATE;
-    public static final a46 ON_DESTROY;
-    public static final a46 ON_PAUSE;
-    public static final a46 ON_RESUME;
-    public static final a46 ON_START;
-    public static final a46 ON_STOP;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        a46 a46Var = new a46("ON_CREATE", 0);
-        ON_CREATE = a46Var;
-        a46 a46Var2 = new a46("ON_START", 1);
-        ON_START = a46Var2;
-        a46 a46Var3 = new a46("ON_RESUME", 2);
-        ON_RESUME = a46Var3;
-        a46 a46Var4 = new a46("ON_PAUSE", 3);
-        ON_PAUSE = a46Var4;
-        a46 a46Var5 = new a46("ON_STOP", 4);
-        ON_STOP = a46Var5;
-        a46 a46Var6 = new a46("ON_DESTROY", 5);
-        ON_DESTROY = a46Var6;
-        a46 a46Var7 = new a46("ON_ANY", 6);
-        ON_ANY = a46Var7;
-        $VALUES = new a46[]{a46Var, a46Var2, a46Var3, a46Var4, a46Var5, a46Var6, a46Var7};
-        Companion = new y36();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class a46 implements te7 {
+    public final /* synthetic */ qi5 a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ TLRPC.ChatInvite d;
+    public final /* synthetic */ LaunchActivity e;
+
+    public a46(LaunchActivity launchActivity, qi5 qi5Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
+        this.e = launchActivity;
+        this.a = qi5Var;
+        this.b = zArr;
+        this.c = bundle;
+        this.d = chatInvite;
     }
 
-    public static a46 valueOf(String str) {
-        return (a46) Enum.valueOf(a46.class, str);
-    }
-
-    public static a46[] values() {
-        return (a46[]) $VALUES.clone();
-    }
-
-    public final b46 a() {
-        switch (z36.a[ordinal()]) {
-            case 1:
-            case 2:
-                return b46.c;
-            case 3:
-            case 4:
-                return b46.d;
-            case 5:
-                return b46.e;
-            case 6:
-                return b46.a;
-            default:
-                throw new IllegalArgumentException(this + " has no target state");
+    @Override // te7
+    public final void a() {
+        LaunchActivity launchActivity = this.e;
+        if (!launchActivity.isFinishing()) {
+            jj.r0((e) b00.g(1, launchActivity.e0), null, xd6.M0(2131748821, null), null);
         }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override // te7
+    public final void l(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+        if (this.b[0]) {
+            return;
+        }
+        cv1 cv1Var = new cv1(this.c);
+        TLRPC.ChatInvite chatInvite = this.d;
+        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
+            cv1Var.c6 = chatInvite;
+        }
+        ((ActionBarLayout) this.e.N()).S(cv1Var);
     }
 }

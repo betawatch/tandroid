@@ -13,9 +13,9 @@ import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class dp extends ar2 {
+public abstract class dp extends br2 {
     public bp d;
     public final cp e;
 
@@ -34,8 +34,8 @@ public abstract class dp extends ar2 {
         } else {
             i2 = i;
         }
-        this.e = new qy5() { // from class: cp
-            @Override // qy5
+        this.e = new tz5() { // from class: cp
+            @Override // tz5
             public final boolean i(KeyEvent keyEvent) {
                 return dp.this.d(keyEvent);
             }
@@ -50,7 +50,7 @@ public abstract class dp extends ar2 {
         c.a();
     }
 
-    @Override // ar2, android.app.Dialog
+    @Override // br2, android.app.Dialog
     public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         bp bpVar = (bp) c();
         bpVar.k();
@@ -98,7 +98,7 @@ public abstract class dp extends ar2 {
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return ote.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return nve.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override // android.app.Dialog
@@ -117,7 +117,7 @@ public abstract class dp extends ar2 {
         }
     }
 
-    @Override // ar2, android.app.Dialog
+    @Override // br2, android.app.Dialog
     public void onCreate(Bundle bundle) {
         bp bpVar = (bp) c();
         LayoutInflater from = LayoutInflater.from(bpVar.e);
@@ -130,18 +130,18 @@ public abstract class dp extends ar2 {
         c().a();
     }
 
-    @Override // ar2, android.app.Dialog
+    @Override // br2, android.app.Dialog
     public final void onStop() {
-        slc slcVar;
+        anc ancVar;
         super.onStop();
-        m4d p = ((bp) c()).p();
-        if (p == null || (slcVar = p.s) == null) {
+        e6d p = ((bp) c()).p();
+        if (p == null || (ancVar = p.s) == null) {
             return;
         }
-        slcVar.a();
+        ancVar.a();
     }
 
-    @Override // ar2, android.app.Dialog
+    @Override // br2, android.app.Dialog
     public final void setContentView(int i) {
         bp bpVar = (bp) c();
         bpVar.k();
@@ -163,8 +163,8 @@ public abstract class dp extends ar2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        m4d m4dVar = bpVar.n;
-        if (m4dVar == null) {
+        e6d e6dVar = bpVar.n;
+        if (e6dVar == null) {
             TextView textView = bpVar.L;
             if (textView != null) {
                 textView.setText(string);
@@ -172,21 +172,21 @@ public abstract class dp extends ar2 {
             }
             return;
         }
-        a0c a0cVar = (a0c) m4dVar.e;
-        if (a0cVar.g) {
+        h1c h1cVar = (h1c) e6dVar.e;
+        if (h1cVar.g) {
             return;
         }
-        Toolbar toolbar = a0cVar.a;
-        a0cVar.h = string;
-        if ((a0cVar.b & 8) != 0) {
+        Toolbar toolbar = h1cVar.a;
+        h1cVar.h = string;
+        if ((h1cVar.b & 8) != 0) {
             toolbar.setTitle(string);
-            if (a0cVar.g) {
-                zjc.m(toolbar.getRootView(), string);
+            if (h1cVar.g) {
+                hlc.m(toolbar.getRootView(), string);
             }
         }
     }
 
-    @Override // ar2, android.app.Dialog
+    @Override // br2, android.app.Dialog
     public final void setContentView(View view) {
         bp bpVar = (bp) c();
         bpVar.k();
@@ -196,7 +196,7 @@ public abstract class dp extends ar2 {
         bpVar.h.a(bpVar.f.getCallback());
     }
 
-    @Override // ar2, android.app.Dialog
+    @Override // br2, android.app.Dialog
     public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         bp bpVar = (bp) c();
         bpVar.k();
@@ -216,18 +216,18 @@ public abstract class dp extends ar2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        m4d m4dVar = bpVar.n;
-        if (m4dVar != null) {
-            a0c a0cVar = (a0c) m4dVar.e;
-            if (a0cVar.g) {
+        e6d e6dVar = bpVar.n;
+        if (e6dVar != null) {
+            h1c h1cVar = (h1c) e6dVar.e;
+            if (h1cVar.g) {
                 return;
             }
-            Toolbar toolbar = a0cVar.a;
-            a0cVar.h = charSequence;
-            if ((a0cVar.b & 8) != 0) {
+            Toolbar toolbar = h1cVar.a;
+            h1cVar.h = charSequence;
+            if ((h1cVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (a0cVar.g) {
-                    zjc.m(toolbar.getRootView(), charSequence);
+                if (h1cVar.g) {
+                    hlc.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

@@ -1,28 +1,100 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class ls9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ ns9 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ls9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ at9 b;
 
-    public ls9(ns9 ns9Var) {
-        this.a = ns9Var;
+    public /* synthetic */ ls9(at9 at9Var, byte b) {
+        this.a = b;
+        this.b = at9Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        yc4.b("[LivePlayer] connectionState = " + i);
-        ns9 ns9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 3;
+        switch (this.a) {
+            case 0:
+                at9 at9Var = this.b;
+                tr9 tr9Var = at9Var.V;
+                File file = at9Var.W;
+                if (tr9Var != null) {
+                    try {
+                        synchronized (tr9Var) {
+                            tr9Var.x = true;
+                            try {
+                                tr9Var.g();
+                            } finally {
+                                tr9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    q2f.c(tr9Var.a);
+                }
+                if (file != null) {
+                    q2f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                at9 at9Var2 = this.b;
+                if (at9Var2.b0 == 3) {
+                    at9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                at9 at9Var3 = this.b;
+                int i = at9Var3.b0;
+                if (i == 2 || i == 6) {
+                    at9Var3.K = SystemClock.elapsedRealtime();
+                    at9Var3.m.b("recording started: retainedDurationMs=" + at9Var3.J);
+                    at9Var3.x(3);
+                    long j = ((long) at9Var3.r) - at9Var3.J;
+                    if (j > 0 && !at9Var3.E) {
+                        at9Var3.i.postDelayed(at9Var3.Y, j);
+                        return;
+                    } else {
+                        at9Var3.E = false;
+                        at9Var3.q();
+                        return;
+                    }
+                }
+                return;
+            default:
+                at9 at9Var4 = this.b;
+                at9Var4.F = false;
+                at9Var4.m.b("recording segment stopped: state=" + jl9.A(at9Var4.b0) + ", retainedDurationMs=" + at9Var4.J);
+                if (at9Var4.D) {
+                    at9Var4.D = false;
+                    at9Var4.i();
+                    return;
+                }
+                if (at9Var4.B) {
+                    at9Var4.B = false;
+                    at9Var4.j.execute(new vd7((Object) at9Var4, (Object) at9Var4.V, at9Var4.C, (Object) at9Var4.U, (byte) 12));
+                    return;
+                }
+                if (at9Var4.b0 == 4) {
+                    try {
+                        File d = at9Var4.d("round_video_preview_");
+                        at9Var4.W = d;
+                        at9Var4.O = System.nanoTime();
+                        at9Var4.m.b("preview snapshot started: file=" + d.getName());
+                        at9Var4.j.execute(new oq9(at9Var4, at9Var4.V, d, b));
+                        return;
+                    } catch (IOException e) {
+                        at9Var4.h(e);
+                        return;
+                    }
+                }
+                return;
         }
-        if (ns9Var.G == z2) {
-            return;
-        }
-        ns9Var.G = z2;
-        gl.d3(new ya6(ns9Var, (byte) 3));
     }
 }

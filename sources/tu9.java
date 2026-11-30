@@ -1,71 +1,51 @@
 // default package
 
-import java.util.Iterator;
+import android.widget.OverScroller;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class tu9 extends wu9 implements Iterator {
-    public uu9 a;
-    public uu9 b;
-    public final /* synthetic */ byte c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tu9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uu9 b;
 
-    public tu9(uu9 uu9Var, uu9 uu9Var2, byte b) {
-        this.c = b;
-        this.a = uu9Var2;
+    public /* synthetic */ tu9(uu9 uu9Var, byte b) {
+        this.a = b;
         this.b = uu9Var;
     }
 
-    @Override // wu9
-    public final void a(uu9 uu9Var) {
-        uu9 uu9Var2;
-        uu9 uu9Var3 = this.a;
-        uu9 uu9Var4 = null;
-        if (uu9Var3 == uu9Var && uu9Var == this.b) {
-            this.b = null;
-            this.a = null;
-            uu9Var3 = null;
-        }
-        uu9 uu9Var5 = uu9Var3;
-        if (uu9Var3 == uu9Var) {
-            switch (this.c) {
-                case 0:
-                    uu9Var2 = uu9Var3.d;
-                    break;
-                default:
-                    uu9Var2 = uu9Var3.c;
-                    break;
-            }
-            uu9Var5 = uu9Var2;
-            this.a = uu9Var5;
-        }
-        uu9 uu9Var6 = this.b;
-        if (uu9Var6 == uu9Var) {
-            if (uu9Var6 != uu9Var5 && uu9Var5 != null) {
-                uu9Var4 = b(uu9Var6);
-            }
-            this.b = uu9Var4;
-        }
-    }
-
-    public final uu9 b(uu9 uu9Var) {
-        switch (this.c) {
-            case 0:
-                return uu9Var.c;
-            default:
-                return uu9Var.d;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != null;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
         uu9 uu9Var = this.b;
-        uu9 uu9Var2 = this.a;
-        this.b = (uu9Var == uu9Var2 || uu9Var2 == null) ? null : b(uu9Var);
-        return uu9Var;
+        switch (b) {
+            case 0:
+                uu9Var.requestLayout();
+                break;
+            default:
+                vu9 vu9Var = uu9Var.P;
+                OverScroller overScroller = uu9Var.r;
+                if (!overScroller.computeScrollOffset()) {
+                    if (vu9Var.e0 + vu9Var.i0 < a.getCurrentActionBarHeight() + vu9Var.R.b && vu9Var.i0 > (-uu9Var.f())) {
+                        uu9Var.l(-uu9Var.f(), 0.0f, 180.0f);
+                        break;
+                    }
+                } else {
+                    int currY = overScroller.getCurrY();
+                    float f = -uu9Var.f();
+                    float f2 = currY;
+                    uu9Var.k(f2);
+                    if ((f2 > f && currY < 0) || overScroller.isFinished()) {
+                        uu9Var.postOnAnimation(uu9Var.s);
+                        break;
+                    } else {
+                        float min = currY >= 0 ? Math.min(overScroller.getCurrVelocity(), hl.M(1200.0f)) : -Math.min(overScroller.getCurrVelocity(), hl.M(2400.0f));
+                        overScroller.abortAnimation();
+                        uu9Var.l(currY < 0 ? f : 0.0f, min, 380.0f);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

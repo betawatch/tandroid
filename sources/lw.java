@@ -11,9 +11,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class lw implements bf8 {
+public final class lw implements jg8 {
     public final TLRPC.WebPage a;
     public final List b;
     public final /* synthetic */ o c;
@@ -24,12 +24,12 @@ public final class lw implements bf8 {
         this.b = list;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final boolean a(int i) {
         return i < this.b.size() && i >= 0 && cx.g(this.a, get(i));
     }
 
-    @Override // bf8
+    @Override // jg8
     public final File b(int i) {
         TLRPC.Document a;
         TLRPC.PhotoSize x;
@@ -39,7 +39,7 @@ public final class lw implements bf8 {
             TLRPC.WebPage webPage = this.a;
             if (z) {
                 TLRPC.Photo e = cx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (x = tc4.x(e.sizes, gl.Z0(false), false, null, false)) != null) {
+                if (e != null && (x = zc4.x(e.sizes, hl.Z0(false), false, null, false)) != null) {
                     return cx.c(x);
                 }
             } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = cx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
@@ -49,16 +49,16 @@ public final class lw implements bf8 {
         return null;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = tc4.x(((TLRPC.Photo) d).sizes, gl.Z0(false), false, null, false);
+            d = zc4.x(((TLRPC.Photo) d).sizes, hl.Z0(false), false, null, false);
         }
-        return tc4.s(null, d);
+        return zc4.s(null, d);
     }
 
-    @Override // bf8
+    @Override // jg8
     public final TLObject d(int i) {
         if (i < this.b.size() && i >= 0) {
             TL_iv.PageBlock pageBlock = get(i);
@@ -74,7 +74,7 @@ public final class lw implements bf8 {
         return null;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final boolean e(int i) {
         if (i < this.b.size() && i >= 0 && !cx.g(this.a, get(i))) {
             dx dxVar = this.c.v0[0].c;
@@ -87,11 +87,11 @@ public final class lw implements bf8 {
         return false;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         TLRPC.PhotoSize x;
         if (!(tLObject instanceof TLRPC.Photo)) {
-            if (!(tLObject instanceof TLRPC.Document) || (x = tc4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            if (!(tLObject instanceof TLRPC.Document) || (x = zc4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
                 return null;
             }
             int i = x.size;
@@ -101,7 +101,7 @@ public final class lw implements bf8 {
             }
             return x;
         }
-        TLRPC.PhotoSize x2 = tc4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false);
+        TLRPC.PhotoSize x2 = zc4.x(((TLRPC.Photo) tLObject).sizes, hl.Z0(false), false, null, false);
         if (x2 == null) {
             iArr[0] = -1;
             return null;
@@ -114,22 +114,22 @@ public final class lw implements bf8 {
         return x2;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final Object g() {
         return this.a;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final TL_iv.PageBlock get(int i) {
         return (TL_iv.PageBlock) this.b.get(i);
     }
 
-    @Override // bf8
+    @Override // jg8
     public final List getAll() {
         return this.b;
     }
 
-    @Override // bf8
+    @Override // jg8
     public final void h(TL_iv.PageBlock pageBlock) {
         o oVar = this.c;
         int childCount = oVar.v0[0].b.getChildCount();
@@ -149,7 +149,7 @@ public final class lw implements bf8 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // bf8
+    @Override // jg8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -168,16 +168,16 @@ public final class lw implements bf8 {
                 o oVar = this.c;
                 oVar.getClass();
                 TL_iv.RichText t = o.t(2, pageBlock);
-                CharSequence z = o.z(oVar, this.a, null, t, t, pageBlock, -gl.M(100.0f));
+                CharSequence z = o.z(oVar, this.a, null, t, t, pageBlock, -hl.M(100.0f));
                 if (!(z instanceof Spannable)) {
                     return z;
                 }
                 Spannable spannable = (Spannable) z;
-                eob[] eobVarArr = (eob[]) spannable.getSpans(0, z.length(), eob.class);
+                mpb[] mpbVarArr = (mpb[]) spannable.getSpans(0, z.length(), mpb.class);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
-                if (eobVarArr != null && eobVarArr.length > 0) {
-                    for (int i2 = 0; i2 < eobVarArr.length; i2++) {
-                        spannableStringBuilder2.setSpan(new kw(this, eobVarArr[i2].b, (byte) 1), spannable.getSpanStart(eobVarArr[i2]), spannable.getSpanEnd(eobVarArr[i2]), 33);
+                if (mpbVarArr != null && mpbVarArr.length > 0) {
+                    for (int i2 = 0; i2 < mpbVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new kw(this, mpbVarArr[i2].b, (byte) 1), spannable.getSpanStart(mpbVarArr[i2]), spannable.getSpanEnd(mpbVarArr[i2]), 33);
                     }
                 }
                 return spannableStringBuilder2;
@@ -188,7 +188,7 @@ public final class lw implements bf8 {
         }
     }
 
-    @Override // bf8
+    @Override // jg8
     public final int j() {
         return this.b.size();
     }

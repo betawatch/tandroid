@@ -1,36 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class yle {
-    public static float[] a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class yle extends c4 {
+    public static final Parcelable.Creator<yle> CREATOR = new w7e((byte) 26);
+    public final int a;
+    public final int b;
+    public final byte[] c;
 
-    public static int a(int i, boolean z) {
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f = fArr3[1];
-        if (f > 0.1f && f <= 0.95f) {
-            if (f <= 0.5f) {
-                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
-            } else if (f > 0.8f) {
-                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
-            }
-        }
-        return Color.HSVToColor(a);
+    public yle(int i, int i2, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = bArr;
     }
 
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u2f.c(parcel, 3, this.c);
+        u2f.s(parcel, r);
     }
 }

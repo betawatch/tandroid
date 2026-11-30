@@ -1,8 +1,15 @@
 // default package
 
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class rne extends cme implements m3f, RandomAccess {
+public abstract class rne {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof c23) {
+            return new c23(i1Var, str);
+        }
+        if (exc instanceof ww4) {
+            return new ww4(i1Var, str);
+        }
+        throw new ps4();
+    }
 }

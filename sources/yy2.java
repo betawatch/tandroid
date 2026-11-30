@@ -1,30 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class yy2 extends x99 {
-    public final k25 a = new k25(2);
-    public final /* synthetic */ kqb b;
-    public final /* synthetic */ az2 c;
+public final /* synthetic */ class yy2 implements BiConsumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oy0 b;
 
-    public yy2(az2 az2Var, kqb kqbVar) {
-        this.c = az2Var;
-        this.b = kqbVar;
+    public /* synthetic */ yy2(oy0 oy0Var, byte b) {
+        this.a = b;
+        this.b = oy0Var;
     }
 
-    @Override // x99
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        az2 az2Var = this.c;
-        int max = Math.max(0, gl.M(80.0f) + ((int) az2Var.b2.getTranslationY()) + ((int) az2Var.S1.f));
-        int v0 = pqb.v0(pqb.h5, this.b);
-        k25 k25Var = this.a;
-        k25Var.b(v0);
-        k25Var.setBounds(0, max, recyclerView.getWidth(), gl.M(8.0f) + max);
-        k25Var.draw(canvas);
-        az2Var.Z0();
-        az2Var.a1();
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        oy0 oy0Var = this.b;
+        switch (b) {
+            case 0:
+                ((cz2) oy0Var).W1.addAll((List) obj2);
+                break;
+            default:
+                ((l6a) oy0Var).f2.addAll((List) obj2);
+                break;
+        }
+    }
+
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

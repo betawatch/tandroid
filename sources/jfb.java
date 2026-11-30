@@ -1,75 +1,65 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class jfb extends lfb {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class jfb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<jfb> CREATOR = new qy6((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
-
-    static {
-        String str = xec.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public /* synthetic */ jfb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
-    public jfb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        jfb jfbVar = (jfb) obj;
-        int i = this.a - jfbVar.a;
-        return (i == 0 && (i = this.b - jfbVar.b) == 0) ? this.c - jfbVar.c : i;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // lfb
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                wt8 wt8Var = (wt8) obj;
+                wt8Var.R = false;
+                wt8Var.invalidate();
+                break;
+            case 1:
+                t98 w = ((jgb) obj).w();
+                if (w != null) {
+                    w.c0(true);
+                    break;
+                }
+                break;
+            default:
+                de0 de0Var = (de0) obj;
+                de0Var.post(new qbb(de0Var, (byte) 8));
+                break;
         }
-        if (obj != null && jfb.class == obj.getClass()) {
-            jfb jfbVar = (jfb) obj;
-            if (this.a == jfbVar.a && this.b == jfbVar.b && this.c == jfbVar.c) {
-                return true;
-            }
+    }
+
+    @Override // lfb
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                wt8 wt8Var = (wt8) obj;
+                wt8Var.R = true;
+                wt8Var.invalidate();
+                break;
+            case 1:
+                t98 w = ((jgb) obj).w();
+                if (w != null) {
+                    w.c0(false);
+                }
+                z88 z88Var = this.f;
+                if (z88Var != null) {
+                    z88Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                ((de0) obj).setVisibility(0);
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public jfb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
     }
 }

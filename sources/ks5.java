@@ -1,20 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class ks5 {
-    public volatile boolean a;
-    public volatile int b;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = mea.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ks5 implements ls5 {
+    public final InputContentInfo a;
+
+    public ks5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    }
+
+    @Override // ls5
+    public final Uri e() {
+        return this.a.getContentUri();
+    }
+
+    @Override // ls5
+    public final void g() {
+        this.a.requestPermission();
+    }
+
+    @Override // ls5
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override // ls5
+    public final Uri h() {
+        return this.a.getLinkUri();
+    }
+
+    @Override // ls5
+    public final Object k() {
+        return this.a;
+    }
+
+    @Override // ls5
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public ks5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

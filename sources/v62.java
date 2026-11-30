@@ -1,50 +1,139 @@
 // default package
 
-import android.content.Intent;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v62 implements p32 {
-    public final /* synthetic */ gfc a;
+public final class v62 implements b24 {
+    public final /* synthetic */ ngc a;
     public final /* synthetic */ g41 b;
-    public final /* synthetic */ e c;
 
-    public v62(g41 g41Var, gfc gfcVar, e eVar) {
-        this.a = gfcVar;
+    public v62(ngc ngcVar, g41 g41Var) {
+        this.a = ngcVar;
         this.b = g41Var;
-        this.c = eVar;
     }
 
-    @Override // p32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new ej8((String) arrayList.get(0)));
-        }
+    @Override // b24
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // b24
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // b24
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // b24
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // b24
+    public final int f() {
+        return 0;
+    }
+
+    @Override // b24
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // b24
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // b24
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // b24
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // b24
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        this.a.a(new uk8(null, document));
         this.b.a(true);
     }
 
-    @Override // p32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new fj8((daa) arrayList.get(0)));
-        }
+    @Override // b24
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i) {
+        this.a.a(new uk8(obj, document));
         this.b.a(true);
     }
 
-    @Override // p32
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    @Override // b24
+    public final boolean z() {
+        return false;
     }
 
-    @Override // p32
-    public final void R() {
+    @Override // b24
+    public final void g(aac aacVar) {
+    }
+
+    @Override // b24
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // b24
+    public final void j(int i) {
+    }
+
+    @Override // b24
+    public final void m(String str) {
+    }
+
+    @Override // b24
+    public final void n() {
+    }
+
+    @Override // b24
+    public final void p() {
+    }
+
+    @Override // b24
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // b24
+    public final void r(int i) {
+    }
+
+    @Override // b24
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // b24
+    public final void t() {
+    }
+
+    @Override // b24
+    public final void v() {
+    }
+
+    @Override // b24
+    public final void y(long j) {
+    }
+
+    @Override // b24
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // b24
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // b24
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

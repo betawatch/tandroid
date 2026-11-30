@@ -1,45 +1,15 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.TaskExecutors;
-import org.telegram.messenger.a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class ute {
-    public static void a(String str, g06 g06Var, f06 f06Var) {
-        b(str, g06Var, f06Var, false);
-    }
-
-    public static void b(String str, g06 g06Var, f06 f06Var, boolean z) {
-        if (z) {
-            try {
-                Context context = a.b;
-                synchronized (rh7.b) {
-                    try {
-                        rh7.d(context, TaskExecutors.MAIN_THREAD);
-                    } finally {
-                    }
-                }
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    b(str, g06Var, f06Var, true);
-                    return;
-                } else {
-                    f06Var.l(e);
-                    yc4.g(e, false);
-                    return;
-                }
-            } catch (Exception e2) {
-                f06Var.l(e2);
-                yc4.g(e2, true);
-                return;
-            } catch (Throwable th) {
-                f06Var.l(null);
-                yc4.g(th, false);
-                return;
-            }
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        xte.a().c(str).addOnSuccessListener(new b15((Object) g06Var, (byte) 20)).addOnFailureListener(new b15((Object) f06Var, (byte) 21));
+        return null;
     }
 }

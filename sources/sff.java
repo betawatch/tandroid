@@ -1,33 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sff extends imf {
+public final class sff extends aof {
     private static final sff zzb;
     private int zzd;
-    private String zze = "";
-    private String zzf = "";
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
     static {
         sff sffVar = new sff();
         zzb = sffVar;
-        imf.e(sff.class, sffVar);
+        aof.e(sff.class, sffVar);
     }
 
-    @Override // imf
-    public final Object h(int i, imf imfVar) {
+    @Override // aof
+    public final Object h(int i, aof aofVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new fof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new xpf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
         if (i2 == 3) {
             return new sff();
         }
         if (i2 == 4) {
-            return new ige(zzb);
+            return new bie(zzb);
         }
         if (i2 != 5) {
             return null;

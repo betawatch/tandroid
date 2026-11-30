@@ -1,21 +1,16 @@
 // default package
 
-import java.util.HashMap;
+import java.util.Random;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class h94 extends xu9 {
-    public final HashMap e = new HashMap();
+public final class h94 extends s3 {
+    public final g94 b = new g94((byte) 0);
 
-    @Override // xu9
-    public final uu9 h(Object obj) {
-        return (uu9) this.e.get(obj);
-    }
-
-    @Override // xu9
-    public final Object i(Object obj) {
-        Object i = super.i(obj);
-        this.e.remove(obj);
-        return i;
+    @Override // s3
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

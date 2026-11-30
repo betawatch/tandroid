@@ -1,22 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nw5 extends jw5 {
-    public final /* synthetic */ tw5 e;
+public final class nw5 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a = true;
+    public final /* synthetic */ pw5 b;
 
-    public nw5(tw5 tw5Var) {
-        this.e = tw5Var;
+    public nw5(pw5 pw5Var) {
+        this.b = pw5Var;
     }
 
-    @Override // jw5
-    public final boolean k() {
-        return false;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
     }
 
-    @Override // jw5
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        ub9 U;
+        if (this.a) {
+            pw5 pw5Var = this.b;
+            View m = pw5Var.m(motionEvent);
+            mw5 mw5Var = pw5Var.y;
+            if (m == null || (U = pw5Var.I.U(m)) == null) {
+                return;
+            }
+            RecyclerView recyclerView = pw5Var.I;
+            int f = mw5Var.f(recyclerView, U);
+            WeakHashMap weakHashMap = hlc.a;
+            if ((mw5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
+                int pointerId = motionEvent.getPointerId(0);
+                int i = pw5Var.x;
+                if (pointerId == i) {
+                    int findPointerIndex = motionEvent.findPointerIndex(i);
+                    float x = motionEvent.getX(findPointerIndex);
+                    float y = motionEvent.getY(findPointerIndex);
+                    pw5Var.d = x;
+                    pw5Var.e = y;
+                    pw5Var.r = 0.0f;
+                    pw5Var.n = 0.0f;
+                    if (mw5Var.l()) {
+                        pw5Var.q(U, 2);
+                    }
+                }
+            }
+        }
     }
 }

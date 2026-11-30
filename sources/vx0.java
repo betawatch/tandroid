@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class vx0 {
     public final zx0 a;
@@ -22,7 +22,7 @@ public final class vx0 {
     public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
         zx0 zx0Var = this.a;
         int i2 = (int) ((z2 ? 0 : (int) zx0Var.H) * f);
-        int M = gl.M(10.0f) * Math.min(1, i2 / gl.M(60.0f));
+        int M = hl.M(10.0f) * Math.min(1, i2 / hl.M(60.0f));
         if (i2 <= 0) {
             return;
         }
@@ -44,7 +44,7 @@ public final class vx0 {
         Paint paint = this.e;
         paint.setAlpha(0);
         if (z) {
-            paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(1.0f), TLObject.FLAG_28);
+            paint.setShadowLayer(hl.M(2.0f), 0.0f, hl.M(1.0f), TLObject.FLAG_28);
             canvas.drawPath(this.d, paint);
         }
         canvas.clipPath(this.d);

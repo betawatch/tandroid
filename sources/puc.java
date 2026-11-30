@@ -1,92 +1,153 @@
 // default package
 
-import android.content.ClipboardManager;
-import java.util.ArrayList;
-import org.telegram.utils.twidget.z;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class puc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class puc extends View {
+    public ValueAnimator E;
+    public final Paint a;
+    private final Path b;
+    public final PathMeasure c;
+    public final String d;
+    public final RectF e;
+    public final float[] f;
+    public final float[] h;
+    public String n;
+    public float[] r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public /* synthetic */ puc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public puc(Context context, String str) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = new PathMeasure();
+        this.e = new RectF();
+        this.f = new float[2];
+        this.h = new float[2];
+        this.d = zuc.m0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
+        paint.setColor(-16747826);
+        paint.setTextSize(hl.M(12.0f));
+        paint.setTypeface(hl.o1("fonts/rmono.ttf"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CharSequence text;
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                uuc uucVar = (uuc) obj;
-                if (uucVar.r && !uucVar.y && i == uucVar.l0) {
-                    uucVar.postDelayed(uucVar.m0, 500L);
-                    break;
-                }
-                break;
-            case 1:
-                wvc wvcVar = (wvc) obj;
-                ArrayList arrayList = wvcVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) wvcVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i2 = 0; i < arrayList.size() && i2 < split.length; i2++) {
-                            ((uxc) arrayList.get(i)).setText(split[i2]);
-                            i++;
-                        }
-                        wvcVar.b0();
-                        break;
-                    }
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
-            case 2:
-                hxc hxcVar = (hxc) obj;
-                if (!hxcVar.r && i == hxcVar.K) {
-                    hxcVar.M = false;
-                    hxcVar.a.g3.O(true);
-                    break;
-                }
-                break;
-            case 3:
-                e1d e1dVar = (e1d) obj;
-                bic bicVar = e1dVar.a;
-                if (i == -1) {
-                    if (bicVar.c0()) {
-                        bicVar.f0();
-                        e1dVar.n();
-                    }
-                    e1dVar.K = false;
-                    break;
-                } else if (i == 1) {
-                    if (e1dVar.L) {
-                        e1dVar.L = false;
-                        bicVar.g0();
-                        break;
-                    }
-                } else if (i != -3 && i == -2 && bicVar.c0()) {
-                    e1dVar.L = true;
-                    bicVar.f0();
-                    e1dVar.n();
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ((z) obj).h(i);
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+    public final void a() {
+        if (!isAttachedToWindow() || this.x <= 0.0f) {
+            return;
         }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
+        this.E = ofFloat;
+        ofFloat.setDuration(Math.max(1L, (long) ((this.x / hl.M(24.0f)) * 1000.0f)));
+        this.E.setInterpolator(new LinearInterpolator());
+        this.E.setRepeatCount(-1);
+        this.E.addUpdateListener(new o3c(this, (byte) 10));
+        this.E.start();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.E = null;
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        if (this.r == null || this.w <= 0.0f || this.x <= 0.0f) {
+            return;
+        }
+        int i = 0;
+        float f = 0.0f;
+        while (i < this.n.length()) {
+            float f2 = this.r[i] * this.s;
+            float f3 = ((f2 / 2.0f) + f) - this.y;
+            float f4 = this.w;
+            float f5 = f3 % f4;
+            if (f5 < 0.0f) {
+                f5 += f4;
+            }
+            if (this.n.charAt(i) != ' ') {
+                PathMeasure pathMeasure = this.c;
+                float[] fArr = this.f;
+                if (pathMeasure.getPosTan(f5, fArr, this.h)) {
+                    canvas.save();
+                    canvas.translate(fArr[0], fArr[1]);
+                    canvas.rotate((float) Math.toDegrees(Math.atan2(r7[1], r7[0])));
+                    canvas2 = canvas;
+                    canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, hl.M(3.0f), this.a);
+                    canvas2.restore();
+                    f += f2;
+                    i++;
+                    canvas = canvas2;
+                }
+            }
+            canvas2 = canvas;
+            f += f2;
+            i++;
+            canvas = canvas2;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = hl.M(12.0f) + hl.M(266.0f);
+        RectF rectF = this.e;
+        rectF.set(((i - hl.M(212.0f)) / 2.0f) - hl.M(12.0f), hl.M(22.0f) - hl.M(12.0f), ((hl.M(212.0f) + i) / 2.0f) + hl.M(12.0f), M);
+        this.b.reset();
+        this.b.addRoundRect(rectF, hl.M(32.0f), hl.M(32.0f), Path.Direction.CW);
+        Path path = this.b;
+        PathMeasure pathMeasure = this.c;
+        pathMeasure.setPath(path, true);
+        this.w = pathMeasure.getLength();
+        Paint paint = this.a;
+        String str = this.d;
+        int max = Math.max(1, Math.round(this.w / paint.measureText(str)));
+        StringBuilder sb = new StringBuilder(str.length() * max);
+        int i5 = 0;
+        for (int i6 = 0; i6 < max; i6++) {
+            sb.append(str);
+        }
+        String sb2 = sb.toString();
+        this.n = sb2;
+        this.r = new float[sb2.length()];
+        float f = 0.0f;
+        while (i5 < this.n.length()) {
+            int i7 = i5 + 1;
+            this.r[i5] = paint.measureText(this.n, i5, i7);
+            f += this.r[i5];
+            i5 = i7;
+        }
+        float f2 = this.w;
+        this.s = f2 / f;
+        this.x = f2 / max;
+        a();
     }
 }

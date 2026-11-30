@@ -1,419 +1,187 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dg4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final boolean b;
-    public final Object c;
+public final class dg4 extends oy0 {
+    public int S1;
+    public final ke7 T1;
+    public final ArrayList U1;
+    public final FrameLayout V1;
+    public cg4 W1;
+    public final TextView X1;
+    public final ArrayList Y1;
+    public final ArrayList Z1;
 
-    public dg4(View view) {
-        this.a = (byte) 7;
-        this.c = view;
-        this.b = true;
+    public dg4(e eVar, ke7 ke7Var, ArrayList arrayList) {
+        super(eVar, false);
+        ArrayList arrayList2 = new ArrayList();
+        this.U1 = arrayList2;
+        this.Y1 = new ArrayList();
+        this.Z1 = new ArrayList();
+        this.T1 = ke7Var;
+        if (arrayList != null) {
+            arrayList2.addAll(arrayList);
+        }
+        d1(false);
+        this.o1.setTitle(a1(null));
+        K(xrb.w0(null, xrb.h5, false));
+        this.S1 = this.H0;
+        TextView textView = new TextView(getContext());
+        this.X1 = textView;
+        textView.setTextSize(1, 14.0f);
+        vsb.X(textView, xrb.Ji, null);
+        textView.setTypeface(hl.o());
+        textView.setBackground(prb.f(xrb.Fi, 8.0f));
+        textView.setText(xd6.M0(2131750598, null));
+        textView.setGravity(17);
+        textView.setOnClickListener(new yh3(this, (byte) 11));
+        FrameLayout.LayoutParams d = rwe.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
+        int i = d.leftMargin;
+        int i2 = this.u0;
+        d.leftMargin = i + i2;
+        d.rightMargin += i2;
+        this.b.addView(textView, d);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.V1 = frameLayout;
+        this.b.addView(frameLayout, rwe.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
+        c1();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                xh4 xh4Var = (xh4) obj;
-                AnimatorSet animatorSet = xh4Var.p1;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    xh4Var.p1 = null;
-                    break;
-                }
+    public static void b1(e eVar, ke7 ke7Var, xw3 xw3Var) {
+        long currentTimeMillis = System.currentTimeMillis();
+        TL_chatlists.TL_chatlists_getExportedInvites tL_chatlists_getExportedInvites = new TL_chatlists.TL_chatlists_getExportedInvites();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_getExportedInvites.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = ke7Var.a;
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_getExportedInvites, new ft0((Object) eVar, (Object) ke7Var, (Object) xw3Var, currentTimeMillis, (byte) 1));
+    }
+
+    @Override // oy0
+    public final qa9 H0(ra9 ra9Var) {
+        cg4 cg4Var = new cg4(this);
+        this.W1 = cg4Var;
+        return cg4Var;
+    }
+
+    @Override // oy0
+    public final CharSequence K0() {
+        return a1(null);
+    }
+
+    @Override // oy0
+    public final void Q0(rqa rqaVar) {
+        ra9 ra9Var = this.n1;
+        ra9Var.setOverScrollMode(2);
+        ra9Var.setOnItemClickListener(new u(this, (byte) 28));
+        lc3 lc3Var = new lc3();
+        lc3Var.m = false;
+        lc3Var.C = false;
+        lc3Var.o(v43.h);
+        lc3Var.n(350L);
+        ra9Var.setItemAnimator(lc3Var);
+    }
+
+    public final void Z0() {
+        ke7 ke7Var;
+        e eVar;
+        ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            ke7Var = this.T1;
+            int size = ke7Var.h.size();
+            eVar = this.r1;
+            if (i >= size) {
                 break;
-            case 6:
-                ((vd5) obj).h = null;
-                break;
-            case 8:
-                bu5 bu5Var = (bu5) obj;
-                AnimatorSet animatorSet2 = bu5Var.R1;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    bu5Var.R1 = null;
-                    break;
-                }
-                break;
-            case 20:
-                ba8 ba8Var = (ba8) obj;
-                AnimatorSet animatorSet3 = ba8Var.L;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    ba8Var.L = null;
-                    break;
-                }
-                break;
-            case 21:
-                jb8 jb8Var = (jb8) obj;
-                if (animator.equals(jb8Var.l0)) {
-                    jb8Var.l0 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+            }
+            long longValue = ((Long) ke7Var.h.get(i)).longValue();
+            if (longValue < 0 && qg4.i0(eVar.getMessagesController().M0(Long.valueOf(-longValue)))) {
+                arrayList.add(eVar.getMessagesController().j1(longValue));
+            }
+            i++;
+        }
+        if (arrayList.isEmpty()) {
+            dismiss();
+            eVar.presentFragment(new mf4(ke7Var, null));
+            return;
+        }
+        TL_chatlists.TL_chatlists_exportChatlistInvite tL_chatlists_exportChatlistInvite = new TL_chatlists.TL_chatlists_exportChatlistInvite();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_exportChatlistInvite.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = ke7Var.a;
+        tL_chatlists_exportChatlistInvite.peers = arrayList;
+        tL_chatlists_exportChatlistInvite.title = "";
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_exportChatlistInvite, new ye(this, (byte) 27));
+    }
+
+    public final CharSequence a1(nta ntaVar) {
+        Object obj;
+        ke7 ke7Var = this.T1;
+        if (ke7Var != null) {
+            Paint.FontMetricsInt fontMetricsInt = ntaVar == null ? null : ntaVar.getPaint().getFontMetricsInt();
+            obj = a77.A5(bw3.m(new SpannableStringBuilder(ke7Var.b), fontMetricsInt, false, null, 0), ke7Var.c, fontMetricsInt, false);
+        } else {
+            obj = "";
+        }
+        return xd6.V(null, null, 2131750595, obj);
+    }
+
+    public final void c1() {
+        ArrayList arrayList = this.U1;
+        this.X1.setVisibility(arrayList.isEmpty() ? 0 : 8);
+        this.n1.setPadding(hl.M(6.0f), 0, hl.M(6.0f), arrayList.isEmpty() ? hl.M(68.0f) : 0);
+    }
+
+    public final void d1(boolean z) {
+        ArrayList arrayList = this.Y1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.Z1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        hg4 hg4Var = new hg4(0, false);
+        hg4Var.d = null;
+        arrayList2.add(hg4Var);
+        ArrayList arrayList3 = this.U1;
+        if (!arrayList3.isEmpty()) {
+            arrayList2.add(hg4.d(null));
+            arrayList2.add(new hg4(8, false));
+            for (int i = 0; i < arrayList3.size(); i++) {
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = (TL_chatlists.TL_exportedChatlistInvite) arrayList3.get(i);
+                hg4 hg4Var2 = new hg4(7, false);
+                hg4Var2.m = tL_exportedChatlistInvite;
+                arrayList2.add(hg4Var2);
+            }
+        }
+        cg4 cg4Var = this.W1;
+        if (cg4Var != null) {
+            if (z) {
+                cg4Var.E(arrayList, arrayList2);
+            } else {
+                this.n1.getAdapter().f();
+            }
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        fi1 fi1Var;
-        byte b = this.a;
-        byte b2 = 1;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                eg4 eg4Var = (eg4) obj;
-                eg4Var.s = z ? 1.0f : 0.0f;
-                eg4Var.invalidate();
-                break;
-            case 1:
-                xh4 xh4Var = (xh4) obj;
-                AnimatorSet animatorSet = xh4Var.p1;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        xh4Var.q1.setVisibility(4);
-                    }
-                    xh4Var.p1 = null;
-                    break;
-                }
-                break;
-            case 2:
-                jo4 jo4Var = (jo4) obj;
-                jo4Var.n = z ? 1.0f : 0.0f;
-                jo4Var.invalidate();
-                break;
-            case 3:
-                if (!z) {
-                    ((tu4) obj).J.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                ha5 ha5Var = (ha5) obj;
-                ha5Var.J4 = null;
-                ha5Var.H1.getSubtitleTextView().setTranslationY(z ? 0.0f : gl.M(20.0f));
-                break;
-            case 5:
-                pb5 pb5Var = (pb5) obj;
-                nb5 nb5Var = pb5Var.a;
-                if (!pb5Var.H) {
-                    float f = z ? 1.0f : 0.0f;
-                    pb5Var.d0 = f;
-                    pb5Var.W.setPinnedProgress(f);
-                    nb5Var.setScaleX(1.0f - (pb5Var.d0 * 0.6f));
-                    nb5Var.setScaleY(1.0f - (pb5Var.d0 * 0.6f));
-                    if (pb5Var.Y) {
-                        pb5Var.j();
-                        break;
-                    }
-                }
-                break;
-            case 6:
-                vd5 vd5Var = (vd5) obj;
-                if (vd5Var.h != null && (fi1Var = vd5Var.f) != null) {
-                    if (z) {
-                        fi1Var.setVisibility(4);
-                    } else {
-                        vd5Var.n.setVisibility(4);
-                    }
-                    vd5Var.h = null;
-                    break;
-                }
-                break;
-            case 7:
-                super.onAnimationEnd(animator);
-                ((View) obj).setVisibility(z ? 8 : 4);
-                break;
-            case 8:
-                bu5 bu5Var = (bu5) obj;
-                AnimatorSet animatorSet2 = bu5Var.R1;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        bu5Var.S1.setVisibility(4);
-                    }
-                    bu5Var.R1 = null;
-                    break;
-                }
-                break;
-            case 9:
-                lu5 lu5Var = (lu5) obj;
-                lu5Var.b2 = z ? 1.0f : 0.0f;
-                lu5Var.b.invalidate();
-                if (!z) {
-                    lu5Var.P1.setVisibility(8);
-                    break;
-                }
-                break;
-            case 10:
-                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
-                if (z) {
-                    limitPreviewView.k0 = false;
-                }
-                Runnable runnable = limitPreviewView.l0;
-                if (runnable != null) {
-                    gl.r(runnable);
-                    limitPreviewView.l0.run();
-                    break;
-                }
-                break;
-            case 11:
-                a78 a78Var = (a78) obj;
-                a78Var.c.setAlpha(z ? 0.0f : 1.0f);
-                a78Var.a.setAlpha(z ? 0.0f : 0.5f);
-                a78Var.invalidate();
-                break;
-            case 12:
-                vi6 vi6Var = (vi6) obj;
-                if (!z) {
-                    vi6Var.W.setVisibility(4);
-                }
-                AnimatorSet animatorSet3 = vi6Var.M;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    vi6Var.M = null;
-                    break;
-                }
-                break;
-            case 13:
-                z67 z67Var = (z67) obj;
-                if (z67Var.getParent() != null) {
-                    ((ViewGroup) z67Var.getParent()).removeView(z67Var);
-                }
-                ms1 ms1Var = (ms1) z67Var;
-                c67 c67Var = ms1Var.I.x5;
-                if (c67Var != null) {
-                    c67Var.x = null;
-                }
-                if (z) {
-                    gl.e3(new ls1(ms1Var, b2), 15L);
-                    break;
-                }
-                break;
-            case 14:
-                t67 t67Var = (t67) obj;
-                t67Var.Q = null;
-                t67Var.g(z, false);
-                break;
-            case 15:
-                fe7 fe7Var = (fe7) obj;
-                fe7Var.e = z ? 1.0f : 0.0f;
-                fe7Var.invalidate();
-                int i = 0;
-                while (i < 2) {
-                    fe7Var.c[i].setTranslationX(gl.V1(fe7Var.e, 0, -gl.M(62.0f)));
-                    fe7Var.c[i].setVisibility((i == 1) == z ? 0 : 8);
-                    fe7Var.c[i].setAlpha(gl.S1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, fe7Var.e));
-                    fe7Var.d[i].setTranslationX(gl.V1(fe7Var.e, 0, -gl.M(62.0f)));
-                    fe7Var.d[i].setVisibility((i == 1) == z ? 0 : 8);
-                    fe7Var.d[i].setAlpha(gl.S1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, fe7Var.e));
-                    i++;
-                }
-                break;
-            case 16:
-                if (!z) {
-                    ((wk7) obj).b.setVisibility(8);
-                    break;
-                }
-                break;
-            case 17:
-                az7 az7Var = (az7) obj;
-                if (!z) {
-                    az7Var.J1.setVisibility(8);
-                    az7Var.J1.k();
-                    break;
-                }
-                break;
-            case 18:
-                if (!z) {
-                    ((PasscodeActivity) obj).w.setVisibility(8);
-                    break;
-                }
-                break;
-            case 19:
-                e18 e18Var = (e18) obj;
-                TextView textView = e18Var.x;
-                b6 b6Var = e18Var.e;
-                float f2 = z ? 1.0f : 0.0f;
-                b6Var.setScaleX(gl.S1(0.8f, 1.0f, f2));
-                b6Var.setScaleY(gl.S1(0.8f, 1.0f, f2));
-                b6Var.setAlpha(gl.S1(0.0f, 1.0f, f2));
-                textView.setScaleX(gl.S1(1.0f, 0.9f, f2));
-                textView.setScaleY(gl.S1(1.0f, 0.9f, f2));
-                textView.setAlpha(gl.S1(1.0f, 0.0f, f2));
-                e18Var.s.setAlpha(gl.S1(0.0f, 1.0f, f2));
-                break;
-            case 20:
-                ba8 ba8Var = (ba8) obj;
-                AnimatorSet animatorSet4 = ba8Var.L;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    ba8Var.L = null;
-                    if (!z) {
-                        ba8Var.setBackgroundColor(0);
-                        break;
-                    }
-                }
-                break;
-            case 21:
-                jb8 jb8Var = (jb8) obj;
-                if (animator.equals(jb8Var.l0)) {
-                    if (!z) {
-                        jb8Var.a0.setVisibility(4);
-                        jb8Var.b0.setVisibility(4);
-                    }
-                    jb8Var.l0 = null;
-                    break;
-                }
-                break;
-            case 22:
-                qg8 qg8Var = (qg8) obj;
-                ((rm2) qg8Var).E.r1.e();
-                if (z) {
-                    qg8Var.x.accept(Integer.valueOf(qg8Var.s));
-                }
-                if (qg8Var.getParent() != null) {
-                    ((ViewGroup) qg8Var.getParent()).removeView(qg8Var);
-                    break;
-                }
-                break;
-            case 23:
-                ((lk8) obj).F = z ? 1.0f : 0.0f;
-                break;
-            case 24:
-                rm8 rm8Var = (rm8) obj;
-                rm8Var.P = z ? 1.0f : 0.0f;
-                rm8Var.f.invalidate();
-                pm8 pm8Var = rm8Var.h;
-                if (pm8Var != null) {
-                    pm8Var.invalidate();
-                    break;
-                }
-                break;
-            case 25:
-                eu8 eu8Var = (eu8) obj;
-                ProfileActivity profileActivity = eu8Var.n;
-                if (eu8Var.h) {
-                    doa doaVar = profileActivity.U0;
-                    if (doaVar != null) {
-                        doaVar.setClickable(false);
-                    }
-                } else {
-                    eu8Var.setVisibility(8);
-                }
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.h4(false);
-                break;
-            case 26:
-                nz8 nz8Var = (nz8) obj;
-                if (!z) {
-                    nz8Var.f.setVisibility(8);
-                    break;
-                } else {
-                    nz8Var.c.setVisibility(8);
-                    break;
-                }
-            case 27:
-                if (!z) {
-                    ((xf9) obj).x.setVisibility(8);
-                    break;
-                }
-                break;
-            case 28:
-                zy9 zy9Var = (zy9) obj;
-                if (animator == zy9Var.H) {
-                    float f3 = z ? 1.0f : 0.0f;
-                    zy9Var.G = f3;
-                    zy9Var.setShown(f3);
-                    if (!z) {
-                        zy9Var.setVisibility(8);
-                    }
-                    zy9Var.b(true);
-                    break;
-                }
-                break;
-            default:
-                v0a v0aVar = (v0a) obj;
-                v0aVar.w = z ? 1.0f : 0.0f;
-                if (v0aVar.T) {
-                    v0aVar.O.invalidate();
-                    break;
-                }
-                break;
+    @Override // nx0
+    public final void q0() {
+        int w0;
+        super.q0();
+        try {
+            if (this.H0 != this.S1 || (w0 = xrb.w0(null, xrb.h5, false)) == this.H0) {
+                return;
+            }
+            K(w0);
+            this.S1 = this.H0;
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 12:
-                if (z) {
-                    ((vi6) obj).W.setVisibility(0);
-                    break;
-                }
-                break;
-            case 18:
-                if (z) {
-                    ((PasscodeActivity) obj).w.setVisibility(0);
-                    break;
-                }
-                break;
-            case 25:
-                eu8 eu8Var = (eu8) obj;
-                ProfileActivity profileActivity = eu8Var.n;
-                doa doaVar = profileActivity.U0;
-                if (doaVar != null && !z) {
-                    doaVar.setClickable(true);
-                }
-                profileActivity.W3(true);
-                eu8Var.setVisibility(0);
-                profileActivity.h4(false);
-                break;
-            case 26:
-                nz8 nz8Var = (nz8) obj;
-                ImageView imageView = nz8Var.c;
-                xg2 xg2Var = nz8Var.f;
-                if (!z) {
-                    imageView.setAlpha(0.0f);
-                    imageView.setVisibility(0);
-                    break;
-                } else {
-                    xg2Var.setAlpha(0.0f);
-                    xg2Var.setVisibility(0);
-                    break;
-                }
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
-    }
-
-    public /* synthetic */ dg4(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
-    }
-
-    public dg4(View view, boolean z) {
-        this.a = (byte) 7;
-        this.c = view;
-        this.b = z;
     }
 }

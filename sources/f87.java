@@ -1,55 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class f87 extends LinearLayout {
-    public static final /* synthetic */ int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final /* synthetic */ g87 c;
+public final class f87 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f87(g87 g87Var, Context context) {
-        super(context);
-        this.c = g87Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(gl.M(16.0f), 0, gl.M(16.0f), gl.M(16.0f));
-        int i = 0;
-        while (i < 2) {
-            LinearLayout j = ck9.j(context, 0);
-            for (int i2 = 0; i2 < 2; i2++) {
-                LinearLayout j2 = ck9.j(context, 1);
-                LinearLayout j3 = ck9.j(context, 0);
-                int i3 = (i << 1) + i2;
-                this.a[i3] = new TextView(context);
-                this.b[i3] = new TextView(context);
-                this.a[i3].setTypeface(gl.o());
-                this.a[i3].setTextSize(1, 17.0f);
-                this.b[i3].setTextSize(1, 13.0f);
-                this.b[i3].setGravity(3);
-                j3.addView(this.a[i3]);
-                j2.addView(j3);
-                j2.addView(this.b[i3]);
-                j.addView(j2, que.l(1.0f, -1, -2));
-            }
-            addView(j, que.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
-            i++;
-        }
+    public f87(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = pqb.G6;
-            g87 g87Var = this.c;
-            textView.setTextColor(pqb.v0(i2, g87Var.getResourceProvider()));
-            this.b[i].setTextColor(pqb.v0(pqb.z6, g87Var.getResourceProvider()));
+    public final CharSequence a(Context context, trb trbVar) {
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && hl.p == this.d) {
+            if (this.b != xrb.v0(i, trbVar)) {
+                Drawable drawable = this.c;
+                int v0 = xrb.v0(i, trbVar);
+                this.b = v0;
+                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
         }
+        if (context == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+        this.d = hl.p;
+        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+        this.c = mutate;
+        int v02 = xrb.v0(i, trbVar);
+        this.b = v02;
+        mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+        int i2 = this.g;
+        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : hl.M(i2);
+        int i3 = this.h;
+        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : hl.M(i3);
+        int M = hl.M(this.i);
+        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
+        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+        spannableStringBuilder2.setSpan(new yf3(hl.M(2.0f)), 1, 2, 33);
+        this.a = spannableStringBuilder2;
+        return spannableStringBuilder2;
     }
 }

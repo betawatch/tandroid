@@ -1,83 +1,93 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.graphics.Point;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zh3 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ ap7 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class zh3 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ hq7 e;
     public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object g;
+    public final /* synthetic */ TLObject h;
 
-    public /* synthetic */ zh3(dk3 dk3Var, hd hdVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.c = dk3Var;
-        this.d = hdVar;
-        this.e = user;
+    public /* synthetic */ zh3(gk3 gk3Var, TLRPC.Chat chat, long j, boolean z, TLRPC.User user, boolean z2) {
+        this.e = gk3Var;
         this.f = chat;
-        this.b = j;
-        this.g = tL_messages_checkHistoryImportPeer;
+        this.c = j;
+        this.b = z;
+        this.h = user;
+        this.d = z2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.g;
+        TLObject tLObject = this.h;
         TLObject tLObject2 = this.f;
-        Object obj2 = this.d;
-        Object obj3 = this.e;
-        ap7 ap7Var = this.c;
+        hq7 hq7Var = this.e;
         switch (b) {
             case 0:
-                gl.d3(new nh3((dk3) ap7Var, (hd) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
-                break;
-            case 1:
-                ce7 ce7Var = (ce7) ap7Var;
-                Runnable runnable = (Runnable) obj2;
-                e eVar = (e) obj3;
-                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
-                od7 od7Var = (od7) obj;
-                if (tL_error != null) {
-                    gl.d3(new va7(ce7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
-                    if (od7Var != null) {
-                        gl.d3(new vb7(od7Var, tL_error, (byte) 1));
-                        break;
+                gk3 gk3Var = (gk3) hq7Var;
+                TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
+                TLRPC.User user = (TLRPC.User) tLObject;
+                long j = this.c;
+                boolean z = this.b;
+                if (chat == null) {
+                    gk3Var.getMessagesController().V(0, j, z);
+                    if (user != null && user.bot && this.d) {
+                        gk3Var.getMessagesController().u(user.id);
                     }
+                } else if (gd2.r0(chat)) {
+                    gk3Var.getMessagesController().V(0, j, z);
                 } else {
-                    gl.e3(new sb7(ce7Var, this.b, runnable, (byte) 1), 1000L);
-                    break;
+                    gk3Var.getMessagesController().e0(-j, gk3Var.getMessagesController().X1(Long.valueOf(gk3Var.getUserConfig().e())), null, z, z);
                 }
+                gk3Var.getMessagesController().H(gk3Var.Y2);
                 break;
             default:
-                kxa kxaVar = (kxa) ap7Var;
-                kxaVar.getClass();
-                gl.d3(new nh3(kxaVar, (m01) obj3, (hd) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
+                qfb qfbVar = (qfb) hq7Var;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
+                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
+                boolean z2 = this.b;
+                long j2 = this.c;
+                if (!z2) {
+                    fc6.N = fc6.g(qfbVar.b, qfbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
+                }
+                lfb lfbVar = qfbVar.G;
+                if (lfbVar != null) {
+                    lfbVar.f(false);
+                }
+                qfbVar.G = null;
+                qfbVar.K = false;
+                RectF rectF = qfbVar.I;
+                Point point = hl.q;
+                rectF.set(0.0f, 0.0f, point.x, point.y);
+                qfbVar.H = hl.M(8.0f);
+                qfbVar.p(true);
+                e S = LaunchActivity.S();
+                storyItem.dialogId = j2;
+                storyItem.justUploaded = true;
+                S.getOrCreateStoryViewer().J(qfbVar.b, storyItem, null);
+                lq7.f(qfbVar.c).k(lq7.F2, Long.valueOf(inputGroupCall.id));
                 break;
         }
     }
 
-    public /* synthetic */ zh3(ce7 ce7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, od7 od7Var) {
-        this.c = ce7Var;
-        this.b = j;
-        this.d = runnable;
-        this.e = eVar;
-        this.f = tL_messages_editChatAdmin;
-        this.g = od7Var;
-    }
-
-    public /* synthetic */ zh3(kxa kxaVar, m01 m01Var, hd hdVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
-        this.c = kxaVar;
-        this.e = m01Var;
-        this.d = hdVar;
-        this.f = tL_starGiftUnique;
-        this.b = j;
-        this.g = charSequence;
+    public /* synthetic */ zh3(qfb qfbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
+        this.e = qfbVar;
+        this.b = z;
+        this.f = storyItem;
+        this.c = j;
+        this.h = inputGroupCall;
+        this.d = z2;
     }
 }

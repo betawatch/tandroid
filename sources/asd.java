@@ -1,9 +1,16 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
-
 /* loaded from: classes.dex */
-public interface asd extends List, RandomAccess {
-    asd f(int i);
+public final class asd {
+    static {
+        int i = hod.a;
+        Class cls = aod.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = hod.a;
+    }
 }

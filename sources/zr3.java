@@ -1,21 +1,58 @@
 // default package
 
-import android.os.Looper;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface zr3 {
-    public static final rlf u = new rlf(18);
+public final class zr3 {
+    public final int a;
+    public final a27 b;
+    public final CopyOnWriteArrayList c;
 
-    void a();
+    public zr3(CopyOnWriteArrayList copyOnWriteArrayList, int i, a27 a27Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = a27Var;
+    }
 
-    tr3 c(wr3 wr3Var, ip4 ip4Var);
+    public final void a(ak2 ak2Var) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            yr3 yr3Var = (yr3) it.next();
+            egc.X(yr3Var.a, new nv2(this, yr3Var.b, ak2Var, (byte) 16));
+        }
+    }
 
-    yr3 f(wr3 wr3Var, ip4 ip4Var);
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            yr3 yr3Var = (yr3) it.next();
+            egc.X(yr3Var.a, new xr3(this, yr3Var.b, (byte) 1));
+        }
+    }
 
-    void release();
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            yr3 yr3Var = (yr3) it.next();
+            egc.X(yr3Var.a, new uc4((Object) this, (Object) yr3Var.b, i, (byte) 2));
+        }
+    }
 
-    void w(Looper looper, ki8 ki8Var);
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            yr3 yr3Var = (yr3) it.next();
+            egc.X(yr3Var.a, new nv2(this, yr3Var.b, exc, (byte) 15));
+        }
+    }
 
-    int x(ip4 ip4Var);
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            yr3 yr3Var = (yr3) it.next();
+            egc.X(yr3Var.a, new xr3(this, yr3Var.b, (byte) 0));
+        }
+    }
 }

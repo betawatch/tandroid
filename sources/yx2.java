@@ -1,64 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.util.Log;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class yx2 extends d2 implements tx2 {
-    public static final xx2 b = new xx2(zj2.b, new wx2((byte) 0));
+public final /* synthetic */ class yx2 implements ws4 {
+    public final /* synthetic */ byte a;
 
-    public yx2() {
-        super(zj2.b);
+    public /* synthetic */ yx2(wh5 wh5Var) {
+        this.a = (byte) 2;
     }
 
-    public void c(vx2 vx2Var, Runnable runnable) {
-        zb3.d.c(vx2Var, runnable);
-    }
-
-    public boolean d(vx2 vx2Var) {
-        return !(this instanceof hbc);
-    }
-
-    public yx2 e(int i) {
-        gve.a(i);
-        return new p56(this, i);
-    }
-
-    @Override // d2, vx2
-    public final tx2 get(ux2 ux2Var) {
-        tx2 tx2Var;
-        ux2Var.getClass();
-        if (!(ux2Var instanceof xx2)) {
-            if (zj2.b == ux2Var) {
-                return this;
-            }
-            return null;
+    @Override // ws4
+    public final Object invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                vx2 vx2Var = (vx2) obj;
+                if (vx2Var instanceof ay2) {
+                    return (ay2) vx2Var;
+                }
+                return null;
+            case 1:
+                ky2 ky2Var = (ky2) obj;
+                ky2Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", ky2Var);
+                return hof.e;
+            default:
+                dm7 dm7Var = (dm7) obj;
+                Map a = dm7Var.a();
+                LinkedHashMap linkedHashMap = dm7Var.a;
+                Iterator it = a.entrySet().iterator();
+                long j = 0;
+                while (true) {
+                    if (it.hasNext()) {
+                        Map.Entry entry = (Map.Entry) it.next();
+                        if (entry.getValue() instanceof Set) {
+                            kn8 kn8Var = (kn8) entry.getKey();
+                            Set set = (Set) entry.getValue();
+                            String c = wh5.c(System.currentTimeMillis());
+                            if (set.contains(c)) {
+                                Object[] objArr = {c};
+                                HashSet hashSet = new HashSet(1);
+                                Object obj2 = objArr[0];
+                                Objects.requireNonNull(obj2);
+                                if (hashSet.add(obj2)) {
+                                    dm7Var.c(kn8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    j++;
+                                } else {
+                                    wd6.h(obj2, "duplicate element: ");
+                                }
+                            } else {
+                                kn8Var.getClass();
+                                dm7Var.b();
+                                linkedHashMap.remove(kn8Var);
+                            }
+                        }
+                    } else {
+                        kn8 kn8Var2 = wh5.c;
+                        if (j == 0) {
+                            kn8Var2.getClass();
+                            dm7Var.b();
+                            linkedHashMap.remove(kn8Var2);
+                        } else {
+                            dm7Var.c(kn8Var2, Long.valueOf(j));
+                        }
+                    }
+                }
+                return null;
         }
-        xx2 xx2Var = (xx2) ux2Var;
-        ux2 ux2Var2 = this.a;
-        if ((ux2Var2 == xx2Var || xx2Var.b == ux2Var2) && (tx2Var = (tx2) xx2Var.a.invoke(this)) != null) {
-            return tx2Var;
-        }
-        return null;
     }
 
-    @Override // d2, vx2
-    public final vx2 minusKey(ux2 ux2Var) {
-        ux2Var.getClass();
-        if (ux2Var instanceof xx2) {
-            xx2 xx2Var = (xx2) ux2Var;
-            ux2 ux2Var2 = this.a;
-            if (ux2Var2 != xx2Var && xx2Var.b != ux2Var2) {
-                return this;
-            }
-            if (((tx2) xx2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (zj2.b != ux2Var) {
-            return this;
-        }
-        return d34.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + u93.a(this);
+    public /* synthetic */ yx2(byte b) {
+        this.a = b;
     }
 }

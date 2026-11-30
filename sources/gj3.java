@@ -1,50 +1,78 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class gj3 implements gj, nr4 {
-    public final /* synthetic */ dk3 a;
+public final class gj3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ gk3 c;
 
-    public /* synthetic */ gj3(dk3 dk3Var) {
-        this.a = dk3Var;
+    public /* synthetic */ gj3(gk3 gk3Var, float f, byte b) {
+        this.a = b;
+        this.c = gk3Var;
+        this.b = f;
     }
 
-    public final void a(mi4 mi4Var) {
-        dk3 dk3Var = this.a;
-        if (dk3Var.s3) {
-            kj3 kj3Var = dk3Var.D0;
-            if (kj3Var != null) {
-                kj3Var.D0.remove(mi4Var);
-                kj3 kj3Var2 = dk3Var.D0;
-                String obj = dk3Var.k0.getSearchField().getText().toString();
-                View currentView = kj3Var2.getCurrentView();
-                boolean z = TextUtils.isEmpty(kj3Var2.N0) ? true : !kj3Var2.h0;
-                kj3Var2.N0 = obj;
-                kj3Var2.Q(currentView, kj3Var2.getCurrentPosition(), obj, z);
-            }
-            dk3Var.s5(true, null, null, false, true);
-            dk3Var.Z.a.l(dk3Var.Y.r);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        int i = 0;
+        gk3 gk3Var = this.c;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                gk3Var.x3 = null;
+                gk3Var.P = false;
+                gk3Var.R = true;
+                gk3Var.S = true;
+                gk3Var.fragmentView.invalidate();
+                gk3Var.A3 = -(hl.M((gk3Var.L ? 81 : 0) + 48) - f);
+                gk3Var.f0[0].setTranslationY(0.0f);
+                while (true) {
+                    fk3[] fk3VarArr = gk3Var.f0;
+                    if (i >= fk3VarArr.length) {
+                        gk3Var.fragmentView.requestLayout();
+                        sj3 sj3Var = gk3Var.Y;
+                        if (sj3Var != null && gk3Var.b.f) {
+                            sj3Var.r.requestFocus();
+                            hl.F3(gk3Var.Y.r);
+                            break;
+                        }
+                    } else {
+                        fk3 fk3Var = fk3VarArr[i];
+                        if (fk3Var != null) {
+                            fk3Var.a.requestLayout();
+                        }
+                        i++;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                gk3Var.x3 = null;
+                gk3Var.Q = 0;
+                gk3Var.P = true;
+                gk3Var.A3 = hl.M((gk3Var.L ? 81 : 0) + 48) - f;
+                gk3Var.f0[0].setTranslationY(0.0f);
+                int i2 = 0;
+                while (true) {
+                    fk3[] fk3VarArr2 = gk3Var.f0;
+                    if (i2 >= fk3VarArr2.length) {
+                        gk3Var.F0.l(false, 1.0f);
+                        gk3Var.fragmentView.requestLayout();
+                        break;
+                    } else {
+                        fk3 fk3Var2 = fk3VarArr2[i2];
+                        if (fk3Var2 != null) {
+                            fk3Var2.a.requestLayout();
+                        }
+                        i2++;
+                    }
+                }
         }
-    }
-
-    @Override // gj
-    public final void y(int i, int i2, boolean z) {
-        dk3 dk3Var = this.a;
-        ArrayList arrayList = dk3Var.K2;
-        dk3Var.M2 = i;
-        dk3Var.N2 = i2;
-        dk3Var.O2 = false;
-        if (dk3Var.E2 == null || arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(qg7.a(((Long) dk3Var.K2.get(i3)).longValue(), 0L));
-        }
-        dk3Var.E2.q(dk3Var, arrayList2, dk3Var.D1.getFieldText(), false, z, i, i2, null);
     }
 }

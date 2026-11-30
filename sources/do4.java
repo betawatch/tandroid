@@ -1,10 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.telegram.tgnet.TLObject;
+
 /* loaded from: classes.dex */
-public abstract class do4 extends u2 implements p2 {
-    @Override // u2, java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.a instanceof i2;
+public final class do4 extends lx2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ wn4 c;
+    public zn4 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public do4(wn4 wn4Var, kx2 kx2Var) {
+        super(kx2Var);
+        this.c = wn4Var;
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.j(null, this);
     }
 }

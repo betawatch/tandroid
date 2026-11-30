@@ -1,46 +1,45 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class uve {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
-
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw twe.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw twe.a();
-            }
-        } catch (twe e) {
-            throw new IllegalArgumentException(e);
-        }
+    public static void a(String str, j16 j16Var, i16 i16Var) {
+        b(str, j16Var, i16Var, false);
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static bve b(Object obj, Object obj2) {
-        bve bveVar = (bve) ((ele) obj);
-        xue xueVar = (xue) bveVar.d(5);
-        xueVar.a(bveVar);
-        ele eleVar = (ele) obj2;
-        if (xueVar.a.getClass().isInstance(eleVar)) {
-            xueVar.a((bve) eleVar);
-            return xueVar.e();
+    public static void b(String str, j16 j16Var, i16 i16Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (ui7.b) {
+                    try {
+                        ui7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, j16Var, i16Var, true);
+                    return;
+                } else {
+                    i16Var.n(e);
+                    ed4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                i16Var.n(e2);
+                ed4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                i16Var.n(null);
+                ed4.g(th, false);
+                return;
+            }
         }
-        kr5.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        jwe.a().c(str).addOnSuccessListener(new n25((Object) j16Var, (byte) 19)).addOnFailureListener(new n25((Object) i16Var, (byte) 20));
     }
 }

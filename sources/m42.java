@@ -35,18 +35,18 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class m42 extends k12 implements ap7 {
+public final class m42 extends k12 implements hq7 {
     public float A0;
     public float B0;
     public boolean C0;
     public boolean D0;
     public final ShapeDrawable E;
     public boolean E0;
-    public final y47 F;
+    public final a67 F;
     public float F0;
-    public fn2 G;
+    public gn2 G;
     public float G0;
     public String H;
     public float H0;
@@ -69,16 +69,16 @@ public final class m42 extends k12 implements ap7 {
     public final FrameLayout Q;
     public TL_wallet.walletTransaction Q0;
     public final TextView R;
-    public iuc R0;
-    public final ywc S;
-    public lxc S0;
+    public tvc R0;
+    public final jyc S;
+    public xyc S0;
     public final EditTextBoldCursor T;
     public boolean T0;
-    public final hn U;
-    public hd U0;
+    public final in U;
+    public id U0;
     public final TextView V;
     public boolean V0;
-    public final s76 W;
+    public final v86 W;
     public DecimalFormat W0;
     public final TextView a0;
     public final TextView b0;
@@ -89,10 +89,10 @@ public final class m42 extends k12 implements ap7 {
     public ValueAnimator g0;
     public long h0;
     public boolean i0;
-    public lm4 j0;
+    public qm4 j0;
     public final FrameLayout k0;
     public final FrameLayout l0;
-    public hsa m0;
+    public pta m0;
     public final int n;
     public float n0;
     public float o0;
@@ -105,7 +105,7 @@ public final class m42 extends k12 implements ap7 {
     public String t0;
     public boolean u0;
     public boolean v0;
-    public final gwc w;
+    public final rxc w;
     public int w0;
     public final r7 x;
     public DecimalFormat x0;
@@ -113,8 +113,8 @@ public final class m42 extends k12 implements ap7 {
     public final int[] y0;
     public boolean z0;
 
-    public m42(s12 s12Var, Context context, int i, TLRPC.User user, kqb kqbVar) {
-        super(s12Var, kqbVar, context);
+    public m42(s12 s12Var, Context context, int i, TLRPC.User user, trb trbVar) {
+        super(s12Var, trbVar, context);
         this.h0 = -1L;
         this.n0 = 1.0f;
         this.o0 = 1.0f;
@@ -128,32 +128,32 @@ public final class m42 extends k12 implements ap7 {
         this.s = frameLayout;
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        addView(frameLayout, que.e(-1, -1, 55));
-        r7 a = this.b.U2.u().a(31, R.drawable.ic_ab_other);
+        addView(frameLayout, rwe.e(-1, -1, 55));
+        r7 a = this.b.U2.t().a(31, R.drawable.ic_ab_other);
         this.x = a;
-        a.setContentDescription(sc6.M0(2131754834, null));
-        a.e(2, R.drawable.msg_addbot, sc6.M0(2131742780, null));
-        a.e(3, R.drawable.menu_comments, sc6.M0(2131742848, null));
+        a.setContentDescription(xd6.M0(2131754834, null));
+        a.e(2, R.drawable.msg_addbot, xd6.M0(2131742780, null));
+        a.e(3, R.drawable.menu_comments, xd6.M0(2131742848, null));
         a.setVisibility(8);
-        r7 r7Var = new r7(context, null, 0, pqb.v0(pqb.G6, this.a), false, kqbVar);
+        r7 r7Var = new r7(context, null, 0, xrb.v0(xrb.G6, this.a), false, trbVar);
         this.y = r7Var;
         r7Var.setIcon(R.drawable.ic_ab_other);
-        r7Var.setContentDescription(sc6.M0(2131754834, null));
-        int i2 = pqb.i6;
-        hf0 f0 = pqb.f0(pqb.v0(i2, this.a), 1, -1);
-        jrb M = nrb.M(i2);
+        r7Var.setContentDescription(xd6.M0(2131754834, null));
+        int i2 = xrb.i6;
+        hf0 f0 = xrb.f0(xrb.v0(i2, this.a), 1, -1);
+        rsb M = vsb.M(i2);
         r7Var.setBackground(f0);
-        nrb.j(r7Var, f0, null, M, kqbVar);
+        vsb.j(r7Var, f0, null, M, trbVar);
         final byte b2 = 5;
-        r7Var.setOnClickListener(new zd(this, kqbVar, i, b2));
-        gwc gwcVar = new gwc(kqbVar, context, new gy1(this, user, (byte) 16), new gy1(this, kqbVar, (byte) 17));
-        this.w = gwcVar;
-        gwcVar.a(this.H, user);
-        addView(gwcVar, que.d(-2, 64.0f, 49, 6.0f, 0.0f, 6.0f, 0.0f));
+        r7Var.setOnClickListener(new ae(this, trbVar, i, b2));
+        rxc rxcVar = new rxc(trbVar, context, new gy1(this, user, (byte) 16), new gy1(this, trbVar, (byte) 17));
+        this.w = rxcVar;
+        rxcVar.a(this.H, user);
+        addView(rxcVar, rwe.d(-2, 64.0f, 49, 6.0f, 0.0f, 6.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setClipChildren(false);
         frameLayout2.setClipToPadding(false);
-        frameLayout.addView(frameLayout2, que.e(-1, -1, 55));
+        frameLayout.addView(frameLayout2, rwe.e(-1, -1, 55));
         i42 i42Var = new i42(context);
         this.O = i42Var;
         i42Var.setOrientation(1);
@@ -173,34 +173,34 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b4) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
         });
-        frameLayout2.addView(i42Var, que.e(-1, -2, 17));
-        ywc ywcVar = new ywc(context, kqbVar);
-        this.S = ywcVar;
+        frameLayout2.addView(i42Var, rwe.e(-1, -2, 17));
+        jyc jycVar = new jyc(0, trbVar, context);
+        this.S = jycVar;
         final byte b4 = 4;
-        ywcVar.setOnClickListener(new View.OnClickListener(this) { // from class: b42
+        jycVar.setOnClickListener(new View.OnClickListener(this) { // from class: b42
             public final /* synthetic */ m42 b;
 
             {
@@ -213,31 +213,31 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b42) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
         });
-        i42Var.addView(ywcVar, que.t(-1, 64, 49, 16, 0, 16, 0));
-        EditTextBoldCursor editText = ywcVar.getEditText();
+        i42Var.addView(jycVar, rwe.t(-1, 64, 49, 16, 0, 16, 0));
+        EditTextBoldCursor editText = jycVar.getEditText();
         this.T = editText;
         editText.setFilters(new InputFilter[]{new c42(this, (byte) 0)});
         editText.setImeOptions(33554438);
@@ -255,25 +255,25 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b42) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
@@ -282,35 +282,35 @@ public final class m42 extends k12 implements ap7 {
         editText.addTextChangedListener(new j42(this));
         SpannableString spannableString = new SpannableString("⇅");
         this.r0 = spannableString;
-        fn2 fn2Var = new fn2(R.drawable.wallet_currency_exchange, 0);
-        fn2Var.x = 0.72f;
-        spannableString.setSpan(fn2Var, 0, spannableString.length(), 33);
+        gn2 gn2Var = new gn2(R.drawable.wallet_currency_exchange, 0);
+        gn2Var.x = 0.72f;
+        spannableString.setSpan(gn2Var, 0, spannableString.length(), 33);
         SpannableString spannableString2 = new SpannableString("G");
         this.s0 = spannableString2;
-        fn2 fn2Var2 = new fn2(R.drawable.wallet_gram_small, 0);
-        fn2Var2.d = false;
-        spannableString2.setSpan(fn2Var2, 0, spannableString2.length(), 33);
-        hn hnVar = new hn(context, false, true, true, true, true);
-        this.U = hnVar;
-        hnVar.c.m(0.35f, 320L, 3.5f, t43.h);
-        hnVar.setScaleProperty(0.35f);
-        hnVar.setText(R(c.C(i), 0L));
-        int i3 = pqb.d6;
-        int i4 = pqb.z6;
-        jrb p = nrb.p(i3, i4);
-        nrb.m(hnVar, p.a, p.b, 4, 0.0f, kqbVar);
-        hnVar.setTextSize(gl.M(14.0f));
-        hnVar.setTypeface(gl.o1("fonts/gram.ttf"));
-        hnVar.setGravity(17);
-        hnVar.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        hnVar.setAllowCancel(true);
-        ShapeDrawable b0 = pqb.b0(gl.M(14.0f), pqb.p1(0.08f, pqb.v0(i4, this.a)));
+        gn2 gn2Var2 = new gn2(R.drawable.wallet_gram_small, 0);
+        gn2Var2.d = false;
+        spannableString2.setSpan(gn2Var2, 0, spannableString2.length(), 33);
+        in inVar = new in(context, false, true, true, true, true);
+        this.U = inVar;
+        inVar.c.m(0.35f, 320L, 3.5f, v43.h);
+        inVar.setScaleProperty(0.35f);
+        inVar.setText(R(c.D(i), 0L));
+        int i3 = xrb.d6;
+        int i4 = xrb.z6;
+        rsb p = vsb.p(i3, i4);
+        vsb.m(inVar, p.a, p.b, 4, 0.0f, trbVar);
+        inVar.setTextSize(hl.M(14.0f));
+        inVar.setTypeface(hl.o1("fonts/gram.ttf"));
+        inVar.setGravity(17);
+        inVar.setPadding(hl.M(10.0f), 0, hl.M(10.0f), 0);
+        inVar.setAllowCancel(true);
+        ShapeDrawable b0 = xrb.b0(hl.M(14.0f), xrb.p1(0.08f, xrb.v0(i4, this.a)));
         this.E = b0;
-        hnVar.setSizeableBackground(b0);
-        i42Var.addView(hnVar, que.t(-2, 28, 49, 0, 8, 0, 0));
-        g1f.a(hnVar);
+        inVar.setSizeableBackground(b0);
+        i42Var.addView(inVar, rwe.t(-2, 28, 49, 0, 8, 0, 0));
+        c3f.a(inVar);
         final byte b5 = 6;
-        hnVar.setOnClickListener(new View.OnClickListener(this) { // from class: b42
+        inVar.setOnClickListener(new View.OnClickListener(this) { // from class: b42
             public final /* synthetic */ m42 b;
 
             {
@@ -323,44 +323,44 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b42) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
         });
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.Q = frameLayout3;
-        i42Var.addView(frameLayout3, que.r(-2, -2, 49));
+        i42Var.addView(frameLayout3, rwe.r(-2, -2, 49));
         LinearLayout linearLayout = new LinearLayout(context);
         this.P = linearLayout;
         linearLayout.setOrientation(1);
-        frameLayout3.addView(linearLayout, que.e(-2, -2, 49));
+        frameLayout3.addView(linearLayout, rwe.e(-2, -2, 49));
         TextView textView = new TextView(context);
         this.R = textView;
         textView.setTextSize(1, 14.0f);
-        nrb.X(textView, i4, kqbVar);
-        textView.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        ck9.q(textView, 17, null, 2131742630);
-        frameLayout3.addView(textView, que.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        g1f.a(textView);
+        vsb.X(textView, i4, trbVar);
+        textView.setPadding(hl.M(10.0f), 0, hl.M(10.0f), 0);
+        jl9.p(textView, 17, null, 2131742571);
+        frameLayout3.addView(textView, rwe.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        c3f.a(textView);
         final byte b6 = 0;
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: b42
             public final /* synthetic */ m42 b;
@@ -375,25 +375,25 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b42) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
@@ -409,25 +409,25 @@ public final class m42 extends k12 implements ap7 {
         this.V0 = false;
         TextView textView2 = new TextView(context);
         this.V = textView2;
-        y47 y47Var = new y47(0, true, false, null);
-        this.F = y47Var;
-        y47Var.x = false;
+        a67 a67Var = new a67(0, true, false, null);
+        this.F = a67Var;
+        a67Var.x = false;
         Paint.Style style = Paint.Style.STROKE;
-        Paint paint = y47Var.c;
+        Paint paint = a67Var.c;
         paint.setStyle(style);
-        paint.setStrokeWidth(Math.max(1.0f, gl.O(0.5f)));
-        int i5 = pqb.bm;
-        paint.setColor(pqb.v0(i5, this.a));
-        y47Var.w = Integer.valueOf(pqb.v0(i5, this.a));
-        textView2.setPadding(gl.M(15.0f), gl.M(7.0f), gl.M(19.0f), gl.M(8.0f));
-        textView2.setBackground(y47Var);
+        paint.setStrokeWidth(Math.max(1.0f, hl.O(0.5f)));
+        int i5 = xrb.bm;
+        paint.setColor(xrb.v0(i5, this.a));
+        a67Var.w = Integer.valueOf(xrb.v0(i5, this.a));
+        textView2.setPadding(hl.M(15.0f), hl.M(7.0f), hl.M(19.0f), hl.M(8.0f));
+        textView2.setBackground(a67Var);
         textView2.setTextSize(1, 14.0f);
-        nrb.X(textView2, i4, kqbVar);
-        textView2.setTypeface(gl.o());
+        vsb.X(textView2, i4, trbVar);
+        textView2.setTypeface(hl.o());
         textView2.setVisibility(8);
         textView2.setEllipsize(TextUtils.TruncateAt.END);
         textView2.setMaxLines(4);
-        linearLayout.addView(textView2, que.t(-2, -2, 49, 32, 12, 32, 0));
+        linearLayout.addView(textView2, rwe.t(-2, -2, 49, 32, 12, 32, 0));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: b42
             public final /* synthetic */ m42 b;
 
@@ -441,70 +441,70 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b42) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
         });
-        g1f.b(textView2, 0.02f, 1.2f);
-        s76 s76Var = new s76(context, kqbVar);
-        this.W = s76Var;
-        nrb.X(s76Var, pqb.q7, kqbVar);
-        nrb.G(s76Var, pqb.Fi, kqbVar);
-        s76Var.setTextSize(1, 14.0f);
-        s76Var.setGravity(17);
-        s76Var.setTypeface(gl.o());
-        s76Var.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        e0(false);
-        linearLayout.addView(s76Var, que.t(-2, -2, 49, 0, 10, 0, 0));
+        c3f.b(textView2, 0.02f, 1.2f);
+        v86 v86Var = new v86(context, trbVar);
+        this.W = v86Var;
+        vsb.X(v86Var, xrb.q7, trbVar);
+        vsb.G(v86Var, xrb.Fi, trbVar);
+        v86Var.setTextSize(1, 14.0f);
+        v86Var.setGravity(17);
+        v86Var.setTypeface(hl.o());
+        v86Var.setPadding(hl.M(10.0f), 0, hl.M(10.0f), 0);
+        f0(false);
+        linearLayout.addView(v86Var, rwe.t(-2, -2, 49, 0, 10, 0, 0));
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.k0 = frameLayout4;
-        frameLayout4.setPadding(gl.M(16.0f), 0, gl.M(16.0f), gl.M(12.0f));
+        frameLayout4.setPadding(hl.M(16.0f), 0, hl.M(16.0f), hl.M(12.0f));
         FrameLayout frameLayout5 = new FrameLayout(context);
         this.l0 = frameLayout5;
         frameLayout4.setClipChildren(false);
         frameLayout4.setClipToPadding(false);
         frameLayout5.setClipChildren(false);
         frameLayout5.setClipToPadding(false);
-        frameLayout4.addView(frameLayout5, que.c(-1.0f, -1));
+        frameLayout4.addView(frameLayout5, rwe.c(-1.0f, -1));
         TextView textView3 = new TextView(context);
         this.a0 = textView3;
-        nrb.X(textView3, i4, kqbVar);
+        vsb.X(textView3, i4, trbVar);
         textView3.setTextSize(1, 14.0f);
         textView3.setGravity(17);
-        frameLayout5.addView(textView3, que.e(-1, 20, 55));
+        frameLayout5.addView(textView3, rwe.e(-1, 20, 55));
         TextView textView4 = new TextView(context);
         this.b0 = textView4;
-        nrb.X(textView4, i4, kqbVar);
+        vsb.X(textView4, i4, trbVar);
         textView4.setTextSize(1, 14.0f);
         textView4.setGravity(17);
-        textView4.setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
+        textView4.setPadding(0, hl.M(4.0f), 0, hl.M(4.0f));
         textView4.setVisibility(8);
-        frameLayout5.addView(textView4, que.d(-1, -2.0f, 55, 0.0f, 24.0f, 0.0f, 0.0f));
-        SpannableString spannableString3 = new SpannableString(sc6.M0(2131748525, null));
+        frameLayout5.addView(textView4, rwe.d(-1, -2.0f, 55, 0.0f, 24.0f, 0.0f, 0.0f));
+        SpannableString spannableString3 = new SpannableString(xd6.M0(2131748525, null));
         this.c0 = spannableString3;
-        spannableString3.setSpan(new cc6(gl.M(80.0f), textView4), 0, spannableString3.length(), 33);
-        d51 i6 = mqb.i(24, kqbVar, context, true);
+        spannableString3.setSpan(new gd6(hl.M(80.0f), textView4), 0, spannableString3.length(), 33);
+        d51 i6 = irb.i(24, trbVar, context, true);
         this.p0 = i6;
-        i6.setText(sc6.M0(2131742643, null));
+        i6.setText(xd6.M0(2131742643, null));
         i6.setEnabled(false);
         final byte b7 = 2;
         i6.setOnClickListener(new View.OnClickListener(this) { // from class: b42
@@ -520,36 +520,36 @@ public final class m42 extends k12 implements ap7 {
                 m42 m42Var = this.b;
                 switch (b42) {
                     case 0:
-                        m42Var.b0();
-                        break;
-                    case 1:
-                        m42Var.Y();
-                        break;
-                    case 2:
                         m42Var.c0();
                         break;
+                    case 1:
+                        m42Var.Z();
+                        break;
+                    case 2:
+                        m42Var.d0();
+                        break;
                     case 3:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 4:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     case 5:
-                        m42Var.b0();
+                        m42Var.c0();
                         break;
                     default:
-                        m42Var.g0();
+                        m42Var.h0();
                         break;
                 }
             }
         });
-        frameLayout5.addView(i6, que.e(-1, 48, 87));
-        frameLayout.addView(frameLayout4, que.d(-1, 92.0f, 87, 0.0f, 0.0f, 0.0f, 70.0f));
-        n0(false, false);
-        ep7.f(i).b(this, ep7.d4);
-        i0();
+        frameLayout5.addView(i6, rwe.e(-1, 48, 87));
+        frameLayout.addView(frameLayout4, rwe.d(-1, 92.0f, 87, 0.0f, 0.0f, 0.0f, 70.0f));
+        o0(false, false);
+        lq7.f(i).b(this, lq7.c4);
+        j0();
         this.J = true;
-        c.C(i).k0(user, new e42(this, (byte) 0));
+        c.D(i).n0(user, new e42(this, (byte) 0));
     }
 
     public static int Q(BigDecimal bigDecimal) {
@@ -569,7 +569,7 @@ public final class m42 extends k12 implements ap7 {
         return (scale.signum() == 0 ? new BigDecimal(BigInteger.ZERO, 0) : scale.stripTrailingZeros()).toPlainString();
     }
 
-    public static BigDecimal Z(String str) {
+    public static BigDecimal a0(String str) {
         if (TextUtils.isEmpty(str)) {
             return BigDecimal.ZERO;
         }
@@ -581,7 +581,7 @@ public final class m42 extends k12 implements ap7 {
         }
     }
 
-    public static void d0(SpannableStringBuilder spannableStringBuilder, int i, int i2, char c) {
+    public static void e0(SpannableStringBuilder spannableStringBuilder, int i, int i2, char c) {
         int i3 = i + 1;
         while (true) {
             int i4 = i3 + 1;
@@ -614,27 +614,27 @@ public final class m42 extends k12 implements ap7 {
 
     private int getCurrencyFractionDigits() {
         TL_wallet.currencyRate selectedCurrencyRate = getSelectedCurrencyRate();
-        return selectedCurrencyRate != null ? selectedCurrencyRate.exp : TextUtils.equals(c.C(this.n).h.g(), "USD") ? 2 : 0;
+        return selectedCurrencyRate != null ? selectedCurrencyRate.exp : TextUtils.equals(c.D(this.n).h.g(), "USD") ? 2 : 0;
     }
 
     private BigDecimal getCurrencyPerGram() {
-        c C = c.C(this.n);
-        C.h.f();
-        double h = C.h.h();
-        double d = ce7.s1(this.n).l4.k.i;
+        c D = c.D(this.n);
+        D.h.f();
+        double h = D.h.h();
+        double d = ef7.s1(this.n).l4.k.i;
         return (h <= 0.0d || d <= 0.0d || Double.isNaN(h) || Double.isInfinite(h) || Double.isNaN(d) || Double.isInfinite(d)) ? BigDecimal.ZERO : BigDecimal.valueOf(h).multiply(BigDecimal.valueOf(d));
     }
 
     private long getGramNanoAmount() {
-        BigDecimal Z = Z(this.T.getText().toString());
+        BigDecimal a0 = a0(this.T.getText().toString());
         if (this.v0) {
             BigDecimal currencyPerGram = getCurrencyPerGram();
             if (currencyPerGram.signum() <= 0) {
                 return 0L;
             }
-            Z = Z.divide(currencyPerGram, 9, RoundingMode.DOWN).setScale(2, RoundingMode.HALF_UP);
+            a0 = a0.divide(currencyPerGram, 9, RoundingMode.DOWN).setScale(2, RoundingMode.HALF_UP);
         }
-        BigInteger bigInteger = Z.movePointRight(9).toBigInteger();
+        BigInteger bigInteger = a0.movePointRight(9).toBigInteger();
         if (bigInteger.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
             return Long.MAX_VALUE;
         }
@@ -652,8 +652,8 @@ public final class m42 extends k12 implements ap7 {
     }
 
     private TL_wallet.currencyRate getSelectedCurrencyRate() {
-        b53 b53Var = c.C(this.n).h;
-        TL_wallet.currencyRates f = b53Var.f();
+        d53 d53Var = c.D(this.n).h;
+        TL_wallet.currencyRates f = d53Var.f();
         if (f == null) {
             return null;
         }
@@ -664,7 +664,7 @@ public final class m42 extends k12 implements ap7 {
             TL_wallet.currencyRate currencyrate = arrayList.get(i);
             i++;
             TL_wallet.currencyRate currencyrate2 = currencyrate;
-            if (currencyrate2 != null && TextUtils.equals(currencyrate2.currency, b53Var.g())) {
+            if (currencyrate2 != null && TextUtils.equals(currencyrate2.currency, d53Var.g())) {
                 return currencyrate2;
             }
         }
@@ -680,44 +680,29 @@ public final class m42 extends k12 implements ap7 {
     }
 
     @Override // k12
-    public final void A(int i, boolean z) {
-        this.C0 = true;
-        this.L0 = false;
-        this.D0 = z;
-        this.B0 = z ? 0.0f : 1.0f;
-        this.J0 = this.E0 ? this.F0 : getBottomYOnScreen();
-        boolean z2 = this.E0;
-        gwc gwcVar = this.w;
-        this.H0 = z2 ? this.G0 : T(gwcVar);
-        this.K0 = getBottomYOnScreen() - this.k0.getTranslationY();
-        this.I0 = T(gwcVar) - gwcVar.getTranslationY();
-        m0();
-    }
-
-    @Override // k12
-    public final void B() {
+    public final void A() {
         O();
-        f0();
+        g0();
     }
 
     @Override // k12
     public final void C(int i, int i2) {
         int i3;
         s12 s12Var = this.b;
-        boolean z = s12Var.o3.Q() > gl.M(20.0f);
+        boolean z = s12Var.o3.Q() > hl.M(20.0f);
         this.z0 = z;
         this.f = z;
-        int M = z ? 0 : gl.M(70.0f);
-        int round = Math.round(gl.M(32.0f) * this.f0) + gl.M(92.0f);
+        int M = z ? 0 : hl.M(70.0f);
+        int round = Math.round(hl.M(32.0f) * this.f0) + hl.M(92.0f);
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.k0.getLayoutParams();
         layoutParams.height = round;
         layoutParams.bottomMargin = M;
         if (this.z0) {
-            i3 = gl.M(56.0f);
+            i3 = hl.M(56.0f);
             s12Var.r0 = false;
         } else {
-            if (!gl.P1()) {
-                Point point = gl.q;
+            if (!hl.P1()) {
+                Point point = hl.q;
                 if (point.x > point.y) {
                     i3 = (int) (i2 / 3.5f);
                     s12Var.r0 = true;
@@ -726,37 +711,37 @@ public final class m42 extends k12 implements ap7 {
             i3 = (i2 / 5) << 1;
             s12Var.r0 = true;
         }
-        int d = b00.d(1.0f, i3, 0) + gl.m;
+        int d = b00.d(1.0f, i3, 0) + hl.m;
         FrameLayout frameLayout = this.s;
         FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) frameLayout.getLayoutParams();
         if (layoutParams2.topMargin != d) {
             layoutParams2.topMargin = d;
             frameLayout.setLayoutParams(layoutParams2);
         }
-        int e = uv6.e(4.0f, d - gl.m, 0);
-        gwc gwcVar = this.w;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) gwcVar.getLayoutParams();
-        int max = Math.max(0, this.z0 ? gl.M(4.0f) + a.getCurrentActionBarHeight() : e - gl.M(4.0f));
+        int e = uv6.e(4.0f, d - hl.m, 0);
+        rxc rxcVar = this.w;
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) rxcVar.getLayoutParams();
+        int max = Math.max(0, this.z0 ? hl.M(4.0f) + a.getCurrentActionBarHeight() : e - hl.M(4.0f));
         if (layoutParams3.topMargin != max) {
             layoutParams3.topMargin = max;
-            gwcVar.setLayoutParams(layoutParams3);
+            rxcVar.setLayoutParams(layoutParams3);
         }
-        j0();
+        k0();
     }
 
     @Override // k12
     public final void H(k12 k12Var) {
         Activity X;
         O();
-        if (this.M == null && !gl.P1()) {
-            Point point = gl.q;
-            if (Math.min(point.x, point.y) < gl.M(700.0f) && (X = gl.X(getContext())) != null) {
+        if (this.M == null && !hl.P1()) {
+            Point point = hl.q;
+            if (Math.min(point.x, point.y) < hl.M(700.0f) && (X = hl.X(getContext())) != null) {
                 try {
                     this.N = X.getRequestedOrientation();
                     X.setRequestedOrientation(1);
                     this.M = X;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             }
         }
@@ -770,23 +755,23 @@ public final class m42 extends k12 implements ap7 {
         this.L0 = false;
         this.O.setTranslationY(0.0f);
         this.k0.setTranslationY(0.0f);
-        gwc gwcVar = this.w;
-        gwcVar.setTranslationY(0.0f);
-        gwcVar.setAlpha(1.0f);
+        rxc rxcVar = this.w;
+        rxcVar.setTranslationY(0.0f);
+        rxcVar.setAlpha(1.0f);
         this.E0 = false;
         s12 s12Var = this.b;
-        s12Var.U2.setTitle(sc6.M0(2131742639, null));
+        s12Var.U2.setTitle(xd6.M0(2131742639, null));
         s12Var.U2.setDrawGlassTitle(false);
         this.x.setVisibility(0);
         editTextBoldCursor.clearFocus();
-        X();
-        ywc ywcVar = this.S;
-        float f = ywcVar.getDiamondView().f == null ? 1.0f : 0.0f;
+        Y();
+        jyc jycVar = this.S;
+        float f = jycVar.getDiamondView().f == null ? 1.0f : 0.0f;
         this.o0 = f;
         this.n0 = f;
-        l0();
+        m0();
         if (this.n0 < 1.0f) {
-            ywcVar.getDiamondView().l(new f42(this, (byte) 3));
+            jycVar.getDiamondView().l(new f42(this, (byte) 3));
         }
     }
 
@@ -803,12 +788,12 @@ public final class m42 extends k12 implements ap7 {
 
     public final void O() {
         this.S.getDiamondView().l(null);
-        hsa hsaVar = this.m0;
-        if (hsaVar != null) {
-            hsaVar.d();
+        pta ptaVar = this.m0;
+        if (ptaVar != null) {
+            ptaVar.d();
         }
         this.n0 = 1.0f;
-        l0();
+        m0();
     }
 
     public final String P(long j, BigDecimal bigDecimal) {
@@ -834,7 +819,7 @@ public final class m42 extends k12 implements ap7 {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("≈ ");
         int length = spannableStringBuilder.length();
         spannableStringBuilder.append(cVar.q(j, false));
-        d0(spannableStringBuilder, length, spannableStringBuilder.length(), getCurrencyDecimalSeparator());
+        e0(spannableStringBuilder, length, spannableStringBuilder.length(), getCurrencyDecimalSeparator());
         return spannableStringBuilder.append((CharSequence) " ").append((CharSequence) this.r0);
     }
 
@@ -873,7 +858,7 @@ public final class m42 extends k12 implements ap7 {
         if (max >= 0 && (sb2.length() - max) - 1 > i5) {
             return spanned.subSequence(i3, i4);
         }
-        if (Z(sb2).compareTo(valueOf) > 0) {
+        if (a0(sb2).compareTo(valueOf) > 0) {
             return spanned.subSequence(i3, i4);
         }
         if (i == i2) {
@@ -902,34 +887,34 @@ public final class m42 extends k12 implements ap7 {
         setFeeVisibilityProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-    public final void X() {
+    public final void Y() {
         if (this.L || TextUtils.isEmpty(this.H)) {
             return;
         }
-        lm4 lm4Var = this.j0;
-        if (lm4Var != null) {
-            lm4Var.run();
+        qm4 qm4Var = this.j0;
+        if (qm4Var != null) {
+            qm4Var.run();
             this.j0 = null;
         }
         this.h0 = -1L;
-        i0();
-        c C = c.C(this.n);
+        j0();
+        c D = c.D(this.n);
         if (this.i0) {
-            this.j0 = C.l(this.H, Math.max(100000000L, getGramNanoAmount()), this.t0, this.u0 ? getPublicKey() : null, new e42(this, (byte) 1));
+            this.j0 = D.l(this.H, Math.max(100000000L, getGramNanoAmount()), this.t0, this.u0 ? getPublicKey() : null, new e42(this, (byte) 1));
         }
     }
 
-    public final void Y() {
+    public final void Z() {
         if (this.L || this.O0 || this.P0 != null || this.U0 != null) {
             return;
         }
-        b0();
+        c0();
         jt jtVar = new jt((Object) this, SystemClock.uptimeMillis() + 1500, (byte) 7);
         this.P0 = jtVar;
         post(jtVar);
     }
 
-    public final void a0() {
+    public final void b0() {
         if (!this.M0 || this.C0 || this.L0 || !isAttachedToWindow() || Math.abs(getTranslationY()) >= 0.5f || this.O.getHeight() <= 0 || this.k0.getHeight() <= 0) {
             return;
         }
@@ -938,7 +923,7 @@ public final class m42 extends k12 implements ap7 {
         this.E0 = true;
     }
 
-    public final void b0() {
+    public final void c0() {
         if (this.L || this.O0) {
             return;
         }
@@ -957,22 +942,61 @@ public final class m42 extends k12 implements ap7 {
         editTextBoldCursor.setShowSoftInputOnFocus(true);
         s12Var.d1(editTextBoldCursor, true);
         editTextBoldCursor.requestFocus();
-        gl.F3(editTextBoldCursor);
+        hl.F3(editTextBoldCursor);
         editTextBoldCursor.postDelayed(new f42(this, b), 220L);
     }
 
-    public final void c0() {
+    @Override // k12
+    public final void d() {
+        try {
+            r7 r7Var = this.y;
+            trb trbVar = this.a;
+            if (r7Var != null) {
+                r7Var.setIconColor(xrb.v0(xrb.G6, trbVar));
+            }
+            ShapeDrawable shapeDrawable = this.E;
+            if (shapeDrawable != null) {
+                xrb.A1(xrb.p1(0.08f, xrb.v0(xrb.z6, trbVar)), shapeDrawable);
+                in inVar = this.U;
+                if (inVar != null) {
+                    inVar.invalidate();
+                }
+            }
+            a67 a67Var = this.F;
+            if (a67Var != null) {
+                int v0 = xrb.v0(xrb.bm, trbVar);
+                a67Var.c.setColor(v0);
+                a67Var.w = Integer.valueOf(v0);
+                TextView textView = this.V;
+                if (textView != null) {
+                    textView.invalidate();
+                }
+            }
+            gn2 gn2Var = this.G;
+            if (gn2Var != null) {
+                gn2Var.y = xrb.v0(xrb.Fi, trbVar);
+                v86 v86Var = this.W;
+                if (v86Var != null) {
+                    v86Var.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    public final void d0() {
         d51 d51Var = this.p0;
         if (!d51Var.e0 || d51Var.R) {
             return;
         }
-        c C = c.C(this.n);
+        c D = c.D(this.n);
         long gramNanoAmount = getGramNanoAmount();
-        long z = C.z();
+        long A = D.A();
         if (!WalletEngine2.isValidAddress(this.H) || gramNanoAmount <= 0) {
             return;
         }
-        long f = ce7.s1(this.n).l4.x0.f();
+        long f = ef7.s1(this.n).l4.x0.f();
         if (gramNanoAmount < f) {
             String P = this.v0 ? P(f, getCurrencyPerGram()) : S(f);
             this.T.setText(P);
@@ -980,22 +1004,22 @@ public final class m42 extends k12 implements ap7 {
             EditTextBoldCursor editTextBoldCursor = this.T;
             int i = -this.w0;
             this.w0 = i;
-            gl.B3(i, editTextBoldCursor, null);
+            hl.B3(i, editTextBoldCursor, null);
             return;
         }
-        if (gramNanoAmount > z) {
+        if (gramNanoAmount > A) {
             yw0.E.a();
-            s76 s76Var = this.W;
+            v86 v86Var = this.W;
             int i2 = -this.w0;
             this.w0 = i2;
-            gl.B3(i2, s76Var, null);
+            hl.B3(i2, v86Var, null);
             return;
         }
-        ce7 s1 = ce7.s1(this.n);
+        ef7 s1 = ef7.s1(this.n);
         long M1 = s1.M1(this.r.id);
         final byte b = 0;
         final byte b2 = 1;
-        this.T0 = s1.l4.w0.f && M1 > 0 && (((double) gramNanoAmount) / 1.0E9d) * s1.l4.k.i < (((double) M1) / 1000.0d) * s1.l4.A3.i;
+        this.T0 = s1.l4.w0.f && M1 > 0 && (((double) gramNanoAmount) / 1.0E9d) * s1.l4.k.i < (((double) M1) / 1000.0d) * s1.l4.B3.i;
         this.p0.setLoading(true);
         this.O0 = true;
         this.N0 = false;
@@ -1005,14 +1029,14 @@ public final class m42 extends k12 implements ap7 {
             this.P0 = null;
         }
         this.Q0 = null;
-        C.n0(this.r, this.H, gramNanoAmount, this.t0, this.u0 ? getPublicKey() : null, null, null, new gfc(this) { // from class: g42
+        D.q0(this.r, this.H, gramNanoAmount, this.t0, this.u0 ? getPublicKey() : null, null, null, new ngc(this) { // from class: g42
             public final /* synthetic */ m42 b;
 
             {
                 this.b = this;
             }
 
-            @Override // gfc
+            @Override // ngc
             public final void a(Object obj) {
                 byte b3 = b;
                 m42 m42Var = this.b;
@@ -1022,7 +1046,7 @@ public final class m42 extends k12 implements ap7 {
                         d51 d51Var2 = m42Var.p0;
                         s12 s12Var = m42Var.b;
                         if (!m42Var.L && !s12Var.J) {
-                            if (!c.K(str)) {
+                            if (!c.N(str)) {
                                 if (!TextUtils.isEmpty(str)) {
                                     d51Var2.setLoading(false);
                                     m42Var.O0 = false;
@@ -1044,14 +1068,14 @@ public final class m42 extends k12 implements ap7 {
                         break;
                 }
             }
-        }, new gfc(this) { // from class: g42
+        }, new ngc(this) { // from class: g42
             public final /* synthetic */ m42 b;
 
             {
                 this.b = this;
             }
 
-            @Override // gfc
+            @Override // ngc
             public final void a(Object obj) {
                 byte b3 = b2;
                 m42 m42Var = this.b;
@@ -1061,7 +1085,7 @@ public final class m42 extends k12 implements ap7 {
                         d51 d51Var2 = m42Var.p0;
                         s12 s12Var = m42Var.b;
                         if (!m42Var.L && !s12Var.J) {
-                            if (!c.K(str)) {
+                            if (!c.N(str)) {
                                 if (!TextUtils.isEmpty(str)) {
                                     d51Var2.setLoading(false);
                                     m42Var.O0 = false;
@@ -1086,52 +1110,13 @@ public final class m42 extends k12 implements ap7 {
         });
     }
 
-    @Override // k12
-    public final void d() {
-        try {
-            r7 r7Var = this.y;
-            kqb kqbVar = this.a;
-            if (r7Var != null) {
-                r7Var.setIconColor(pqb.v0(pqb.G6, kqbVar));
-            }
-            ShapeDrawable shapeDrawable = this.E;
-            if (shapeDrawable != null) {
-                pqb.A1(pqb.p1(0.08f, pqb.v0(pqb.z6, kqbVar)), shapeDrawable);
-                hn hnVar = this.U;
-                if (hnVar != null) {
-                    hnVar.invalidate();
-                }
-            }
-            y47 y47Var = this.F;
-            if (y47Var != null) {
-                int v0 = pqb.v0(pqb.bm, kqbVar);
-                y47Var.c.setColor(v0);
-                y47Var.w = Integer.valueOf(v0);
-                TextView textView = this.V;
-                if (textView != null) {
-                    textView.invalidate();
-                }
-            }
-            fn2 fn2Var = this.G;
-            if (fn2Var != null) {
-                fn2Var.y = pqb.v0(pqb.Fi, kqbVar);
-                s76 s76Var = this.W;
-                if (s76Var != null) {
-                    s76Var.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override // ap7
+    @Override // hq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.d4) {
+        if (i == lq7.c4) {
             boolean z = this.i0;
-            h0();
+            i0();
             if (z != this.i0) {
-                X();
+                Y();
             }
         }
     }
@@ -1139,37 +1124,37 @@ public final class m42 extends k12 implements ap7 {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         this.b.U2.getAlpha();
-        k0();
+        l0();
         if (this.m0 != null || this.n0 < 1.0f) {
-            l0();
+            m0();
         }
         super.dispatchDraw(canvas);
-        a0();
+        b0();
     }
 
-    public final void e0(boolean z) {
-        s76 s76Var = this.W;
+    public final void f0(boolean z) {
+        v86 v86Var = this.W;
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) sc6.M0(2131742726, null));
+            spannableStringBuilder.append((CharSequence) xd6.M0(2131742726, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) sc6.M0(2131742780, null));
+            spannableStringBuilder.append((CharSequence) xd6.M0(2131742780, null));
             spannableStringBuilder.append((CharSequence) " >");
-            fn2 fn2Var = new fn2(R.drawable.settings_arrow, 0);
-            fn2Var.y = pqb.v0(pqb.Fi, this.a);
-            float O = gl.O(0.66f);
-            fn2Var.r = 0.0f;
-            fn2Var.s = O;
-            this.G = fn2Var;
-            spannableStringBuilder.setSpan(fn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            gn2 gn2Var = new gn2(R.drawable.settings_arrow, 0);
+            gn2Var.y = xrb.v0(xrb.Fi, this.a);
+            float O = hl.O(0.66f);
+            gn2Var.r = 0.0f;
+            gn2Var.s = O;
+            this.G = gn2Var;
+            spannableStringBuilder.setSpan(gn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
             spannableStringBuilder.setSpan(new b31(this, (byte) 4), length, spannableStringBuilder.length(), 33);
-            s76Var.setText(spannableStringBuilder);
+            v86Var.setText(spannableStringBuilder);
         }
-        s76Var.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).setDuration(320L).setInterpolator(t43.h).start();
+        v86Var.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).setDuration(320L).setInterpolator(v43.h).start();
     }
 
-    public final void f0() {
+    public final void g0() {
         if (!this.O0 || this.L) {
             return;
         }
@@ -1182,22 +1167,9 @@ public final class m42 extends k12 implements ap7 {
         requestFocus();
     }
 
-    public final void g0() {
-        BigDecimal currencyPerGram = getCurrencyPerGram();
-        if (this.v0 || currencyPerGram.signum() > 0) {
-            long gramNanoAmount = getGramNanoAmount();
-            this.v0 = !this.v0;
-            this.S.d(c.C(this.n), this.v0);
-            String P = gramNanoAmount <= 0 ? "" : this.v0 ? P(gramNanoAmount, currencyPerGram) : S(gramNanoAmount);
-            EditTextBoldCursor editTextBoldCursor = this.T;
-            editTextBoldCursor.setText(P);
-            editTextBoldCursor.setSelection(P.length());
-        }
-    }
-
     @Override // k12
     public int getButtonsHideOffset() {
-        return gl.M(62.0f);
+        return hl.M(62.0f);
     }
 
     @Override // k12
@@ -1206,17 +1178,17 @@ public final class m42 extends k12 implements ap7 {
         if (top <= 0) {
             top = getListTopPadding();
         }
-        return gl.M(13.0f) + Math.max(0, top - (gl.M(12.0f) + gl.m));
+        return hl.M(13.0f) + Math.max(0, top - (hl.M(12.0f) + hl.m));
     }
 
     @Override // k12
     public int getCustomBackground() {
-        return pqb.v0(pqb.d6, this.a);
+        return xrb.v0(xrb.d6, this.a);
     }
 
     @Override // k12
     public int getFirstOffset() {
-        return gl.M(5.0f) + getListTopPadding();
+        return hl.M(5.0f) + getListTopPadding();
     }
 
     @Override // k12
@@ -1246,13 +1218,26 @@ public final class m42 extends k12 implements ap7 {
     }
 
     public final void h0() {
+        BigDecimal currencyPerGram = getCurrencyPerGram();
+        if (this.v0 || currencyPerGram.signum() > 0) {
+            long gramNanoAmount = getGramNanoAmount();
+            this.v0 = !this.v0;
+            this.S.d(c.D(this.n), this.v0);
+            String P = gramNanoAmount <= 0 ? "" : this.v0 ? P(gramNanoAmount, currencyPerGram) : S(gramNanoAmount);
+            EditTextBoldCursor editTextBoldCursor = this.T;
+            editTextBoldCursor.setText(P);
+            editTextBoldCursor.setSelection(P.length());
+        }
+    }
+
+    public final void i0() {
         SpannableStringBuilder R;
-        j0();
+        k0();
         int i = this.n;
-        c C = c.C(i);
-        long z = C.z();
+        c D = c.D(i);
+        long A = D.A();
         long gramNanoAmount = getGramNanoAmount();
-        long f = ce7.s1(i).l4.x0.f();
+        long f = ef7.s1(i).l4.x0.f();
         EditTextBoldCursor editTextBoldCursor = this.T;
         if (gramNanoAmount > 0 && gramNanoAmount < f) {
             String P = this.v0 ? P(f, getCurrencyPerGram()) : S(f);
@@ -1260,26 +1245,26 @@ public final class m42 extends k12 implements ap7 {
             editTextBoldCursor.setSelection(P.length());
             int i2 = -this.w0;
             this.w0 = i2;
-            gl.B3(i2, editTextBoldCursor, null);
+            hl.B3(i2, editTextBoldCursor, null);
             return;
         }
-        boolean z2 = false;
-        boolean z3 = WalletEngine2.isValidAddress(this.H) && gramNanoAmount <= z;
-        e0(!TextUtils.isEmpty(editTextBoldCursor.getText()) && gramNanoAmount > z);
+        boolean z = false;
+        boolean z2 = WalletEngine2.isValidAddress(this.H) && gramNanoAmount <= A;
+        f0(!TextUtils.isEmpty(editTextBoldCursor.getText()) && gramNanoAmount > A);
         String gramsText = getGramsText();
-        boolean z4 = this.H == null && this.J;
+        boolean z3 = this.H == null && this.J;
         d51 d51Var = this.p0;
-        d51Var.setLoading(z4);
-        d51Var.i(TextUtils.isEmpty(gramsText) ? sc6.M0(2131742643, null) : sc6.V(null, null, 2131742644, c.p("Grams", gramsText, 2131749253)), true, true);
+        d51Var.setLoading(z3);
+        d51Var.i(TextUtils.isEmpty(gramsText) ? xd6.M0(2131742643, null) : xd6.V(null, null, 2131742644, c.x(gramsText)), true, true);
         boolean isEmpty = TextUtils.isEmpty(editTextBoldCursor.getText());
-        boolean z5 = !isEmpty;
-        if (!isEmpty && z3 && !this.K) {
-            z2 = true;
+        boolean z4 = !isEmpty;
+        if (!isEmpty && z2 && !this.K) {
+            z = true;
         }
-        d51Var.setEnabled(z2);
-        n0(z5, this.M0);
-        i0();
-        this.S.d(c.C(i), this.v0);
+        d51Var.setEnabled(z);
+        o0(z4, this.M0);
+        j0();
+        this.S.d(c.D(i), this.v0);
         if (this.v0) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             spannableStringBuilder.append((CharSequence) this.s0).append((CharSequence) " ");
@@ -1290,23 +1275,28 @@ public final class m42 extends k12 implements ap7 {
                 decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
             }
             spannableStringBuilder.append((CharSequence) this.x0.format(BigDecimal.valueOf(gramNanoAmount).movePointLeft(9)));
-            d0(spannableStringBuilder, length, spannableStringBuilder.length(), '.');
+            e0(spannableStringBuilder, length, spannableStringBuilder.length(), '.');
             spannableStringBuilder.append((CharSequence) " ");
             int length2 = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) sc6.M0(2131749279, null));
+            spannableStringBuilder.append((CharSequence) xd6.M0(2131749279, null));
             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.85714287f), length2, spannableStringBuilder.length(), 33);
             R = spannableStringBuilder.append((CharSequence) " ").append((CharSequence) this.r0);
         } else {
-            R = R(C, gramNanoAmount);
+            R = R(D, gramNanoAmount);
         }
         this.U.setText(R);
     }
 
-    public final void i0() {
+    @Override // k12
+    public final int j() {
+        return 1;
+    }
+
+    public final void j0() {
         int i = this.n;
-        c C = c.C(i);
-        this.a0.setText(sc6.V(null, null, 2131742828, c.p("Grams", c.t(C.z(), true), 2131749253)));
-        this.i0 = !C.L() && C.z() >= ce7.s1(i).l4.x0.f();
+        c D = c.D(i);
+        this.a0.setText(xd6.V(null, null, 2131742828, c.x(c.t(D.A(), true))));
+        this.i0 = !D.O() && D.A() >= ef7.s1(i).l4.x0.f();
         boolean z = this.e0 | (!TextUtils.isEmpty(this.T.getText()));
         this.e0 = z;
         boolean z2 = this.i0 && z;
@@ -1322,7 +1312,7 @@ public final class m42 extends k12 implements ap7 {
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f0, f);
                 this.g0 = ofFloat;
                 ofFloat.setDuration(320L);
-                this.g0.setInterpolator(t43.h);
+                this.g0.setInterpolator(v43.h);
                 this.g0.addUpdateListener(new dz1(this, (byte) 3));
                 this.g0.start();
             } else {
@@ -1332,18 +1322,30 @@ public final class m42 extends k12 implements ap7 {
         long j = this.h0;
         TextView textView = this.b0;
         if (j >= 0) {
-            textView.setText(sc6.V(null, null, 2131742714, c.w(j, false)));
+            textView.setText(xd6.V(null, null, 2131742714, c.w(j, false)));
         } else {
-            textView.setText(sc6.V(null, null, 2131742714, this.c0));
+            textView.setText(xd6.V(null, null, 2131742714, this.c0));
         }
     }
 
     @Override // k12
-    public final int j() {
-        return 1;
+    public final boolean k() {
+        if (this.b.o3.Q() <= hl.M(20.0f)) {
+            return false;
+        }
+        this.N0 = false;
+        jt jtVar = this.P0;
+        if (jtVar != null) {
+            removeCallbacks(jtVar);
+            this.P0 = null;
+        }
+        EditTextBoldCursor editTextBoldCursor = this.T;
+        editTextBoldCursor.clearFocus();
+        hl.u1(editTextBoldCursor);
+        return true;
     }
 
-    public final void j0() {
+    public final void k0() {
         TextView textView;
         LinearLayout linearLayout = this.P;
         if (linearLayout == null || (textView = this.R) == null) {
@@ -1378,8 +1380,8 @@ public final class m42 extends k12 implements ap7 {
                     }
                 }
             }).setDuration(320L);
-            t43 t43Var = t43.h;
-            duration.setInterpolator(t43Var).start();
+            v43 v43Var = v43.h;
+            duration.setInterpolator(v43Var).start();
             textView.animate().alpha(z ? 0.0f : 1.0f).scaleX(!z ? 1.0f : 0.8f).scaleY(z ? 0.8f : 1.0f).withEndAction(new Runnable(this) { // from class: h42
                 public final /* synthetic */ m42 b;
 
@@ -1401,41 +1403,24 @@ public final class m42 extends k12 implements ap7 {
                             break;
                     }
                 }
-            }).setDuration(320L).setInterpolator(t43Var).start();
+            }).setDuration(320L).setInterpolator(v43Var).start();
         }
     }
 
-    @Override // k12
-    public final boolean k() {
-        if (this.b.o3.Q() <= gl.M(20.0f)) {
-            return false;
-        }
-        this.N0 = false;
-        jt jtVar = this.P0;
-        if (jtVar != null) {
-            removeCallbacks(jtVar);
-            this.P0 = null;
-        }
-        EditTextBoldCursor editTextBoldCursor = this.T;
-        editTextBoldCursor.clearFocus();
-        gl.u1(editTextBoldCursor);
-        return true;
-    }
-
-    public final void k0() {
+    public final void l0() {
         float f;
         View view = this.O;
         if (view.getHeight() > 0) {
             if (this.k0.getHeight() > 0) {
                 float T = T(this.s);
-                gwc gwcVar = this.w;
-                if (gwcVar.getVisibility() == 0) {
-                    f = Math.max(T, (gwcVar.getScaleY() * (gwcVar.getContentBottom() - gwcVar.getPivotY())) + gwcVar.getPivotY() + T(gwcVar));
+                rxc rxcVar = this.w;
+                if (rxcVar.getVisibility() == 0) {
+                    f = Math.max(T, (rxcVar.getScaleY() * (rxcVar.getContentBottom() - rxcVar.getPivotY())) + rxcVar.getPivotY() + T(rxcVar));
                 } else {
                     f = T;
                 }
                 float max = Math.max(0.0f, Math.min(Math.min(Math.min((T + r2.getHeight()) - ((FrameLayout.LayoutParams) r1.getLayoutParams()).bottomMargin, U(this.a0)), U(this.b0)), U(this.p0)) - f);
-                float min = Math.min(1.0f, Math.max(0.0f, max - (Math.min(gl.M(12.0f), max / 4.0f) * 2.0f)) / view.getHeight());
+                float min = Math.min(1.0f, Math.max(0.0f, max - (Math.min(hl.M(12.0f), max / 4.0f) * 2.0f)) / view.getHeight());
                 view.setPivotX(view.getWidth() / 2.0f);
                 view.setPivotY(view.getHeight() / 2.0f);
                 view.setScaleX(min);
@@ -1445,30 +1430,37 @@ public final class m42 extends k12 implements ap7 {
         }
     }
 
-    public final void l0() {
+    public final void m0() {
         float max = Math.max(this.o0, Math.max(0.0f, Math.min(1.0f, this.n0)));
         this.o0 = max;
         float f = 1.0f - max;
         float f2 = this.n0;
         boolean z = this.m0 == null && f2 == 1.0f;
-        ywc ywcVar = this.S;
-        ywcVar.e(f2, max, z);
-        ywcVar.setTranslationY((1.0f - this.n0) * (((this.O.getHeight() / 2.0f) - ywcVar.getTop()) - (ywcVar.getHeight() / 2.0f)));
+        jyc jycVar = this.S;
+        jycVar.e(f2, max, z);
+        jycVar.setTranslationY((1.0f - this.n0) * (((this.O.getHeight() / 2.0f) - jycVar.getTop()) - (jycVar.getHeight() / 2.0f)));
         float f3 = this.o0;
-        hn hnVar = this.U;
-        hnVar.setAlpha(f3);
-        hnVar.setTranslationY(gl.M(16.0f) * f);
+        in inVar = this.U;
+        inVar.setAlpha(f3);
+        inVar.setTranslationY(hl.M(16.0f) * f);
         float f4 = this.o0;
         FrameLayout frameLayout = this.Q;
         frameLayout.setAlpha(f4);
-        frameLayout.setTranslationY(gl.M(16.0f) * f);
+        frameLayout.setTranslationY(hl.M(16.0f) * f);
         float f5 = this.o0;
         FrameLayout frameLayout2 = this.l0;
         frameLayout2.setAlpha(f5);
-        frameLayout2.setTranslationY(gl.M(24.0f) * f);
+        frameLayout2.setTranslationY(hl.M(24.0f) * f);
     }
 
-    public final void m0() {
+    @Override // k12
+    public final void n(float f, float f2) {
+        this.A0 = f;
+        this.B0 = f2;
+        n0();
+    }
+
+    public final void n0() {
         if (!this.C0 || this.O.getHeight() <= 0) {
             return;
         }
@@ -1480,24 +1472,17 @@ public final class m42 extends k12 implements ap7 {
                 f = 1.0f - f;
             }
             float f2 = this.J0;
-            float A = me4.A(this.K0, f2, f, f2);
+            float A = se4.A(this.K0, f2, f, f2);
             float f3 = this.H0;
-            float A2 = me4.A(this.I0, f3, f, f3);
+            float A2 = se4.A(this.I0, f3, f, f3);
             frameLayout.setTranslationY(A - (getBottomYOnScreen() - frameLayout.getTranslationY()));
-            gwc gwcVar = this.w;
-            gwcVar.setTranslationY(A2 - (T(gwcVar) - gwcVar.getTranslationY()));
-            k0();
+            rxc rxcVar = this.w;
+            rxcVar.setTranslationY(A2 - (T(rxcVar) - rxcVar.getTranslationY()));
+            l0();
         }
     }
 
-    @Override // k12
-    public final void n(float f, float f2) {
-        this.A0 = f;
-        this.B0 = f2;
-        m0();
-    }
-
-    public final void n0(boolean z, boolean z2) {
+    public final void o0(boolean z, boolean z2) {
         float f;
         float f2;
         if (z2 && this.q0 == z) {
@@ -1517,15 +1502,15 @@ public final class m42 extends k12 implements ap7 {
         } else {
             f = 0.8f;
             f2 = 0.0f;
-            f3 = gl.M(60.0f);
+            f3 = hl.M(60.0f);
         }
         if (z2) {
             d51Var.setVisibility(0);
             ViewPropertyAnimator duration = d51Var.animate().alpha(f2).scaleX(f).scaleY(f).setDuration(320L);
-            t43 t43Var = t43.h;
-            duration.setInterpolator(t43Var).withEndAction(new f42(this, (byte) 5)).start();
-            textView.animate().translationY(f3).setDuration(320L).setInterpolator(t43Var).start();
-            textView2.animate().translationY(f3).setDuration(320L).setInterpolator(t43Var).start();
+            v43 v43Var = v43.h;
+            duration.setInterpolator(v43Var).withEndAction(new f42(this, (byte) 5)).start();
+            textView.animate().translationY(f3).setDuration(320L).setInterpolator(v43Var).start();
+            textView2.animate().translationY(f3).setDuration(320L).setInterpolator(v43Var).start();
             return;
         }
         d51Var.setVisibility(z ? 0 : 4);
@@ -1544,17 +1529,17 @@ public final class m42 extends k12 implements ap7 {
             this.O.setTranslationY(0.0f);
             this.k0.setTranslationY(0.0f);
             this.w.setTranslationY(0.0f);
-            a0();
+            b0();
         } else if (this.C0) {
-            m0();
+            n0();
         }
-        k0();
+        l0();
     }
 
     @Override // android.view.View
     public final void onWindowFocusChanged(boolean z) {
         if (!z) {
-            f0();
+            g0();
         }
         super.onWindowFocusChanged(z);
     }
@@ -1566,26 +1551,26 @@ public final class m42 extends k12 implements ap7 {
         }
         this.L = true;
         O();
-        iuc iucVar = this.R0;
-        if (iucVar != null) {
-            AnimatorSet animatorSet = iucVar.m;
-            if (!iucVar.v) {
+        tvc tvcVar = this.R0;
+        if (tvcVar != null) {
+            AnimatorSet animatorSet = tvcVar.m;
+            if (!tvcVar.v) {
                 if (animatorSet.isStarted()) {
                     animatorSet.cancel();
                 } else {
-                    iucVar.a(false);
+                    tvcVar.a(false);
                 }
             }
             this.R0 = null;
         }
-        lxc lxcVar = this.S0;
-        if (lxcVar != null) {
-            AnimatorSet animatorSet2 = lxcVar.m;
-            if (!lxcVar.s) {
+        xyc xycVar = this.S0;
+        if (xycVar != null) {
+            AnimatorSet animatorSet2 = xycVar.m;
+            if (!xycVar.s) {
                 if (animatorSet2.isStarted()) {
                     animatorSet2.cancel();
                 } else {
-                    lxcVar.b();
+                    xycVar.b();
                 }
             }
             this.S0 = null;
@@ -1600,7 +1585,7 @@ public final class m42 extends k12 implements ap7 {
             try {
                 activity.setRequestedOrientation(this.N);
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
             this.M = null;
         }
@@ -1615,18 +1600,18 @@ public final class m42 extends k12 implements ap7 {
             removeCallbacks(jtVar);
             this.P0 = null;
         }
-        hd hdVar = this.U0;
-        if (hdVar != null) {
-            hdVar.dismiss();
+        id idVar = this.U0;
+        if (idVar != null) {
+            idVar.dismiss();
         }
-        lm4 lm4Var = this.j0;
-        if (lm4Var != null) {
-            lm4Var.run();
+        qm4 qm4Var = this.j0;
+        if (qm4Var != null) {
+            qm4Var.run();
             this.j0 = null;
         }
-        ep7.f(this.n).n(this, ep7.d4);
-        this.b.U2.u().removeView(this.x);
-        gl.u1(this.T);
+        lq7.f(this.n).n(this, lq7.c4);
+        this.b.U2.t().removeView(this.x);
+        hl.u1(this.T);
     }
 
     public void setSendTransitionProgress(float f) {
@@ -1640,14 +1625,14 @@ public final class m42 extends k12 implements ap7 {
     }
 
     @Override // k12
-    public final void v() {
+    public final void u() {
         O();
         Activity activity = this.M;
         if (activity != null) {
             try {
                 activity.setRequestedOrientation(this.N);
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
             this.M = null;
         }
@@ -1659,36 +1644,51 @@ public final class m42 extends k12 implements ap7 {
             removeCallbacks(jtVar);
             this.P0 = null;
         }
-        hd hdVar = this.U0;
-        if (hdVar != null) {
-            hdVar.dismiss();
+        id idVar = this.U0;
+        if (idVar != null) {
+            idVar.dismiss();
         }
         this.x.setVisibility(8);
         EditTextBoldCursor editTextBoldCursor = this.T;
-        gl.u1(editTextBoldCursor);
+        hl.u1(editTextBoldCursor);
         editTextBoldCursor.clearFocus();
     }
 
     @Override // k12
-    public final void x(int i) {
+    public final void w(int i) {
         if (i == 2) {
-            otc.K0(this.n, this.a, getContext());
+            zuc.N0(this.n, this.a, getContext());
         } else if (i == 3) {
-            Y();
+            Z();
         }
     }
 
     @Override // k12
-    public final void z() {
+    public final void y() {
         if (this.C0) {
             this.C0 = false;
             float bottomYOnScreen = getBottomYOnScreen();
             FrameLayout frameLayout = this.k0;
             frameLayout.setTranslationY(this.K0 - (bottomYOnScreen - frameLayout.getTranslationY()));
-            gwc gwcVar = this.w;
-            gwcVar.setTranslationY(this.I0 - (T(gwcVar) - gwcVar.getTranslationY()));
+            rxc rxcVar = this.w;
+            rxcVar.setTranslationY(this.I0 - (T(rxcVar) - rxcVar.getTranslationY()));
             this.L0 = true;
             requestLayout();
         }
+    }
+
+    @Override // k12
+    public final void z(int i, boolean z) {
+        this.C0 = true;
+        this.L0 = false;
+        this.D0 = z;
+        this.B0 = z ? 0.0f : 1.0f;
+        this.J0 = this.E0 ? this.F0 : getBottomYOnScreen();
+        boolean z2 = this.E0;
+        rxc rxcVar = this.w;
+        this.H0 = z2 ? this.G0 : T(rxcVar);
+        this.K0 = getBottomYOnScreen() - this.k0.getTranslationY();
+        this.I0 = T(rxcVar) - rxcVar.getTranslationY();
+        n0();
     }
 }

@@ -15,7 +15,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class x10 extends a {
     public final /* synthetic */ byte H1;
@@ -29,13 +29,13 @@ public final class x10 extends a {
     }
 
     @Override // org.telegram.ui.ActionBar.a
-    public final boolean B() {
+    public final boolean A() {
         switch (this.H1) {
             case 2:
-                ui3 ui3Var = ((dk3) this.I1).H3;
-                return ui3Var != null && ui3Var.c();
+                xi3 xi3Var = ((gk3) this.I1).H3;
+                return xi3Var != null && xi3Var.c();
             default:
-                return super.B();
+                return super.A();
         }
     }
 
@@ -43,8 +43,8 @@ public final class x10 extends a {
     public final void C(boolean z) {
         switch (this.H1) {
             case 2:
-                ui3 ui3Var = ((dk3) this.I1).H3;
-                if (ui3Var != null && ui3Var.c() && getBackButton() != null) {
+                xi3 xi3Var = ((gk3) this.I1).H3;
+                if (xi3Var != null && xi3Var.c() && getBackButton() != null) {
                     getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
                 }
                 super.C(z);
@@ -85,7 +85,7 @@ public final class x10 extends a {
     public final boolean Q(View view) {
         switch (this.H1) {
             case 2:
-                return super.Q(view) || view == ((dk3) this.I1).n0;
+                return super.Q(view) || view == ((gk3) this.I1).n0;
             default:
                 return super.Q(view);
         }
@@ -96,7 +96,7 @@ public final class x10 extends a {
         switch (this.H1) {
             case 2:
                 super.R(viewArr, zArr);
-                ((dk3) this.I1).h.a(true, true);
+                ((gk3) this.I1).h.a(true, true);
                 break;
             default:
                 super.R(viewArr, zArr);
@@ -108,9 +108,9 @@ public final class x10 extends a {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.H1) {
             case 2:
-                dk3 dk3Var = (dk3) this.I1;
-                qj3 qj3Var = dk3Var.Y;
-                if (qj3Var == null || qj3Var.getAlpha() <= 0.0f || !dk3Var.b.f) {
+                gk3 gk3Var = (gk3) this.I1;
+                sj3 sj3Var = gk3Var.Y;
+                if (sj3Var == null || sj3Var.getAlpha() <= 0.0f || !gk3Var.b.f) {
                     break;
                 }
                 break;
@@ -122,13 +122,13 @@ public final class x10 extends a {
     public final void o(boolean z) {
         switch (this.H1) {
             case 2:
-                dk3 dk3Var = (dk3) this.I1;
-                dk3Var.Y.r.getText().clear();
-                if (z && dk3Var.Y.r.isFocused()) {
-                    gl.u1(dk3Var.Y.r);
+                gk3 gk3Var = (gk3) this.I1;
+                gk3Var.Y.r.getText().clear();
+                if (z && gk3Var.Y.r.isFocused()) {
+                    hl.u1(gk3Var.Y.r);
                 }
-                dk3Var.Y.r.clearFocus();
-                dk3Var.Z.b(false);
+                gk3Var.Y.r.clearFocus();
+                gk3Var.Z.b(false);
                 break;
             default:
                 super.o(z);
@@ -156,9 +156,9 @@ public final class x10 extends a {
         switch (this.H1) {
             case 6:
                 ProfileActivity profileActivity = (ProfileActivity) this.I1;
-                f36 f36Var = profileActivity.Y;
+                i46 i46Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                f36Var.getHitRect(rect);
+                i46Var.getHitRect(rect);
                 if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     break;
                 }
@@ -205,9 +205,9 @@ public final class x10 extends a {
                         } else {
                             if (k12Var == null || k12Var.M()) {
                                 p02Var2.setAlpha(1.0f - f);
-                                p02Var2.setTranslationY(gl.M(44.0f) * f);
+                                p02Var2.setTranslationY(hl.M(44.0f) * f);
                             }
-                            p02Var.setTranslationY(gl.M(48.0f) * f);
+                            p02Var.setTranslationY(hl.M(48.0f) * f);
                             break;
                         }
                     }
@@ -224,12 +224,12 @@ public final class x10 extends a {
                 break;
             case 4:
                 super.setAlpha(f);
-                ((wk8) obj).b.invalidate();
+                ((gm8) obj).b.invalidate();
                 break;
             case 5:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((an8) obj).b.invalidate();
+                    ((io8) obj).b.invalidate();
                     break;
                 }
                 break;
@@ -247,15 +247,15 @@ public final class x10 extends a {
         switch (this.H1) {
             case 5:
                 super.setTag(obj);
-                an8 an8Var = (an8) this.I1;
-                x10 x10Var = an8Var.H1;
+                io8 io8Var = (io8) this.I1;
+                x10 x10Var = io8Var.H1;
                 if (x10Var != null && x10Var.getTag() != null) {
-                    gl.m3(an8Var, en2.h(pqb.v0(pqb.h5, an8Var.J0)) > 0.699999988079071d);
+                    hl.m3(io8Var, fn2.h(xrb.v0(xrb.h5, io8Var.J0)) > 0.699999988079071d);
                     break;
                 } else {
-                    e eVar = an8Var.l1;
+                    e eVar = io8Var.l1;
                     if (eVar != null) {
-                        gl.m3(an8Var, eVar.isLightStatusBar());
+                        hl.m3(io8Var, eVar.isLightStatusBar());
                         break;
                     }
                 }
@@ -271,7 +271,7 @@ public final class x10 extends a {
         View view;
         switch (this.H1) {
             case 2:
-                if (f != getTranslationY() && (view = ((dk3) this.I1).fragmentView) != null) {
+                if (f != getTranslationY() && (view = ((gk3) this.I1).fragmentView) != null) {
                     view.invalidate();
                 }
                 super.setTranslationY(f);
@@ -296,22 +296,22 @@ public final class x10 extends a {
     }
 
     @Override // org.telegram.ui.ActionBar.a
-    public final void y() {
+    public final void x() {
         switch (this.H1) {
             case 2:
-                super.y();
-                ((dk3) this.I1).h.a(false, true);
+                super.x();
+                ((gk3) this.I1).h.a(false, true);
                 break;
             default:
-                super.y();
+                super.x();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x10(ap7 ap7Var, Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
+    public /* synthetic */ x10(hq7 hq7Var, Context context, trb trbVar, byte b) {
+        super(context, trbVar);
         this.H1 = b;
-        this.I1 = ap7Var;
+        this.I1 = hq7Var;
     }
 }

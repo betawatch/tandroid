@@ -3,33 +3,33 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ky implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ kqb c;
+    public final /* synthetic */ trb c;
 
-    public /* synthetic */ ky(Context context, kqb kqbVar, byte b) {
+    public /* synthetic */ ky(Context context, trb trbVar, byte b) {
         this.a = b;
         this.b = context;
-        this.c = kqbVar;
+        this.c = trbVar;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                new s1b(this.b, this.c).show();
+                new y2b(this.b, this.c).show();
                 break;
             case 1:
-                new s1b(this.b, this.c).show();
+                new y2b(this.b, this.c).show();
                 break;
             case 2:
-                new s1b(this.b, this.c).show();
+                new y2b(this.b, this.c).show();
                 break;
             default:
-                new s1b(this.b, this.c).show();
+                new y2b(this.b, this.c).show();
                 break;
         }
     }

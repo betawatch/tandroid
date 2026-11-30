@@ -1,15 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class k74 {
-    public final qub a;
-    public final int b;
-    public final long c;
+    public boolean a;
+    public xi8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public k74(qub qubVar, int i, long j) {
-        this.a = qubVar;
-        this.b = i;
-        this.c = j;
+    public k74(xi8 xi8Var) {
+        this.b = xi8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

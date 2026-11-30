@@ -1,11 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class bod {
-    public static final /* synthetic */ int a = 0;
+import java.io.Serializable;
+import java.util.Arrays;
 
-    static {
-        bod.class.getClassLoader();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class bod implements Serializable {
+    public final Object a;
+
+    public bod(Object obj) {
+        this.a = obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof bod) {
+            return r9f.a(this.a, ((bod) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return uv6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

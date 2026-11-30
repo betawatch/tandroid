@@ -1,50 +1,295 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
+import android.os.AsyncTask;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class q2d {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class q2d extends AsyncTask {
+    public final /* synthetic */ byte a;
+    public String b;
+    public final String[] c;
+    public final /* synthetic */ w2d d;
 
-    public static boolean a(b08 b08Var) {
-        String n = b08Var.n(StandardCharsets.UTF_8);
-        return n != null && n.startsWith("WEBVTT");
+    public q2d(w2d w2dVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = w2dVar;
+                this.c = new String[4];
+                this.b = str;
+                break;
+            case 2:
+                this.d = w2dVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            case 3:
+                this.d = w2dVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            case 4:
+                this.d = w2dVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            default:
+                this.d = w2dVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+        }
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        w2d w2dVar = this.d;
+        String[] strArr = this.c;
+        switch (b) {
+            case 0:
+                Locale locale = Locale.US;
+                String str = "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b;
+                w2dVar.getClass();
+                String c = w2d.c(this, str, null, true);
+                if (!isCancelled()) {
+                    try {
+                        Matcher matcher = w2d.s0.matcher(c);
+                        if (matcher.find()) {
+                            JSONArray jSONArray = new JSONArray(matcher.group(1));
+                            for (int i = 0; i < jSONArray.length(); i++) {
+                                JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+                                if (jSONArray2.length() != 0) {
+                                    JSONObject jSONObject = jSONArray2.getJSONObject(0);
+                                    if (jSONObject.has("file")) {
+                                        strArr[0] = jSONObject.getString("file");
+                                        strArr[1] = "other";
+                                    }
+                                }
+                            }
+                        }
+                    } catch (Exception e) {
+                        ed4.g(e, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                Locale locale2 = Locale.US;
+                String str2 = "https://coub.com/api/v2/coubs/" + this.b + ".json";
+                w2dVar.getClass();
+                String c2 = w2d.c(this, str2, null, true);
+                if (!isCancelled()) {
+                    try {
+                        JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
+                        String string = jSONObject2.getString(MediaStreamTrack.VIDEO_TRACK_KIND);
+                        String string2 = jSONObject2.getJSONArray(MediaStreamTrack.AUDIO_TRACK_KIND).getString(0);
+                        if (string != null && string2 != null) {
+                            strArr[0] = string;
+                            strArr[1] = "other";
+                            strArr[2] = string2;
+                            strArr[3] = "other";
+                        }
+                    } catch (Exception e2) {
+                        ed4.g(e2, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                String str3 = this.b;
+                w2dVar.getClass();
+                String c3 = w2d.c(this, str3, null, false);
+                if (!isCancelled()) {
+                    try {
+                        Matcher matcher2 = w2d.t0.matcher(c3);
+                        if (matcher2.find()) {
+                            strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
+                            strArr[1] = "other";
+                        }
+                    } catch (Exception e3) {
+                        ed4.g(e3, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                HashMap hashMap = new HashMap();
+                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
+                int indexOf = this.b.indexOf(38);
+                if (indexOf > 0) {
+                    this.b = this.b.substring(0, indexOf);
+                }
+                Locale locale3 = Locale.US;
+                String str4 = "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all";
+                w2dVar.getClass();
+                String c4 = w2d.c(this, str4, hashMap, false);
+                if (!isCancelled()) {
+                    try {
+                        new JSONObject(c4).getJSONObject("stream");
+                        JSONObject jSONObject3 = new JSONObject(w2d.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
+                        String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
+                        String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
+                        URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
+                        String str5 = "allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2;
+                        strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + this.b + ".m3u8?" + str5;
+                        strArr[1] = "hls";
+                    } catch (Exception e4) {
+                        ed4.g(e4, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            default:
+                Locale locale4 = Locale.US;
+                String str6 = "https://player.vimeo.com/video/" + this.b + "/config";
+                w2dVar.getClass();
+                String c5 = w2d.c(this, str6, null, true);
+                if (!isCancelled()) {
+                    try {
+                        JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
+                        if (jSONObject4.has("hls")) {
+                            JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
+                            try {
+                                strArr[0] = jSONObject5.getString("url");
+                            } catch (Exception unused) {
+                                strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
+                            }
+                            strArr[1] = "hls";
+                        } else if (jSONObject4.has("progressive")) {
+                            strArr[1] = "other";
+                            strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
+                        }
+                    } catch (Exception e5) {
+                        ed4.g(e5, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
         }
-        throw new NumberFormatException("Percentages must end with %");
+        return strArr[0];
     }
 
-    public static long c(String str) {
-        String str2 = xec.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        String[] strArr = this.c;
+        w2d w2dVar = this.d;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (str == null) {
+                    if (!isCancelled()) {
+                        w2dVar.h();
+                        break;
+                    }
+                } else {
+                    w2dVar.x = true;
+                    w2dVar.y = str;
+                    w2dVar.E = strArr[1];
+                    if (w2dVar.s) {
+                        w2dVar.i();
+                    }
+                    w2dVar.j(false, true);
+                    w2dVar.g0.d(true, true);
+                    break;
+                }
+                break;
+            case 1:
+                String str2 = (String) obj;
+                if (str2 == null) {
+                    if (!isCancelled()) {
+                        w2dVar.h();
+                        break;
+                    }
+                } else {
+                    w2dVar.x = true;
+                    w2dVar.y = str2;
+                    w2dVar.E = strArr[1];
+                    w2dVar.F = strArr[2];
+                    w2dVar.G = strArr[3];
+                    if (w2dVar.s) {
+                        w2dVar.i();
+                    }
+                    w2dVar.j(false, true);
+                    w2dVar.g0.d(true, true);
+                    break;
+                }
+                break;
+            case 2:
+                String str3 = (String) obj;
+                if (str3 == null) {
+                    if (!isCancelled()) {
+                        w2dVar.h();
+                        break;
+                    }
+                } else {
+                    w2dVar.x = true;
+                    w2dVar.y = str3;
+                    w2dVar.E = strArr[1];
+                    if (w2dVar.s) {
+                        w2dVar.i();
+                    }
+                    w2dVar.j(false, true);
+                    w2dVar.g0.d(true, true);
+                    break;
+                }
+                break;
+            case 3:
+                String str4 = (String) obj;
+                if (str4 == null) {
+                    if (!isCancelled()) {
+                        w2dVar.h();
+                        break;
+                    }
+                } else {
+                    w2dVar.x = true;
+                    w2dVar.y = str4;
+                    w2dVar.E = strArr[1];
+                    if (w2dVar.s) {
+                        w2dVar.i();
+                    }
+                    w2dVar.j(false, true);
+                    w2dVar.g0.d(true, true);
+                    break;
+                }
+                break;
+            default:
+                String str5 = (String) obj;
+                if (str5 == null) {
+                    if (!isCancelled()) {
+                        w2dVar.h();
+                        break;
+                    }
+                } else {
+                    w2dVar.x = true;
+                    w2dVar.y = str5;
+                    w2dVar.E = strArr[1];
+                    if (w2dVar.s) {
+                        w2dVar.i();
+                    }
+                    w2dVar.j(false, true);
+                    w2dVar.g0.d(true, true);
+                    break;
+                }
+                break;
         }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() != 3) {
-                kr5.i("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
-            }
-            j2 += Long.parseLong(trim);
-        }
-        return j2 * 1000;
-    }
-
-    public static void d(b08 b08Var) {
-        int i = b08Var.b;
-        if (a(b08Var)) {
-            return;
-        }
-        b08Var.N(i);
-        throw e08.a("Expected WEBVTT. Got " + b08Var.n(StandardCharsets.UTF_8), null);
     }
 }

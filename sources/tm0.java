@@ -2,28 +2,28 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm0 implements ed, it7, pz4 {
+public final /* synthetic */ class tm0 implements fd, qu7, k05 {
     public final /* synthetic */ nx0 a;
 
     public /* synthetic */ tm0(nx0 nx0Var) {
         this.a = nx0Var;
     }
 
-    @Override // it7
-    public final i5d S(View view, i5d i5dVar) {
-        return this.a.Y(i5dVar);
+    @Override // qu7
+    public final a7d O(View view, a7d a7dVar) {
+        return this.a.Z(a7dVar);
     }
 
-    @Override // pz4
-    public final int h() {
-        return pqb.v0(pqb.h5, this.a.J0);
+    @Override // k05
+    public final int g() {
+        return xrb.v0(xrb.h5, this.a.J0);
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // fd
+    public final void u(id idVar, int i) {
         this.a.dismiss();
-        yx4.g1(false, null);
+        ty4.g1(false, null);
     }
 }

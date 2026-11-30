@@ -1,37 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class ctc extends auc {
-    public final /* synthetic */ otc m0;
+public final class ctc extends yvc {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ Object F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ctc(otc otcVar, Context context) {
-        super(context);
-        this.m0 = otcVar;
+    public ctc(pxc pxcVar, Context context, zoc zocVar) {
+        super(context, zocVar, 0);
+        this.F = pxcVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        otc otcVar = this.m0;
-        if (otcVar.r <= 0 || getMeasuredHeight() <= otcVar.r) {
-            return;
+    @Override // yvc
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                dtc dtcVar = (dtc) obj;
+                dtcVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                dtcVar.a.invalidate();
+                break;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((pxc) obj).a.setVisibility(0);
+                break;
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, otcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // auc
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        otc otcVar = this.m0;
-        otcVar.X0(otcVar.A0);
-        otcVar.Y0(fArr);
+    @Override // yvc, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((pxc) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ctc(dtc dtcVar, Context context, zsc zscVar) {
+        super(context, zscVar, 2);
+        this.F = dtcVar;
     }
 }

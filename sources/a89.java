@@ -1,77 +1,80 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a89 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c89 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class a89 extends FrameLayout {
+    public final ul a;
+    public final /* synthetic */ b89 b;
 
-    public /* synthetic */ a89(c89 c89Var, byte b) {
-        this.a = b;
-        this.b = c89Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a89(b89 b89Var, Context context) {
+        super(context);
+        this.b = b89Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        vsb.X(textView, xrb.G6, b89Var.getResourceProvider());
+        textView.setText(xd6.M0(2131751307, null));
+        addView(textView, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new ul(hl.M(24.0f), this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c89 c89Var = this.b;
-        switch (b) {
-            case 0:
-                c89Var.s0 = false;
-                c89Var.A0 = false;
-                c89Var.w0 = SystemClock.elapsedRealtime();
-                c89Var.v0 = true;
-                c89Var.x0 = false;
-                c89Var.K.c(false);
-                c89Var.L.c(false);
-                c89Var.M.c(false);
-                ((jdb) c89Var.a).e(true);
-                break;
-            case 1:
-                c89Var.R = System.currentTimeMillis();
-                c89Var.S = 0L;
-                c89Var.s0 = true;
-                ((jdb) c89Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!c89Var.s0 && !c89Var.b()) {
-                    if (!((jdb) c89Var.a).a.Z()) {
-                        c89Var.x0 = false;
-                        c89Var.K.c(false);
-                        c89Var.L.c(false);
-                        c89Var.M.c(false);
-                        break;
-                    } else {
-                        c89Var.A0 = true;
-                        c89Var.B0 = true;
-                        ((jdb) c89Var.a).f(new a89(c89Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!c89Var.s0 && !c89Var.b()) {
-                    odb odbVar = ((jdb) c89Var.a).a.C0;
-                    if (odbVar != null) {
-                        odbVar.toggleDual();
-                    }
-                    c89Var.d(360.0f);
-                    c89Var.x0 = false;
-                    c89Var.K.c(false);
-                    c89Var.L.c(false);
-                    c89Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                c89Var.R = System.currentTimeMillis();
-                c89Var.s0 = true;
-                b89 b89Var = c89Var.a;
-                c89Var.S = 0L;
-                ((jdb) b89Var).a.K0.a(0L, true);
-                break;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        b89 b89Var = this.b;
+        i = ((e) b89Var).currentAccount;
+        String S = qu6.d0(i).S();
+        ul ulVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                ulVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
         }
+        i2 = ((e) b89Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) qu6.d0(i2).r.get(S);
+        if (tL_availableReaction != null) {
+            ulVar.i(tL_availableReaction.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        ul ulVar = this.a;
+        ulVar.setBounds((width - ulVar.s) - hl.M(21.0f), (getHeight() - ulVar.s) / 2, getWidth() - hl.M(21.0f), (getHeight() + ulVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), TLObject.FLAG_30));
     }
 }

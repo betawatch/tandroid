@@ -1,37 +1,28 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vu5 implements k8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gv5 b;
+public final class vu5 extends p76 {
+    public final /* synthetic */ zu5 N;
 
-    public /* synthetic */ vu5(gv5 gv5Var, byte b) {
-        this.a = b;
-        this.b = gv5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vu5(zu5 zu5Var, Context context, e eVar, nx0 nx0Var, boolean z) {
+        super(context, eVar, nx0Var, false, z);
+        this.N = zu5Var;
     }
 
-    @Override // k8
-    public final void o(KeyEvent keyEvent) {
-        av5 av5Var;
-        av5 av5Var2;
-        byte b = this.a;
-        gv5 gv5Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (av5Var = gv5Var.m) != null && av5Var.isShowing()) {
-                    gv5Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (av5Var2 = gv5Var.m) != null && av5Var2.isShowing()) {
-                    gv5Var.v();
-                    break;
-                }
-                break;
-        }
+    @Override // p76
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        ev5 ev5Var = this.N.c;
+        ex0 ex0Var = ev5Var.c;
+        int i = ev5.h2;
+        w21 Q = new e31(ex0Var, ev5Var.J0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

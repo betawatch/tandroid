@@ -1,110 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import j$.util.DesugarCollections;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class dm7 extends nx0 {
-    public final kr1 l1;
-    public final ArrayList m1;
-    public boolean n1;
-    public FrameLayout o1;
-    public Integer p1;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class dm7 {
+    public final LinkedHashMap a;
+    public final al6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dm7(Context context, kqb kqbVar, View... viewArr) {
-        super(1, kqbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.m1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
+    public dm7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new al6(z);
+    }
+
+    public final Map a() {
+        v08 v08Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = dn6.b(em2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
-        bm7 bm7Var = new bm7(this, context);
-        this.b = bm7Var;
-        kr1 kr1Var = new kr1((byte) 3, context, this);
-        this.l1 = kr1Var;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, gl.n);
-        bm7Var.addView(kr1Var, que.e(-1, -1, ep7.D1));
-    }
-
-    @Override // nx0
-    public final boolean D() {
-        return this.l1.getCurrentPosition() == 0;
-    }
-
-    public final void E0(cm7 cm7Var) {
-        this.m1.add(cm7Var);
-        if (this.n1) {
-            kr1 kr1Var = this.l1;
-            kr1Var.E(false);
-            kr1Var.m(false);
-        }
-    }
-
-    @Override // nx0
-    public final boolean F(MotionEvent motionEvent) {
-        return this.l1.getCurrentPosition() == 0;
-    }
-
-    public final void F0(int i) {
-        this.p1 = Integer.valueOf(i);
-        s0(i);
-        K(i);
-        ((bm7) this.b).invalidate();
-    }
-
-    public final void G0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.o1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.o1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.o1.setClipToPadding(false);
-            this.b.addView(this.o1, que.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.o1.addView(linearLayout, que.e(-1, -2, 80));
-        kr1 kr1Var = this.l1;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, 0);
-        ((bm7) this.b).requestLayout();
-    }
-
-    @Override // nx0, android.app.Dialog
-    public final void onBackPressed() {
-        kr1 kr1Var = this.l1;
-        if (kr1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : kr1Var.getViewPages()) {
-            if (view != null) {
-                gl.u1(view);
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                v08Var = new v08(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                v08Var = new v08(entry.getKey(), entry.getValue());
             }
+            linkedHashMap.put(v08Var.a, v08Var.b);
         }
-        kr1Var.F(kr1Var.getCurrentPosition() - 1);
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
     }
 
-    @Override // nx0, android.app.Dialog
-    public final void show() {
-        if (!this.n1) {
-            this.n1 = true;
-            this.l1.setAdapter(new vm2(this, (byte) 3));
+    public final void b() {
+        if (((AtomicBoolean) this.b.b).get()) {
+            llb.g("Do mutate preferences once returned to DataStore.");
         }
-        super.show();
-        Integer num = this.p1;
-        if (num != null) {
-            y0(num.intValue());
+    }
+
+    public final void c(kn8 kn8Var, Object obj) {
+        kn8Var.getClass();
+        d(kn8Var, obj);
+    }
+
+    public final void d(kn8 kn8Var, Object obj) {
+        kn8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(kn8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(cm2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(kn8Var, unmodifiableSet);
+        } else if (!(obj instanceof byte[])) {
+            linkedHashMap.put(kn8Var, obj);
+        } else {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(kn8Var, Arrays.copyOf(bArr, bArr.length));
         }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof dm7) {
+            LinkedHashMap linkedHashMap = ((dm7) obj).a;
+            LinkedHashMap linkedHashMap2 = this.a;
+            if (linkedHashMap != linkedHashMap2) {
+                if (linkedHashMap.size() == linkedHashMap2.size()) {
+                    if (!linkedHashMap.isEmpty()) {
+                        for (Map.Entry entry : linkedHashMap.entrySet()) {
+                            Object obj2 = linkedHashMap2.get(entry.getKey());
+                            if (obj2 != null) {
+                                Object value = entry.getValue();
+                                if (!(value instanceof byte[])) {
+                                    z = xt5.a(value, obj2);
+                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
+                                    z = true;
+                                }
+                                if (z) {
+                                }
+                            }
+                            z = false;
+                            if (z) {
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Iterator it = this.a.entrySet().iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object value = ((Map.Entry) it.next()).getValue();
+            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return cm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", be4.d, 24);
+    }
+
+    public /* synthetic */ dm7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

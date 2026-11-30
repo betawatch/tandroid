@@ -1,121 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class qgb extends j37 implements SubMenu {
-    public final n37 A;
-    public final j37 z;
+public final class qgb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<qgb> CREATOR = new rz6((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public qgb(Context context, j37 j37Var, n37 n37Var) {
-        super(context);
-        this.z = j37Var;
-        this.A = n37Var;
+    static {
+        String str = egc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // j37
-    public final boolean d(n37 n37Var) {
-        return this.z.d(n37Var);
+    public qgb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
     }
 
-    @Override // j37
-    public final boolean e(j37 j37Var, MenuItem menuItem) {
-        return super.e(j37Var, menuItem) || this.z.e(j37Var, menuItem);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        qgb qgbVar = (qgb) obj;
+        int i = this.a - qgbVar.a;
+        return (i == 0 && (i = this.b - qgbVar.b) == 0) ? this.c - qgbVar.c : i;
     }
 
-    @Override // j37
-    public final boolean f(n37 n37Var) {
-        return this.z.f(n37Var);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.view.SubMenu
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override // j37
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return ck9.k(i, "android:menu:actionviewstates:");
+        if (obj != null && qgb.class == obj.getClass()) {
+            qgb qgbVar = (qgb) obj;
+            if (this.a == qgbVar.a && this.b == qgbVar.b && this.c == qgbVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // j37
-    public final j37 k() {
-        return this.z.k();
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
     }
 
-    @Override // j37
-    public final boolean m() {
-        return this.z.m();
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
     }
 
-    @Override // j37
-    public final boolean n() {
-        return this.z.n();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
     }
 
-    @Override // j37
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override // j37, android.view.Menu
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override // j37, android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+    public qgb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

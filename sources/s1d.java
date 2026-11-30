@@ -1,155 +1,39 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class s1d {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public byte[] g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s1d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public static s1d a(int i, String str) {
-        s1d s1dVar = new s1d();
-        s1dVar.a = true;
-        s1dVar.e = 8;
-        byte[] bArr = {3, (byte) (i & ep7.d4)};
-        if (str == null || str.length() == 0) {
-            s1dVar.c(bArr);
-            return s1dVar;
-        }
-        byte[] a = ph7.a(str);
-        byte[] bArr2 = new byte[a.length + 2];
-        System.arraycopy(bArr, 0, bArr2, 0, 2);
-        System.arraycopy(a, 0, bArr2, 2, a.length);
-        s1dVar.c(bArr2);
-        return s1dVar;
+    public /* synthetic */ s1d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int b() {
-        byte[] bArr = this.g;
-        if (bArr == null || bArr.length < 2) {
-            return 1005;
-        }
-        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
-    }
-
-    public final void c(byte[] bArr) {
-        if (bArr != null && bArr.length == 0) {
-            bArr = null;
-        }
-        this.g = bArr;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder r = me4.r("WebSocketFrame(FIN=");
-        r.append(this.a ? "1" : "0");
-        r.append(",RSV1=");
-        r.append(this.b ? "1" : "0");
-        r.append(",RSV2=");
-        r.append(this.c ? "1" : "0");
-        r.append(",RSV3=");
-        r.append(this.d ? "1" : "0");
-        r.append(",Opcode=");
-        int i = this.e;
-        SecureRandom secureRandom = ph7.a;
-        if (i == 0) {
-            str = "CONTINUATION";
-        } else if (i == 1) {
-            str = "TEXT";
-        } else if (i != 2) {
-            switch (i) {
-                case 8:
-                    str = "CLOSE";
-                    break;
-                case 9:
-                    str = "PING";
-                    break;
-                case 10:
-                    str = "PONG";
-                    break;
-                default:
-                    if (1 <= i && i <= 7) {
-                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                t1d t1dVar = (t1d) obj;
+                t1dVar.a.c(!r3.b(), true);
+                t1dVar.c.setEnabled(t1dVar.a.b());
+                t1dVar.c.animate().alpha(t1dVar.a.b() ? 1.0f : 0.5f).start();
+                break;
+            default:
+                o71 o71Var = (o71) obj;
+                switch (o71Var.f) {
+                    case 0:
+                        ((p71) o71Var.h).r.G.g(null, (d71) o71Var.getTag(), true);
                         break;
-                    } else if (8 <= i && i <= 15) {
-                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                    default:
+                        ((u71) o71Var.h).n.G.g(null, (d71) o71Var.getTag(), true);
                         break;
-                    } else {
-                        str = String.format("0x%X", Integer.valueOf(i));
-                        break;
-                    }
-                    break;
-            }
-        } else {
-            str = "BINARY";
+                }
         }
-        r.append(str);
-        r.append(",Length=");
-        byte[] bArr = this.g;
-        r.append(bArr == null ? 0 : bArr.length);
-        int i2 = this.e;
-        String str2 = null;
-        if (i2 == 1) {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                r.append("\"");
-                byte[] bArr2 = this.g;
-                if (bArr2 != null) {
-                    try {
-                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
-                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
-                    }
-                }
-                r.append(str2);
-                r.append("\"");
-            }
-        } else if (i2 == 2) {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                int i3 = 0;
-                while (true) {
-                    byte[] bArr3 = this.g;
-                    if (i3 < bArr3.length) {
-                        r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
-                        i3++;
-                    } else if (bArr3.length != 0) {
-                        r.setLength(r.length() - 1);
-                    }
-                }
-            }
-        } else if (i2 == 8) {
-            r.append(",CloseCode=");
-            r.append(b());
-            r.append(",Reason=");
-            byte[] bArr4 = this.g;
-            if (bArr4 != null && bArr4.length >= 3) {
-                try {
-                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
-                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
-                }
-            }
-            if (str2 == null) {
-                r.append("null");
-            } else {
-                km8.z("\"", str2, "\"", r);
-            }
-        }
-        r.append(")");
-        return r.toString();
     }
 }

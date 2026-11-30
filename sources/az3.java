@@ -1,32 +1,96 @@
 // default package
 
-import android.content.Context;
+import android.media.VolumeProvider;
+import android.os.Build;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class az3 extends de0 {
-    public final /* synthetic */ dz3 H;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class az3 {
+    public byte a;
+    public int b;
+    public int c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public az3(dz3 dz3Var, Context context) {
-        super(context);
-        this.H = dz3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public az3(cn3 cn3Var, int i, int i2, int i3, String str) {
+        this.f = cn3Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = str;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (qj5.b(this)) {
-            return;
+    public final int a(int i) {
+        li7 li7Var = (li7) ((li7) this.e).a.get(i);
+        int i2 = 1;
+        int i3 = 2;
+        if (this.a == 2) {
+            if (li7Var != null) {
+                this.e = li7Var;
+                this.c++;
+            } else if (i == 65038) {
+                c();
+            } else if (i != 65039) {
+                li7 li7Var2 = (li7) this.e;
+                if (li7Var2.b != null) {
+                    i3 = 3;
+                    if (this.c != 1) {
+                        this.f = li7Var2;
+                        c();
+                    } else if (d()) {
+                        this.f = (li7) this.e;
+                        c();
+                    } else {
+                        c();
+                    }
+                } else {
+                    c();
+                }
+            }
+            i2 = i3;
+        } else if (li7Var == null) {
+            c();
+        } else {
+            this.a = (byte) 2;
+            this.e = li7Var;
+            this.c = 1;
+            i2 = i3;
         }
-        super.invalidate();
-        this.H.f();
+        this.b = i;
+        return i2;
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (qj5.b(this)) {
-            return;
+    public final VolumeProvider b() {
+        az3 az3Var;
+        if (((VolumeProvider) this.e) != null) {
+            az3Var = this;
+        } else if (Build.VERSION.SDK_INT >= 30) {
+            az3Var = this;
+            az3Var.e = new ksc(az3Var, this.a, this.b, this.c, (String) this.d);
+        } else {
+            az3Var = this;
+            az3Var.e = new lsc(az3Var, az3Var.a, az3Var.b, az3Var.c);
         }
-        super.invalidate(i, i2, i3, i4);
+        return (VolumeProvider) az3Var.e;
+    }
+
+    public final void c() {
+        this.a = (byte) 1;
+        this.e = (li7) this.d;
+        this.c = 0;
+    }
+
+    public final boolean d() {
+        ii7 b = ((li7) this.e).b.b();
+        int a = b.a(6);
+        return !(a == 0 || b.b.get(a + b.a) == 0) || this.b == 65039;
+    }
+
+    public az3(li7 li7Var) {
+        this.a = (byte) 1;
+        this.d = li7Var;
+        this.e = li7Var;
     }
 }

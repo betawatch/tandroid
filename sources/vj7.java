@@ -1,34 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class vj7 extends h5a {
-    public final /* synthetic */ byte n;
+public final class vj7 {
+    public final Shader.TileMode a;
+    public final Matrix b = new Matrix();
+    public boolean c;
+    public BitmapShader d;
+    public WeakReference e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vj7(Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
-        this.n = b;
+    public vj7(Shader.TileMode tileMode) {
+        this.a = tileMode;
     }
 
-    @Override // h5a
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation != 2) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (getResources().getConfiguration().orientation != 2) {
-                    break;
-                } else {
-                    break;
-                }
+    public final void a(boolean z) {
+        BitmapShader bitmapShader;
+        if (this.c != z) {
+            this.c = z;
+            if (Build.VERSION.SDK_INT < 33 || (bitmapShader = this.d) == null) {
+                return;
+            }
+            bitmapShader.setFilterMode(z ? 1 : 2);
         }
-        return gl.M(54.0f);
+    }
+
+    public final boolean b(Bitmap bitmap) {
+        WeakReference weakReference = this.e;
+        if (weakReference != null && weakReference.get() == bitmap) {
+            return false;
+        }
+        this.e = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        bitmapShader.setLocalMatrix(this.b);
+        if (Build.VERSION.SDK_INT >= 33) {
+            this.d.setFilterMode(this.c ? 1 : 2);
+        }
+        return true;
     }
 }

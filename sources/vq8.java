@@ -1,86 +1,102 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import android.util.SparseIntArray;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class vq8 extends a34 {
-    final /* synthetic */ wq8 this$0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class vq8 extends lne {
+    public int a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final /* synthetic */ PrivacyControlActivity d;
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-    public static final class a extends a34 {
-        final /* synthetic */ wq8 this$0;
+    public vq8(PrivacyControlActivity privacyControlActivity) {
+        this.d = privacyControlActivity;
+    }
 
-        public a(wq8 wq8Var) {
-            this.this$0 = wq8Var;
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            wq8 wq8Var = this.this$0;
-            int i = wq8Var.a + 1;
-            wq8Var.a = i;
-            if (i == 1 && wq8Var.d) {
-                wq8Var.f.e(a46.ON_START);
-                wq8Var.d = false;
-            }
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
-    public vq8(wq8 wq8Var) {
-        this.this$0 = wq8Var;
+    @Override // lne
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
     }
 
-    @Override // a34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = ae9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((ae9) findFragmentByTag).a = this.this$0.n;
-        }
+    @Override // lne
+    public final boolean b(int i, int i2) {
+        int i3 = this.b.get(i, -1);
+        return i3 == this.c.get(i2, -1) && i3 >= 0;
     }
 
-    @Override // a34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        wq8 wq8Var = this.this$0;
-        int i = wq8Var.b - 1;
-        wq8Var.b = i;
-        if (i == 0) {
-            Handler handler = wq8Var.e;
-            handler.getClass();
-            handler.postDelayed(wq8Var.h, 700L);
-        }
+    @Override // lne
+    public final int c() {
+        return this.d.t0;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        uq8.a(activity, new a(this.this$0));
+    @Override // lne
+    public final int d() {
+        return this.a;
     }
 
-    @Override // a34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        wq8 wq8Var = this.this$0;
-        int i = wq8Var.a - 1;
-        wq8Var.a = i;
-        if (i == 0 && wq8Var.c) {
-            wq8Var.f.e(a46.ON_STOP);
-            wq8Var.d = true;
-        }
+    public final void e(SparseIntArray sparseIntArray) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        sparseIntArray.clear();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        f(1, privacyControlActivity.O, sparseIntArray);
+        f(2, privacyControlActivity.P, sparseIntArray);
+        i = privacyControlActivity.everybodyRow;
+        f(3, i, sparseIntArray);
+        f(4, privacyControlActivity.Q, sparseIntArray);
+        i2 = privacyControlActivity.nobodyRow;
+        f(5, i2, sparseIntArray);
+        f(6, privacyControlActivity.i0, sparseIntArray);
+        f(7, privacyControlActivity.R, sparseIntArray);
+        f(8, privacyControlActivity.T, sparseIntArray);
+        f(9, privacyControlActivity.U, sparseIntArray);
+        f(10, privacyControlActivity.V, sparseIntArray);
+        f(11, privacyControlActivity.W, sparseIntArray);
+        f(12, privacyControlActivity.X, sparseIntArray);
+        f(13, privacyControlActivity.Y, sparseIntArray);
+        f(14, privacyControlActivity.Z, sparseIntArray);
+        f(15, privacyControlActivity.a0, sparseIntArray);
+        i3 = privacyControlActivity.photoForRestRow;
+        f(16, i3, sparseIntArray);
+        i4 = privacyControlActivity.currentPhotoForRestRow;
+        f(17, i4, sparseIntArray);
+        f(18, privacyControlActivity.b0, sparseIntArray);
+        f(19, privacyControlActivity.c0, sparseIntArray);
+        f(20, privacyControlActivity.d0, sparseIntArray);
+        f(21, privacyControlActivity.e0, sparseIntArray);
+        i5 = privacyControlActivity.readRow;
+        f(22, i5, sparseIntArray);
+        f(23, privacyControlActivity.f0, sparseIntArray);
+        f(24, privacyControlActivity.g0, sparseIntArray);
+        f(25, privacyControlActivity.h0, sparseIntArray);
+        f(26, privacyControlActivity.j0, sparseIntArray);
+        i6 = privacyControlActivity.priceRow;
+        f(27, i6, sparseIntArray);
+        f(28, privacyControlActivity.l0, sparseIntArray);
+        i7 = privacyControlActivity.showGiftIconRow;
+        f(29, i7, sparseIntArray);
+        f(30, privacyControlActivity.m0, sparseIntArray);
+        i8 = privacyControlActivity.giftTypesHeaderRow;
+        f(31, i8, sparseIntArray);
+        f(32, privacyControlActivity.o0, sparseIntArray);
+        f(33, privacyControlActivity.n0, sparseIntArray);
+        f(34, privacyControlActivity.p0, sparseIntArray);
+        f(35, privacyControlActivity.q0, sparseIntArray);
+        f(36, privacyControlActivity.r0, sparseIntArray);
+        f(37, privacyControlActivity.s0, sparseIntArray);
     }
 }

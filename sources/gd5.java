@@ -1,40 +1,27 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class gd5 extends sr4 {
-    public final /* synthetic */ pd5 r;
+public final class gd5 implements cmc {
+    public final /* synthetic */ ia5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gd5(pd5 pd5Var, Context context, int i) {
-        super(context, i);
-        this.r = pd5Var;
+    public gd5(ia5 ia5Var) {
+        this.a = ia5Var;
     }
 
-    @Override // sr4
-    public final void a(xd5 xd5Var) {
-        super.a(xd5Var);
-        this.r.t0();
+    @Override // cmc
+    public final void b(float f, int i, int i2) {
+        ia5 ia5Var = this.a;
+        ia5Var.q1 = i;
+        ia5Var.p1 = f;
+        ia5Var.E0();
     }
 
-    @Override // sr4
-    public final void b() {
-        super.b();
-        this.r.t0();
+    @Override // cmc
+    public final void a(int i) {
     }
 
-    @Override // sr4
-    public final void c(xd5 xd5Var) {
-        pd5 pd5Var = this.r;
-        if (xd5Var == pd5Var.Y) {
-            pd5Var.Y = null;
-        }
-        if (xd5Var == pd5Var.Z) {
-            pd5Var.Z = null;
-        }
-        super.c(xd5Var);
-        pd5Var.t0();
+    @Override // cmc
+    public final void c(int i) {
     }
 }

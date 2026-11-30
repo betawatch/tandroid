@@ -1,84 +1,104 @@
 // default package
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bac implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gac b;
-    public final /* synthetic */ TLRPC.TL_error c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class bac extends ef0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public /* synthetic */ bac(gac gacVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = gacVar;
-        this.c = tL_error;
+    @Override // ef0, p20
+    public final boolean a() {
+        return super.a() && this.n == 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        gac gacVar = this.b;
-        switch (b) {
-            case 0:
-                gacVar.A0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        gacVar.K0(sc6.M0(2131743578, null), tL_error.text);
-                        break;
-                    } else {
-                        int intValue = Utilities.z(tL_error.text).intValue();
-                        gacVar.K0(sc6.M0(2131743578, null), sc6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? sc6.G(intValue, "Seconds", new Object[0]) : sc6.G(intValue / 60, "Minutes", new Object[0])));
-                        break;
-                    }
-                } else {
-                    gacVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gacVar.getParentActivity());
-                    alertDialog$Builder.j(sc6.M0(2131747550, null), new x9c(gacVar, (byte) 3));
-                    String M0 = sc6.M0(2131747155, null);
-                    hd hdVar = alertDialog$Builder.a;
-                    hdVar.U = M0;
-                    hdVar.S = sc6.M0(2131743578, null);
-                    Dialog showDialog = gacVar.showDialog(hdVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                gacVar.A0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("CODE_INVALID")) {
-                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                            gacVar.K0(sc6.M0(R.string.AppName, null), tL_error.text);
-                            break;
-                        } else {
-                            int intValue2 = Utilities.z(tL_error.text).intValue();
-                            gacVar.K0(sc6.M0(R.string.AppName, null), sc6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? sc6.G(intValue2, "Seconds", new Object[0]) : sc6.G(intValue2 / 60, "Minutes", new Object[0])));
-                            break;
-                        }
-                    } else {
-                        gacVar.C0();
-                        break;
-                    }
-                } else if (gacVar.getParentActivity() != null) {
-                    gacVar.j0(new w9c(gacVar, (byte) 5));
-                    break;
-                }
-                break;
-            case 2:
-                gacVar.u0(tL_error);
-                break;
-            default:
-                gacVar.p0(tL_error);
-                break;
+    @Override // ef0, p20
+    public final ByteBuffer b() {
+        int i;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
         }
+        return super.b();
+    }
+
+    @Override // p20
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
+            }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = egc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = egc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
+        }
+    }
+
+    @Override // ef0, p20
+    public final long g(long j) {
+        return Math.max(0L, j - egc.Z(this.b.a, this.j + this.i));
+    }
+
+    @Override // ef0
+    public final l20 h(l20 l20Var) {
+        if (!egc.N(l20Var.c)) {
+            throw new o20(l20Var);
+        }
+        this.k = true;
+        return (this.i == 0 && this.j == 0) ? l20.e : l20Var;
+    }
+
+    @Override // ef0
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
+    }
+
+    @Override // ef0
+    public final void j() {
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += r0 / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override // ef0
+    public final void k() {
+        this.m = egc.b;
     }
 }

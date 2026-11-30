@@ -1,31 +1,37 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class dr5 extends InputConnectionWrapper {
-    public final /* synthetic */ fr5 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dr5(InputConnection inputConnection, fr5 fr5Var) {
-        super(inputConnection, false);
-        this.a = fr5Var;
+public final class dr5 extends kq5 {
+    @Override // lq5
+    public final /* bridge */ /* synthetic */ lq5 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        hk4 hk4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            hk4Var = new hk4((Object) new gr5(inputContentInfo), (byte) 8);
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
+
+    public final er5 g() {
+        int i = this.b;
+        if (i == 0) {
+            int i2 = er5.c;
+            return fd9.s;
         }
-        if (this.a.a(hk4Var, i, bundle)) {
-            return true;
+        Object[] objArr = this.a;
+        if (i != 1) {
+            er5 p = er5.p(i, objArr);
+            this.b = p.size();
+            this.c = true;
+            return p;
         }
-        return super.commitContent(inputContentInfo, i, bundle);
+        Object obj = objArr[0];
+        Objects.requireNonNull(obj);
+        int i3 = er5.c;
+        return new hqa(obj);
     }
 }

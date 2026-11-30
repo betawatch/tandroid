@@ -7,17 +7,17 @@ import android.view.View;
 import android.widget.RatingBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class pp extends RatingBar {
-    public final th2 a;
+    public final uh2 a;
 
     public pp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.ratingBarStyle);
-        rtb.a(getContext(), this);
-        th2 th2Var = new th2((Object) this, (byte) 1);
-        this.a = th2Var;
-        th2Var.z(attributeSet, R.attr.ratingBarStyle);
+        zub.a(getContext(), this);
+        uh2 uh2Var = new uh2((Object) this, (byte) 1);
+        this.a = uh2Var;
+        uh2Var.K(attributeSet, R.attr.ratingBarStyle);
     }
 
     @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View

@@ -1,54 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dw3 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ix3 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ dw3(ix3 ix3Var, byte b) {
-        this.a = b;
-        this.b = ix3Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class dw3 implements rp5 {
+    public final /* synthetic */ ew3 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ a77 c;
+    public final /* synthetic */ fw3 d;
+
+    public dw3(fw3 fw3Var, ew3 ew3Var, boolean z, a77 a77Var) {
+        this.d = fw3Var;
+        this.a = ew3Var;
+        this.b = z;
+        this.c = a77Var;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        ix3 ix3Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                ex0 ex0Var = ix3Var.c;
-                boolean z = ix3Var.u1;
-                boolean z2 = ix3Var.d;
-                if (z != z2) {
-                    ix3Var.u1 = z2;
-                    ex0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (ix3Var.d) {
-                        int i = gl.q.y;
-                        int i2 = ix3Var.f;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - ix3Var.x1, (-i2) / 3.0f));
-                    }
-                    ex0Var.animate().translationY(f).setDuration(250L).setInterpolator(gb.w).start();
-                    break;
-                }
-                break;
-            case 1:
-                kr1 kr1Var = ix3Var.p1;
-                if (!kr1Var.s() && kr1Var.getCurrentPosition() != num.intValue()) {
-                    kr1Var.F(num.intValue());
-                    hx3 hx3Var = ix3Var.q1;
-                    hx3Var.G = num.intValue();
-                    hx3Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int intValue = num.intValue();
-                int i3 = ix3.C1;
-                ix3Var.I0(intValue);
-                break;
+    @Override // rp5
+    public final void t(ImageReceiver imageReceiver) {
+        a77 a77Var;
+        if (this.b && (a77Var = this.c) != null && a77Var.F2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
         }
+    }
+
+    @Override // rp5
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.y() != null) {
+            imageReceiver2.y().I(0, false, true);
+        }
+    }
+
+    @Override // rp5
+    public final void G(int i, Drawable drawable) {
     }
 }

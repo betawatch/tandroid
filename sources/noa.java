@@ -1,24 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class noa extends rl4 {
-    public final loa a;
-    public final moa b;
-    public float c = 1.0f;
+public interface noa {
+    float b(RecyclerView recyclerView);
 
-    public noa(loa loaVar, moa moaVar) {
-        this.a = loaVar;
-        this.b = moaVar;
-    }
+    RecyclerView i(View view);
 
-    @Override // rl4
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override // rl4
-    public final void b(Object obj, float f) {
-        this.b.b(obj, f / this.c);
-    }
+    void q(RecyclerView recyclerView);
 }

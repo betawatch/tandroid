@@ -1,49 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class red implements yfd {
-    public final byte a;
+public final class red {
+    public final /* synthetic */ od1 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public red(int i) {
-        this.a = i;
+    public red(od1 od1Var) {
+        this.a = od1Var;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return yfd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        od1 od1Var = this.a;
+        nhd nhdVar = od1Var.e;
+        if (nhdVar != null) {
+            try {
+                kd9 kd9Var = od1Var.j;
+                if (kd9Var != null) {
+                    kd9Var.u();
+                }
+                chd chdVar = (chd) nhdVar;
+                Parcel R = chdVar.R();
+                int i = ppd.a;
+                R.writeInt(0);
+                chdVar.V(R, 1);
+            } catch (RemoteException e) {
+                od1.m.a(e, "Unable to call %s on %s.", "onConnected", nhd.class.getSimpleName());
+            }
+            a8e a8eVar = od1Var.l;
+            if (a8eVar != null) {
+                km2.K((km2) a8eVar.b, new crf(new zh8(3)));
+            }
         }
-        if (!(obj instanceof yfd)) {
-            return false;
-        }
-        yfd yfdVar = (yfd) obj;
-        return this.a == yfdVar.zza() && sfd.a.equals(yfdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (sfd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + sfd.a + ')';
-    }
-
-    @Override // yfd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // yfd
-    public final sfd zzb() {
-        return sfd.a;
     }
 }

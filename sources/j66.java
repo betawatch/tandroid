@@ -1,22 +1,24 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class j66 extends jc0 {
-    public final /* synthetic */ c81 e;
+public final class j66 implements View.OnClickListener {
+    public final /* synthetic */ k66 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j66(c81 c81Var, Context context) {
-        super(context, false);
-        this.e = c81Var;
+    public j66(k66 k66Var) {
+        this.a = k66Var;
     }
 
-    @Override // jc0, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(Math.min(3, ((l66) this.e.d).x) == 0 ? 0 : dp1.h(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        kb kbVar = (kb) view.getParent();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(kbVar.getCurrentChannel());
+        s66 s66Var = this.a.c;
+        int i = s66.R2;
+        s66Var.p1(arrayList);
     }
 }

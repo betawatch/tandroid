@@ -1,25 +1,37 @@
 // default package
 
-import android.view.TextureView;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class tj5 extends TextureView {
-    @Override // android.view.View
-    public void invalidate() {
-        if (rj5.c) {
-            rj5.b.add(this);
-        } else {
-            super.invalidate();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class tj5 {
+    public final sj5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
+
+    public tj5(sj5 sj5Var, String str, Uri uri, int i) {
+        this.a = sj5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rj5.c) {
-            rj5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public final er5 a() {
+        return er5.q(this.b.keySet());
+    }
+
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

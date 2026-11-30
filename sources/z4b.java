@@ -1,61 +1,48 @@
 // default package
 
-import android.net.Uri;
-import android.os.Handler;
-import java.util.Collections;
-import java.util.Map;
-import java.util.TreeMap;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public final class z4b {
-    public final b15 a;
-    public final t29 b = new t29(this, 13);
-    public final njb c = new njb(new Handler(xec.z(), null));
-    public Uri d;
-    public e44 e;
-    public kp f;
-    public x4b g;
-    public njb h;
-    public vy6 i;
-    public boolean j;
+    public final tl4 a;
+    public v66 b;
+    public final int c;
+    public final /* synthetic */ a5b d;
 
-    public z4b(b15 b15Var) {
-        this.a = b15Var;
-    }
-
-    public static nb6 a(g08 g08Var, long j, long j2) {
-        mb6 mb6Var = new mb6(g08Var.a, g08Var.b, j);
-        p4b p4bVar = g08Var.d;
-        mb6Var.d = p4bVar.c;
-        mb6Var.e = p4bVar.d;
-        mb6Var.f = j2;
-        mb6Var.g = p4bVar.b;
-        return new nb6(mb6Var);
-    }
-
-    public final void b() {
-        yye.p(this.j);
-        Uri uri = this.d;
-        uri.getClass();
-        Uri.Builder buildUpon = uri.buildUpon();
-        e44 e44Var = this.e;
-        e44Var.getClass();
-        th5 th5Var = (th5) e44Var.b;
-        yye.p(th5Var.k);
-        String str = th5Var.l;
-        String valueOf = String.valueOf(th5Var.c.b());
-        xyd.a("_HLS_pathway", str);
-        xyd.a("_HLS_throughput", valueOf);
-        for (Map.Entry entry : new TreeMap(wb9.g(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
-            buildUpon.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
-        }
-        Map map = Collections.EMPTY_MAP;
-        Uri build = buildUpon.build();
-        build.getClass();
-        g08 g08Var = new g08(this.a.createDataSource(), new w73(build, 1, null, map, 0L, -1L, null, 0), 8, new w9f((byte) 26));
-        vy6 vy6Var = this.i;
-        vy6Var.getClass();
-        vy6Var.w0(g08Var, this.b, 0);
+    public z4b(a5b a5bVar, int i) {
+        this.d = a5bVar;
+        this.c = i;
+        tl4 tl4Var = new tl4(a5bVar.getContext());
+        tl4Var.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        tl4Var.e = textPaint;
+        tl4Var.f = new Paint(1);
+        Paint paint = new Paint(1);
+        tl4Var.h = paint;
+        Paint paint2 = new Paint(1);
+        tl4Var.n = paint2;
+        tl4Var.x = hl.M(35.0f);
+        tl4Var.y = hl.M(22.0f);
+        tl4Var.E = hl.M(8.0f);
+        tl4Var.F = hl.M(3.5f);
+        tl4Var.G = new RectF();
+        tl4Var.H = 0.0f;
+        textPaint.setTextSize(hl.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(hl.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(hl.M(2.0f));
+        this.a = tl4Var;
+        tl4Var.setPadding(hl.M(16.0f), 0, hl.M(16.0f), 0);
+        a5bVar.h.addView(tl4Var);
+        a5bVar.n.add(this);
     }
 }

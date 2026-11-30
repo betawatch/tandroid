@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xqc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -16,32 +16,36 @@ public final /* synthetic */ class xqc implements ValueAnimator.AnimatorUpdateLi
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 2;
         zqc zqcVar = this.b;
         switch (b) {
             case 0:
-                zqcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zqcVar.k.invalidate();
-                if (zqcVar.n > 1.0f && zqcVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(gl.M(12.0f), 0);
-                    zqcVar.r = ofInt;
-                    ofInt.addUpdateListener(new xqc(zqcVar, b2));
-                    zqcVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    zqcVar.r.start();
-                    break;
-                }
+                zqcVar.getClass();
+                zqcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zqcVar.invalidate();
+                zqcVar.U.c();
                 break;
             case 1:
-                zqcVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                zqcVar.k.invalidate();
+                zqcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zqcVar.invalidate();
+                zqcVar.U.c();
+                break;
+            case 2:
+                zqcVar.getClass();
+                zqcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zqcVar.invalidate();
+                zqcVar.U.c();
+                break;
+            case 3:
+                zqcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zqcVar.invalidate();
+                break;
+            case 4:
+                zqcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zqcVar.invalidate();
                 break;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (zqcVar.i <= zqcVar.o / 2) {
-                    intValue = -intValue;
-                }
-                zqcVar.p = intValue;
-                zqcVar.k.invalidate();
+                zqcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zqcVar.invalidate();
                 break;
         }
     }

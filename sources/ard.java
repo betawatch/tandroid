@@ -1,22 +1,37 @@
 // default package
 
-import java.util.concurrent.Executor;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ard {
-    public static final ard d = new ard();
-    public final Runnable a;
-    public final Executor b;
-    public ard c;
+public final class ard extends kod {
+    public final /* synthetic */ hrd c;
 
-    public ard() {
-        this.a = null;
-        this.b = null;
+    public ard(hrd hrdVar) {
+        this.c = hrdVar;
     }
 
-    public ard(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        hrd hrdVar = this.c;
+        n9f.a(i, hrdVar.e);
+        Object[] objArr = hrdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // tnd
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.e;
     }
 }

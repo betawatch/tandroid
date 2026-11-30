@@ -1,55 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class pi8 extends qub {
-    public static final Object j = new Object();
-    public final ju6 e;
-    public final boolean f;
-    public final boolean g;
-    public final du6 h;
-    public final long i;
+public abstract class pi8 {
+    public static final Method a;
 
-    public pi8(qi8 qi8Var) {
-        this.e = qi8Var.u();
-        this.f = qi8Var.c0();
-        this.g = qi8Var.u0();
-        this.h = qi8Var.P0() ? du6.f : null;
-        this.i = xec.T(qi8Var.z());
-    }
-
-    @Override // qub
-    public final int b(Object obj) {
-        return j != obj ? -1 : 0;
-    }
-
-    @Override // qub
-    public final nub f(int i, nub nubVar, boolean z) {
-        da daVar = da.c;
-        Object obj = j;
-        nubVar.h(obj, obj, 0, this.i, 0L, false);
-        return nubVar;
-    }
-
-    @Override // qub
-    public final int h() {
-        return 1;
-    }
-
-    @Override // qub
-    public final Object l(int i) {
-        return j;
-    }
-
-    @Override // qub
-    public final pub m(int i, pub pubVar, long j2) {
-        pubVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
-        pubVar.j = false;
-        return pubVar;
-    }
-
-    @Override // qub
-    public final int o() {
-        return 1;
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (xt5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (xt5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !xt5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        }
     }
 }

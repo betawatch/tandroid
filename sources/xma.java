@@ -1,40 +1,23 @@
 // default package
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class xma implements Callable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class xma {
+    public final int a;
+    public final int b;
+    public final wma c;
+    public final vma d;
+    public final /* synthetic */ yma e;
 
-    public /* synthetic */ xma(wh7 wh7Var, ir5 ir5Var) {
-        this.b = wh7Var;
-        this.c = ir5Var;
-    }
-
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (zma) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = x6f.a;
-                w9f.O3();
-                int i2 = s9f.a;
-                w9f.O3();
-                int i3 = x6f.a;
-                return ((wh7) obj2).b.e((ir5) obj);
-        }
-    }
-
-    public xma(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+    public xma(yma ymaVar, Context context, int i) {
+        this.e = ymaVar;
+        this.b = i;
+        int i2 = ymaVar.o2;
+        ymaVar.o2 = i2 + 1;
+        this.a = (i2 & 65535) | 65536;
+        this.c = new wma(this, context, i);
+        this.d = new vma(ymaVar, context, i, false);
     }
 }

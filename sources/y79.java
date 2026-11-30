@@ -1,45 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class y79 {
-    public final int a;
-    public final TLRPC.InputPeer b;
-    public final int c;
-    public final byte[] d;
-    public final om8 e;
-    public final gfc f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
+public final class y79 extends f5a {
+    public final /* synthetic */ a89 f2;
+    public final /* synthetic */ v4a[] g2;
+    public final /* synthetic */ b89 h2;
 
-    public y79(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, om8 om8Var, gfc gfcVar) {
-        this.a = i;
-        this.b = inputPeer;
-        this.c = i2;
-        this.d = bArr;
-        this.e = om8Var;
-        this.f = gfcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y79(b89 b89Var, b89 b89Var2, Activity activity, Integer num, a89 a89Var, v4a[] v4aVarArr) {
+        super(b89Var2, activity, false, num, 2, null);
+        this.h2 = b89Var;
+        this.f2 = a89Var;
+        this.g2 = v4aVarArr;
     }
 
-    public final void a() {
-        if (this.h || this.i) {
-            return;
+    @Override // f5a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        if (l != null) {
+            b89 b89Var = this.h2;
+            i = ((e) b89Var).currentAccount;
+            qu6.d0(i).d2("animated_" + l);
+            this.f2.a(true);
+            v4a v4aVar = this.g2[0];
+            if (v4aVar != null) {
+                b89Var.n = null;
+                v4aVar.dismiss();
+            }
         }
-        byte b = 1;
-        this.i = true;
-        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-        String str = this.g;
-        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
-        tL_messages_getPollVotes.peer = this.b;
-        tL_messages_getPollVotes.id = this.c;
-        tL_messages_getPollVotes.option = this.d;
-        tL_messages_getPollVotes.offset = str;
-        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new hc((byte) 0), new t79(this, b));
+    }
+
+    @Override // f5a
+    public final void q(o4a o4aVar, k89 k89Var) {
+        int i;
+        b89 b89Var = this.h2;
+        i = ((e) b89Var).currentAccount;
+        qu6.d0(i).d2(k89Var.f);
+        this.f2.a(true);
+        v4a v4aVar = this.g2[0];
+        if (v4aVar != null) {
+            b89Var.n = null;
+            v4aVar.dismiss();
+        }
     }
 }

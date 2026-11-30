@@ -1,34 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class pz7 {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pz7 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h08 b;
 
-    public pz7(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ pz7(h08 h08Var, byte b) {
+        this.a = b;
+        this.b = h08Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pz7)) {
-            return false;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        h08 h08Var = this.b;
+        switch (b) {
+            case 0:
+                h08Var.y0(false);
+                break;
+            default:
+                h08Var.y0(false);
+                break;
         }
-        pz7 pz7Var = (pz7) obj;
-        return Objects.equals(pz7Var.a, this.a) && Objects.equals(pz7Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

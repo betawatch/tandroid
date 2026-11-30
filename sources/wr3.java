@@ -1,58 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class wr3 {
-    public final int a;
-    public final z07 b;
-    public final CopyOnWriteArrayList c;
+public interface wr3 {
+    UUID a();
 
-    public wr3(CopyOnWriteArrayList copyOnWriteArrayList, int i, z07 z07Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = z07Var;
-    }
+    boolean b();
 
-    public final void a(zj2 zj2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            vr3 vr3Var = (vr3) it.next();
-            xec.X(vr3Var.a, new lv2(this, vr3Var.b, zj2Var, (byte) 16));
-        }
-    }
+    void c(zr3 zr3Var);
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            vr3 vr3Var = (vr3) it.next();
-            xec.X(vr3Var.a, new ur3(this, vr3Var.b, (byte) 1));
-        }
-    }
+    void d(zr3 zr3Var);
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            vr3 vr3Var = (vr3) it.next();
-            xec.X(vr3Var.a, new oc4((Object) this, (Object) vr3Var.b, i, (byte) 2));
-        }
-    }
+    int e();
 
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            vr3 vr3Var = (vr3) it.next();
-            xec.X(vr3Var.a, new lv2(this, vr3Var.b, exc, (byte) 15));
-        }
-    }
+    boolean f(String str);
 
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            vr3 vr3Var = (vr3) it.next();
-            xec.X(vr3Var.a, new ur3(this, vr3Var.b, (byte) 0));
-        }
-    }
+    vr3 g();
+
+    qs4 h();
 }

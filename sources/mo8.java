@@ -1,152 +1,108 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class mo8 extends View {
-    public final Paint a;
+public final class mo8 {
+    public static mo8 j;
+    public final lo8 a;
     public final Paint b;
-    public final StaticLayout c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final lm r;
-    public boolean s;
-    public float w;
-    public ValueAnimator x;
-    public final /* synthetic */ no8 y;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public ko8 f;
+    public ko8 g;
+    public final ko8 h;
+    public int i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mo8(no8 no8Var, Context context, String str, boolean z) {
-        super(context);
-        CharSequence upperCase;
-        this.y = no8Var;
-        TextPaint textPaint = new TextPaint(1);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.r = new lm(this, 0L, 220L, t43.h);
-        this.s = true;
-        this.n = z;
-        paint.setColor(-15098625);
-        paint2.setColor(1610612736);
-        textPaint.setTextSize(gl.M(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(gl.o());
-        if (z) {
-            SpannableString spannableString = new SpannableString(">");
-            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
-            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            mutate.setBounds(0, 0, gl.M(12.0f), gl.M(12.0f));
-            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
-            upperCase = sc6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
-        } else {
-            upperCase = str.toUpperCase();
-        }
-        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, gl.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.c = staticLayout;
-        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
-        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
-        this.e = lineWidth;
-        int M = gl.M(48.0f) + ((int) lineWidth);
-        this.f = M;
-        if (!z) {
-            this.f = Math.max(gl.M(80.0f), M);
-        }
-        this.h = gl.M(40.0f);
-        setOnClickListener(new ls7(this, (byte) 28));
+    public mo8() {
+        lo8 lo8Var = new lo8(xrb.Ck, xrb.Dk, xrb.Ek, xrb.Fk, null);
+        this.a = lo8Var;
+        lo8 lo8Var2 = new lo8(xrb.Wk, xrb.Xk, -1, -1, null);
+        this.b = lo8Var.f;
+        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), lo8Var);
+        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), lo8Var2);
+        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), lo8Var);
+        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        lo8Var.a();
+        b();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / gl.r) / 80.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    public static ko8 c(Drawable drawable, lo8 lo8Var) {
+        if (drawable == null) {
+            return null;
         }
-        float e = this.r.e(false, this.s ? 1.0f : 0.5f);
-        int saveCount = canvas.getSaveCount();
-        if (e < 1.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-        }
-        float f2 = ((1.0f - this.w) * 0.1f) + 0.9f;
-        canvas.save();
-        canvas.scale(f2, f2, getWidth() / 2.0f, getHeight() / 2.0f);
-        canvas.drawRect(gl.M(25.0f), gl.M(4.0f), getWidth() - gl.M(25.0f), getHeight() - gl.M(4.0f), this.b);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ep7.d4, 31);
-        RectF rectF = gl.P;
-        rectF.set(gl.M(10.0f), gl.M(4.0f), getWidth() - gl.M(10.0f), getHeight() - gl.M(4.0f));
-        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), this.a);
-        canvas.save();
-        float M = (((this.f - this.e) / 2.0f) + gl.M(this.n ? 3.0f : 0.0f)) - this.d;
-        int height = getHeight();
-        StaticLayout staticLayout = this.c;
-        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
-        staticLayout.draw(canvas);
-        canvas.restore();
-        canvas.restoreToCount(saveCount);
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        lo8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        lo8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, lo8Var.f);
+        lo8Var.f.setXfermode(null);
+        int[] iArr = lo8Var.l;
+        ko8 ko8Var = new ko8(a.b.getResources(), createBitmap);
+        ko8Var.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        ko8Var.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return ko8Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.w;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new i08(this, (byte) 13));
-                this.x.addListener(new la8(this, (byte) 17));
-                b00.o(1.5f, this.x);
-                this.x.setDuration(350L);
-                this.x.start();
-            }
+    public static mo8 d() {
+        mo8 mo8Var = j;
+        if (mo8Var != null) {
+            return mo8Var;
         }
+        mo8 mo8Var2 = new mo8();
+        j = mo8Var2;
+        return mo8Var2;
+    }
+
+    public final ko8 a(ko8 ko8Var) {
+        lo8 lo8Var = this.a;
+        int[] iArr = lo8Var.l;
+        int i = iArr[0];
+        int[] iArr2 = ko8Var.a;
+        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? ko8Var : c(ko8Var.b, lo8Var);
+    }
+
+    public final void b() {
+        int i = xrb.z9;
+        if (xrb.w0(null, i, false) != this.i) {
+            this.i = xrb.w0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        }
+        this.f = a(this.f);
+        this.g = a(this.g);
+    }
+
+    public final Paint e() {
+        if (!ef7.s1(wec.t0).M3()) {
+            return this.b;
+        }
+        Paint paint = this.c;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.c = paint;
+        }
+        paint.setColor(xrb.w0(null, xrb.Fi, false));
+        return this.c;
+    }
+
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

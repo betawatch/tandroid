@@ -4,7 +4,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class iw1 implements Runnable {
                 break;
             case 2:
                 int i2 = ChatActivityEnterView.X7;
-                gl.C2(chatActivityEnterView.O);
+                hl.C2(chatActivityEnterView.O);
                 break;
             case 3:
                 int i3 = ChatActivityEnterView.X7;
@@ -51,7 +51,7 @@ public final /* synthetic */ class iw1 implements Runnable {
                 break;
             case 5:
                 int i5 = ChatActivityEnterView.X7;
-                e31.b0(chatActivityEnterView.E3).T(sc6.M0(2131752684, null)).j();
+                e31.b0(chatActivityEnterView.E3).T(xd6.M0(2131752684, null)).j();
                 break;
             case 6:
                 int i6 = ChatActivityEnterView.X7;
@@ -86,64 +86,64 @@ public final /* synthetic */ class iw1 implements Runnable {
                 break;
             case 10:
                 int i10 = ChatActivityEnterView.X7;
-                x77 x77Var = chatActivityEnterView.M0;
-                if (x77Var != null) {
-                    x77Var.f(false);
+                z87 z87Var = chatActivityEnterView.M0;
+                if (z87Var != null) {
+                    z87Var.f(false);
                     chatActivityEnterView.M0 = null;
                 }
-                gl.e3(new pv1(chatActivityEnterView, b2), 120L);
+                hl.e3(new pv1(chatActivityEnterView, b2), 120L);
                 break;
             case 11:
                 int i11 = ChatActivityEnterView.X7;
-                ij.J(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new ix1(chatActivityEnterView), chatActivityEnterView.K4);
+                jj.J(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new ix1(chatActivityEnterView), chatActivityEnterView.K4);
                 break;
             case 12:
                 int i12 = ChatActivityEnterView.X7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 chatActivityEnterView2.F1(true, 2147483646, 0, 0L, true);
-                x77 x77Var2 = chatActivityEnterView2.M0;
-                if (x77Var2 != null) {
-                    x77Var2.f(false);
+                z87 z87Var2 = chatActivityEnterView2.M0;
+                if (z87Var2 != null) {
+                    z87Var2.f(false);
                     chatActivityEnterView2.M0 = null;
                     break;
                 }
                 break;
             case 13:
                 int i13 = ChatActivityEnterView.X7;
-                x77 x77Var3 = chatActivityEnterView.M0;
-                if (x77Var3 != null) {
-                    x77Var3.f(false);
+                z87 z87Var3 = chatActivityEnterView.M0;
+                if (z87Var3 != null) {
+                    z87Var3.f(false);
                     chatActivityEnterView.M0 = null;
                 }
-                gl.e3(new pv1(chatActivityEnterView, (byte) 6), 600L);
+                hl.e3(new pv1(chatActivityEnterView, (byte) 6), 600L);
                 break;
             case 14:
                 int i14 = ChatActivityEnterView.X7;
-                x77 x77Var4 = chatActivityEnterView.M0;
-                if (x77Var4 != null) {
-                    x77Var4.f(false);
+                z87 z87Var4 = chatActivityEnterView.M0;
+                if (z87Var4 != null) {
+                    z87Var4.f(false);
                     chatActivityEnterView.M0 = null;
                 }
-                ec.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
+                fc.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
                 chatActivityEnterView.q2();
-                gl.e3(new pv1(chatActivityEnterView, (byte) 2), 320L);
+                hl.e3(new pv1(chatActivityEnterView, (byte) 2), 320L);
                 break;
             case 15:
                 int i15 = ChatActivityEnterView.X7;
                 cv1 cv1Var2 = chatActivityEnterView.E3;
                 TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
                 if (richMessage != null && chatActivityEnterView.F0 != null && cv1Var2 != null) {
-                    ce7.s1(chatActivityEnterView.R);
+                    ef7.s1(chatActivityEnterView.R);
                     boolean z = g11.a;
-                    gj9 gj9Var = new gj9(richMessage);
-                    gj9Var.e = true;
-                    gj9Var.setResourceProvider(chatActivityEnterView.K4);
-                    gj9Var.K = cv1Var2;
-                    gj9Var.s = cv1Var2.U;
-                    gj9Var.w = cv1Var2.a0;
-                    gj9Var.M = new iw1(chatActivityEnterView, (byte) 21);
-                    gj9Var.L = new iw1(chatActivityEnterView, (byte) 22);
-                    cv1Var2.presentFragment(gj9Var);
+                    nk9 nk9Var = new nk9(richMessage);
+                    nk9Var.e = true;
+                    nk9Var.setResourceProvider(chatActivityEnterView.K4);
+                    nk9Var.K = cv1Var2;
+                    nk9Var.s = cv1Var2.U;
+                    nk9Var.w = cv1Var2.a0;
+                    nk9Var.M = new iw1(chatActivityEnterView, (byte) 21);
+                    nk9Var.L = new iw1(chatActivityEnterView, (byte) 22);
+                    cv1Var2.presentFragment(nk9Var);
                     break;
                 }
                 break;
@@ -151,7 +151,7 @@ public final /* synthetic */ class iw1 implements Runnable {
                 int i16 = ChatActivityEnterView.X7;
                 cv1 cv1Var3 = chatActivityEnterView.E3;
                 if (cv1Var3 != null) {
-                    cv1Var3.showDialog(new an8((e) cv1Var3, 43, true));
+                    cv1Var3.showDialog(new io8((e) cv1Var3, 43, true));
                     break;
                 }
                 break;
@@ -205,7 +205,7 @@ public final /* synthetic */ class iw1 implements Runnable {
                 break;
             default:
                 int i26 = ChatActivityEnterView.X7;
-                chatActivityEnterView.s0();
+                chatActivityEnterView.t0();
                 break;
         }
     }

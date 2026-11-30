@@ -1,80 +1,49 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class xa8 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ tl0 b;
-    public final /* synthetic */ ab8 c;
+public final /* synthetic */ class xa8 implements fv4, k8, hj {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bb8 b;
 
-    public xa8(ab8 ab8Var, boolean z, tl0 tl0Var) {
-        this.c = ab8Var;
-        this.a = z;
-        this.b = tl0Var;
+    public /* synthetic */ xa8(bb8 bb8Var, byte b) {
+        this.a = b;
+        this.b = bb8Var;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ab8 ab8Var = this.c;
-        TextureView textureView = ab8Var.j0;
-        if (ab8Var.m0 != null || surfaceTexture == null) {
-            return;
+    @Override // fv4
+    public final boolean c(uq6 uq6Var) {
+        byte b = this.a;
+        bb8 bb8Var = this.b;
+        switch (b) {
         }
-        og4 og4Var = new og4(surfaceTexture, ab8Var.D0, ab8Var.I0, ab8Var.x0, this.a, this.b, i, i2);
-        ab8Var.m0 = og4Var;
-        if (!this.a) {
-            og4Var.f(ab8Var.K0, ab8Var.L0);
-            og4 og4Var2 = ab8Var.m0;
-            Matrix transform = textureView.getTransform(null);
-            int width = textureView.getWidth();
-            int height = textureView.getHeight();
-            yl0 yl0Var = og4Var2.J;
-            if (yl0Var != null) {
-                Matrix matrix = yl0Var.v;
-                transform.invert(matrix);
-                float f = width;
-                float f2 = height;
-                matrix.preScale(f, f2);
-                matrix.postScale(1.0f / f, 1.0f / f2);
-                yl0Var.c(matrix);
-                og4Var2.b(false, false, false);
-            }
-        }
-        ab8Var.m0.c(ab8Var);
-        og4 og4Var3 = ab8Var.m0;
-        og4Var3.getClass();
-        og4Var3.postRunnable(new lg4(og4Var3, i, i2, (byte) 1));
-        ab8Var.m0.b(true, true, false);
+        return bb8Var.b.containsValue(uq6Var);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ab8 ab8Var = this.c;
-        og4 og4Var = ab8Var.m0;
-        if (og4Var == null) {
-            return true;
-        }
-        og4Var.postRunnable(new mg4(og4Var, (byte) 0));
-        ab8Var.m0 = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ab8 ab8Var = this.c;
-        og4 og4Var = ab8Var.m0;
-        if (og4Var != null) {
-            og4Var.postRunnable(new lg4(og4Var, i, i2, (byte) 1));
-            ab8Var.m0.b(false, true, false);
-            ab8Var.m0.postRunnable(new h58(this, (byte) 6));
+    @Override // k8
+    public final void q(KeyEvent keyEvent) {
+        bb8 bb8Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (bb8Var = this.b).L) != null && m8Var.isShowing()) {
+            bb8Var.L.d(true);
         }
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // hj
+    public final void y(int i, int i2, boolean z) {
+        byte b = this.a;
+        bb8 bb8Var = this.b;
+        switch (b) {
+            case 3:
+                bb8Var.Z(bb8Var.b, bb8Var.c, z, i);
+                bb8Var.finishFragment();
+                break;
+            default:
+                bb8Var.Z(bb8Var.b, bb8Var.c, z, i);
+                bb8Var.finishFragment();
+                break;
+        }
     }
 }

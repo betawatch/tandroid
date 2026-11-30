@@ -1,38 +1,36 @@
 // default package
 
-import java.math.BigInteger;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class tc3 implements k1a {
-    public final /* synthetic */ uc3 a;
+public final /* synthetic */ class tc3 implements jjb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public tc3(uc3 uc3Var) {
-        this.a = uc3Var;
+    public /* synthetic */ tc3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // k1a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // k1a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // k1a
-    public final j1a e(long j) {
-        uc3 uc3Var = this.a;
-        long j2 = uc3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((uc3Var.d.i * j) / 1000000);
-        long j3 = uc3Var.c;
-        m1a m1aVar = new m1a(j, xec.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(uc3Var.f)).longValue() + j2) - 30000, uc3Var.b, j3 - 1));
-        return new j1a(m1aVar, m1aVar);
-    }
-
-    @Override // k1a
-    public final long h() {
-        return (this.a.f * 1000000) / r5.d.i;
+    @Override // jjb
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (z17) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    qja.k(e);
+                    return null;
+                }
+            case 1:
+                return (qc3) obj;
+            case 2:
+                return (xd3) obj;
+            case 3:
+                return (ad3) obj;
+            default:
+                return (gv9) obj;
+        }
     }
 }

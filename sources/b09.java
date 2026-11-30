@@ -1,16 +1,24 @@
 // default package
 
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class b09 {
-    public static final LinkedHashMap a;
+public final class b09 {
+    public static final b09 a;
+    public static final /* synthetic */ b09[] b;
 
     static {
-        oz7[] oz7VarArr = {new oz7(z44.r, new i1((byte) 26)), new oz7(z44.f, new i1((byte) 0)), new oz7(z44.y, new i1((byte) 16)), new oz7(z44.s, new i1((byte) 1)), new oz7(z44.w, new i1((byte) 3)), new oz7(z44.c, new i1((byte) 10)), new oz7(z44.n, new i1((byte) 4)), new oz7(z44.e, new i1((byte) 12)), new oz7(z44.x, new i1((byte) 14)), new oz7(z44.b, new i1((byte) 17)), new oz7(z44.d, new i1((byte) 22)), new oz7(z44.h, new i1((byte) 24))};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(zl6.b(12));
-        zl6.d(linkedHashMap, oz7VarArr);
-        a = linkedHashMap;
+        b09 b09Var = new b09("DEFAULT", 0);
+        a = b09Var;
+        b = new b09[]{b09Var, new b09("SIGNED", 1), new b09("FIXED", 2)};
+    }
+
+    public static b09 valueOf(String str) {
+        return (b09) Enum.valueOf(b09.class, str);
+    }
+
+    public static b09[] values() {
+        return (b09[]) b.clone();
     }
 }

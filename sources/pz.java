@@ -4,17 +4,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class pz extends BroadcastReceiver {
-    public final w64 a;
-    public final njb b;
-    public final /* synthetic */ si4 c;
+    public final y64 a;
+    public final ukb b;
+    public final /* synthetic */ zi4 c;
 
-    public pz(si4 si4Var, njb njbVar, w64 w64Var) {
-        this.c = si4Var;
-        this.b = njbVar;
-        this.a = w64Var;
+    public pz(zi4 zi4Var, ukb ukbVar, y64 y64Var) {
+        this.c = zi4Var;
+        this.b = ukbVar;
+        this.a = y64Var;
     }
 
     @Override // android.content.BroadcastReceiver

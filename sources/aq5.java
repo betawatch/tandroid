@@ -1,140 +1,21 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Set;
-import java.util.SortedSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class aq5 extends ip5 implements Set, j$.util.Set {
-    public static final /* synthetic */ int c = 0;
-    public transient op5 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class aq5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    public static int o(int i) {
-        int max = Math.max(i, 2);
-        if (max >= 751619276) {
-            yye.e("collection too large", max < 1073741824);
-            return TLObject.FLAG_30;
-        }
-        int highestOneBit = Integer.highestOneBit(max - 1) << 1;
-        while (highestOneBit * 0.7d < max) {
-            highestOneBit <<= 1;
-        }
-        return highestOneBit;
-    }
-
-    public static aq5 p(int i, Object... objArr) {
-        if (i == 0) {
-            return yb9.s;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new apa(obj);
-        }
-        int o = o(i);
-        Object[] objArr2 = new Object[o];
-        int i2 = o - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                m6d.h(ck9.k(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = vqe.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (obj3.equals(obj2)) {
-                    break;
-                }
-                a++;
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new apa(obj4);
-        }
-        if (o(i4) < o / 2) {
-            return p(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new yb9(i3, i2, i4, objArr, objArr2);
-    }
-
-    public static aq5 q(Collection collection) {
-        if ((collection instanceof aq5) && !(collection instanceof SortedSet)) {
-            aq5 aq5Var = (aq5) collection;
-            if (!aq5Var.m()) {
-                return aq5Var;
-            }
-        }
-        Object[] array = collection.toArray();
-        return p(array.length, array);
-    }
-
-    public static aq5 s(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
-        yye.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
-        int length = objArr.length + 6;
-        Object[] objArr2 = new Object[length];
-        objArr2[0] = obj;
-        objArr2[1] = obj2;
-        objArr2[2] = obj3;
-        objArr2[3] = obj4;
-        objArr2[4] = obj5;
-        objArr2[5] = obj6;
-        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
-        return p(length, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof aq5) && (this instanceof yb9) && (((aq5) obj) instanceof yb9) && ((yb9) this).e != obj.hashCode()) {
-            return false;
-        }
-        return o1f.a(this, obj);
-    }
-
-    @Override // ip5
-    public op5 h() {
-        op5 op5Var = this.b;
-        if (op5Var != null) {
-            return op5Var;
-        }
-        op5 r = r();
-        this.b = r;
-        return r;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return o1f.c(this);
-    }
-
-    public op5 r() {
-        Object[] array = toArray(ip5.a);
-        mp5 mp5Var = op5.b;
-        return op5.o(array.length, array);
+    /* JADX WARN: Multi-variable type inference failed */
+    public aq5(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        this.d = (tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self;
     }
 }

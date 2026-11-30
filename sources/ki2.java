@@ -1,57 +1,50 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.Animator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ki2 {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public int[] i;
-    public int j;
-    public float k;
-    public float l;
-    public float m;
-    public boolean n;
-    Path o;
-    public float p;
-    public float q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+public final class ki2 implements Animator.AnimatorListener {
+    public final /* synthetic */ li2 a;
+    public final /* synthetic */ ni2 b;
 
-    public ki2() {
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        Paint paint3 = new Paint();
-        this.d = paint3;
-        this.e = 0.0f;
-        this.f = 0.0f;
-        this.g = 0.0f;
-        this.h = 5.0f;
-        this.p = 1.0f;
-        this.t = ep7.d4;
-        paint.setStrokeCap(Paint.Cap.SQUARE);
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setStyle(Paint.Style.FILL);
-        paint2.setAntiAlias(true);
-        paint3.setColor(0);
+    public ki2(ni2 ni2Var, li2 li2Var) {
+        this.b = ni2Var;
+        this.a = li2Var;
     }
 
-    public final void a(int i) {
-        this.j = i;
-        this.u = this.i[i];
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+        ni2 ni2Var = this.b;
+        li2 li2Var = this.a;
+        ni2Var.a(1.0f, li2Var, true);
+        li2Var.k = li2Var.e;
+        li2Var.l = li2Var.f;
+        li2Var.m = li2Var.g;
+        li2Var.a((li2Var.j + 1) % li2Var.i.length);
+        if (!ni2Var.f) {
+            ni2Var.e += 1.0f;
+            return;
+        }
+        ni2Var.f = false;
+        animator.cancel();
+        animator.setDuration(1332L);
+        animator.start();
+        if (li2Var.n) {
+            li2Var.n = false;
+        }
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
     }
 }

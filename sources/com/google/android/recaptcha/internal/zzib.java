@@ -1,15 +1,15 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class zzib {
-    private final j36 zza;
-    private final j36 zzb;
+    private final m46 zza;
+    private final m46 zzb;
 
     public zzib() {
         int i = zzby.zza;
-        this.zza = rue.b(zzhz.zza);
-        this.zzb = rue.b(zzia.zza);
+        this.zza = swe.b(zzhz.zza);
+        this.zzb = swe.b(zzia.zza);
     }
 
     public static final /* synthetic */ zzbt zza(zzib zzibVar) {
@@ -20,7 +20,7 @@ public final class zzib {
         return (zzhn) zzibVar.zzb.getValue();
     }
 
-    public final Object zzc(zzxn zzxnVar, ix2 ix2Var) {
+    public final Object zzc(zzxn zzxnVar, kx2 kx2Var) {
         return new zzhg(new zzhv(this, zzxnVar, null));
     }
 }

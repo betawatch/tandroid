@@ -1,70 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class la5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ View f;
+public final class la5 implements hq7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    public /* synthetic */ la5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public la5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                ma5 ma5Var = (ma5) view;
-                ma5Var.M = en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                ma5Var.N = en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                ma5Var.G.setColorFilter(new PorterDuffColorFilter(ma5Var.M, PorterDuff.Mode.MULTIPLY));
-                ma5Var.F.setColor(ma5Var.M);
-                ma5Var.r.setColor(ma5Var.N);
-                ma5Var.K.d(en2.o(ma5Var.N, 38));
-                ma5Var.invalidate();
-                break;
-            case 1:
-                hb5 hb5Var = (hb5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hb5Var.B0 = en2.f(floatValue, i4, i3);
-                int f = en2.f(floatValue, i2, i);
-                hb5Var.D0 = f;
-                hb5Var.T.setColor(f);
-                if (hb5Var.S > 0.0f) {
-                    hb5Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                p2b p2bVar = (p2b) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p2bVar.r = en2.f(floatValue2, i4, i3);
-                p2bVar.s = en2.f(floatValue2, i2, i);
-                p2bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{p2bVar.r, p2bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                p2bVar.invalidate();
-                break;
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ed2 ed2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            lq7.e().n(this, lq7.u2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (ed2Var = sharedInstance.groupCall) == null || (groupCall = ed2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            lb5.T0(this.b, this.c, null, null, false, null);
         }
     }
 }

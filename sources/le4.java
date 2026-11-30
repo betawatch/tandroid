@@ -1,86 +1,52 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class le4 extends hd4 {
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(Object obj, jx2 jx2Var) {
-        ke4 ke4Var;
-        int i;
-        FileOutputStream fileOutputStream;
-        FileOutputStream fileOutputStream2;
-        if (jx2Var instanceof ke4) {
-            ke4Var = (ke4) jx2Var;
-            int i2 = ke4Var.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                ke4Var.e = i2 - TLObject.FLAG_31;
-                Object obj2 = ke4Var.c;
-                i = ke4Var.e;
-                xbc xbcVar = xbc.a;
-                if (i != 0) {
-                    k0f.b(obj2);
-                    if (this.c.get()) {
-                        wtb.i("This scope has already been closed.");
-                        return null;
-                    }
-                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
-                    try {
-                        fba fbaVar = this.b;
-                        gbc gbcVar = new gbc(fileOutputStream3);
-                        ke4Var.a = fileOutputStream3;
-                        ke4Var.b = fileOutputStream3;
-                        ke4Var.e = 1;
-                        fbaVar.n(obj, gbcVar);
-                        ey2 ey2Var = ey2.a;
-                        if (xbcVar == ey2Var) {
-                            return ey2Var;
-                        }
-                        fileOutputStream2 = fileOutputStream3;
-                        fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream3;
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    fileOutputStream2 = ke4Var.b;
-                    fileOutputStream = ke4Var.a;
-                    try {
-                        k0f.b(obj2);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            throw th;
-                        } catch (Throwable th3) {
-                            ryd.a(fileOutputStream, th);
-                            throw th3;
-                        }
-                    }
+public final /* synthetic */ class le4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pe4 b;
+
+    public /* synthetic */ le4(pe4 pe4Var, byte b) {
+        this.a = b;
+        this.b = pe4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        pe4 pe4Var = this.b;
+        switch (b) {
+            case 0:
+                pe4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                pe4Var.i = a.p();
+                if (g11.a) {
+                    ed4.b("start upload on slow network = " + pe4Var.i);
                 }
-                fileOutputStream2.getFD().sync();
-                ryd.a(fileOutputStream, null);
-                return xbcVar;
-            }
+                int i2 = pe4Var.i ? 1 : 8;
+                while (i < i2) {
+                    pe4Var.d();
+                    i++;
+                }
+                pe4Var.e();
+                break;
+            case 1:
+                SparseIntArray sparseIntArray = pe4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(pe4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
+                break;
+            case 2:
+                pe4Var.q.clear();
+                break;
+            default:
+                pe4Var.e();
+                break;
         }
-        ke4Var = new ke4(this, jx2Var);
-        Object obj22 = ke4Var.c;
-        i = ke4Var.e;
-        xbc xbcVar2 = xbc.a;
-        if (i != 0) {
-        }
-        fileOutputStream2.getFD().sync();
-        ryd.a(fileOutputStream, null);
-        return xbcVar2;
     }
 }

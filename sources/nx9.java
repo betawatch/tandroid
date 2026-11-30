@@ -1,229 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class nx9 {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class nx9 implements plc {
+    public final Application a;
+    public final olc b;
+    public final Bundle c;
+    public final f56 d;
+    public final oo e;
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
-            while (true) {
-                float z = dp1.z(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - z;
-                f = 3.0f * z * f6;
-                f2 = z * z * z;
-                float z2 = mqb.z(z, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(z2 - f4) < 1.0E-5d) {
-                    break;
-                } else if (z2 > f4) {
-                    f5 = z;
-                } else {
-                    f3 = z;
-                }
+    public nx9(Application application, mx9 mx9Var, Bundle bundle) {
+        olc olcVar;
+        this.e = mx9Var.g();
+        this.d = mx9Var.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            olcVar = olc.H;
+            if (olcVar == null) {
+                olcVar = new olc(application);
+                olc.H = olcVar;
             }
-            w[i] = f + f2;
+        } else {
+            olcVar = new olc(null);
         }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
+        this.b = olcVar;
     }
 
-    public nx9(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float f2 = f * 8.0f;
-        return (f2 < 1.0f ? f2 - (1.0f - ((float) Math.exp(-f2))) : me4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f)) * x;
-    }
-
-    public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        if (this.q) {
-            return false;
+    @Override // plc
+    public final mlc f(Class cls, o23 o23Var) {
+        AutoCloseable autoCloseable;
+        Application application;
+        o23Var.getClass();
+        String str = (String) o23Var.b(o8f.e);
+        if (str == null) {
+            llb.g("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+            return null;
         }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis >= i) {
-            this.j = this.d;
-            this.k = this.e;
-            this.q = true;
-            return true;
+        byte b = 1;
+        if (o23Var.b(amd.a) != null && o23Var.b(amd.b) != null) {
+            Application application2 = (Application) o23Var.b(olc.I);
+            boolean isAssignableFrom = il.class.isAssignableFrom(cls);
+            Constructor a = (!isAssignableFrom || application2 == null) ? ox9.a(cls, ox9.b) : ox9.a(cls, ox9.a);
+            return a == null ? this.b.f(cls, o23Var) : (!isAssignableFrom || application2 == null) ? ox9.b(cls, a, amd.a(o23Var)) : ox9.b(cls, a, application2, amd.a(o23Var));
         }
-        boolean z = this.a;
-        if (!z) {
-            float f = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            float e = decelerateInterpolator == null ? e(f) : decelerateInterpolator.getInterpolation(f);
-            this.j = Math.round(this.o * e) + this.b;
-            this.k = Math.round(e * this.p) + this.c;
-            return true;
+        if (this.d == null) {
+            llb.g("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+            return null;
         }
-        if (z) {
-            float f2 = currentAnimationTimeMillis / i;
-            int i2 = (int) (f2 * 100.0f);
-            float f3 = i2 / 100.0f;
-            int i3 = i2 + 1;
-            float[] fArr = w;
-            float f4 = fArr[i2];
-            float A = me4.A(fArr[i3], f4, (f2 - f3) / ((i3 / 100.0f) - f3), f4);
-            int round = Math.round((this.d - r1) * A) + this.b;
-            this.j = round;
-            int min = Math.min(round, this.g);
-            this.j = min;
-            this.j = Math.max(min, this.f);
-            int round2 = Math.round(A * (this.e - r1)) + this.c;
-            this.k = round2;
-            int min2 = Math.min(round2, this.i);
-            this.k = min2;
-            int max = Math.max(min2, this.h);
-            this.k = max;
-            if (this.j == this.d && max == this.e) {
-                this.q = true;
+        f56 f56Var = this.d;
+        if (f56Var == null) {
+            fhc.f("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+            return null;
+        }
+        boolean isAssignableFrom2 = il.class.isAssignableFrom(cls);
+        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? ox9.a(cls, ox9.b) : ox9.a(cls, ox9.a);
+        if (a2 == null) {
+            if (this.a != null) {
+                return this.b.g(cls);
             }
-        }
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x009b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        int i9;
-        float sqrt;
-        float f;
-        float f2;
-        if (this.s && !this.q) {
-            float currentAnimationTimeMillis = this.t - ((this.u * ((int) (AnimationUtils.currentAnimationTimeMillis() - this.l))) / 2000.0f);
-            float f3 = this.d - this.b;
-            float f4 = this.e - this.c;
-            float sqrt2 = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            float f5 = (f3 / sqrt2) * currentAnimationTimeMillis;
-            float f6 = (f4 / sqrt2) * currentAnimationTimeMillis;
-            float f7 = i3;
-            if (Math.signum(f7) == Math.signum(f5)) {
-                float f8 = i4;
-                if (Math.signum(f8) == Math.signum(f6)) {
-                    i3 = (int) (f7 + f5);
-                    i9 = (int) (f8 + f6);
-                    this.a = true;
-                    this.q = false;
-                    sqrt = (float) Math.sqrt((i9 * i9) + (i3 * i3));
-                    this.t = sqrt;
-                    double log = Math.log((0.4f * sqrt) / 800.0f);
-                    this.m = (int) (Math.exp(log / 1.7304542064666748d) * 1000.0d);
-                    this.l = AnimationUtils.currentAnimationTimeMillis();
-                    this.b = i;
-                    this.c = i2;
-                    if (sqrt != 0.0f) {
-                        f2 = 1.0f;
-                        f = 1.0f;
-                    } else {
-                        float f9 = i9 / sqrt;
-                        f = i3 / sqrt;
-                        f2 = f9;
-                    }
-                    int exp = (int) (Math.exp(1.5778829605909355d * log) * 800.0d);
-                    this.f = i5;
-                    this.g = i6;
-                    this.h = i7;
-                    this.i = i8;
-                    float f10 = exp;
-                    int round = Math.round(f * f10) + i;
-                    this.d = round;
-                    int min = Math.min(round, this.g);
-                    this.d = min;
-                    this.d = Math.max(min, this.f);
-                    int round2 = Math.round(f10 * f2) + i2;
-                    this.e = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.e = min2;
-                    this.e = Math.max(min2, this.h);
-                }
+            sh5 sh5Var = sh5.F;
+            if (sh5Var == null) {
+                sh5Var = new sh5((byte) 29);
+                sh5.F = sh5Var;
             }
+            return sh5Var.g(cls);
         }
-        i9 = i4;
-        this.a = true;
-        this.q = false;
-        sqrt = (float) Math.sqrt((i9 * i9) + (i3 * i3));
-        this.t = sqrt;
-        double log2 = Math.log((0.4f * sqrt) / 800.0f);
-        this.m = (int) (Math.exp(log2 / 1.7304542064666748d) * 1000.0d);
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = i;
-        this.c = i2;
-        if (sqrt != 0.0f) {
+        oo ooVar = this.e;
+        ooVar.getClass();
+        Bundle bundle = this.c;
+        Bundle c = ooVar.c(str);
+        Class[] clsArr = fx9.f;
+        fx9 a3 = z2f.a(c, bundle);
+        gx9 gx9Var = new gx9(str, a3);
+        gx9Var.a(ooVar, f56Var);
+        e56 e56Var = ((p56) f56Var).b;
+        if (e56Var == e56.b || e56Var.compareTo(e56.d) >= 0) {
+            ooVar.g();
+        } else {
+            f56Var.a(new nc3(f56Var, ooVar, b));
         }
-        int exp2 = (int) (Math.exp(1.5778829605909355d * log2) * 800.0d);
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        float f102 = exp2;
-        int round3 = Math.round(f * f102) + i;
-        this.d = round3;
-        int min3 = Math.min(round3, this.g);
-        this.d = min3;
-        this.d = Math.max(min3, this.f);
-        int round22 = Math.round(f102 * f2) + i2;
-        this.e = round22;
-        int min22 = Math.min(round22, this.i);
-        this.e = min22;
-        this.e = Math.max(min22, this.h);
+        mlc b2 = (!isAssignableFrom2 || (application = this.a) == null) ? ox9.b(cls, a2, a3) : ox9.b(cls, a2, application, a3);
+        b2.getClass();
+        nlc nlcVar = b2.a;
+        if (nlcVar.d) {
+            nlc.a(gx9Var);
+            return b2;
+        }
+        synchronized (nlcVar.a) {
+            autoCloseable = (AutoCloseable) nlcVar.b.put("androidx.lifecycle.savedstate.vm.tag", gx9Var);
+        }
+        nlc.a(autoCloseable);
+        return b2;
     }
 
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+    @Override // plc
+    public final /* synthetic */ mlc j(ti2 ti2Var, o23 o23Var) {
+        return irb.a(this, ti2Var, o23Var);
     }
 }

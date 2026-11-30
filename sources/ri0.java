@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ri0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,12 +24,12 @@ public final class ri0 implements Runnable {
         switch (b) {
             case 0:
                 mj0 mj0Var = bj0Var.m0;
-                ovd ovdVar = mj0Var.c;
-                if (ovdVar == null) {
-                    ovdVar = new jj0();
-                    mj0Var.c = ovdVar;
+                mxd mxdVar = mj0Var.c;
+                if (mxdVar == null) {
+                    mxdVar = new jj0();
+                    mj0Var.c = mxdVar;
                 }
-                ovdVar.a(i, charSequence);
+                mxdVar.a(i, charSequence);
                 break;
             default:
                 bj0Var.U(i, charSequence);

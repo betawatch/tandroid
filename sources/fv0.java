@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fv0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class fv0 implements Runnable {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((hu3) obj).requestFocus();
+                ((lu3) obj).requestFocus();
                 break;
             case 1:
                 n01.u(((jv0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
@@ -37,10 +37,10 @@ public final /* synthetic */ class fv0 implements Runnable {
                 ((ww0) obj).invalidate();
                 break;
             case 3:
-                ((on) obj).e();
+                ((pn) obj).e();
                 break;
             case 4:
-                nx0 nx0Var = (nx0) ((cn) obj).c;
+                nx0 nx0Var = (nx0) ((dn) obj).c;
                 DialogInterface.OnDismissListener onDismissListener = nx0Var.I0;
                 if (onDismissListener != null) {
                     onDismissListener.onDismiss(nx0Var);
@@ -49,7 +49,7 @@ public final /* synthetic */ class fv0 implements Runnable {
                     nx0Var.H();
                     break;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             case 5:
@@ -57,7 +57,7 @@ public final /* synthetic */ class fv0 implements Runnable {
                     ((gx0) obj).b.H();
                     break;
                 } catch (Exception e2) {
-                    yc4.g(e2, true);
+                    ed4.g(e2, true);
                     return;
                 }
             case 6:
@@ -86,36 +86,36 @@ public final /* synthetic */ class fv0 implements Runnable {
                 }
                 break;
             case 10:
-                gl.g(((TL_account.TL_businessChatLink) obj).link);
+                hl.g(((TL_account.TL_businessChatLink) obj).link);
                 e31.b0(LaunchActivity.Q()).k(false).j();
                 break;
             case 11:
                 e61 e61Var = (e61) obj;
                 e61Var.d.clear();
                 e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
-                e61Var.X();
+                e61Var.Y();
                 e61Var.finishFragment();
                 break;
             case 12:
-                t82 t82Var = (t82) obj;
-                ArrayList d1 = gl.d1();
+                u82 u82Var = (u82) obj;
+                ArrayList d1 = hl.d1();
                 File file = (File) d1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(kha.e0)) {
+                if (!TextUtils.isEmpty(qia.e0)) {
                     int size = d1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) d1.get(i);
-                        if (file2.getAbsolutePath().startsWith(kha.e0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(qia.e0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
                 }
                 try {
                     StatFs statFs = new StatFs(file.getPath());
-                    gl.d3(new zp0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), t82Var));
+                    hl.d3(new zp0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), u82Var));
                     break;
                 } catch (Exception e3) {
-                    yc4.g(e3, true);
+                    ed4.g(e3, true);
                     return;
                 }
                 break;
@@ -123,7 +123,7 @@ public final /* synthetic */ class fv0 implements Runnable {
                 ((r61) obj).dismiss();
                 break;
             case 14:
-                ((k91) ((r8) obj).b).j0(true);
+                ((k91) ((r8) obj).b).k0(true);
                 break;
             case 15:
                 ((CameraController) obj).lambda$initCamera$1();
@@ -137,13 +137,13 @@ public final /* synthetic */ class fv0 implements Runnable {
                 }
                 CameraView cameraView2 = na1Var.d;
                 if (cameraView2 != null) {
-                    na1Var.f0(cameraView2.getTextureView().getBitmap());
+                    na1Var.g0(cameraView2.getTextureView().getBitmap());
                     break;
                 }
                 break;
             case 17:
                 eb1 eb1Var = (eb1) obj;
-                if (l96.e(512)) {
+                if (oa6.e(512)) {
                     eb1Var.invalidateSelf();
                     break;
                 }
@@ -162,17 +162,17 @@ public final /* synthetic */ class fv0 implements Runnable {
                 }
                 break;
             case 21:
-                ce4 ce4Var = (ce4) obj;
-                ce4Var.g = null;
-                ce4Var.f = null;
-                ((Runnable) ce4Var.e).run();
+                jc1 jc1Var = (jc1) obj;
+                jc1Var.h = null;
+                jc1Var.g = null;
+                ((Runnable) jc1Var.f).run();
                 break;
             case 22:
                 ke1 ke1Var = (ke1) obj;
                 je1 je1Var = ke1Var.a;
                 if (je1Var != null) {
                     je1Var.requestFocus();
-                    gl.F3(ke1Var.a);
+                    hl.F3(ke1Var.a);
                     break;
                 }
                 break;
@@ -181,7 +181,7 @@ public final /* synthetic */ class fv0 implements Runnable {
                 String str = xe1Var.r;
                 if (str == null || str.length() > 0) {
                     xe1Var.n = true;
-                    xe1Var.b0(xe1Var.w.size() <= 0);
+                    xe1Var.c0(xe1Var.w.size() <= 0);
                     xe1Var.n = false;
                     break;
                 }
@@ -193,7 +193,7 @@ public final /* synthetic */ class fv0 implements Runnable {
                     pf1Var.W = -1;
                 }
                 if (g11.a) {
-                    yc4.b("admin logs chatItemAnimator enable notifications");
+                    ed4.b("admin logs chatItemAnimator enable notifications");
                     break;
                 }
                 break;

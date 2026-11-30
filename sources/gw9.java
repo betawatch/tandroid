@@ -1,46 +1,65 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class gw9 {
-    public static final List a = cm2.b(Application.class, xv9.class);
-    public static final List b = cm2.a(xv9.class);
+public final class gw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final Runnable b;
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = ss.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+    public /* synthetic */ gw9(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    public static final ekc b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (ekc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            eu9.k("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            wtb.j("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    break;
+                } catch (Exception e) {
+                    jxe.b("Executor", "Background execution failure.", e);
+                    return;
+                }
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                break;
+            case 3:
+                Deque deque = (Deque) wi7.b.get();
+                r0f.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                }
+                break;
+            default:
+                wi7.b.set(new ArrayDeque());
+                runnable.run();
+                break;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
         }
     }
 }

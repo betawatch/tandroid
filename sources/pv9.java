@@ -1,46 +1,26 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class pv9 extends ja {
-    public final rv9 c;
-    public final String d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class pv9 extends lx2 {
+    public nca a;
+    public jm7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ nca d;
+    public int e;
 
-    public pv9(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pv9(nca ncaVar, lx2 lx2Var) {
+        super(lx2Var);
+        this.d = ncaVar;
     }
 
-    public final boolean equals(Object obj) {
-        rv9 rv9Var;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || pv9.class != obj.getClass()) {
-            return false;
-        }
-        pv9 pv9Var = (pv9) obj;
-        if (this.a != pv9Var.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, pv9Var.d);
-        }
-        rv9 rv9Var2 = this.c;
-        return rv9Var2 == null || (rv9Var = pv9Var.c) == null || rv9Var2.d == rv9Var.d;
-    }
-
-    public pv9(rv9 rv9Var) {
-        super(2, false);
-        this.c = rv9Var;
-    }
-
-    public pv9(int i) {
-        super(i, false);
-        this.c = null;
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.F(this);
     }
 }

@@ -1,222 +1,50 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import android.R;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class pr3 implements ap7 {
-    public static dd M;
-    public final ep3 E;
-    public boolean F;
-    public final or3 G;
-    public boolean H;
-    public boolean J;
-    public int K;
-    public final int L;
-    public boolean a;
-    public Bitmap b;
-    public Canvas c;
-    public Bitmap d;
-    public Canvas e;
-    public boolean f;
-    public int n;
-    public boolean r;
-    public int w;
-    public int x;
-    public int y;
-    public byte h = 1;
-    public final Paint s = new Paint(1);
-    public final or3 I = new or3(this, 1);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class pr3 {
+    public static final int[] a = {R.attr.state_checked};
+    public static final int[] b = new int[0];
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pr3() {
-        byte b = 0;
-        this.G = new or3(this, b);
-        dd ddVar = M;
-        if (ddVar == null) {
-            ddVar = new dd((byte) 7);
-            M = ddVar;
+    public static void a(Drawable drawable) {
+        String name = drawable.getClass().getName();
+        int i = Build.VERSION.SDK_INT;
+        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
+            return;
         }
-        int i = ddVar.b + 1;
-        ddVar.b = i;
-        if (i > 1) {
-            ddVar.b = 0;
+        int[] state = drawable.getState();
+        if (state == null || state.length == 0) {
+            drawable.setState(a);
         } else {
-            b = i;
+            drawable.setState(b);
         }
-        ep3[] ep3VarArr = (ep3[]) ddVar.c;
-        ep3 ep3Var = ep3VarArr[b];
-        if (ep3Var == null) {
-            ep3Var = new ep3("draw_background_queue_" + ddVar.b, true);
-            ep3VarArr[b] = ep3Var;
-        }
-        this.E = ep3Var;
-        this.L = M.b;
+        drawable.setState(state);
     }
 
-    public void a(Canvas canvas, long j, int i, int i2, float f) {
-        if (this.F) {
-            boolean z = g11.a;
-            return;
+    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
+        if (i == 3) {
+            return PorterDuff.Mode.SRC_OVER;
         }
-        this.x = i2;
-        this.y = i;
-        if (this.H) {
-            this.H = false;
-            Bitmap bitmap = this.d;
-            Canvas canvas2 = this.e;
-            this.d = this.b;
-            this.e = this.c;
-            this.b = bitmap;
-            this.c = canvas2;
+        if (i == 5) {
+            return PorterDuff.Mode.SRC_IN;
         }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null || this.J) {
-            this.J = false;
-            if (bitmap2 != null) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(this.d);
-                gl.y2(arrayList);
-                this.d = null;
-            }
-            int i3 = this.x + 0;
-            Bitmap bitmap3 = this.d;
-            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
-                this.d.eraseColor(0);
-            } else {
-                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
-                this.e = new Canvas(this.d);
-            }
-            this.e.save();
-            this.e.translate(0.0f, 0);
-            d(this.e, f);
-            this.e.restore();
+        if (i == 9) {
+            return PorterDuff.Mode.SRC_ATOP;
         }
-        if (!this.f && !this.r) {
-            this.f = true;
-            i(j);
-            this.K = this.w;
-            this.E.postRunnable(this.G);
+        switch (i) {
+            case 14:
+                return PorterDuff.Mode.MULTIPLY;
+            case 15:
+                return PorterDuff.Mode.SCREEN;
+            case 16:
+                return PorterDuff.Mode.ADD;
+            default:
+                return mode;
         }
-        Bitmap bitmap4 = this.d;
-        if (bitmap4 != null) {
-            Paint paint = this.s;
-            paint.setAlpha((int) (f * 255.0f));
-            canvas.save();
-            canvas.translate(0.0f, -0);
-            b(canvas, bitmap4, paint);
-            canvas.restore();
-        }
-    }
-
-    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-    }
-
-    public abstract void c(Canvas canvas);
-
-    public abstract void d(Canvas canvas, float f);
-
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        if (i == ep7.j1) {
-            Integer num = (Integer) objArr[0];
-            if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || kha.o() < 2) {
-                    int intValue = this.n | num.intValue();
-                    this.n = intValue;
-                    if (intValue == 0 || this.r) {
-                        return;
-                    }
-                    this.r = true;
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == ep7.k1) {
-            Integer num2 = (Integer) objArr[0];
-            if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
-                return;
-            }
-            int i4 = i3 & (~num2.intValue());
-            this.n = i4;
-            if (i4 == 0 && this.r) {
-                this.r = false;
-            }
-        }
-    }
-
-    public final void e() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        this.F = false;
-        int i = ep7.e().p & (~this.h);
-        this.n = i;
-        if (i == 0 && this.r) {
-            this.r = false;
-        }
-        ep7.e().b(this, ep7.j1);
-        ep7.e().b(this, ep7.k1);
-    }
-
-    public final void f() {
-        if (this.a) {
-            if (!this.f) {
-                j();
-            }
-            this.a = false;
-            ep7.e().n(this, ep7.j1);
-            ep7.e().n(this, ep7.k1);
-        }
-    }
-
-    public abstract void g();
-
-    public abstract void i(long j);
-
-    public final void j() {
-        ArrayList arrayList = new ArrayList();
-        Bitmap bitmap = this.d;
-        if (bitmap != null) {
-            arrayList.add(bitmap);
-        }
-        Bitmap bitmap2 = this.b;
-        if (bitmap2 != null) {
-            arrayList.add(bitmap2);
-        }
-        this.d = null;
-        this.b = null;
-        this.c = null;
-        this.e = null;
-        gl.y2(arrayList);
-    }
-
-    public final void k() {
-        this.J = true;
-        this.w++;
-        if (this.d != null) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(this.d);
-            this.d = null;
-            gl.y2(arrayList);
-        }
-    }
-
-    public final void l(int i) {
-        this.h = (byte) 7;
-        if (this.a) {
-            this.n = ep7.e().p & (~this.h);
-        }
-    }
-
-    public final void h() {
     }
 }

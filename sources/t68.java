@@ -1,108 +1,93 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t68 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m88 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class t68 extends FrameLayout {
+    public long a;
+    public TL_stars.starGiftAttributeBackdrop b;
+    public TL_stars.starGiftAttributePattern c;
+    public final FrameLayout d;
+    public final hz4 e;
+    public final de0 f;
+    public final lz4 h;
+    public TLRPC.Document n;
 
-    public /* synthetic */ t68(m88 m88Var, byte b) {
-        this.a = b;
-        this.b = m88Var;
+    public t68(trb trbVar, Context context, boolean z) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        hz4 hz4Var = new hz4(frameLayout, trbVar, false);
+        this.e = hz4Var;
+        frameLayout.setBackground(hz4Var);
+        addView(frameLayout, rwe.e(-1, -1, lq7.D1));
+        c3f.b(frameLayout, 0.025f, 1.25f);
+        de0 de0Var = new de0(context);
+        this.f = de0Var;
+        frameLayout.addView(de0Var, rwe.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (!z) {
+            this.h = null;
+            return;
+        }
+        lz4 lz4Var = new lz4(context);
+        this.h = lz4Var;
+        addView(lz4Var, rwe.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        m88 m88Var = this.b;
-        switch (b) {
-            case 0:
-                m88Var.h0(true);
-                break;
-            case 1:
-                m88Var.X0(false);
-                ce7.e1().edit().putInt("taptostorysoundhint", ce7.e1().getInt("taptostorysoundhint", 0) + 1).apply();
-                break;
-            case 2:
-                m88Var.T1.setVisibility(8);
-                break;
-            case 3:
-                if (!m88Var.t0.H0) {
-                    m88Var.j3 = null;
-                    if (m88Var.r0 == null) {
-                        jh5 jh5Var = new jh5(m88Var.getContext(), 3);
-                        jh5Var.o(1.0f, -22.0f);
-                        m88Var.r0 = jh5Var;
-                        jh5Var.i(en2.o(en2.f(0.13f, -16777216, -1), ep7.O3));
-                        jh5 jh5Var2 = m88Var.r0;
-                        jh5Var2.V = false;
-                        jh5Var2.u(sc6.M0(2131746118, null));
-                        m88Var.r0.setPadding(gl.M(8.0f), 0, gl.M(8.0f), gl.M(1.0f));
-                        m88Var.M0.addView(m88Var.r0, que.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, m88Var.h2 ? 0.0f : 56.0f));
-                    }
-                    m88Var.r0.w();
-                    kha.G(true);
-                    break;
-                }
-                break;
-            case 4:
-                m88Var.K0();
-                break;
-            case 5:
-                ((teb) m88Var.A1).b(true);
-                break;
-            case 6:
-                m88Var.H0();
-                break;
-            case 7:
-                m88Var.u3 = 0L;
-                f78 f78Var = m88Var.L1;
-                if (f78Var != null) {
-                    f78Var.P(true);
-                    m88Var.L1.K2();
-                    m88Var.h0(true);
-                    break;
-                }
-                break;
-            case 8:
-                Activity X = gl.X(m88Var.getContext());
-                if (X != null) {
-                    b48 b48Var = new b48(m88Var, X, (byte) 4);
-                    cfb cfbVar = ((teb) m88Var.A1).d;
-                    bfb bfbVar = cfbVar.A0;
-                    if (bfbVar != null) {
-                        z = bfbVar.release(b48Var);
-                        cfbVar.A0 = null;
-                    }
-                    if (!z) {
-                        gl.e3(b48Var, 80L);
-                        break;
-                    }
-                }
-                break;
-            case 9:
-                cfb cfbVar2 = ((teb) m88Var.A1).d;
-                cfbVar2.i1 = false;
-                cfbVar2.U();
-                break;
-            case 10:
-                m88Var.E0(null);
-                break;
-            case 11:
-                cfb cfbVar3 = m88Var.t0;
-                if (cfbVar3 != null) {
-                    cfbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
-                    break;
-                }
-                break;
-            default:
-                m88Var.D3 = true;
-                m88Var.setActive(false);
-                break;
+    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i2;
+        int i3;
+        this.a = tL_starGiftUnique.id;
+        if (i % 3 == 1) {
+            i3 = hl.M(4.0f);
+            i2 = hl.M(4.0f);
+        } else {
+            i2 = 0;
+            i3 = 0;
         }
+        setPadding(i3, 0, i2, 0);
+        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
+        this.b = (TL_stars.starGiftAttributeBackdrop) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.c = (TL_stars.starGiftAttributePattern) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
+        hz4 hz4Var = this.e;
+        hz4Var.d(stargiftattributebackdrop);
+        hz4Var.e(this.c);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.e.f(z, z2);
+        float f = z ? 0.9f : 1.0f;
+        de0 de0Var = this.f;
+        if (z2) {
+            de0Var.animate().scaleX(f).scaleY(f).start();
+            return;
+        }
+        de0Var.animate().cancel();
+        de0Var.setScaleX(f);
+        de0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
+        de0 de0Var = this.f;
+        if (document == null) {
+            de0Var.b();
+            this.n = null;
+        } else {
+            if (this.n == document) {
+                return;
+            }
+            this.n = document;
+            TLRPC.PhotoSize x = zc4.x(document.thumbs, hl.M(100.0f), false, null, false);
+            de0Var.k(mp5.b(document), "100_100", mp5.c(x, document), "100_100", yp3.f(document, xrb.a7, 0.3f, null), starGift);
+        }
+    }
+
+    public long getGiftId() {
+        return this.a;
     }
 }

@@ -3,9 +3,9 @@
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ix1 implements e89, gj {
+public final class ix1 implements k99, hj {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public /* synthetic */ ix1(ChatActivityEnterView chatActivityEnterView) {
@@ -14,7 +14,7 @@ public final class ix1 implements e89, gj {
 
     public final void a(boolean z) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        jc jcVar = chatActivityEnterView.W1;
+        kc kcVar = chatActivityEnterView.W1;
         l lVar = chatActivityEnterView.D2;
         if (lVar != null) {
             lVar.invalidate();
@@ -22,22 +22,22 @@ public final class ix1 implements e89, gj {
         if (z) {
             return;
         }
-        vqc vqcVar = chatActivityEnterView.S1;
-        if (vqcVar != null) {
-            f89 f89Var = chatActivityEnterView.i1;
-            vqcVar.c(Math.round(Math.max(1.0f, (f89Var.w - f89Var.s) * f89Var.r)));
+        fsc fscVar = chatActivityEnterView.S1;
+        if (fscVar != null) {
+            l99 l99Var = chatActivityEnterView.i1;
+            fscVar.c(Math.round(Math.max(1.0f, (l99Var.w - l99Var.s) * l99Var.r)));
         }
-        gl.r(jcVar);
-        gl.e3(jcVar, 300L);
+        hl.r(kcVar);
+        hl.e3(kcVar, 300L);
     }
 
-    @Override // gj
+    @Override // hj
     public final void y(int i, int i2, boolean z) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.F1(z, i, i2, 0L, true);
-        x77 x77Var = chatActivityEnterView.M0;
-        if (x77Var != null) {
-            x77Var.g();
+        z87 z87Var = chatActivityEnterView.M0;
+        if (z87Var != null) {
+            z87Var.g();
             chatActivityEnterView.M0 = null;
         }
     }

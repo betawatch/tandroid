@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class cle implements us7 {
-    public static final cle a = new cle();
-
-    static {
-        mqb.y(mqb.q(yrd.class, new qqd(1)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class cle {
+    public static z73 a(lf9 lf9Var, String str, b69 b69Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = w6f.d(str, b69Var.c);
+        long j = b69Var.a;
+        long j2 = b69Var.b;
+        String a = lf9Var.a();
+        if (a == null) {
+            a = w6f.d(((xg0) lf9Var.b.get(0)).a, b69Var.c).toString();
         }
-        throw null;
+        String str2 = a;
+        u0f.l(d, "The uri must be set.");
+        return new z73(d, 1, null, dd9.h, j, j2, str2, i);
     }
 }

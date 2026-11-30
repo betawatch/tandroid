@@ -1,22 +1,22 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class x0e extends n23 {
-    public final rh7 b;
-
-    public x0e(rh7 rh7Var) {
-        super((byte) 4);
-        this.b = rh7Var;
+public abstract class x0e {
+    public static void a(Object obj, Object obj2) {
+        if (obj == null) {
+            throw new NullPointerException("null key in entry: null=" + obj2);
+        }
+        if (obj2 != null) {
+            return;
+        }
+        throw new NullPointerException("null value in entry: " + obj + "=null");
     }
 
-    @Override // n23
-    public final Object a(Object obj) {
-        kn5 kn5Var = (kn5) obj;
-        Context b = this.b.b();
-        g15.b.getClass();
-        return new xje(kn5Var, z15.a(b) >= 204700000 ? new krc(b, kn5Var) : new r31(b, kn5Var), zcf.c());
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

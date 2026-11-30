@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bx0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class bx0 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             case 1:
-                nx0Var.e0();
+                nx0Var.f0();
                 break;
             case 2:
                 nx0Var.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
@@ -38,13 +38,13 @@ public final /* synthetic */ class bx0 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             case 3:
-                nx0Var.e0();
+                nx0Var.f0();
                 break;
             case 4:
-                nx0Var.e0();
+                nx0Var.f0();
                 break;
             case 5:
-                nx0Var.e0();
+                nx0Var.f0();
                 break;
             default:
                 int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzfq extends oib implements ft4 {
+final class zzfq extends vjb implements kt4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,8 +15,8 @@ final class zzfq extends oib implements ft4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzd = zzgbVar;
         this.zze = j;
         this.zzf = str;
@@ -24,15 +24,15 @@ final class zzfq extends oib implements ft4 {
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, kx2Var);
         zzfqVar.zzh = obj;
         return zzfqVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfq) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzfq) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x011e, code lost:
@@ -67,11 +67,11 @@ final class zzfq extends oib implements ft4 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         try {
             switch (i) {
                 case 0:
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzhkVar = (zzhk) this.zzh;
                     zzgb zzgbVar = this.zzd;
                     long j = this.zze;
@@ -79,13 +79,13 @@ final class zzfq extends oib implements ft4 {
                     this.zza = zzhkVar;
                     this.zzc = 1;
                     obj = new zzhg(new zzfu(zzgbVar, j, null));
-                    if (obj != ey2Var) {
+                    if (obj != gy2Var) {
                         zzhkVar2 = zzhkVar;
                         this.zzh = zzhkVar2;
                         this.zza = null;
                         this.zzc = 2;
                         obj = ((zzhg) obj).zza(zzhkVar, this);
-                        if (obj != ey2Var) {
+                        if (obj != gy2Var) {
                             zzhkVar3 = zzhkVar2;
                             double longValue = ((Number) obj).longValue();
                             zzfpVar = this.zzd.zza;
@@ -97,14 +97,14 @@ final class zzfq extends oib implements ft4 {
                             this.zzb = d;
                             this.zzc = 3;
                             obj = zzfpVar.zzl(str, (long) d2, this);
-                            if (obj != ey2Var) {
+                            if (obj != gy2Var) {
                                 zzhkVar4 = zzhkVar3;
                                 this.zzh = zzhkVar4;
                                 this.zza = null;
                                 this.zzb = d;
                                 this.zzc = 4;
                                 obj = ((zzhf) obj).zza(zzhkVar3, this);
-                                if (obj != ey2Var) {
+                                if (obj != gy2Var) {
                                     zzhkVar5 = zzhkVar4;
                                     zzxx zzxxVar = (zzxx) obj;
                                     zzgb zzgbVar2 = this.zzd;
@@ -120,13 +120,13 @@ final class zzfq extends oib implements ft4 {
                                     this.zza = zzhkVar5;
                                     this.zzc = 5;
                                     obj = zzfpVar3.zzm(zzk, (long) d, this);
-                                    if (obj != ey2Var) {
+                                    if (obj != gy2Var) {
                                         zzhkVar6 = zzhkVar5;
                                         this.zzh = zzhkVar6;
                                         this.zza = null;
                                         this.zzc = 6;
                                         obj = ((zzhf) obj).zza(zzhkVar5, this);
-                                        if (obj != ey2Var) {
+                                        if (obj != gy2Var) {
                                             zzhkVar7 = zzhkVar6;
                                             zzygVar = (zzyg) obj;
                                             zzfpVar4 = this.zzd.zza;
@@ -141,21 +141,21 @@ final class zzfq extends oib implements ft4 {
                             }
                         }
                     }
-                    return ey2Var;
+                    return gy2Var;
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     this.zzh = zzhkVar2;
                     this.zza = null;
                     this.zzc = 2;
                     obj = ((zzhg) obj).zza(zzhkVar, this);
-                    if (obj != ey2Var) {
+                    if (obj != gy2Var) {
                     }
-                    return ey2Var;
+                    return gy2Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     double longValue2 = ((Number) obj).longValue();
                     zzfpVar = this.zzd.zza;
                     String str2 = this.zzf;
@@ -166,26 +166,26 @@ final class zzfq extends oib implements ft4 {
                     this.zzb = d;
                     this.zzc = 3;
                     obj = zzfpVar.zzl(str2, (long) d22, this);
-                    if (obj != ey2Var) {
+                    if (obj != gy2Var) {
                     }
-                    return ey2Var;
+                    return gy2Var;
                 case 3:
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
                     zzhkVar4 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     this.zzh = zzhkVar4;
                     this.zza = null;
                     this.zzb = d;
                     this.zzc = 4;
                     obj = ((zzhf) obj).zza(zzhkVar3, this);
-                    if (obj != ey2Var) {
+                    if (obj != gy2Var) {
                     }
-                    return ey2Var;
+                    return gy2Var;
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzxx zzxxVar2 = (zzxx) obj;
                     zzgb zzgbVar22 = this.zzd;
                     zzfpVar2 = zzgbVar22.zza;
@@ -199,23 +199,23 @@ final class zzfq extends oib implements ft4 {
                     this.zza = zzhkVar5;
                     this.zzc = 5;
                     obj = zzfpVar3.zzm(zzk2, (long) d, this);
-                    if (obj != ey2Var) {
+                    if (obj != gy2Var) {
                     }
-                    return ey2Var;
+                    return gy2Var;
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     this.zzh = zzhkVar6;
                     this.zza = null;
                     this.zzc = 6;
                     obj = ((zzhf) obj).zza(zzhkVar5, this);
-                    if (obj != ey2Var) {
+                    if (obj != gy2Var) {
                     }
-                    return ey2Var;
+                    return gy2Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzygVar = (zzyg) obj;
                     zzfpVar4 = this.zzd.zza;
                     this.zzh = zzygVar;
@@ -226,20 +226,20 @@ final class zzfq extends oib implements ft4 {
                 case 7:
                     zzhkVar7 = (zzhk) this.zza;
                     zzyg zzygVar3 = (zzyg) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     zzo = obj;
                     zzygVar = zzygVar3;
                     this.zzh = zzygVar;
                     this.zza = null;
                     this.zzc = 8;
-                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != ey2Var) {
+                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != gy2Var) {
                         zzygVar2 = zzygVar;
                         return zzygVar2.zzj();
                     }
-                    return ey2Var;
+                    return gy2Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
-                    k0f.b(obj);
+                    e2f.b(obj);
                     return zzygVar2.zzj();
             }
         } catch (zzcg e) {

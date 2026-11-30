@@ -2,26 +2,25 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class p83 extends jx2 {
-    public x83 a;
-    public w2b b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ x83 e;
-    public int f;
+public final class p83 extends lx2 {
+    public a93 a;
+    public jm7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ a93 d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p83(x83 x83Var, ix2 ix2Var) {
-        super(ix2Var);
-        this.e = x83Var;
+    public p83(a93 a93Var, lx2 lx2Var) {
+        super(lx2Var);
+        this.d = a93Var;
     }
 
     @Override // qf0
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.g(false, this);
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(this);
     }
 }

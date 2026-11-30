@@ -1,127 +1,48 @@
 // default package
 
-import java.io.File;
-import java.util.Set;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jo6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ MediaController b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ i87 h;
-    public final /* synthetic */ y57 n;
-    public final /* synthetic */ y57 r;
-    public final /* synthetic */ TL_stories.StoryItem s;
-    public final /* synthetic */ Object w;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class jo6 implements nla {
+    public final /* synthetic */ lo6 a;
 
-    public /* synthetic */ jo6(MediaController mediaController, int i, int i2, long j, long j2, i87 i87Var, y57 y57Var, y57 y57Var2, TL_stories.StoryItem storyItem, n7a n7aVar) {
-        this.b = mediaController;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = i87Var;
-        this.n = y57Var;
-        this.r = y57Var2;
-        this.s = storyItem;
-        this.w = n7aVar;
+    public jo6(lo6 lo6Var) {
+        this.a = lo6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String absolutePath;
-        byte b = this.a;
-        Object obj = this.w;
-        switch (b) {
-            case 0:
-                String[] strArr = MediaController.W1;
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, (n7a) obj);
-                break;
-            default:
-                jt6 jt6Var = (jt6) obj;
-                long j = this.e;
-                long j2 = this.f;
-                i87 i87Var = this.h;
-                y57 y57Var = this.r;
-                TL_stories.StoryItem storyItem = this.s;
-                MediaController.m0(true);
-                MediaController mediaController = this.b;
-                mediaController.C1 = (byte) 0;
-                TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                mediaController.g1 = tL_document;
-                mediaController.h1 = this.c;
-                tL_document.dc_id = TLObject.FLAG_31;
-                tL_document.id = jt6Var.e;
-                int i = this.d;
-                tL_document.user_id = pdc.h(i).e();
-                TLRPC.TL_document tL_document2 = mediaController.g1;
-                tL_document2.mime_type = "audio/ogg";
-                tL_document2.file_reference = new byte[0];
-                kha.x();
-                mediaController.k1 = new yo6(jt6Var.a);
-                tc4.A(4).mkdirs();
-                File file = mediaController.k1;
-                Set set = t60.a;
-                if (file != null && (absolutePath = file.getAbsolutePath()) != null) {
-                    t60.a.add(absolutePath);
-                }
-                try {
-                    mediaController.e1 = true;
-                    mediaController.l1 = jt6Var.d;
-                    mediaController.m1 = jt6Var.c;
-                    mediaController.w1 = jt6Var.b;
-                    mediaController.v1 = jt6Var.f;
-                    mediaController.n1 = j;
-                    mediaController.p1 = j2;
-                    mediaController.q1 = i87Var;
-                    y57 y57Var2 = this.n;
-                    mediaController.o1 = y57Var2 == null ? 0L : y57.b2(mediaController.i1, y57Var2.k, false, false);
-                    mediaController.i1 = i;
-                    mediaController.r1 = y57Var;
-                    mediaController.s1 = y57Var2;
-                    mediaController.t1 = storyItem;
-                    mediaController.u1 = mediaController.u1;
-                    TLRPC.TL_document tL_document3 = mediaController.g1;
-                    File file2 = mediaController.k1;
-                    gl.d3(new qx4((Object) mediaController, (Object) file2, (Object) tL_document3, (Object) (file2.exists() ? MediaController.getWaveform(file2.getAbsolutePath()) : null), (Object) jt6Var, (byte) 20));
-                    break;
-                } catch (Exception e) {
-                    yc4.g(e, true);
-                    mediaController.g1 = null;
-                    t60.b(mediaController.k1);
-                    mediaController.k1.delete();
-                    mediaController.k1 = null;
-                    try {
-                        mediaController.f1.release();
-                        mediaController.f1 = null;
-                    } catch (Exception e2) {
-                        yc4.g(e2, true);
-                    }
-                    MediaController.m0(false);
-                    gl.d3(new sb2((Object) mediaController, i, j, (byte) 2));
-                }
-                break;
-        }
+    @Override // nla
+    public final void U() {
+        this.a.e0();
     }
 
-    public /* synthetic */ jo6(MediaController mediaController, int i, jt6 jt6Var, int i2, long j, long j2, i87 i87Var, y57 y57Var, y57 y57Var2, TL_stories.StoryItem storyItem) {
-        this.b = mediaController;
-        this.c = i;
-        this.w = jt6Var;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = i87Var;
-        this.n = y57Var;
-        this.r = y57Var2;
-        this.s = storyItem;
+    @Override // nla
+    public final boolean W() {
+        return false;
+    }
+
+    @Override // nla
+    public final ra9 d() {
+        return null;
+    }
+
+    @Override // nla
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override // nla
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // nla
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // nla
+    public final void H() {
     }
 }

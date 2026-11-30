@@ -1,43 +1,35 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class f3c {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public uq9 b;
-    public final ScheduledThreadPoolExecutor c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class f3c extends kb9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r3c b;
 
-    public f3c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    public /* synthetic */ f3c(r3c r3cVar, byte b) {
+        this.a = b;
+        this.b = r3cVar;
     }
 
-    public final synchronized p0c a() {
-        p0c p0cVar;
-        String w = this.b.w();
-        Pattern pattern = p0c.d;
-        p0cVar = null;
-        if (!TextUtils.isEmpty(w)) {
-            String[] split = w.split("!", -1);
-            if (split.length == 2) {
-                p0cVar = new p0c(split[0], split[1]);
-            }
+    @Override // kb9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        gr3 gr3Var;
+        byte b = this.a;
+        r3c r3cVar = this.b;
+        switch (b) {
+            case 0:
+                r3cVar.y0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (gr3Var = r3cVar.i1) != null) {
+                    gr3Var.f(i, i2);
+                    r3cVar.x0();
+                    break;
+                }
+                break;
         }
-        return p0cVar;
-    }
-
-    public final synchronized void b() {
-        this.b = uq9.j(this.a, this.c);
-    }
-
-    public final synchronized void c(p0c p0cVar) {
-        this.b.z(p0cVar.c);
     }
 }

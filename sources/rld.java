@@ -1,131 +1,606 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
 import java.util.Iterator;
+import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rld implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hmd b;
-    public final /* synthetic */ int c;
+public abstract class rld {
+    public static final byte[] a = {112, 114, 111, 0};
+    public static final byte[] b = {112, 114, 109, 0};
 
-    public /* synthetic */ rld(hmd hmdVar, int i, byte b) {
-        this.a = b;
-        this.b = hmdVar;
-        this.c = i;
+    public static byte[] a(lf3[] lf3VarArr, byte[] bArr) {
+        int i = 0;
+        for (lf3 lf3Var : lf3VarArr) {
+            i += ((((lf3Var.g << 1) + 7) & (-8)) / 8) + b(bArr, lf3Var.a, lf3Var.b).getBytes(StandardCharsets.UTF_8).length + 16 + (lf3Var.e << 1) + lf3Var.f;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(i);
+        if (Arrays.equals(bArr, tld.c)) {
+            for (lf3 lf3Var2 : lf3VarArr) {
+                j(byteArrayOutputStream, lf3Var2, b(bArr, lf3Var2.a, lf3Var2.b));
+                l(byteArrayOutputStream, lf3Var2);
+                int[] iArr = lf3Var2.h;
+                int length = iArr.length;
+                int i2 = 0;
+                int i3 = 0;
+                while (i2 < length) {
+                    int i4 = iArr[i2];
+                    voe.f(byteArrayOutputStream, i4 - i3);
+                    i2++;
+                    i3 = i4;
+                }
+                k(byteArrayOutputStream, lf3Var2);
+            }
+        } else {
+            for (lf3 lf3Var3 : lf3VarArr) {
+                j(byteArrayOutputStream, lf3Var3, b(bArr, lf3Var3.a, lf3Var3.b));
+            }
+            for (lf3 lf3Var4 : lf3VarArr) {
+                l(byteArrayOutputStream, lf3Var4);
+                int[] iArr2 = lf3Var4.h;
+                int length2 = iArr2.length;
+                int i5 = 0;
+                int i6 = 0;
+                while (i5 < length2) {
+                    int i7 = iArr2[i5];
+                    voe.f(byteArrayOutputStream, i7 - i6);
+                    i5++;
+                    i6 = i7;
+                }
+                k(byteArrayOutputStream, lf3Var4);
+            }
+        }
+        if (byteArrayOutputStream.size() == i) {
+            return byteArrayOutputStream.toByteArray();
+        }
+        throw new IllegalStateException("The bytes saved do not match expectation. actual=" + byteArrayOutputStream.size() + " expected=" + i);
     }
 
-    private final void a() {
-        hmd hmdVar = this.b;
-        omd omdVar = hmdVar.c;
-        omdVar.y = -1;
-        omdVar.z = -1;
-        omdVar.u = null;
-        omdVar.v = null;
-        omdVar.w = 0.0d;
-        omdVar.j();
-        omdVar.x = false;
-        omdVar.A = null;
-        omd omdVar2 = hmdVar.c;
-        omdVar2.G = (byte) 1;
-        int i = this.c;
-        synchronized (omdVar2.F) {
-            Iterator it = hmdVar.c.F.iterator();
-            while (it.hasNext()) {
-                vfd vfdVar = ((zcd) it.next()).a.e;
-                if (vfdVar != null) {
-                    try {
-                        ft2 ft2Var = new ft2(i, null, null);
-                        kfd kfdVar = (kfd) vfdVar;
-                        Parcel R = kfdVar.R();
-                        xnd.c(R, ft2Var);
-                        kfdVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        od1.m.a(e, "Unable to call %s on %s.", "onDisconnected", vfd.class.getSimpleName());
+    public static String b(byte[] bArr, String str, String str2) {
+        byte[] bArr2 = tld.e;
+        boolean equals = Arrays.equals(bArr, bArr2);
+        byte[] bArr3 = tld.d;
+        String str3 = (equals || Arrays.equals(bArr, bArr3)) ? ":" : "!";
+        if (str.length() <= 0) {
+            if ("!".equals(str3)) {
+                return str2.replace(":", "!");
+            }
+            if (":".equals(str3)) {
+                return str2.replace("!", ":");
+            }
+        } else {
+            if (str2.equals("classes.dex")) {
+                return str;
+            }
+            if (str2.contains("!") || str2.contains(":")) {
+                if ("!".equals(str3)) {
+                    return str2.replace(":", "!");
+                }
+                if (":".equals(str3)) {
+                    return str2.replace("!", ":");
+                }
+            } else if (!str2.endsWith(".apk")) {
+                return b00.k(new StringBuilder(str), (Arrays.equals(bArr, bArr2) || Arrays.equals(bArr, bArr3)) ? ":" : "!", str2);
+            }
+        }
+        return str2;
+    }
+
+    public static int[] c(ByteArrayInputStream byteArrayInputStream, int i) {
+        int[] iArr = new int[i];
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += (int) voe.d(2, byteArrayInputStream);
+            iArr[i3] = i2;
+        }
+        return iArr;
+    }
+
+    public static lf3[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, lf3[] lf3VarArr) {
+        byte[] bArr3 = tld.f;
+        if (!Arrays.equals(bArr, bArr3)) {
+            if (!Arrays.equals(bArr, tld.g)) {
+                llb.g("Unsupported meta version");
+                return null;
+            }
+            int d = (int) voe.d(2, fileInputStream);
+            byte[] c = voe.c(fileInputStream, (int) voe.d(4, fileInputStream), (int) voe.d(4, fileInputStream));
+            if (fileInputStream.read() > 0) {
+                llb.g("Content found after the end of file");
+                return null;
+            }
+            ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+            try {
+                lf3[] f = f(byteArrayInputStream, bArr2, d, lf3VarArr);
+                byteArrayInputStream.close();
+                return f;
+            } catch (Throwable th) {
+                try {
+                    byteArrayInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+        if (Arrays.equals(tld.a, bArr2)) {
+            llb.g("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
+            return null;
+        }
+        if (!Arrays.equals(bArr, bArr3)) {
+            llb.g("Unsupported meta version");
+            return null;
+        }
+        int d2 = (int) voe.d(1, fileInputStream);
+        byte[] c2 = voe.c(fileInputStream, (int) voe.d(4, fileInputStream), (int) voe.d(4, fileInputStream));
+        if (fileInputStream.read() > 0) {
+            llb.g("Content found after the end of file");
+            return null;
+        }
+        ByteArrayInputStream byteArrayInputStream2 = new ByteArrayInputStream(c2);
+        try {
+            lf3[] e = e(byteArrayInputStream2, d2, lf3VarArr);
+            byteArrayInputStream2.close();
+            return e;
+        } catch (Throwable th3) {
+            try {
+                byteArrayInputStream2.close();
+            } catch (Throwable th4) {
+                th3.addSuppressed(th4);
+            }
+            throw th3;
+        }
+    }
+
+    public static lf3[] e(ByteArrayInputStream byteArrayInputStream, int i, lf3[] lf3VarArr) {
+        if (byteArrayInputStream.available() == 0) {
+            return new lf3[0];
+        }
+        if (i != lf3VarArr.length) {
+            llb.g("Mismatched number of dex files found in metadata");
+            return null;
+        }
+        String[] strArr = new String[i];
+        int[] iArr = new int[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            int d = (int) voe.d(2, byteArrayInputStream);
+            iArr[i2] = (int) voe.d(2, byteArrayInputStream);
+            strArr[i2] = new String(voe.b(d, byteArrayInputStream), StandardCharsets.UTF_8);
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            lf3 lf3Var = lf3VarArr[i3];
+            if (!lf3Var.b.equals(strArr[i3])) {
+                llb.g("Order of dexfiles in metadata did not match baseline");
+                return null;
+            }
+            int i4 = iArr[i3];
+            lf3Var.e = i4;
+            lf3Var.h = c(byteArrayInputStream, i4);
+        }
+        return lf3VarArr;
+    }
+
+    public static lf3[] f(ByteArrayInputStream byteArrayInputStream, byte[] bArr, int i, lf3[] lf3VarArr) {
+        lf3 lf3Var;
+        if (byteArrayInputStream.available() == 0) {
+            return new lf3[0];
+        }
+        if (i != lf3VarArr.length) {
+            llb.g("Mismatched number of dex files found in metadata");
+            return null;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            voe.d(2, byteArrayInputStream);
+            String str = new String(voe.b((int) voe.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
+            long d = voe.d(4, byteArrayInputStream);
+            int d2 = (int) voe.d(2, byteArrayInputStream);
+            if (lf3VarArr.length > 0) {
+                int indexOf = str.indexOf("!");
+                if (indexOf < 0) {
+                    indexOf = str.indexOf(":");
+                }
+                String substring = indexOf > 0 ? str.substring(indexOf + 1) : str;
+                for (int i3 = 0; i3 < lf3VarArr.length; i3++) {
+                    if (lf3VarArr[i3].b.equals(substring)) {
+                        lf3Var = lf3VarArr[i3];
+                        break;
                     }
                 }
             }
-        }
-        hmdVar.c.h();
-        omd omdVar3 = hmdVar.c;
-        b96 b96Var = jj3.T(omdVar3.g, omdVar3.l, "castDeviceControllerListenerKey").b;
-        vye.i(b96Var, "Key must not be null");
-        omdVar3.c(b96Var, 8415);
-    }
-
-    private final void b() {
-        hmd hmdVar = this.b;
-        int i = this.c;
-        omd omdVar = hmdVar.c;
-        if (i == 0) {
-            omdVar.G = (byte) 2;
-            omdVar.n = true;
-            omdVar.o = true;
-            synchronized (omdVar.F) {
-                Iterator it = hmdVar.c.F.iterator();
-                while (it.hasNext()) {
-                    ((zcd) it.next()).a();
-                }
+            lf3Var = null;
+            if (lf3Var == null) {
+                llb.g("Missing profile key: ".concat(str));
+                return null;
             }
-            return;
-        }
-        omdVar.G = (byte) 1;
-        synchronized (omdVar.F) {
-            Iterator it2 = hmdVar.c.F.iterator();
-            while (it2.hasNext()) {
-                vfd vfdVar = ((zcd) it2.next()).a.e;
-                if (vfdVar != null) {
-                    try {
-                        ft2 ft2Var = new ft2(i, null, null);
-                        kfd kfdVar = (kfd) vfdVar;
-                        Parcel R = kfdVar.R();
-                        xnd.c(R, ft2Var);
-                        kfdVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        od1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", vfd.class.getSimpleName());
-                    }
-                }
+            lf3Var.d = d;
+            int[] c = c(byteArrayInputStream, d2);
+            if (Arrays.equals(bArr, tld.e)) {
+                lf3Var.e = d2;
+                lf3Var.h = c;
             }
         }
-        hmdVar.c.h();
+        return lf3VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                b();
-                return;
-            case 2:
-                this.b.c.E.b(this.c);
-                return;
-            default:
-                hmd hmdVar = this.b;
-                omd omdVar = hmdVar.c;
-                omdVar.G = (byte) 3;
-                int i = this.c;
-                synchronized (omdVar.F) {
-                    Iterator it = hmdVar.c.F.iterator();
-                    while (it.hasNext()) {
-                        vfd vfdVar = ((zcd) it.next()).a.e;
-                        if (vfdVar != null) {
-                            try {
-                                kfd kfdVar = (kfd) vfdVar;
-                                Parcel R = kfdVar.R();
-                                R.writeInt(i);
-                                kfdVar.V(R, 2);
-                            } catch (RemoteException e) {
-                                od1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", vfd.class.getSimpleName());
+    public static lf3[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
+        if (!Arrays.equals(bArr, tld.b)) {
+            llb.g("Unsupported version");
+            return null;
+        }
+        int d = (int) voe.d(1, fileInputStream);
+        byte[] c = voe.c(fileInputStream, (int) voe.d(4, fileInputStream), (int) voe.d(4, fileInputStream));
+        if (fileInputStream.read() > 0) {
+            llb.g("Content found after the end of file");
+            return null;
+        }
+        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+        try {
+            lf3[] h = h(byteArrayInputStream, str, d);
+            byteArrayInputStream.close();
+            return h;
+        } catch (Throwable th) {
+            try {
+                byteArrayInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public static lf3[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
+        int i2 = 0;
+        if (byteArrayInputStream.available() == 0) {
+            return new lf3[0];
+        }
+        lf3[] lf3VarArr = new lf3[i];
+        for (int i3 = 0; i3 < i; i3++) {
+            int d = (int) voe.d(2, byteArrayInputStream);
+            int d2 = (int) voe.d(2, byteArrayInputStream);
+            lf3VarArr[i3] = new lf3(str, new String(voe.b(d, byteArrayInputStream), StandardCharsets.UTF_8), voe.d(4, byteArrayInputStream), d2, (int) voe.d(4, byteArrayInputStream), (int) voe.d(4, byteArrayInputStream), new int[d2], new TreeMap());
+        }
+        int i4 = 0;
+        while (i4 < i) {
+            lf3 lf3Var = lf3VarArr[i4];
+            int available = byteArrayInputStream.available();
+            int i5 = lf3Var.f;
+            int i6 = lf3Var.g;
+            TreeMap treeMap = lf3Var.i;
+            int i7 = available - i5;
+            int i8 = i2;
+            while (byteArrayInputStream.available() > i7) {
+                i8 += (int) voe.d(2, byteArrayInputStream);
+                treeMap.put(Integer.valueOf(i8), 1);
+                int d3 = (int) voe.d(2, byteArrayInputStream);
+                while (d3 > 0) {
+                    voe.d(2, byteArrayInputStream);
+                    int d4 = (int) voe.d(1, byteArrayInputStream);
+                    if (d4 != 6 && d4 != 7) {
+                        while (d4 > 0) {
+                            voe.d(1, byteArrayInputStream);
+                            int i9 = i2;
+                            int i10 = i4;
+                            for (int d5 = (int) voe.d(1, byteArrayInputStream); d5 > 0; d5--) {
+                                voe.d(2, byteArrayInputStream);
                             }
+                            d4--;
+                            i2 = i9;
+                            i4 = i10;
                         }
                     }
+                    d3--;
+                    i2 = i2;
+                    i4 = i4;
                 }
-                return;
+            }
+            int i11 = i2;
+            int i12 = i4;
+            if (byteArrayInputStream.available() != i7) {
+                llb.g("Read too much data during profile line parse");
+                return null;
+            }
+            lf3Var.h = c(byteArrayInputStream, lf3Var.e);
+            BitSet valueOf = BitSet.valueOf(voe.b((((i6 << 1) + 7) & (-8)) / 8, byteArrayInputStream));
+            for (int i13 = i11; i13 < i6; i13++) {
+                int i14 = valueOf.get(i13) ? 2 : i11;
+                if (valueOf.get(i13 + i6)) {
+                    i14 |= 4;
+                }
+                if (i14 != 0) {
+                    Integer num = (Integer) treeMap.get(Integer.valueOf(i13));
+                    if (num == null) {
+                        num = Integer.valueOf(i11);
+                    }
+                    treeMap.put(Integer.valueOf(i13), Integer.valueOf(num.intValue() | i14));
+                }
+            }
+            i4 = i12 + 1;
+            i2 = i11;
+        }
+        return lf3VarArr;
+    }
+
+    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, lf3[] lf3VarArr) {
+        int i;
+        ArrayList arrayList;
+        int length;
+        byte[] bArr2 = tld.a;
+        int i2 = 0;
+        if (!Arrays.equals(bArr, bArr2)) {
+            byte[] bArr3 = tld.b;
+            if (Arrays.equals(bArr, bArr3)) {
+                byte[] a2 = a(lf3VarArr, bArr3);
+                voe.e(byteArrayOutputStream, lf3VarArr.length, 1);
+                voe.e(byteArrayOutputStream, a2.length, 4);
+                byte[] a3 = voe.a(a2);
+                voe.e(byteArrayOutputStream, a3.length, 4);
+                byteArrayOutputStream.write(a3);
+                return true;
+            }
+            byte[] bArr4 = tld.d;
+            if (Arrays.equals(bArr, bArr4)) {
+                voe.e(byteArrayOutputStream, lf3VarArr.length, 1);
+                for (lf3 lf3Var : lf3VarArr) {
+                    int size = lf3Var.i.size() << 2;
+                    String b2 = b(bArr4, lf3Var.a, lf3Var.b);
+                    Charset charset = StandardCharsets.UTF_8;
+                    voe.f(byteArrayOutputStream, b2.getBytes(charset).length);
+                    voe.f(byteArrayOutputStream, lf3Var.h.length);
+                    voe.e(byteArrayOutputStream, size, 4);
+                    voe.e(byteArrayOutputStream, lf3Var.c, 4);
+                    byteArrayOutputStream.write(b2.getBytes(charset));
+                    Iterator it = lf3Var.i.keySet().iterator();
+                    while (it.hasNext()) {
+                        voe.f(byteArrayOutputStream, ((Integer) it.next()).intValue());
+                        voe.f(byteArrayOutputStream, 0);
+                    }
+                    for (int i3 : lf3Var.h) {
+                        voe.f(byteArrayOutputStream, i3);
+                    }
+                }
+                return true;
+            }
+            byte[] bArr5 = tld.c;
+            if (Arrays.equals(bArr, bArr5)) {
+                byte[] a4 = a(lf3VarArr, bArr5);
+                voe.e(byteArrayOutputStream, lf3VarArr.length, 1);
+                voe.e(byteArrayOutputStream, a4.length, 4);
+                byte[] a5 = voe.a(a4);
+                voe.e(byteArrayOutputStream, a5.length, 4);
+                byteArrayOutputStream.write(a5);
+                return true;
+            }
+            byte[] bArr6 = tld.e;
+            if (!Arrays.equals(bArr, bArr6)) {
+                return false;
+            }
+            voe.f(byteArrayOutputStream, lf3VarArr.length);
+            for (lf3 lf3Var2 : lf3VarArr) {
+                String str = lf3Var2.a;
+                TreeMap treeMap = lf3Var2.i;
+                String b3 = b(bArr6, str, lf3Var2.b);
+                Charset charset2 = StandardCharsets.UTF_8;
+                voe.f(byteArrayOutputStream, b3.getBytes(charset2).length);
+                voe.f(byteArrayOutputStream, treeMap.size());
+                voe.f(byteArrayOutputStream, lf3Var2.h.length);
+                voe.e(byteArrayOutputStream, lf3Var2.c, 4);
+                byteArrayOutputStream.write(b3.getBytes(charset2));
+                Iterator it2 = treeMap.keySet().iterator();
+                while (it2.hasNext()) {
+                    voe.f(byteArrayOutputStream, ((Integer) it2.next()).intValue());
+                }
+                for (int i4 : lf3Var2.h) {
+                    voe.f(byteArrayOutputStream, i4);
+                }
+            }
+            return true;
+        }
+        ArrayList arrayList2 = new ArrayList(3);
+        ArrayList arrayList3 = new ArrayList(3);
+        ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+        try {
+            voe.f(byteArrayOutputStream2, lf3VarArr.length);
+            int i5 = 2;
+            for (lf3 lf3Var3 : lf3VarArr) {
+                voe.e(byteArrayOutputStream2, lf3Var3.c, 4);
+                voe.e(byteArrayOutputStream2, lf3Var3.d, 4);
+                voe.e(byteArrayOutputStream2, lf3Var3.g, 4);
+                String b4 = b(bArr2, lf3Var3.a, lf3Var3.b);
+                Charset charset3 = StandardCharsets.UTF_8;
+                int length2 = b4.getBytes(charset3).length;
+                voe.f(byteArrayOutputStream2, length2);
+                i5 = i5 + 14 + length2;
+                byteArrayOutputStream2.write(b4.getBytes(charset3));
+            }
+            byte[] byteArray = byteArrayOutputStream2.toByteArray();
+            if (i5 != byteArray.length) {
+                throw new IllegalStateException("Expected size " + i5 + ", does not match actual size " + byteArray.length);
+            }
+            z7d z7dVar = new z7d(1, false, byteArray);
+            byteArrayOutputStream2.close();
+            arrayList2.add(z7dVar);
+            ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
+            int i6 = 0;
+            int i7 = 0;
+            while (i6 < lf3VarArr.length) {
+                try {
+                    lf3 lf3Var4 = lf3VarArr[i6];
+                    voe.f(byteArrayOutputStream3, i6);
+                    voe.f(byteArrayOutputStream3, lf3Var4.e);
+                    i7 = i7 + 4 + (lf3Var4.e << 1);
+                    int[] iArr = lf3Var4.h;
+                    int length3 = iArr.length;
+                    int i8 = i2;
+                    while (i2 < length3) {
+                        int i9 = iArr[i2];
+                        voe.f(byteArrayOutputStream3, i9 - i8);
+                        i2++;
+                        i8 = i9;
+                    }
+                    i6++;
+                    i2 = 0;
+                } finally {
+                }
+            }
+            int i10 = 2;
+            byte[] byteArray2 = byteArrayOutputStream3.toByteArray();
+            if (i7 != byteArray2.length) {
+                throw new IllegalStateException("Expected size " + i7 + ", does not match actual size " + byteArray2.length);
+            }
+            z7d z7dVar2 = new z7d(3, true, byteArray2);
+            byteArrayOutputStream3.close();
+            arrayList2.add(z7dVar2);
+            byteArrayOutputStream3 = new ByteArrayOutputStream();
+            int i11 = 0;
+            int i12 = 0;
+            while (i11 < lf3VarArr.length) {
+                try {
+                    lf3 lf3Var5 = lf3VarArr[i11];
+                    Iterator it3 = lf3Var5.i.entrySet().iterator();
+                    int i13 = 0;
+                    while (it3.hasNext()) {
+                        i13 |= ((Integer) ((Map.Entry) it3.next()).getValue()).intValue();
+                    }
+                    ByteArrayOutputStream byteArrayOutputStream4 = new ByteArrayOutputStream();
+                    try {
+                        k(byteArrayOutputStream4, lf3Var5);
+                        byte[] byteArray3 = byteArrayOutputStream4.toByteArray();
+                        byteArrayOutputStream4.close();
+                        byteArrayOutputStream4 = new ByteArrayOutputStream();
+                        try {
+                            l(byteArrayOutputStream4, lf3Var5);
+                            byte[] byteArray4 = byteArrayOutputStream4.toByteArray();
+                            byteArrayOutputStream4.close();
+                            voe.f(byteArrayOutputStream3, i11);
+                            int length4 = byteArray3.length + 2 + byteArray4.length;
+                            int i14 = i12 + 6;
+                            ArrayList arrayList4 = arrayList3;
+                            voe.e(byteArrayOutputStream3, length4, 4);
+                            voe.f(byteArrayOutputStream3, i13);
+                            byteArrayOutputStream3.write(byteArray3);
+                            byteArrayOutputStream3.write(byteArray4);
+                            i12 = i14 + length4;
+                            i11++;
+                            arrayList3 = arrayList4;
+                        } finally {
+                        }
+                    } finally {
+                    }
+                } finally {
+                }
+            }
+            ArrayList arrayList5 = arrayList3;
+            byte[] byteArray5 = byteArrayOutputStream3.toByteArray();
+            if (i12 != byteArray5.length) {
+                throw new IllegalStateException("Expected size " + i12 + ", does not match actual size " + byteArray5.length);
+            }
+            z7d z7dVar3 = new z7d(4, true, byteArray5);
+            byteArrayOutputStream3.close();
+            arrayList2.add(z7dVar3);
+            long size2 = 12 + (arrayList2.size() << 4);
+            voe.e(byteArrayOutputStream, arrayList2.size(), 4);
+            int i15 = 0;
+            while (i15 < arrayList2.size()) {
+                z7d z7dVar4 = (z7d) arrayList2.get(i15);
+                int i16 = z7dVar4.a;
+                byte[] bArr7 = z7dVar4.b;
+                if (i16 == 1) {
+                    i = 0;
+                } else if (i16 == i10) {
+                    i = 1;
+                } else if (i16 == 3) {
+                    i = 2;
+                } else if (i16 == 4) {
+                    i = 3;
+                } else {
+                    if (i16 != 5) {
+                        throw null;
+                    }
+                    i = 4;
+                }
+                voe.e(byteArrayOutputStream, i, 4);
+                voe.e(byteArrayOutputStream, size2, 4);
+                if (z7dVar4.c) {
+                    long length5 = bArr7.length;
+                    byte[] a6 = voe.a(bArr7);
+                    arrayList = arrayList5;
+                    arrayList.add(a6);
+                    voe.e(byteArrayOutputStream, a6.length, 4);
+                    voe.e(byteArrayOutputStream, length5, 4);
+                    length = a6.length;
+                } else {
+                    arrayList = arrayList5;
+                    arrayList.add(bArr7);
+                    voe.e(byteArrayOutputStream, bArr7.length, 4);
+                    voe.e(byteArrayOutputStream, 0L, 4);
+                    length = bArr7.length;
+                }
+                size2 += length;
+                i15++;
+                arrayList5 = arrayList;
+                i10 = 2;
+            }
+            ArrayList arrayList6 = arrayList5;
+            for (int i17 = 0; i17 < arrayList6.size(); i17++) {
+                byteArrayOutputStream.write((byte[]) arrayList6.get(i17));
+            }
+            return true;
+        } finally {
+            try {
+                byteArrayOutputStream2.close();
+                throw th;
+            } catch (Throwable th) {
+                th.addSuppressed(th);
+            }
+        }
+    }
+
+    public static void j(ByteArrayOutputStream byteArrayOutputStream, lf3 lf3Var, String str) {
+        Charset charset = StandardCharsets.UTF_8;
+        voe.f(byteArrayOutputStream, str.getBytes(charset).length);
+        voe.f(byteArrayOutputStream, lf3Var.e);
+        voe.e(byteArrayOutputStream, lf3Var.f, 4);
+        voe.e(byteArrayOutputStream, lf3Var.c, 4);
+        voe.e(byteArrayOutputStream, lf3Var.g, 4);
+        byteArrayOutputStream.write(str.getBytes(charset));
+    }
+
+    public static void k(ByteArrayOutputStream byteArrayOutputStream, lf3 lf3Var) {
+        byte[] bArr = new byte[(((lf3Var.g << 1) + 7) & (-8)) / 8];
+        for (Map.Entry entry : lf3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            int intValue2 = ((Integer) entry.getValue()).intValue();
+            if ((intValue2 & 2) != 0) {
+                int i = intValue / 8;
+                bArr[i] = (byte) (bArr[i] | (1 << (intValue % 8)));
+            }
+            if ((intValue2 & 4) != 0) {
+                int i2 = intValue + lf3Var.g;
+                int i3 = i2 / 8;
+                bArr[i3] = (byte) (bArr[i3] | (1 << (i2 % 8)));
+            }
+        }
+        byteArrayOutputStream.write(bArr);
+    }
+
+    public static void l(ByteArrayOutputStream byteArrayOutputStream, lf3 lf3Var) {
+        int i = 0;
+        for (Map.Entry entry : lf3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            if ((((Integer) entry.getValue()).intValue() & 1) != 0) {
+                voe.f(byteArrayOutputStream, intValue - i);
+                voe.f(byteArrayOutputStream, 0);
+                i = intValue;
+            }
         }
     }
 }

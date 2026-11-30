@@ -1,41 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class eve implements r1f {
-    public static final eve b = new eve(0);
-    public final /* synthetic */ byte a;
+public final class eve extends jbe {
+    private static final eve zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
-    public /* synthetic */ eve(byte b2) {
-        this.a = b2;
+    static {
+        eve eveVar = new eve();
+        zzb = eveVar;
+        jbe.k(eve.class, eveVar);
     }
 
-    @Override // r1f
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return bve.class.isAssignableFrom(cls);
-            default:
-                return false;
+    @Override // jbe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // r1f
-    public final g4f zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!bve.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (g4f) bve.f(cls.asSubclass(bve.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+        if (i2 == 2) {
+            return new bke(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
+        if (i2 == 3) {
+            return new eve();
+        }
+        if (i2 == 4) {
+            return new kyd(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

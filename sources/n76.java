@@ -1,79 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class n76 extends qoa {
-    public final p76 N0;
-    public final Paint O0;
-    public t76 P0;
+public final class n76 extends jc0 {
+    public final /* synthetic */ c81 e;
 
-    public n76(Context context) {
-        super(context);
-        this.N0 = new p76(this);
-        this.O0 = new Paint(1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n76(c81 c81Var, Context context) {
+        super(context, false);
+        this.e = c81Var;
     }
 
-    private int getLinkColor() {
-        return en2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
-    }
-
-    @Override // qoa, android.view.View
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.O0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        }
-        super.onDraw(canvas);
-        if (isClickable() && this.N0.g(canvas)) {
-            invalidate();
-        }
-    }
-
-    @Override // qoa, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        p76 p76Var = this.N0;
-        if (p76Var != null) {
-            if (motionEvent.getAction() == 0) {
-                t76 t76Var = new t76(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                t76Var.d(getLinkColor());
-                this.P0 = t76Var;
-                p76Var.a(t76Var, null);
-                i76 b = this.P0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                gl.e3(new c76(this, t76Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                p76Var.e(true);
-                if (this.P0 != null) {
-                    performClick();
-                }
-                this.P0 = null;
-                return true;
-            }
-            if (motionEvent.getAction() == 3) {
-                p76Var.e(true);
-                this.P0 = null;
-                return true;
-            }
-        }
-        return this.P0 != null || super.onTouchEvent(motionEvent);
+    @Override // jc0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(Math.min(3, ((p76) this.e.d).x) == 0 ? 0 : dp1.h(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

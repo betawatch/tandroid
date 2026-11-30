@@ -1,29 +1,43 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ygc {
+    public float a;
+    public float b;
+    public float c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ygc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoCapturerDevice b;
-
-    public /* synthetic */ ygc(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
+    public ygc(float f) {
+        d(f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                break;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                break;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float A = se4.A(this.c, f2, f, f2);
+        if (this.a == A) {
+            return false;
         }
+        this.a = A;
+        return true;
+    }
+
+    public final boolean b(float f) {
+        return this.c != f;
+    }
+
+    public final void c(boolean z) {
+        if (!z) {
+            this.b = this.a;
+            return;
+        }
+        float f = this.c;
+        this.a = f;
+        this.b = f;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

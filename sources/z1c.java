@@ -1,49 +1,74 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z1c extends View {
-    public final HashMap a;
-    public final /* synthetic */ a2c b;
+public abstract class z1c extends View {
+    public final a2c a;
+    public ngc b;
+    public final trb c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z1c(a2c a2cVar, Activity activity) {
-        super(activity);
-        this.b = a2cVar;
-        this.a = new HashMap();
+    public z1c(int i, trb trbVar, Context context) {
+        super(context);
+        this.c = trbVar;
+        a2c a2cVar = new a2c(i, this, trbVar, false);
+        this.a = a2cVar;
+        a2cVar.s = new y1c(this, (byte) 0);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        trb trbVar = this.c;
+        if (trbVar != null) {
+            trbVar.b(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        } else {
+            xrb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        }
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        k2c k2cVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(64.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < k2cVar.b.size(); i5++) {
-            if (k2cVar.b.get(i5) != null && ((b2c) k2cVar.b.get(i5)).c != null) {
-                String str = ((b2c) k2cVar.b.get(i5)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    bool = Boolean.valueOf(pqb.A0[0].measureText(str) <= ((float) (((size - gl.M(sc6.a0 ? 18.0f : (k2cVar.isInPreviewMode() ? 11 : 50) + 4)) - (sc6.a0 ? gl.M((k2cVar.isInPreviewMode() ? 11 : 50) + 13) : gl.M(22.0f))) - ((int) Math.ceil((double) pqb.H0.measureText("00:00"))))));
-                    hashMap.put(str, bool);
-                }
-                int M2 = gl.M((!bool.booleanValue() ? 20 : 0) + 64);
-                if (((b2c) k2cVar.b.get(i5)).c.id == 1) {
-                    M = M2;
-                }
-                if (((b2c) k2cVar.b.get(i5)).c.hidden) {
-                    i3++;
-                }
-                i4 += M2;
-            }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(33.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
+    }
+
+    public void set(a77 a77Var) {
+        a2c a2cVar = this.a;
+        a2cVar.e(a77Var);
+        if (isAttachedToWindow()) {
+            a2cVar.a();
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((k2cVar.O.getMeasuredHeight() - k2cVar.O.getPaddingTop()) - k2cVar.O.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
+    }
+
+    public void setBackgroundHeight(int i) {
+        this.d = i;
+    }
+
+    public void setOnTopicClickListener(ngc ngcVar) {
+        this.b = ngcVar;
     }
 }

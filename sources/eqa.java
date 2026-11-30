@@ -1,60 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public class eqa extends b66 {
-    public final t43 r;
-    public int s;
-    public float t;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class eqa implements p84 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public int d;
+    public byte e;
+    public r84 f;
+    public v5c g;
 
-    public eqa(Context context) {
-        super(context);
-        this.r = t43.f;
-        this.t = 1.0f;
+    public eqa(int i, int i2, String str) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
     }
 
-    @Override // b66, ja9
-    public final void g(View view, ia9 ia9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            ia9Var.b(-j, -k, m, this.r);
+    @Override // p84
+    public final int b(q84 q84Var, w11 w11Var) {
+        byte b = this.e;
+        if (b != 1) {
+            if (b == 2) {
+                return -1;
+            }
+            llb.c();
+            return 0;
         }
-        gl.e3(new uh6((Object) this, (byte) 28), Math.max(0, m));
-    }
-
-    @Override // b66
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // b66
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // b66
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), ep7.f2) * this.t);
-    }
-
-    @Override // b66
-    public final void q(ia9 ia9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            ia9Var.d = this.a;
-            h();
-            return;
+        v5c v5cVar = this.g;
+        v5cVar.getClass();
+        int f = v5cVar.f(q84Var, 1024, true);
+        if (f != -1) {
+            this.d += f;
+            return 0;
         }
-        ja9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        ia9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+        this.e = (byte) 2;
+        this.g.a(0L, 1, this.d, 0, null);
+        this.d = 0;
+        return 0;
+    }
+
+    @Override // p84
+    public final boolean c(q84 q84Var) {
+        int i = this.b;
+        int i2 = this.a;
+        u0f.p((i2 == -1 || i == -1) ? false : true);
+        i18 i18Var = new i18(i);
+        ((ob3) q84Var).d(i18Var.a, 0, i, false);
+        return i18Var.H() == i2;
+    }
+
+    @Override // p84
+    public final void d(long j, long j2) {
+        if (j == 0 || this.e == 1) {
+            this.e = (byte) 1;
+            this.d = 0;
+        }
+    }
+
+    @Override // p84
+    public final List e() {
+        qq5 qq5Var = sq5.b;
+        return yc9.e;
+    }
+
+    @Override // p84
+    public final void f(r84 r84Var) {
+        this.f = r84Var;
+        v5c e0 = r84Var.e0(1024, 4);
+        this.g = e0;
+        mp4 mp4Var = new mp4();
+        String str = this.c;
+        mp4Var.r = oi7.n(str);
+        mp4Var.s = oi7.n(str);
+        irb.w(mp4Var, e0);
+        this.f.C();
+        this.f.m0(new gqa());
+        this.e = (byte) 1;
+    }
+
+    @Override // p84
+    public final p84 a() {
+        return this;
+    }
+
+    @Override // p84
+    public final void release() {
     }
 }

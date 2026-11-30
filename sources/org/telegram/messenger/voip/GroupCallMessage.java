@@ -3,7 +3,7 @@ package org.telegram.messenger.voip;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public class GroupCallMessage {
     private static final int FLAG_IS_OUT = 1;
@@ -17,7 +17,7 @@ public class GroupCallMessage {
     public final TLRPC.TL_textWithEntities message;
     public final long randomId;
     public final long reactionAnimatedEmojiId;
-    public final e79 visibleReaction;
+    public final k89 visibleReaction;
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0036  */
     /* JADX WARN: Removed duplicated region for block: B:14:0x0040  */
@@ -27,7 +27,7 @@ public class GroupCallMessage {
     public GroupCallMessage(int i, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
         long j3;
         TLRPC.TL_availableReaction tL_availableReaction;
-        e79 c;
+        k89 c;
         this.currentAccount = i;
         this.fromId = j;
         this.randomId = j2;
@@ -38,12 +38,12 @@ public class GroupCallMessage {
             if (messageEntity instanceof TLRPC.TL_messageEntityCustomEmoji) {
                 j3 = ((TLRPC.TL_messageEntityCustomEmoji) messageEntity).document_id;
                 if (j3 == 0) {
-                    c = new e79();
+                    c = new k89();
                     c.g = j3;
                     c.h = j3;
                 } else {
                     ArrayList<TLRPC.MessageEntity> arrayList2 = tL_textWithEntities.entities;
-                    c = ((arrayList2 == null || arrayList2.isEmpty()) && (tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(i).r.get(tL_textWithEntities.text)) != null) ? e79.c(tL_availableReaction) : null;
+                    c = ((arrayList2 == null || arrayList2.isEmpty()) && (tL_availableReaction = (TLRPC.TL_availableReaction) qu6.d0(i).r.get(tL_textWithEntities.text)) != null) ? k89.c(tL_availableReaction) : null;
                 }
                 this.reactionAnimatedEmojiId = j3;
                 this.visibleReaction = c;
@@ -57,19 +57,19 @@ public class GroupCallMessage {
     }
 
     public boolean isOut() {
-        return svd.a(this.flags, 1);
+        return uxd.a(this.flags, 1);
     }
 
     public boolean isSendConfirmed() {
-        return svd.a(this.flags, 8);
+        return uxd.a(this.flags, 8);
     }
 
     public boolean isSendDelayed() {
-        return svd.a(this.flags, 2);
+        return uxd.a(this.flags, 2);
     }
 
     public boolean isSendError() {
-        return svd.a(this.flags, 4);
+        return uxd.a(this.flags, 4);
     }
 
     public void notifyStateUpdate() {
@@ -84,19 +84,19 @@ public class GroupCallMessage {
     }
 
     public void setIsOut(boolean z) {
-        this.flags = svd.b(this.flags, 1, z);
+        this.flags = uxd.b(this.flags, 1, z);
     }
 
     public void setIsSendConfirmed(boolean z) {
-        this.flags = svd.b(this.flags, 8, z);
+        this.flags = uxd.b(this.flags, 8, z);
     }
 
     public void setIsSendDelayed(boolean z) {
-        this.flags = svd.b(this.flags, 2, z);
+        this.flags = uxd.b(this.flags, 2, z);
     }
 
     public void setIsSendError(boolean z) {
-        this.flags = svd.b(this.flags, 4, z);
+        this.flags = uxd.b(this.flags, 4, z);
     }
 
     public void subscribeToStateUpdates(Runnable runnable) {

@@ -1,39 +1,106 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u18 implements RequestDelegate {
+public final class u18 extends d6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z28 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ u18(z28 z28Var, byte b) {
+    public /* synthetic */ u18(e eVar, Object obj, byte b) {
         this.a = b;
-        this.b = z28Var;
+        this.c = eVar;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // d6
+    public final void b(int i) {
         byte b = this.a;
-        z28 z28Var = this.b;
+        byte b2 = 22;
+        Object obj = this.b;
+        int i2 = 0;
+        e eVar = this.c;
         switch (b) {
             case 0:
-                z28Var.getClass();
-                gl.d3(new oe7((Object) z28Var, (Object) tL_error, (Object) tLObject, (byte) 22));
-                break;
-            case 1:
-                z28Var.getClass();
-                gl.d3(new an7(z28Var, tL_error, (byte) 26));
-                break;
-            case 2:
-                z28Var.getClass();
-                gl.d3(new q18(z28Var, (byte) 5));
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (i != -1) {
+                    if (i == 1) {
+                        passcodeActivity.E = !passcodeActivity.E;
+                        hl.e3(new co7(this, (a8) obj, b2), 150L);
+                        passcodeActivity.h.setText("");
+                        yk2[] yk2VarArr = passcodeActivity.n.f;
+                        int length = yk2VarArr.length;
+                        while (i2 < length) {
+                            yk2VarArr[i2].setText("");
+                            i2++;
+                        }
+                        passcodeActivity.x0();
+                        break;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                    break;
+                }
                 break;
             default:
-                gl.d3(new an7(z28Var, tLObject, (byte) 25));
+                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
+                ArrayList arrayList = proxyListActivity.F;
+                if (i == -1) {
+                    if (!arrayList.isEmpty()) {
+                        proxyListActivity.a.F();
+                        break;
+                    } else {
+                        proxyListActivity.finishFragment();
+                        break;
+                    }
+                } else if (i == 0) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
+                    String M0 = xd6.M0(arrayList.size() > 1 ? 2131751467 : 2131751468, null);
+                    id idVar = alertDialog$Builder.a;
+                    idVar.U = M0;
+                    alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                    idVar.S = xd6.M0(2131751466, null);
+                    alertDialog$Builder.j(xd6.M0(2131751555, null), new o28(this, (byte) 22));
+                    proxyListActivity.showDialog(idVar);
+                    TextView textView = (TextView) idVar.c(-1);
+                    if (textView != null) {
+                        vsb.X(textView, xrb.q7, null);
+                        break;
+                    }
+                } else if (i == 1) {
+                    StringBuilder sb = new StringBuilder();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj2 = arrayList.get(i2);
+                        i2++;
+                        pia piaVar = (pia) obj2;
+                        if (sb.length() > 0) {
+                            sb.append("\n\n");
+                        }
+                        sb.append(piaVar.a.e());
+                    }
+                    Intent intent = new Intent("android.intent.action.SEND");
+                    intent.setType("text/plain");
+                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
+                    Intent createChooser = Intent.createChooser(intent, xd6.M0(arrayList.size() > 1 ? 2131745177 : 2131745178, null));
+                    createChooser.setFlags(TLObject.FLAG_28);
+                    ((Context) obj).startActivity(createChooser);
+                    s20 s20Var = proxyListActivity.a;
+                    if (s20Var != null) {
+                        s20Var.F();
+                        break;
+                    }
+                }
                 break;
         }
     }

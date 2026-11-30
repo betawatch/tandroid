@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class i90 extends f03 {
+public final class i90 extends g03 {
     public final j90 a;
     public final String b;
     public final String c;
@@ -19,10 +19,10 @@ public final class i90 extends f03 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof f03)) {
+        if (!(obj instanceof g03)) {
             return false;
         }
-        i90 i90Var = (i90) ((f03) obj);
+        i90 i90Var = (i90) ((g03) obj);
         return this.a.equals(i90Var.a) && this.b.equals(i90Var.b) && this.c.equals(i90Var.c) && this.d == i90Var.d;
     }
 
@@ -40,6 +40,6 @@ public final class i90 extends f03 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return uv6.p(sb, this.d, "}");
+        return uv6.q(sb, this.d, "}");
     }
 }

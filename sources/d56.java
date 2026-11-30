@@ -1,65 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class d56 {
+    private static final /* synthetic */ d56[] $VALUES;
+    public static final b56 Companion;
+    public static final d56 ON_ANY;
+    public static final d56 ON_CREATE;
+    public static final d56 ON_DESTROY;
+    public static final d56 ON_PAUSE;
+    public static final d56 ON_RESUME;
+    public static final d56 ON_START;
+    public static final d56 ON_STOP;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class d56 extends View {
-    public final /* synthetic */ byte a = 1;
-    public final Paint b;
-    public final Drawable c;
-
-    public d56(Context context, Context context2) {
-        super(context);
-        this.b = new Paint(1);
-        this.c = context2.getDrawable(R.drawable.large_ads_info).mutate();
+    static {
+        d56 d56Var = new d56("ON_CREATE", 0);
+        ON_CREATE = d56Var;
+        d56 d56Var2 = new d56("ON_START", 1);
+        ON_START = d56Var2;
+        d56 d56Var3 = new d56("ON_RESUME", 2);
+        ON_RESUME = d56Var3;
+        d56 d56Var4 = new d56("ON_PAUSE", 3);
+        ON_PAUSE = d56Var4;
+        d56 d56Var5 = new d56("ON_STOP", 4);
+        ON_STOP = d56Var5;
+        d56 d56Var6 = new d56("ON_DESTROY", 5);
+        ON_DESTROY = d56Var6;
+        d56 d56Var7 = new d56("ON_ANY", 6);
+        ON_ANY = d56Var7;
+        $VALUES = new d56[]{d56Var, d56Var2, d56Var3, d56Var4, d56Var5, d56Var6, d56Var7};
+        Companion = new b56();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.b;
-        Drawable drawable = this.c;
-        switch (b) {
-            case 0:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
-                en8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(2.0f), en8.d().e());
-                float M = gl.M(18.0f) / 2.0f;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                break;
+    public static d56 valueOf(String str) {
+        return (d56) Enum.valueOf(d56.class, str);
+    }
+
+    public static d56[] values() {
+        return (d56[]) $VALUES.clone();
+    }
+
+    public final e56 a() {
+        switch (c56.a[ordinal()]) {
+            case 1:
+            case 2:
+                return e56.c;
+            case 3:
+            case 4:
+                return e56.d;
+            case 5:
+                return e56.e;
+            case 6:
+                return e56.a;
             default:
-                float width = getWidth();
-                float height = getHeight();
-                if (paint.getShader() == null) {
-                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
-                }
-                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
-                int min = (int) (Math.min(width, height) * 0.68f);
-                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                float f = min;
-                drawable.setBounds(((int) (width - f)) / 2, ((int) (height - f)) / 2, ((int) (width + f)) / 2, ((int) (height + f)) / 2);
-                drawable.draw(canvas);
-                break;
+                throw new IllegalArgumentException(this + " has no target state");
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d56(Context context, Paint paint, Drawable drawable) {
-        super(context);
-        this.b = paint;
-        this.c = drawable;
     }
 }

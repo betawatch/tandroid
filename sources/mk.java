@@ -1,176 +1,85 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+import org.webrtc.TextureBufferImpl;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mk implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mk implements Callable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
 
-    public /* synthetic */ mk(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ mk(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        VideoFrame.I420Buffer lambda$toI420$1;
         byte b = this.a;
-        int i = 0;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        boolean z = true;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ImageView imageView = (ImageView) obj3;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) obj2;
-                Drawable drawable = (Drawable) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs = Math.abs(floatValue - 0.5f) + 0.5f;
-                imageView.setScaleX(abs);
-                imageView.setScaleY(abs);
-                if (floatValue >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    imageView.setImageDrawable(drawable);
-                    break;
+                try {
+                    return (Boolean) ((rk) obj).run();
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    return Boolean.FALSE;
                 }
-                break;
             case 1:
-                hb2 hb2Var = (hb2) obj3;
-                lc2 lc2Var = (lc2) obj2;
-                ec2 ec2Var = (ec2) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                boolean z = hb2Var.l;
-                int i2 = hb2Var.s;
-                if (z) {
-                    lc2Var.h0 = (-i2) * floatValue2;
-                    lc2Var.i0 = (-hb2Var.t) * floatValue2;
-                    lc2Var.k0 = (-hb2Var.u) * floatValue2;
-                    lc2Var.j0 = (-hb2Var.v) * floatValue2;
-                } else {
-                    lc2Var.h0 = ((-i2) * floatValue2) - ec2Var.getAnimationOffsetX();
-                    lc2Var.i0 = ((-hb2Var.t) * floatValue2) - ec2Var.getAnimationOffsetX();
-                    lc2Var.k0 = ((-hb2Var.u) * floatValue2) - ec2Var.getTranslationY();
-                    lc2Var.j0 = ((-hb2Var.v) * floatValue2) - ec2Var.getTranslationY();
+                iz2 iz2Var = (iz2) ((bd1) obj).f;
+                iz2Var.getClass();
+                wz6.w();
+                uh2 uh2Var = iz2Var.c;
+                ie4 ie4Var = (ie4) uh2Var.c;
+                String str = (String) uh2Var.b;
+                if (new File((File) ie4Var.c, str).exists()) {
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
+                    }
+                    new File((File) ((ie4) uh2Var.c).c, str).delete();
+                } else if (iz2Var.e() == null || !iz2Var.j.c()) {
+                    z = false;
                 }
-                ec2Var.invalidate();
-                break;
+                return Boolean.valueOf(z);
             case 2:
-                yz5 yz5Var = (yz5) obj3;
-                ViewGroup viewGroup = (ViewGroup) obj2;
-                ViewGroup viewGroup2 = (ViewGroup) obj;
-                yz5Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yz5Var.P0.invalidate();
-                yz5Var.M0.invalidate();
-                yz5Var.N0.invalidate();
-                while (i < yz5Var.P0.getChildCount()) {
-                    yz5Var.P0.getChildAt(i).setAlpha(((i == yz5Var.R0 ? yz5Var.S0 : i == yz5Var.Q0 ? 1.0f - yz5Var.S0 : 0.0f) * 0.4f) + 0.6f);
-                    i++;
-                }
-                float interpolation = t43.f.getInterpolation(yz5Var.S0);
-                if (viewGroup != null && viewGroup2 != null) {
-                    float f = 1.0f - interpolation;
-                    float f2 = (f * 0.4f) + 0.6f;
-                    viewGroup.setScaleX(f2);
-                    viewGroup.setScaleY(f2);
-                    viewGroup.setTranslationY((Math.min(interpolation, 0.25f) * gl.M(16.0f)) / 0.25f);
-                    viewGroup.setAlpha(1.0f - (Math.min(interpolation, 0.25f) / 0.25f));
-                    float f3 = (interpolation * 0.4f) + 0.6f;
-                    viewGroup2.setScaleX(f3);
-                    viewGroup2.setScaleY(f3);
-                    viewGroup2.setTranslationY((Math.min(f, 0.25f) * (-gl.M(16.0f))) / 0.25f);
-                    viewGroup2.setAlpha(1.0f - (Math.min(f, 0.25f) / 0.25f));
-                    break;
-                }
-                break;
+                return new gx5((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                az7 az7Var = (az7) obj3;
-                ViewGroup viewGroup3 = (ViewGroup) obj2;
-                ViewGroup viewGroup4 = (ViewGroup) obj;
-                az7Var.K0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                az7Var.G0.invalidate();
-                az7Var.D0.invalidate();
-                az7Var.E0.invalidate();
-                while (i < az7Var.G0.getChildCount()) {
-                    az7Var.G0.getChildAt(i).setAlpha(((i == az7Var.J0 ? az7Var.K0 : i == az7Var.I0 ? 1.0f - az7Var.K0 : 0.0f) * 0.4f) + 0.6f);
-                    i++;
-                }
-                float interpolation2 = t43.f.getInterpolation(az7Var.K0);
-                if (viewGroup3 != null && viewGroup4 != null) {
-                    float f4 = 1.0f - interpolation2;
-                    float f5 = (f4 * 0.4f) + 0.6f;
-                    viewGroup3.setScaleX(f5);
-                    viewGroup3.setScaleY(f5);
-                    viewGroup3.setTranslationY((Math.min(interpolation2, 0.25f) * gl.M(16.0f)) / 0.25f);
-                    viewGroup3.setAlpha(1.0f - (Math.min(interpolation2, 0.25f) / 0.25f));
-                    float f6 = (interpolation2 * 0.4f) + 0.6f;
-                    viewGroup4.setScaleX(f6);
-                    viewGroup4.setScaleY(f6);
-                    viewGroup4.setTranslationY((Math.min(f4, 0.25f) * (-gl.M(16.0f))) / 0.25f);
-                    viewGroup4.setAlpha(1.0f - (Math.min(f4, 0.25f) / 0.25f));
-                    break;
-                }
-                break;
-            case 4:
-                boolean[] zArr = (boolean[]) obj;
-                m88 m88Var = ((r78) obj3).a;
-                m88Var.f3 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
-                m88Var.invalidate();
-                if (m88Var.f3 > 0.8f && !zArr[0]) {
-                    zArr[0] = true;
-                    m88Var.a3 = true;
-                    try {
-                        m88Var.performHapticFeedback(3);
-                        break;
-                    } catch (Exception unused) {
-                        return;
+                jc1 jc1Var = (jc1) ((wn4) obj).c;
+                ed3 ed3Var = (ed3) jc1Var.a;
+                ufa ufaVar = (ufa) jc1Var.c;
+                String str2 = ed3Var.a;
+                wz6.x();
+                try {
+                    HashMap b2 = ed3.b(ufaVar);
+                    cn3 cn3Var = new cn3(str2, b2);
+                    cn3Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    cn3Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    ed3.a(cn3Var, ufaVar);
+                    String concat = "Requesting settings from ".concat(str2);
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", concat, null);
                     }
-                }
-                break;
-            case 5:
-                wn8 wn8Var = (wn8) obj3;
-                tn8 tn8Var = (tn8) obj2;
-                PremiumPreviewFragment premiumPreviewFragment = wn8Var.n;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tn8Var.setAlpha(floatValue3);
-                tn8Var.setScaleX(floatValue3);
-                tn8Var.setScaleY(floatValue3);
-                float animatedFraction = ((ValueAnimator) obj).getAnimatedFraction();
-                while (i < premiumPreviewFragment.V.getChildCount()) {
-                    View childAt = premiumPreviewFragment.V.getChildAt(i);
-                    if (childAt != wn8Var.e) {
-                        childAt.setTranslationY((tn8Var.getMeasuredHeight() * animatedFraction) + (childAt == wn8Var.c ? 0.0f - (gl.M(15.0f) * animatedFraction) : (gl.M(8.0f) * animatedFraction) + 0.0f));
+                    String str3 = "Settings query params were: " + b2;
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", str3, null);
                     }
-                    i++;
+                    return ed3Var.c(cn3Var.s());
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
+                    return null;
                 }
-                break;
-            case 6:
-                znb znbVar = (znb) obj3;
-                znbVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((pr1) obj2).getEditField().setAlpha(znbVar.a);
-                ((r12) obj).invalidate();
-                break;
             default:
-                ewb ewbVar = (ewb) obj3;
-                AtomicBoolean atomicBoolean2 = (AtomicBoolean) obj2;
-                kl2 kl2Var = (kl2) obj;
-                ewbVar.getClass();
-                if (((Float) valueAnimator.getAnimatedValue()).floatValue() >= 0.5f && !atomicBoolean2.get()) {
-                    atomicBoolean2.set(true);
-                    ewbVar.setDrawable(kl2Var);
-                    break;
-                }
-                break;
+                lambda$toI420$1 = ((TextureBufferImpl) obj).lambda$toI420$1();
+                return lambda$toI420$1;
         }
     }
 }

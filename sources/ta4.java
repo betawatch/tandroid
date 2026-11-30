@@ -1,46 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ta4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ db4 c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-    public /* synthetic */ ta4(String str, db4 db4Var, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = db4Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ta4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final tk2 a;
+    public final boolean b;
+    public final boolean c;
+    public final x67 d;
+
+    public ta4(tk2 tk2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
+        x67 x67Var = new x67();
+        this.d = x67Var;
+        this.a = tk2Var;
+        this.b = z;
+        this.c = z2;
+        x67Var.p(tk2Var.a, z3);
+        TextPaint textPaint2 = new TextPaint(textPaint);
+        a(textPaint2);
+        x67Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, hl.M(100.0f)).setIncludePad(false).build();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        db4 db4Var = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                fb4 h = ab4.h(str);
-                h.b();
-                db4 db4Var2 = h.l;
-                if (db4Var2 != null && db4Var2.c == db4Var.c) {
-                    h.l = null;
-                }
-                h.b.add(db4Var);
-                h.c();
-                if (h.h) {
-                    ab4.e.cancelRunnable(h.d);
-                    h.g = false;
-                    h.h = false;
-                }
-                h.d(1000L);
-                break;
-            default:
-                fb4 h2 = ab4.h(str);
-                h2.b();
-                h2.l = db4Var;
-                h2.c();
-                break;
+    public final void a(TextPaint textPaint) {
+        textPaint.setTextSize(hl.M(qia.S0 - this.a.c));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+    }
+
+    public final int b() {
+        return hl.M(12.0f) + (this.c ? 0 : hl.M(8.0f));
+    }
+
+    public final int c() {
+        return this.d.i() + (this.b ? 0 : hl.M(8.0f));
+    }
+
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= c();
+                fontMetricsInt.top -= c();
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = b() + fontMetricsInt.descent;
+                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
+            }
         }
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return hl.M(14.0f);
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

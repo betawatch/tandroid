@@ -1,47 +1,57 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r2c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e3c b;
+public final /* synthetic */ class r2c implements rz1, qe7, qu7, ia9 {
+    public final /* synthetic */ r3c a;
 
-    public /* synthetic */ r2c(e3c e3cVar, byte b) {
-        this.a = b;
-        this.b = e3cVar;
+    public /* synthetic */ r2c(r3c r3cVar) {
+        this.a = r3cVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        e3c e3cVar = this.b;
-        switch (b) {
-            case 0:
-                e3cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e3cVar.a0 = floatValue;
-                frb frbVar = e3cVar.S;
-                frbVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                frbVar.setAlpha(floatValue);
-                frbVar.setTranslationY((1.0f - floatValue) * (-gl.M(8.0f)));
-                e3cVar.b(floatValue);
-                int M = gl.M(100.0f) + gl.m + ((int) (gl.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) e3cVar.r.getLayoutParams()).topMargin = M;
-                View view = e3cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                e3cVar.h.requestLayout();
-                break;
-            default:
-                e3cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // qu7
+    public final a7d O(View view, a7d a7dVar) {
+        int i = a7dVar.a.f(519).d;
+        r3c r3cVar = this.a;
+        r3cVar.h1 = i;
+        m3c m3cVar = r3cVar.s0;
+        if (m3cVar != null) {
+            m3cVar.setPadding(0, 0, 0, i);
         }
+        s1c s1cVar = r3cVar.n;
+        if (s1cVar != null) {
+            ((TextView) s1cVar.d).setTranslationY((-r3cVar.h1) - r3cVar.g1);
+        }
+        r3cVar.h.setTranslationY(((-r3cVar.Y0) - r3cVar.h1) - r3cVar.g1);
+        r3cVar.B0();
+        return a7d.b;
+    }
+
+    @Override // qe7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.J0(tL_error);
+    }
+
+    @Override // rz1
+    public final void e(boolean z, boolean z2) {
+        r3c r3cVar = this.a;
+        r3cVar.V0.j(r3cVar.S0.b(), z, z2);
+    }
+
+    @Override // ia9
+    public final boolean h(float f, float f2, int i, View view) {
+        return this.a.I0(view, f);
+    }
+
+    @Override // ia9
+    public final void g() {
+    }
+
+    @Override // ia9
+    public final void i(float f) {
     }
 }

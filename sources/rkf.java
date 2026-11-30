@@ -1,60 +1,15 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rkf extends ijf implements RunnableFuture {
-    public volatile x8c n;
+public final class rkf {
+    public final sef a;
+    public final Long b;
+    public final tlf c;
 
-    public rkf(Callable callable) {
-        this.n = new x8c(this, callable);
-    }
-
-    @Override // ijf
-    public final String a() {
-        x8c x8cVar = this.n;
-        return x8cVar != null ? me4.y("task=[", x8cVar.toString(), "]") : super.a();
-    }
-
-    @Override // ijf
-    public final void d() {
-        x8c x8cVar;
-        Object obj = this.a;
-        if ((obj instanceof ajf) && ((ajf) obj).a && (x8cVar = this.n) != null) {
-            sv svVar = x8c.h;
-            sv svVar2 = x8c.f;
-            Runnable runnable = (Runnable) x8cVar.get();
-            if (runnable instanceof Thread) {
-                wjf wjfVar = new wjf(x8cVar);
-                wjfVar.setExclusiveOwnerThread(Thread.currentThread());
-                if (x8cVar.compareAndSet(runnable, wjfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) x8cVar.getAndSet(svVar2)) == svVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) x8cVar.getAndSet(svVar2)) == svVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
-        }
-        this.n = null;
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        x8c x8cVar = this.n;
-        if (x8cVar != null) {
-            x8cVar.run();
-        }
-        this.n = null;
+    public /* synthetic */ rkf(jwd jwdVar) {
+        this.a = (sef) jwdVar.b;
+        this.b = (Long) jwdVar.c;
+        this.c = (tlf) jwdVar.d;
     }
 }

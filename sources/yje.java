@@ -1,70 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class yje extends c4 {
-    public static final Parcelable.Creator<yje> CREATOR = new fpe((byte) 4);
-    public final boolean a;
-    public final die b;
+public final class yje implements cu7 {
+    public static final yje a = new yje();
+    public static final ub4 b = new ub4("appId", b00.n(irb.o(ogd.class, new lfd(1))));
+    public static final ub4 c = new ub4("appVersion", b00.n(irb.o(ogd.class, new lfd(2))));
+    public static final ub4 d = new ub4("firebaseProjectId", b00.n(irb.o(ogd.class, new lfd(3))));
+    public static final ub4 e = new ub4("mlSdkVersion", b00.n(irb.o(ogd.class, new lfd(4))));
+    public static final ub4 f = new ub4("tfliteSchemaVersion", b00.n(irb.o(ogd.class, new lfd(5))));
+    public static final ub4 g = new ub4("gcmSenderId", b00.n(irb.o(ogd.class, new lfd(6))));
+    public static final ub4 h = new ub4("apiKey", b00.n(irb.o(ogd.class, new lfd(7))));
+    public static final ub4 i = new ub4("languages", b00.n(irb.o(ogd.class, new lfd(8))));
+    public static final ub4 j = new ub4("mlSdkInstanceId", b00.n(irb.o(ogd.class, new lfd(9))));
+    public static final ub4 k = new ub4("isClearcutClient", b00.n(irb.o(ogd.class, new lfd(10))));
+    public static final ub4 l = new ub4("isStandaloneMlkit", b00.n(irb.o(ogd.class, new lfd(11))));
+    public static final ub4 m = new ub4("isJsonLogging", b00.n(irb.o(ogd.class, new lfd(12))));
+    public static final ub4 n = new ub4("buildLevel", b00.n(irb.o(ogd.class, new lfd(13))));
+    public static final ub4 o = new ub4("optionalModuleVersion", b00.n(irb.o(ogd.class, new lfd(14))));
 
-    public yje(boolean z, die dieVar) {
-        this.a = z;
-        this.b = dieVar;
-    }
-
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
-            }
-            die dieVar = this.b;
-            byte[] p = dieVar == null ? null : dieVar.p();
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            wtb.j("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof yje)) {
-            return false;
-        }
-        yje yjeVar = (yje) obj;
-        return this.a == yjeVar.a && txe.a(this.b, yjeVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return me4.y("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        die dieVar = this.b;
-        a1f.c(parcel, 2, dieVar == null ? null : dieVar.p());
-        a1f.s(parcel, r);
+    @Override // x34
+    public final void a(Object obj, Object obj2) {
+        v5f v5fVar = (v5f) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, v5fVar.a);
+        du7Var.a(c, v5fVar.b);
+        du7Var.a(d, null);
+        du7Var.a(e, v5fVar.c);
+        du7Var.a(f, v5fVar.d);
+        du7Var.a(g, null);
+        du7Var.a(h, null);
+        du7Var.a(i, v5fVar.e);
+        du7Var.a(j, v5fVar.f);
+        du7Var.a(k, v5fVar.g);
+        du7Var.a(l, v5fVar.h);
+        du7Var.a(m, v5fVar.i);
+        du7Var.a(n, v5fVar.j);
+        du7Var.a(o, v5fVar.k);
     }
 }

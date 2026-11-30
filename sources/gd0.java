@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gd0 extends Drawable {
     public final Paint a;
@@ -30,9 +30,9 @@ public final class gd0 extends Drawable {
         this.i = -1;
         this.j = -9079435;
         this.k = 300.0f;
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStrokeWidth(hl.M(2.0f));
         paint2.setColor(-65536);
         this.g = z;
     }
@@ -97,30 +97,30 @@ public final class gd0 extends Drawable {
             this.c = System.currentTimeMillis();
             invalidateSelf();
         }
-        int f6 = en2.f(this.e, this.i, this.j);
+        int f6 = fn2.f(this.e, this.i, this.j);
         Paint paint = this.a;
         paint.setColor(f6);
         canvas.save();
-        canvas.translate(gl.M(24.0f) / 2.0f, gl.M(24.0f) / 2.0f);
+        canvas.translate(hl.M(24.0f) / 2.0f, hl.M(24.0f) / 2.0f);
         short s = this.l;
         if (s != 0) {
             canvas.rotate(s);
         }
         float f7 = this.e;
-        canvas.translate(-gl.M(0.66f), 0.0f);
+        canvas.translate(-hl.M(0.66f), 0.0f);
         float f8 = this.e;
         boolean z = this.b;
         if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : ep7.J2)) + 135.0f);
+            canvas.rotate((f8 * (z ? -180 : lq7.J2)) + 135.0f);
             f7 = 1.0f;
         } else {
             canvas.rotate(f8 * (z ? -225 : 135));
         }
         float f9 = 1.0f - f7;
-        canvas.drawLine(gl.M(gl.S1(-6.75f, -8.0f, f7)), 0.0f, gl.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
-        float M = gl.M(-0.25f);
-        float M2 = gl.M(gl.S1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
-        float M3 = gl.M(gl.S1(-7.25f, 0.0f, f7));
+        canvas.drawLine(hl.M(hl.S1(-6.75f, -8.0f, f7)), 0.0f, hl.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
+        float M = hl.M(-0.25f);
+        float M2 = hl.M(hl.S1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
+        float M3 = hl.M(hl.S1(-7.25f, 0.0f, f7));
         canvas.drawLine(M3, -M, 0.0f, -M2, paint);
         canvas.drawLine(M3, M, 0.0f, M2, paint);
         canvas.restore();
@@ -128,12 +128,12 @@ public final class gd0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

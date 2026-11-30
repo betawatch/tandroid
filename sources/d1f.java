@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class d1f {
-    public final r8f a;
-    public final s0f b;
-    public final h0f c;
-    public final p4f d;
-    public final e4f e;
-    public final bxd f;
+public final class d1f implements cu7 {
+    public static final d1f a = new d1f();
 
-    public /* synthetic */ d1f(ep epVar) {
-        this.a = (r8f) epVar.a;
-        this.b = (s0f) epVar.b;
-        this.c = (h0f) epVar.c;
-        this.d = (p4f) epVar.d;
-        this.e = (e4f) epVar.e;
-        this.f = (bxd) epVar.f;
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

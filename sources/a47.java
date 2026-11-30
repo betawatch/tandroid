@@ -1,90 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class a47 extends fs3 {
-    public final byte E;
-    public m37 F;
-    public n37 G;
-    public final byte y;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class a47 extends b84 {
+    public final jqa X;
+    public final /* synthetic */ h47 Y;
 
-    public a47(Context context, boolean z) {
-        super(context, z);
-        if (1 == z37.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.E = (byte) 22;
-        } else {
-            this.y = (byte) 22;
-            this.E = (byte) 21;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a47(h47 h47Var) {
+        super(100, false);
+        this.Y = h47Var;
+        this.X = new jqa();
     }
 
-    @Override // fs3, android.view.View
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        g37 g37Var;
-        int i;
-        int pointToPosition;
-        int i2;
-        if (this.F != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                g37Var = (g37) headerViewListAdapter.getWrappedAdapter();
+    @Override // b84
+    public final jqa B1(int i) {
+        TLRPC.PhotoSize x;
+        x37 x37Var = this.Y.f;
+        jqa jqaVar = this.X;
+        int i2 = 0;
+        jqaVar.c = false;
+        if (i == 0) {
+            jqaVar.a = this.m;
+            jqaVar.b = r0.e.h;
+            jqaVar.c = true;
+            return jqaVar;
+        }
+        int i3 = i - 1;
+        if (x37Var.I() == null && x37Var.V == null) {
+            i = i3;
+        }
+        jqaVar.a = 0.0f;
+        jqaVar.b = 0.0f;
+        Object J = x37Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize x2 = zc4.x(document.thumbs, 90, false, null, false);
+                jqaVar.a = x2 != null ? x2.w : 100.0f;
+                jqaVar.b = x2 != null ? x2.h : 100.0f;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        jqaVar.a = documentAttribute.w;
+                        jqaVar.b = documentAttribute.h;
+                        return jqaVar;
+                    }
+                    i2++;
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        jqaVar.a = documentAttribute2.w;
+                        jqaVar.b = documentAttribute2.h;
+                        return jqaVar;
+                    }
+                    i2++;
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if ((documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        jqaVar.a = documentAttribute3.w;
+                        jqaVar.b = documentAttribute3.h;
+                        return jqaVar;
+                    }
+                    i2++;
+                }
             } else {
-                g37Var = (g37) adapter;
-                i = 0;
-            }
-            n37 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= g37Var.getCount()) ? null : g37Var.getItem(i2);
-            n37 n37Var = this.G;
-            if (n37Var != item) {
-                j37 j37Var = g37Var.a;
-                if (n37Var != null) {
-                    this.F.C(j37Var, n37Var);
-                }
-                this.G = item;
-                if (item != null) {
-                    this.F.k0(j37Var, item);
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (x = zc4.x(photo.sizes, hl.Z0(false), false, null, false)) != null) {
+                    jqaVar.a = x.w;
+                    jqaVar.b = x.h;
                 }
             }
         }
-        return super.onHoverEvent(motionEvent);
+        return jqaVar;
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            }
-            if (i == this.E) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                (adapter instanceof HeaderViewListAdapter ? (g37) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (g37) adapter).a.c(false);
-                return true;
-            }
-        }
-        return super.onKeyDown(i, keyEvent);
-    }
-
-    public void setHoverListener(m37 m37Var) {
-        this.F = m37Var;
-    }
-
-    @Override // fs3, android.widget.AbsListView
-    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
+    @Override // fb9
+    public final int z() {
+        x37 x37Var = this.Y.f;
+        return (x37Var.I() == null && x37Var.V == null) ? A() : A() - 1;
     }
 }

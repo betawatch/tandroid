@@ -1,29 +1,22 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class bbf implements lbf {
-    public final ArrayList a;
+public abstract class bbf {
+    public static SharedPreferences a;
 
-    public bbf(Context context, vaf vafVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        vafVar.getClass();
-        arrayList.add(new ecf(context, vafVar));
-    }
-
-    @Override // lbf
-    public final void a(qx qxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((lbf) obj).a(qxVar);
+    public static SharedPreferences a(Context context) {
+        SharedPreferences sharedPreferences;
+        synchronized (SharedPreferences.class) {
+            sharedPreferences = a;
+            if (sharedPreferences == null) {
+                sharedPreferences = (SharedPreferences) naf.a(new ej7(context, (byte) 4));
+                a = sharedPreferences;
+            }
         }
+        return sharedPreferences;
     }
 }

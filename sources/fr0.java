@@ -8,13 +8,13 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public class fr0 extends t89 {
+public class fr0 extends z99 {
     public final Context c;
-    public f8b e;
+    public m9b e;
     public fr0 f;
-    public ce4 h;
+    public hr2 h;
     public boolean r;
     public final /* synthetic */ gr0 s;
     public final ArrayList d = new ArrayList();
@@ -26,30 +26,30 @@ public class fr0 extends t89 {
         M();
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
         return false;
     }
 
-    @Override // t89
+    @Override // z99
     public final String F(int i) {
-        y57 y57Var;
+        a77 a77Var;
         TL_stories.StoryItem storyItem;
-        f8b f8bVar = this.e;
-        if (f8bVar == null || i < 0 || i >= f8bVar.i.size() || (y57Var = (y57) this.e.i.get(i)) == null || (storyItem = y57Var.l) == null) {
+        m9b m9bVar = this.e;
+        if (m9bVar == null || i < 0 || i >= m9bVar.i.size() || (a77Var = (a77) this.e.i.get(i)) == null || (storyItem = a77Var.l) == null) {
             return null;
         }
-        return sc6.e0(storyItem.date, true);
+        return xd6.e0(storyItem.date, true);
     }
 
-    @Override // t89
-    public final void G(l99 l99Var, float f, int[] iArr) {
-        int measuredHeight = l99Var.getChildAt(0).getMeasuredHeight();
+    @Override // z99
+    public final void G(ra9 ra9Var, float f, int[] iArr) {
+        int measuredHeight = ra9Var.getChildAt(0).getMeasuredHeight();
         fr0 fr0Var = this.f;
         gr0 gr0Var = this.s;
         int i = this == fr0Var ? gr0Var.e : gr0Var.d;
         int ceil = (int) (Math.ceil(b() / i) * measuredHeight);
-        int measuredHeight2 = l99Var.getMeasuredHeight() - l99Var.getPaddingTop();
+        int measuredHeight2 = ra9Var.getMeasuredHeight() - ra9Var.getPaddingTop();
         if (measuredHeight == 0) {
             iArr[1] = 0;
             iArr[0] = 0;
@@ -62,8 +62,8 @@ public class fr0 extends t89 {
 
     public final boolean L(int i) {
         TLRPC.User X1;
-        oia oiaVar = this.s.a0;
-        return this.e != null && (X1 = ce7.s1(oiaVar.b).X1(Long.valueOf(oiaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit;
+        vja vjaVar = this.s.a0;
+        return this.e != null && (X1 = ef7.s1(vjaVar.b).X1(Long.valueOf(vjaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit;
     }
 
     public final void M() {
@@ -77,7 +77,7 @@ public class fr0 extends t89 {
                     gr0Var.I = max == 1;
                 } else if (gr0Var.I || (max = gr0Var.d) == 1) {
                     gr0Var.I = false;
-                    max = Math.max(2, kha.q1);
+                    max = Math.max(2, qia.q1);
                     gr0Var.d = max;
                 }
                 gr0Var.h.x1(max);
@@ -86,7 +86,7 @@ public class fr0 extends t89 {
         }
     }
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         if (this.e == null) {
             return 0;
@@ -94,31 +94,31 @@ public class fr0 extends t89 {
         return this.e.i.size() + this.d.size();
     }
 
-    @Override // r99
+    @Override // xa9
     public final int d(int i) {
         return 19;
     }
 
-    @Override // r99
+    @Override // xa9
     public final int e() {
         return b();
     }
 
-    @Override // r99
+    @Override // xa9
     public void f() {
-        f8b f8bVar = this.e;
-        boolean A = km8.A(f8bVar);
+        m9b m9bVar = this.e;
+        boolean A = tn8.A(m9bVar);
         gr0 gr0Var = this.s;
         if (A) {
             ArrayList arrayList = this.d;
             arrayList.clear();
-            ArrayList E = ce7.s1(this.e.c).O1().E(gr0Var.a0.d);
+            ArrayList E = ef7.s1(this.e.c).O1().E(gr0Var.a0.d);
             if (E != null) {
                 for (int i = 0; i < E.size(); i++) {
-                    r8b r8bVar = (r8b) E.get(i);
-                    rab rabVar = r8bVar.c;
-                    if (rabVar != null && !rabVar.g && TextUtils.equals(rabVar.K0, f8bVar.E)) {
-                        arrayList.add(r8bVar);
+                    y9b y9bVar = (y9b) E.get(i);
+                    zbb zbbVar = y9bVar.c;
+                    if (zbbVar != null && !zbbVar.g && TextUtils.equals(zbbVar.K0, m9bVar.E)) {
+                        arrayList.add(y9bVar);
                     }
                 }
             }
@@ -134,73 +134,73 @@ public class fr0 extends t89 {
         }
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
         if (this.e != null) {
-            View view = na9Var.a;
-            if (view instanceof vla) {
-                vla vlaVar = (vla) view;
-                vlaVar.e0 = true;
+            View view = ub9Var.a;
+            if (view instanceof cna) {
+                cna cnaVar = (cna) view;
+                cnaVar.e0 = true;
                 gr0 gr0Var = this.s;
                 ArrayList arrayList = this.d;
                 if (i < 0 || i >= arrayList.size()) {
                     int size = i - arrayList.size();
                     if (size < 0 || size >= this.e.i.size()) {
-                        vlaVar.g0 = false;
-                        vlaVar.k(this == this.f ? gr0Var.e : gr0Var.d, null, false);
-                        vlaVar.e0 = true;
+                        cnaVar.g0 = false;
+                        cnaVar.k(this == this.f ? gr0Var.e : gr0Var.d, null, false);
+                        cnaVar.e0 = true;
                         return;
                     }
-                    y57 y57Var = (y57) this.e.i.get(size);
-                    vlaVar.g0 = y57Var != null && this.e.m(y57Var.e1());
-                    vlaVar.setReorder(true);
-                    vlaVar.k(this == this.f ? gr0Var.e : gr0Var.d, y57Var, false);
-                    oia oiaVar = gr0Var.a0;
-                    if (!oiaVar.H.F1 || y57Var == null) {
-                        vlaVar.i(false, false);
+                    a77 a77Var = (a77) this.e.i.get(size);
+                    cnaVar.g0 = a77Var != null && this.e.m(a77Var.e1());
+                    cnaVar.setReorder(true);
+                    cnaVar.k(this == this.f ? gr0Var.e : gr0Var.d, a77Var, false);
+                    vja vjaVar = gr0Var.a0;
+                    if (!vjaVar.H.F1 || a77Var == null) {
+                        cnaVar.i(false, false);
                         return;
                     } else {
-                        vlaVar.i(oiaVar.c(y57Var), true);
+                        cnaVar.i(vjaVar.c(a77Var), true);
                         return;
                     }
                 }
-                r8b r8bVar = (r8b) arrayList.get(i);
-                vlaVar.g0 = false;
-                y57 y57Var2 = r8bVar.L;
-                if (y57Var2 == null) {
+                y9b y9bVar = (y9b) arrayList.get(i);
+                cnaVar.g0 = false;
+                a77 a77Var2 = y9bVar.L;
+                if (a77Var2 == null) {
                     TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = r8bVar.a;
+                    long j = y9bVar.a;
                     int i2 = (int) (j ^ (j >>> 32));
                     tL_storyItem.messageId = i2;
                     tL_storyItem.id = i2;
-                    tL_storyItem.attachPath = r8bVar.f;
+                    tL_storyItem.attachPath = y9bVar.f;
                     er0 er0Var = new er0(this.e.c, tL_storyItem);
-                    r8bVar.L = er0Var;
-                    er0Var.m = r8bVar;
-                    y57Var2 = er0Var;
+                    y9bVar.L = er0Var;
+                    er0Var.m = y9bVar;
+                    a77Var2 = er0Var;
                 }
-                vlaVar.k(this == this.f ? gr0Var.e : gr0Var.d, y57Var2, false);
-                vlaVar.e0 = true;
-                vlaVar.setReorder(false);
-                vlaVar.i(false, false);
+                cnaVar.k(this == this.f ? gr0Var.e : gr0Var.d, a77Var2, false);
+                cnaVar.e0 = true;
+                cnaVar.setReorder(false);
+                cnaVar.i(false, false);
             }
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        oia oiaVar = this.s.a0;
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        vja vjaVar = this.s.a0;
         if (this.h == null) {
-            this.h = new ce4(viewGroup.getContext(), oiaVar.c);
+            this.h = new hr2(viewGroup.getContext(), vjaVar.c);
         }
-        vla vlaVar = new vla(this.c, this.h, oiaVar.b);
-        vlaVar.x0 = true;
-        vlaVar.setGradientView(null);
-        vlaVar.e0 = true;
-        return new v89(vlaVar);
+        cna cnaVar = new cna(this.c, this.h, vjaVar.b);
+        cnaVar.x0 = true;
+        cnaVar.setGradientView(null);
+        cnaVar.e0 = true;
+        return new ba9(cnaVar);
     }
 
-    @Override // t89
+    @Override // z99
     public final void I() {
     }
 }

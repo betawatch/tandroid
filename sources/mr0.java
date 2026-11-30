@@ -7,9 +7,9 @@ import android.view.ViewGroup;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mr0 implements xj5 {
+public final /* synthetic */ class mr0 implements bl5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -18,14 +18,14 @@ public final /* synthetic */ class mr0 implements xj5 {
         this.b = obj;
     }
 
-    @Override // xj5
-    public final void a(hhb hhbVar, RectF rectF) {
+    @Override // bl5
+    public final void a(oib oibVar, RectF rectF) {
         byte b = this.a;
-        hhbVar.b = true;
+        oibVar.b = true;
     }
 
-    @Override // xj5
-    public final void g(Canvas canvas, RectF rectF) {
+    @Override // bl5
+    public final void f(Canvas canvas, RectF rectF) {
         k12 k12Var;
         byte b = this.a;
         Object obj = this.b;
@@ -34,7 +34,7 @@ public final /* synthetic */ class mr0 implements xj5 {
                 rr0 rr0Var = (rr0) obj;
                 RectF rectF2 = rr0Var.E;
                 if (rr0Var.s != null) {
-                    rr0Var.g0(rectF2);
+                    rr0Var.h0(rectF2);
                     canvas.save();
                     canvas.clipRect(rectF2);
                     sr0 sr0Var = rr0Var.d;
@@ -72,21 +72,21 @@ public final /* synthetic */ class mr0 implements xj5 {
                 }
                 break;
             case 4:
-                x24 x24Var = (x24) obj;
-                k14 k14Var = x24Var.Q;
-                uk0.a(k14Var, canvas, rectF, k14Var, x24Var);
-                a04 a04Var = x24Var.i0;
-                uk0.a(a04Var, canvas, rectF, a04Var, x24Var);
-                f04 f04Var = x24Var.E0;
-                uk0.a(f04Var, canvas, rectF, f04Var, x24Var);
+                a34 a34Var = (a34) obj;
+                n14 n14Var = a34Var.Q;
+                uk0.a(n14Var, canvas, rectF, n14Var, a34Var);
+                d04 d04Var = a34Var.i0;
+                uk0.a(d04Var, canvas, rectF, d04Var, a34Var);
+                i04 i04Var = a34Var.E0;
+                uk0.a(i04Var, canvas, rectF, i04Var, a34Var);
                 break;
             case 5:
-                ((yd6) obj).c0(canvas, rectF);
+                ((df6) obj).d0(canvas, rectF);
                 break;
             case 6:
                 PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                l99 l99Var = premiumPreviewFragment.a;
-                uk0.a(l99Var, canvas, rectF, l99Var, premiumPreviewFragment.e0);
+                ra9 ra9Var = premiumPreviewFragment.a;
+                uk0.a(ra9Var, canvas, rectF, ra9Var, premiumPreviewFragment.e0);
                 break;
             case 7:
                 RectF rectF3 = ProfileActivity.Z6;
@@ -97,49 +97,49 @@ public final /* synthetic */ class mr0 implements xj5 {
                 break;
             case 8:
                 RectF rectF4 = ProfileActivity.Z6;
-                ou8 ou8Var = ((ProfileActivity) obj).d1;
-                int i2 = ou8.R;
-                ou8Var.P = true;
-                ou8Var.draw(canvas);
-                ou8Var.P = false;
+                xv8 xv8Var = ((ProfileActivity) obj).d1;
+                int i2 = xv8.R;
+                xv8Var.P = true;
+                xv8Var.draw(canvas);
+                xv8Var.P = false;
                 break;
             case 9:
-                es8 es8Var = (es8) obj;
-                zj0 zj0Var = es8Var.S2;
+                nt8 nt8Var = (nt8) obj;
+                zj0 zj0Var = nt8Var.S2;
                 if (zj0Var == null) {
-                    x89 x89Var = es8Var.H2;
-                    if (x89Var != null) {
-                        x89Var.g(canvas, rectF);
+                    da9 da9Var = nt8Var.H2;
+                    if (da9Var != null) {
+                        da9Var.f(canvas, rectF);
                         break;
                     }
                 } else {
-                    zj0Var.g(canvas, rectF);
+                    zj0Var.f(canvas, rectF);
                     break;
                 }
                 break;
             case 10:
-                c4a c4aVar = (c4a) obj;
-                l99 l99Var2 = c4aVar.n1;
-                uk0.b(l99Var2, canvas, rectF, l99Var2, c4aVar.b, ep7.d4);
+                j5a j5aVar = (j5a) obj;
+                ra9 ra9Var2 = j5aVar.n1;
+                uk0.b(ra9Var2, canvas, rectF, ra9Var2, j5aVar.b, lq7.d4);
                 break;
             case 11:
-                xga xgaVar = (xga) obj;
-                yfa yfaVar = xgaVar.A1;
-                uk0.a(yfaVar, canvas, rectF, yfaVar, xgaVar.b);
+                dia diaVar = (dia) obj;
+                eha ehaVar = diaVar.A1;
+                uk0.a(ehaVar, canvas, rectF, ehaVar, diaVar.b);
                 break;
             default:
-                otc otcVar = (otc) obj;
-                va vaVar = otcVar.a;
-                uk0.a(vaVar, canvas, rectF, vaVar, (ViewGroup) otcVar.fragmentView);
-                ctc ctcVar = otcVar.e;
-                if (ctcVar != null && otcVar.n != null && ctcVar.getVisibility() == 0 && otcVar.e.getAlpha() > 0.0f) {
+                zuc zucVar = (zuc) obj;
+                wa waVar = zucVar.a;
+                uk0.a(waVar, canvas, rectF, waVar, (ViewGroup) zucVar.fragmentView);
+                nuc nucVar = zucVar.e;
+                if (nucVar != null && zucVar.n != null && nucVar.getVisibility() == 0 && zucVar.e.getAlpha() > 0.0f) {
                     int save = canvas.save();
-                    canvas.translate(otcVar.n.getX() + otcVar.e.getLeft(), otcVar.n.getY() + otcVar.e.getTop());
-                    canvas.concat(otcVar.e.getMatrix());
-                    if (otcVar.e.getAlpha() < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, otcVar.e.getWidth(), otcVar.e.getHeight(), (int) (otcVar.e.getAlpha() * 255.0f));
+                    canvas.translate(zucVar.n.getX() + zucVar.e.getLeft(), zucVar.n.getY() + zucVar.e.getTop());
+                    canvas.concat(zucVar.e.getMatrix());
+                    if (zucVar.e.getAlpha() < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, zucVar.e.getWidth(), zucVar.e.getHeight(), (int) (zucVar.e.getAlpha() * 255.0f));
                     }
-                    otcVar.e.draw(canvas);
+                    zucVar.e.draw(canvas);
                     canvas.restoreToCount(save);
                     break;
                 }

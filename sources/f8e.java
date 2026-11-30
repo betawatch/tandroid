@@ -1,19 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class f8e implements us7 {
-    public static final f8e a = new f8e();
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class f8e extends AsyncTask {
+    public static final rg6 c = new rg6("FetchBitmapTask", null);
+    public final dre a;
+    public final km2 b;
+
+    public f8e(Context context, int i, int i2, km2 km2Var) {
+        dre dreVar;
+        this.b = km2Var;
+        Context applicationContext = context.getApplicationContext();
+        zed zedVar = new zed(this);
+        rg6 rg6Var = bgd.a;
+        try {
+            wgd b = bgd.b(applicationContext.getApplicationContext());
+            eu7 eu7Var = new eu7(applicationContext.getApplicationContext());
+            Parcel T = b.T(b.R(), 8);
+            int readInt = T.readInt();
+            T.recycle();
+            dreVar = readInt >= 233700000 ? b.d0(eu7Var, new eu7(this), zedVar, i, i2) : b.c0(new eu7(this), zedVar, i, i2);
+        } catch (RemoteException | kj7 e) {
+            bgd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", wgd.class.getSimpleName());
+            dreVar = null;
+        }
+        this.a = dreVar;
     }
 
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Uri uri;
+        dre dreVar;
+        Uri[] uriArr = (Uri[]) objArr;
+        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (dreVar = this.a) != null) {
+            try {
+                ife ifeVar = (ife) dreVar;
+                Parcel R = ifeVar.R();
+                ppd.c(R, uri);
+                Parcel T = ifeVar.T(R, 1);
+                Bitmap bitmap = (Bitmap) ppd.a(T, Bitmap.CREATOR);
+                T.recycle();
+                return bitmap;
+            } catch (RemoteException e) {
+                c.a(e, "Unable to call %s on %s.", "doFetch", dre.class.getSimpleName());
+            }
         }
-        throw null;
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        km2 km2Var = this.b;
+        if (km2Var != null) {
+            fed fedVar = (fed) km2Var.f;
+            if (fedVar != null) {
+                fedVar.b(bitmap);
+            }
+            km2Var.e = null;
+        }
     }
 }

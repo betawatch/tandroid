@@ -4,9 +4,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn0 implements gfc {
+public final /* synthetic */ class wn0 implements ngc {
     public final /* synthetic */ ao0 a;
     public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
     public final /* synthetic */ long c;
@@ -21,19 +21,19 @@ public final /* synthetic */ class wn0 implements gfc {
         this.e = prepaidGiveaway;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         ao0 ao0Var = this.a;
         ao0Var.dismiss();
         if (this.b == null) {
-            gl.e3(new z20(ao0Var, this.e, (byte) 13), 220L);
+            hl.e3(new z20(ao0Var, this.e, (byte) 13), 220L);
             return;
         }
         e S = LaunchActivity.S();
         if (S != null) {
-            cv1 ga = cv1.ga(this.c);
-            ga.whenFullyVisible(new xn0(ga, this.d, (byte) 0));
-            S.presentFragment(ga);
+            cv1 fa = cv1.fa(this.c);
+            fa.whenFullyVisible(new xn0(fa, this.d, (byte) 0));
+            S.presentFragment(fa);
         }
     }
 }

@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cc0 implements yt2 {
     public final /* synthetic */ byte a;
@@ -41,33 +41,33 @@ public final /* synthetic */ class cc0 implements yt2 {
                 }
                 break;
             case 1:
-                gfc gfcVar = (gfc) obj2;
+                ngc ngcVar = (ngc) obj2;
                 if (((gi0) obj3).a == 0) {
-                    gl.d3(new jn0(gfcVar, b2));
+                    hl.d3(new jn0(ngcVar, b2));
                     break;
                 }
                 break;
             case 2:
                 tn0 tn0Var = (tn0) obj2;
                 if (((gi0) obj3).a == 0) {
-                    gl.d3(new oz(tn0Var, (byte) 15));
+                    hl.d3(new oz(tn0Var, (byte) 15));
                     break;
                 }
                 break;
             case 3:
-                ((ndb) obj3).v0((y88) obj2, (Integer) obj);
+                ((ueb) obj3).v0((fa8) obj2, (Integer) obj);
                 break;
             case 4:
-                fw4 fw4Var = (fw4) obj2;
+                ax4 ax4Var = (ax4) obj2;
                 int i = ((gi0) obj3).a;
                 z = i == 0;
-                gl.d3(new zs6((Object) fw4Var, z, (Object) (z ? null : di0.i(i)), (byte) 24));
+                hl.d3(new bu6((Object) ax4Var, z, (Object) (z ? null : di0.i(i)), (byte) 24));
                 break;
             default:
-                ze2 ze2Var = (ze2) obj2;
+                af2 af2Var = (af2) obj2;
                 int i2 = ((gi0) obj3).a;
                 z = i2 == 0;
-                gl.d3(new zs6((Object) ze2Var, z, (Object) (z ? null : di0.i(i2)), (byte) 25));
+                hl.d3(new bu6((Object) af2Var, z, (Object) (z ? null : di0.i(i2)), (byte) 25));
                 break;
         }
     }

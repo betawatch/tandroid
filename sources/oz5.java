@@ -1,30 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class oz5 extends l6b {
-    public final /* synthetic */ yz5 A0;
+public final class oz5 extends e61 {
+    public final /* synthetic */ gk3 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oz5(yz5 yz5Var, Context context, PointF pointF, float f, float f2, cpa cpaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, cpaVar, document, obj);
-        this.A0 = yz5Var;
+    public oz5(Bundle bundle, gk3 gk3Var) {
+        super(bundle);
+        this.f = gk3Var;
     }
 
-    @Override // l6b
-    public final void q(j49 j49Var) {
-        PhotoViewer photoViewer = ((he8) this.A0).d2;
-        bic bicVar = photoViewer.G2;
-        if (bicVar == null) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || z2) {
             return;
         }
-        long S = bicVar.S();
-        long j = photoViewer.r8;
-        j49Var.P(S - (j > 0 ? j / 1000 : 0L));
+        this.f.removeSelfFromStack();
     }
 }

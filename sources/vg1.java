@@ -14,12 +14,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class vg1 extends FrameLayout {
     public int E;
     public final tg1 F;
-    public final l99 G;
+    public final ra9 G;
     public boolean H;
     public final LinearLayout I;
     public final TLRPC.Chat J;
@@ -31,9 +31,9 @@ public final class vg1 extends FrameLayout {
     public int P;
     public final long a;
     public final int b;
-    public final k4b c;
+    public final q5b c;
     public TL_stories.TL_premium_boostsStatus d;
-    public final kqb e;
+    public final trb e;
     public ScrollSlidingTextTabStrip f;
     public final ArrayList h;
     public final ArrayList n;
@@ -43,9 +43,9 @@ public final class vg1 extends FrameLayout {
     public int x;
     public final ArrayList y;
 
-    public vg1(k4b k4bVar, long j, kqb kqbVar) {
-        super(k4bVar.getParentActivity());
-        int i = pdc.t0;
+    public vg1(q5b q5bVar, long j, trb trbVar) {
+        super(q5bVar.getParentActivity());
+        int i = wec.t0;
         this.b = i;
         this.h = new ArrayList();
         this.n = new ArrayList();
@@ -57,56 +57,56 @@ public final class vg1 extends FrameLayout {
         this.L = "";
         this.M = (byte) 5;
         this.N = (byte) 5;
-        this.c = k4bVar;
-        Activity parentActivity = k4bVar.getParentActivity();
-        this.e = kqbVar;
+        this.c = q5bVar;
+        Activity parentActivity = q5bVar.getParentActivity();
+        this.e = trbVar;
         this.a = j;
-        this.J = ce7.s1(i).M0(Long.valueOf(-j));
-        l99 l99Var = new l99(parentActivity, null);
-        this.G = l99Var;
-        l99Var.setSections(true);
-        l99Var.setCaptureSectionsDecoratorAllowed(true);
-        l99Var.setLayoutManager(new a66());
-        ic3 ic3Var = new ic3();
-        ic3Var.m = false;
-        ic3Var.C = false;
-        l99Var.setItemAnimator(ic3Var);
-        l99Var.setClipToPadding(false);
-        l99Var.setOnItemClickListener(new rg1(this, parentActivity, j, kqbVar, k4bVar));
-        addView(l99Var);
-        ce7.s1(i).G0().a(j, new cf2(this, (byte) 14));
-        l99Var.setAdapter(tg1Var);
+        this.J = ef7.s1(i).M0(Long.valueOf(-j));
+        ra9 ra9Var = new ra9(parentActivity, null);
+        this.G = ra9Var;
+        ra9Var.setSections(true);
+        ra9Var.setCaptureSectionsDecoratorAllowed(true);
+        ra9Var.setLayoutManager(new e76());
+        lc3 lc3Var = new lc3();
+        lc3Var.m = false;
+        lc3Var.C = false;
+        ra9Var.setItemAnimator(lc3Var);
+        ra9Var.setClipToPadding(false);
+        ra9Var.setOnItemClickListener(new rg1(this, parentActivity, j, trbVar, q5bVar));
+        addView(ra9Var);
+        ef7.s1(i).G0().a(j, new df2(this, (byte) 14));
+        ra9Var.setAdapter(tg1Var);
         d(false);
         Context context = getContext();
         LinearLayout linearLayout = new LinearLayout(context);
         this.I = linearLayout;
         linearLayout.setOrientation(1);
-        m49 m49Var = new m49(context);
-        m49Var.setAutoRepeat(true);
-        m49Var.f(R.raw.statistic_preload, ep7.E1, ep7.E1, null);
-        m49Var.d();
+        s59 s59Var = new s59(context);
+        s59Var.setAutoRepeat(true);
+        s59Var.f(R.raw.statistic_preload, lq7.E1, lq7.E1, null);
+        s59Var.d();
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
-        textView.setTypeface(gl.o());
-        int i2 = pqb.Fj;
-        nrb.X(textView, i2, null);
+        textView.setTypeface(hl.o());
+        int i2 = xrb.Fj;
+        vsb.X(textView, i2, null);
         textView.setTag(Integer.valueOf(i2));
-        textView.setText(sc6.M0(2131748523, null));
+        textView.setText(xd6.M0(2131748523, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
-        int i3 = pqb.Gj;
-        nrb.X(textView2, i3, null);
+        int i3 = xrb.Gj;
+        vsb.X(textView2, i3, null);
         textView2.setTag(Integer.valueOf(i3));
-        textView2.setText(sc6.M0(2131748522, null));
+        textView2.setText(xd6.M0(2131748522, null));
         textView2.setGravity(1);
-        this.I.addView(m49Var, que.t(ep7.E1, ep7.E1, 1, 0, 0, 0, 20));
-        this.I.addView(textView, que.t(-2, -2, 1, 0, 0, 0, 10));
-        this.I.addView(textView2, que.r(-2, -2, 1));
-        addView(this.I, que.d(ep7.O3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.I.addView(s59Var, rwe.t(lq7.E1, lq7.E1, 1, 0, 0, 0, 20));
+        this.I.addView(textView, rwe.t(-2, -2, 1, 0, 0, 0, 10));
+        this.I.addView(textView2, rwe.r(-2, -2, 1));
+        addView(this.I, rwe.d(lq7.O3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         this.I.setAlpha(0.0f);
         this.I.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
-        wza.v(i, false).s();
+        e1b.v(i, false).s();
     }
 
     public final void a(CountDownLatch countDownLatch, sg1 sg1Var) {
@@ -114,7 +114,7 @@ public final class vg1 extends FrameLayout {
         tL_premium_getBoostsList.limit = this.N;
         tL_premium_getBoostsList.offset = this.K;
         int i = this.b;
-        tL_premium_getBoostsList.peer = ce7.s1(i).j1(this.a);
+        tL_premium_getBoostsList.peer = ef7.s1(i).j1(this.a);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new fn0((Object) this, (Object) countDownLatch, (Object) sg1Var, (byte) 13), 2);
     }
 
@@ -124,7 +124,7 @@ public final class vg1 extends FrameLayout {
         tL_premium_getBoostsList.gifts = true;
         tL_premium_getBoostsList.offset = this.L;
         int i = this.b;
-        tL_premium_getBoostsList.peer = ce7.s1(i).j1(this.a);
+        tL_premium_getBoostsList.peer = ef7.s1(i).j1(this.a);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new fn0((Object) this, (Object) countDownLatch, (Object) sg1Var, (byte) 12), 2);
     }
 
@@ -148,11 +148,11 @@ public final class vg1 extends FrameLayout {
         this.y.clear();
         if (this.d != null) {
             this.y.add(new ug1(4, false));
-            this.y.add(new ug1(1, sc6.M0(2131744544, null)));
+            this.y.add(new ug1(1, xd6.M0(2131744544, null)));
             this.y.add(new ug1(0, false));
             this.y.add(new ug1(2, false));
             if (this.d.prepaid_giveaways.size() > 0) {
-                this.y.add(new ug1(12, sc6.M0(2131753309, null)));
+                this.y.add(new ug1(12, xd6.M0(2131753309, null)));
                 int i = 0;
                 while (i < this.d.prepaid_giveaways.size()) {
                     TL_stories.PrepaidGiveaway prepaidGiveaway = this.d.prepaid_giveaways.get(i);
@@ -164,9 +164,9 @@ public final class vg1 extends FrameLayout {
                     arrayList2.add(ug1Var);
                     i++;
                 }
-                this.y.add(new ug1(6, sc6.M0(2131753271, null)));
+                this.y.add(new ug1(6, xd6.M0(2131753271, null)));
             }
-            this.y.add(new ug1(13, sc6.M0(2131753591, null)));
+            this.y.add(new ug1(13, xd6.M0(2131753591, null)));
             if (this.E == 0) {
                 if (this.h.isEmpty()) {
                     this.y.add(new ug1(8, false));
@@ -184,7 +184,7 @@ public final class vg1 extends FrameLayout {
                     } else {
                         arrayList3.add(new ug1(7, false));
                     }
-                    this.y.add(new ug1(6, sc6.M0(fd2.V(this.J) ? 2131753590 : 2131753589, null)));
+                    this.y.add(new ug1(6, xd6.M0(gd2.V(this.J) ? 2131753590 : 2131753589, null)));
                 }
             } else if (this.n.isEmpty()) {
                 this.y.add(new ug1(8, false));
@@ -202,14 +202,14 @@ public final class vg1 extends FrameLayout {
                 } else {
                     arrayList4.add(new ug1(7, false));
                 }
-                this.y.add(new ug1(6, sc6.M0(fd2.V(this.J) ? 2131753590 : 2131753589, null)));
+                this.y.add(new ug1(6, xd6.M0(gd2.V(this.J) ? 2131753590 : 2131753589, null)));
             }
-            this.y.add(new ug1(1, sc6.M0(2131748660, null)));
+            this.y.add(new ug1(1, xd6.M0(2131748660, null)));
             this.y.add(new ug1(3, this.d.boost_url));
-            if (ce7.s1(this.b).l4.W1.f && fd2.N(this.J)) {
-                this.y.add(new ug1(6, sc6.M0(fd2.V(this.J) ? 2131753254 : 2131753253, null)));
+            if (ef7.s1(this.b).l4.X1.f && gd2.N(this.J)) {
+                this.y.add(new ug1(6, xd6.M0(gd2.V(this.J) ? 2131753254 : 2131753253, null)));
                 this.y.add(new ug1(10, true));
-                this.y.add(new ug1(6, sc6.M0(fd2.V(this.J) ? 2131753488 : 2131753487, null)));
+                this.y.add(new ug1(6, xd6.M0(gd2.V(this.J) ? 2131753488 : 2131753487, null)));
             }
         }
         tg1 tg1Var = this.F;

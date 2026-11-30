@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class s70 implements us7 {
+public final class s70 implements cu7 {
     public static final s70 a = new s70();
-    public static final ob4 b = ob4.c("performance");
-    public static final ob4 c = ob4.c("crashlytics");
-    public static final ob4 d = ob4.c("sessionSamplingRate");
+    public static final ub4 b = ub4.c("performance");
+    public static final ub4 c = ub4.c("crashlytics");
+    public static final ub4 d = ub4.c("sessionSamplingRate");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        c73 c73Var = (c73) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, c73Var.a);
-        vs7Var.a(c, c73Var.b);
-        vs7Var.f(d, c73Var.c);
+        f73 f73Var = (f73) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, f73Var.a);
+        du7Var.a(c, f73Var.b);
+        du7Var.f(d, f73Var.c);
     }
 }

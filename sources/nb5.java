@@ -1,414 +1,131 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.util.Property;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
+import android.view.ViewGroup;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class nb5 extends FrameLayout {
-    public float a;
-    public float b;
-    public boolean c;
-    public AnimatorSet d;
-    public final mb5 e;
-    public final tm3 f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ pb5 n;
+public abstract class nb5 extends ViewGroup {
+    public int a;
+    public int b;
+    public final LinkedHashMap c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nb5(pb5 pb5Var, Context context, float f) {
-        super(context);
-        this.n = pb5Var;
-        this.h = f;
-        this.e = new mb5(this);
-        this.f = new tm3((byte) 15);
+    public nb5(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = new LinkedHashMap(16);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Point point = gl.q;
-        int i3 = point.x;
-        pb5 pb5Var = this.n;
-        if (i3 == pb5Var.K && pb5Var.L == point.y) {
+    public final void a(nqc nqcVar) {
+        addView(nqcVar);
+        this.c.put(nqcVar, new mb5(nqcVar, new qm4(this, (byte) 29)));
+    }
+
+    public final void b(boolean z, boolean z2) {
+        int min;
+        int i;
+        e94 e94Var;
+        int measuredWidth;
+        int i2;
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        boolean z3 = measuredWidth2 <= measuredHeight;
+        if (measuredWidth2 <= 0 || measuredHeight <= 0) {
             return;
         }
-        pb5Var.K = i3;
-        pb5Var.L = point.y;
-        if (pb5Var.M < 0.0f) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("groupcallpipconfig", 0);
-            this.n.M = sharedPreferences.getFloat("relativeX", 1.0f);
-            this.n.N = sharedPreferences.getFloat("relativeY", 0.4f);
-        }
-        pb5 pb5Var2 = pb5.f0;
-        if (pb5Var2 != null) {
-            pb5 pb5Var3 = this.n;
-            float f = pb5Var3.M;
-            float f2 = pb5Var3.N;
-            float f3 = -gl.M(36.0f);
-            pb5Var2.s.x = (int) me4.A(point.x - (2.0f * f3), gl.M(105.0f), f, f3);
-            pb5Var2.s.y = (int) ((point.y - gl.M(105.0f)) * f2);
-            pb5Var2.i();
-            nb5 nb5Var = pb5Var2.a;
-            if (nb5Var.getParent() != null) {
-                pb5Var2.n.updateViewLayout(nb5Var, pb5Var2.s);
+        LinkedHashMap linkedHashMap = this.c;
+        Iterator it = linkedHashMap.values().iterator();
+        int i3 = 0;
+        while (it.hasNext()) {
+            if (((mb5) it.next()).h) {
+                i3++;
             }
+        }
+        if (i3 == 0) {
+            i3 = 1;
+        }
+        if (z3) {
+            min = Math.min(hl.M(50.0f) + Math.max((int) ((measuredHeight - (hl.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredHeight / i3);
+            i = (measuredHeight - (i3 * min)) / 2;
+        } else {
+            int min2 = Math.min(hl.M(50.0f) + Math.max((int) ((measuredWidth2 - (hl.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredWidth2 / i3);
+            min = hl.M(76.0f);
+            i = (measuredWidth2 - (i3 * min2)) / 2;
+            measuredWidth2 = min2;
+        }
+        Iterator it2 = linkedHashMap.entrySet().iterator();
+        int i4 = 0;
+        while (it2.hasNext()) {
+            mb5 mb5Var = (mb5) ((Map.Entry) it2.next()).getValue();
+            boolean z4 = mb5Var.h;
+            nqc nqcVar = mb5Var.e;
+            e94 e94Var2 = mb5Var.b;
+            fm0 fm0Var = mb5Var.c;
+            e94 e94Var3 = mb5Var.a;
+            if (z4) {
+                if (z3) {
+                    measuredWidth = ((measuredWidth2 - nqcVar.getMeasuredWidth()) / 2) + (getMeasuredWidth() - measuredWidth2);
+                    i2 = (min * i4) + i;
+                } else {
+                    measuredWidth = ((measuredWidth2 - nqcVar.getMeasuredWidth()) / 2) + (measuredWidth2 * i4) + i;
+                    i2 = getMeasuredHeight() - hl.M(76.0f);
+                }
+                if (z2 || !((z || e94Var3.h) && fm0Var.f)) {
+                    e94Var3.c(measuredWidth);
+                } else {
+                    e94Var3.a(measuredWidth);
+                }
+                if (z2 || !((z || e94Var2.h) && fm0Var.f)) {
+                    e94Var2.c(i2);
+                } else {
+                    e94Var2.a(i2);
+                }
+                i4++;
+            }
+            fm0Var.a(mb5Var.h, !z2 && (z || ((e94Var = fm0Var.h) != null && e94Var.h)));
+        }
+        invalidate();
+    }
+
+    public final void c(nqc nqcVar, boolean z, boolean z2) {
+        mb5 mb5Var = (mb5) this.c.get(nqcVar);
+        if (mb5Var == null || mb5Var.h == z) {
+            return;
+        }
+        mb5Var.h = z;
+        b(z2, false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0024, code lost:
-    
-        if (r5 != 3) goto L65;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x012a  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0136  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0175  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0196  */
     @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float f;
-        boolean z;
-        boolean z2;
-        pb5 pb5Var;
-        pb5 pb5Var2;
-        vb5 vb5Var;
-        ValueAnimator valueAnimator;
-        boolean z3 = false;
-        if (pb5.f0 == null) {
-            return false;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(hl.M(76.0f), TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(hl.M(76.0f), TLObject.FLAG_30);
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
         }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        ViewParent parent = getParent();
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            getLocationOnScreen(this.n.I);
-            pb5 pb5Var3 = this.n;
-            int i = pb5Var3.I[0];
-            WindowManager.LayoutParams layoutParams = pb5Var3.s;
-            pb5Var3.S = i - layoutParams.x;
-            pb5Var3.T = r5[1] - layoutParams.y;
-            this.a = rawX;
-            this.b = rawY;
-            System.currentTimeMillis();
-            gl.e3(this.e, 300L);
-            pb5 pb5Var4 = this.n;
-            WindowManager.LayoutParams layoutParams2 = pb5Var4.s;
-            pb5Var4.Q = layoutParams2.x;
-            pb5Var4.R = layoutParams2.y;
-            pb5Var4.Z = true;
-            pb5Var4.a();
-            return true;
+        if (this.a == size && this.b == size2) {
+            b(true, false);
+            return;
         }
-        if (action != 1) {
-            if (action == 2) {
-                float f2 = rawX - this.a;
-                float f3 = rawY - this.b;
-                if (!this.n.Y) {
-                    float f4 = (f3 * f3) + (f2 * f2);
-                    float f5 = this.h;
-                    if (f4 > f5 * f5) {
-                        if (parent != null) {
-                            parent.requestDisallowInterceptTouchEvent(true);
-                        }
-                        gl.r(this.e);
-                        pb5 pb5Var5 = this.n;
-                        pb5Var5.Y = true;
-                        pb5Var5.g(true);
-                        this.n.f(false);
-                        this.a = rawX;
-                        this.b = rawY;
-                        f2 = 0.0f;
-                        f3 = 0.0f;
-                    }
-                }
-                pb5 pb5Var6 = this.n;
-                if (pb5Var6.Y) {
-                    pb5Var6.Q += f2;
-                    pb5Var6.R += f3;
-                    this.a = rawX;
-                    this.b = rawY;
-                    pb5Var6.j();
-                    float measuredWidth = (getMeasuredWidth() / 2.0f) + this.n.Q;
-                    float measuredHeight = (getMeasuredHeight() / 2.0f) + this.n.R;
-                    float measuredWidth2 = (r1.b.getMeasuredWidth() / 2.0f) + (r1.P - this.n.S);
-                    float measuredHeight2 = (r5.b.getMeasuredHeight() / 2.0f) + (r5.O - this.n.T);
-                    float f6 = measuredWidth - measuredWidth2;
-                    float f7 = measuredHeight - measuredHeight2;
-                    float f8 = (f7 * f7) + (f6 * f6);
-                    if (f8 < gl.M(80.0f) * gl.M(80.0f)) {
-                        f = 0.0f;
-                        this.n.W.setRemoveAngle((((measuredWidth <= measuredWidth2 || measuredHeight >= measuredHeight2) && (measuredWidth >= measuredWidth2 || measuredHeight >= measuredHeight2)) ? 90.0d : 270.0d) - Math.toDegrees(Math.atan(f6 / f7)));
-                        if (f8 < gl.M(50.0f) * gl.M(50.0f)) {
-                            z = true;
-                        } else {
-                            z = false;
-                            z2 = true;
-                            pb5Var = this.n;
-                            if (!pb5Var.H && pb5Var.c0 != z) {
-                                pb5Var.c0 = z;
-                                valueAnimator = pb5Var.e0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.removeAllListeners();
-                                    pb5Var.e0.cancel();
-                                }
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(pb5Var.d0, !z ? 1.0f : f);
-                                pb5Var.e0 = ofFloat;
-                                ofFloat.addUpdateListener(new zh4((Object) pb5Var, (byte) 8));
-                                pb5Var.e0.addListener(new dg4((byte) 5, pb5Var, z));
-                                pb5Var.e0.setDuration(250L);
-                                pb5Var.e0.setInterpolator(t43.f);
-                                pb5Var.e0.start();
-                            }
-                            pb5Var2 = this.n;
-                            vb5Var = pb5Var2.W;
-                            if (pb5Var2.F != z2) {
-                                pb5Var2.F = z2;
-                                pb5Var2.c.invalidate();
-                                if (!pb5Var2.H) {
-                                    pb5Var2.x.K(z2 ? 33 : 0);
-                                    pb5Var2.X.d();
-                                }
-                                if (z2) {
-                                    try {
-                                        vb5Var.performHapticFeedback(3, 2);
-                                    } catch (Exception unused) {
-                                    }
-                                }
-                            }
-                            if (vb5Var.s != z2) {
-                                vb5Var.invalidate();
-                            }
-                            vb5Var.s = z2;
-                        }
-                    } else {
-                        f = 0.0f;
-                        z = false;
-                    }
-                    z2 = z;
-                    pb5Var = this.n;
-                    if (!pb5Var.H) {
-                        pb5Var.c0 = z;
-                        valueAnimator = pb5Var.e0;
-                        if (valueAnimator != null) {
-                        }
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(pb5Var.d0, !z ? 1.0f : f);
-                        pb5Var.e0 = ofFloat2;
-                        ofFloat2.addUpdateListener(new zh4((Object) pb5Var, (byte) 8));
-                        pb5Var.e0.addListener(new dg4((byte) 5, pb5Var, z));
-                        pb5Var.e0.setDuration(250L);
-                        pb5Var.e0.setInterpolator(t43.f);
-                        pb5Var.e0.start();
-                    }
-                    pb5Var2 = this.n;
-                    vb5Var = pb5Var2.W;
-                    if (pb5Var2.F != z2) {
-                    }
-                    if (vb5Var.s != z2) {
-                    }
-                    vb5Var.s = z2;
-                }
-            }
-            return true;
-        }
-        gl.r(this.f);
-        gl.r(this.e);
-        pb5 pb5Var7 = this.n;
-        if (!pb5Var7.F) {
-            pb5Var7.Z = false;
-            pb5Var7.a();
-            if (this.c) {
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, false, false);
-                    try {
-                        performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                }
-                this.c = false;
-            } else {
-                if (motionEvent.getAction() == 1 && !this.n.Y) {
-                    if (VoIPService.getSharedInstance() == null) {
-                        return false;
-                    }
-                    this.n.f(!r0.y);
-                    return false;
-                }
-                z3 = false;
-            }
-            if (parent != null && this.n.Y) {
-                parent.requestDisallowInterceptTouchEvent(z3);
-                Point point = gl.q;
-                int i2 = point.x;
-                int i3 = point.y;
-                float f9 = this.n.s.x;
-                float measuredWidth3 = getMeasuredWidth() + f9;
-                float f10 = this.n.s.y;
-                float measuredHeight3 = getMeasuredHeight() + f10;
-                this.d = new AnimatorSet();
-                float f11 = -gl.M(36.0f);
-                if (f9 < f11) {
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(this.n.s.x, f11);
-                    ofFloat3.addUpdateListener(this.n.U);
-                    this.d.playTogether(ofFloat3);
-                    f9 = f11;
-                } else if (measuredWidth3 > i2 - f11) {
-                    float measuredWidth4 = (i2 - getMeasuredWidth()) - f11;
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(this.n.s.x, measuredWidth4);
-                    ofFloat4.addUpdateListener(this.n.U);
-                    this.d.playTogether(ofFloat4);
-                    f9 = measuredWidth4;
-                }
-                int M = gl.M(36.0f) + i3;
-                if (f10 < gl.m - gl.M(36.0f)) {
-                    float f12 = this.n.s.y;
-                    f10 = gl.m - gl.M(36.0f);
-                    ValueAnimator ofFloat5 = ValueAnimator.ofFloat(f12, f10);
-                    ofFloat5.addUpdateListener(this.n.V);
-                    this.d.playTogether(ofFloat5);
-                } else if (measuredHeight3 > M) {
-                    float f13 = this.n.s.y;
-                    f10 = M - getMeasuredHeight();
-                    ValueAnimator ofFloat6 = ValueAnimator.ofFloat(f13, f10);
-                    ofFloat6.addUpdateListener(this.n.V);
-                    this.d.playTogether(ofFloat6);
-                }
-                this.d.setDuration(150L).setInterpolator(t43.f);
-                this.d.start();
-                pb5 pb5Var8 = this.n;
-                if (pb5Var8.M >= 0.0f) {
-                    float[] fArr = pb5Var8.J;
-                    float f14 = point.x;
-                    float f15 = point.y;
-                    float f16 = -gl.M(36.0f);
-                    fArr[0] = (f9 - f16) / ((f14 - (f16 * 2.0f)) - gl.M(105.0f));
-                    fArr[1] = f10 / (f15 - gl.M(105.0f));
-                    fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
-                    fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
-                    SharedPreferences.Editor edit = a.b.getSharedPreferences("groupcallpipconfig", 0).edit();
-                    pb5 pb5Var9 = this.n;
-                    float f17 = pb5Var9.J[0];
-                    pb5Var9.M = f17;
-                    SharedPreferences.Editor putFloat = edit.putFloat("relativeX", f17);
-                    pb5 pb5Var10 = this.n;
-                    float f18 = pb5Var10.J[1];
-                    pb5Var10.N = f18;
-                    putFloat.putFloat("relativeY", f18).apply();
-                }
-            }
-            pb5 pb5Var11 = this.n;
-            pb5Var11.Y = false;
-            pb5Var11.g(false);
-            return true;
-        }
-        if (this.c && VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().setMicMute(true, false, false);
-        }
-        this.c = false;
-        pb5 pb5Var12 = this.n;
-        m49 m49Var = pb5Var12.X;
-        j49 j49Var = pb5Var12.x;
-        yc ycVar = pb5Var12.b;
-        nb5 nb5Var = pb5Var12.a;
-        b81 b81Var = pb5Var12.c;
-        pb5 pb5Var13 = pb5.f0;
-        if (pb5Var13 == null) {
-            return false;
-        }
-        pb5Var12.H = true;
-        pb5.g0 = true;
-        pb5Var12.W.I = true;
-        pb5Var13.f(false);
-        float measuredWidth5 = (nb5Var.getMeasuredWidth() / 2.0f) + pb5Var12.s.x;
-        float measuredWidth6 = ((ycVar.getMeasuredWidth() / 2.0f) + (pb5Var12.P - pb5Var12.S)) - measuredWidth5;
-        float measuredHeight4 = ((ycVar.getMeasuredHeight() / 2.0f) + (pb5Var12.O - pb5Var12.T)) - ((nb5Var.getMeasuredHeight() / 2.0f) + pb5Var12.s.y);
-        pb5 pb5Var14 = pb5.f0;
-        WindowManager windowManager = pb5Var14.n;
-        nb5 nb5Var2 = pb5Var14.a;
-        yc ycVar2 = pb5Var14.b;
-        FrameLayout frameLayout = pb5Var14.d;
-        a81 a81Var = pb5Var14.e;
-        pb5Var12.e();
-        pb5.f0 = null;
-        AnimatorSet animatorSet = new AnimatorSet();
-        int i4 = j49Var.b0;
-        long m = i4 < 33 ? (long) (((1.0f - (i4 / 33.0f)) * j49Var.m()) / 2.0f) : 0L;
-        float f19 = pb5Var12.s.x;
-        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(f19, measuredWidth6 + f19);
-        ofFloat7.addUpdateListener(pb5Var12.U);
-        ValueAnimator duration = ofFloat7.setDuration(250L);
-        t43 t43Var = t43.f;
-        duration.setInterpolator(t43Var);
-        animatorSet.playTogether(ofFloat7);
-        float f20 = pb5Var12.s.y;
-        ValueAnimator ofFloat8 = ValueAnimator.ofFloat(f20, (f20 + measuredHeight4) - gl.M(30.0f), pb5Var12.s.y + measuredHeight4);
-        ofFloat8.addUpdateListener(pb5Var12.V);
-        ofFloat8.setDuration(250L).setInterpolator(t43Var);
-        animatorSet.playTogether(ofFloat8);
-        float[] fArr2 = {nb5Var2.getScaleX(), 0.1f};
-        Property property = View.SCALE_X;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(nb5Var2, (Property<nb5, Float>) property, fArr2).setDuration(180L));
-        float[] fArr3 = {nb5Var2.getScaleY(), 0.1f};
-        Property property2 = View.SCALE_Y;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(nb5Var2, (Property<nb5, Float>) property2, fArr3).setDuration(180L));
-        Property property3 = View.ALPHA;
-        ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(nb5Var2, (Property<nb5, Float>) property3, 1.0f, 0.0f);
-        ofFloat9.setStartDelay(245L);
-        ofFloat9.setDuration(105L);
-        animatorSet.playTogether(ofFloat9);
-        gl.e3(new tm3((byte) 14), 370L);
-        long j = m + 530;
-        ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(b81Var, (Property<b81, Float>) property, 1.0f, 1.05f);
-        ofFloat10.setDuration(j);
-        t43 t43Var2 = t43.j;
-        ofFloat10.setInterpolator(t43Var2);
-        animatorSet.playTogether(ofFloat10);
-        ObjectAnimator ofFloat11 = ObjectAnimator.ofFloat(b81Var, (Property<b81, Float>) property2, 1.0f, 1.05f);
-        ofFloat11.setDuration(j);
-        ofFloat11.setInterpolator(t43Var2);
-        animatorSet.playTogether(ofFloat11);
-        ObjectAnimator ofFloat12 = ObjectAnimator.ofFloat(b81Var, (Property<b81, Float>) property, 1.0f, 0.3f);
-        ofFloat12.setStartDelay(j);
-        ofFloat12.setDuration(350L);
-        t43 t43Var3 = t43.h;
-        ofFloat12.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat12);
-        ObjectAnimator ofFloat13 = ObjectAnimator.ofFloat(b81Var, (Property<b81, Float>) property2, 1.0f, 0.3f);
-        ofFloat13.setStartDelay(j);
-        ofFloat13.setDuration(350L);
-        ofFloat13.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat13);
-        ObjectAnimator ofFloat14 = ObjectAnimator.ofFloat(b81Var, (Property<b81, Float>) View.TRANSLATION_Y, 0.0f, gl.M(60.0f));
-        ofFloat14.setStartDelay(j);
-        ofFloat14.setDuration(350L);
-        ofFloat14.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat14);
-        ObjectAnimator ofFloat15 = ObjectAnimator.ofFloat(b81Var, (Property<b81, Float>) property3, 1.0f, 0.0f);
-        ofFloat15.setStartDelay(j);
-        ofFloat15.setDuration(350L);
-        ofFloat15.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat15);
-        animatorSet.addListener(new ob5(pb5Var12, nb5Var2, ycVar2, windowManager, frameLayout, a81Var));
-        animatorSet.start();
-        j49Var.K(66);
-        m49Var.i();
-        m49Var.d();
-        return false;
+        b(false, true);
+        this.a = size;
+        this.b = size2;
     }
 }

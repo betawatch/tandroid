@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ui1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final /* synthetic */ class ui1 implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ ui1(ow3 ow3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+    public /* synthetic */ ui1(rw3 rw3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
         this.a = (byte) 4;
-        this.c = ow3Var;
+        this.c = rw3Var;
         this.b = z;
         this.d = tL_messages_getInlineBotResults;
         this.e = str;
@@ -32,36 +32,36 @@ public final /* synthetic */ class ui1 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new k9a((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
+                hl.d3(new qaa((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
             case 1:
-                gl.d3(new dc7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
+                hl.d3(new fd7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
                 break;
             case 2:
-                gl.d3(new k9a((y92) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                hl.d3(new qaa((z92) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
                 break;
             case 3:
-                gl.d3(new k9a((s13) obj3, tLObject, (d51) obj, this.b, (HashSet) obj2, tL_error));
+                hl.d3(new qaa((t13) obj3, tLObject, (d51) obj, this.b, (HashSet) obj2, tL_error));
                 break;
             case 4:
-                gl.d3(new dc7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                hl.d3(new fd7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
                 break;
             case 5:
-                gl.d3(new dc7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                hl.d3(new fd7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
                 break;
             case 6:
-                gl.d3(new dc7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
+                hl.d3(new fd7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
                 break;
             default:
-                gl.d3(new k9a((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 13));
+                hl.d3(new qaa((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 13));
                 break;
         }
     }
 
-    public /* synthetic */ ui1(kxa kxaVar, p55 p55Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+    public /* synthetic */ ui1(sya syaVar, s65 s65Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         this.a = (byte) 7;
-        this.c = kxaVar;
-        this.e = p55Var;
+        this.c = syaVar;
+        this.e = s65Var;
         this.d = twoStepVerificationActivity;
         this.b = z;
     }

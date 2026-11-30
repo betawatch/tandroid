@@ -1,170 +1,44 @@
 // default package
 
-import android.os.Trace;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.TimeUnit;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class zu4 implements Runnable {
-    public static final ThreadLocal e = new ThreadLocal();
-    public static final rv6 f = new rv6((byte) 7);
-    public ArrayList a;
-    public long b;
-    public long c;
-    public ArrayList d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class zu4 extends View {
+    public int a;
+    public final /* synthetic */ cv4 b;
 
-    public static na9 c(RecyclerView recyclerView, int i, long j) {
-        int T = recyclerView.e.T();
-        for (int i2 = 0; i2 < T; i2++) {
-            na9 V = RecyclerView.V(recyclerView.e.S(i2));
-            if (V.c == i && !V.h()) {
-                return null;
-            }
-        }
-        wh2 wh2Var = recyclerView.b;
-        try {
-            recyclerView.k0();
-            na9 k = wh2Var.k(i, j);
-            if (k != null) {
-                if (!k.g() || k.h()) {
-                    wh2Var.a(k, false);
-                } else {
-                    wh2Var.h(k.a);
-                }
-            }
-            return k;
-        } catch (Exception e2) {
-            yc4.g(e2, true);
-            gl.d3(new lm4(recyclerView, (byte) 10));
-            return null;
-        } finally {
-            recyclerView.l0(false);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zu4(cv4 cv4Var, Context context) {
+        super(context);
+        this.b = cv4Var;
     }
 
-    public final void a(RecyclerView recyclerView, int i, int i2) {
-        if (recyclerView.H && this.b == 0) {
-            this.b = recyclerView.getNanoTime();
-            recyclerView.post(this);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        cv4 cv4Var = this.b;
+        ar0 ar0Var = cv4Var.e;
+        ArrayList arrayList = cv4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i4 = this.a;
+        if (i4 != -1) {
+            setMeasuredDimension(size, i4);
+            return;
         }
-        on onVar = recyclerView.u0;
-        onVar.b = i;
-        onVar.c = i2;
-    }
-
-    public final void b(long j) {
-        yu4 yu4Var;
-        RecyclerView recyclerView;
-        RecyclerView recyclerView2;
-        yu4 yu4Var2;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.a;
-        int size = arrayList2.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            RecyclerView recyclerView3 = (RecyclerView) arrayList2.get(i2);
-            int windowVisibility = recyclerView3.getWindowVisibility();
-            on onVar = recyclerView3.u0;
-            if (windowVisibility == 0) {
-                onVar.c(recyclerView3, false);
-                i += onVar.d;
+        if (cv4Var.f0 == cv4.m0) {
+            i3 = arrayList.size();
+        } else {
+            List list = cv4Var.g0;
+            if (list != null) {
+                i3 = (cv4Var.e0 ? arrayList.size() : 0) + list.size() + (cv4Var.d0 ? 1 : 0);
+            } else {
+                i3 = 0;
             }
         }
-        arrayList.ensureCapacity(i);
-        int i3 = 0;
-        for (int i4 = 0; i4 < size; i4++) {
-            RecyclerView recyclerView4 = (RecyclerView) arrayList2.get(i4);
-            if (recyclerView4.getWindowVisibility() == 0) {
-                on onVar2 = recyclerView4.u0;
-                int abs = Math.abs(onVar2.c) + Math.abs(onVar2.b);
-                for (int i5 = 0; i5 < (onVar2.d << 1); i5 += 2) {
-                    if (i3 >= arrayList.size()) {
-                        yu4Var2 = new yu4();
-                        arrayList.add(yu4Var2);
-                    } else {
-                        yu4Var2 = (yu4) arrayList.get(i3);
-                    }
-                    int[] iArr = onVar2.a;
-                    int i6 = iArr[i5 + 1];
-                    yu4Var2.a = i6 <= abs;
-                    yu4Var2.b = abs;
-                    yu4Var2.c = i6;
-                    yu4Var2.d = recyclerView4;
-                    yu4Var2.e = iArr[i5];
-                    i3++;
-                }
-            }
-        }
-        Collections.sort(arrayList, f);
-        for (int i7 = 0; i7 < arrayList.size() && (recyclerView = (yu4Var = (yu4) arrayList.get(i7)).d) != null; i7++) {
-            na9 c = c(recyclerView, yu4Var.e, yu4Var.a ? Long.MAX_VALUE : j);
-            if (c != null && c.b != null && c.g() && !c.h() && (recyclerView2 = (RecyclerView) c.b.get()) != null) {
-                if (recyclerView2.R && recyclerView2.e.T() != 0) {
-                    recyclerView2.s0();
-                }
-                on onVar3 = recyclerView2.u0;
-                onVar3.c(recyclerView2, true);
-                if (onVar3.d != 0) {
-                    try {
-                        int i8 = e4c.a;
-                        Trace.beginSection("RV Nested Prefetch");
-                        ka9 ka9Var = recyclerView2.v0;
-                        r99 r99Var = recyclerView2.x;
-                        ka9Var.d = (byte) 1;
-                        ka9Var.e = r99Var.b();
-                        ka9Var.g = false;
-                        ka9Var.h = false;
-                        ka9Var.i = false;
-                        for (int i9 = 0; i9 < (onVar3.d << 1); i9 += 2) {
-                            c(recyclerView2, onVar3.a[i9], j);
-                        }
-                        Trace.endSection();
-                    } catch (Throwable th) {
-                        int i10 = e4c.a;
-                        Trace.endSection();
-                        throw th;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            yu4Var.a = false;
-            yu4Var.b = 0;
-            yu4Var.c = 0;
-            yu4Var.d = null;
-            yu4Var.e = 0;
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        try {
-            int i = e4c.a;
-            Trace.beginSection("RV Prefetch");
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                long j = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    RecyclerView recyclerView = (RecyclerView) arrayList.get(i2);
-                    if (recyclerView.getWindowVisibility() == 0) {
-                        j = Math.max(recyclerView.getDrawingTime(), j);
-                    }
-                }
-                if (j != 0) {
-                    b(TimeUnit.MILLISECONDS.toNanos(j) + this.c);
-                }
-            }
-            this.b = 0L;
-            Trace.endSection();
-        } catch (Throwable th) {
-            this.b = 0L;
-            int i3 = e4c.a;
-            Trace.endSection();
-            throw th;
-        }
+        setMeasuredDimension(size, Math.max(0, (hl.q.y - hl.M(62.0f)) - (((int) (((int) (size / ar0Var.J)) * cv4Var.P)) * ((int) Math.ceil(i3 / ar0Var.J)))));
     }
 }

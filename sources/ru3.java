@@ -1,6 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface ru3 {
+public final class ru3 extends a34 {
+    public int V2;
+    public boolean W2;
+    public boolean X2;
+    public final /* synthetic */ vu3 Y2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ru3(vu3 vu3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, trb trbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, trbVar, false, z4);
+        this.Y2 = vu3Var;
+    }
+
+    @Override // a34, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        vu3 vu3Var = this.Y2;
+        int i = vu3Var.M;
+        if (i == 2 || i == 3) {
+            vu3Var.g(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // a34, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        vu3 vu3Var = this.Y2;
+        if (vu3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.W2 && vu3Var.y) {
+                this.X2 = true;
+            }
+            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                tn8.t(animate().translationY(0.0f), hb.w, 250L);
+                this.X2 = false;
+            }
+            this.W2 = vu3Var.y;
+            this.V2 = i6;
+        }
+    }
 }

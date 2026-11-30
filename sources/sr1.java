@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class sr1 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -31,7 +31,7 @@ public final class sr1 extends FrameLayout {
                     if (imageView2 != null && imageView2.getVisibility() != 8) {
                         i5 += 48;
                     }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = gl.M(i5);
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hl.M(i5);
                 }
                 super.measureChildWithMargins(view, i, i2, i3, i4);
                 break;
@@ -59,7 +59,7 @@ public final class sr1 extends FrameLayout {
         switch (this.a) {
             case 0:
                 super.setVisibility(i);
-                this.b.yd.s(2, i == 0, getMeasuredWidth() > 0);
+                this.b.Bd.s(2, i == 0, getMeasuredWidth() > 0);
                 break;
             default:
                 super.setVisibility(i);

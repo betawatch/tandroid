@@ -1,8 +1,8 @@
 package androidx.car.app.utils;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a implements lc9 {
+public final /* synthetic */ class a implements sd9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ RemoteUtils$SurfaceCallbackStub b;
     public final /* synthetic */ i31 c;
@@ -13,7 +13,7 @@ public final /* synthetic */ class a implements lc9 {
         this.c = i31Var;
     }
 
-    @Override // lc9
+    @Override // sd9
     public final Object a() {
         Object lambda$onSurfaceDestroyed$3;
         Object lambda$onSurfaceAvailable$0;

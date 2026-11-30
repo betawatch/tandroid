@@ -1,11 +1,35 @@
 // default package
 
-import android.text.Layout;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface yob extends xob {
-    Layout getStaticTextLayout();
+public final class yob extends v86 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ zob N;
 
-    CharSequence getText();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yob(zob zobVar, Context context, trb trbVar, byte b) {
+        super(context, trbVar);
+        this.M = b;
+        this.N = zobVar;
+    }
+
+    @Override // v86
+    public final int c() {
+        byte b = this.M;
+        zob zobVar = this.N;
+        switch (b) {
+        }
+        return zobVar.a(super.c());
+    }
+
+    @Override // v86
+    public final int d(int i) {
+        byte b = this.M;
+        zob zobVar = this.N;
+        switch (b) {
+        }
+        return zobVar.a(i);
+    }
 }

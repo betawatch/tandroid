@@ -1,96 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class pfa {
-    public xc9 a;
-    public rc9 b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public Paint f;
-    public Paint g;
-    public gfa h;
-    public float i;
-    public float j;
-    public ofa k;
-    public lfa l;
-    public ArrayList m;
-    public ArrayList n;
-    public Matrix o;
-    public float[] p;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class pfa extends lx2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ qfa b;
+    public int c;
 
-    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7 = f5 - f3;
-        float f8 = f6 - f4;
-        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
-        float f9 = ((f7 * max) + f3) - f;
-        float f10 = ((max * f8) + f4) - f2;
-        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pfa(qfa qfaVar, lx2 lx2Var) {
+        super(lx2Var);
+        this.b = qfaVar;
     }
 
-    public final void b(Canvas canvas, cpa cpaVar, ofa ofaVar) {
-        float width = (ofaVar.d / cpaVar.a) * canvas.getWidth();
-        float height = (ofaVar.e / cpaVar.b) * canvas.getHeight();
-        float M = gl.M(5.0f);
-        boolean z = ofaVar.a;
-        canvas.drawCircle(width, height, M, z ? this.d : this.f);
-        canvas.drawCircle((ofaVar.d / cpaVar.a) * canvas.getWidth(), (ofaVar.e / cpaVar.b) * canvas.getHeight(), gl.M(5.0f), z ? this.e : this.g);
-    }
-
-    public final void c(float f, float f2, boolean z) {
-        float[] fArr = this.p;
-        fArr[0] = f;
-        fArr[1] = f2;
-        d(z);
-    }
-
-    public final void d(boolean z) {
-        float[] fArr = this.p;
-        gfa gfaVar = this.h;
-        if (gfaVar != null) {
-            float f = gfaVar.h;
-            if (f != 0.0f) {
-                float f2 = fArr[0] - gfaVar.b;
-                fArr[0] = f2;
-                fArr[1] = fArr[1] - gfaVar.c;
-                double d = f * (z ? -1 : 1);
-                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
-                float d2 = (float) km8.d(d, fArr[1], Math.sin(d) * fArr[0]);
-                gfa gfaVar2 = this.h;
-                fArr[0] = cos + gfaVar2.b;
-                fArr[1] = d2 + gfaVar2.c;
-            }
-        }
-    }
-
-    public final void e() {
-        gfa gfaVar;
-        xc9 xc9Var = this.a;
-        if (xc9Var == null || xc9Var.getPainting() == null || (gfaVar = this.h) == null) {
-            return;
-        }
-        gfaVar.f = xc9Var.getCurrentWeight();
-        kz7 painting = xc9Var.getPainting();
-        gfa gfaVar2 = this.h;
-        int currentColor = xc9Var.getCurrentColor();
-        if (gfaVar2 == null) {
-            painting.getClass();
-        } else if (painting.r != null) {
-            painting.f.f(new i75((Object) painting, (Object) gfaVar2, currentColor, (byte) 21));
-        }
-        this.m.clear();
-        this.n.clear();
-        this.h = null;
-        wc9 wc9Var = xc9Var.a;
-        if (wc9Var != null) {
-            wc9Var.v();
-        }
-        xc9Var.e.z = true;
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.c(null, this);
     }
 }

@@ -1,31 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class i85 implements ukc {
-    public final /* synthetic */ ha5 a;
+public final /* synthetic */ class i85 implements ggc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lb5 b;
 
-    public i85(ha5 ha5Var) {
-        this.a = ha5Var;
+    public /* synthetic */ i85(lb5 lb5Var, byte b) {
+        this.a = b;
+        this.b = lb5Var;
     }
 
-    @Override // ukc
-    public final void a(int i) {
-        ha5 ha5Var = this.a;
-        ha5Var.l1.E0.k(i);
-        e85 e85Var = ha5Var.t4;
-        e85Var.K = e85Var.M;
-        e85Var.L = e85Var.N;
-        e85Var.O = 0.0f;
-        e85Var.P = 1;
-        e85Var.invalidate();
-    }
-
-    @Override // ukc
-    public final void c(int i) {
-    }
-
-    @Override // ukc
-    public final void b(float f, int i, int i2) {
+    @Override // ggc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        lb5 lb5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    ef7.s1(lb5Var.n1.a).Y3(updates, false);
+                } else {
+                    lb5Var.getClass();
+                }
+                hl.d3(new z75(lb5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    ef7.s1(lb5Var.n1.a).Y3(updates, false);
+                    break;
+                }
+                break;
+        }
     }
 }

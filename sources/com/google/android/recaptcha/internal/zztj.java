@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 final class zztj implements zztq {
     private final zztq[] zza;
@@ -17,7 +17,7 @@ final class zztj implements zztq {
                 return zztqVar.zzb(cls);
             }
         }
-        n1d.c("No factory is available for message type: ".concat(cls.getName()));
+        fhc.f("No factory is available for message type: ".concat(cls.getName()));
         return null;
     }
 

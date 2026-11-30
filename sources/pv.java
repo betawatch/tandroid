@@ -15,9 +15,9 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class pv extends FrameLayout implements pob, hqb {
+public final class pv extends FrameLayout implements xpb, qrb {
     public final /* synthetic */ o E;
     public int a;
     public final k b;
@@ -37,7 +37,7 @@ public final class pv extends FrameLayout implements pob, hqb {
     public pv(o oVar, Activity activity, dx dxVar) {
         super(activity);
         this.E = oVar;
-        this.n = gl.M(18.0f);
+        this.n = hl.M(18.0f);
         this.y = dxVar;
         if (o.D1 == null) {
             Paint paint = new Paint(1);
@@ -50,9 +50,9 @@ public final class pv extends FrameLayout implements pob, hqb {
         nv nvVar = new nv(this);
         this.c = nvVar;
         kVar.setAdapter(nvVar);
-        int w0 = pqb.w0(null, pqb.d6, false);
+        int w0 = xrb.w0(null, xrb.d6, false);
         this.a = w0;
-        gl.x3(kVar, w0);
+        hl.x3(kVar, w0);
         addView(kVar);
         ov ovVar = new ov(this, activity);
         this.d = ovVar;
@@ -60,12 +60,12 @@ public final class pv extends FrameLayout implements pob, hqb {
         setWillNotDraw(false);
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.d6));
+        hashSet.add(Integer.valueOf(xrb.d6));
     }
 
-    @Override // pob
+    @Override // xpb
     public final void k(ArrayList arrayList) {
         bw bwVar = this.f;
         if (bwVar != null) {
@@ -82,11 +82,11 @@ public final class pv extends FrameLayout implements pob, hqb {
         super.onAttachedToWindow();
         bw bwVar = this.f;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.h;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
     }
 
@@ -95,11 +95,11 @@ public final class pv extends FrameLayout implements pob, hqb {
         super.onDetachedFromWindow();
         bw bwVar = this.f;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.h;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
     }
 
@@ -132,7 +132,7 @@ public final class pv extends FrameLayout implements pob, hqb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(sc6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(xd6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -146,10 +146,10 @@ public final class pv extends FrameLayout implements pob, hqb {
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = gl.M(8.0f);
+        int M = hl.M(8.0f);
         k kVar = this.b;
-        kVar.layout(0, M, kVar.getMeasuredWidth(), kVar.getMeasuredHeight() + gl.M(8.0f));
-        int bottom = kVar.getBottom() - gl.M(23.0f);
+        kVar.layout(0, M, kVar.getMeasuredWidth(), kVar.getMeasuredHeight() + hl.M(8.0f));
+        int bottom = kVar.getBottom() - hl.M(23.0f);
         ov ovVar = this.d;
         ovVar.layout(0, bottom, ovVar.getMeasuredWidth(), ovVar.getMeasuredHeight() + bottom);
     }
@@ -160,12 +160,12 @@ public final class pv extends FrameLayout implements pob, hqb {
         int i3;
         int size = View.MeasureSpec.getSize(i);
         if (this.e != null) {
-            int M = gl.M(310.0f);
+            int M = hl.M(310.0f);
             this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30));
             this.e.items.size();
-            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(10.0f), TLObject.FLAG_30));
-            int M2 = size - gl.M(36.0f);
-            int M3 = gl.M(16.0f) + M;
+            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(10.0f), TLObject.FLAG_30));
+            int M2 = size - hl.M(36.0f);
+            int M3 = hl.M(16.0f) + M;
             this.r = M3;
             TL_iv.pageBlockSlideshow pageblockslideshow = this.e;
             TL_iv.RichText richText = pageblockslideshow.caption.text;
@@ -177,9 +177,9 @@ public final class pv extends FrameLayout implements pob, hqb {
             pvVar.f = n;
             int i4 = pvVar.n;
             if (n != null) {
-                int height = pvVar.f.d.getHeight() + gl.M(4.0f);
+                int height = pvVar.f.d.getHeight() + hl.M(4.0f);
                 pvVar.s = height;
-                M = ck9.w(4.0f, height, M);
+                M = jl9.v(4.0f, height, M);
                 bw bwVar = pvVar.f;
                 bwVar.s = i4;
                 bwVar.w = pvVar.r;
@@ -189,17 +189,17 @@ public final class pv extends FrameLayout implements pob, hqb {
             TL_iv.pageBlockSlideshow pageblockslideshow2 = pvVar.e;
             TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
             if (pvVar.y.H) {
-                alignment = c3b.a();
+                alignment = i4b.a();
             }
             bw n2 = o.n(oVar, pvVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, pvVar.y);
             pvVar.h = n2;
             if (n2 != null) {
-                M += pvVar.h.d.getHeight() + gl.M(4.0f);
+                M += pvVar.h.d.getHeight() + hl.M(4.0f);
                 bw bwVar2 = pvVar.h;
                 bwVar2.s = i4;
                 bwVar2.w = pvVar.r + pvVar.s;
             }
-            i3 = gl.M(16.0f) + M;
+            i3 = hl.M(16.0f) + M;
         } else {
             pvVar = this;
             i3 = 1;
@@ -219,18 +219,18 @@ public final class pv extends FrameLayout implements pob, hqb {
         return o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         k kVar = this.b;
         if (kVar != null) {
             try {
-                int w0 = pqb.w0(null, pqb.d6, false);
+                int w0 = xrb.w0(null, xrb.d6, false);
                 if (w0 != this.a) {
                     this.a = w0;
-                    gl.x3(kVar, w0);
+                    hl.x3(kVar, w0);
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }

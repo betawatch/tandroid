@@ -1,362 +1,108 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Matrix;
-import android.graphics.Point;
-import android.graphics.RectF;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class iyc {
-    public static final ConcurrentHashMap a = new ConcurrentHashMap();
-    public static volatile File b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class iyc {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final /* synthetic */ jyc h;
 
-    public static ArrayList a(String str) {
-        byte[] v = Utilities.v(str);
-        int length = v.length / 52;
-        SerializedData serializedData = new SerializedData(v);
-        ArrayList arrayList = new ArrayList(length);
-        for (int i = 0; i < length; i++) {
-            float readFloat = serializedData.readFloat(true);
-            float readFloat2 = serializedData.readFloat(true);
-            float readFloat3 = serializedData.readFloat(true);
-            float readFloat4 = serializedData.readFloat(true);
-            float[] fArr = {serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)};
-            RectF rectF = new RectF(readFloat, readFloat2, readFloat3 + readFloat, readFloat4 + readFloat2);
-            Matrix matrix = new Matrix();
-            matrix.setValues(fArr);
-            arrayList.add(new dyc(rectF, matrix));
+    public iyc(jyc jycVar, iyc iycVar, float f, boolean z) {
+        float A;
+        this.h = jycVar;
+        this.f = z;
+        this.b = f;
+        this.a = iycVar != null ? iycVar.a : f;
+        this.g = (iycVar == null || z) ? SystemClock.uptimeMillis() : iycVar.g;
+        float f2 = 0.0f;
+        float a = (iycVar == null || !z) ? 0.0f : iycVar.a();
+        if (iycVar != null) {
+            float f3 = iycVar.c;
+            f2 = se4.A(1.0f, f3, a, f3);
         }
-        serializedData.cleanup();
-        return arrayList;
+        this.c = f2;
+        if (iycVar == null) {
+            A = jycVar.P;
+        } else {
+            float f4 = iycVar.d;
+            A = se4.A(1.0f, f4, a, f4);
+        }
+        this.d = A;
+        this.e = iycVar == null ? (-hl.O(44.0f)) * 0.1f : iycVar.e * (1.0f - a);
     }
 
-    public static File b(oj5 oj5Var) {
-        File file = b;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/mask");
-            b = file;
-            Pattern pattern = byc.a;
-            SharedPreferences e1 = ce7.e1();
-            if (e1.getInt("wallpaperFilesCleanup", 0) < 1) {
-                Utilities.e.c(new snc(e1, (byte) 17));
-            }
+    public final float a() {
+        if (this.h.J >= 1.0f) {
+            return 1.0f;
         }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, oj5Var.a());
+        return jyc.T.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.g) / 320.0f));
     }
 
-    public static vxc c() {
-        Point point = gl.q;
-        return e(new oj5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new wtb((byte) 28));
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float a = a();
+        boolean z = this.f;
+        float f2 = z ? 0.0f : 1.0f;
+        float f3 = this.c;
+        float A = se4.A(f2, f3, a, f3);
+        if (A <= 0.0f) {
+            return;
+        }
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f4 = i;
+        float f5 = this.e;
+        canvas.translate(d, se4.A(z ? hl.O(44.0f) * 0.1f : 0.0f, f5, a, f4 + f5));
+        float f6 = z ? this.h.P : 1.0f;
+        float f7 = this.d;
+        float A2 = se4.A(f6, f7, a, f7);
+        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * A));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public static vxc d(String str) {
-        vxc g;
-        Object putIfAbsent;
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return c();
-        }
-        oj5 c = oj5.c(str);
-        String a2 = c.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            g = g(b(c));
-        }
-        return g;
+    public final iyc c() {
+        jyc jycVar = this.h;
+        return jycVar.J >= 1.0f ? new iyc(jycVar, d()) : new iyc(jycVar, d(), this);
     }
 
-    public static vxc e(oj5 oj5Var, hyc hycVar) {
-        Object putIfAbsent;
-        String a2 = oj5Var.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            File b2 = b(oj5Var);
-            vxc g = g(b2);
-            if (g != null) {
-                return g;
-            }
-            vxc f = f(oj5Var, hycVar);
-            if (f != null) {
-                i(b2, f);
-            }
-            return f;
-        }
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (jyc.T.getInterpolation(this.h.J) * (f - f2)) + f2;
     }
 
-    public static vxc f(oj5 oj5Var, hyc hycVar) {
-        uib uibVar;
-        Bitmap extractAlpha;
-        try {
-            InputStream b2 = hycVar.b();
-            if (b2 != null) {
-                try {
-                    BufferedInputStream bufferedInputStream = new BufferedInputStream(b2, 65536);
-                    byte[] bArr = new byte[4];
-                    bufferedInputStream.mark(4);
-                    int read = bufferedInputStream.read(bArr);
-                    bufferedInputStream.reset();
-                    if (read >= 4) {
-                        boolean z = false;
-                        byte b3 = bArr[0];
-                        boolean z2 = b3 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71;
-                        if (b3 == -1 && bArr[1] == -40) {
-                            z = true;
-                        }
-                        if (z2 || z) {
-                            int i = oj5Var.b;
-                            Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
-                            if (decodeStream == null) {
-                                extractAlpha = null;
-                            } else {
-                                if (decodeStream.getWidth() != i) {
-                                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
-                                    if (createScaledBitmap != decodeStream) {
-                                        decodeStream.recycle();
-                                        decodeStream = createScaledBitmap;
-                                    }
-                                }
-                                extractAlpha = decodeStream.extractAlpha();
-                                decodeStream.recycle();
-                            }
-                            vxc vxcVar = extractAlpha != null ? new vxc(extractAlpha, 1, null) : null;
-                            b2.close();
-                            return vxcVar;
-                        }
-                    }
-                    int i2 = oj5Var.b;
-                    double[] dArr = xib.a;
-                    try {
-                        XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                        uibVar = new uib(i2, i2, null, false, 1.0f, 2);
-                        uibVar.F = true;
-                        xMLReader.setContentHandler(uibVar);
-                        xMLReader.parse(new InputSource(bufferedInputStream));
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        uibVar = null;
-                    }
-                    Bitmap bitmap = uibVar != null ? uibVar.b : null;
-                    if (bitmap != null) {
-                        vxc vxcVar2 = new vxc(bitmap, 1, uibVar.K);
-                        b2.close();
-                        return vxcVar2;
-                    }
-                    b2.close();
-                } finally {
-                }
-            } else if (b2 != null) {
-                b2.close();
-                return null;
-            }
-            return null;
-        } catch (Throwable th) {
-            yc4.g(th, true);
-            return null;
-        }
+    public iyc(jyc jycVar, float f) {
+        this.h = jycVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0077  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static vxc g(File file) {
-        Bitmap bitmap;
-        ArrayList arrayList;
-        if (file.exists()) {
-            try {
-                try {
-                    FileInputStream fileInputStream = new FileInputStream(file);
-                    try {
-                        try {
-                            GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream, 65536);
-                            try {
-                                ArrayList arrayList2 = new ArrayList(1);
-                                bitmap = aye.d(gZIPInputStream, arrayList2);
-                                do {
-                                    try {
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        arrayList = null;
-                                    }
-                                } while (gZIPInputStream.read() != -1);
-                                int size = arrayList2.size();
-                                arrayList = null;
-                                for (int i = 0; i < size; i++) {
-                                    try {
-                                        String str = (String) arrayList2.get(i);
-                                        if (str.startsWith("patterns = ")) {
-                                            arrayList = a(str.substring(11));
-                                        }
-                                    } catch (Throwable th2) {
-                                        th = th2;
-                                        try {
-                                            gZIPInputStream.close();
-                                        } catch (Throwable th3) {
-                                            th.addSuppressed(th3);
-                                        }
-                                        throw th;
-                                    }
-                                }
-                                gZIPInputStream.close();
-                                fileInputStream.close();
-                            } catch (Throwable th4) {
-                                th = th4;
-                                bitmap = null;
-                                arrayList = null;
-                            }
-                        } catch (Throwable th5) {
-                            th = th5;
-                            bitmap = null;
-                            arrayList = null;
-                            try {
-                                fileInputStream.close();
-                            } catch (Throwable th6) {
-                                th.addSuppressed(th6);
-                            }
-                            throw th;
-                        }
-                    } catch (Throwable th7) {
-                        th = th7;
-                        fileInputStream.close();
-                        throw th;
-                    }
-                } catch (Throwable th8) {
-                    th = th8;
-                    yc4.g(th, true);
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        bitmap = null;
-                    }
-                    file.delete();
-                    if (bitmap != null) {
-                    }
-                    return null;
-                }
-            } catch (Throwable th9) {
-                th = th9;
-                bitmap = null;
-                arrayList = null;
-                yc4.g(th, true);
-                if (bitmap != null) {
-                }
-                file.delete();
-                if (bitmap != null) {
-                }
-                return null;
-            }
-            if (bitmap != null) {
-                return new vxc(bitmap, 1, arrayList);
-            }
-        }
-        return null;
-    }
-
-    public static String h(List list) {
-        SerializedData serializedData = new SerializedData(list.size() * 52);
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            dyc dycVar = (dyc) list.get(i);
-            RectF rectF = dycVar.a;
-            serializedData.writeFloat(rectF.left);
-            serializedData.writeFloat(rectF.top);
-            serializedData.writeFloat(rectF.width());
-            serializedData.writeFloat(rectF.height());
-            float[] fArr = new float[9];
-            dycVar.b.getValues(fArr);
-            for (int i2 = 0; i2 < 9; i2++) {
-                serializedData.writeFloat(fArr[i2]);
-            }
-        }
-        String f = Utilities.f(serializedData.toByteArray());
-        serializedData.cleanup();
-        return f;
-    }
-
-    public static void i(File file, vxc vxcVar) {
-        Bitmap bitmap;
-        FileOutputStream fileOutputStream;
-        Bitmap bitmap2 = vxcVar.a;
-        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-        Bitmap bitmap3 = null;
-        r3 = null;
-        List singletonList = null;
-        try {
-            List list = vxcVar.b;
-            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
-                bitmap = null;
-            } else {
-                bitmap2 = bitmap2.extractAlpha();
-                bitmap = bitmap2;
-            }
-            if (list != null) {
-                try {
-                    if (!list.isEmpty()) {
-                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    bitmap3 = bitmap;
-                    try {
-                        yc4.g(th, true);
-                    } finally {
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        file2.delete();
-                    }
-                }
-            }
-            fileOutputStream = new FileOutputStream(file2);
-        } catch (Throwable th2) {
-            th = th2;
-        }
-        try {
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
-            aye.e(bitmap2, gZIPOutputStream, singletonList);
-            gZIPOutputStream.finish();
-            gZIPOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-            if (renameTo) {
-            }
-        } finally {
-        }
+    public iyc(jyc jycVar, float f, iyc iycVar) {
+        this.h = jycVar;
+        this.f = iycVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = iycVar.c;
+        this.d = iycVar.d;
+        this.e = iycVar.e;
+        this.g = iycVar.g;
     }
 }

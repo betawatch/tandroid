@@ -5,22 +5,22 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class cz extends gxa {
+public final class cz extends oya {
     Path H0;
     public final float[] I0;
     public final /* synthetic */ ez J0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cz(ez ezVar, Context context, kqb kqbVar, uy uyVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
-        super(context, kqbVar, uyVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
+    public cz(ez ezVar, Context context, trb trbVar, uy uyVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
+        super(context, trbVar, uyVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
         this.J0 = ezVar;
         this.H0 = new Path();
         this.I0 = new float[8];
     }
 
-    @Override // gxa, android.view.ViewGroup, android.view.View
+    @Override // oya, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(this.H0);
@@ -28,20 +28,20 @@ public final class cz extends gxa {
         canvas.restore();
     }
 
-    @Override // gxa
+    @Override // oya
     public final int getFinalHeight() {
-        return gl.M(288.0f);
+        return hl.M(288.0f);
     }
 
-    @Override // gxa
+    @Override // oya
     public final float getRealHeight() {
-        return gl.M(288.0f);
+        return hl.M(288.0f);
     }
 
-    @Override // gxa
+    @Override // oya
     public final void k(int i) {
         TextView textView = this.J0.W1;
-        if (textView == null || !pqb.F1(textView.getBackground(), i, false)) {
+        if (textView == null || !xrb.F1(textView.getBackground(), i, false)) {
             return;
         }
         textView.invalidate();
@@ -50,7 +50,7 @@ public final class cz extends gxa {
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        float M = gl.M(12.0f);
+        float M = hl.M(12.0f);
         float[] fArr = this.I0;
         fArr[3] = M;
         fArr[2] = M;

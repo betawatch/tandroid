@@ -6,9 +6,9 @@ import android.util.Pair;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sg0 extends jb9 {
+public final class sg0 extends qc9 {
     @Override // android.os.Handler
     public final void handleMessage(Message message) {
         int i = message.what;
@@ -24,12 +24,12 @@ public final class sg0 extends jb9 {
             return;
         }
         Pair pair = (Pair) message.obj;
-        ycf ycfVar = (ycf) pair.first;
-        sg9 sg9Var = (sg9) pair.second;
+        qef qefVar = (qef) pair.first;
+        zh9 zh9Var = (zh9) pair.second;
         try {
-            ycfVar.a(sg9Var);
+            qefVar.a(zh9Var);
         } catch (RuntimeException e) {
-            BasePendingResult.m(sg9Var);
+            BasePendingResult.m(zh9Var);
             throw e;
         }
     }

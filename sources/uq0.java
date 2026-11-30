@@ -10,9 +10,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class uq0 extends mlc {
+public final class uq0 extends umc {
     public final /* synthetic */ byte W;
     public Object a0;
     public final /* synthetic */ FrameLayout b0;
@@ -25,18 +25,18 @@ public final class uq0 extends mlc {
         this.a0 = obj;
     }
 
-    @Override // mlc
+    @Override // umc
     public final void A(int i, boolean z) {
         switch (this.W) {
             case 2:
-                sia siaVar = (sia) this.a0;
-                int i2 = ((tia) this.b0).b.c0.get(i, -1);
-                sla slaVar = siaVar.d;
+                yja yjaVar = (yja) this.a0;
+                int i2 = ((zja) this.b0).b.c0.get(i, -1);
+                yma ymaVar = yjaVar.d;
                 if (i2 > 0) {
-                    slaVar.X0(slaVar.t1(i2).a, z);
+                    ymaVar.X0(ymaVar.t1(i2).a, z);
                     break;
                 } else {
-                    slaVar.X0(8, z);
+                    ymaVar.X0(8, z);
                     break;
                 }
             default:
@@ -45,22 +45,22 @@ public final class uq0 extends mlc {
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void B(int i) {
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                oia oiaVar = (oia) frameLayout;
-                String currentLang = oiaVar.getCurrentLang();
+                vja vjaVar = (vja) frameLayout;
+                String currentLang = vjaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    oiaVar.H.S0();
+                    vjaVar.H.S0();
                     break;
                 }
                 break;
             case 1:
-                ((pia) frameLayout).l();
+                ((wja) frameLayout).l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).U();
@@ -68,46 +68,46 @@ public final class uq0 extends mlc {
                 }
                 break;
             default:
-                sia siaVar = (sia) this.a0;
-                ((tia) frameLayout).b.c0.get(i, -1);
-                siaVar.d.P0(1.0f);
+                yja yjaVar = (yja) this.a0;
+                ((zja) frameLayout).b.c0.get(i, -1);
+                yjaVar.d.P0(1.0f);
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void b() {
         switch (this.W) {
             case 1:
-                pia piaVar = (pia) this.b0;
-                llc llcVar = piaVar.n;
-                if (piaVar.b() && llcVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = piaVar.K;
+                wja wjaVar = (wja) this.b0;
+                tmc tmcVar = wjaVar.n;
+                if (wjaVar.b() && tmcVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = wjaVar.K;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(sc6.M0(2131750049, null)));
-                        fn2 fn2Var = new fn2(R.drawable.poll_add_plus, 0);
-                        fn2Var.H = 0.8f;
-                        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-                        piaVar.K = spannableStringBuilder;
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(xd6.M0(2131750049, null)));
+                        gn2 gn2Var = new gn2(R.drawable.poll_add_plus, 0);
+                        gn2Var.H = 0.8f;
+                        spannableStringBuilder.setSpan(gn2Var, 0, 1, 33);
+                        wjaVar.K = spannableStringBuilder;
                     }
-                    llcVar.a(-1, spannableStringBuilder);
+                    tmcVar.a(-1, spannableStringBuilder);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final boolean c(MotionEvent motionEvent) {
         boolean z;
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                z = ((oia) frameLayout).H.F1;
+                z = ((vja) frameLayout).H.F1;
                 break;
             case 1:
-                z = ((pia) frameLayout).g();
+                z = ((wja) frameLayout).g();
                 break;
             default:
                 return super.c(motionEvent);
@@ -115,23 +115,23 @@ public final class uq0 extends mlc {
         return !z;
     }
 
-    @Override // mlc
+    @Override // umc
     public final void x(boolean z) {
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                oia oiaVar = (oia) frameLayout;
-                String currentLang = oiaVar.getCurrentLang();
+                vja vjaVar = (vja) frameLayout;
+                String currentLang = vjaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    oiaVar.H.S0();
+                    vjaVar.H.S0();
                     break;
                 }
                 break;
             case 1:
-                pia piaVar = (pia) frameLayout;
-                piaVar.l();
+                wja wjaVar = (wja) frameLayout;
+                wjaVar.l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).U();
@@ -140,24 +140,24 @@ public final class uq0 extends mlc {
                         fragmentView.invalidate();
                     }
                 }
-                piaVar.p();
+                wjaVar.p();
                 break;
             default:
-                sia siaVar = (sia) this.a0;
-                siaVar.d.P0(((tia) frameLayout).b.getAnimatingIndicatorProgress());
+                yja yjaVar = (yja) this.a0;
+                yjaVar.d.P0(((zja) frameLayout).b.getAnimatingIndicatorProgress());
                 break;
         }
     }
 
-    @Override // mlc
+    @Override // umc
     public final void z(int i) {
         switch (this.W) {
             case 0:
-                oia oiaVar = (oia) this.b0;
-                String currentLang = oiaVar.getCurrentLang();
+                vja vjaVar = (vja) this.b0;
+                String currentLang = vjaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    oiaVar.H.S0();
+                    vjaVar.H.S0();
                     break;
                 }
                 break;
@@ -165,9 +165,9 @@ public final class uq0 extends mlc {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq0(oia oiaVar, Context context) {
+    public uq0(vja vjaVar, Context context) {
         super(context, null);
         this.W = (byte) 0;
-        this.b0 = oiaVar;
+        this.b0 = vjaVar;
     }
 }

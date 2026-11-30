@@ -1,57 +1,45 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xg6 b;
+public final /* synthetic */ class vg6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ak6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ vg6(xg6 xg6Var, byte b) {
-        this.a = b;
-        this.b = xg6Var;
+    public /* synthetic */ vg6(ak6 ak6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = ak6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xg6 xg6Var = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                l7 l7Var = xg6Var.c;
-                l7Var.requestFocus();
-                String str = xg6Var.L;
-                if (str != null && str.length() > 1) {
-                    String obj = l7Var.getText().toString();
-                    int length = obj.length();
-                    int i = 0;
-                    while (i < length && obj.charAt(i) <= ' ') {
-                        i++;
-                    }
-                    int length2 = xg6Var.L.length() + i;
-                    l7Var.setSelection(Utilities.j(length2 + ((length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') ? 0 : 1), obj.length(), 0), l7Var.getText().length());
-                    break;
-                } else {
-                    l7Var.setSelection(0, l7Var.getText().length());
-                    break;
-                }
-                break;
-            case 1:
-                xg6Var.p(true);
-                break;
-            case 2:
-                xg6Var.n(false);
+                this.b.s1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                l7 l7Var2 = xg6Var.c;
-                if (l7Var2 != null) {
-                    l7Var2.requestFocus();
-                    l7Var2.setSelection(l7Var2.length());
-                    gl.F3(l7Var2);
-                    break;
-                }
+                this.b.t1(this.c, this.d, this.e, this.f, (kw9) obj);
                 break;
         }
+    }
+
+    public /* synthetic */ vg6(ak6 ak6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = ak6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

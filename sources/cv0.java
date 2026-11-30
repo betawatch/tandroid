@@ -8,7 +8,7 @@ import android.view.View;
 import android.webkit.PermissionRequest;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cv0 implements yt2 {
     public final /* synthetic */ byte a;
@@ -65,19 +65,19 @@ public final /* synthetic */ class cv0 implements yt2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                tn8 tn8Var = ((wn8) obj4).e;
-                View pressedChildView = tn8Var.getPressedChildView();
-                int b3 = pressedChildView == null ? -1 : tn8Var.U(pressedChildView).b();
+                bp8 bp8Var = ((ep8) obj4).e;
+                View pressedChildView = bp8Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : bp8Var.U(pressedChildView).b();
                 path.rewind();
-                Rect selectorRect = tn8Var.getSelectorRect();
-                RectF rectF = gl.P;
+                Rect selectorRect = bp8Var.getSelectorRect();
+                RectF rectF = hl.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b3 == 0) {
-                    Arrays.fill(fArr, 0, 4, gl.M(12.0f));
+                    Arrays.fill(fArr, 0, 4, hl.M(12.0f));
                 }
-                if (b3 == tn8Var.getAdapter().b() - 1) {
-                    Arrays.fill(fArr, 4, 8, gl.M(12.0f));
+                if (b3 == bp8Var.getAdapter().b() - 1) {
+                    Arrays.fill(fArr, 4, 8, hl.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);
                 canvas.clipPath(path);

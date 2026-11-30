@@ -1,90 +1,51 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class hrd extends m8f {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class hrd extends dpd {
+    public final transient ngd c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
+    public hrd(ngd ngdVar, Object[] objArr, int i) {
+        this.c = ngdVar;
+        this.d = objArr;
+        this.e = i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
             }
-            try {
-                c = unsafe.objectFieldOffset(ord.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(ord.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(ord.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(ird.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(ird.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                wtb.m(e2);
-            }
-        } catch (PrivilegedActionException e3) {
-            wtb.j("Could not initialize intrinsics", e3.getCause());
         }
+        return false;
     }
 
-    @Override // m8f
-    public final ard a(gwd gwdVar) {
-        ard ardVar;
-        ard ardVar2 = ard.d;
-        do {
-            ardVar = gwdVar.b;
-            if (ardVar2 == ardVar) {
-                break;
-            }
-        } while (!e(gwdVar, ardVar, ardVar2));
-        return ardVar;
+    @Override // tnd
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
     }
 
-    @Override // m8f
-    public final ird b(gwd gwdVar) {
-        ird irdVar;
-        ird irdVar2 = ird.c;
-        do {
-            irdVar = gwdVar.c;
-            if (irdVar2 == irdVar) {
-                break;
-            }
-        } while (!g(gwdVar, irdVar, irdVar2));
-        return irdVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
     }
 
-    @Override // m8f
-    public final void c(ird irdVar, ird irdVar2) {
-        a.putObject(irdVar, f, irdVar2);
+    @Override // dpd
+    public final kod n() {
+        return new ard(this);
     }
 
-    @Override // m8f
-    public final void d(ird irdVar, Thread thread) {
-        a.putObject(irdVar, e, thread);
-    }
-
-    @Override // m8f
-    public final boolean e(gwd gwdVar, ard ardVar, ard ardVar2) {
-        return q8f.a(a, gwdVar, b, ardVar, ardVar2);
-    }
-
-    @Override // m8f
-    public final boolean f(ord ordVar, Object obj, Object obj2) {
-        return q8f.a(a, ordVar, d, obj, obj2);
-    }
-
-    @Override // m8f
-    public final boolean g(ord ordVar, ird irdVar, ird irdVar2) {
-        return q8f.a(a, ordVar, c, irdVar, irdVar2);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

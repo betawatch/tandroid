@@ -1,6 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class dxd extends r7e {
+public final class dxd extends zvd {
+    @Override // zvd
+    public final void a(long j, Object obj) {
+        ((ljd) ((std) b9e.l(j, obj))).a = false;
+    }
+
+    @Override // zvd
+    public final void b(bsd bsdVar, bsd bsdVar2, long j) {
+        std stdVar = (std) b9e.l(j, bsdVar);
+        std stdVar2 = (std) b9e.l(j, bsdVar2);
+        int size = stdVar.size();
+        int size2 = stdVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((ljd) stdVar).a) {
+                stdVar = stdVar.f(size2 + size);
+            }
+            stdVar.addAll(stdVar2);
+        }
+        if (size > 0) {
+            stdVar2 = stdVar;
+        }
+        b9e.d(j, bsdVar, stdVar2);
+    }
 }

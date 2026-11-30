@@ -5,19 +5,19 @@ import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class e21 extends q69 {
+public final class e21 extends w79 {
     public final /* synthetic */ byte n1 = 1;
     public final /* synthetic */ Object o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e21(ax2 ax2Var, Context context, int i, kqb kqbVar) {
-        super(4, i, kqbVar, context, null);
-        this.o1 = ax2Var;
+    public e21(cx2 cx2Var, Context context, int i, trb trbVar) {
+        super(4, i, trbVar, context, null);
+        this.o1 = cx2Var;
     }
 
-    @Override // q69, android.view.ViewGroup, android.view.View
+    @Override // w79, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         w21 w21Var;
         switch (this.n1) {
@@ -36,14 +36,14 @@ public final class e21 extends q69 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // q69
+    @Override // w79
     public final void g() {
         switch (this.n1) {
             case 1:
                 super.g();
-                ax2 ax2Var = (ax2) this.o1;
+                cx2 cx2Var = (cx2) this.o1;
                 boolean z = getReactionsWindow() != null;
-                WindowManager.LayoutParams layoutParams = ax2Var.x;
+                WindowManager.LayoutParams layoutParams = cx2Var.x;
                 if (z) {
                     layoutParams.flags &= -131073;
                     layoutParams.softInputMode = 16;
@@ -51,10 +51,10 @@ public final class e21 extends q69 {
                     layoutParams.flags |= 131072;
                 }
                 try {
-                    ((WindowManager) ax2Var.w.getSystemService("window")).updateViewLayout(ax2Var.y, ax2Var.x);
+                    ((WindowManager) cx2Var.w.getSystemService("window")).updateViewLayout(cx2Var.y, cx2Var.x);
                     break;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             default:
@@ -63,7 +63,7 @@ public final class e21 extends q69 {
         }
     }
 
-    @Override // q69
+    @Override // w79
     public final void j() {
         switch (this.n1) {
             case 0:
@@ -77,8 +77,8 @@ public final class e21 extends q69 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e21(h21 h21Var, e eVar, Context context, int i, kqb kqbVar) {
-        super(3, i, kqbVar, context, eVar);
+    public e21(h21 h21Var, e eVar, Context context, int i, trb trbVar) {
+        super(3, i, trbVar, context, eVar);
         this.o1 = h21Var;
     }
 }

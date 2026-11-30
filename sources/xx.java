@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class xx extends View {
     public final ImageReceiver a;
@@ -31,7 +31,7 @@ public final class xx extends View {
         imageReceiver.h1 = new m0(this, (byte) 21);
         this.b = context.getDrawable(R.drawable.input_attach).mutate().getConstantState().newDrawable();
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
+        paint.setStrokeWidth(hl.M(3.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
@@ -50,30 +50,30 @@ public final class xx extends View {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), gl.M(10.0f) + getHeight());
-        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), this.d);
-        float M = gl.M(42.0f);
-        float M2 = gl.M(42.0f);
+        RectF rectF = hl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), hl.M(10.0f) + getHeight());
+        canvas.drawRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), this.d);
+        float M = hl.M(42.0f);
+        float M2 = hl.M(42.0f);
         ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0((getWidth() / 2.0f) - gl.M(66.0f), (getHeight() / 2.0f) - (gl.M(42.0f) / 2.0f), M, M2);
+        imageReceiver.i0((getWidth() / 2.0f) - hl.M(66.0f), (getHeight() / 2.0f) - (hl.M(42.0f) / 2.0f), M, M2);
         imageReceiver.h(canvas, null);
         Paint paint = this.c;
-        canvas.drawLine((getWidth() / 2.0f) - gl.M(8.0f), getHeight() / 2.0f, (getWidth() / 2.0f) + gl.M(8.0f), getHeight() / 2.0f, paint);
-        canvas.drawLine(getWidth() / 2.0f, (getHeight() / 2.0f) - gl.M(8.0f), getWidth() / 2.0f, gl.M(8.0f) + (getHeight() / 2.0f), paint);
-        int M3 = gl.M(24.0f) + (getWidth() / 2);
-        int height = (getHeight() / 2) - (gl.M(42.0f) / 2);
-        int M4 = gl.M(66.0f) + (getWidth() / 2);
-        int M5 = (gl.M(42.0f) / 2) + (getHeight() / 2);
+        canvas.drawLine((getWidth() / 2.0f) - hl.M(8.0f), getHeight() / 2.0f, (getWidth() / 2.0f) + hl.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(getWidth() / 2.0f, (getHeight() / 2.0f) - hl.M(8.0f), getWidth() / 2.0f, hl.M(8.0f) + (getHeight() / 2.0f), paint);
+        int M3 = hl.M(24.0f) + (getWidth() / 2);
+        int height = (getHeight() / 2) - (hl.M(42.0f) / 2);
+        int M4 = hl.M(66.0f) + (getWidth() / 2);
+        int M5 = (hl.M(42.0f) / 2) + (getHeight() / 2);
         Drawable drawable = this.b;
         drawable.setBounds(M3, height, M4, M5);
         drawable.draw(canvas);
     }
 
     public void setAttachBot(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
-        TLRPC.TL_attachMenuBotIcon l0 = ot6.l0(tL_attachMenuBot);
+        TLRPC.TL_attachMenuBotIcon l0 = qu6.l0(tL_attachMenuBot);
         if (l0 != null) {
-            this.a.d0(io5.b(l0.icon), "42_42", vp3.f(l0.icon, pqb.q5, 1.0f, null), "svg", tL_attachMenuBot, 0);
+            this.a.d0(mp5.b(l0.icon), "42_42", yp3.f(l0.icon, xrb.q5, 1.0f, null), "svg", tL_attachMenuBot, 0);
         }
     }
 

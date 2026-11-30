@@ -12,10 +12,10 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class hx0 extends FrameLayout {
-    public final fm a;
+    public final gm a;
     public final ImageView b;
     public final ImageView c;
     public final byte d;
@@ -23,61 +23,61 @@ public final class hx0 extends FrameLayout {
     public boolean f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public hx0(int i, kqb kqbVar, Context context) {
+    public hx0(int i, trb trbVar, Context context) {
         super(context);
         this.f = false;
         this.d = i;
         if (i != 4) {
-            setBackgroundDrawable(pqb.K0(kqbVar, false));
+            setBackgroundDrawable(xrb.K0(trbVar, false));
         }
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        nrb.s(imageView, pqb.J5, kqbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, que.e(56, 48, (sc6.a0 ? 5 : 3) | 16));
+        vsb.s(imageView, xrb.J5, trbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, rwe.e(56, 48, (xd6.a0 ? 5 : 3) | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
-        nrb.s(imageView2, pqb.h7, kqbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, que.e(56, 48, (sc6.a0 ? 3 : 5) | 16));
-        fm fmVar = new fm(context);
-        this.a = fmVar;
-        fmVar.setLines(1);
-        fmVar.setSingleLine(true);
-        fmVar.setGravity(1);
-        fmVar.setEllipsize(TextUtils.TruncateAt.END);
+        vsb.s(imageView2, xrb.h7, trbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, rwe.e(56, 48, (xd6.a0 ? 3 : 5) | 16));
+        gm gmVar = new gm(context);
+        this.a = gmVar;
+        gmVar.setLines(1);
+        gmVar.setSingleLine(true);
+        gmVar.setGravity(1);
+        gmVar.setEllipsize(TextUtils.TruncateAt.END);
         if (i == 0 || i == 4) {
-            nrb.X(fmVar, pqb.j5, kqbVar);
-            fmVar.setTextSize(1, 16.0f);
-            addView(fmVar, que.e(-2, -2, (sc6.a0 ? 5 : 3) | 16));
+            vsb.X(gmVar, xrb.j5, trbVar);
+            gmVar.setTextSize(1, 16.0f);
+            addView(gmVar, rwe.e(-2, -2, (xd6.a0 ? 5 : 3) | 16));
             return;
         }
         if (i == 1) {
-            fmVar.setGravity(17);
-            nrb.X(fmVar, pqb.j5, kqbVar);
-            fmVar.setTextSize(1, 14.0f);
-            fmVar.setTypeface(gl.o());
-            addView(fmVar, que.c(-1.0f, -1));
+            gmVar.setGravity(17);
+            vsb.X(gmVar, xrb.j5, trbVar);
+            gmVar.setTextSize(1, 14.0f);
+            gmVar.setTypeface(hl.o());
+            addView(gmVar, rwe.c(-1.0f, -1));
             return;
         }
         if (i == 2) {
-            fmVar.setGravity(17);
-            nrb.X(fmVar, pqb.Ji, kqbVar);
-            fmVar.setTextSize(1, 14.0f);
-            fmVar.setTypeface(gl.o());
-            fmVar.setBackground(gqb.e(pqb.v0(pqb.Fi, kqbVar), 6.0f));
-            addView(fmVar, que.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+            gmVar.setGravity(17);
+            vsb.X(gmVar, xrb.Ji, trbVar);
+            gmVar.setTextSize(1, 14.0f);
+            gmVar.setTypeface(hl.o());
+            gmVar.setBackground(prb.e(xrb.v0(xrb.Fi, trbVar), 6.0f));
+            addView(gmVar, rwe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         }
     }
 
     public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
-        fm fmVar = this.a;
-        fmVar.setText(charSequence);
+        gm gmVar = this.a;
+        gmVar.setText(charSequence);
         ImageView imageView = this.b;
         if (i == 0 && drawable == null) {
             imageView.setVisibility(4);
-            fmVar.setPadding(gl.M(z ? 21.0f : 16.0f), 0, gl.M(z ? 21.0f : 16.0f), 0);
+            gmVar.setPadding(hl.M(z ? 21.0f : 16.0f), 0, hl.M(z ? 21.0f : 16.0f), 0);
             return;
         }
         if (drawable != null) {
@@ -86,12 +86,12 @@ public final class hx0 extends FrameLayout {
             imageView.setImageResource(i);
         }
         imageView.setVisibility(0);
-        boolean z2 = sc6.a0;
+        boolean z2 = xd6.a0;
         if (z) {
-            fmVar.setPadding(gl.M(z2 ? 21.0f : 72.0f), 0, gl.M(sc6.a0 ? 72.0f : 21.0f), 0);
-            imageView.setPadding(sc6.a0 ? 0 : gl.M(5.0f), 0, sc6.a0 ? gl.M(5.0f) : 5, 0);
+            gmVar.setPadding(hl.M(z2 ? 21.0f : 72.0f), 0, hl.M(xd6.a0 ? 72.0f : 21.0f), 0);
+            imageView.setPadding(xd6.a0 ? 0 : hl.M(5.0f), 0, xd6.a0 ? hl.M(5.0f) : 5, 0);
         } else {
-            fmVar.setPadding(gl.M(z2 ? 16.0f : 72.0f), 0, gl.M(sc6.a0 ? 72.0f : 16.0f), 0);
+            gmVar.setPadding(hl.M(z2 ? 16.0f : 72.0f), 0, hl.M(xd6.a0 ? 72.0f : 16.0f), 0);
             imageView.setPadding(0, 0, 0, 0);
         }
     }
@@ -100,7 +100,7 @@ public final class hx0 extends FrameLayout {
         return this.b;
     }
 
-    public fm getTextView() {
+    public gm getTextView() {
         return this.a;
     }
 
@@ -119,7 +119,7 @@ public final class hx0 extends FrameLayout {
         if (b == 0) {
             i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(i3), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(i3), TLObject.FLAG_30));
     }
 
     public void setChecked(boolean z) {

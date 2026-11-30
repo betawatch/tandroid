@@ -13,20 +13,20 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class cu extends View implements pob, dw {
-    public final wj5 a;
+public final class cu extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public cu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public cu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.e = gl.M(8.0f);
-        this.a = wj5Var;
+        this.e = hl.M(8.0f);
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -36,7 +36,7 @@ public final class cu extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.h(this.a, 18.0f, bwVar.k() + bwVar.s);
+        return tn8.h(this.a, 18.0f, bwVar.m() + bwVar.s);
     }
 
     @Override // dw
@@ -45,7 +45,7 @@ public final class cu extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, bwVar.l() + bwVar.s);
+        return tn8.C(this.a, 18.0f, bwVar.n() + bwVar.s);
     }
 
     @Override // dw
@@ -54,14 +54,14 @@ public final class cu extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, bwVar.m() + bwVar.s);
+        return tn8.C(this.a, 18.0f, bwVar.o() + bwVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
-    @Override // pob
+    @Override // xpb
     public final void k(ArrayList arrayList) {
         bw bwVar = this.c;
         if (bwVar != null) {
@@ -74,7 +74,7 @@ public final class cu extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -83,7 +83,7 @@ public final class cu extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -143,7 +143,7 @@ public final class cu extends View implements pob, dw {
                 spannable = null;
                 metricAffectingSpanArr = null;
             }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? sc6.a0(null, null, 2131754041, z) : sc6.D0().h0().format(this.f.published_date * 1000) : sc6.a0(null, null, 2131754025, sc6.D0().h0().format(this.f.published_date * 1000), z);
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? xd6.a0(null, null, 2131754041, z) : xd6.D0().h0().format(this.f.published_date * 1000) : xd6.a0(null, null, 2131754025, xd6.D0().h0().format(this.f.published_date * 1000), z);
             if (metricAffectingSpanArr != null) {
                 try {
                     if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
@@ -154,18 +154,18 @@ public final class cu extends View implements pob, dw {
                         }
                     }
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             }
-            bw m = o.m(this.a, this, a0, null, i3 - gl.M(36.0f), this.e, this.f, this.b);
+            bw m = o.m(this.a, this, a0, null, i3 - hl.M(36.0f), this.e, this.f, this.b);
             this.c = m;
             if (m != null) {
-                int height = this.c.d.getHeight() + gl.M(16.0f);
+                int height = this.c.d.getHeight() + hl.M(16.0f);
                 if (dxVar == null || !dxVar.H) {
-                    M = gl.M(18.0f);
+                    M = hl.M(18.0f);
                     this.d = M;
                 } else {
-                    M = (int) Math.floor(((i3 - this.c.d.getLineLeft(0)) - this.c.d.getLineWidth(0)) - gl.M(16.0f));
+                    M = (int) Math.floor(((i3 - this.c.d.getLineLeft(0)) - this.c.d.getLineWidth(0)) - hl.M(16.0f));
                     this.d = M;
                 }
                 bw bwVar = this.c;

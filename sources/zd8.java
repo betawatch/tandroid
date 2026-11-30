@@ -1,33 +1,53 @@
 // default package
 
-import android.content.Context;
+import android.animation.AnimatorSet;
 import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class zd8 extends tic {
-    public final /* synthetic */ PhotoViewer i0;
+public final /* synthetic */ class zd8 implements Runnable {
+    public final /* synthetic */ PhotoViewer a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ cf8 c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ AnimatorSet f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zd8(PhotoViewer photoViewer, Context context, fc8 fc8Var) {
-        super(context, fc8Var);
-        this.i0 = photoViewer;
+    public /* synthetic */ zd8(PhotoViewer photoViewer, View view, cf8 cf8Var, float f, float f2, AnimatorSet animatorSet) {
+        this.a = photoViewer;
+        this.b = view;
+        this.c = cf8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.d9;
-        this.i0.R2();
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.d9;
-            this.i0.R2();
+    @Override // java.lang.Runnable
+    public final void run() {
+        Drawable[] drawableArr = PhotoViewer.e9;
+        View view = this.b;
+        cf8 cf8Var = this.c;
+        view.setOutlineProvider(cf8Var);
+        view.setClipToOutline(true);
+        PhotoViewer photoViewer = this.a;
+        photoViewer.x3.setOutlineProvider(cf8Var);
+        photoViewer.x3.setClipToOutline(true);
+        hg8 hg8Var = photoViewer.F2;
+        if (hg8Var != null) {
+            hg8Var.setOutlineProvider(cf8Var);
+            photoViewer.F2.setClipToOutline(true);
         }
+        photoViewer.x3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        hg8 hg8Var2 = photoViewer.F2;
+        if (hg8Var2 != null) {
+            hg8Var2.setTranslationY(f);
+        }
+        photoViewer.X5 = 0.0f;
+        photoViewer.f0.invalidate();
+        this.f.start();
     }
 }

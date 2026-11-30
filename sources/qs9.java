@@ -1,33 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class qs9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ du8 b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ qs9(int[] iArr, Runnable runnable, byte b) {
+    public /* synthetic */ qs9(du8 du8Var, Exception exc, byte b) {
         this.a = b;
-        this.b = iArr;
-        this.c = runnable;
+        this.b = du8Var;
+        this.c = exc;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        Runnable runnable = this.c;
-        int[] iArr = this.b;
+        Exception exc = this.c;
+        du8 du8Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new qs9(iArr, runnable, b2));
+                ((at9) du8Var.b).h(exc);
                 break;
             default:
-                int i = iArr[0] - 1;
-                iArr[0] = i;
-                if (i == 0 && runnable != null) {
-                    runnable.run();
+                at9 at9Var = (at9) du8Var.b;
+                at9Var.m.a("recording segment interrupted in state=".concat(jl9.A(at9Var.b0)), exc);
+                int i = at9Var.b0;
+                if (i != 3) {
+                    if (i == 2) {
+                        at9Var.E = true;
+                        break;
+                    }
+                } else {
+                    at9Var.q();
                     break;
                 }
                 break;

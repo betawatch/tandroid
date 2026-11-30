@@ -2,34 +2,34 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Timer;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzbj extends oib implements ft4 {
+final class zzbj extends vjb implements kt4 {
     final /* synthetic */ zzbo zza;
     private /* synthetic */ Object zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbj(zzbo zzboVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzbj(zzbo zzboVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zza = zzboVar;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        zzbj zzbjVar = new zzbj(this.zza, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        zzbj zzbjVar = new zzbj(this.zza, kx2Var);
         zzbjVar.zzb = obj;
         return zzbjVar;
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbj) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzbj) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     @Override // qf0
     public final Object invokeSuspend(Object obj) {
         boolean z;
-        k0f.b(obj);
+        e2f.b(obj);
         zzhk zzhkVar = (zzhk) this.zzb;
         zzbo zzboVar = this.zza;
         z = zzboVar.zzg;
@@ -37,6 +37,6 @@ final class zzbj extends oib implements ft4 {
             new Timer().schedule(new zzbi(zzboVar, zzhkVar), 28800000L, 28800000L);
             zzboVar.zzg = true;
         }
-        return xbc.a;
+        return edc.a;
     }
 }

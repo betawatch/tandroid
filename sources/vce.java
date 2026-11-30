@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vce extends hbe {
-    public static final vce w = new vce(0, new Object[0]);
-    public final transient Object[] r;
+public final class vce extends bde {
+    public final transient int r;
     public final transient int s;
+    public final /* synthetic */ bde w;
 
-    public vce(int i, Object[] objArr) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vce(bde bdeVar, int i, int i2) {
         super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+        this.w = bdeVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        f9f.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
+        yaf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // hbe, y6d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // y6d
+    @Override // q8d
     public final int q() {
-        return this.s;
+        return this.w.s() + this.r + this.s;
     }
 
-    @Override // y6d
+    @Override // q8d
     public final int s() {
-        return 0;
+        return this.w.s() + this.r;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -44,8 +36,16 @@ public final class vce extends hbe {
         return this.s;
     }
 
-    @Override // y6d
+    @Override // q8d
     public final Object[] x() {
-        return this.r;
+        return this.w.x();
+    }
+
+    @Override // bde, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final bde subList(int i, int i2) {
+        yaf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

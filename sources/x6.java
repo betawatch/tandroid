@@ -4,7 +4,7 @@ import android.view.View;
 import android.widget.PopupWindow;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
             case 0:
                 o7 o7Var = ((r7) obj).R;
                 if (o7Var != null) {
-                    o7Var.A();
+                    o7Var.z();
                     break;
                 }
                 break;
@@ -39,9 +39,9 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
                 break;
             case 2:
                 cv1 cv1Var = (cv1) obj;
-                cv1Var.h9 = null;
+                cv1Var.i9 = null;
+                cv1Var.n9 = null;
                 cv1Var.m9 = null;
-                cv1Var.l9 = null;
                 cv1Var.C0.R = true;
                 cv1Var.x6(false, true, 0.0f);
                 pr1 pr1Var = cv1Var.a0;
@@ -54,14 +54,14 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
                 rq1 rq1Var = (rq1) obj;
                 rq1Var.b = null;
                 cv1 cv1Var2 = rq1Var.x;
-                cv1Var2.h9 = null;
+                cv1Var2.i9 = null;
+                cv1Var2.n9 = null;
                 cv1Var2.m9 = null;
-                cv1Var2.l9 = null;
                 cv1Var2.C0.R = true;
-                if (cv1Var2.i9) {
+                if (cv1Var2.j9) {
                     cv1Var2.x6(false, true, 0.0f);
                 } else {
-                    cv1Var2.i9 = true;
+                    cv1Var2.j9 = true;
                 }
                 pr1 pr1Var2 = cv1Var2.a0;
                 if (pr1Var2 != null && pr1Var2.getEditField() != null) {
@@ -75,15 +75,15 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
                 f9Var.a = false;
                 break;
             case 5:
-                ((yz5) obj).C1.d();
+                ((b16) obj).I1.d();
                 break;
             case 6:
-                ((az7) obj).s1.d();
+                ((h08) obj).y1.d();
                 break;
             default:
-                uxc uxcVar = (uxc) obj;
-                uxcVar.getViewTreeObserver().removeOnGlobalLayoutListener(uxcVar.I);
-                uxcVar.getViewTreeObserver().removeOnScrollChangedListener(uxcVar.J);
+                mzc mzcVar = (mzc) obj;
+                mzcVar.getViewTreeObserver().removeOnGlobalLayoutListener(mzcVar.I);
+                mzcVar.getViewTreeObserver().removeOnScrollChangedListener(mzcVar.J);
                 break;
         }
     }

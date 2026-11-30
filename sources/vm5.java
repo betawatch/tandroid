@@ -1,29 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class vm5 implements ah7 {
-    public final String a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-    public vm5(String str) {
-        this.a = str;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public interface vm5 {
+    void a(float f);
 
-    @Override // ah7
-    public final ip4 a() {
-        return null;
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    @Override // ah7
-    public final byte[] c() {
-        return null;
-    }
+    void e(int[] iArr);
 
-    public String toString() {
-        return this.a;
-    }
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
 
-    @Override // ah7
-    public void b(pu6 pu6Var) {
-    }
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, wm5 wm5Var);
 }

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ne1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -54,25 +54,25 @@ public final /* synthetic */ class ne1 implements Runnable {
                 boolean z2 = this.b;
                 TLRPC.TL_username tL_username2 = null;
                 if (z) {
-                    xe1Var.l0(i2, z2, false);
+                    xe1Var.m0(i2, z2, false);
                 } else {
                     boolean z3 = this.c;
                     if (tL_error == null || !"USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
-                        xe1Var.m0(tL_username, z3, true);
+                        xe1Var.n0(tL_username, z3, true);
                     } else {
                         tL_username.active = z2;
-                        xe1Var.l0(i2, z2, false);
+                        xe1Var.m0(i2, z2, false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xe1Var.getResourceProvider(), xe1Var.getParentActivity());
-                        String M0 = sc6.M0(2131743319, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M0;
-                        hdVar.U = sc6.M0(2131743320, null);
-                        alertDialog$Builder.j(sc6.M0(2131747550, null), new ah(oe1Var, tL_username, z3, (byte) 4));
+                        String M0 = xd6.M0(2131743319, null);
+                        id idVar = alertDialog$Builder.a;
+                        idVar.S = M0;
+                        idVar.U = xd6.M0(2131743320, null);
+                        alertDialog$Builder.j(xd6.M0(2131747550, null), new bh(oe1Var, tL_username, z3, (byte) 4));
                         alertDialog$Builder.o();
                     }
                 }
                 i = ((e) xe1Var).currentAccount;
-                TLRPC.User X1 = ce7.s1(i).X1(Long.valueOf(xe1Var.d0()));
+                TLRPC.User X1 = ef7.s1(i).X1(Long.valueOf(xe1Var.e0()));
                 xe1Var.getMessagesController().H5(X1, tL_username.username, tL_username.active);
                 if (xe1Var.y != 0 && arrayList2 != null) {
                     int size = arrayList2.size();
@@ -97,24 +97,24 @@ public final /* synthetic */ class ne1 implements Runnable {
                         }
                     }
                     if (tL_username2 != null) {
-                        xe1Var.m0(tL_username2, true, false);
+                        xe1Var.n0(tL_username2, true, false);
                         xe1Var.getMessagesController().H5(X1, tL_username2.username, tL_username2.active);
                         break;
                     }
                 }
                 break;
             default:
-                eaa eaaVar = (eaa) obj3;
-                rg7 messagesStorage = eaaVar.getMessagesStorage();
+                kba kbaVar = (kba) obj3;
+                uh7 messagesStorage = kbaVar.getMessagesStorage();
                 boolean z4 = this.b;
                 messagesStorage.k1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                gl.d3(new fr9(eaaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                hl.d3(new ms9(kbaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
                 break;
         }
     }
 
-    public /* synthetic */ ne1(eaa eaaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = eaaVar;
+    public /* synthetic */ ne1(kba kbaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = kbaVar;
         this.f = arrayList;
         this.b = z;
         this.c = z2;

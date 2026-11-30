@@ -1,44 +1,42 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vk6 implements b99, ed {
-    public final /* synthetic */ hl6 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class vk6 extends FileInputStream {
+    public final long a;
 
-    public /* synthetic */ vk6(hl6 hl6Var) {
-        this.a = hl6Var;
+    public vk6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j <= 0 || skip(j) == j) {
+            return;
+        }
+        oj4.i("BoundedInputStream failed to skip");
+        throw null;
     }
 
-    @Override // b99
-    public final boolean e(int i, View view) {
-        hl6 hl6Var = this.a;
-        if ((i < hl6Var.E || i >= hl6Var.F) && (i < hl6Var.I || i >= hl6Var.J)) {
-            return false;
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
-        ((el6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
         }
+        return super.read(bArr, i, i2);
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
-        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
-        hl6 hl6Var = this.a;
-        tL_messages_deleteRevokedExportedChatInvites.peer = hl6Var.getMessagesController().j1(-hl6Var.n);
-        long j = hl6Var.f;
-        if (j == hl6Var.getUserConfig().e()) {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = hl6Var.getMessagesController().q1(hl6Var.getUserConfig().f());
-        } else {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = hl6Var.getMessagesController().o1(j);
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
         }
-        hl6Var.d0 = true;
-        hl6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new sk6(hl6Var, (byte) 0));
+        return super.read();
     }
 }

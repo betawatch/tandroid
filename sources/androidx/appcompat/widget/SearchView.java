@@ -36,10 +36,10 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class SearchView extends v56 implements vl2 {
-    public static final gi7 x0;
+public class SearchView extends z66 implements wl2 {
+    public static final jj7 x0;
     public final SearchAutoComplete G;
     public final View H;
     public final View I;
@@ -49,7 +49,7 @@ public class SearchView extends v56 implements vl2 {
     public final ImageView M;
     public final ImageView N;
     public final View O;
-    public iz9 P;
+    public p0a P;
     public final Rect Q;
     public final Rect R;
     public final int[] S;
@@ -65,7 +65,7 @@ public class SearchView extends v56 implements vl2 {
     public View.OnClickListener f0;
     public boolean g0;
     public boolean h0;
-    public e53 i0;
+    public g53 i0;
     public boolean j0;
     public CharSequence k0;
     public boolean l0;
@@ -77,39 +77,39 @@ public class SearchView extends v56 implements vl2 {
     public int r0;
     public SearchableInfo s0;
     public Bundle t0;
-    public final dz9 u0;
-    public final dz9 v0;
+    public final k0a u0;
+    public final k0a v0;
     public final WeakHashMap w0;
 
     static {
-        gi7 gi7Var = null;
+        jj7 jj7Var = null;
         if (Build.VERSION.SDK_INT < 29) {
-            gi7 gi7Var2 = new gi7();
-            gi7Var2.a = null;
-            gi7Var2.b = null;
-            gi7Var2.c = null;
-            gi7.a();
+            jj7 jj7Var2 = new jj7();
+            jj7Var2.a = null;
+            jj7Var2.b = null;
+            jj7Var2.c = null;
+            jj7.a();
             try {
                 Method declaredMethod = AutoCompleteTextView.class.getDeclaredMethod("doBeforeTextChanged", null);
-                gi7Var2.a = declaredMethod;
+                jj7Var2.a = declaredMethod;
                 declaredMethod.setAccessible(true);
             } catch (NoSuchMethodException unused) {
             }
             try {
                 Method declaredMethod2 = AutoCompleteTextView.class.getDeclaredMethod("doAfterTextChanged", null);
-                gi7Var2.b = declaredMethod2;
+                jj7Var2.b = declaredMethod2;
                 declaredMethod2.setAccessible(true);
             } catch (NoSuchMethodException unused2) {
             }
             try {
                 Method method = AutoCompleteTextView.class.getMethod("ensureImeVisible", Boolean.TYPE);
-                gi7Var2.c = method;
+                jj7Var2.c = method;
                 method.setAccessible(true);
             } catch (NoSuchMethodException unused3) {
             }
-            gi7Var = gi7Var2;
+            jj7Var = jj7Var2;
         }
-        x0 = gi7Var;
+        x0 = jj7Var;
     }
 
     public SearchView(Context context, AttributeSet attributeSet, int i) {
@@ -118,20 +118,20 @@ public class SearchView extends v56 implements vl2 {
         this.R = new Rect();
         this.S = new int[2];
         this.T = new int[2];
-        this.u0 = new dz9(this, (byte) 0);
+        this.u0 = new k0a(this, (byte) 0);
         byte b = 1;
-        this.v0 = new dz9(this, b);
+        this.v0 = new k0a(this, b);
         this.w0 = new WeakHashMap();
         a aVar = new a(this);
         b bVar = new b(this);
         yx1 yx1Var = new yx1(this, (byte) 3);
         aq aqVar = new aq(this, b);
-        q86 q86Var = new q86(this, (byte) 1);
-        si6 si6Var = new si6(this, (byte) 9);
-        int[] iArr = e49.u;
+        t96 t96Var = new t96(this, (byte) 1);
+        xj6 xj6Var = new xj6(this, (byte) 9);
+        int[] iArr = k59.u;
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, iArr, i, 0);
-        uq9 uq9Var = new uq9(context, obtainStyledAttributes);
-        zjc.k(this, context, iArr, attributeSet, obtainStyledAttributes, i);
+        er9 er9Var = new er9(context, obtainStyledAttributes);
+        hlc.k(this, context, iArr, attributeSet, obtainStyledAttributes, i);
         LayoutInflater.from(context).inflate(obtainStyledAttributes.getResourceId(9, R.layout.abc_search_view), (ViewGroup) this, true);
         SearchAutoComplete searchAutoComplete = (SearchAutoComplete) findViewById(R.id.search_src_text);
         this.G = searchAutoComplete;
@@ -151,15 +151,15 @@ public class SearchView extends v56 implements vl2 {
         this.N = imageView4;
         ImageView imageView5 = (ImageView) findViewById(R.id.search_mag_icon);
         this.U = imageView5;
-        findViewById.setBackground(uq9Var.n(10));
-        findViewById2.setBackground(uq9Var.n(14));
-        imageView.setImageDrawable(uq9Var.n(13));
-        imageView2.setImageDrawable(uq9Var.n(7));
-        imageView3.setImageDrawable(uq9Var.n(4));
-        imageView4.setImageDrawable(uq9Var.n(16));
-        imageView5.setImageDrawable(uq9Var.n(13));
-        this.V = uq9Var.n(12);
-        k3f.a(imageView, getResources().getString(R.string.abc_searchview_description_search));
+        findViewById.setBackground(er9Var.o(10));
+        findViewById2.setBackground(er9Var.o(14));
+        imageView.setImageDrawable(er9Var.o(13));
+        imageView2.setImageDrawable(er9Var.o(7));
+        imageView3.setImageDrawable(er9Var.o(4));
+        imageView4.setImageDrawable(er9Var.o(16));
+        imageView5.setImageDrawable(er9Var.o(13));
+        this.V = er9Var.o(12);
+        f5f.a(imageView, getResources().getString(R.string.abc_searchview_description_search));
         this.W = obtainStyledAttributes.getResourceId(15, R.layout.abc_search_dropdown_item_icons_2line);
         this.a0 = obtainStyledAttributes.getResourceId(5, 0);
         imageView.setOnClickListener(aVar);
@@ -167,12 +167,12 @@ public class SearchView extends v56 implements vl2 {
         imageView2.setOnClickListener(aVar);
         imageView4.setOnClickListener(aVar);
         searchAutoComplete.setOnClickListener(aVar);
-        searchAutoComplete.addTextChangedListener(si6Var);
+        searchAutoComplete.addTextChangedListener(xj6Var);
         searchAutoComplete.setOnEditorActionListener(yx1Var);
         searchAutoComplete.setOnItemClickListener(aqVar);
-        searchAutoComplete.setOnItemSelectedListener(q86Var);
+        searchAutoComplete.setOnItemSelectedListener(t96Var);
         searchAutoComplete.setOnKeyListener(bVar);
-        searchAutoComplete.setOnFocusChangeListener(new xt3(this, (byte) 2));
+        searchAutoComplete.setOnFocusChangeListener(new bu3(this, (byte) 2));
         setIconifiedByDefault(obtainStyledAttributes.getBoolean(8, true));
         int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(1, -1);
         if (dimensionPixelSize != -1) {
@@ -189,7 +189,7 @@ public class SearchView extends v56 implements vl2 {
             setInputType(i3);
         }
         setFocusable(obtainStyledAttributes.getBoolean(0, true));
-        uq9Var.y();
+        er9Var.y();
         Intent intent = new Intent("android.speech.action.WEB_SEARCH");
         this.b0 = intent;
         intent.addFlags(TLObject.FLAG_28);
@@ -263,7 +263,7 @@ public class SearchView extends v56 implements vl2 {
         return this.W;
     }
 
-    public e53 getSuggestionsAdapter() {
+    public g53 getSuggestionsAdapter() {
         return this.i0;
     }
 
@@ -321,19 +321,19 @@ public class SearchView extends v56 implements vl2 {
             c.a(searchAutoComplete);
             return;
         }
-        gi7 gi7Var = x0;
-        gi7Var.getClass();
-        gi7.a();
-        Method method = gi7Var.a;
+        jj7 jj7Var = x0;
+        jj7Var.getClass();
+        jj7.a();
+        Method method = jj7Var.a;
         if (method != null) {
             try {
                 method.invoke(searchAutoComplete, null);
             } catch (Exception unused) {
             }
         }
-        gi7Var.getClass();
-        gi7.a();
-        Method method2 = gi7Var.b;
+        jj7Var.getClass();
+        jj7.a();
+        Method method2 = jj7Var.b;
         if (method2 != null) {
             try {
                 method2.invoke(searchAutoComplete, null);
@@ -361,22 +361,22 @@ public class SearchView extends v56 implements vl2 {
         if (cursor != null && cursor.moveToPosition(i)) {
             Intent intent = null;
             try {
-                int i3 = whb.O;
-                String g2 = whb.g(cursor, cursor.getColumnIndex("suggest_intent_action"));
+                int i3 = djb.O;
+                String g2 = djb.g(cursor, cursor.getColumnIndex("suggest_intent_action"));
                 if (g2 == null) {
                     g2 = this.s0.getSuggestIntentAction();
                 }
                 if (g2 == null) {
                     g2 = "android.intent.action.SEARCH";
                 }
-                String g3 = whb.g(cursor, cursor.getColumnIndex("suggest_intent_data"));
+                String g3 = djb.g(cursor, cursor.getColumnIndex("suggest_intent_data"));
                 if (g3 == null) {
                     g3 = this.s0.getSuggestIntentData();
                 }
-                if (g3 != null && (g = whb.g(cursor, cursor.getColumnIndex("suggest_intent_data_id"))) != null) {
+                if (g3 != null && (g = djb.g(cursor, cursor.getColumnIndex("suggest_intent_data_id"))) != null) {
                     g3 = g3 + "/" + Uri.encode(g);
                 }
-                intent = i(g2, g3 == null ? null : Uri.parse(g3), whb.g(cursor, cursor.getColumnIndex("suggest_intent_extra_data")), whb.g(cursor, cursor.getColumnIndex("suggest_intent_query")));
+                intent = i(g2, g3 == null ? null : Uri.parse(g3), djb.g(cursor, cursor.getColumnIndex("suggest_intent_extra_data")), djb.g(cursor, cursor.getColumnIndex("suggest_intent_query")));
             } catch (RuntimeException e) {
                 try {
                     i2 = cursor.getPosition();
@@ -419,7 +419,7 @@ public class SearchView extends v56 implements vl2 {
         setQuery(charSequence);
     }
 
-    @Override // vl2
+    @Override // wl2
     public final void onActionViewCollapsed() {
         SearchAutoComplete searchAutoComplete = this.G;
         searchAutoComplete.setText("");
@@ -431,7 +431,7 @@ public class SearchView extends v56 implements vl2 {
         this.q0 = false;
     }
 
-    @Override // vl2
+    @Override // wl2
     public final void onActionViewExpanded() {
         if (this.q0) {
             return;
@@ -452,7 +452,7 @@ public class SearchView extends v56 implements vl2 {
         super.onDetachedFromWindow();
     }
 
-    @Override // v56, android.view.ViewGroup, android.view.View
+    @Override // z66, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (z) {
@@ -472,23 +472,23 @@ public class SearchView extends v56 implements vl2 {
             int i9 = i4 - i2;
             Rect rect2 = this.R;
             rect2.set(i7, 0, i8, i9);
-            iz9 iz9Var = this.P;
-            if (iz9Var == null) {
-                iz9 iz9Var2 = new iz9(rect2, rect, searchAutoComplete);
-                this.P = iz9Var2;
-                setTouchDelegate(iz9Var2);
+            p0a p0aVar = this.P;
+            if (p0aVar == null) {
+                p0a p0aVar2 = new p0a(rect2, rect, searchAutoComplete);
+                this.P = p0aVar2;
+                setTouchDelegate(p0aVar2);
             } else {
-                iz9Var.b.set(rect2);
-                Rect rect3 = iz9Var.d;
+                p0aVar.b.set(rect2);
+                Rect rect3 = p0aVar.d;
                 rect3.set(rect2);
-                int i10 = -iz9Var.e;
+                int i10 = -p0aVar.e;
                 rect3.inset(i10, i10);
-                iz9Var.c.set(rect);
+                p0aVar.c.set(rect);
             }
         }
     }
 
-    @Override // v56, android.view.View
+    @Override // z66, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         if (this.h0) {
@@ -520,21 +520,21 @@ public class SearchView extends v56 implements vl2 {
 
     @Override // android.view.View
     public final void onRestoreInstanceState(Parcelable parcelable) {
-        if (!(parcelable instanceof hz9)) {
+        if (!(parcelable instanceof o0a)) {
             super.onRestoreInstanceState(parcelable);
             return;
         }
-        hz9 hz9Var = (hz9) parcelable;
-        super.onRestoreInstanceState(hz9Var.a);
-        v(hz9Var.c);
+        o0a o0aVar = (o0a) parcelable;
+        super.onRestoreInstanceState(o0aVar.a);
+        v(o0aVar.c);
         requestLayout();
     }
 
     @Override // android.view.View
     public final Parcelable onSaveInstanceState() {
-        hz9 hz9Var = new hz9(super.onSaveInstanceState());
-        hz9Var.c = this.h0;
-        return hz9Var;
+        o0a o0aVar = new o0a(super.onSaveInstanceState());
+        o0aVar.c = this.h0;
+        return o0aVar;
     }
 
     @Override // android.view.View
@@ -670,9 +670,9 @@ public class SearchView extends v56 implements vl2 {
 
     public void setQueryRefinementEnabled(boolean z) {
         this.l0 = z;
-        e53 e53Var = this.i0;
-        if (e53Var instanceof whb) {
-            ((whb) e53Var).G = z ? (byte) 2 : (byte) 1;
+        g53 g53Var = this.i0;
+        if (g53Var instanceof djb) {
+            ((djb) g53Var).G = z ? (byte) 2 : (byte) 1;
         }
     }
 
@@ -699,15 +699,15 @@ public class SearchView extends v56 implements vl2 {
                 }
             }
             searchAutoComplete.setInputType(inputType);
-            e53 e53Var = this.i0;
-            if (e53Var != null) {
-                e53Var.b(null);
+            g53 g53Var = this.i0;
+            if (g53Var != null) {
+                g53Var.b(null);
             }
             if (this.s0.getSuggestAuthority() != null) {
-                whb whbVar = new whb(getContext(), this, this.s0, this.w0);
-                this.i0 = whbVar;
-                searchAutoComplete.setAdapter(whbVar);
-                ((whb) this.i0).G = this.l0 ? (byte) 2 : (byte) 1;
+                djb djbVar = new djb(getContext(), this, this.s0, this.w0);
+                this.i0 = djbVar;
+                searchAutoComplete.setAdapter(djbVar);
+                ((djb) this.i0).G = this.l0 ? (byte) 2 : (byte) 1;
             }
             s();
         }
@@ -734,9 +734,9 @@ public class SearchView extends v56 implements vl2 {
         v(this.h0);
     }
 
-    public void setSuggestionsAdapter(e53 e53Var) {
-        this.i0 = e53Var;
-        this.G.setAdapter(e53Var);
+    public void setSuggestionsAdapter(g53 g53Var) {
+        this.i0 = g53Var;
+        this.G.setAdapter(g53Var);
     }
 
     public final void t() {
@@ -767,8 +767,8 @@ public class SearchView extends v56 implements vl2 {
         t();
     }
 
-    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-    public static class SearchAutoComplete extends jo {
+    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    public static class SearchAutoComplete extends ko {
         public int e;
         public SearchView f;
         public boolean h;
@@ -785,7 +785,7 @@ public class SearchView extends v56 implements vl2 {
             int i = configuration.screenWidthDp;
             int i2 = configuration.screenHeightDp;
             if (i < 960 || i2 < 720 || configuration.orientation != 2) {
-                return i < 600 ? (i < 640 || i2 < 480) ? ep7.p2 : ep7.V2 : ep7.V2;
+                return i < 600 ? (i < 640 || i2 < 480) ? lq7.p2 : lq7.V2 : lq7.V2;
             }
             return 256;
         }
@@ -799,10 +799,10 @@ public class SearchView extends v56 implements vl2 {
                 }
                 return;
             }
-            gi7 gi7Var = SearchView.x0;
-            gi7Var.getClass();
-            gi7.a();
-            Method method = gi7Var.c;
+            jj7 jj7Var = SearchView.x0;
+            jj7Var.getClass();
+            jj7.a();
+            Method method = jj7Var.c;
             if (method != null) {
                 try {
                     method.invoke(this, Boolean.TRUE);
@@ -816,7 +816,7 @@ public class SearchView extends v56 implements vl2 {
             return this.e <= 0 || super.enoughToFilter();
         }
 
-        @Override // jo, android.widget.TextView, android.view.View
+        @Override // ko, android.widget.TextView, android.view.View
         public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
             InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
             if (this.h) {
@@ -875,7 +875,7 @@ public class SearchView extends v56 implements vl2 {
             if (z && this.f.hasFocus() && getVisibility() == 0) {
                 this.h = true;
                 Context context = getContext();
-                gi7 gi7Var = SearchView.x0;
+                jj7 jj7Var = SearchView.x0;
                 if (context.getResources().getConfiguration().orientation == 2) {
                     a();
                 }
@@ -923,13 +923,13 @@ public class SearchView extends v56 implements vl2 {
         }
     }
 
-    public void setOnCloseListener(ez9 ez9Var) {
+    public void setOnCloseListener(l0a l0aVar) {
     }
 
-    public void setOnQueryTextListener(fz9 fz9Var) {
+    public void setOnQueryTextListener(m0a m0aVar) {
     }
 
-    public void setOnSuggestionListener(gz9 gz9Var) {
+    public void setOnSuggestionListener(n0a n0aVar) {
     }
 
     public SearchView(Context context, AttributeSet attributeSet) {

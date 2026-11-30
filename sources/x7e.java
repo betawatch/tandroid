@@ -1,31 +1,22 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class x7e extends WeakReference {
-    public final int a;
+public final class x7e extends c4 {
+    public static final Parcelable.Creator<x7e> CREATOR = new w7e((byte) 8);
+    public final String a;
 
-    public x7e(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    public x7e(String str) {
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == x7e.class) {
-            if (this == obj) {
-                return true;
-            }
-            x7e x7eVar = (x7e) obj;
-            if (this.a == x7eVar.a && get() == x7eVar.get()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.s(parcel, r);
     }
 }

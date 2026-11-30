@@ -1,178 +1,154 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class g57 implements kqb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final Paint d;
-    public final Paint e;
-    public final /* synthetic */ ry7 f;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class g57 implements Menu {
+    public final jw5 a;
+    public final ev0 b;
+    public final Runnable c;
+    public final yf0 d;
 
-    public g57(ry7 ry7Var) {
-        this.f = ry7Var;
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.b = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.c = textPaint3;
-        new Paint(3);
-        this.d = new Paint(3);
-        Paint paint = new Paint(3);
-        this.e = paint;
-        textPaint.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
-        textPaint2.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
-        textPaint3.setTextSize(gl.M(15.0f));
-        textPaint3.setTypeface(gl.o());
-        paint.setColor(352321536);
+    public g57(jw5 jw5Var, lu3 lu3Var) {
+        Objects.requireNonNull(lu3Var);
+        ev0 ev0Var = new ev0(lu3Var, (byte) 1);
+        Runnable onPremiumMenuLockClickListener = lu3Var.getOnPremiumMenuLockClickListener();
+        yf0 yf0Var = new yf0(lu3Var, (byte) 3);
+        this.a = jw5Var;
+        this.b = ev0Var;
+        this.c = onPremiumMenuLockClickListener;
+        this.d = yf0Var;
     }
 
-    @Override // kqb
-    public final boolean a() {
-        return this.f.D0;
-    }
-
-    @Override // kqb
-    public final void b(float f, float f2, int i, int i2) {
-        pqb.q(f, f2, i, i2);
-    }
-
-    @Override // kqb
-    public final ColorFilter c() {
-        return pqb.v3;
-    }
-
-    @Override // kqb
-    public final Paint d(String str) {
-        str.getClass();
-        switch (str) {
-            case "paintChatActionText2":
-                return this.b;
-            case "paintChatBotButton":
-                return this.c;
-            case "paintChatActionBackgroundDarken":
-                return this.e;
-            case "paintChatActionBackgroundSelected":
-                return this.d;
-            case "paintChatActionText":
-                return this.a;
-            default:
-                return pqb.T0(str);
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        if (i2 != R.id.menu_quote || ((Boolean) this.d.run()).booleanValue()) {
+            Runnable runnable = this.c;
+            if ((i2 != R.id.menu_regular || runnable == null) && (runnable == null || !nn4.r.contains(Integer.valueOf(i2)) || !ef7.s1(wec.t0).M3())) {
+                tl3 tl3Var = new tl3(this, i2, (byte) 24);
+                jw5 jw5Var = this.a;
+                jw5Var.b(0, charSequence, tl3Var, false);
+                if (runnable != null && nn4.r.contains(Integer.valueOf(i2))) {
+                    jw5Var.P(runnable);
+                }
+            }
         }
+        return null;
     }
 
-    @Override // kqb
-    public final boolean e() {
-        return kha.D0;
+    @Override // android.view.Menu
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        return 0;
     }
 
-    @Override // kqb
-    public final int f(int i) {
-        return h(i);
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return null;
     }
 
-    @Override // kqb
-    public final boolean g() {
+    @Override // android.view.Menu
+    public final MenuItem findItem(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem getItem(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final boolean hasVisibleItems() {
         return false;
     }
 
-    @Override // kqb
-    public final Drawable getDrawable(String str) {
-        ry7 ry7Var = this.f;
-        g57 g57Var = ry7Var.F0;
-        if (str.equals("drawableMsgIn")) {
-            y47 y47Var = ry7Var.G0;
-            if (y47Var != null) {
-                return y47Var;
-            }
-            y47 y47Var2 = new y47(0, false, false, g57Var);
-            ry7Var.G0 = y47Var2;
-            return y47Var2;
-        }
-        if (str.equals("drawableMsgInSelected")) {
-            y47 y47Var3 = ry7Var.H0;
-            if (y47Var3 != null) {
-                return y47Var3;
-            }
-            y47 y47Var4 = new y47(0, false, true, g57Var);
-            ry7Var.H0 = y47Var4;
-            return y47Var4;
-        }
-        if (str.equals("drawableMsgOut")) {
-            y47 y47Var5 = ry7Var.I0;
-            if (y47Var5 != null) {
-                return y47Var5;
-            }
-            y47 y47Var6 = new y47(0, true, false, g57Var);
-            ry7Var.I0 = y47Var6;
-            return y47Var6;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            y47 y47Var7 = ry7Var.J0;
-            if (y47Var7 != null) {
-                return y47Var7;
-            }
-            y47 y47Var8 = new y47(0, true, true, g57Var);
-            ry7Var.J0 = y47Var8;
-            return y47Var8;
-        }
-        if (str.equals("drawableMsgInMedia")) {
-            y47 y47Var9 = ry7Var.K0;
-            if (y47Var9 == null) {
-                y47Var9 = new y47(1, false, false, g57Var);
-                ry7Var.K0 = y47Var9;
-            }
-            y47Var9.invalidateSelf();
-            return ry7Var.K0;
-        }
-        if (str.equals("drawableMsgInMediaSelected")) {
-            y47 y47Var10 = ry7Var.L0;
-            if (y47Var10 != null) {
-                return y47Var10;
-            }
-            y47 y47Var11 = new y47(1, false, true, g57Var);
-            ry7Var.L0 = y47Var11;
-            return y47Var11;
-        }
-        if (str.equals("drawableMsgOutMedia")) {
-            y47 y47Var12 = ry7Var.M0;
-            if (y47Var12 != null) {
-                return y47Var12;
-            }
-            y47 y47Var13 = new y47(1, true, false, g57Var);
-            ry7Var.M0 = y47Var13;
-            return y47Var13;
-        }
-        if (!str.equals("drawableMsgOutMediaSelected")) {
-            return pqb.P0(str);
-        }
-        y47 y47Var14 = ry7Var.N0;
-        if (y47Var14 != null) {
-            return y47Var14;
-        }
-        y47 y47Var15 = new y47(1, true, true, g57Var);
-        ry7Var.N0 = y47Var15;
-        return y47Var15;
+    @Override // android.view.Menu
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return false;
     }
 
-    @Override // kqb
-    public final int h(int i) {
-        return this.f.E0.get(i, pqb.w0(null, i, false));
+    @Override // android.view.Menu
+    public final boolean performIdentifierAction(int i, int i2) {
+        return false;
     }
 
-    @Override // kqb
-    public final int j(int i) {
-        return h(i);
+    @Override // android.view.Menu
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return false;
     }
 
-    @Override // kqb
-    public final void i(int i, int i2) {
+    @Override // android.view.Menu
+    public final int size() {
+        return 0;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final void clear() {
+    }
+
+    @Override // android.view.Menu
+    public final void close() {
+    }
+
+    @Override // android.view.Menu
+    public final void removeGroup(int i) {
+    }
+
+    @Override // android.view.Menu
+    public final void removeItem(int i) {
+    }
+
+    @Override // android.view.Menu
+    public final void setQwertyMode(boolean z) {
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupEnabled(int i, boolean z) {
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupVisible(int i, boolean z) {
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        add(i, i2, i3, xd6.M0(i4, null));
+        return null;
     }
 }

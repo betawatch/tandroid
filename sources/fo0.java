@@ -5,34 +5,34 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class fo0 extends View {
     public final /* synthetic */ byte a = 0;
-    public final li2 b;
+    public final mi2 b;
 
     public fo0(Activity activity) {
         super(activity);
-        this.b = new li2(gl.M(30.0f), gl.M(3.0f), pqb.w0(null, pqb.m5, false));
+        this.b = new mi2(hl.M(30.0f), hl.M(3.0f), xrb.w0(null, xrb.m5, false));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        li2 li2Var = this.b;
+        mi2 mi2Var = this.b;
         switch (b) {
             case 0:
-                li2Var.setBounds(0, 0, getWidth(), getHeight());
-                li2Var.b(pqb.w0(null, pqb.m5, false));
-                li2Var.setAlpha(ep7.d4);
-                li2Var.draw(canvas);
+                mi2Var.setBounds(0, 0, getWidth(), getHeight());
+                mi2Var.b(xrb.w0(null, xrb.m5, false));
+                mi2Var.setAlpha(lq7.d4);
+                mi2Var.draw(canvas);
                 invalidate();
                 super.onDraw(canvas);
                 break;
             default:
-                int M = gl.M(1.0f);
-                li2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
-                li2Var.draw(canvas);
+                int M = hl.M(1.0f);
+                mi2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                mi2Var.draw(canvas);
                 invalidate();
                 break;
         }
@@ -40,6 +40,6 @@ public final class fo0 extends View {
 
     public fo0(Context context) {
         super(context);
-        this.b = new li2(gl.M(36.0f), gl.M(2.0f), -13522392);
+        this.b = new mi2(hl.M(36.0f), hl.M(2.0f), -13522392);
     }
 }

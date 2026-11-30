@@ -1,29 +1,24 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class n4f implements d5f {
-    public final ArrayList a;
-
-    public n4f(Context context, v3f v3fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        v3fVar.getClass();
-        arrayList.add(new h6f(context, v3fVar));
+public abstract class n4f {
+    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.setResult(obj);
+        } else {
+            taskCompletionSource.setException(nvd.a(status));
+        }
     }
 
-    @Override // d5f
-    public final void a(qx qxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((d5f) obj).a(qxVar);
+    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.trySetResult(obj);
+        } else {
+            taskCompletionSource.trySetException(nvd.a(status));
         }
     }
 }

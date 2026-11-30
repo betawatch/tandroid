@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class dh0 extends Drawable {
     public TextPaint a;
@@ -49,7 +49,7 @@ public final class dh0 extends Drawable {
         this.i = ofFloat;
         ofFloat.addUpdateListener(new g0(this, (byte) 13));
         this.i.addListener(new t7(this, max, (byte) 1));
-        this.i.setInterpolator(t43.h);
+        this.i.setInterpolator(v43.h);
         this.i.setDuration(200L);
         this.i.start();
     }
@@ -78,22 +78,22 @@ public final class dh0 extends Drawable {
                 canvas.save();
                 canvas.scale(f, f, centerX, centerY);
             }
-            paint3.setStrokeWidth(gl.O(1.1f));
+            paint3.setStrokeWidth(hl.O(1.1f));
             float f2 = i;
             float f3 = width;
-            float O = (((f3 - gl.O(16.33f)) / 2.0f) + f2) - gl.O(1.33f);
+            float O = (((f3 - hl.O(16.33f)) / 2.0f) + f2) - hl.O(1.33f);
             float f4 = i2;
             float f5 = height;
-            float O2 = ((f5 - gl.O(10.33f)) / 2.0f) + f4;
-            float O3 = (((gl.O(16.33f) + f3) / 2.0f) + f2) - gl.O(1.33f);
-            float O4 = ((gl.O(10.33f) + f5) / 2.0f) + f4;
+            float O2 = ((f5 - hl.O(10.33f)) / 2.0f) + f4;
+            float O3 = (((hl.O(16.33f) + f3) / 2.0f) + f2) - hl.O(1.33f);
+            float O4 = ((hl.O(10.33f) + f5) / 2.0f) + f4;
             RectF rectF = this.h;
             rectF.set(O, O2, O3, O4);
-            canvas.drawRoundRect(rectF, gl.O(2.33f), gl.O(2.33f), paint3);
-            rectF.set((((f3 - gl.O(13.0f)) / 2.0f) + f2) - gl.O(1.66f), ((f5 - gl.O(7.33f)) / 2.0f) + f4, Math.max(gl.O(1.1f), gl.O(13.0f) * this.g) + ((((f3 - gl.O(13.0f)) / 2.0f) + f2) - gl.O(1.66f)), ((gl.O(7.33f) + f5) / 2.0f) + f4);
-            canvas.drawRoundRect(rectF, gl.O(0.83f), gl.O(0.83f), paint);
+            canvas.drawRoundRect(rectF, hl.O(2.33f), hl.O(2.33f), paint3);
+            rectF.set((((f3 - hl.O(13.0f)) / 2.0f) + f2) - hl.O(1.66f), ((f5 - hl.O(7.33f)) / 2.0f) + f4, Math.max(hl.O(1.1f), hl.O(13.0f) * this.g) + ((((f3 - hl.O(13.0f)) / 2.0f) + f2) - hl.O(1.66f)), ((hl.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, hl.O(0.83f), hl.O(0.83f), paint);
             float f6 = centerY;
-            rectF.set((((gl.O(17.5f) + f3) - gl.O(4.66f)) / 2.0f) + f2, f6 - gl.O(2.65f), ((gl.O(4.66f) + (gl.O(17.5f) + f3)) / 2.0f) + f2, gl.O(2.65f) + f6);
+            rectF.set((((hl.O(17.5f) + f3) - hl.O(4.66f)) / 2.0f) + f2, f6 - hl.O(2.65f), ((hl.O(4.66f) + (hl.O(17.5f) + f3)) / 2.0f) + f2, hl.O(2.65f) + f6);
             canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
             if (f != 1.0f) {
                 canvas.restore();
@@ -103,12 +103,12 @@ public final class dh0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return gl.M(this.e * 24.0f);
+        return hl.M(this.e * 24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return gl.M(this.e * 24.0f);
+        return hl.M(this.e * 24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable

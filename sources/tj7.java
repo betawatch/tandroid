@@ -1,46 +1,35 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tj7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zj7 b;
+public final class tj7 {
+    public final RuntimeShader a;
+    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
+    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
 
-    public /* synthetic */ tj7(zj7 zj7Var, byte b) {
-        this.a = b;
-        this.b = zj7Var;
+    public tj7(int i) {
+        sn3.c();
+        this.a = sn3.b(hl.w2(null, i));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        zj7 zj7Var = this.b;
-        switch (b) {
-            case 0:
-                yj7 yj7Var = zj7Var.l2;
-                HashSet hashSet = zj7Var.Y1;
-                if (hashSet.size() != 0 && yj7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : zj7Var.d2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    yj7Var.a(arrayList);
-                    zj7Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                zj7Var.Y1.clear();
-                zj7Var.T1.d.b(true);
-                zj7Var.c1(true, false);
-                break;
+    public final void a(float[] fArr) {
+        float[] fArr2 = this.b;
+        if (Arrays.equals(fArr, fArr2)) {
+            return;
         }
+        System.arraycopy(fArr, 0, fArr2, 0, 4);
+        this.a.setFloatUniform("transformGradient", fArr2);
+    }
+
+    public final void b(float[] fArr) {
+        float[] fArr2 = this.c;
+        if (Arrays.equals(fArr, fArr2)) {
+            return;
+        }
+        System.arraycopy(fArr, 0, fArr2, 0, 4);
+        this.a.setFloatUniform("transformPattern", fArr2);
     }
 }

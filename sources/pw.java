@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pw implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,13 +21,13 @@ public final /* synthetic */ class pw implements ValueAnimator.AnimatorUpdateLis
             case 0:
                 swVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 swVar.c.invalidate();
-                swVar.t();
+                swVar.u();
                 swVar.r();
                 break;
             case 1:
                 swVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 swVar.A();
-                swVar.t();
+                swVar.u();
                 swVar.r();
                 break;
             default:
@@ -35,7 +35,7 @@ public final /* synthetic */ class pw implements ValueAnimator.AnimatorUpdateLis
                 if (!swVar.n) {
                     swVar.A();
                 }
-                swVar.t();
+                swVar.u();
                 swVar.r();
                 break;
         }

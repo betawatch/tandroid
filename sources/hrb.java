@@ -1,64 +1,45 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class hrb {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public kqb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public krb n;
-    public lrb o;
+public final /* synthetic */ class hrb implements ngc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    public /* synthetic */ hrb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        kqb kqbVar = this.f;
-        if (kqbVar == null) {
-            WeakReference weakReference = this.e;
-            kqbVar = weakReference != null ? (kqb) weakReference.get() : null;
-        }
-        return nrb.P(i, i2, b, f, kqbVar);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, kqb kqbVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (kqbVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = kqbVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = kqbVar;
-        } else {
-            this.e = new WeakReference(kqbVar);
-            this.f = null;
+    @Override // ngc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        nzc nzcVar = (nzc) obj;
+        switch (b) {
+            case 0:
+                if (nzcVar != null && z && xrb.Dm.add(str)) {
+                    wrb wrbVar = xrb.I;
+                    vrb i = wrbVar != null ? wrbVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        xrb.s1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (nzcVar != null && z && xrb.Dm.add(str)) {
+                    wrb wrbVar2 = xrb.I;
+                    srb srbVar = wrbVar2 != null ? wrbVar2.j0 : null;
+                    if (srbVar != null && str.equals(srbVar.c)) {
+                        xrb.s1(true);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

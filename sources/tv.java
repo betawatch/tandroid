@@ -7,17 +7,17 @@ import android.view.View;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class tv extends HorizontalScrollView {
-    public final /* synthetic */ wj5 a;
+    public final /* synthetic */ al5 a;
     public final /* synthetic */ uv b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tv(uv uvVar, Activity activity, wj5 wj5Var) {
+    public tv(uv uvVar, Activity activity, al5 al5Var) {
         super(activity);
         this.b = uvVar;
-        this.a = wj5Var;
+        this.a = al5Var;
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
@@ -25,36 +25,36 @@ public final class tv extends HorizontalScrollView {
         boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
         this.b.e.getMeasuredWidth();
         getMeasuredWidth();
-        Typeface typeface = gl.a;
+        Typeface typeface = hl.a;
         return onInterceptTouchEvent;
     }
 
     @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        olb olbVar = this.b.e;
-        olbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), olbVar.getMeasuredHeight());
+        wmb wmbVar = this.b.e;
+        wmbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), wmbVar.getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        wj5 wj5Var = this.a;
-        if (wj5Var.d != null) {
-            wj5Var.d = null;
-            wj5Var.f = null;
+        al5 al5Var = this.a;
+        if (al5Var.d != null) {
+            al5Var.d = null;
+            al5Var.f = null;
         }
         this.b.a();
-        qob qobVar = ((o) wj5Var).Q0;
-        if (qobVar == null || !qobVar.w()) {
+        ypb ypbVar = ((o) al5Var).Q0;
+        if (ypbVar == null || !ypbVar.w()) {
             return;
         }
-        qobVar.v();
+        ypbVar.v();
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - gl.M(36.0f)) {
+        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - hl.M(36.0f)) {
             return false;
         }
         return super.onTouchEvent(motionEvent);

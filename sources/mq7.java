@@ -1,121 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class mq7 extends View implements hqb {
-    public final Paint a;
-    public final Paint b;
-    public final lm c;
-    public final gn d;
-    public int e;
-    public float f;
-    public ValueAnimator h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class mq7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
 
-    public mq7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        t43 t43Var = t43.h;
-        this.c = new lm(this, 0L, 320L, t43Var);
-        gn gnVar = new gn(false, true, true);
-        this.d = gnVar;
-        this.f = 1.0f;
-        paint.setColor(pqb.w0(null, pqb.Fi, false));
-        paint2.setColor(pqb.w0(null, pqb.h5, false));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(gl.M(4.0f));
-        gnVar.setCallback(this);
-        gnVar.n(0.35f, 200L, t43Var);
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = gnVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(gl.M(0.24f));
-        textPaint.setStrokeJoin(Paint.Join.ROUND);
-        gnVar.w(gl.M(13.3f));
-        gnVar.u(pqb.w0(null, pqb.Ji, false));
-        gnVar.N = gl.M(64.0f);
-        gnVar.b = 1;
+    public mq7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = yq7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
     }
 
-    public final boolean a(int i) {
-        int i2 = this.e;
-        if (i2 != i) {
-            r1 = i2 < i;
-            this.e = i;
-            this.d.t(i > 0 ? String.valueOf(i) : "", true, true);
-            if (r1) {
-                ValueAnimator valueAnimator = this.h;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.h = null;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.h = ofFloat;
-                ofFloat.addUpdateListener(new zh4(this, (byte) 27));
-                this.h.addListener(new yd5(this, (byte) 18));
-                b00.o(2.0f, this.h);
-                this.h.setDuration(200L);
-                this.h.start();
+    public final void a(id9 id9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
+        }
+        arrayList.add(id9Var);
+    }
+
+    public final nq7 b() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                id9 id9Var = (id9) obj;
+                id9Var.getClass();
+                arrayList2.add(id9Var);
             }
         }
-        return r1;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float e = this.c.e(false, this.e > 0 ? 1.0f : 0.0f);
-        canvas.save();
-        float f = this.f;
-        canvas.scale(f * e, f * e, getWidth() / 2.0f, getHeight() / 2.0f);
-        gn gnVar = this.d;
-        float O = gl.O(12.66f) + gnVar.c();
-        float O2 = gl.O(20.3f);
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - O) / 2.0f, (getHeight() - O2) / 2.0f, (getWidth() + O) / 2.0f, (getHeight() + O2) / 2.0f);
-        int i = (int) (e * 255.0f);
-        Paint paint = this.b;
-        paint.setAlpha(i);
-        canvas.drawRoundRect(rectF, gl.M(30.0f), gl.M(30.0f), paint);
-        Paint paint2 = this.a;
-        paint2.setAlpha(i);
-        canvas.drawRoundRect(rectF, gl.M(30.0f), gl.M(30.0f), paint2);
-        canvas.save();
-        canvas.translate(0.0f, -gl.M(1.0f));
-        gnVar.setBounds(0, 0, getWidth(), getHeight());
-        gnVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // hqb
-    public final void updateColors() {
-        try {
-            this.a.setColor(pqb.w0(null, pqb.Fi, false));
-            this.b.setColor(pqb.w0(null, pqb.h5, false));
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+        if (!arrayList.isEmpty()) {
         }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.d || super.verifyDrawable(drawable);
-    }
-
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
+        return new nq7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (id9[]) arrayList2.toArray(new id9[arrayList2.size()]), this.d, this.g, this.h);
     }
 }

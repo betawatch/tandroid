@@ -1,21 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class kl7 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int f;
+import org.telegram.tgnet.TLObject;
 
-    public kl7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = i4;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class kl7 extends lx2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ ml7 e;
+    public int f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kl7(ml7 ml7Var, kx2 kx2Var) {
+        super(kx2Var);
+        this.e = ml7Var;
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.c(null, this);
     }
 }

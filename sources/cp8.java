@@ -1,123 +1,29 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class cp8 {
-    public static final HashMap b;
-    public final int[] a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class cp8 extends rp8 {
+    public final /* synthetic */ dp8 O;
 
-    static {
-        HashMap hashMap = new HashMap();
-        a(hashMap, 1, "keyword");
-        a(hashMap, 2, "operator", "entity");
-        a(hashMap, 3, "constant", "boolean");
-        a(hashMap, 4, "string", "string-literal", "char", "template-string");
-        a(hashMap, 5, "number");
-        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
-        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
-        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
-        a(hashMap, 9, "class-name");
-        a(hashMap, 10, "property");
-        a(hashMap, 11, "attr-name");
-        a(hashMap, 12, "attr-value");
-        a(hashMap, 13, "selector");
-        a(hashMap, 14, "tag");
-        a(hashMap, 15, "symbol");
-        a(hashMap, 16, "regex");
-        a(hashMap, 17, "url");
-        a(hashMap, 18, "atrule");
-        a(hashMap, 19, "inserted");
-        a(hashMap, 20, "deleted");
-        a(hashMap, 21, "punctuation");
-        a(hashMap, 256, "bold");
-        a(hashMap, 512, "italic");
-        a(hashMap, ep7.f4, "important");
-        b = hashMap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cp8(dp8 dp8Var, Context context) {
+        super(context);
+        this.O = dp8Var;
     }
 
-    public cp8(String[] strArr) {
-        this.a = new int[strArr.length];
-        for (int i = 0; i < strArr.length; i++) {
-            int i2 = 0;
-            for (String str : strArr[i].split("\\s+")) {
-                Integer num = (Integer) b.get(str);
-                if (num != null) {
-                    i2 = ((i2 & ep7.d4) == 0 ? i2 | (num.intValue() & ep7.d4) : i2) | (num.intValue() & (-256));
-                }
-            }
-            this.a[i] = i2;
+    @Override // rp8, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ep8 ep8Var = this.O.d;
+        if (this.r.getVisibility() == 0) {
+            RectF rectF = hl.P;
+            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
+            ep8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, ep8Var.n.P);
+            canvas.drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), ep8Var.n.o0.f);
         }
-    }
-
-    public static void a(HashMap hashMap, int i, String... strArr) {
-        for (String str : strArr) {
-            hashMap.put(str, Integer.valueOf(i));
-        }
-    }
-
-    public final int[] b(l36 l36Var) {
-        int[] iArr = (int[]) l36Var.b;
-        int length = iArr.length / 5;
-        boolean z = false;
-        if (length == 0) {
-            return new int[0];
-        }
-        int[] iArr2 = new int[length];
-        int[] iArr3 = new int[length];
-        int[] iArr4 = new int[length];
-        dd ddVar = new dd((byte) 13, z);
-        ddVar.c = new int[48];
-        int i = -1;
-        int i2 = 0;
-        int i3 = 0;
-        while (i2 < length) {
-            int i4 = i2 * 5;
-            int i5 = iArr[i4];
-            int i6 = iArr[i4 + 1];
-            while (true) {
-                if (i >= 0) {
-                    int i7 = iArr3[i];
-                    if (i7 > i5) {
-                        ddVar.V(i3, i5, iArr4[i]);
-                        break;
-                    }
-                    ddVar.V(i3, i7, iArr4[i]);
-                    i3 = iArr3[i];
-                    i--;
-                } else {
-                    break;
-                }
-            }
-            int i8 = iArr[i4 + 4];
-            int i9 = i8 < 0 ? 0 : iArr2[i8];
-            int i10 = iArr[i4 + 2];
-            int[] iArr5 = this.a;
-            int i11 = iArr5[i10];
-            int i12 = iArr5[iArr[i4 + 3]];
-            int i13 = i12 & ep7.d4;
-            if (i13 == 0) {
-                i13 = i11 & ep7.d4;
-            }
-            if (i13 == 0) {
-                i13 = i9 & ep7.d4;
-            }
-            int i14 = i13 | ((i9 | i11 | i12) & (-256));
-            iArr2[i2] = i14;
-            i++;
-            iArr3[i] = i6;
-            iArr4[i] = i14;
-            i2++;
-            i3 = i5;
-        }
-        while (i >= 0) {
-            ddVar.V(i3, iArr3[i], iArr4[i]);
-            i3 = iArr3[i];
-            i--;
-        }
-        return Arrays.copyOf((int[]) ddVar.c, ddVar.b);
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,41 +1,40 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class era implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ira b;
+    public final /* synthetic */ gra b;
 
-    public /* synthetic */ era(ira iraVar, byte b) {
+    public /* synthetic */ era(gra graVar, byte b) {
         this.a = b;
-        this.b = iraVar;
+        this.b = graVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        va vaVar;
-        ccc cccVar;
         byte b = this.a;
-        ira iraVar = this.b;
+        gra graVar = this.b;
         switch (b) {
             case 0:
-                if (!Arrays.equals(iraVar.n, DictationAsr.I()) && iraVar.getParentActivity() != null && iraVar.a != null) {
-                    iraVar.c0(iraVar.getParentActivity());
-                    iraVar.a.g3.O(true);
-                    break;
-                } else if (iraVar.s != DictationAsr.l() && (vaVar = iraVar.a) != null && (cccVar = vaVar.g3) != null) {
-                    cccVar.O(true);
-                    break;
-                } else {
-                    iraVar.e0();
+                graVar.W0 = false;
+                if (!graVar.Z0 && graVar.X0) {
+                    graVar.x(true);
                     break;
                 }
+                break;
+            case 1:
+                graVar.W0 = false;
+                break;
+            case 2:
+                graVar.Z0 = false;
+                if (!graVar.W0 && graVar.X0) {
+                    graVar.x(true);
+                    break;
+                }
+                break;
             default:
-                iraVar.showDialog(new an8((e) iraVar, 8, true));
+                graVar.Z0 = false;
                 break;
         }
     }

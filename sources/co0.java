@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class co0 implements gfc {
+public final /* synthetic */ class co0 implements ngc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ lo0 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class co0 implements gfc {
         this.b = lo0Var;
     }
 
-    @Override // gfc
+    @Override // ngc
     public final void a(Object obj) {
         byte b = this.a;
         lo0 lo0Var = this.b;
@@ -22,7 +22,7 @@ public final /* synthetic */ class co0 implements gfc {
                 lo0Var.V = (yg1) obj;
                 break;
             default:
-                gl.d3(new z20(lo0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
+                hl.d3(new z20(lo0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
                 break;
         }
     }

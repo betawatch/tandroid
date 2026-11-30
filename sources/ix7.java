@@ -1,62 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class ix7 extends TextView {
-    public boolean a;
-    public Drawable b;
+public final class ix7 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = TLObject.FLAG_31;
 
-    public ix7(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+    public ix7(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, gl.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int D = km8.D(16.0f, getHeight(), 2);
-            boolean z = sc6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(gl.M(7.0f), D, gl.M(23.0f), gl.M(16.0f) + D);
-            } else {
-                drawable.setBounds(getWidth() - gl.M(23.0f), D, getWidth() - gl.M(7.0f), gl.M(16.0f) + D);
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
+                int i = this.c;
+                if (i != Integer.MIN_VALUE) {
+                    launchActivity.setRequestedOrientation(i);
+                    this.c = TLObject.FLAG_31;
+                    return;
+                }
+                return;
             }
-            this.b.draw(canvas);
+            if (this.c == Integer.MIN_VALUE) {
+                this.c = launchActivity.getRequestedOrientation();
+            }
+            if (launchActivity.getRequestedOrientation() != 1) {
+                launchActivity.setRequestedOrientation(1);
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-    }
-
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(gl.M(sc6.a0 ? 27.0f : 12.0f), gl.M(6.0f), gl.M(sc6.a0 ? 12.0f : 27.0f), gl.M(6.0f));
-            setBackground(gqb.d(0, gqb.b(1090519039), gl.M(32.0f)));
-        } else {
-            setPadding(gl.M(24.0f), gl.M(14.0f), gl.M(24.0f), gl.M(14.0f));
-            setBackground(gqb.d(0, gqb.b(-14145495), 0.0f));
-        }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-import android.media.VolumeProvider;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class brc extends VolumeProvider {
-    public final /* synthetic */ xy3 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class brc extends View {
+    public rra a;
+    public boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public brc(xy3 xy3Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = xy3Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        rra rraVar;
+        if (this.b || (rraVar = this.a) == null) {
+            return;
+        }
+        rraVar.b(canvas, this);
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        xy3 xy3Var = this.a;
-        ((x05) ((zm3) xy3Var.f).d).a.post(new v05(xy3Var, i, (byte) 1));
-    }
-
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        xy3 xy3Var = this.a;
-        ((x05) ((zm3) xy3Var.f).d).a.post(new v05(xy3Var, i, (byte) 0));
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

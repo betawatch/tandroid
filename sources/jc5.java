@@ -1,50 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class jc5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kc5 b;
+public final class jc5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ mc5 a;
 
-    public /* synthetic */ jc5(kc5 kc5Var, byte b) {
-        this.a = b;
-        this.b = kc5Var;
+    public jc5(mc5 mc5Var) {
+        this.a = mc5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        kc5 kc5Var = this.b;
-        switch (b) {
-            case 0:
-                kc5Var.O0 = null;
-                kc5Var.E.F = false;
-                hb5 hb5Var = kc5Var.F;
-                if (hb5Var != null) {
-                    if (hb5Var.getParent() != null) {
-                        kc5Var.removeView(kc5Var.F);
-                        kc5Var.F.e();
-                    }
-                    kc5Var.F = null;
-                    break;
-                }
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                kc5Var.K0 = null;
-                kc5Var.J0 = 0.0f;
-                kc5Var.invalidate();
-                break;
-            default:
-                kc5Var.C0 = null;
-                kc5Var.z0 = 1.0f;
-                kc5Var.s0 = 0.0f;
-                kc5Var.t0 = 0.0f;
-                kc5Var.invalidate();
-                break;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            hl.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
+        arrayList.clear();
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

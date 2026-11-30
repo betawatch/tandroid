@@ -2,26 +2,26 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class q70 implements us7 {
+public final class q70 implements cu7 {
     public static final q70 a = new q70();
-    public static final ob4 b = ob4.c("packageName");
-    public static final ob4 c = ob4.c("versionName");
-    public static final ob4 d = ob4.c("appBuildVersion");
-    public static final ob4 e = ob4.c("deviceManufacturer");
-    public static final ob4 f = ob4.c("currentProcessDetails");
-    public static final ob4 g = ob4.c("appProcessDetails");
+    public static final ub4 b = ub4.c("packageName");
+    public static final ub4 c = ub4.c("versionName");
+    public static final ub4 d = ub4.c("appBuildVersion");
+    public static final ub4 e = ub4.c("deviceManufacturer");
+    public static final ub4 f = ub4.c("currentProcessDetails");
+    public static final ub4 g = ub4.c("appProcessDetails");
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        xj xjVar = (xj) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, xjVar.a);
-        vs7Var.a(c, xjVar.b);
-        vs7Var.a(d, xjVar.c);
-        vs7Var.a(e, Build.MANUFACTURER);
-        vs7Var.a(f, xjVar.d);
-        vs7Var.a(g, xjVar.e);
+        yj yjVar = (yj) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, yjVar.a);
+        du7Var.a(c, yjVar.b);
+        du7Var.a(d, yjVar.c);
+        du7Var.a(e, Build.MANUFACTURER);
+        du7Var.a(f, yjVar.d);
+        du7Var.a(g, yjVar.e);
     }
 }

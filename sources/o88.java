@@ -1,25 +1,35 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class o88 extends c4 {
-    public static final Parcelable.Creator<o88> CREATOR = new qy6((byte) 8);
-    public final PendingIntent a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class o88 extends h47 {
+    public final /* synthetic */ t98 W;
 
-    public o88(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o88(t98 t98Var, Context context, long j, e eVar, j63 j63Var) {
+        super(context, j, 0L, eVar, j63Var);
+        this.W = t98Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 1, this.a, i);
-        a1f.s(parcel, r);
+    @Override // h47
+    public final void f(Canvas canvas, Rect rect, float f) {
+        t98 t98Var = this.W;
+        ep epVar = t98Var.F1;
+        epVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = hl.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) epVar.a);
+        canvas.drawRoundRect(rectF, f, f, t98Var.d2);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, t98Var.r0.d("paintDivider"));
+        }
     }
 }

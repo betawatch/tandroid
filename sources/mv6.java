@@ -1,60 +1,26 @@
 // default package
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class mv6 extends MediaRouter2$RouteCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov6 b;
+public abstract class mv6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    public /* synthetic */ mv6(ov6 ov6Var, byte b) {
-        this.a = b;
-        this.b = ov6Var;
-    }
-
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesAdded(list);
-                break;
+    public static synchronized void a(String str) {
+        synchronized (mv6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
         }
     }
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesChanged(list);
-                break;
+    public static synchronized String b() {
+        String str;
+        synchronized (mv6.class) {
+            str = b;
         }
-    }
-
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesRemoved(list);
-                break;
-        }
-    }
-
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesUpdated(list);
-                break;
-        }
+        return str;
     }
 }

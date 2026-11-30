@@ -1,44 +1,25 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class od9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xn1 b;
-    public final /* synthetic */ e31 c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ f63 e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class od9 extends lx2 {
+    public jm7 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ pd9 c;
+    public int d;
 
-    public /* synthetic */ od9(xn1 xn1Var, e31 e31Var, Context context, f63 f63Var, byte b) {
-        this.a = b;
-        this.b = xn1Var;
-        this.c = e31Var;
-        this.d = context;
-        this.e = f63Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public od9(pd9 pd9Var, lx2 lx2Var) {
+        super(lx2Var);
+        this.c = pd9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f63 f63Var = this.e;
-        Context context = this.d;
-        e31 e31Var = this.c;
-        xn1 xn1Var = this.b;
-        switch (b) {
-            case 0:
-                xn1Var.run();
-                e31Var.c(gl.O2(sc6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 10), f63Var)).j();
-                break;
-            case 1:
-                xn1Var.run();
-                e31Var.c(gl.O2(sc6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 12), f63Var)).j();
-                break;
-            default:
-                xn1Var.run();
-                e31Var.c(gl.O2(sc6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 13), f63Var)).j();
-                break;
-        }
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(this);
     }
 }

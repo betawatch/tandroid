@@ -1,25 +1,27 @@
 // default package
 
-import java.util.TimerTask;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class u28 implements kx2 {
+    public final /* synthetic */ rn1 a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class u28 extends TimerTask {
-    public final /* synthetic */ v28 a;
-
-    public u28(v28 v28Var) {
-        this.a = v28Var;
+    public u28(rn1 rn1Var) {
+        this.a = rn1Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        v28 v28Var = this.a;
-        if (v28Var.w == null) {
-            return;
+    @Override // kx2
+    public final xx2 getContext() {
+        return g34.a;
+    }
+
+    @Override // kx2
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof xh9;
+        rn1 rn1Var = this.a;
+        if (z) {
+            rn1Var.a(null, ((xh9) obj).a);
+        } else {
+            rn1Var.a(obj, null);
         }
-        double currentTimeMillis = System.currentTimeMillis();
-        v28Var.E = (int) (v28Var.E - (currentTimeMillis - v28Var.G));
-        v28Var.G = currentTimeMillis;
-        gl.d3(new vi7(this, (byte) 26));
     }
 }

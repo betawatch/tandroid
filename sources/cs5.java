@@ -1,52 +1,30 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class cs5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public xr5 a;
-    public bs5 b;
-    public as5 c;
-    public boolean d;
+public final /* synthetic */ class cs5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ es5 b;
+    public final /* synthetic */ o48 c;
 
-    public abstract View getButtonsLayout();
-
-    public abstract zr5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(xr5 xr5Var) {
-        this.a = xr5Var;
+    public /* synthetic */ cs5(es5 es5Var, o48 o48Var, byte b) {
+        this.a = b;
+        this.b = es5Var;
+        this.c = o48Var;
     }
 
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(as5 as5Var) {
-        this.c = as5Var;
-        if (as5Var != null) {
-            boolean z = this.d;
-            pr1 pr1Var = ((cv1) ((wj6) as5Var).b).a0;
-            if (pr1Var != null) {
-                pr1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        o48 o48Var = this.c;
+        es5 es5Var = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new cs5(es5Var, o48Var, (byte) 1));
+                break;
+            default:
+                es5Var.i = o48Var.a;
+                break;
         }
-    }
-
-    public final void setTrimCallback(bs5 bs5Var) {
-        this.b = bs5Var;
     }
 }

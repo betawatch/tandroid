@@ -1,72 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fmf {
-    public static ild k;
-    public static final amd l;
-    public final String a;
-    public final String b;
-    public final amf c;
-    public final xla d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class fmf extends slf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new amd(objArr);
+    public fmf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    public fmf(Context context, xla xlaVar, amf amfVar) {
-        this.a = context.getPackageName();
-        this.b = rn2.a(context);
-        this.d = xlaVar;
-        this.c = amfVar;
-        pmf.S();
-        this.g = "subject-segmentation";
-        wj6.v();
-        this.e = wj6.G(new bi7(this, (byte) 9));
-        wj6.v();
-        xlaVar.getClass();
-        this.f = wj6.G(new w4f(xlaVar, (byte) 4));
-        amd amdVar = l;
-        this.h = amdVar.containsKey("subject-segmentation") ? ft3.d(context, (String) amdVar.get("subject-segmentation"), false) : -1;
+    @Override // slf, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.j(this);
     }
 
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        jmf jmfVar = new jmf(Executors.callable(runnable, null));
+        return new ulf(jmfVar, this.b.schedule(jmfVar, j, timeUnit));
     }
 
-    public final void b(dmf dmfVar, ddf ddfVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (d(ddfVar, elapsedRealtime)) {
-            this.i.put(ddfVar, Long.valueOf(elapsedRealtime));
-            mqb.c(1, new fd1(this, dmfVar.zza(), ddfVar, c(), (byte) 4));
-        }
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        emf emfVar = new emf(runnable);
+        return new ulf(emfVar, this.b.scheduleAtFixedRate(emfVar, j, j2, timeUnit));
     }
 
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
-        }
-        return x36.c.a(this.g);
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        emf emfVar = new emf(runnable);
+        return new ulf(emfVar, this.b.scheduleWithFixedDelay(emfVar, j, j2, timeUnit));
     }
 
-    public final boolean d(ddf ddfVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(ddfVar) == null || j - ((Long) hashMap.get(ddfVar)).longValue() > 30000;
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        jmf jmfVar = new jmf(callable);
+        return new ulf(jmfVar, this.b.schedule(jmfVar, j, timeUnit));
     }
 }

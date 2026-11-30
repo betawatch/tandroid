@@ -1,47 +1,153 @@
 // default package
 
-import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class qs8 extends ProfileStoriesView {
-    public final /* synthetic */ Context u0;
-    public final /* synthetic */ ProfileActivity v0;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qs8 implements ll4, fd, qu7, os8, ha9, d94, dza, ne5, mh7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qs8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, f36 f36Var, ns8 ns8Var, kqb kqbVar, Context context2) {
-        super(context, i, j, z, f36Var, ns8Var, kqbVar);
-        this.v0 = profileActivity;
-        this.u0 = context2;
+    public /* synthetic */ qs8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // org.telegram.ui.Stories.ProfileStoriesView
-    public final void e(ui4 ui4Var) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        ProfileActivity profileActivity = this.v0;
-        long a = profileActivity.a();
-        s8b O1 = profileActivity.getMessagesController().O1();
-        boolean J = O1.J(a);
-        Context context = this.u0;
-        if (J || O1.L(a) || O1.P(a)) {
-            profileActivity.getOrCreateStoryViewer().H(context, a, ui4Var);
-            return;
+    @Override // mh7
+    public final void A(boolean z) {
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.J1 = (byte) 0;
+        lq7 notificationCenter = profileActivity.getNotificationCenter();
+        int i = lq7.s;
+        notificationCenter.n(profileActivity, i);
+        profileActivity.getNotificationCenter().k(i, new Object[0]);
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(lq7.J2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
+    }
+
+    @Override // d94
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        RectF rectF = ProfileActivity.Z6;
+        this.b.I3();
+    }
+
+    @Override // qu7
+    public final a7d O(View view, a7d a7dVar) {
+        RectF rectF = ProfileActivity.Z6;
+        int i = a7dVar.a.f(519).d;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.P6 = i;
+        FrameLayout frameLayout = profileActivity.y5;
+        if (frameLayout != null) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
+            int i2 = profileActivity.P6 + profileActivity.O6;
+            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                marginLayoutParams.bottomMargin = i2;
+                profileActivity.y5.setLayoutParams(marginLayoutParams);
+            }
         }
-        TLRPC.UserFull userFull = profileActivity.w2;
-        if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
-            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, ui4Var);
-            return;
+        if (profileActivity.O != null) {
+            profileActivity.y1();
+            wja wjaVar = profileActivity.O.b0;
+            if (wjaVar != null) {
+                wjaVar.setButtonOffset(profileActivity.P6 + profileActivity.O6);
+            }
         }
+        return a7d.b;
+    }
+
+    @Override // ha9
+    public final boolean d(int i, View view) {
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.b;
+        uv8 uv8Var = profileActivity.e;
+        if (uv8Var.x || uv8Var.w.isEmpty()) {
+            return false;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
+        String M0 = xd6.M0(2131752013, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        idVar.U = xd6.M0(2131752018, null);
+        alertDialog$Builder.j(xd6.M0(2131752056, null), new qs8(profileActivity, (byte) 1));
+        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+        profileActivity.showDialog(idVar);
+        TextView textView = (TextView) idVar.c(-1);
+        if (textView != null) {
+            vsb.X(textView, xrb.q7, null);
+        }
+        return true;
+    }
+
+    @Override // ne5
+    public final void g(int i, ArrayList arrayList) {
+        TLRPC.ChatParticipants chatParticipants;
+        RectF rectF = ProfileActivity.Z6;
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList2 = new ArrayList();
+        ProfileActivity profileActivity = this.b;
         TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull == null || (peerStories = chatFull.stories) == null || peerStories.stories.isEmpty()) {
-            profileActivity.S1();
-        } else {
-            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, ui4Var);
+        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
+            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
+                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
+            }
         }
+        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new gw(arrayList2, (byte) 13), new gw(profileActivity, (byte) 14), new h98(profileActivity, arrayList2, hashSet, (byte) 13));
+    }
+
+    @Override // ll4
+    public final boolean run() {
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.b;
+        return profileActivity.E2 != null || profileActivity.p2();
+    }
+
+    @Override // fd
+    public final void u(id idVar, int i) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
+                uv8 uv8Var = profileActivity.e;
+                uv8Var.w.clear();
+                ef7.e1().edit().remove("settingsSearchRecent2").commit();
+                uv8Var.f();
+                break;
+            case 2:
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.getClass();
+                qia.k = null;
+                qia.l = null;
+                qia.x();
+                profileActivity.getConnectionsManager().switchBackend(true);
+                break;
+            default:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.getMessagesController().u(profileActivity.e1);
+                if (e31.a(profileActivity)) {
+                    e31.d(profileActivity, true).j();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // ne5
+    public final void f(TLRPC.User user) {
+    }
+
+    @Override // d94
+    public final void X(float f, int i) {
     }
 }

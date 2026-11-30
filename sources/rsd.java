@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class rsd implements us7 {
-    public static final rsd a = new rsd();
+public final class rsd {
+    public static final rsd b = new rsd(new qsd("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final rsd c = new rsd(new qsd("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    static {
-        mqb.y(mqb.o(yfd.class, new red(1)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public rsd(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

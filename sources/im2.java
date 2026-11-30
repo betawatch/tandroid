@@ -1,74 +1,20 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.AbstractCollection;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class im2 {
-    public final int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ jm2 j;
-
-    public im2(jm2 jm2Var, int i, int i2) {
-        this.j = jm2Var;
-        this.a = i;
-        this.b = i2;
-        a();
-    }
-
-    public final void a() {
-        jm2 jm2Var = this.j;
-        int[] iArr = (int[]) jm2Var.b;
-        int[] iArr2 = (int[]) jm2Var.c;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i2 = Integer.MIN_VALUE;
-        int i3 = Integer.MIN_VALUE;
-        int i4 = 0;
-        int i5 = Integer.MAX_VALUE;
-        int i6 = Integer.MAX_VALUE;
-        int i7 = Integer.MIN_VALUE;
-        for (int i8 = this.a; i8 <= this.b; i8++) {
-            int i9 = iArr[i8];
-            i4 += iArr2[i9];
-            int i10 = (i9 >> 10) & 31;
-            int i11 = (i9 >> 5) & 31;
-            int i12 = i9 & 31;
-            if (i10 > i7) {
-                i7 = i10;
-            }
-            if (i10 < i) {
-                i = i10;
-            }
-            if (i11 > i2) {
-                i2 = i11;
-            }
-            if (i11 < i5) {
-                i5 = i11;
-            }
-            if (i12 > i3) {
-                i3 = i12;
-            }
-            if (i12 < i6) {
-                i6 = i12;
-            }
+public abstract class im2 extends hm2 {
+    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
+        if (iterable instanceof Collection) {
+            abstractCollection.addAll((Collection) iterable);
+            return;
         }
-        this.d = i;
-        this.e = i7;
-        this.f = i5;
-        this.g = i2;
-        this.h = i6;
-        this.i = i3;
-        this.c = i4;
-    }
-
-    public final int b() {
-        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            abstractCollection.add(it.next());
+        }
     }
 }

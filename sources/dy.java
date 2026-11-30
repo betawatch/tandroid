@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public enum dy implements Parcelable {
     b("none"),
@@ -12,7 +12,7 @@ public enum dy implements Parcelable {
     /* JADX INFO: Fake field, exist only in values array */
     EF29("direct");
 
-    public static final Parcelable.Creator<dy> CREATOR = new zgd((byte) 10);
+    public static final Parcelable.Creator<dy> CREATOR = new rid((byte) 10);
     public final String a;
 
     dy(String str) {
@@ -25,7 +25,7 @@ public enum dy implements Parcelable {
                 return dyVar;
             }
         }
-        throw new cy(me4.y("Attestation conveyance preference ", str, " not supported"));
+        throw new cy(uv6.o("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override // android.os.Parcelable

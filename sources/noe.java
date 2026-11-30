@@ -1,50 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class noe extends gqe {
-    public final int e;
-    public final int f;
+public final class noe extends yoe {
+    public final String a;
 
-    public noe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        gqe.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    public noe(String str) {
+        this.a = str;
     }
 
-    @Override // gqe
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        yoe yoeVar = (yoe) obj;
+        int zza = yoeVar.zza();
+        int c = yoe.c((byte) 96);
+        if (c != zza) {
+            return c - yoeVar.zza();
         }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(22);
-            sb.append("Index < 0: ");
-            sb.append(i);
-            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        String str = ((noe) yoeVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() == length) {
+            return str2.compareTo(str);
         }
-        StringBuilder sb2 = new StringBuilder(40);
-        sb2.append("Index > length: ");
-        sb2.append(i);
-        sb2.append(", ");
-        sb2.append(i2);
-        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+        return str2.length() - str.length();
     }
 
-    @Override // gqe
-    public final int i() {
-        return this.f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || noe.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((noe) obj).a);
     }
 
-    @Override // gqe
-    public final byte k(int i) {
-        return this.b[this.e + i];
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(yoe.c((byte) 96)), this.a});
     }
 
-    @Override // gqe
-    public final int m() {
-        return this.e;
+    public final String toString() {
+        return b00.k(new StringBuilder("\""), this.a, "\"");
+    }
+
+    @Override // yoe
+    public final int zza() {
+        return yoe.c((byte) 96);
     }
 }

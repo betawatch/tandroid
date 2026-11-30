@@ -1,120 +1,25 @@
 // default package
 
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class x36 {
-    public static final j5 b = new j5("LibraryVersion", "", (byte) 2);
-    public static final x36 c = new x36();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class x36 implements wd2 {
+    public final /* synthetic */ gk3 a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(String str) {
-        IOException e;
-        String str2;
-        InputStream inputStream;
-        j5 j5Var = b;
-        vye.g(str, "Please provide a valid libraryName");
-        ConcurrentHashMap concurrentHashMap = this.a;
-        if (concurrentHashMap.containsKey(str)) {
-            return (String) concurrentHashMap.get(str);
-        }
-        Properties properties = new Properties();
-        InputStream inputStream2 = null;
-        r6 = null;
-        String str3 = null;
-        inputStream2 = null;
-        try {
-            try {
-                inputStream = x36.class.getResourceAsStream("/" + str + ".properties");
-            } catch (IOException e2) {
-                e = e2;
-                str2 = null;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            if (inputStream != null) {
-                properties.load(inputStream);
-                str3 = properties.getProperty("version", null);
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
-                sb.append(str);
-                sb.append(" version is ");
-                sb.append(str3);
-                String sb2 = sb.toString();
-                if (Log.isLoggable(j5Var.b, 2)) {
-                    String str4 = j5Var.c;
-                    if (str4 != null) {
-                        sb2 = str4.concat(sb2);
-                    }
-                    Log.v("LibraryVersion", sb2);
-                }
-            } else {
-                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
-                sb3.append("Failed to get app version for libraryName: ");
-                sb3.append(str);
-                String sb4 = sb3.toString();
-                if (Log.isLoggable(j5Var.b, 5)) {
-                    String str5 = j5Var.c;
-                    if (str5 != null) {
-                        sb4 = str5.concat(sb4);
-                    }
-                    Log.w("LibraryVersion", sb4);
-                }
-            }
-        } catch (IOException e3) {
-            e = e3;
-            inputStream2 = inputStream;
-            str2 = null;
-            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
-            sb5.append("Failed to get app version for libraryName: ");
-            sb5.append(str);
-            String sb6 = sb5.toString();
-            if (Log.isLoggable(j5Var.b, 6)) {
-                String str6 = j5Var.c;
-                if (str6 != null) {
-                    sb6 = str6.concat(sb6);
-                }
-                Log.e("LibraryVersion", sb6, e);
-            }
-            InputStream inputStream3 = inputStream2;
-            str3 = str2;
-            inputStream = inputStream3;
-            if (inputStream != null) {
-            }
-            if (str3 == null) {
-            }
-            concurrentHashMap.put(str, str3);
-            return str3;
-        } catch (Throwable th2) {
-            th = th2;
-            inputStream2 = inputStream;
-            if (inputStream2 != null) {
-                ure.a(inputStream2);
-            }
-            throw th;
-        }
-        if (inputStream != null) {
-            ure.a(inputStream);
-        }
-        if (str3 == null) {
-            if (Log.isLoggable(j5Var.b, 3)) {
-                String str7 = j5Var.c;
-                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
-            }
-            str3 = "UNKNOWN";
-        }
-        concurrentHashMap.put(str, str3);
-        return str3;
+    public x36(gk3 gk3Var, int i) {
+        this.a = gk3Var;
+        this.b = i;
+    }
+
+    @Override // wd2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        lq7.f(this.b).k(lq7.s, new Object[0]);
+    }
+
+    @Override // wd2
+    public final void a(TLRPC.User user) {
     }
 }

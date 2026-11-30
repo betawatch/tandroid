@@ -1,178 +1,199 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
+import android.app.Activity;
+import android.content.Context;
 import android.graphics.RectF;
-import android.graphics.Shader;
+import android.util.SparseArray;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class vu8 implements j05, kl0, tz4 {
-    public final uu8 a;
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint();
-    public RadialGradient d;
-    public int e;
-    public float f;
-    public final /* synthetic */ wu8 h;
+public final class vu8 extends yma {
+    public boolean x2;
+    public final /* synthetic */ ProfileActivity y2;
 
-    public vu8(wu8 wu8Var, uu8 uu8Var) {
-        this.h = wu8Var;
-        this.a = uu8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vu8(ProfileActivity profileActivity, Context context, long j, qma qmaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, trb trbVar, ll0 ll0Var) {
+        super(context, j, qmaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, trbVar, ll0Var);
+        this.y2 = profileActivity;
     }
 
-    @Override // tz4
-    public final int a() {
-        return j().a();
-    }
-
-    @Override // kl0
-    public final jl0 b() {
-        return new jl0(this, this, this);
-    }
-
-    @Override // tz4
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        wu8 wu8Var = this.h;
-        uu8 uu8Var = this.a;
-        float f4 = uu8Var != null ? wu8Var.l : 0.0f;
-        if (f4 < 1.0f) {
-            fz4 fz4Var = wu8Var.b;
-            if (fz4Var == null) {
-                fz4Var = null;
-            }
-            fz4Var.d(f, f2, i, canvas, rectF);
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            float f5 = 1.0f - wu8Var.k;
-            if (f5 > 0.0f) {
-                canvas2.save();
-                float f6 = 1.0f / i2;
-                canvas2.scale(f6, f6);
-                f3 = f;
-                canvas2.translate(-f3, -f2);
-                i(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
-                canvas2.restore();
-            } else {
-                f3 = f;
-            }
-        } else {
-            f3 = f;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        if (f4 > 0.0f) {
-            if (f4 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f4 * 255.0f));
-            }
-            (km8.A(uu8Var) ? uu8Var : null).d(f3, f2, i2, canvas2, rectF2);
-            if (f4 < 1.0f) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // j05
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        uu8 uu8Var = this.a;
-        wu8 wu8Var = this.h;
-        float f5 = uu8Var != null ? wu8Var.l : 0.0f;
-        if (f5 < 1.0f) {
-            if (wu8Var.b == null || !canvas.isHardwareAccelerated()) {
-                float f6 = wu8Var.k;
-                if (f6 > 0.0f) {
-                    int p1 = pqb.p1(f6 * 0.5f, -16777216);
-                    Paint paint = this.c;
-                    paint.setColor(p1);
-                    canvas.drawRect(f, f2, f3, f4, paint);
+    @Override // yma
+    public final void J0(SparseArray sparseArray) {
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.s1) {
+            int size = sparseArray.size();
+            int selectedTab = getSelectedTab();
+            char c = (yma.t0(selectedTab) || selectedTab == 8) ? (char) 0 : selectedTab == 9 ? (char) 1 : (char) 65535;
+            if (c >= 0) {
+                if (c == 0) {
+                    profileActivity.J1(size);
                 }
-            } else {
-                wu8Var.b.e(f, f2, f3, f4, canvas);
-            }
-            float f7 = 1.0f - wu8Var.k;
-            if (f7 > 0.0f) {
-                i(canvas, f, f2, f3, f4, f7, 0.0f);
-            }
-        }
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-            }
-            this.a.e(f, f2, f3, f4, canvas);
-            if (f5 < 1.0f) {
-                canvas.restore();
+                profileActivity.C5[c].c(size, true);
             }
         }
     }
 
-    @Override // tz4
-    public final int f() {
-        return j().f();
-    }
-
-    @Override // tz4
-    public final int g() {
-        return j().g();
-    }
-
-    @Override // tz4
-    public final boolean h() {
-        fz4 fz4Var = this.h.b;
-        if (fz4Var == null) {
-            fz4Var = null;
-        }
-        uu8 uu8Var = this.a;
-        uu8 uu8Var2 = km8.A(uu8Var) ? uu8Var : null;
-        if (fz4Var == null || fz4Var.f() <= 1) {
-            return false;
-        }
-        return uu8Var == null || (uu8Var2 != null && uu8Var2.h());
-    }
-
-    public final void i(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
-        wu8 wu8Var = this.h;
-        boolean z = wu8Var.j;
-        Paint paint = this.b;
-        if (!z) {
-            paint.setShader(null);
-            paint.setColor(pqb.p1(f5, wu8Var.i));
-            canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
+    @Override // yma
+    public final void K0() {
+        FrameLayout frameLayout;
+        vu8 vu8Var;
+        ProfileActivity profileActivity = this.y2;
+        if (!profileActivity.s1 || (frameLayout = profileActivity.z5[0]) == null || (vu8Var = profileActivity.O) == null) {
             return;
         }
-        float f7 = f3 - f;
-        float max = Math.max(1.0f, 0.65f * f7);
-        if (this.d == null || this.e != wu8Var.i || this.f != max) {
-            this.e = wu8Var.i;
-            this.f = max;
-            this.d = new RadialGradient(0.0f, 0.0f, max, pqb.p1(0.8f, wu8Var.i), wu8Var.i, Shader.TileMode.CLAMP);
-        }
-        canvas.save();
-        canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
-        paint.setShader(this.d);
-        paint.setColor(-16777216);
-        paint.setAlpha((int) (255.0f * f5));
-        canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f7 / 2.0f) + f6, dp1.z(f4, f2, 2.0f, f6), paint);
-        canvas.restore();
+        ProfileActivity.o3(frameLayout, 1.0f - vu8Var.getBottomButtonStoriesVisibility());
     }
 
-    public final tz4 j() {
-        fz4 fz4Var = this.h.b;
-        if (fz4Var == null) {
-            fz4Var = null;
+    @Override // yma
+    public final void N1(boolean z) {
+        int i;
+        int i2;
+        super.N1(z);
+        ProfileActivity profileActivity = this.y2;
+        boolean z2 = profileActivity.t1;
+        wja wjaVar = this.b0;
+        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
+            if (!this.x2 && (i2 = profileActivity.u1) > 0 && wjaVar != null) {
+                this.x2 = true;
+                wjaVar.Q = i2;
+                wjaVar.e();
+            }
+            profileActivity.w1 = true;
+            f1(14);
+            return;
         }
-        uu8 uu8Var = this.a;
-        uu8 uu8Var2 = km8.A(uu8Var) ? uu8Var : null;
-        return (uu8Var2 == null || fz4Var.f() < uu8Var2.f()) ? fz4Var : uu8Var2;
+        if (!profileActivity.t1 || !profileActivity.w1 || this.x2 || (i = profileActivity.u1) <= 0 || wjaVar == null) {
+            return;
+        }
+        this.x2 = true;
+        wjaVar.Q = i;
+        wjaVar.e();
     }
 
-    @Override // kl0
-    public final void c(jl0 jl0Var) {
+    @Override // yma
+    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
+        return this.y2.g(chatParticipant, z, false, view);
+    }
+
+    @Override // yma
+    public final void Q0() {
+        RectF rectF = ProfileActivity.Z6;
+        this.y2.W3(true);
+    }
+
+    @Override // yma
+    public final void R0(boolean z) {
+        int i;
+        ProfileActivity profileActivity = this.y2;
+        Activity parentActivity = profileActivity.getParentActivity();
+        i = ((e) profileActivity).classGuid;
+        hl.z2(parentActivity, i);
+        profileActivity.a.F0();
+        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
+        profileActivity.Z.setPivotX(r0.getMeasuredWidth() / 2.0f);
+        hl.U3(profileActivity.Z, !z, 0.95f, true, true);
+        profileActivity.h4(false);
+    }
+
+    @Override // yma
+    public final void S0() {
+        this.y2.U();
+    }
+
+    @Override // yma
+    public final void T0(float f) {
+        K0();
+        ProfileActivity profileActivity = this.y2;
+        vu8 vu8Var = profileActivity.O;
+        if (vu8Var == null || !profileActivity.s1) {
+            return;
+        }
+        if (profileActivity.z5[0] != null) {
+            profileActivity.z5[0].setTranslationX(vu8Var.a0(8, true));
+        }
+        if (profileActivity.z5[1] != null) {
+            profileActivity.z5[1].setTranslationX(profileActivity.O.a0(9, false));
+        }
+        profileActivity.J1(profileActivity.L6);
+        profileActivity.I3();
+    }
+
+    @Override // yma
+    public final int c1(int i) {
+        RectF rectF = ProfileActivity.Z6;
+        return i;
+    }
+
+    @Override // yma
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override // yma
+    public final boolean h0() {
+        ProfileActivity profileActivity = this.y2;
+        return profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0031, code lost:
+    
+        if (ef7.s1(r6).k5() != false) goto L15;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0042  */
+    @Override // yma
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void l1(boolean z) {
+        int i;
+        super.l1(z);
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.s1) {
+            if (z) {
+                r1(null);
+            }
+            this.P1 = z;
+            int selectedTab = getSelectedTab() - 8;
+            if (selectedTab >= 0) {
+                boolean z2 = true;
+                if (selectedTab <= 1) {
+                    FrameLayout frameLayout = profileActivity.z5[selectedTab];
+                    if (!z) {
+                        if (selectedTab == 0) {
+                            i = ((e) profileActivity).currentAccount;
+                        }
+                        frameLayout.setVisibility(0);
+                        frameLayout.animate().translationY(!z2 ? ProfileActivity.a7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(v43.h).setUpdateListener(new p18(this, (byte) 16)).withEndAction(new x68((byte) 3, (Object) frameLayout, z2)).start();
+                    }
+                    z2 = false;
+                    frameLayout.setVisibility(0);
+                    frameLayout.animate().translationY(!z2 ? ProfileActivity.a7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(v43.h).setUpdateListener(new p18(this, (byte) 16)).withEndAction(new x68((byte) 3, (Object) frameLayout, z2)).start();
+                }
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        hl.d3(new hk8(this, (byte) 10));
+    }
+
+    @Override // yma
+    public final boolean r0() {
+        return this.y2.s1;
+    }
+
+    @Override // yma
+    public final boolean s0() {
+        return this.y2.s1;
     }
 }

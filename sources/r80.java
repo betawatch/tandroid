@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class r80 extends tz2 {
+public final class r80 extends uz2 {
     public final int a;
     public final String b;
     public final int c;
@@ -29,8 +29,8 @@ public final class r80 extends tz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof tz2) {
-            r80 r80Var = (r80) ((tz2) obj);
+        if (obj instanceof uz2) {
+            r80 r80Var = (r80) ((uz2) obj);
             if (this.a == r80Var.a && this.b.equals(r80Var.b) && this.c == r80Var.c && this.d == r80Var.d && this.e == r80Var.e && this.f == r80Var.f && this.g == r80Var.g && this.h.equals(r80Var.h) && this.i.equals(r80Var.i)) {
                 return true;
             }

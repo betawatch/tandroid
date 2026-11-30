@@ -1,64 +1,78 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class y7d extends a15 {
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = h8d.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof j8d ? (j8d) queryLocalInterface : new f8d(iBinder);
+public abstract class y7d extends mr2 {
+    public final rg0 k;
+
+    public y7d(rg0 rg0Var) {
+        this.k = rg0Var;
     }
 
-    @Override // hg0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
-        }
-        super.e(str, fileDescriptor, printWriter, strArr);
+    public void A(xvb xvbVar) {
+        n(new lk6(xvbVar, (byte) 0));
     }
 
-    @Override // hg0
-    public final j94[] f() {
-        return hld.b;
+    public void B() {
+        y(null, this.k);
     }
 
-    @Override // hg0
-    public final int i() {
-        return 17895000;
+    @Override // rg0
+    public boolean a(lv6 lv6Var) {
+        return this.k.a(lv6Var);
     }
 
-    @Override // hg0
-    public final void j(vj5 vj5Var, Set set) {
-        if (set != null) {
-            super.j(vj5Var, set);
-        }
+    @Override // rg0
+    public xvb h() {
+        return this.k.h();
     }
 
-    @Override // hg0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
+    @Override // rg0
+    public final lv6 i() {
+        return this.k.i();
     }
 
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
+    @Override // rg0
+    public boolean j() {
+        return this.k.j();
     }
 
-    @Override // hg0
-    public final boolean p() {
-        return true;
+    @Override // rg0
+    public final void m(t6c t6cVar) {
+        this.j = egc.q(null);
+        B();
     }
 
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    @Override // rg0
+    public void t(lv6 lv6Var) {
+        this.k.t(lv6Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mr2
+    public final a27 u(Integer num, a27 a27Var) {
+        return z(a27Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mr2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mr2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mr2
+    public final void x(Integer num, rg0 rg0Var, xvb xvbVar) {
+        A(xvbVar);
+    }
+
+    public a27 z(a27 a27Var) {
+        return a27Var;
     }
 }

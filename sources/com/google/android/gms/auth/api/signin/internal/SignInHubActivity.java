@@ -13,9 +13,9 @@ import com.google.android.gms.common.api.Status;
 import java.lang.reflect.Modifier;
 import java.util.Set;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class SignInHubActivity extends hq4 {
+public class SignInHubActivity extends mq4 {
     public static boolean U = false;
     public boolean P = false;
     public SignInConfiguration Q;
@@ -28,7 +28,7 @@ public class SignInHubActivity extends hq4 {
         return true;
     }
 
-    @Override // hq4, yq2, android.app.Activity
+    @Override // mq4, zq2, android.app.Activity
     public final void onActivityResult(int i, int i2, Intent intent) {
         GoogleSignInAccount googleSignInAccount;
         if (this.P) {
@@ -41,10 +41,10 @@ public class SignInHubActivity extends hq4 {
         if (intent != null) {
             SignInAccount signInAccount = (SignInAccount) intent.getParcelableExtra("signInAccount");
             if (signInAccount != null && (googleSignInAccount = signInAccount.b) != null) {
-                wbd s1 = wbd.s1(this);
+                pdd x1 = pdd.x1(this);
                 GoogleSignInOptions googleSignInOptions = this.Q.b;
-                synchronized (s1) {
-                    ((q7b) s1.b).c(googleSignInAccount, googleSignInOptions);
+                synchronized (x1) {
+                    ((x8b) x1.b).c(googleSignInAccount, googleSignInOptions);
                 }
                 intent.removeExtra("signInAccount");
                 intent.putExtra("googleSignInAccount", googleSignInAccount);
@@ -66,7 +66,7 @@ public class SignInHubActivity extends hq4 {
         x(8);
     }
 
-    @Override // hq4, yq2, xq2, android.app.Activity
+    @Override // mq4, zq2, yq2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Intent intent = getIntent();
@@ -142,13 +142,13 @@ public class SignInHubActivity extends hq4 {
         }
     }
 
-    @Override // hq4, android.app.Activity
+    @Override // mq4, android.app.Activity
     public final void onDestroy() {
         super.onDestroy();
         U = false;
     }
 
-    @Override // yq2, xq2, android.app.Activity
+    @Override // zq2, yq2, android.app.Activity
     public final void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putBoolean("signingInGoogleApiClients", this.R);
@@ -159,54 +159,54 @@ public class SignInHubActivity extends hq4 {
     }
 
     public final void w() {
-        xb6 xb6Var = (xb6) new us8(f(), xb6.d).n(xb6.class);
-        t29 t29Var = new t29(this, (byte) 24);
-        boolean z = xb6Var.c;
-        xqa xqaVar = xb6Var.b;
+        bd6 bd6Var = (bd6) new du8(f(), bd6.d).j(bd6.class);
+        d39 d39Var = new d39(this, (byte) 25);
+        boolean z = bd6Var.c;
+        fsa fsaVar = bd6Var.b;
         if (z) {
-            wtb.i("Called while creating a loader");
+            llb.g("Called while creating a loader");
             return;
         }
         if (Looper.getMainLooper() != Looper.myLooper()) {
-            wtb.i("initLoader must be called on the main thread");
+            llb.g("initLoader must be called on the main thread");
             return;
         }
-        xqaVar.getClass();
-        wb6 wb6Var = (wb6) pkd.a(xqaVar, 0);
-        if (wb6Var == null) {
+        fsaVar.getClass();
+        ad6 ad6Var = (ad6) mmd.a(fsaVar, 0);
+        if (ad6Var == null) {
             try {
-                xb6Var.c = true;
-                Set set = j15.a;
+                bd6Var.c = true;
+                Set set = d25.a;
                 synchronized (set) {
                 }
-                jbd jbdVar = new jbd(this, set);
-                if (jbd.class.isMemberClass() && !Modifier.isStatic(jbd.class.getModifiers())) {
-                    throw new IllegalArgumentException("Object returned from onCreateLoader must not be a non-static inner member class: " + jbdVar);
+                cdd cddVar = new cdd(this, set);
+                if (cdd.class.isMemberClass() && !Modifier.isStatic(cdd.class.getModifiers())) {
+                    throw new IllegalArgumentException("Object returned from onCreateLoader must not be a non-static inner member class: " + cddVar);
                 }
-                wb6 wb6Var2 = new wb6(jbdVar);
-                xqaVar.c(0, wb6Var2);
-                xb6Var.c = false;
-                o31 o31Var = new o31(wb6Var2.l, t29Var);
-                wb6Var2.d(this, o31Var);
-                o31 o31Var2 = wb6Var2.n;
+                ad6 ad6Var2 = new ad6(cddVar);
+                fsaVar.c(0, ad6Var2);
+                bd6Var.c = false;
+                o31 o31Var = new o31(ad6Var2.l, d39Var);
+                ad6Var2.d(this, o31Var);
+                o31 o31Var2 = ad6Var2.n;
                 if (o31Var2 != null) {
-                    wb6Var2.h(o31Var2);
+                    ad6Var2.h(o31Var2);
                 }
-                wb6Var2.m = this;
-                wb6Var2.n = o31Var;
+                ad6Var2.m = this;
+                ad6Var2.n = o31Var;
             } catch (Throwable th) {
-                xb6Var.c = false;
+                bd6Var.c = false;
                 throw th;
             }
         } else {
-            o31 o31Var3 = new o31(wb6Var.l, t29Var);
-            wb6Var.d(this, o31Var3);
-            o31 o31Var4 = wb6Var.n;
+            o31 o31Var3 = new o31(ad6Var.l, d39Var);
+            ad6Var.d(this, o31Var3);
+            o31 o31Var4 = ad6Var.n;
             if (o31Var4 != null) {
-                wb6Var.h(o31Var4);
+                ad6Var.h(o31Var4);
             }
-            wb6Var.m = this;
-            wb6Var.n = o31Var3;
+            ad6Var.m = this;
+            ad6Var.n = o31Var3;
         }
         U = false;
     }

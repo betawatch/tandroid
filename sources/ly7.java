@@ -1,21 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ly7 extends sy5 {
-    public final /* synthetic */ ndb m;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ly7(ndb ndbVar, ieb iebVar, s45 s45Var) {
-        super(iebVar, false, s45Var);
-        this.m = ndbVar;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ly7 extends View {
+    public final Paint a;
+    public float b;
+
+    public ly7(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(hl.M(2.0f));
     }
 
-    @Override // sy5
-    public final void b(boolean z) {
-        super.b(z);
-        if (z) {
-            this.m.O0(false);
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + hl.M(hl.S1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + hl.M(hl.S1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(4.79f, 0.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + hl.M(hl.S1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + hl.M(hl.S1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(-4.27f, -7.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

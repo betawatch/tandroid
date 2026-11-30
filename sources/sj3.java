@@ -1,40 +1,33 @@
 // default package
 
-import org.telegram.ui.FiltersSetupActivity;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sj3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ uj3 b;
-    public final /* synthetic */ id7 c;
-    public final /* synthetic */ boolean d;
+public final class sj3 extends tr4 {
+    public final /* synthetic */ byte L;
 
-    public /* synthetic */ sj3(uj3 uj3Var, id7 id7Var, boolean z) {
-        this.b = uj3Var;
-        this.c = id7Var;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sj3(Context context, trb trbVar, byte b) {
+        super(context, trbVar);
+        this.L = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        id7 id7Var = this.c;
-        uj3 uj3Var = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L) {
             case 0:
-                uj3Var.b.presentFragment(z ? new FiltersSetupActivity() : new kg4(id7Var, null));
+                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                    break;
+                }
                 break;
             default:
-                uj3Var.b.getMessagesController().W4(id7Var, !z);
+                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ sj3(uj3 uj3Var, boolean z, id7 id7Var) {
-        this.b = uj3Var;
-        this.d = z;
-        this.c = id7Var;
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

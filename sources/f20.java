@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f20 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class f20 implements Runnable {
                 h20 h20Var = this.b;
                 String str = this.c;
                 h20Var.f = null;
-                gl.d3(new f20(h20Var, str, (byte) 1));
+                hl.d3(new f20(h20Var, str, (byte) 1));
                 break;
             default:
                 h20 h20Var2 = this.b;

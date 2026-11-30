@@ -1,56 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class jj8 extends bj8 {
-    public final y57 b;
-    public final RadialProgress2 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class jj8 {
+    public static final jj8 b = new ij8().b();
+    public static final String c;
+    public final ml4 a;
 
-    public jj8(y57 y57Var) {
-        this.b = y57Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = y57Var.F0();
-        if (y57.W2(F0)) {
-            TLRPC.PhotoSize x = tc4.x(F0.thumbs, gl.M(22.0f), true, null, false);
-            radialProgress2.j(tc4.x(F0.thumbs, gl.M(44.0f), true, x, true), x, F0, y57Var);
-        } else {
-            String t0 = y57.t0(F0, true);
-            if (TextUtils.isEmpty(t0)) {
-                radialProgress2.i(null, null, null);
-            } else {
-                radialProgress2.h(t0);
+    static {
+        String str = egc.a;
+        c = "0";
+    }
+
+    public jj8(ml4 ml4Var) {
+        this.a = ml4Var;
+    }
+
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            ml4 ml4Var = this.a;
+            if (i >= ml4Var.a.size()) {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
             }
+            arrayList.add(Integer.valueOf(ml4Var.a(i)));
+            i++;
         }
-        radialProgress2.g(pqb.Ze, pqb.af, pqb.ld, pqb.md);
     }
 
-    @Override // bj8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof jj8) {
+            return this.a.equals(((jj8) obj).a);
+        }
+        return false;
     }
 
-    @Override // bj8
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override // bj8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

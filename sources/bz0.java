@@ -2,7 +2,7 @@
 
 import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class bz0 {
     public final boolean a;
@@ -13,14 +13,14 @@ public final class bz0 {
     public final Object f;
     public final Object g;
 
-    public bz0(fnb fnbVar, int i, bz0 bz0Var, xe3 xe3Var, boolean z) {
+    public bz0(nob nobVar, int i, bz0 bz0Var, af3 af3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = fnbVar;
+        this.e = nobVar;
         this.b = i;
         this.a = z;
         this.f = bz0Var;
-        this.g = xe3Var;
+        this.g = af3Var;
     }
 
     public bz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {

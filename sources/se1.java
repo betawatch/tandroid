@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class se1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,14 +21,14 @@ public final /* synthetic */ class se1 implements ValueAnimator.AnimatorUpdateLi
             case 0:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 te1Var.n = floatValue;
-                te1Var.f.setTranslationX(floatValue * gl.M(16.0f));
+                te1Var.f.setTranslationX(floatValue * hl.M(16.0f));
                 te1Var.d.setAlpha(te1Var.n);
                 break;
             default:
                 te1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = pqb.z6;
-                kqb kqbVar = te1Var.b;
-                int f = en2.f(te1Var.F, pqb.v0(i, kqbVar), pqb.v0(pqb.n6, kqbVar));
+                int i = xrb.z6;
+                trb trbVar = te1Var.b;
+                int f = fn2.f(te1Var.F, xrb.v0(i, trbVar), xrb.v0(xrb.n6, trbVar));
                 te1Var.e.b(f);
                 te1Var.f.setTextColor(f);
                 break;

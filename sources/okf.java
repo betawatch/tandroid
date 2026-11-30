@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class okf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ild e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+    public final gdf a;
+    public final wcf b;
+    public final tlf c;
+    public final and d;
+    public final and e;
 
-    public /* synthetic */ okf(d0f d0fVar) {
-        this.a = d0fVar.a;
-        this.b = d0fVar.b;
-        this.c = d0fVar.c;
-        this.d = d0fVar.d;
-        this.e = (ild) d0fVar.k;
-        this.f = d0fVar.e;
-        this.g = d0fVar.f;
-        this.h = d0fVar.g;
-        this.i = d0fVar.h;
-        this.j = d0fVar.i;
-        this.k = d0fVar.j;
+    public /* synthetic */ okf(km2 km2Var) {
+        this.a = (gdf) km2Var.b;
+        this.b = (wcf) km2Var.c;
+        this.c = (tlf) km2Var.d;
+        this.d = (and) km2Var.e;
+        this.e = (and) km2Var.f;
     }
 }

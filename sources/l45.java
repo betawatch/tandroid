@@ -1,56 +1,57 @@
 // default package
 
-import android.app.AlertDialog;
-import android.hardware.fingerprint.FingerprintManager;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class l45 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ m45 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class l45 implements Runnable, hq7 {
+    public boolean a;
+    public final /* synthetic */ lq7 b;
+    public final /* synthetic */ f66 c;
+    public final /* synthetic */ c d;
 
-    public l45(m45 m45Var) {
-        this.a = m45Var;
+    public l45(lq7 lq7Var, f66 f66Var, c cVar) {
+        this.b = lq7Var;
+        this.c = f66Var;
+        this.d = cVar;
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            m45 m45Var = this.a;
-            if (m45Var.f) {
-                return;
+    public final void a() {
+        if (this.a) {
+            return;
+        }
+        c cVar = this.d;
+        if (cVar.e != null) {
+            ArrayList arrayList = cVar.J;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (((t45) obj).d) {
+                    return;
+                }
             }
-            if (i == 5) {
-                m45Var.c("AUTH_CANCELED");
-            } else {
-                m45Var.a();
-            }
+            run();
         }
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (!this.a.f() || (alertDialog = this.a.i) == null) {
-            return;
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.c4) {
+            a();
         }
-        alertDialog.setMessage(sc6.M0(2131742759, null));
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (!this.a.f() || (alertDialog = this.a.i) == null) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a) {
             return;
         }
-        alertDialog.setMessage(charSequence);
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        m45 m45Var = this.a;
-        if (m45Var.f) {
-            return;
-        }
-        m45Var.c(null);
+        this.a = true;
+        hl.r(this);
+        this.b.n(this, lq7.c4);
+        this.c.run();
     }
 }

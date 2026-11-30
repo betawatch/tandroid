@@ -7,7 +7,7 @@ import android.view.View;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class x52 extends CameraView {
     public final s10 a;
@@ -26,27 +26,27 @@ public final class x52 extends CameraView {
         RectF rectF;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
         s12 s12Var = chatAttachAlertPhotoLayout.b;
-        if (gl.m0) {
+        if (hl.m0) {
             return;
         }
         if (this.b || (!chatAttachAlertPhotoLayout.e0 && chatAttachAlertPhotoLayout.c0)) {
             super.dispatchDraw(canvas);
             return;
         }
-        float translationY = (s12Var.b.getTranslationY() + (s12Var.D2[1] + chatAttachAlertPhotoLayout.X0)) - chatAttachAlertPhotoLayout.Q.getTranslationY();
+        float translationY = (s12Var.b.getTranslationY() + (s12Var.D2[1] + chatAttachAlertPhotoLayout.b1)) - chatAttachAlertPhotoLayout.Q.getTranslationY();
         ob1 ob1Var = s12Var.B4;
-        int min = (int) Math.min(translationY - (ob1Var != null ? ob1Var.d() + gl.M(8.0f) : 0.0f), getMeasuredHeight());
+        int min = (int) Math.min(translationY - (ob1Var != null ? ob1Var.d() + hl.M(8.0f) : 0.0f), getMeasuredHeight());
         boolean z = chatAttachAlertPhotoLayout.e0;
         if (z) {
-            rectF = gl.P;
-            float f = chatAttachAlertPhotoLayout.q1;
+            rectF = hl.P;
+            float f = chatAttachAlertPhotoLayout.u1;
             float f2 = 1.0f - chatAttachAlertPhotoLayout.f0;
-            rectF.set((0.0f * f2) + f, (f2 * chatAttachAlertPhotoLayout.a0) + chatAttachAlertPhotoLayout.n1, chatAttachAlertPhotoLayout.p1, gl.S1(Math.min(min, chatAttachAlertPhotoLayout.o1), getMeasuredHeight(), chatAttachAlertPhotoLayout.f0));
+            rectF.set((0.0f * f2) + f, (f2 * chatAttachAlertPhotoLayout.a0) + chatAttachAlertPhotoLayout.r1, chatAttachAlertPhotoLayout.t1, hl.S1(Math.min(min, chatAttachAlertPhotoLayout.s1), getMeasuredHeight(), chatAttachAlertPhotoLayout.f0));
         } else if (!z && !chatAttachAlertPhotoLayout.c0) {
-            gl.P.set(0.0f, chatAttachAlertPhotoLayout.a0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
+            hl.P.set(0.0f, chatAttachAlertPhotoLayout.a0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
             return;
         } else {
-            rectF = gl.P;
+            rectF = hl.P;
             rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
         }
         canvas.save();

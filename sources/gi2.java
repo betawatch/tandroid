@@ -1,87 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gi2 {
-    public float g;
-    public float j;
-    private Path a = new Path();
-    public final float[] b = new float[4];
-    public final float[] c = new float[4];
-    public final Matrix d = new Matrix();
-    public final Random h = new Random();
-    public final byte f = 6;
-    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
-    public final float[] i = new float[6];
+    public final o5f a;
 
-    public gi2() {
-        for (int i = 0; i < this.f; i++) {
-            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+    public gi2(o5f o5fVar) {
+        r0f.h(o5fVar);
+        this.a = o5fVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gi2)) {
+            return false;
+        }
+        try {
+            o5f o5fVar = this.a;
+            o5f o5fVar2 = ((gi2) obj).a;
+            vve vveVar = (vve) o5fVar;
+            Parcel R = vveVar.R();
+            ypd.c(R, o5fVar2);
+            Parcel Q = vveVar.Q(R, 17);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            p4d.k(e);
+            return false;
         }
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        float f3 = this.g;
-        float f4 = (f3 - 0.0f) - 0.0f;
-        float f5 = f3 + 0.0f + 0.0f;
-        float max = Math.max(f4, f5);
-        float f6 = this.e;
-        float f7 = max * f6 * 1.0f;
-        this.a.reset();
-        int i = 0;
-        while (true) {
-            byte b = this.f;
-            if (i >= b) {
-                canvas.save();
-                canvas.rotate(0.0f, f, f2);
-                canvas.drawPath(this.a, paint);
-                canvas.restore();
-                return;
-            }
-            Matrix matrix = this.d;
-            matrix.reset();
-            float f8 = 360.0f / b;
-            matrix.setRotate(i * f8, f, f2);
-            float f9 = i % 2 == 0 ? f4 : f5;
-            float f10 = this.j;
-            float[] fArr = this.i;
-            float f11 = (fArr[i] * f10) + f9;
-            float[] fArr2 = this.b;
-            fArr2[0] = f;
-            float f12 = f2 - f11;
-            fArr2[1] = f12;
-            float f13 = f5;
-            fArr2[2] = b00.x(f10, fArr[i], f6, f + f7);
-            fArr2[3] = f12;
-            matrix.mapPoints(fArr2);
-            int i2 = i + 1;
-            int i3 = i2 >= b ? 0 : i2;
-            float f14 = i3 % 2 == 0 ? f4 : f13;
-            float f15 = this.j;
-            float f16 = (fArr[i3] * f15) + f14;
-            float[] fArr3 = this.c;
-            fArr3[0] = f;
-            float f17 = f2 - f16;
-            fArr3[1] = f17;
-            float f18 = f4;
-            fArr3[2] = b00.x(f15, fArr[i3], f6, f - f7);
-            fArr3[3] = f17;
-            matrix.reset();
-            matrix.setRotate(f8 * i3, f, f2);
-            matrix.mapPoints(fArr3);
-            if (i == 0) {
-                this.a.moveTo(fArr2[0], fArr2[1]);
-            }
-            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
-            i = i2;
-            f5 = f13;
-            f4 = f18;
+    public final int hashCode() {
+        try {
+            vve vveVar = (vve) this.a;
+            Parcel Q = vveVar.Q(vveVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            p4d.k(e);
+            return 0;
         }
     }
 }

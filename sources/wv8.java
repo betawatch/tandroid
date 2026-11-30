@@ -1,33 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw8 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ wv8(gw8 gw8Var, byte b) {
-        this.a = b;
-        this.b = gw8Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class wv8 extends TextView implements qrb {
+    public final /* synthetic */ ProfileActivity a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.a = profileActivity;
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gw8 gw8Var = this.b;
-        switch (b) {
-            case 0:
-                gw8Var.b();
-                break;
-            case 1:
-                gw8Var.c();
-                break;
-            case 2:
-                gw8Var.f(false);
-                break;
-            default:
-                gw8Var.d();
-                break;
-        }
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.G6));
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // qrb
+    public final void updateColors() {
+        setTextColor(xrb.v0(xrb.G6, this.a.A0));
     }
 }

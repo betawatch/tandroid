@@ -7,7 +7,7 @@ import android.text.style.ImageSpan;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ay1 implements TextWatcher {
     public boolean a;
@@ -58,7 +58,7 @@ public final class ay1 implements TextWatcher {
                 for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                     editable.removeSpan(imageSpan);
                 }
-                yv3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                bw3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                 this.a = false;
             }
         }
@@ -71,7 +71,7 @@ public final class ay1 implements TextWatcher {
                 if (i3 < -9999) {
                     i3 = -9999;
                 }
-                chatActivityEnterView.X();
+                chatActivityEnterView.Y();
                 NumberTextView numberTextView = chatActivityEnterView.c0;
                 numberTextView.a(i3, numberTextView.getVisibility() == 0);
                 if (chatActivityEnterView.c0.getVisibility() != 0) {
@@ -84,7 +84,7 @@ public final class ay1 implements TextWatcher {
                 chatActivityEnterView.c0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
                 NumberTextView numberTextView2 = chatActivityEnterView.c0;
                 if (i3 >= 0) {
-                    numberTextView2.setTextColor(chatActivityEnterView.J0(pqb.y6));
+                    numberTextView2.setTextColor(chatActivityEnterView.J0(xrb.y6));
                     z = true;
                     if (chatActivityEnterView.f4 != z) {
                         chatActivityEnterView.f4 = z;
@@ -103,7 +103,7 @@ public final class ay1 implements TextWatcher {
                     chatActivityEnterView.M(true);
                     chatActivityEnterView.k2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
                 }
-                numberTextView2.setTextColor(chatActivityEnterView.J0(pqb.p7));
+                numberTextView2.setTextColor(chatActivityEnterView.J0(xrb.p7));
                 z = false;
                 if (chatActivityEnterView.f4 != z && (ex1Var = chatActivityEnterView.u2) != null) {
                     chatActivityEnterView.f4 = z;
@@ -114,12 +114,12 @@ public final class ay1 implements TextWatcher {
                     tx1Var.c();
                 }
                 chatActivityEnterView.I();
-                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !ce7.s1(chatActivityEnterView.R).M3() && !pdc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > ce7.s1(chatActivityEnterView.R).l4.o1.f() && chatActivityEnterView.e0 < ce7.s1(chatActivityEnterView.R).l4.p1.f()) {
+                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !ef7.s1(chatActivityEnterView.R).M3() && !wec.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > ef7.s1(chatActivityEnterView.R).l4.p1.f() && chatActivityEnterView.e0 < ef7.s1(chatActivityEnterView.R).l4.q1.f()) {
                     chatActivityEnterView.p0 = true;
                     if (this.e) {
                         chatActivityEnterView.f2();
                     } else {
-                        gl.e3(new io1(this, (byte) 14), 300L);
+                        hl.e3(new io1(this, (byte) 14), 300L);
                     }
                 }
                 chatActivityEnterView.d2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
@@ -151,7 +151,7 @@ public final class ay1 implements TextWatcher {
             return;
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
-        if (!chatActivityEnterView.u3 || chatActivityEnterView.r0()) {
+        if (!chatActivityEnterView.u3 || chatActivityEnterView.s0()) {
             return;
         }
         this.c = charSequence.toString();
@@ -164,7 +164,7 @@ public final class ay1 implements TextWatcher {
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
         py1 py1Var = chatActivityEnterView.V0;
-        boolean z = (py1Var == null ? ce7.d1().getInt("selected_page", 0) : py1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
+        boolean z = (py1Var == null ? ef7.d1().getInt("selected_page", 0) : py1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         if (i2 != 0 ? isEmpty : !isEmpty) {
             if (z) {
@@ -191,7 +191,7 @@ public final class ay1 implements TextWatcher {
         }
         chatActivityEnterView.M2 = false;
         chatActivityEnterView.P(true);
-        CharSequence n1 = gl.n1(charSequence.toString());
+        CharSequence n1 = hl.n1(charSequence.toString());
         if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
             int i4 = i3 + 1;
             if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
@@ -206,7 +206,7 @@ public final class ay1 implements TextWatcher {
             chatActivityEnterView.r3 = System.currentTimeMillis();
             az1 az1Var = chatActivityEnterView.O3;
             if (az1Var != null) {
-                az1Var.p1();
+                az1Var.o1();
             }
         }
         chatActivityEnterView.K2();

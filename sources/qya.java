@@ -1,33 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qya implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ze2 b;
+public final class qya extends qx0 {
+    public ArrayList V1;
+    public LimitPreviewView W1;
 
-    public /* synthetic */ qya(ze2 ze2Var, byte b) {
-        this.a = b;
-        this.b = ze2Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ze2 ze2Var = this.b;
-        switch (b) {
-            case 0:
-                ze2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 1:
-                ze2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                ze2Var.a(Boolean.FALSE, null);
-                break;
-            default:
-                gl.d3(new qya(ze2Var, (byte) 2));
-                break;
+    public final void Z0(long j) {
+        ArrayList arrayList = this.V1;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return;
         }
+        this.W1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) b00.g(1, arrayList));
     }
 }

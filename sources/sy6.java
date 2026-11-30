@@ -1,47 +1,22 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sy6 implements Parcelable {
-    public static final Parcelable.Creator<sy6> CREATOR = new qy6((byte) 0);
-    public final rt6 a;
-    public final long b;
-    public MediaSession.QueueItem c;
+public final class sy6 {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    public sy6(rt6 rt6Var, long j) {
-        if (j == -1) {
-            kr5.i("Id cannot be QueueItem.UNKNOWN_ID");
-            throw null;
-        }
-        this.a = rt6Var;
-        this.b = j;
-        this.c = null;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
-        sb.append(this.a);
-        sb.append(", Id=");
-        return uv6.p(sb, this.b, " }");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        this.a.writeToParcel(parcel, i);
-        parcel.writeLong(this.b);
-    }
-
-    public sy6(Parcel parcel) {
-        this.a = rt6.CREATOR.createFromParcel(parcel);
-        this.b = parcel.readLong();
+    public sy6(ry6 ry6Var) {
+        this.a = ry6Var.a;
+        this.b = ry6Var.b;
+        this.c = ry6Var.c;
+        this.d = ry6Var.d;
+        Bundle bundle = ry6Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
     }
 }

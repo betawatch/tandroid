@@ -1,163 +1,231 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class n38 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+public final class n38 implements RequestDelegate {
+    public final /* synthetic */ wn4 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ TL_account.saveSecureValue c;
+    public final /* synthetic */ TLRPC.TL_secureRequiredType d;
+    public final /* synthetic */ TLRPC.TL_secureRequiredType e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ g2a g;
+    public final /* synthetic */ g2a h;
+    public final /* synthetic */ g2a i;
+    public final /* synthetic */ ArrayList j;
+    public final /* synthetic */ String k;
+    public final /* synthetic */ String l;
+    public final /* synthetic */ Runnable m;
+    public final /* synthetic */ o38 n;
+    public final /* synthetic */ TLRPC.TL_inputSecureValue o;
+    public final /* synthetic */ o38 p;
 
-    public final void a(String str, float f) {
-        try {
-            k38 k38Var = new k38();
-            k38Var.a = new ArrayList();
-            k38Var.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt == 'C') {
-                    j38 j38Var = new j38();
-                    j38Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    j38Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    j38Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    j38Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    j38Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    j38Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    k38Var.a.add(j38Var);
-                } else if (charAt == 'L') {
-                    l38 l38Var = new l38();
-                    l38Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    l38Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    k38Var.a.add(l38Var);
-                } else if (charAt == 'M') {
-                    m38 m38Var = new m38();
-                    m38Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    m38Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    k38Var.a.add(m38Var);
-                }
-                i++;
-            }
-            this.c.add(k38Var);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    public n38(o38 o38Var, wn4 wn4Var, String str, TL_account.saveSecureValue savesecurevalue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, g2a g2aVar, g2a g2aVar2, g2a g2aVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, o38 o38Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
+        this.p = o38Var;
+        this.a = wn4Var;
+        this.b = str;
+        this.c = savesecurevalue;
+        this.d = tL_secureRequiredType;
+        this.e = tL_secureRequiredType2;
+        this.f = arrayList;
+        this.g = g2aVar;
+        this.h = g2aVar2;
+        this.i = g2aVar3;
+        this.j = arrayList2;
+        this.k = str2;
+        this.l = str3;
+        this.m = runnable;
+        this.n = o38Var2;
+        this.o = tL_inputSecureValue;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r10 < r11) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas, Paint paint, float f) {
-        float f2;
-        float f3;
-        if (this.b != f) {
-            this.b = f;
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            k38 k38Var = null;
-            k38 k38Var2 = null;
-            for (int i = 0; i < size; i++) {
-                k38 k38Var3 = (k38) arrayList.get(i);
-                if (k38Var2 != null) {
-                    float f4 = k38Var2.b;
-                    f3 = k38Var3.b;
-                }
-                f3 = k38Var3.b;
-                if (f3 <= f) {
-                    k38Var2 = k38Var3;
-                }
-                if ((k38Var == null || k38Var.b > f3) && f3 >= f) {
-                    k38Var = k38Var3;
-                }
-            }
-            if (k38Var == k38Var2) {
-                k38Var2 = null;
-            }
-            if (k38Var2 != null && k38Var == null) {
-                k38Var = k38Var2;
-                k38Var2 = null;
-            }
-            if (k38Var == null) {
-                return;
-            }
-            ArrayList arrayList2 = k38Var.a;
-            if (k38Var2 != null && k38Var2.a.size() != arrayList2.size()) {
-                return;
-            }
-            this.a.reset();
-            int size2 = arrayList2.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                Object obj = k38Var2 != null ? k38Var2.a.get(i2) : null;
-                Object obj2 = arrayList2.get(i2);
-                if (obj != null && obj.getClass() != obj2.getClass()) {
+    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
+        o38 o38Var = this.p;
+        final boolean z = o38Var.b;
+        final int i = o38Var.c;
+        final wn4 wn4Var = this.a;
+        final String str = this.b;
+        final TL_account.saveSecureValue savesecurevalue = this.c;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
+        final ArrayList arrayList = this.f;
+        final g2a g2aVar = this.g;
+        final g2a g2aVar2 = this.h;
+        final g2a g2aVar3 = this.i;
+        final ArrayList arrayList2 = this.j;
+        final String str2 = this.k;
+        final String str3 = this.l;
+        final Runnable runnable = this.m;
+        hl.d3(new Runnable() { // from class: m38
+            @Override // java.lang.Runnable
+            public final void run() {
+                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
+                int i2;
+                g48 g48Var = n38.this.p.d;
+                TLRPC.TL_error tL_error2 = tL_error;
+                String str4 = str;
+                if (tL_error2 != null) {
+                    wn4 wn4Var2 = wn4Var;
+                    if (wn4Var2 != null) {
+                        wn4Var2.Z(tL_error2.text, str4);
+                    }
+                    i2 = ((e) g48Var).currentAccount;
+                    jj.c0(i2, tL_error2, g48Var, savesecurevalue, str4);
                     return;
                 }
-                if (k38Var2 != null) {
-                    float f5 = k38Var2.b;
-                    f2 = (f - f5) / (k38Var.b - f5);
+                boolean z2 = z;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
+                if (!z2) {
+                    g48Var.J1(tL_secureRequiredType5);
+                    g48Var.J1(tL_secureRequiredType4);
+                } else if (tL_secureRequiredType4 != null) {
+                    g48Var.J1(tL_secureRequiredType4);
                 } else {
-                    f2 = 1.0f;
+                    g48Var.J1(tL_secureRequiredType5);
                 }
-                if (obj2 instanceof m38) {
-                    m38 m38Var = (m38) obj2;
-                    m38 m38Var2 = (m38) obj;
-                    Path path = this.a;
-                    if (m38Var2 != null) {
-                        float f6 = m38Var2.a;
-                        float O = gl.O(((m38Var.a - f6) * f2) + f6);
-                        float f7 = m38Var2.b;
-                        path.moveTo(O, gl.O(((m38Var.b - f7) * f2) + f7));
-                    } else {
-                        path.moveTo(gl.O(m38Var.a), gl.O(m38Var.b));
-                    }
-                } else if (obj2 instanceof l38) {
-                    l38 l38Var = (l38) obj2;
-                    l38 l38Var2 = (l38) obj;
-                    Path path2 = this.a;
-                    if (l38Var2 != null) {
-                        float f8 = l38Var2.a;
-                        float O2 = gl.O(((l38Var.a - f8) * f2) + f8);
-                        float f9 = l38Var2.b;
-                        path2.lineTo(O2, gl.O(((l38Var.b - f9) * f2) + f9));
-                    } else {
-                        path2.lineTo(gl.O(l38Var.a), gl.O(l38Var.b));
-                    }
-                } else if (obj2 instanceof j38) {
-                    j38 j38Var = (j38) obj2;
-                    j38 j38Var2 = (j38) obj;
-                    Path path3 = this.a;
-                    if (j38Var2 != null) {
-                        float f10 = j38Var2.c;
-                        float O3 = gl.O(((j38Var.c - f10) * f2) + f10);
-                        float f11 = j38Var2.d;
-                        float O4 = gl.O(((j38Var.d - f11) * f2) + f11);
-                        float f12 = j38Var2.e;
-                        float O5 = gl.O(((j38Var.e - f12) * f2) + f12);
-                        float f13 = j38Var2.f;
-                        float O6 = gl.O(((j38Var.f - f13) * f2) + f13);
-                        float f14 = j38Var2.a;
-                        float O7 = gl.O(((j38Var.a - f14) * f2) + f14);
-                        float f15 = j38Var2.b;
-                        path3.cubicTo(O3, O4, O5, O6, O7, gl.O(((j38Var.b - f15) * f2) + f15));
-                    } else {
-                        path3.cubicTo(gl.O(j38Var.c), gl.O(j38Var.d), gl.O(j38Var.e), gl.O(j38Var.f), gl.O(j38Var.a), gl.O(j38Var.b));
+                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
+                if (tL_secureValue3 != null) {
+                    g48Var.E.values.add(tL_secureValue3);
+                }
+                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
+                if (tL_secureValue4 != null) {
+                    g48Var.E.values.add(tL_secureValue4);
+                }
+                ArrayList arrayList3 = arrayList;
+                if (arrayList3 != null && !arrayList3.isEmpty()) {
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        g2a g2aVar4 = (g2a) arrayList3.get(i3);
+                        if (g2aVar4.d != null) {
+                            int size2 = tL_secureValue3.files.size();
+                            int i4 = 0;
+                            while (i4 < size2) {
+                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
+                                if (secureFile instanceof TLRPC.TL_secureFile) {
+                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                    if (Utilities.d(g2aVar4.e, tL_secureFile.secret, 0)) {
+                                        o38.b(g2aVar4, tL_secureFile);
+                                        break;
+                                    }
+                                } else {
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                }
+                                i4++;
+                                tL_secureRequiredType5 = tL_secureRequiredType3;
+                            }
+                        }
+                        tL_secureRequiredType3 = tL_secureRequiredType5;
+                        i3++;
+                        tL_secureRequiredType5 = tL_secureRequiredType3;
                     }
                 }
+                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
+                g2a g2aVar5 = g2aVar;
+                if (g2aVar5 != null && g2aVar5.d != null) {
+                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
+                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
+                        if (Utilities.d(g2aVar5.e, tL_secureFile2.secret, 0)) {
+                            o38.b(g2aVar5, tL_secureFile2);
+                        }
+                    }
+                }
+                g2a g2aVar6 = g2aVar2;
+                if (g2aVar6 != null && g2aVar6.d != null) {
+                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
+                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
+                        if (Utilities.d(g2aVar6.e, tL_secureFile3.secret, 0)) {
+                            o38.b(g2aVar6, tL_secureFile3);
+                        }
+                    }
+                }
+                g2a g2aVar7 = g2aVar3;
+                if (g2aVar7 != null && g2aVar7.d != null) {
+                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
+                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
+                        if (Utilities.d(g2aVar7.e, tL_secureFile4.secret, 0)) {
+                            o38.b(g2aVar7, tL_secureFile4);
+                        }
+                    }
+                }
+                ArrayList arrayList4 = arrayList2;
+                if (arrayList4 != null && !arrayList4.isEmpty()) {
+                    int size3 = arrayList4.size();
+                    for (int i5 = 0; i5 < size3; i5++) {
+                        g2a g2aVar8 = (g2a) arrayList4.get(i5);
+                        if (g2aVar8.d != null) {
+                            int size4 = tL_secureValue3.translation.size();
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < size4) {
+                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
+                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
+                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
+                                        if (Utilities.d(g2aVar8.e, tL_secureFile5.secret, 0)) {
+                                            o38.b(g2aVar8, tL_secureFile5);
+                                            break;
+                                        }
+                                    }
+                                    i6++;
+                                }
+                            }
+                        }
+                    }
+                }
+                g48Var.N1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
+                runnable.run();
             }
-            this.a.close();
+        });
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        n38 n38Var;
+        int i;
+        int i2;
+        g48 g48Var = this.p.d;
+        if (tL_error != null) {
+            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
+            String str = this.b;
+            if (equals) {
+                TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
+                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
+                sendverifyemailcode.email = str;
+                i2 = ((e) g48Var).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(sendverifyemailcode, new in0((Object) this, (Object) this.b, (Object) this.e, (Object) this.n, (Object) this.a, (byte) 13));
+                return;
+            }
+            n38Var = this;
+            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
+                hl.d3(new qf7(n38Var.a, tL_error, str, (byte) 23));
+                return;
+            }
+        } else {
+            n38Var = this;
+            TLRPC.TL_inputSecureValue tL_inputSecureValue = n38Var.o;
+            if (tL_inputSecureValue != null) {
+                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
+                savesecurevalue.value = tL_inputSecureValue;
+                savesecurevalue.secure_secret_id = g48Var.c1;
+                i = ((e) g48Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new bo7(n38Var, (TLRPC.TL_secureValue) tLObject, (byte) 2));
+                return;
+            }
         }
-        canvas.drawPath(this.a, paint);
+        n38Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
     }
 }

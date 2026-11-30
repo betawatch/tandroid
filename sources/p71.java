@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class p71 extends k71 {
     public final ArrayList n;
@@ -31,16 +31,16 @@ public final class p71 extends k71 {
             if (i >= arrayList2.size()) {
                 return;
             }
-            arrayList.add(new rp6(0, ((q71) arrayList2.get(i)).d.a.getPath(), 0, ((q71) arrayList2.get(i)).d.d == 1, 0, 0));
+            arrayList.add(new uq6(0, ((q71) arrayList2.get(i)).d.a.getPath(), 0, ((q71) arrayList2.get(i)).d.d == 1, 0, 0));
             i++;
         }
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
-        View view = na9Var.a;
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        View view = ub9Var.a;
         o71 o71Var = (o71) view;
-        mha mhaVar = (mha) o71Var.b.getChildAt(0);
+        sia siaVar = (sia) o71Var.b.getChildAt(0);
         ArrayList arrayList = this.e;
         d71 d71Var = ((q71) arrayList.get(i)).d;
         boolean z = d71Var == view.getTag();
@@ -48,27 +48,27 @@ public final class p71 extends k71 {
         view.setTag(d71Var);
         File file = d71Var.a;
         long lastModified = file.lastModified();
-        String M0 = d71Var.h == 5 ? sc6.M0(2131753926, null) : file.getName();
-        String s = sc6.s(lastModified / 1000, true);
+        String M0 = d71Var.h == 5 ? xd6.M0(2131753926, null) : file.getName();
+        String s = xd6.s(lastModified / 1000, true);
         String name = file.getName();
         Pattern pattern = Utilities.a;
         int lastIndexOf = name.lastIndexOf(46);
         String substring = lastIndexOf != -1 ? name.substring(lastIndexOf + 1) : null;
-        mhaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
+        siaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
         if (!z) {
-            mhaVar.setPhoto(file.getPath());
+            siaVar.setPhoto(file.getPath());
         }
-        mhaVar.getImageView().setRoundRadius(gl.M(d71Var.h == 5 ? 20.0f : 4.0f));
+        siaVar.getImageView().setRoundRadius(hl.M(d71Var.h == 5 ? 20.0f : 4.0f));
         o71Var.d = z2;
-        o71Var.c.setText(gl.j0(d71Var.c, false, false));
+        o71Var.c.setText(hl.j0(d71Var.c, false, false));
         o71Var.a.a(this.r.h.j.contains(d71Var), z);
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
         o71 o71Var = new o71(this, viewGroup.getContext(), (byte) 0);
         o71Var.e = (byte) 2;
-        o71Var.b.addView(new mha(3, null, viewGroup.getContext()));
-        return new v89(o71Var);
+        o71Var.b.addView(new sia(3, null, viewGroup.getContext()));
+        return new ba9(o71Var);
     }
 }

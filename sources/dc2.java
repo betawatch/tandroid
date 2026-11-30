@@ -1,71 +1,45 @@
 // default package
 
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class dc2 {
-    public StaticLayout A;
-    public cm B;
-    public int C;
-    public int D;
-    public final /* synthetic */ ec2 E;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public int f;
-    public float g;
-    public float h;
-    public boolean i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public boolean o;
-    public StaticLayout p;
-    public enb q;
-    public cm r;
-    public TLRPC.PollAnswer s;
-    public TLRPC.TodoItem t;
-    public boolean u;
-    public int v;
-    public hf0 w;
-    public mj8 x;
-    public rb0 y;
-    public ImageReceiver z;
+public abstract class dc2 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final Path c;
 
-    public dc2(ec2 ec2Var) {
-        this.E = ec2Var;
+    public dc2() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    public final void a() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.I();
-        }
-        mj8 mj8Var = this.x;
-        if (mj8Var != null) {
-            mj8Var.b.a();
-            mj8Var.c.I();
-            mj8Var.F.e();
-        }
+    public abstract void a();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        a();
+        canvas.drawPath(this.c, this.a);
     }
 
-    public final void b() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-        }
-        mj8 mj8Var = this.x;
-        if (mj8Var != null) {
-            mj8Var.b.b();
-            mj8Var.c.K();
-            mj8Var.F.f();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

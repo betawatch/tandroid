@@ -1,73 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class zp4 implements r2a {
+    public final r2a a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class zp4 extends FrameLayout implements hqb {
-    public final kqb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
-
-    public zp4(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_arrow_back);
-        addView(imageView, que.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(sc6.M0(2131751123, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, que.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public zp4(r2a r2aVar) {
+        this.a = r2aVar;
     }
 
-    public final int a(float f) {
-        return en2.o(pqb.v0(pqb.Nl, this.a), (int) (f * 255.0f));
+    @Override // r2a
+    public final boolean c() {
+        return this.a.c();
     }
 
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.Nl));
+    @Override // r2a
+    public final boolean d() {
+        return this.a.d();
     }
 
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
+    @Override // r2a
+    public q2a e(long j) {
+        return this.a.e(j);
     }
 
-    @Override // hqb
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
-        }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            pqb.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(pqb.f0(a(0.1f), 1, -1));
-        }
+    @Override // r2a
+    public long h() {
+        return this.a.h();
     }
 }

@@ -4,22 +4,22 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class gp1 extends AnimatorListenerAdapter {
     public final /* synthetic */ bv1 a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ qoa c;
+    public final /* synthetic */ xpa c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ qu1 e;
     public final /* synthetic */ boolean f;
     public final /* synthetic */ cv1 h;
 
-    public gp1(cv1 cv1Var, bv1 bv1Var, boolean z, qoa qoaVar, boolean z2, qu1 qu1Var, boolean z3) {
+    public gp1(cv1 cv1Var, bv1 bv1Var, boolean z, xpa xpaVar, boolean z2, qu1 qu1Var, boolean z3) {
         this.h = cv1Var;
         this.a = bv1Var;
         this.b = z;
-        this.c = qoaVar;
+        this.c = xpaVar;
         this.d = z2;
         this.e = qu1Var;
         this.f = z3;
@@ -29,27 +29,27 @@ public final class gp1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         cv1 cv1Var = this.h;
         bv1[] bv1VarArr = cv1Var.R2;
-        qoa[] qoaVarArr = cv1Var.S2;
+        xpa[] xpaVarArr = cv1Var.S2;
         de0[] de0VarArr = cv1Var.Q2;
         Object tag = cv1Var.U2.getTag();
         NumberTextView numberTextView = cv1Var.U2;
         if (tag != null) {
             numberTextView.setVisibility(4);
-            int b7 = cv1Var.b7();
-            cv1Var.U2.a(Math.min(b7 - 1, Math.max(1, b7 - cv1Var.a5[0])), false);
+            int a7 = cv1Var.a7();
+            cv1Var.U2.a(Math.min(a7 - 1, Math.max(1, a7 - cv1Var.a5[0])), false);
         } else {
             numberTextView.setAlpha(1.0f);
         }
         cv1Var.U2.setTranslationY(0.0f);
-        qoaVarArr[0].setTranslationX(0.0f);
-        qoaVarArr[1].setTranslationX(0.0f);
+        xpaVarArr[0].setTranslationX(0.0f);
+        xpaVarArr[1].setTranslationX(0.0f);
         cv1Var.U2.setTranslationX(cv1Var.V2 + 0.0f);
         bv1 bv1Var = this.a;
         bv1Var.setTranslationY(0.0f);
-        qoa qoaVar = this.c;
+        xpa xpaVar = this.c;
         if (!this.b) {
             bv1Var.setTranslationY(0.0f);
-            qoaVar.setTranslationY(0.0f);
+            xpaVar.setTranslationY(0.0f);
         }
         boolean z = this.d;
         qu1 qu1Var = this.e;
@@ -64,10 +64,10 @@ public final class gp1 extends AnimatorListenerAdapter {
         de0VarArr[0].setAlpha(1.0f);
         de0VarArr[0].setScaleX(1.0f);
         de0VarArr[0].setScaleY(1.0f);
-        qoa qoaVar2 = qoaVarArr[0];
-        qoaVarArr[1] = qoaVar2;
-        qoaVarArr[0] = qoaVar;
-        qoaVar2.setVisibility(4);
+        xpa xpaVar2 = xpaVarArr[0];
+        xpaVarArr[1] = xpaVar2;
+        xpaVarArr[0] = xpaVar;
+        xpaVar2.setVisibility(4);
         qu1[] qu1VarArr = cv1Var.T2;
         qu1 qu1Var2 = qu1VarArr[0];
         qu1VarArr[1] = qu1Var2;

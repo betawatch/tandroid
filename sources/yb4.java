@@ -1,66 +1,111 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yb4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dc4 b;
-    public final /* synthetic */ boolean c;
+public final class yb4 extends sf0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public /* synthetic */ yb4(dc4 dc4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = dc4Var;
-        this.c = z;
+    @Override // t73
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new xb4(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        dc4 dc4Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    dc4Var.i(0, z, false);
-                    break;
-                } catch (Exception unused) {
-                    dc4Var.h(0, false);
-                    return;
+    @Override // t73
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // t73
+    public final long open(z73 z73Var) {
+        Uri uri = z73Var.a;
+        long j = z73Var.e;
+        this.b = uri;
+        transferInitializing(z73Var);
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = z73Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
                 }
-            case 1:
-                String str = dc4Var.P0;
-                if (g11.a) {
-                    yc4.b("finished downloading file to " + dc4Var.L0 + " time = " + (System.currentTimeMillis() - dc4Var.d1) + " dc = " + dc4Var.T + " size = " + gl.j0(dc4Var.b0, false, false));
+                this.c = j2;
+                if (j2 < 0) {
+                    throw new xb4(null, null, 2008);
                 }
-                if (z) {
-                    int i = dc4Var.b1;
-                    if (i == 50331648) {
-                        o4b.c(dc4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        o4b.c(dc4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        o4b.c(dc4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            o4b.c(dc4Var.R).g(a.f(), 5, 1);
-                        } else {
-                            o4b.c(dc4Var.R).g(a.f(), 7, 1);
-                        }
-                    }
-                }
-                dc4Var.g0.c(dc4Var, dc4Var.L0);
-                break;
-            default:
-                dc4Var.Q = 0L;
-                dc4Var.c(null, true, true);
-                dc4Var.y = z;
-                if (dc4Var.j0 != 0 && !dc4Var.e && !dc4Var.j && !dc4Var.r0) {
-                    dc4Var.r();
-                }
-                dc4Var.q(-1);
-                break;
+                this.d = true;
+                transferStarted(z73Var);
+                return this.c;
+            } catch (IOException e) {
+                throw new xb4(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new xb4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder m = irb.m("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            m.append(fragment);
+            throw new xb4(m.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new xb4(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new xb4(e4, 2000);
+        }
+    }
+
+    @Override // l73
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = egc.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new xb4(e, 2000);
         }
     }
 }

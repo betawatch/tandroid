@@ -7,7 +7,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class u20 {
     public final h30 b;
@@ -20,20 +20,20 @@ public final class u20 {
     public final HashSet e = new HashSet();
     public int f = 1;
 
-    public u20(Context context, File file, xo6 xo6Var) {
+    public u20(Context context, File file, aq6 aq6Var) {
         boolean z = false;
         c30 c30Var = new c30(context, (byte) 0);
         c30Var.c = file;
-        e30 e30Var = (e30) mkd.c.a();
+        e30 e30Var = (e30) gmd.c.a();
         if (e30Var == null) {
-            kr5.i("Noise suppression mode is required");
+            wd6.i("Noise suppression mode is required");
             throw null;
         }
         c30Var.d = e30Var;
         c30Var.a = false;
-        c30Var.e = new uy6((Object) this, (Object) xo6Var, (byte) 5);
-        c30Var.f = new th2(this, xo6Var, z, (byte) 6);
-        c30Var.g = new pmf((byte) 13);
+        c30Var.e = new vz6((Object) this, (Object) aq6Var, (byte) 5);
+        c30Var.f = new uh2(this, aq6Var, z, (byte) 6);
+        c30Var.g = new hof((byte) 13);
         this.b = new h30(c30Var);
     }
 

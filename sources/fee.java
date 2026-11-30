@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fee implements us7 {
+public final class fee implements cu7 {
     public static final fee a = new fee();
-    public static final ob4 b = new ob4("durationMs", b00.n(mqb.q(yrd.class, new qqd(1))));
-    public static final ob4 c = new ob4("errorCode", b00.n(mqb.q(yrd.class, new qqd(2))));
-    public static final ob4 d = new ob4("isColdCall", b00.n(mqb.q(yrd.class, new qqd(3))));
-    public static final ob4 e = new ob4("autoManageModelOnBackground", b00.n(mqb.q(yrd.class, new qqd(4))));
-    public static final ob4 f = new ob4("autoManageModelOnLowMemory", b00.n(mqb.q(yrd.class, new qqd(5))));
-    public static final ob4 g = new ob4("isNnApiEnabled", b00.n(mqb.q(yrd.class, new qqd(6))));
-    public static final ob4 h = new ob4("eventsCount", b00.n(mqb.q(yrd.class, new qqd(7))));
-    public static final ob4 i = new ob4("otherErrors", b00.n(mqb.q(yrd.class, new qqd(8))));
-    public static final ob4 j = new ob4("remoteConfigValueForAcceleration", b00.n(mqb.q(yrd.class, new qqd(9))));
-    public static final ob4 k = new ob4("isAccelerated", b00.n(mqb.q(yrd.class, new qqd(10))));
 
-    @Override // u34
-    public final void a(Object obj, Object obj2) {
-        zye zyeVar = (zye) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, zyeVar.a);
-        vs7Var.a(c, zyeVar.b);
-        vs7Var.a(d, zyeVar.c);
-        vs7Var.a(e, zyeVar.d);
-        vs7Var.a(f, zyeVar.e);
-        vs7Var.a(g, null);
-        vs7Var.a(h, null);
-        vs7Var.a(i, null);
-        vs7Var.a(j, null);
-        vs7Var.a(k, null);
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

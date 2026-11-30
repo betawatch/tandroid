@@ -4,34 +4,34 @@ import android.text.Editable;
 import android.text.style.CharacterStyle;
 import android.view.Surface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fz0 implements qz0, gu3, xt2 {
+public final /* synthetic */ class fz0 implements qz0, ku3, xt2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
     public final /* synthetic */ int d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ fz0(hu3 hu3Var, int i, int i2, s72 s72Var) {
+    public /* synthetic */ fz0(lu3 lu3Var, int i, int i2, t72 t72Var) {
         this.a = (byte) 2;
-        this.b = hu3Var;
+        this.b = lu3Var;
         this.c = i;
         this.d = i2;
-        this.e = s72Var;
+        this.e = t72Var;
     }
 
-    @Override // gu3
+    @Override // ku3
     public final void a(String str) {
-        hu3 hu3Var = (hu3) this.b;
-        s72 s72Var = (s72) this.e;
-        Editable text = hu3Var.getText();
+        lu3 lu3Var = (lu3) this.b;
+        t72 t72Var = (t72) this.e;
+        Editable text = lu3Var.getText();
         int i = this.c;
         int i2 = this.d;
         CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
         if (characterStyleArr != null && characterStyleArr.length > 0) {
             for (CharacterStyle characterStyle : characterStyleArr) {
-                if (!(characterStyle instanceof gm) && !(characterStyle instanceof y39)) {
+                if (!(characterStyle instanceof hm) && !(characterStyle instanceof e59)) {
                     int spanStart = text.getSpanStart(characterStyle);
                     int spanEnd = text.getSpanEnd(characterStyle);
                     text.removeSpan(characterStyle);
@@ -45,31 +45,31 @@ public final /* synthetic */ class fz0 implements qz0, gu3, xt2 {
             }
         }
         try {
-            text.setSpan(hu3Var.B(str), i, i2, 33);
+            text.setSpan(lu3Var.B(str), i, i2, 33);
         } catch (Exception unused) {
         }
-        fu3 fu3Var = hu3Var.U1;
-        if (fu3Var != null) {
-            fu3Var.c();
+        ju3 ju3Var = lu3Var.U1;
+        if (ju3Var != null) {
+            ju3Var.n();
         }
-        if (s72Var != null) {
-            s72Var.run();
+        if (t72Var != null) {
+            t72Var.run();
         }
     }
 
     @Override // xt2
     public final void accept(Object obj) {
-        w07 w07Var = (w07) this.b;
+        x17 x17Var = (x17) this.b;
         Surface surface = (Surface) this.e;
-        qi8 qi8Var = (qi8) obj;
-        ((cz6) w07Var.a.get()).getClass();
+        yj8 yj8Var = (yj8) obj;
+        ((d07) x17Var.a.get()).getClass();
         if (surface == null) {
-            qi8Var.Q(null);
-            w07Var.n = null;
+            yj8Var.Q(null);
+            x17Var.n = null;
         } else {
-            u07 u07Var = new u07(surface, this.c, this.d);
-            w07Var.n = u07Var;
-            qi8Var.Q(u07Var);
+            v17 v17Var = new v17(surface, this.c, this.d);
+            x17Var.n = v17Var;
+            yj8Var.Q(v17Var);
         }
     }
 
@@ -98,9 +98,9 @@ public final /* synthetic */ class fz0 implements qz0, gu3, xt2 {
         this.d = i2;
     }
 
-    public /* synthetic */ fz0(w07 w07Var, Surface surface, int i, int i2) {
+    public /* synthetic */ fz0(x17 x17Var, Surface surface, int i, int i2) {
         this.a = (byte) 3;
-        this.b = w07Var;
+        this.b = x17Var;
         this.e = surface;
         this.c = i;
         this.d = i2;

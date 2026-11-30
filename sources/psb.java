@@ -1,22 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class psb extends ftb {
-    public final /* synthetic */ cv1 m2;
-    public final /* synthetic */ boolean n2;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public psb(Object obj, cv1 cv1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = cv1Var;
-        this.n2 = z;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class psb {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public trb f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public ssb n;
+    public tsb o;
+
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        return weakReference != null && weakReference.get() == null;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        av1 av1Var = this.m2.Ca;
-        av1Var.q(av1Var.f, av1Var.g, false, Boolean.valueOf(this.n2), false);
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        trb trbVar = this.f;
+        if (trbVar == null) {
+            WeakReference weakReference = this.e;
+            trbVar = weakReference != null ? (trb) weakReference.get() : null;
+        }
+        return vsb.P(i, i2, b, f, trbVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, int i2, int i3, float f, trb trbVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (trbVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
+        }
+        Class<?> cls = trbVar.getClass();
+        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = null;
+            this.f = trbVar;
+        } else {
+            this.e = new WeakReference(trbVar);
+            this.f = null;
+        }
     }
 }

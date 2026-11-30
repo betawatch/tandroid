@@ -1,25 +1,15 @@
 // default package
 
 import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ltb implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-            default:
-                int i = UndoView.j0;
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return true;
+public final class ltb extends zqa {
+    @Override // zqa, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zh1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,11 +17,11 @@ public final /* synthetic */ class zh1 implements Runnable {
         ii1 ii1Var = this.b;
         switch (b) {
             case 0:
-                ii1Var.k0(true);
+                ii1Var.l0(true);
                 break;
             case 1:
                 ii1Var.l0 = true;
-                ii1Var.l0();
+                ii1Var.m0();
                 break;
             case 2:
                 ii1Var.E = null;
@@ -31,7 +31,7 @@ public final /* synthetic */ class zh1 implements Runnable {
                 ii1Var.q0 = null;
                 ii1Var.p0 = null;
                 ii1Var.r0 = 0.0d;
-                ii1Var.h0(false, true);
+                ii1Var.i0(false, true);
                 ii1Var.f.n(null, null, ii1Var.w, null);
                 ii1Var.n.setAnimation(ii1Var.L);
                 ii1Var.L.H(0);
@@ -39,9 +39,9 @@ public final /* synthetic */ class zh1 implements Runnable {
             default:
                 ii1Var.l0 = true;
                 if (ii1Var.y.length() > 0) {
-                    ii1Var.c0(ii1Var.y.getText().toString());
+                    ii1Var.d0(ii1Var.y.getText().toString());
                 }
-                ii1Var.l0();
+                ii1Var.m0();
                 break;
         }
     }

@@ -1,19 +1,27 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class d63 implements Closeable {
-    public az8 a;
-    public or5 b;
-    public az8 c;
-    public us8 d;
-    public az8 e;
-    public az8 f;
+public final class d63 {
+    public final y39 a;
+    public final boolean b;
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((mu9) this.e.get()).close();
+    public d63(y39 y39Var, boolean z) {
+        this.a = y39Var;
+        this.b = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof d63) {
+            d63 d63Var = (d63) obj;
+            if (d63Var.a.equals(this.a) && d63Var.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

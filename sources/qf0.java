@@ -4,29 +4,30 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class qf0 implements ix2, fy2, Serializable {
-    private final ix2 completion;
+public abstract class qf0 implements kx2, hy2, Serializable {
+    private final kx2 completion;
 
-    public qf0(ix2 ix2Var) {
-        this.completion = ix2Var;
+    public qf0(kx2 kx2Var) {
+        this.completion = kx2Var;
     }
 
-    public ix2 create(ix2 ix2Var) {
-        ix2Var.getClass();
+    public kx2 create(kx2 kx2Var) {
+        kx2Var.getClass();
         throw new UnsupportedOperationException("create(Continuation) has not been overridden");
     }
 
-    public fy2 getCallerFrame() {
-        ix2 ix2Var = this.completion;
-        if (ix2Var instanceof fy2) {
-            return (fy2) ix2Var;
+    @Override // hy2
+    public hy2 getCallerFrame() {
+        kx2 kx2Var = this.completion;
+        if (kx2Var instanceof hy2) {
+            return (hy2) kx2Var;
         }
         return null;
     }
 
-    public final ix2 getCompletion() {
+    public final kx2 getCompletion() {
         return this.completion;
     }
 
@@ -37,12 +38,12 @@ public abstract class qf0 implements ix2, fy2, Serializable {
         Object invoke;
         Method method2;
         Object invoke2;
-        p93 p93Var = (p93) getClass().getAnnotation(p93.class);
+        s93 s93Var = (s93) getClass().getAnnotation(s93.class);
         String str2 = null;
-        if (p93Var == null) {
+        if (s93Var == null) {
             return null;
         }
-        int v = p93Var.v();
+        int v = s93Var.v();
         if (v > 1) {
             throw new IllegalStateException(("Debug metadata version mismatch. Expected: 1, got " + v + ". Please update the Kotlin standard library.").toString());
         }
@@ -55,60 +56,60 @@ public abstract class qf0 implements ix2, fy2, Serializable {
         } catch (Exception unused) {
             i = -1;
         }
-        int i2 = i >= 0 ? p93Var.l()[i] : -1;
-        gi7 gi7Var = jid.b;
-        gi7 gi7Var2 = jid.a;
-        if (gi7Var == null) {
+        int i2 = i >= 0 ? s93Var.l()[i] : -1;
+        jj7 jj7Var = ckd.b;
+        jj7 jj7Var2 = ckd.a;
+        if (jj7Var == null) {
             try {
-                gi7 gi7Var3 = new gi7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                jid.b = gi7Var3;
-                gi7Var = gi7Var3;
+                jj7 jj7Var3 = new jj7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
+                ckd.b = jj7Var3;
+                jj7Var = jj7Var3;
             } catch (Exception unused2) {
-                jid.b = gi7Var2;
-                gi7Var = gi7Var2;
+                ckd.b = jj7Var2;
+                jj7Var = jj7Var2;
             }
         }
-        if (gi7Var != gi7Var2 && (method = gi7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = gi7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-            Method method3 = gi7Var.c;
+        if (jj7Var != jj7Var2 && (method = jj7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = jj7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
+            Method method3 = jj7Var.c;
             Object invoke3 = method3 != null ? method3.invoke(invoke2, null) : null;
             if (invoke3 instanceof String) {
                 str2 = (String) invoke3;
             }
         }
         if (str2 == null) {
-            str = p93Var.c();
+            str = s93Var.c();
         } else {
-            str = str2 + '/' + p93Var.c();
+            str = str2 + '/' + s93Var.c();
         }
-        return new StackTraceElement(str, p93Var.m(), p93Var.f(), i2);
+        return new StackTraceElement(str, s93Var.m(), s93Var.f(), i2);
     }
 
     public Object invokeSuspend(Object obj) {
-        k0f.b(obj);
-        return xbc.a;
+        e2f.b(obj);
+        return edc.a;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // ix2
+    @Override // kx2
     public final void resumeWith(Object obj) {
         while (true) {
             qf0 qf0Var = this;
-            ix2 ix2Var = qf0Var.completion;
-            ix2Var.getClass();
+            kx2 kx2Var = qf0Var.completion;
+            kx2Var.getClass();
             try {
                 obj = qf0Var.invokeSuspend(obj);
-                if (obj == ey2.a) {
+                if (obj == gy2.a) {
                     return;
                 }
             } catch (Throwable th) {
-                obj = new qg9(th);
+                obj = new xh9(th);
             }
             qf0Var.releaseIntercepted();
-            if (!(ix2Var instanceof qf0)) {
-                ix2Var.resumeWith(obj);
+            if (!(kx2Var instanceof qf0)) {
+                kx2Var.resumeWith(obj);
                 return;
             }
-            this = ix2Var;
+            this = kx2Var;
         }
     }
 
@@ -122,8 +123,8 @@ public abstract class qf0 implements ix2, fy2, Serializable {
         return sb.toString();
     }
 
-    public ix2 create(Object obj, ix2 ix2Var) {
-        ix2Var.getClass();
+    public kx2 create(Object obj, kx2 kx2Var) {
+        kx2Var.getClass();
         throw new UnsupportedOperationException("create(Any?;Continuation) has not been overridden");
     }
 

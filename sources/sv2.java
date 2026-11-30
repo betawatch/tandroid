@@ -1,35 +1,26 @@
 // default package
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
+import java.text.CollationKey;
+import java.text.Collator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class sv2 extends ContentObserver {
-    public final jc a;
-    public final /* synthetic */ uv2 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sv2(uv2 uv2Var) {
-        super(null);
-        this.b = uv2Var;
-        this.a = new jc((byte) 26);
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.d(this.a, 500L);
+public final class sv2 extends Collator {
+    @Override // java.text.Collator
+    public final int compare(String str, String str2) {
+        if (str == null || str2 == null) {
+            return 0;
         }
+        return str.compareTo(str2);
+    }
+
+    @Override // java.text.Collator
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override // java.text.Collator
+    public final int hashCode() {
+        return 0;
     }
 }

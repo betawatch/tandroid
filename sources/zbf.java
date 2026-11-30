@@ -1,199 +1,80 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class zbf extends imf {
-    private static final zbf zzb;
-    private int zzd;
-    private vdf zze;
-    private long zzf;
-    private int zzg;
-    private qmf zzh;
-    private qmf zzi;
-    private qmf zzj;
-    private qmf zzk;
+public final class zbf extends tdc implements ListIterator {
+    public final int b;
+    public int c;
+    public final lgf d;
 
-    static {
-        zbf zbfVar = new zbf();
-        zzb = zbfVar;
-        imf.e(zbf.class, zbfVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zbf(lgf lgfVar, int i) {
+        super((byte) 3);
+        int size = lgfVar.size();
+        if (i < 0 || i > size) {
+            js3.g(abf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = lgfVar;
     }
 
-    public zbf() {
-        eof eofVar = eof.d;
-        this.zzh = eofVar;
-        this.zzi = eofVar;
-        this.zzj = eofVar;
-        this.zzk = eofVar;
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public static xbf l() {
-        return (xbf) zzb.j();
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static /* synthetic */ void m(zbf zbfVar, vdf vdfVar) {
-        zbfVar.zze = vdfVar;
-        zbfVar.zzd |= 1;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
     }
 
-    public static /* synthetic */ void n(zbf zbfVar, long j) {
-        zbfVar.zzd |= 2;
-        zbfVar.zzf = j;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
     }
 
-    public static void o(zbf zbfVar, ArrayList arrayList) {
-        qmf qmfVar = zbfVar.zzh;
-        if (!((ykf) qmfVar).a) {
-            qmfVar = imf.b(qmfVar);
-            zbfVar.zzh = qmfVar;
-        }
-        Charset charset = rmf.a;
-        if (qmfVar instanceof ArrayList) {
-            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
-        }
-        int size = qmfVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
-                int size3 = qmfVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        m6d.h(n);
-                        return;
-                    }
-                    qmfVar.remove(size3);
-                }
-            } else {
-                qmfVar.add(obj);
-            }
-        }
-    }
-
-    public static void p(zbf zbfVar, ArrayList arrayList) {
-        qmf qmfVar = zbfVar.zzi;
-        if (!((ykf) qmfVar).a) {
-            qmfVar = imf.b(qmfVar);
-            zbfVar.zzi = qmfVar;
-        }
-        Charset charset = rmf.a;
-        if (qmfVar instanceof ArrayList) {
-            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
-        }
-        int size = qmfVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
-                int size3 = qmfVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        m6d.h(n);
-                        return;
-                    }
-                    qmfVar.remove(size3);
-                }
-            } else {
-                qmfVar.add(obj);
-            }
-        }
-    }
-
-    public static void q(zbf zbfVar, ArrayList arrayList) {
-        qmf qmfVar = zbfVar.zzj;
-        if (!((ykf) qmfVar).a) {
-            qmfVar = imf.b(qmfVar);
-            zbfVar.zzj = qmfVar;
-        }
-        Charset charset = rmf.a;
-        if (qmfVar instanceof ArrayList) {
-            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
-        }
-        int size = qmfVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
-                int size3 = qmfVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        m6d.h(n);
-                        return;
-                    }
-                    qmfVar.remove(size3);
-                }
-            } else {
-                qmfVar.add(obj);
-            }
-        }
-    }
-
-    public static void r(zbf zbfVar, ArrayList arrayList) {
-        qmf qmfVar = zbfVar.zzk;
-        if (!((ykf) qmfVar).a) {
-            qmfVar = imf.b(qmfVar);
-            zbfVar.zzk = qmfVar;
-        }
-        Charset charset = rmf.a;
-        if (qmfVar instanceof ArrayList) {
-            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
-        }
-        int size = qmfVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
-                int size3 = qmfVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        m6d.h(n);
-                        return;
-                    }
-                    qmfVar.remove(size3);
-                }
-            } else {
-                qmfVar.add(obj);
-            }
-        }
-    }
-
-    @Override // imf
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new fof(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", w9f.y, "zzh", vbf.class, "zzi", rbf.class, "zzj", icf.class, "zzk", dcf.class});
-        }
-        if (i2 == 3) {
-            return new zbf();
-        }
-        if (i2 == 4) {
-            return new xbf(zzb);
-        }
-        if (i2 != 5) {
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            d85.m();
             return null;
         }
-        return zzb;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            d85.m();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -2,23 +2,23 @@
 
 import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class pk0 extends c2 {
     public final Thread e;
-    public final i54 f;
+    public final k54 f;
 
-    public pk0(vx2 vx2Var, Thread thread, i54 i54Var) {
-        super(vx2Var, true);
+    public pk0(xx2 xx2Var, Thread thread, k54 k54Var) {
+        super(xx2Var, true);
         this.e = thread;
-        this.f = i54Var;
+        this.f = k54Var;
     }
 
-    @Override // tw5
+    @Override // wx5
     public final void f(Object obj) {
         Thread currentThread = Thread.currentThread();
         Thread thread = this.e;
-        if (us5.a(currentThread, thread)) {
+        if (xt5.a(currentThread, thread)) {
             return;
         }
         LockSupport.unpark(thread);

@@ -1,19 +1,19 @@
 package com.google.android.gms.vision.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public class Flags {
-    private static final el4 zza;
+    private static final jl4 zza;
 
     static {
-        bpa bpaVar;
-        dl4 dl4Var = new dl4();
-        bpa bpaVar2 = bpa.b;
-        synchronized (bpa.class) {
-            bpaVar = bpa.b;
+        iqa iqaVar;
+        il4 il4Var = new il4();
+        iqa iqaVar2 = iqa.b;
+        synchronized (iqa.class) {
+            iqaVar = iqa.b;
         }
-        bpaVar.a.a.add(dl4Var);
-        zza = dl4Var;
+        iqaVar.a.a.add(il4Var);
+        zza = il4Var;
     }
 
     private Flags() {

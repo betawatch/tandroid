@@ -9,7 +9,7 @@ import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vs implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -106,9 +106,9 @@ public final /* synthetic */ class vs implements View.OnClickListener {
                 a.b.getSharedPreferences("articles", 0).edit().putInt("font_type", i3).commit();
                 if (i3 == 0) {
                     typeface = Typeface.DEFAULT;
-                    Typeface o1 = gl.o1("fonts/ritalic.ttf");
-                    Typeface o = gl.o();
-                    create = gl.o1("fonts/rmediumitalic.ttf");
+                    Typeface o1 = hl.o1("fonts/ritalic.ttf");
+                    Typeface o = hl.o();
+                    create = hl.o1("fonts/rmediumitalic.ttf");
                     typeface3 = o1;
                     typeface2 = o;
                 } else {
@@ -178,9 +178,9 @@ public final /* synthetic */ class vs implements View.OnClickListener {
             default:
                 bw bwVar = oVar.d;
                 if (bwVar != null) {
-                    gl.g(bwVar.d.getText());
-                    if (gl.D3()) {
-                        Toast.makeText(oVar.M, sc6.M0(2131743839, null), 0).show();
+                    hl.g(bwVar.d.getText());
+                    if (hl.D3()) {
+                        Toast.makeText(oVar.M, xd6.M0(2131743839, null), 0).show();
                     }
                 }
                 m8 m8Var = oVar.I;

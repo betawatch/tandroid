@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class gje implements us7 {
-    public static final gje a = new gje();
+public abstract class gje {
+    public static rna a;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)), 13)), 14)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final void a() {
+        try {
+            rna rnaVar = a;
+            if (rnaVar == null) {
+                rnaVar = (rna) ((e63) ((mk4) mj4.c().b(mk4.class))).o.get();
+                rnaVar.getClass();
+                a = rnaVar;
+            }
+            if (rnaVar == null) {
+                xt5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (rnaVar.i) {
+                if (rnaVar != null) {
+                    rnaVar.a();
+                } else {
+                    xt5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-        throw null;
     }
 }

@@ -1,31 +1,17 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nue extends a15 {
-    @Override // hg0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class nue {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, js5 js5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new hs5(inputConnection, js5Var) : fv3.a(editorInfo).length == 0 ? inputConnection : new is5(inputConnection, js5Var);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        return queryLocalInterface instanceof xcf ? (xcf) queryLocalInterface : new xcf(iBinder);
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        p4d.j("editorInfo must be non-null");
+        return null;
     }
 }

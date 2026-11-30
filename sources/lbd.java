@@ -1,37 +1,15 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class lbd implements vn {
-    public static final lbd c;
-    public final boolean a;
-    public final String b;
+public final class lbd {
+    public final dcd a;
+    public final int b;
+    public final y15 c;
 
-    static {
-        qkc qkcVar = new qkc((byte) 7, false);
-        qkcVar.b = Boolean.FALSE;
-        c = new lbd(qkcVar);
-    }
-
-    public lbd(qkc qkcVar) {
-        this.a = ((Boolean) qkcVar.b).booleanValue();
-        this.b = (String) qkcVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof lbd)) {
-            return false;
-        }
-        lbd lbdVar = (lbd) obj;
-        return txe.a(null, null) && this.a == lbdVar.a && txe.a(this.b, lbdVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    public lbd(dcd dcdVar, int i, y15 y15Var) {
+        this.a = dcdVar;
+        this.b = i;
+        this.c = y15Var;
     }
 }

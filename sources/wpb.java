@@ -1,48 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class wpb {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+public final /* synthetic */ class wpb implements j16, i16 {
+    public final /* synthetic */ iu3 a;
+    public final /* synthetic */ Menu b;
 
-    public wpb(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    public /* synthetic */ wpb(iu3 iu3Var, Menu menu) {
+        this.a = iu3Var;
+        this.b = menu;
     }
 
-    public wpb(ArrayList arrayList, qn1 qn1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = qn1Var;
-        this.e = null;
-        this.f = null;
+    @Override // j16
+    public final void a(String str) {
+        iu3 iu3Var = this.a;
+        iu3Var.b = str;
+        iu3Var.b(this.b);
     }
 
-    public wpb(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override // i16
+    public final void n(Exception exc) {
+        ed4.d("mlkit: failed to detect language in selection");
+        ed4.g(exc, true);
+        iu3 iu3Var = this.a;
+        iu3Var.b = null;
+        iu3Var.b(this.b);
     }
 }

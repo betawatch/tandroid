@@ -6,9 +6,9 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class c32 extends k99 {
+public final class c32 extends qa9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -21,9 +21,9 @@ public final class c32 extends k99 {
         this.c = context;
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
-        return na9Var.f == 0;
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        return ub9Var.f == 0;
     }
 
     public final Object E(int i) {
@@ -34,12 +34,12 @@ public final class c32 extends k99 {
         return this.d.get(i2);
     }
 
-    @Override // r99
+    @Override // xa9
     public final int b() {
         return this.d.size() + 2;
     }
 
-    @Override // r99
+    @Override // xa9
     public final int d(int i) {
         if (i == 0) {
             return 1;
@@ -47,25 +47,25 @@ public final class c32 extends k99 {
         return i == b() - 1 ? 2 : 0;
     }
 
-    @Override // r99
+    @Override // xa9
     public final void f() {
         super.f();
         this.n.R();
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
         TLRPC.User user;
-        if (na9Var.f == 0) {
-            f32 f32Var = (f32) na9Var.a;
+        if (ub9Var.f == 0) {
+            f32 f32Var = (f32) ub9Var.a;
             boolean z = i != b() + (-2);
             Object E = E(i);
-            if (E instanceof rv2) {
-                rv2 rv2Var = (rv2) E;
-                user = rv2Var.m;
+            if (E instanceof tv2) {
+                tv2 tv2Var = (tv2) E;
+                user = tv2Var.m;
                 if (user == null) {
-                    f32Var.setCurrentId(rv2Var.a);
-                    f32Var.a(null, (CharSequence) this.e.get(i - 1), new y22(rv2Var, (byte) 1), z);
+                    f32Var.setCurrentId(tv2Var.a);
+                    f32Var.a(null, (CharSequence) this.e.get(i - 1), new y22(tv2Var, (byte) 1), z);
                     user = null;
                 }
             } else {
@@ -75,16 +75,16 @@ public final class c32 extends k99 {
                 f32Var.a(user, (CharSequence) this.e.get(i - 1), new z22(user, (byte) 1), z);
             }
             boolean containsKey = this.n.x.containsKey(w22.a(E));
-            xg2 xg2Var = f32Var.d;
-            if (xg2Var.getVisibility() != 0) {
-                xg2Var.setVisibility(0);
+            yg2 yg2Var = f32Var.d;
+            if (yg2Var.getVisibility() != 0) {
+                yg2Var.setVisibility(0);
             }
-            xg2Var.a(containsKey, false);
+            yg2Var.a(containsKey, false);
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
         View f32Var;
         Context context = this.c;
         if (i == 0) {
@@ -94,9 +94,9 @@ public final class c32 extends k99 {
             f32Var.setTag(-33024);
         } else {
             f32Var = new View(context);
-            f32Var.setLayoutParams(new z99(-1, gl.M(56.0f)));
+            f32Var.setLayoutParams(new gb9(-1, hl.M(56.0f)));
             f32Var.setTag(-33024);
         }
-        return new v89(f32Var);
+        return new ba9(f32Var);
     }
 }

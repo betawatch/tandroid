@@ -1,30 +1,58 @@
 // default package
 
-import org.json.JSONObject;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class jp9 {
-    public static final hk4 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class jp9 implements iqb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ TL_iv.pageTableCell e;
 
-    static {
-        wx5 wx5Var = new wx5();
-        o70 o70Var = o70.a;
-        wx5Var.a(jp9.class, o70Var);
-        wx5Var.a(ka0.class, o70Var);
-        a = new hk4((Object) wx5Var, (byte) 10);
+    public jp9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
-    public static ka0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
-        }
-        return new ka0(string, string2, string3, string4, j);
+    @Override // iqb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // iqb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // iqb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // iqb
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override // iqb
+    public final CharSequence getText() {
+        return xmb.h(this.e);
+    }
+
+    @Override // iqb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // iqb
+    public final int getY() {
+        return this.c;
     }
 }

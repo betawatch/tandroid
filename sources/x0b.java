@@ -1,43 +1,42 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x0b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q1b b;
+public final class x0b {
+    public final long a;
+    public final int b;
 
-    public /* synthetic */ x0b(q1b q1bVar, byte b) {
-        this.a = b;
-        this.b = q1bVar;
+    public x0b(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
-        byte b = this.a;
-        q1b q1bVar = this.b;
-        switch (b) {
-            case 0:
-                if (q1bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    bg0 bg0Var = new bg0();
-                    bg0Var.a = true;
-                    Q.showAsSheet(new b2b(), bg0Var);
-                    break;
-                }
-                break;
-            default:
-                if (q1bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    bg0 bg0Var2 = new bg0();
-                    bg0Var2.a = true;
-                    Q2.showAsSheet(new b2b(), bg0Var2);
-                    break;
-                }
-                break;
+    public static x0b a(int i, long j) {
+        return new x0b(j, i);
+    }
+
+    public static x0b b(a77 a77Var) {
+        if (a77Var == null) {
+            return null;
         }
+        TLRPC.Message message = a77Var.k;
+        return (message == null || !(message.isThreadMessage || a77Var.k3()) || a77Var.k.fwd_from == null) ? new x0b(a77.B0(a77Var.k), a77Var.e1()) : new x0b(a77Var.Z0(), a77Var.k.fwd_from.saved_from_msg_id);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof x0b) {
+            x0b x0bVar = (x0b) obj;
+            if (x0bVar.a == this.a && x0bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

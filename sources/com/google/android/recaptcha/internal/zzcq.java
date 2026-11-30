@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class zzcq implements zzbt {
     private final Context zza;
@@ -35,7 +35,7 @@ public final class zzcq implements zzbt {
                 ArrayList arrayList = new ArrayList();
                 int i = 0;
                 for (File file : listFiles) {
-                    if (cgb.d(file.getName(), this.zzb)) {
+                    if (jhb.d(file.getName(), this.zzb)) {
                         arrayList.add(file);
                     }
                 }
@@ -53,7 +53,7 @@ public final class zzcq implements zzbt {
     @Override // com.google.android.recaptcha.internal.zzbt
     public final void zzc(String str, String str2) {
         jk1 jk1Var = new jk1('A', 'z');
-        ArrayList arrayList = new ArrayList(dm2.c(jk1Var, 10));
+        ArrayList arrayList = new ArrayList(em2.c(jk1Var, 10));
         Iterator it = jk1Var.iterator();
         while (true) {
             ik1 ik1Var = (ik1) it;
@@ -61,7 +61,7 @@ public final class zzcq implements zzbt {
             if (!z) {
                 ArrayList arrayList2 = new ArrayList(arrayList);
                 Collections.shuffle(arrayList2);
-                String f = bm2.f(arrayList2.subList(0, 8), "", null, null, null, 62);
+                String f = cm2.f(arrayList2.subList(0, 8), "", null, null, null, 62);
                 Context context = this.zza;
                 String str3 = this.zzb;
                 File file = new File(context.getCacheDir(), str3.concat(f));
@@ -74,7 +74,7 @@ public final class zzcq implements zzbt {
                 ik1Var.c = i + 1;
             } else {
                 if (!z) {
-                    kr5.n();
+                    d85.m();
                     return;
                 }
                 ik1Var.b = false;
@@ -97,7 +97,7 @@ public final class zzcq implements zzbt {
                         break;
                     }
                     File file2 = listFiles[i];
-                    if (us5.a(file2.getName(), this.zzb + str)) {
+                    if (xt5.a(file2.getName(), this.zzb + str)) {
                         file = file2;
                         break;
                     }

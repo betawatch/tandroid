@@ -1,6 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class pj4 extends v30 {
+public final class pj4 {
+    public final bd1 a;
+
+    public pj4(bd1 bd1Var) {
+        this.a = bd1Var;
+    }
+
+    public final void a() {
+        bd1 bd1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        b73 b73Var = (b73) bd1Var.b;
+        synchronized (b73Var) {
+            b73Var.f = false;
+            b73Var.g = bool;
+            SharedPreferences.Editor edit = b73Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (b73Var.c) {
+                try {
+                    boolean a = b73Var.a();
+                    boolean z = b73Var.e;
+                    if (a) {
+                        if (!z) {
+                            b73Var.d.trySetResult(null);
+                            b73Var.e = true;
+                        }
+                    } else if (z) {
+                        b73Var.d = new TaskCompletionSource();
+                        b73Var.e = false;
+                    }
+                } finally {
+                }
+            }
+        }
+    }
+
+    public final void b(String str, String str2) {
+        bd1 bd1Var = this.a;
+        ((s03) ((wz6) bd1Var.n).b).a(new nv2(bd1Var, str, str2, (byte) 2));
+    }
 }

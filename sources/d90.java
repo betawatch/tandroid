@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class d90 extends a03 {
+public final class d90 extends b03 {
     public final String a;
     public final int b;
     public final int c;
@@ -19,8 +19,8 @@ public final class d90 extends a03 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a03) {
-            d90 d90Var = (d90) ((a03) obj);
+        if (obj instanceof b03) {
+            d90 d90Var = (d90) ((b03) obj);
             if (this.a.equals(d90Var.a) && this.b == d90Var.b && this.c == d90Var.c && this.d == d90Var.d) {
                 return true;
             }

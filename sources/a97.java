@@ -1,169 +1,95 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a97 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ce7 b;
-    public final /* synthetic */ long c;
+public final class a97 implements wx9 {
+    public final bw4 a;
+    public final rdc b;
+    public final h84 c;
 
-    public /* synthetic */ a97(ce7 ce7Var, long j, byte b) {
-        this.a = b;
-        this.b = ce7Var;
-        this.c = j;
+    public a97(rdc rdcVar, h84 h84Var, bw4 bw4Var) {
+        this.b = rdcVar;
+        h84Var.getClass();
+        this.c = h84Var;
+        this.a = bw4Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
-    
-        if (r6 == null) goto L40;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
-    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r6v0, types: [ce7, rf0] */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v9 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Throwable th;
-        SQLiteCursor sQLiteCursor;
-        byte b = this.a;
-        long j = this.c;
-        ?? r6 = this.b;
-        switch (b) {
-            case 0:
-                ep7.f(r6.currentAccount).k(ep7.H5, Long.valueOf(j));
-                return;
-            case 1:
-                ep7.f(r6.currentAccount).k(ep7.H5, Long.valueOf(j));
-                return;
-            case 2:
-                ep7.f(r6.currentAccount).k(ep7.H5, Long.valueOf(j));
-                return;
-            case 3:
-                ep7.f(r6.currentAccount).k(ep7.H5, Long.valueOf(j));
-                return;
-            case 4:
-                ep7.f(r6.currentAccount).k(ep7.H5, Long.valueOf(j));
-                return;
-            case 5:
-                ep7.f(r6.currentAccount).k(ep7.H5, Long.valueOf(j));
-                return;
-            case 6:
-                r6.e3(0, j, true);
-                return;
-            case 7:
-                long j2 = -j;
-                r6.P0.delete(j2);
-                r6.q0.delete(j2);
-                r6.r0.e(j2);
-                r6.s0.delete(j2);
-                r6.t0.e(j2);
-                return;
-            case 8:
-                r6.getNotificationCenter().k(80, Long.valueOf(j));
-                return;
-            case 9:
-                long j3 = this.c;
-                ce7 ce7Var = this.b;
-                SQLiteCursor sQLiteCursor2 = null;
-                r1 = null;
-                r1 = null;
-                r1 = null;
-                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
-                try {
-                    try {
-                        sQLiteCursor = ce7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
-                        try {
-                            boolean next = sQLiteCursor.next();
-                            r6 = sQLiteCursor;
-                            if (next) {
-                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                                r6 = sQLiteCursor;
-                                if (byteBufferValue != null) {
-                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                                    r6 = sQLiteCursor;
-                                }
-                            }
-                        } catch (Exception e) {
-                            e = e;
-                            yc4.g(e, true);
-                            r6 = sQLiteCursor;
-                            break;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        sQLiteCursor2 = r6;
-                        if (sQLiteCursor2 != null) {
-                            throw th;
-                        }
-                        sQLiteCursor2.dispose();
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (sQLiteCursor2 != null) {
-                    }
-                }
-                r6.dispose();
-                gl.d3(new fr6((Object) ce7Var, (Object) messages_savedreactiontags, j3, (byte) 4));
-                return;
-            case 10:
-                r6.n.remove(Long.valueOf(j));
-                return;
-            case 11:
-                r6.getNotificationCenter().k(28, Long.valueOf(j));
-                return;
-            case 12:
-                r6.getNotificationCenter().k(ep7.a4, Long.valueOf(j));
-                return;
-            case 13:
-                r6.e3(0, j, true);
-                return;
-            case 14:
-                r6.e3(0, j, true);
-                return;
-            case 15:
-                gl.d3(new a97(r6, j, (byte) 5));
-                return;
-            case 16:
-                r6.getNotificationCenter().k(ep7.a5, Long.valueOf(j), 0L);
-                return;
-            case 17:
-                r6.e3(0, j, true);
-                return;
-            case 18:
-                r6.e3(0, j, true);
-                return;
-            case 19:
-                gl.d3(new a97(r6, j, (byte) 23));
-                return;
-            case 20:
-                r6.e3(0, j, true);
-                return;
-            case 21:
-                r6.e3(0, j, true);
-                return;
-            case 22:
-                r6.e3(0, j, true);
-                return;
-            default:
-                r6.getNotificationsController().N(j);
-                return;
+    @Override // wx9
+    public final bw4 a() {
+        bw4 bw4Var = this.a;
+        return tn8.A(bw4Var) ? bw4Var.i() : ((zv4) bw4Var.c(5)).b();
+    }
+
+    @Override // wx9
+    public final void b(Object obj, Object obj2) {
+        zx9.k(this.b, obj, obj2);
+    }
+
+    @Override // wx9
+    public final void c(Object obj) {
+        this.b.getClass();
+        qdc qdcVar = ((bw4) obj).unknownFields;
+        if (qdcVar.e) {
+            qdcVar.e = false;
         }
+        this.c.getClass();
+        ls2.t(obj);
+        throw null;
+    }
+
+    @Override // wx9
+    public final boolean d(Object obj) {
+        this.c.getClass();
+        ls2.t(obj);
+        throw null;
+    }
+
+    @Override // wx9
+    public final boolean e(bw4 bw4Var, bw4 bw4Var2) {
+        this.b.getClass();
+        return bw4Var.unknownFields.equals(bw4Var2.unknownFields);
+    }
+
+    @Override // wx9
+    public final int f(bw4 bw4Var) {
+        this.b.getClass();
+        return bw4Var.unknownFields.hashCode();
+    }
+
+    @Override // wx9
+    public final void g(Object obj, pdd pddVar) {
+        this.c.getClass();
+        ls2.t(obj);
+        throw null;
+    }
+
+    @Override // wx9
+    public final int h(bw4 bw4Var) {
+        this.b.getClass();
+        qdc qdcVar = bw4Var.unknownFields;
+        int i = qdcVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < qdcVar.a; i3++) {
+            int i4 = qdcVar.b[i3] >>> 3;
+            o51 o51Var = (o51) qdcVar.c[i3];
+            int h = hl2.h(i4) + hl2.g(2) + (hl2.g(1) << 1);
+            int g = hl2.g(3);
+            int size = o51Var.size();
+            i2 += hl2.h(size) + size + g + h;
+        }
+        qdcVar.d = i2;
+        return i2;
+    }
+
+    @Override // wx9
+    public final void i(Object obj, cf0 cf0Var, g84 g84Var) {
+        this.b.getClass();
+        rdc.a(obj);
+        this.c.getClass();
+        obj.getClass();
+        throw new ClassCastException();
     }
 }

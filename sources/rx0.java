@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class rx0 extends View implements hqb {
+public final class rx0 extends View implements qrb {
     public final /* synthetic */ tx0 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -24,31 +24,31 @@ public final class rx0 extends View implements hqb {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.n);
-        setTranslationY(gl.n);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.n);
+        setTranslationY(hl.n);
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         tx0 tx0Var = this.a;
         Paint paint = tx0Var.d;
         try {
             ey0 ey0Var = tx0Var.a;
             if (ey0Var != null) {
-                int e = ey0Var.e(pqb.w0(null, pqb.a7, false));
+                int e = ey0Var.e(xrb.w0(null, xrb.a7, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
-                    gl.p3(tx0Var, e, true, null);
-                    gl.j3(tx0Var, gl.B(e) >= 0.721f);
+                    hl.p3(tx0Var, e, true, null);
+                    hl.j3(tx0Var, hl.B(e) >= 0.721f);
                 }
             }
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,149 +1,89 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLUtils;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import javax.microedition.khronos.opengles.GL10;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class eu4 extends Thread {
-    public final SurfaceTexture a;
-    public volatile boolean b;
-    public boolean c;
-    public final /* synthetic */ fu4 d;
+public final /* synthetic */ class eu4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    public eu4(fu4 fu4Var, SurfaceTexture surfaceTexture) {
-        this.d = fu4Var;
-        this.a = surfaceTexture;
+    public /* synthetic */ eu4(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    public final void a() {
-        fu4 fu4Var;
-        vt4 vt4Var;
-        fu4 fu4Var2 = this.d;
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        fu4Var2.r = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
-        fu4Var2.f = eglGetDisplay;
-        EGLDisplay eGLDisplay = EGL10.EGL_NO_DISPLAY;
-        EGL10 egl102 = fu4Var2.r;
-        if (eglGetDisplay == eGLDisplay) {
-            wtb.p(GLUtils.getEGLErrorString(egl102.eglGetError()), "eglGetDisplay failed ");
-            return;
-        }
-        if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
-            wtb.p(GLUtils.getEGLErrorString(fu4Var2.r.eglGetError()), "eglInitialize failed ");
-            return;
-        }
-        byte b = 1;
-        int[] iArr = new int[1];
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr2 = l34.l(fu4Var2.getContext()).h() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12338, 1, 12337, fu4Var2.getMsaaSamples(), 12344};
-        fu4Var2.s = null;
-        if (!l34.l(fu4Var2.getContext()).h() && fu4Var2.r.eglChooseConfig(fu4Var2.f, iArr2, eGLConfigArr, 1, iArr) && iArr[0] != 0) {
-            fu4Var2.s = eGLConfigArr[0];
-        } else if (!fu4Var2.r.eglChooseConfig(fu4Var2.f, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
-            h22.c(GLUtils.getEGLErrorString(fu4Var2.r.eglGetError()), "eglChooseConfig failed ");
-            return;
-        } else if (iArr[0] > 0) {
-            fu4Var2.s = eGLConfigArr[0];
-        }
-        EGLConfig eGLConfig = fu4Var2.s;
-        if (eGLConfig == null) {
-            uj4.l("eglConfig not initialized");
-            return;
-        }
-        int i = fu4Var2.T == 4 ? 3 : 2;
-        EGL10 egl103 = fu4Var2.r;
-        EGLDisplay eGLDisplay2 = fu4Var2.f;
-        EGLContext eGLContext = EGL10.EGL_NO_CONTEXT;
-        EGLContext eglCreateContext = egl103.eglCreateContext(eGLDisplay2, eGLConfig, eGLContext, new int[]{12440, i, 12344});
-        fu4Var2.n = eglCreateContext;
-        if (eglCreateContext == null || eglCreateContext == eGLContext) {
-            m6d.e(fu4Var2.r.eglGetError(), "eglCreateContext failed: ");
-            return;
-        }
-        fu4Var2.c();
-        fu4Var2.h = fu4Var2.r.eglCreateWindowSurface(fu4Var2.f, fu4Var2.s, fu4Var2.c, null);
-        fu4Var2.c();
-        EGLSurface eGLSurface = fu4Var2.h;
-        if (eGLSurface == null || eGLSurface == EGL10.EGL_NO_SURFACE) {
-            int eglGetError = fu4Var2.r.eglGetError();
-            if (eglGetError != 12299) {
-                wtb.p(GLUtils.getEGLErrorString(eglGetError), "eglCreateWindowSurface failed ");
-                return;
-            }
-            yc4.d("eglCreateWindowSurface returned EGL10.EGL_BAD_NATIVE_WINDOW");
-        } else if (!fu4Var2.r.eglMakeCurrent(fu4Var2.f, eGLSurface, eGLSurface, fu4Var2.n)) {
-            wtb.p(GLUtils.getEGLErrorString(fu4Var2.r.eglGetError()), "eglMakeCurrent failed ");
-            return;
-        } else {
-            fu4Var2.c();
-            fu4Var2.w = (GL10) fu4Var2.n.getGL();
-            fu4Var2.c();
-        }
-        this.d.d();
-        long nanoTime = System.nanoTime();
-        while (!this.b) {
-            synchronized (this.d) {
-                if (this.d.I && (vt4Var = (fu4Var = this.d).b) != null) {
-                    fu4Var.f(vt4Var);
-                    this.d.I = false;
-                }
-            }
-            fu4 fu4Var3 = this.d;
-            if (fu4Var3.b != null && !fu4Var3.H) {
-                long nanoTime2 = System.nanoTime();
-                this.d.e((nanoTime2 - nanoTime) / 1.0E9f);
-                if (!this.c) {
-                    this.c = true;
-                    gl.d3(new du4(this, b));
-                }
-                nanoTime = nanoTime2;
-            }
-            try {
-                fu4 fu4Var4 = this.d;
-                if (fu4Var4.b == null || fu4Var4.H) {
-                    Thread.sleep(100L);
-                } else {
-                    long nanoTime3 = this.d.x - (System.nanoTime() - nanoTime);
-                    if (nanoTime3 > 0) {
-                        Thread.sleep(nanoTime3 / 1000000, (int) (nanoTime3 % 1000000));
-                    }
-                }
-            } catch (InterruptedException unused) {
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v4, types: [fu4] */
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override // java.lang.Runnable
     public final void run() {
-        synchronized (this.d.d) {
-            if (this.b) {
-                return;
-            }
-            fu4 fu4Var = this.d;
-            fu4Var.c = this.a;
-            fu4Var.I = true;
-            try {
-                try {
-                    a();
-                } catch (Exception e) {
-                    if (!this.b) {
-                        yc4.g(e, true);
-                        gl.d3(new du4(this, (byte) 0));
-                    }
+        View view;
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                fu4 fu4Var = (fu4) obj;
+                ku4 ku4Var = fu4Var.b;
+                ValueAnimator valueAnimator = ku4Var.d0;
+                cu4 cu4Var = ku4Var.i0;
+                cu4 cu4Var2 = ku4Var.h0;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    ku4Var.d0.cancel();
+                    ku4Var.d0 = null;
                 }
-            } finally {
-                this.d.i();
-            }
+                AnimatorSet animatorSet = ku4Var.e0;
+                if (animatorSet != null) {
+                    animatorSet.removeAllListeners();
+                    ku4Var.e0.cancel();
+                    ku4Var.e0 = null;
+                }
+                if (Math.abs(ku4Var.b.d) <= 10.0f) {
+                    hl.r(ku4Var.f0);
+                    ku4Var.e0 = new AnimatorSet();
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(ku4Var.b.d, f2);
+                    ofFloat.addUpdateListener(cu4Var2);
+                    ofFloat.setDuration(220L);
+                    v43 v43Var = v43.h;
+                    ofFloat.setInterpolator(v43Var);
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
+                    ofFloat2.addUpdateListener(cu4Var2);
+                    ofFloat2.setStartDelay(220L);
+                    ofFloat2.setDuration(600L);
+                    OvershootInterpolator overshootInterpolator = hl.H;
+                    ofFloat2.setInterpolator(overshootInterpolator);
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(ku4Var.b.i, f);
+                    ofFloat3.addUpdateListener(cu4Var);
+                    ofFloat3.setDuration(220L);
+                    ofFloat3.setInterpolator(v43Var);
+                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
+                    ofFloat4.addUpdateListener(cu4Var);
+                    ofFloat4.setStartDelay(220L);
+                    ofFloat4.setDuration(600L);
+                    ofFloat4.setInterpolator(overshootInterpolator);
+                    ku4Var.e0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
+                    ku4Var.e0.addListener(new mn2(fu4Var, (byte) 23));
+                    ku4Var.e0.start();
+                    break;
+                } else {
+                    ku4Var.l();
+                    break;
+                }
+            default:
+                ra9 ra9Var = (ra9) ((kw5) obj).b;
+                if (ra9Var.d1 != null && (view = ra9Var.M1) != null) {
+                    ra9Var.n1(view, f2, f, true);
+                    ra9Var.d1 = null;
+                    break;
+                }
+                break;
         }
     }
 }

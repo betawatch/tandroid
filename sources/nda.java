@@ -1,24 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nda extends jx2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ oda b;
-    public int c;
+public final class nda {
+    public final tda a;
+    public final sr b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nda(oda odaVar, jx2 jx2Var) {
-        super(jx2Var);
-        this.b = odaVar;
+    public nda(tda tdaVar, sr srVar) {
+        this.a = tdaVar;
+        this.b = srVar;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nda)) {
+            return false;
+        }
+        nda ndaVar = (nda) obj;
+        return this.a.equals(ndaVar.a) && this.b.equals(ndaVar.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + (u54.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + u54.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

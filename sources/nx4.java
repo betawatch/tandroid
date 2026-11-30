@@ -1,51 +1,31 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nx4 implements Runnable {
+public final /* synthetic */ class nx4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yx4 b;
+    public final /* synthetic */ rx4 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ nx4(yx4 yx4Var, byte b) {
+    public /* synthetic */ nx4(rx4 rx4Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = yx4Var;
+        this.b = rx4Var;
+        this.c = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        yx4 yx4Var = this.b;
+        Runnable runnable = this.c;
+        rx4 rx4Var = this.b;
         switch (b) {
             case 0:
-                String str = yx4Var.k2;
-                if (!TextUtils.isEmpty(str)) {
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.q = str;
-                    tL_contacts_search.limit = 50;
-                    yx4Var.l2 = ConnectionsManager.getInstance(yx4Var.a).sendRequest(tL_contacts_search, new vw3(yx4Var, str, (byte) 8));
-                    break;
-                }
-                break;
-            case 1:
-                yx4Var.dismiss();
-                break;
-            case 2:
-                yx4Var.i2.O(false);
+                rx4Var.c(runnable);
                 break;
             default:
-                e eVar = yx4Var.r1;
-                if (eVar != null) {
-                    bg0 bg0Var = new bg0();
-                    bg0Var.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), bg0Var);
-                    break;
-                }
+                rx4Var.c(runnable);
                 break;
         }
     }

@@ -4,9 +4,9 @@ import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class kx1 implements gj {
+public final class kx1 implements hj {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public /* synthetic */ kx1(ChatActivityEnterView chatActivityEnterView) {
@@ -28,9 +28,9 @@ public final class kx1 implements gj {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        m49 m49Var = chatActivityEnterView.h1;
-        if (m49Var != null) {
-            m49Var.setRotation(0.0f);
+        s59 s59Var = chatActivityEnterView.h1;
+        if (s59Var != null) {
+            s59Var.setRotation(0.0f);
             chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
             chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
@@ -44,7 +44,7 @@ public final class kx1 implements gj {
         }
     }
 
-    @Override // gj
+    @Override // hj
     public final void y(int i, int i2, boolean z) {
         this.a.F1(z, i, i2, 0L, true);
     }

@@ -1,36 +1,31 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o16 implements gfc {
+public final /* synthetic */ class o16 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c7a b;
+    public final /* synthetic */ LanguageSelectActivity b;
 
-    public /* synthetic */ o16(c7a c7aVar, byte b) {
+    public /* synthetic */ o16(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
-        this.b = c7aVar;
+        this.b = languageSelectActivity;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        c7a c7aVar = this.b;
-        String str = (String) obj;
+        LanguageSelectActivity languageSelectActivity = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.C1;
-                if (c7aVar != null && "paid".equals(str)) {
-                    c7aVar.run();
-                    break;
-                }
+                languageSelectActivity.k0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
                 break;
             default:
-                if (c7aVar != null && "paid".equals(str)) {
-                    c7aVar.run();
-                    break;
-                }
+                languageSelectActivity.g0();
                 break;
         }
     }

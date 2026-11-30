@@ -1,55 +1,25 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public interface yi9 {
+    void B1();
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class yi9 implements p32 {
-    public final /* synthetic */ s12 a;
-    public final /* synthetic */ gj9 b;
+    ypb E0();
 
-    public yi9(gj9 gj9Var, s12 s12Var) {
-        this.b = gj9Var;
-        this.a = s12Var;
-    }
+    void L0(CharSequence charSequence);
 
-    @Override // p32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        boolean isEmpty = arrayList.isEmpty();
-        gj9 gj9Var = this.b;
-        if (!isEmpty) {
-            gj9Var.Q.a2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            xk9 xk9Var = gj9Var.Q;
-            y57 y57Var = (y57) arrayList3.get(0);
-            xk9Var.getClass();
-            if (y57Var != null && y57Var.F0() != null) {
-                TLRPC.Document F0 = y57Var.F0();
-                TLRPC.Message message = y57Var.k;
-                xk9Var.b2(F0, message != null ? message.attachPath : null);
-            }
-        }
-        this.a.a(true);
-    }
+    xpb S0();
 
-    @Override // p32
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
+    mk0 X0();
 
-    @Override // p32
-    public final void R() {
-    }
+    boolean d1();
 
-    @Override // p32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
-    }
+    void e(tj9 tj9Var);
+
+    void f2();
+
+    void n();
+
+    void o1(int i, int i2);
 }

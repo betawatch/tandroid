@@ -1,29 +1,84 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class x6a extends s1a {
-    public final /* synthetic */ AtomicReferenceArray g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class x6a implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ s7a a;
 
-    public x6a(long j, x6a x6aVar, int i) {
-        super(j, x6aVar, i);
-        this.g = new AtomicReferenceArray(w6a.f);
+    public x6a(s7a s7aVar) {
+        this.a = s7aVar;
     }
 
-    @Override // s1a
-    public final int g() {
-        return w6a.f;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        s7a s7aVar = this.a;
+        s7aVar.d.abortAnimation();
+        ValueAnimator valueAnimator = s7aVar.N;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            s7aVar.N.cancel();
+            s7aVar.N = null;
+        }
+        s7aVar.M = false;
+        s7aVar.P.x = false;
+        return true;
     }
 
-    @Override // s1a
-    public final void h(int i, vx2 vx2Var) {
-        this.g.set(i, w6a.e);
-        i();
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        s7a s7aVar = this.a;
+        s7aVar.d.fling((int) s7aVar.e, 0, (int) (-f), 0, (int) s7aVar.f, (int) s7aVar.h, 0, 0);
+        s7aVar.invalidate();
+        return false;
     }
 
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        s7a s7aVar = this.a;
+        float f3 = s7aVar.e + f;
+        s7aVar.e = f3;
+        float f4 = s7aVar.f;
+        if (f3 < f4) {
+            s7aVar.e = f4;
+            f3 = f4;
+        }
+        float f5 = s7aVar.h;
+        if (f3 > f5) {
+            s7aVar.e = f5;
+        }
+        s7aVar.invalidate();
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        s7a s7aVar = this.a;
+        ArrayList arrayList = s7aVar.H;
+        for (int i = 0; i < arrayList.size(); i++) {
+            y6a y6aVar = (y6a) arrayList.get(i);
+            if (((y6a) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
+                int i2 = s7aVar.L;
+                int i3 = y6aVar.b;
+                if (i2 != i3) {
+                    s7aVar.c(i3, true, false);
+                } else {
+                    s7aVar.O.k(false);
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

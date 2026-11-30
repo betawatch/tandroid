@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class t8b extends l25 {
-    public int n;
-    public int o;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
 
-    @Override // l25
-    public final void e() {
-        d(pqb.w0(null, this.n, false), pqb.w0(null, this.o, false), 0, 0);
-        super.e();
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class t8b implements TextWatcher {
+    public final /* synthetic */ NumberTextView a;
+    public final /* synthetic */ s8b b;
+
+    public t8b(NumberTextView numberTextView, s8b s8bVar) {
+        this.a = numberTextView;
+        this.b = s8bVar;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

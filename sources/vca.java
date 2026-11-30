@@ -1,27 +1,26 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class vca {
-    public static final vca a;
-    public static final vca b;
-    public static final /* synthetic */ vca[] c;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-    static {
-        vca vcaVar = new vca("CRASHLYTICS", 0);
-        a = vcaVar;
-        vca vcaVar2 = new vca("PERFORMANCE", 1);
-        b = vcaVar2;
-        c = new vca[]{vcaVar, vcaVar2, new vca("MATT_SAYS_HI", 2)};
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class vca implements View.OnClickListener {
+    public final /* synthetic */ fz1 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ yca c;
+
+    public vca(yca ycaVar, fz1 fz1Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = ycaVar;
+        this.a = fz1Var;
+        this.b = tL_authorization;
     }
 
-    public static vca valueOf(String str) {
-        return (vca) Enum.valueOf(vca.class, str);
-    }
-
-    public static vca[] values() {
-        return (vca[]) c.clone();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.F0();
     }
 }

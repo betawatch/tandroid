@@ -1,66 +1,28 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class o63 implements pb6 {
-    public final /* synthetic */ r63 a;
+public final class o63 {
+    public final int[] a;
+    public final int b;
+    public final byte c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final np4 i;
 
-    public /* synthetic */ o63(r63 r63Var) {
-        this.a = r63Var;
-    }
-
-    public final void a() {
-        long j;
-        r63 r63Var = this.a;
-        synchronized (okd.b) {
-            j = okd.c ? okd.d : -9223372036854775807L;
-        }
-        r63Var.N = j;
-        r63Var.z(true);
-    }
-
-    @Override // pb6
-    public final qb6 c2(sb6 sb6Var, long j, long j2, IOException iOException, int i) {
-        g08 g08Var = (g08) sb6Var;
-        r63 r63Var = this.a;
-        kp kpVar = r63Var.r;
-        mb6 mb6Var = new mb6(g08Var.a, g08Var.b, j);
-        p4b p4bVar = g08Var.d;
-        mb6Var.d = p4bVar.c;
-        mb6Var.e = p4bVar.d;
-        mb6Var.f = j2;
-        mb6Var.g = p4bVar.b;
-        kpVar.s(new nb6(mb6Var), g08Var.c, iOException, true);
-        r63Var.n.getClass();
-        r63Var.y(iOException);
-        return vy6.y;
-    }
-
-    @Override // pb6
-    public final void f(sb6 sb6Var, long j, long j2, boolean z) {
-        this.a.x((g08) sb6Var, j, j2);
-    }
-
-    @Override // pb6
-    public final void f0(sb6 sb6Var, long j, long j2) {
-        g08 g08Var = (g08) sb6Var;
-        r63 r63Var = this.a;
-        mb6 mb6Var = new mb6(g08Var.a, g08Var.b, j);
-        p4b p4bVar = g08Var.d;
-        mb6Var.d = p4bVar.c;
-        mb6Var.e = p4bVar.d;
-        mb6Var.f = j2;
-        mb6Var.g = p4bVar.b;
-        nb6 nb6Var = new nb6(mb6Var);
-        r63Var.n.getClass();
-        r63Var.r.p(nb6Var, g08Var.c);
-        r63Var.N = ((Long) g08Var.f).longValue() - j;
-        r63Var.z(true);
-    }
-
-    @Override // pb6
-    public final void R0(sb6 sb6Var, long j, long j2, int i) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public o63(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, np4 np4Var) {
+        this.b = i;
+        this.a = iArr;
+        this.c = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = i6;
+        this.d = i7;
+        this.i = np4Var;
     }
 }

@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rt0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -25,17 +25,17 @@ public final /* synthetic */ class rt0 implements View.OnFocusChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((nx7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             case 1:
-                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((nx7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             case 2:
-                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((nx7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             default:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((xk2) editTextBoldCursor);
+                passcodeActivity.w.setEditText((yk2) editTextBoldCursor);
                 passcodeActivity.w.setDispatchBackWhenEmpty(true);
                 break;
         }

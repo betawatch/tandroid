@@ -1,56 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class npb extends TextView {
-    public boolean a;
-    public final lm b;
-    public final li2 c;
+public final class npb extends wu3 {
+    public final /* synthetic */ ppb i2;
 
-    public npb(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public npb(ppb ppbVar, Context context) {
         super(context);
-        this.a = false;
-        this.b = new lm(320L, this, t43.h);
-        this.c = new li2(-1);
+        this.i2 = ppbVar;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, gl.M(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+    @Override // pu3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        s44 s44Var = this.i2.J;
+        if (s44Var == null || s44Var.getVisibility() != 0) {
+            return false;
         }
-        if (d > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int M = width - ((int) ((1.0f - d) * gl.M(6.0f)));
-            li2 li2Var = this.c;
-            li2Var.setAlpha((int) (d * 255.0f));
-            li2Var.setBounds(M - (li2Var.getIntrinsicWidth() / 2), height - (li2Var.getIntrinsicWidth() / 2), (li2Var.getIntrinsicWidth() / 2) + M, (li2Var.getIntrinsicHeight() / 2) + height);
-            li2Var.draw(canvas2);
-            invalidate();
-        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    @Override // pu3, android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i2.m();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i2.m();
     }
 }

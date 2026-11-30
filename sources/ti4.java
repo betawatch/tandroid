@@ -1,91 +1,47 @@
 // default package
 
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.security.keystore.KeyGenParameterSpec;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.KeyPairGenerator;
-import java.util.Iterator;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ti4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ti4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public ri4 g;
+    public boolean h;
 
-    public /* synthetic */ ti4(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ti4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                KeyPairGenerator keyPairGenerator = boe.b;
-                if (keyPairGenerator == null) {
-                    try {
-                        keyPairGenerator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        boe.b = keyPairGenerator;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        keyPairGenerator = null;
-                    }
-                }
-                if (keyPairGenerator != null) {
-                    try {
-                        Locale locale = Locale.getDefault();
-                        Locale locale2 = Locale.ENGLISH;
-                        Locale.setDefault(locale2);
-                        Resources resources = a.b.getResources();
-                        Configuration configuration = resources.getConfiguration();
-                        configuration.setLocale(locale2);
-                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
-                        keyPairGenerator.generateKeyPair();
-                        Locale.setDefault(locale);
-                        Resources resources2 = a.b.getResources();
-                        Configuration configuration2 = resources2.getConfiguration();
-                        configuration2.setLocale(locale);
-                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
-                        gl.d3(new ti4(b2, z));
-                        break;
-                    } catch (InvalidAlgorithmParameterException e2) {
-                        yc4.g(e2, true);
-                        return;
-                    } catch (Exception e3) {
-                        if (e3.getClass().getName().equals("android.security.KeyStoreException")) {
-                            return;
-                        }
-                        yc4.g(e3, true);
-                        return;
-                    }
-                }
-                break;
-            case 1:
-                ep7.e().k(ep7.Q1, Boolean.valueOf(z));
-                break;
-            case 2:
-                Iterator it = l96.n.iterator();
-                while (it.hasNext()) {
-                    gfc gfcVar = (gfc) it.next();
-                    if (gfcVar != null) {
-                        gfcVar.a(Boolean.valueOf(z));
-                    }
-                }
-                break;
-            case 3:
-                OpusDred.lambda$loadDocument$9(z);
-                break;
-            default:
-                ep7.e().k(ep7.q4, Boolean.FALSE, Boolean.valueOf(z));
-                break;
+    public final boolean a() {
+        byte b = this.d;
+        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
+    }
+
+    public final boolean b(ti4 ti4Var) {
+        if (this.d != ti4Var.d) {
+            return a() && ti4Var.a();
         }
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ti4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

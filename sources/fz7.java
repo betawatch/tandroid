@@ -1,80 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fz7 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fz7 implements dt3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kz7 b;
+    public final /* synthetic */ h08 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ fz7(kz7 kz7Var, byte b) {
+    public /* synthetic */ fz7(h08 h08Var, boolean z, byte b) {
         this.a = b;
-        this.b = kz7Var;
+        this.b = h08Var;
+        this.c = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+    @Override // dt3
+    public final void a(pta ptaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        final kz7 kz7Var = this.b;
+        boolean z2 = this.c;
+        h08 h08Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 1;
-                kz7Var.f.f(new Runnable() { // from class: ez7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        kz7 kz7Var2 = kz7Var;
-                        switch (b3) {
-                            case 0:
-                                kz7Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                ui4 ui4Var = kz7Var2.a;
-                                if (ui4Var != null) {
-                                    ui4Var.v();
-                                    break;
-                                }
-                                break;
-                            default:
-                                kz7Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                ui4 ui4Var2 = kz7Var2.a;
-                                if (ui4Var2 != null) {
-                                    ui4Var2.v();
-                                    break;
-                                }
-                                break;
-                        }
+                rz7 rz7Var = h08Var.m1;
+                if (ptaVar == h08Var.s1) {
+                    h08Var.s1 = null;
+                    if (!z2) {
+                        rz7Var.setVisibility(8);
+                        fa8.e(h08Var.v1).g();
+                        rz7Var.getAdapter().f();
+                        break;
                     }
-                });
+                }
                 break;
             default:
-                final byte b3 = 0;
-                kz7Var.f.f(new Runnable() { // from class: ez7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        kz7 kz7Var2 = kz7Var;
-                        switch (b32) {
-                            case 0:
-                                kz7Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                ui4 ui4Var = kz7Var2.a;
-                                if (ui4Var != null) {
-                                    ui4Var.v();
-                                    break;
-                                }
-                                break;
-                            default:
-                                kz7Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                ui4 ui4Var2 = kz7Var2.a;
-                                if (ui4Var2 != null) {
-                                    ui4Var2.v();
-                                    break;
-                                }
-                                break;
-                        }
+                bz7 bz7Var = h08Var.c1;
+                if (ptaVar == h08Var.l1) {
+                    h08Var.l1 = null;
+                    if (!z2) {
+                        bz7Var.setVisibility(8);
                     }
-                });
+                    bz7Var.setMaskProvider(null);
+                    break;
+                }
                 break;
         }
     }

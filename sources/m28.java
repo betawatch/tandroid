@@ -1,120 +1,88 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m28 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p28 b;
+public final class m28 extends Dialog {
+    public final FrameLayout a;
+    public final l28 b;
 
-    public /* synthetic */ m28(p28 p28Var, byte b) {
-        this.a = b;
-        this.b = p28Var;
+    public m28(LaunchActivity launchActivity) {
+        super(launchActivity, R.style.TransparentDialog);
+        hl.T(getWindow());
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        xr7 xr7Var = new xr7((byte) 21);
+        WeakHashMap weakHashMap = hlc.a;
+        zkc.i(frameLayout, xr7Var);
+        l28 l28Var = new l28(this, launchActivity);
+        this.b = l28Var;
+        frameLayout.addView(l28Var, rwe.e(-1, -1, lq7.D1));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final p28 p28Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new Runnable() { // from class: o28
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b2) {
-                            case 0:
-                                p28 p28Var2 = p28Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) p28Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new m28(p28Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.c(new oe7((Object) p28Var2, (Object) p28Var2.b, (Object) p28Var2.d, (byte) 24));
-                                    break;
-                                }
-                                break;
-                            default:
-                                p28 p28Var3 = p28Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                z28 z28Var = p28Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) z28Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new m28(p28Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (z28Var.E == null) {
-                                        z28Var.E = new TL_account.authorizationForm();
-                                    }
-                                    p28Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                gl.d3(new n28(p28Var, tLObject, tL_error));
-                break;
-            case 2:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: o28
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b3) {
-                            case 0:
-                                p28 p28Var2 = p28Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) p28Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new m28(p28Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.c(new oe7((Object) p28Var2, (Object) p28Var2.b, (Object) p28Var2.d, (byte) 24));
-                                    break;
-                                }
-                                break;
-                            default:
-                                p28 p28Var3 = p28Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                z28 z28Var = p28Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) z28Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new m28(p28Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (z28Var.E == null) {
-                                        z28Var.E = new TL_account.authorizationForm();
-                                    }
-                                    p28Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 3:
-                gl.d3(new n28(p28Var, tL_error, tLObject, b2));
-                break;
-            default:
-                gl.d3(new n28(p28Var, tL_error, tLObject, (byte) 2));
-                break;
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        LaunchActivity launchActivity;
+        if (!this.b.i() || (launchActivity = LaunchActivity.H1) == null) {
+            return;
         }
+        launchActivity.moveTaskToBack(true);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        LaunchActivity launchActivity;
+        if (keyEvent.getKeyCode() != 4 || keyEvent.getRepeatCount() != 0) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
+        }
+        return true;
+    }
+
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        LaunchActivity launchActivity;
+        if (!this.b.i() || (launchActivity = LaunchActivity.H1) == null) {
+            return;
+        }
+        launchActivity.moveTaskToBack(true);
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        FrameLayout frameLayout = this.a;
+        setContentView(frameLayout, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = lq7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.flags = i;
+        attributes.softInputMode = 16;
+        boolean z = g11.a;
+        attributes.flags = i | TLObject.FLAG_13;
+        hl.g2();
+        attributes.flags |= -2013198976;
+        window.setAttributes(attributes);
+        frameLayout.setSystemUiVisibility(256);
+        hl.j3(this, false);
     }
 }

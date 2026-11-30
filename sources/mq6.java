@@ -1,424 +1,148 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.graphics.Matrix;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mq6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ot6 b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class mq6 extends TLObject {
+    public Matrix B;
+    public boolean C;
+    public float a;
+    public float b;
+    public float d;
+    public int i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public float o;
+    public Matrix r;
+    public int s;
+    public int t;
+    public boolean u;
+    public float v;
+    public int z;
+    public float c = 1.0f;
+    public float e = 1.0f;
+    public float f = 1.0f;
 
-    public /* synthetic */ mq6(ot6 ot6Var, byte b) {
-        this.a = b;
-        this.b = ot6Var;
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public final mq6 clone() {
+        mq6 mq6Var = new mq6();
+        mq6Var.a = this.a;
+        mq6Var.b = this.b;
+        mq6Var.c = this.c;
+        mq6Var.d = this.d;
+        mq6Var.e = this.e;
+        mq6Var.f = this.f;
+        mq6Var.i = this.i;
+        mq6Var.j = this.j;
+        mq6Var.k = this.k;
+        mq6Var.l = this.l;
+        mq6Var.m = this.m;
+        mq6Var.o = this.o;
+        mq6Var.r = this.r;
+        mq6Var.s = this.s;
+        mq6Var.t = this.t;
+        mq6Var.u = this.u;
+        mq6Var.v = this.v;
+        mq6Var.z = this.z;
+        mq6Var.C = this.C;
+        mq6Var.B = this.B;
+        return mq6Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x010a  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0180  */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r5v4 */
-    /* JADX WARN: Type inference failed for: r5v5, types: [org.telegram.tgnet.TLRPC$TL_help_premiumPromo] */
-    /* JADX WARN: Type inference failed for: r5v57 */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r9v0, types: [ot6, rf0] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo;
-        SQLiteCursor queryFinalized;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i;
-        int i2;
-        ArrayList arrayList3;
-        int i3;
-        SQLiteCursor queryFinalized2;
-        int i4;
-        TLRPC.TL_attachMenuBots tL_attachMenuBots;
-        int i5;
-        long j;
-        int i6;
-        SQLiteCursor queryFinalized3;
-        int i7;
-        long j2;
-        byte b = this.a;
-        ?? r5 = 0;
-        r5 = null;
-        TLRPC.TL_attachMenuBots tL_attachMenuBots2 = null;
-        r5 = null;
-        SQLiteCursor sQLiteCursor = null;
-        r5 = null;
-        r5 = null;
-        ArrayList arrayList4 = null;
-        r5 = null;
-        SQLiteCursor sQLiteCursor2 = null;
-        r5 = null;
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo2 = null;
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo3 = null;
-        SQLiteCursor sQLiteCursor3 = null;
-        int i8 = 0;
-        ?? r9 = this.b;
-        try {
-            switch (b) {
-                case 0:
-                    ep7.f(r9.currentAccount).k(ep7.Z4, new Object[0]);
-                    return;
-                case 1:
-                    r9.getNotificationCenter().k(ep7.C1, new Object[0]);
-                    return;
-                case 2:
-                    r9.getNotificationCenter().k(ep7.C1, new Object[0]);
-                    return;
-                case 3:
-                    r9.getNotificationCenter().k(ep7.j5, new Object[0]);
-                    return;
-                case 4:
-                    try {
-                        long currentTimeMillis = System.currentTimeMillis() - 604800000;
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM stickersets2 WHERE date < " + currentTimeMillis).stepThis().dispose();
-                        return;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        return;
-                    }
-                case 5:
-                    r9.getNotificationCenter().k(82, new Object[0]);
-                    r9.getNotificationCenter().k(83, new Object[0]);
-                    r9.getNotificationCenter().k(84, new Object[0]);
-                    r9.getNotificationCenter().k(85, new Object[0]);
-                    return;
-                case 6:
-                    r9.getUserConfig().W = true;
-                    r9.getUserConfig().s = (int) (System.currentTimeMillis() / 1000);
-                    r9.getUserConfig().u(false);
-                    return;
-                case 7:
-                    r9.getMediaDataController().Y0(false, false, true, 2);
-                    return;
-                case 8:
-                    r9.m1();
-                    ep7.e().k(ep7.Y4, new Object[0]);
-                    return;
-                case 9:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = 0").stepThis().dispose();
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                case 10:
-                    r9.getNotificationCenter().k(ep7.n3, new Object[0]);
-                    return;
-                case 11:
-                    r9.x1 = false;
-                    return;
-                case 12:
-                    r9.x1 = false;
-                    pdc userConfig = r9.getUserConfig();
-                    userConfig.w = true;
-                    userConfig.u(false);
-                    return;
-                case 13:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE type = 3").stepThis().dispose();
-                        return;
-                    } catch (Exception e2) {
-                        yc4.g(e2, true);
-                        return;
-                    }
-                case 14:
-                    ArrayList arrayList5 = new ArrayList();
-                    ArrayList arrayList6 = new ArrayList();
-                    ArrayList arrayList7 = new ArrayList();
-                    ArrayList arrayList8 = new ArrayList();
-                    ArrayList arrayList9 = new ArrayList();
-                    ArrayList arrayList10 = new ArrayList();
-                    ot6 ot6Var = this.b;
-                    long e3 = ot6Var.getUserConfig().e();
-                    try {
-                        ArrayList arrayList11 = new ArrayList();
-                        ArrayList arrayList12 = new ArrayList();
-                        SQLiteCursor queryFinalized4 = ot6Var.getMessagesStorage().b.queryFinalized("SELECT did, type, rating FROM chat_hints WHERE 1 ORDER BY rating DESC", new Object[0]);
-                        while (queryFinalized4.next()) {
-                            long j3 = e3;
-                            long longValue = queryFinalized4.longValue(i8);
-                            if (longValue == j3) {
-                                e3 = j3;
-                            } else {
-                                int intValue = queryFinalized4.intValue(1);
-                                TLRPC.TL_topPeer tL_topPeer = new TLRPC.TL_topPeer();
-                                ot6 ot6Var2 = ot6Var;
-                                ArrayList arrayList13 = arrayList9;
-                                tL_topPeer.rating = queryFinalized4.doubleValue(2);
-                                if (longValue > 0) {
-                                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                    tL_topPeer.peer = tL_peerUser;
-                                    tL_peerUser.user_id = longValue;
-                                    arrayList11.add(Long.valueOf(longValue));
-                                } else {
-                                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                                    tL_topPeer.peer = tL_peerChat;
-                                    long j4 = -longValue;
-                                    tL_peerChat.chat_id = j4;
-                                    arrayList12.add(Long.valueOf(j4));
-                                }
-                                if (intValue == 0) {
-                                    arrayList5.add(tL_topPeer);
-                                } else if (intValue == 1) {
-                                    arrayList6.add(tL_topPeer);
-                                } else if (intValue == 2) {
-                                    arrayList8.add(tL_topPeer);
-                                } else if (intValue == 3) {
-                                    arrayList7.add(tL_topPeer);
-                                }
-                                i8 = 0;
-                                ot6Var = ot6Var2;
-                                e3 = j3;
-                                arrayList9 = arrayList13;
-                            }
-                        }
-                        ot6 ot6Var3 = ot6Var;
-                        ArrayList arrayList14 = arrayList9;
-                        queryFinalized4.dispose();
-                        if (arrayList11.isEmpty()) {
-                            arrayList = arrayList14;
-                        } else {
-                            arrayList = arrayList14;
-                            ot6Var3.getMessagesStorage().m0(arrayList11, arrayList, false);
-                        }
-                        if (!arrayList12.isEmpty()) {
-                            ot6Var3.getMessagesStorage().R(TextUtils.join(",", arrayList12), arrayList10);
-                        }
-                        gl.d3(new zb7((Object) ot6Var3, (Object) arrayList, (Object) arrayList10, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (Object) arrayList8, (byte) 15));
-                        return;
-                    } catch (Exception e4) {
-                        yc4.g(e4, true);
-                        return;
-                    }
-                case 15:
-                    ot6 ot6Var4 = this.b;
-                    try {
-                        try {
-                            queryFinalized2 = ot6Var4.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM reactions", new Object[0]);
-                        } catch (Exception e5) {
-                            e = e5;
-                            arrayList2 = null;
-                        }
-                        try {
-                            try {
-                                if (queryFinalized2.next()) {
-                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
-                                    if (byteBufferValue != null) {
-                                        int readInt32 = byteBufferValue.readInt32(false);
-                                        arrayList2 = new ArrayList(readInt32);
-                                        for (int i9 = 0; i9 < readInt32; i9++) {
-                                            try {
-                                                arrayList2.add(TLRPC.TL_availableReaction.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true));
-                                            } catch (Exception e6) {
-                                                e = e6;
-                                                sQLiteCursor2 = queryFinalized2;
-                                                i3 = 0;
-                                                yc4.g(e, false);
-                                                if (sQLiteCursor2 != null) {
-                                                    sQLiteCursor2.dispose();
-                                                }
-                                                i2 = i3;
-                                                i = 0;
-                                                arrayList3 = arrayList2;
-                                                gl.d3(new xq6(ot6Var4, arrayList3, i2, i, (byte) 0));
-                                                return;
-                                            }
-                                        }
-                                        byteBufferValue.reuse();
-                                        arrayList4 = arrayList2;
-                                    }
-                                    i3 = queryFinalized2.intValue(1);
-                                    try {
-                                        i4 = queryFinalized2.intValue(2);
-                                        i8 = i3;
-                                    } catch (Exception e7) {
-                                        e = e7;
-                                        arrayList2 = arrayList4;
-                                        sQLiteCursor2 = queryFinalized2;
-                                        yc4.g(e, false);
-                                        if (sQLiteCursor2 != null) {
-                                        }
-                                        i2 = i3;
-                                        i = 0;
-                                        arrayList3 = arrayList2;
-                                        gl.d3(new xq6(ot6Var4, arrayList3, i2, i, (byte) 0));
-                                        return;
-                                    }
-                                } else {
-                                    i4 = 0;
-                                }
-                                queryFinalized2.dispose();
-                                i = i4;
-                                i2 = i8;
-                                arrayList3 = arrayList4;
-                            } catch (Exception e8) {
-                                e = e8;
-                                arrayList2 = arrayList4;
-                                i3 = 0;
-                            }
-                            gl.d3(new xq6(ot6Var4, arrayList3, i2, i, (byte) 0));
-                            return;
-                        } catch (Throwable th) {
-                            th = th;
-                            sQLiteCursor2 = queryFinalized2;
-                            if (sQLiteCursor2 != null) {
-                                sQLiteCursor2.dispose();
-                            }
-                            throw th;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                case 16:
-                    ot6 ot6Var5 = this.b;
-                    try {
-                        try {
-                            queryFinalized3 = ot6Var5.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM attach_menu_bots", new Object[0]);
-                        } catch (Exception e9) {
-                            e = e9;
-                            tL_attachMenuBots = null;
-                            i5 = 0;
-                            j = 0;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                    }
-                    try {
-                        try {
-                            if (queryFinalized3.next()) {
-                                NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.AttachMenuBots TLdeserialize = TLRPC.AttachMenuBots.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
-                                    tL_attachMenuBots2 = TLdeserialize instanceof TLRPC.TL_attachMenuBots ? (TLRPC.TL_attachMenuBots) TLdeserialize : null;
-                                    byteBufferValue2.reuse();
-                                }
-                                j = queryFinalized3.longValue(1);
-                                try {
-                                    tL_attachMenuBots = tL_attachMenuBots2;
-                                    j2 = j;
-                                    i7 = queryFinalized3.intValue(2);
-                                } catch (Exception e10) {
-                                    e = e10;
-                                    tL_attachMenuBots = tL_attachMenuBots2;
-                                    sQLiteCursor = queryFinalized3;
-                                    i5 = 0;
-                                    yc4.g(e, false);
-                                    if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
-                                    }
-                                    i6 = i5;
-                                    ot6Var5.x1(tL_attachMenuBots, j, i6, true);
-                                    return;
-                                }
-                            } else {
-                                tL_attachMenuBots = null;
-                                i7 = 0;
-                                j2 = 0;
-                            }
-                            if (tL_attachMenuBots != null) {
-                                try {
-                                    ArrayList arrayList15 = new ArrayList();
-                                    for (int i10 = 0; i10 < tL_attachMenuBots.bots.size(); i10++) {
-                                        arrayList15.add(Long.valueOf(tL_attachMenuBots.bots.get(i10).bot_id));
-                                    }
-                                    tL_attachMenuBots.users.addAll(ot6Var5.getMessagesStorage().k0(arrayList15));
-                                } catch (Exception e11) {
-                                    e = e11;
-                                    sQLiteCursor = queryFinalized3;
-                                    i5 = i7;
-                                    j = j2;
-                                    yc4.g(e, false);
-                                    if (sQLiteCursor != null) {
-                                    }
-                                    i6 = i5;
-                                    ot6Var5.x1(tL_attachMenuBots, j, i6, true);
-                                    return;
-                                }
-                            }
-                            queryFinalized3.dispose();
-                            i6 = i7;
-                            j = j2;
-                        } catch (Exception e12) {
-                            e = e12;
-                            tL_attachMenuBots = tL_attachMenuBots2;
-                            j = 0;
-                        }
-                        ot6Var5.x1(tL_attachMenuBots, j, i6, true);
-                        return;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        sQLiteCursor = queryFinalized3;
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                case 17:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
-                        return;
-                    } catch (Exception unused2) {
-                        return;
-                    }
-                default:
-                    try {
-                        queryFinalized = r9.getMessagesStorage().b.queryFinalized("SELECT data, date FROM premium_promo", new Object[0]);
-                    } catch (Exception e13) {
-                        e = e13;
-                        tL_help_premiumPromo = null;
-                    }
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue3 = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue3 != null) {
-                                TLRPC.TL_help_premiumPromo TLdeserialize2 = TLRPC.TL_help_premiumPromo.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), true);
-                                byteBufferValue3.reuse();
-                                tL_help_premiumPromo3 = TLdeserialize2;
-                            }
-                            i8 = queryFinalized.intValue(1);
-                            tL_help_premiumPromo2 = tL_help_premiumPromo3;
-                        }
-                        queryFinalized.dispose();
-                        r5 = tL_help_premiumPromo2;
-                    } catch (Exception e14) {
-                        e = e14;
-                        TLRPC.TL_help_premiumPromo tL_help_premiumPromo4 = tL_help_premiumPromo3;
-                        sQLiteCursor3 = queryFinalized;
-                        tL_help_premiumPromo = tL_help_premiumPromo4;
-                        yc4.g(e, false);
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        r5 = tL_help_premiumPromo;
-                        r9.y1(r5, i8, true);
-                        return;
-                    } catch (Throwable th5) {
-                        th = th5;
-                        r5 = queryFinalized;
-                        if (r5 != 0) {
-                            r5.dispose();
-                        }
-                        throw th;
-                    }
-                    r9.y1(r5, i8, true);
-                    return;
-            }
-        } catch (Throwable th6) {
-            th = th6;
+    public final boolean b() {
+        Matrix matrix = this.r;
+        if (matrix != null && !matrix.isIdentity()) {
+            return false;
         }
+        Matrix matrix2 = this.B;
+        return (matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readFloat(z);
+        this.b = inputSerializedData.readFloat(z);
+        this.c = inputSerializedData.readFloat(z);
+        this.d = inputSerializedData.readFloat(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readFloat(z);
+        this.i = inputSerializedData.readInt32(z);
+        this.j = inputSerializedData.readInt32(z);
+        this.k = inputSerializedData.readInt32(z);
+        this.l = inputSerializedData.readBool(z);
+        this.m = inputSerializedData.readFloat(z);
+        this.o = inputSerializedData.readFloat(z);
+        float[] fArr = new float[9];
+        for (int i = 0; i < 9; i++) {
+            fArr[i] = inputSerializedData.readFloat(z);
+        }
+        Matrix matrix = new Matrix();
+        this.r = matrix;
+        matrix.setValues(fArr);
+        this.s = inputSerializedData.readInt32(z);
+        this.t = inputSerializedData.readInt32(z);
+        this.u = inputSerializedData.readBool(z);
+        this.v = inputSerializedData.readFloat(z);
+        if (inputSerializedData.readInt32(z) == 178403937) {
+            for (int i2 = 0; i2 < 9; i2++) {
+                fArr[i2] = inputSerializedData.readFloat(z);
+            }
+            Matrix matrix2 = new Matrix();
+            this.B = matrix2;
+            matrix2.setValues(fArr);
+        }
+        this.C = inputSerializedData.readBool(z);
+        this.z = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151577037);
+        outputSerializedData.writeFloat(this.a);
+        outputSerializedData.writeFloat(this.b);
+        outputSerializedData.writeFloat(this.c);
+        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeFloat(this.f);
+        outputSerializedData.writeInt32(this.i);
+        outputSerializedData.writeInt32(this.j);
+        outputSerializedData.writeInt32(this.k);
+        outputSerializedData.writeBool(this.l);
+        outputSerializedData.writeFloat(this.m);
+        outputSerializedData.writeFloat(this.o);
+        float[] fArr = new float[9];
+        Matrix matrix = this.r;
+        if (matrix != null) {
+            matrix.getValues(fArr);
+        } else {
+            for (int i = 0; i < 9; i++) {
+                fArr[i] = 0.0f;
+            }
+        }
+        for (int i2 = 0; i2 < 9; i2++) {
+            outputSerializedData.writeFloat(fArr[i2]);
+        }
+        outputSerializedData.writeInt32(this.s);
+        outputSerializedData.writeInt32(this.t);
+        outputSerializedData.writeBool(this.u);
+        outputSerializedData.writeFloat(this.v);
+        if (this.B == null) {
+            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+        } else {
+            outputSerializedData.writeInt32(178403937);
+            this.B.getValues(fArr);
+            for (int i3 = 0; i3 < 9; i3++) {
+                outputSerializedData.writeFloat(fArr[i3]);
+            }
+        }
+        outputSerializedData.writeBool(this.C);
+        outputSerializedData.writeInt32(this.z);
     }
 }

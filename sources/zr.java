@@ -2,28 +2,28 @@
 
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class zr extends a66 {
+public final class zr extends e76 {
     public final /* synthetic */ byte I;
 
     public zr(yf1 yf1Var) {
         this.I = (byte) 2;
     }
 
-    @Override // a66
-    public final int V0(ka9 ka9Var) {
+    @Override // e76
+    public final int V0(rb9 rb9Var) {
         switch (this.I) {
             case 4:
                 return 5000;
             case 12:
-                return gl.M(4000.0f);
+                return hl.M(4000.0f);
             default:
-                return super.V0(ka9Var);
+                return super.V0(rb9Var);
         }
     }
 
-    @Override // a66, y99
+    @Override // e76, fb9
     public final boolean e() {
         switch (this.I) {
             case 7:
@@ -33,26 +33,26 @@ public final class zr extends a66 {
         }
     }
 
-    @Override // y99
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
+    @Override // fb9
+    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
         switch (this.I) {
             case 2:
-                c66 c66Var = new c66(recyclerView.getContext(), 0);
-                c66Var.a = i;
-                v0(c66Var);
+                g76 g76Var = new g76(recyclerView.getContext(), 0);
+                g76Var.a = i;
+                v0(g76Var);
                 break;
             case 11:
-                rd8 rd8Var = new rd8(recyclerView.getContext());
-                rd8Var.a = i;
-                v0(rd8Var);
+                ze8 ze8Var = new ze8(recyclerView.getContext());
+                ze8Var.a = i;
+                v0(ze8Var);
                 break;
             default:
-                super.u0(recyclerView, ka9Var, i);
+                super.u0(recyclerView, rb9Var, i);
                 break;
         }
     }
 
-    @Override // a66, y99
+    @Override // e76, fb9
     public final boolean x0() {
         switch (this.I) {
             case 0:

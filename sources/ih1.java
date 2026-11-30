@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class ih1 extends View {
     public final /* synthetic */ byte a;
@@ -72,9 +72,9 @@ public final class ih1 extends View {
                 break;
             case 1:
                 super.onDraw(canvas);
-                g68 g68Var = (g68) eVar;
-                boolean z2 = g68Var.T;
-                float f7 = g68Var.Z;
+                n78 n78Var = (n78) eVar;
+                boolean z2 = n78Var.T;
+                float f7 = n78Var.Z;
                 if (z2) {
                     if (f7 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f7, paint);
@@ -85,14 +85,14 @@ public final class ih1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                g68Var.L.draw(canvas);
+                n78Var.L.draw(canvas);
                 canvas.restore();
                 break;
             default:
                 super.onDraw(canvas);
-                ftb ftbVar = (ftb) eVar;
-                boolean a = ftbVar.a.a();
-                float f8 = ftbVar.k2;
+                nub nubVar = (nub) eVar;
+                boolean a = nubVar.a.a();
+                float f8 = nubVar.k2;
                 if (a) {
                     if (f8 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f8, paint);
@@ -103,7 +103,7 @@ public final class ih1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                ftbVar.Q1.draw(canvas);
+                nubVar.Q1.draw(canvas);
                 canvas.restore();
                 break;
         }

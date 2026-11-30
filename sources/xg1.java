@@ -9,24 +9,24 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class xg1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ TLObject b;
     public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ gfc d;
+    public final /* synthetic */ ngc d;
 
-    public /* synthetic */ xg1(wza wzaVar, TLObject tLObject, TLRPC.TL_error tL_error, gfc gfcVar) {
+    public /* synthetic */ xg1(e1b e1bVar, TLObject tLObject, TLRPC.TL_error tL_error, ngc ngcVar) {
         this.b = tLObject;
         this.c = tL_error;
-        this.d = gfcVar;
+        this.d = ngcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        gfc gfcVar = this.d;
+        ngc ngcVar = this.d;
         TLRPC.TL_error tL_error = this.c;
         TLObject tLObject = this.b;
         switch (b) {
@@ -39,42 +39,42 @@ public final /* synthetic */ class xg1 implements Runnable {
                         LaunchActivity launchActivity = LaunchActivity.H1;
                         if (launchActivity == null || !launchActivity.isFinishing()) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                            String M0 = sc6.M0(R.string.AppName, null);
-                            hd hdVar = alertDialog$Builder.a;
-                            hdVar.S = M0;
+                            String M0 = xd6.M0(R.string.AppName, null);
+                            id idVar = alertDialog$Builder.a;
+                            idVar.S = M0;
                             HashMap hashMap = new HashMap();
-                            int i = pqb.L5;
-                            hashMap.put("info1", Integer.valueOf(pqb.w0(null, i, false)));
-                            hashMap.put("info2", Integer.valueOf(pqb.w0(null, i, false)));
-                            alertDialog$Builder.l(R.raw.not_available, 52, pqb.w0(null, i, false), hashMap);
-                            hdVar.X = true;
-                            hdVar.S = sc6.M0(2131752291, null);
-                            hdVar.U = sc6.M0(2131752407, null);
+                            int i = xrb.L5;
+                            hashMap.put("info1", Integer.valueOf(xrb.w0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(xrb.w0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, xrb.w0(null, i, false), hashMap);
+                            idVar.X = true;
+                            idVar.S = xd6.M0(2131752291, null);
+                            idVar.U = xd6.M0(2131752407, null);
                             b00.u(null, 2131751998, alertDialog$Builder, null);
                         }
                     }
-                    gfcVar.a(null);
+                    ngcVar.a(null);
                     break;
                 } else {
-                    gfcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    ngcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
                     break;
                 }
                 break;
             default:
                 if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    wza.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
-                    gfcVar.a(null);
+                    e1b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    ngcVar.a(null);
                     break;
                 } else {
-                    gfcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                    ngcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ xg1(TLObject tLObject, gfc gfcVar, TLRPC.TL_error tL_error) {
+    public /* synthetic */ xg1(TLObject tLObject, ngc ngcVar, TLRPC.TL_error tL_error) {
         this.b = tLObject;
-        this.d = gfcVar;
+        this.d = ngcVar;
         this.c = tL_error;
     }
 }

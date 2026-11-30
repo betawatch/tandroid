@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class vu extends View implements pob, dw {
-    public final wj5 a;
+public final class vu extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public int d;
     public int e;
     public TL_iv.PageBlock f;
 
-    public vu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public vu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -32,7 +32,7 @@ public final class vu extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.h(this.a, 18.0f, bwVar.k() + this.d);
+        return tn8.h(this.a, 18.0f, bwVar.m() + this.d);
     }
 
     @Override // dw
@@ -41,7 +41,7 @@ public final class vu extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, bwVar.l() + this.d);
+        return tn8.C(this.a, 18.0f, bwVar.n() + this.d);
     }
 
     @Override // dw
@@ -50,14 +50,14 @@ public final class vu extends View implements pob, dw {
         if (bwVar == null) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, bwVar.m() + this.d);
+        return tn8.C(this.a, 18.0f, bwVar.o() + this.d);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
-    @Override // pob
+    @Override // xpb
     public final void k(ArrayList arrayList) {
         bw bwVar = this.c;
         if (bwVar != null) {
@@ -70,7 +70,7 @@ public final class vu extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -79,7 +79,7 @@ public final class vu extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -111,24 +111,24 @@ public final class vu extends View implements pob, dw {
         vu vuVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        wj5 wj5Var = this.a;
-        wj5Var.getClass();
-        this.d = gl.M(18.0f);
-        wj5Var.getClass();
-        this.e = gl.M(8.0f);
+        al5 al5Var = this.a;
+        al5Var.getClass();
+        this.d = hl.M(18.0f);
+        al5Var.getClass();
+        this.e = hl.M(8.0f);
         TL_iv.PageBlock pageBlock = this.f;
         if (pageBlock != null) {
             TL_iv.RichText richText = pageBlock.text;
-            wj5 wj5Var2 = this.a;
-            int h = km8.h(wj5Var2, 36.0f, size);
+            al5 al5Var2 = this.a;
+            int h = tn8.h(al5Var2, 36.0f, size);
             TL_iv.PageBlock pageBlock2 = this.f;
             dx dxVar = this.b;
             vuVar = this;
-            bw n = o.n(wj5Var2, vuVar, null, richText, h, 0, pageBlock2, (dxVar == null || !dxVar.H) ? Layout.Alignment.ALIGN_NORMAL : c3b.a(), 0, this.b);
+            bw n = o.n(al5Var2, vuVar, null, richText, h, 0, pageBlock2, (dxVar == null || !dxVar.H) ? Layout.Alignment.ALIGN_NORMAL : i4b.a(), 0, this.b);
             vuVar.c = n;
             if (n != null) {
-                wj5Var.getClass();
-                i3 = vuVar.c.d.getHeight() + gl.M(16.0f);
+                al5Var.getClass();
+                i3 = vuVar.c.d.getHeight() + hl.M(16.0f);
                 bw bwVar = vuVar.c;
                 bwVar.s = vuVar.d;
                 bwVar.w = vuVar.e;

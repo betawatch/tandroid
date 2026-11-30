@@ -1,38 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eaa b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
+public final /* synthetic */ class a8a extends wt4 implements kt4 {
+    public static final a8a a = new a8a(2, d8a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-    public /* synthetic */ a8a(eaa eaaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = eaaVar;
-        this.c = j;
-        this.d = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        eaa eaaVar = this.b;
-        switch (b) {
-            case 0:
-                eaaVar.getMessagesController().t3(arrayList, j);
-                break;
-            case 1:
-                eaaVar.getMessagesController().t3(arrayList, j);
-                break;
-            default:
-                eaaVar.getMessagesController().t3(arrayList, j);
-                break;
-        }
+    @Override // kt4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = d8a.a;
+        return new e8a(((Number) obj).longValue(), (e8a) obj2, 0);
     }
 }

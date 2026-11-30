@@ -1,63 +1,138 @@
 // default package
 
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.TreeSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class p27 implements Comparator {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class p27 {
+    public final Context a;
+    public final String b;
 
-    public p27(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    public p27(Context context) {
+        this.b = Build.VERSION.SDK_INT > 28 ? "date_modified" : "datetaken";
+        this.a = context;
     }
 
-    public final int a(u27 u27Var) {
-        TLRPC.Document document = u27Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i >= Math.min(20, arrayList2.size())) {
-                        return -1;
-                    }
-                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                        return (arrayList2.size() - i) + 1000000;
-                    }
-                    i++;
-                }
-            } else {
-                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                    return i2 + 2000000;
-                }
-                i2++;
+    public final long[] a(Uri uri, boolean z) {
+        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
+        try {
+            if (query == null) {
+                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+            }
+            int count = query.getCount();
+            long[] jArr = new long[count];
+            int i = 0;
+            while (query.moveToNext() && i < count) {
+                int i2 = i + 1;
+                jArr[i] = (z ? 4294967296L : 0L) | (query.getInt(0) & 4294967295L);
+                i = i2;
+            }
+            if (i != count) {
+                jArr = Arrays.copyOf(jArr, i);
+            }
+            query.close();
+            return jArr;
+        } catch (Throwable th) {
+            if (query == null) {
+                throw th;
+            }
+            try {
+                query.close();
+                throw th;
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+                throw th;
             }
         }
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        u27 u27Var = (u27) obj;
-        u27 u27Var2 = (u27) obj2;
-        boolean K2 = y57.K2(u27Var.a, true);
-        if (K2 == y57.K2(u27Var2.a, true)) {
-            int a = a(u27Var);
-            int a2 = a(u27Var2);
-            if (a > a2) {
-                return -1;
+    public final cn3 b(String str, String[] strArr) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
+        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
+        return new cn3(arrayList.toArray(new ou4[0]), arrayList2.toArray(new ou4[0]), (Object) hashMap, (byte) 5);
+    }
+
+    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
+        int i;
+        int i2;
+        int i3;
+        String str2 = this.b;
+        int i4 = 8;
+        int i5 = 7;
+        int i6 = 6;
+        int i7 = 4;
+        int i8 = 2;
+        int i9 = 5;
+        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
+        try {
+            if (query == null) {
+                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
             }
-            if (a >= a2) {
-                return 0;
+            arrayList.ensureCapacity(arrayList.size() + query.getCount());
+            while (query.moveToNext()) {
+                String string = query.getString(3);
+                if (!TextUtils.isEmpty(string)) {
+                    int i10 = query.getInt(1);
+                    if (hashMap.containsKey(Integer.valueOf(i10))) {
+                        i = i8;
+                    } else {
+                        i = i8;
+                        hashMap.put(Integer.valueOf(i10), query.getString(i));
+                    }
+                    int i11 = query.getInt(0);
+                    int i12 = i7;
+                    long j = query.getLong(i12);
+                    if (z) {
+                        i3 = 0;
+                        i2 = i9;
+                    } else {
+                        i2 = i9;
+                        i3 = query.getInt(i2);
+                    }
+                    int i13 = i6;
+                    int i14 = i5;
+                    int i15 = i4;
+                    arrayList.add(new ou4(i11, i10, i3, z ? (int) (query.getLong(i2) / 1000) : 0, query.getInt(i13), query.getInt(i14), j, query.getLong(i15), string, z));
+                    i7 = i12;
+                    i8 = i;
+                    i9 = i2;
+                    i6 = i13;
+                    i5 = i14;
+                    i4 = i15;
+                }
             }
-        } else if (K2) {
-            return -1;
+            query.close();
+        } finally {
         }
-        return 1;
+    }
+
+    public final ob4 d() {
+        if (Build.VERSION.SDK_INT < 30) {
+            return null;
+        }
+        Context context = this.a;
+        TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
+        if (treeSet.size() != 1) {
+            return null;
+        }
+        String str = (String) treeSet.iterator().next();
+        String str2 = str + ":" + MediaStore.getVersion(context, str);
+        long generation = MediaStore.getGeneration(context, str);
+        ob4 ob4Var = new ob4();
+        ob4Var.a = str2;
+        ob4Var.b = generation;
+        return ob4Var;
     }
 }

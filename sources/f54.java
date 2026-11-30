@@ -1,29 +1,51 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class f54 implements wgb, j09 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public final class f54 implements wr3 {
+    public final vr3 a;
 
-    public f54(Executor executor) {
-        this.c = executor;
+    public f54(vr3 vr3Var) {
+        this.a = vr3Var;
     }
 
-    public final void a(uj4 uj4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(a73.class)) {
-                this.a.put(a73.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(a73.class)).put(uj4Var, executor);
-        }
+    @Override // wr3
+    public final UUID a() {
+        return p51.b;
+    }
+
+    @Override // wr3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // wr3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // wr3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // wr3
+    public final vr3 g() {
+        return this.a;
+    }
+
+    @Override // wr3
+    public final qs4 h() {
+        return null;
+    }
+
+    @Override // wr3
+    public final void c(zr3 zr3Var) {
+    }
+
+    @Override // wr3
+    public final void d(zr3 zr3Var) {
     }
 }

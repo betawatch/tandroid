@@ -1,7 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface zn3 {
-    void a(long j, long j2);
+public final class zn3 {
+    public final String a;
+    public final float b;
+    public final boolean c;
+
+    public zn3(String str, float f, boolean z) {
+        this.a = str;
+        this.b = f;
+        this.c = z;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append(String.format(Locale.US, " %.2f", Float.valueOf(this.b)));
+        sb.append(this.c ? " sure" : "");
+        return sb.toString();
+    }
 }

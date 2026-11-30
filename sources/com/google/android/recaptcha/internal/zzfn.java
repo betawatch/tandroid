@@ -1,28 +1,28 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-final class zzfn extends oib implements ft4 {
+final class zzfn extends vjb implements kt4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
     final /* synthetic */ zzfp zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfn(zzgr zzgrVar, zzfp zzfpVar, ix2 ix2Var) {
-        super(2, ix2Var);
+    public zzfn(zzgr zzgrVar, zzfp zzfpVar, kx2 kx2Var) {
+        super(2, kx2Var);
         this.zzc = zzgrVar;
         this.zzd = zzfpVar;
     }
 
     @Override // qf0
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        return new zzfn(this.zzc, this.zzd, ix2Var);
+    public final kx2 create(Object obj, kx2 kx2Var) {
+        return new zzfn(this.zzc, this.zzd, kx2Var);
     }
 
-    @Override // ft4
+    @Override // kt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfn) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbc.a);
+        return ((zzfn) create((fy2) obj, (kx2) obj2)).invokeSuspend(edc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x003c, code lost:
@@ -44,9 +44,9 @@ final class zzfn extends oib implements ft4 {
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zzb;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         if (i == 0) {
-            k0f.b(obj);
+            e2f.b(obj);
             zzgrVar = this.zzc;
             zzfp zzfpVar = this.zzd;
             this.zza = zzgrVar;
@@ -54,11 +54,11 @@ final class zzfn extends oib implements ft4 {
             obj = new zzhg(new zzez(zzfpVar, null));
         } else {
             if (i != 1) {
-                k0f.b(obj);
+                e2f.b(obj);
                 return (zzxn) obj;
             }
             zzgrVar = (zzgr) this.zza;
-            k0f.b(obj);
+            e2f.b(obj);
         }
         this.zza = null;
         this.zzb = 2;

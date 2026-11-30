@@ -1,33 +1,29 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class c9b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d9b b;
-    public final /* synthetic */ TL_stories.PeerStories c;
+    public final /* synthetic */ z9b b;
 
-    public /* synthetic */ c9b(d9b d9bVar, TL_stories.PeerStories peerStories, byte b) {
+    public /* synthetic */ c9b(z9b z9bVar, byte b) {
         this.a = b;
-        this.b = d9bVar;
-        this.c = peerStories;
+        this.b = z9bVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_stories.PeerStories peerStories = this.c;
-        d9b d9bVar = this.b;
+        z9b z9bVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < peerStories.stories.size(); i++) {
-                    d9bVar.l(fg3.n(peerStories.peer), peerStories.stories.get(i));
-                }
+                z9bVar.s = true;
+                z9bVar.l.edit().putBoolean("read_loaded", true).apply();
                 break;
+            case 1:
             default:
-                d9bVar.g(fg3.n(peerStories.peer), peerStories);
+                z9bVar.R = false;
+                z9bVar.S = null;
                 break;
         }
     }

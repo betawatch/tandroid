@@ -1,115 +1,67 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class hn2 implements vx2, Serializable {
-    public final vx2 a;
-    public final tx2 b;
+public final /* synthetic */ class hn2 implements kt4 {
+    public final /* synthetic */ byte a;
 
-    public hn2(tx2 tx2Var, vx2 vx2Var) {
-        vx2Var.getClass();
-        this.a = vx2Var;
-        this.b = tx2Var;
+    public /* synthetic */ hn2(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof hn2) {
-            hn2 hn2Var = (hn2) obj;
-            int i = 2;
-            hn2 hn2Var2 = hn2Var;
-            int i2 = 2;
-            while (true) {
-                vx2 vx2Var = hn2Var2.a;
-                hn2Var2 = vx2Var instanceof hn2 ? (hn2) vx2Var : null;
-                if (hn2Var2 == null) {
-                    break;
+    @Override // kt4
+    public final Object invoke(Object obj, Object obj2) {
+        in2 in2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                vx2 vx2Var = (vx2) obj2;
+                str.getClass();
+                vx2Var.getClass();
+                if (str.length() == 0) {
+                    return vx2Var.toString();
                 }
-                i2++;
-            }
-            hn2 hn2Var3 = this;
-            while (true) {
-                vx2 vx2Var2 = hn2Var3.a;
-                hn2Var3 = vx2Var2 instanceof hn2 ? (hn2) vx2Var2 : null;
-                if (hn2Var3 == null) {
-                    break;
+                return str + ", " + vx2Var;
+            case 1:
+                xx2 xx2Var = (xx2) obj;
+                vx2 vx2Var2 = (vx2) obj2;
+                xx2Var.getClass();
+                vx2Var2.getClass();
+                xx2 minusKey = xx2Var.minusKey(vx2Var2.getKey());
+                g34 g34Var = g34.a;
+                if (minusKey == g34Var) {
+                    return vx2Var2;
                 }
-                i++;
-            }
-            if (i2 == i) {
-                while (true) {
-                    tx2 tx2Var = this.b;
-                    if (!us5.a(hn2Var.get(tx2Var.getKey()), tx2Var)) {
-                        z = false;
-                        break;
+                ak2 ak2Var = ak2.b;
+                ay2 ay2Var = (ay2) minusKey.get(ak2Var);
+                if (ay2Var == null) {
+                    in2Var = new in2(vx2Var2, minusKey);
+                } else {
+                    xx2 minusKey2 = minusKey.minusKey(ak2Var);
+                    if (minusKey2 == g34Var) {
+                        return new in2(ay2Var, vx2Var2);
                     }
-                    vx2 vx2Var3 = this.a;
-                    if (!(vx2Var3 instanceof hn2)) {
-                        vx2Var3.getClass();
-                        tx2 tx2Var2 = (tx2) vx2Var3;
-                        z = us5.a(hn2Var.get(tx2Var2.getKey()), tx2Var2);
-                        break;
-                    }
-                    this = (hn2) vx2Var3;
+                    in2Var = new in2(ay2Var, new in2(vx2Var2, minusKey2));
                 }
-                if (z) {
-                    return true;
+                return in2Var;
+            case 2:
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((xx2) obj).plus((vx2) obj2);
+            case 4:
+                return ((xx2) obj).plus((vx2) obj2);
+            case 5:
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                return obj;
+            case 7:
+                if (obj == null) {
+                    return null;
                 }
-            }
+                fhc.d();
+                return null;
+            default:
+                return (cvb) obj;
         }
-        return false;
-    }
-
-    @Override // vx2
-    public final Object fold(Object obj, ft4 ft4Var) {
-        return ft4Var.invoke(this.a.fold(obj, ft4Var), this.b);
-    }
-
-    @Override // vx2
-    public final tx2 get(ux2 ux2Var) {
-        ux2Var.getClass();
-        while (true) {
-            tx2 tx2Var = this.b.get(ux2Var);
-            if (tx2Var != null) {
-                return tx2Var;
-            }
-            vx2 vx2Var = this.a;
-            if (!(vx2Var instanceof hn2)) {
-                return vx2Var.get(ux2Var);
-            }
-            this = (hn2) vx2Var;
-        }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override // vx2
-    public final vx2 minusKey(ux2 ux2Var) {
-        ux2Var.getClass();
-        tx2 tx2Var = this.b;
-        tx2 tx2Var2 = tx2Var.get(ux2Var);
-        vx2 vx2Var = this.a;
-        if (tx2Var2 != null) {
-            return vx2Var;
-        }
-        vx2 minusKey = vx2Var.minusKey(ux2Var);
-        return minusKey == vx2Var ? this : minusKey == d34.a ? tx2Var : new hn2(tx2Var, minusKey);
-    }
-
-    @Override // vx2
-    public final vx2 plus(vx2 vx2Var) {
-        vx2Var.getClass();
-        return vx2Var == d34.a ? this : (vx2) vx2Var.fold(this, new gn2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new gn2((byte) 0))) + ']';
     }
 }

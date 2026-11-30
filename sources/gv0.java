@@ -2,9 +2,9 @@
 
 import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gv0 implements ed {
+public final /* synthetic */ class gv0 implements fd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
     public final /* synthetic */ JsResult c;
@@ -15,8 +15,8 @@ public final /* synthetic */ class gv0 implements ed {
         this.c = jsResult;
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // fd
+    public final void u(id idVar, int i) {
         byte b = this.a;
         JsResult jsResult = this.c;
         boolean[] zArr = this.b;

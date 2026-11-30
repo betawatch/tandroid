@@ -1,34 +1,120 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kf4 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kg4 b;
+public final class kf4 extends ef4 {
+    public final /* synthetic */ lf4 F;
 
-    public /* synthetic */ kf4(kg4 kg4Var, byte b) {
-        this.a = b;
-        this.b = kg4Var;
-    }
-
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        kg4 kg4Var = this.b;
-        switch (b) {
-            case 0:
-                kg4Var.finishFragment();
-                break;
-            case 1:
-            case 3:
-                kg4Var.q0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
-            case 2:
-            default:
-                kg4Var.p0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kf4(lf4 lf4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = lf4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = hl.M(8.0f);
+        int i = xrb.e7;
+        int w0 = xrb.w0(null, i, false);
+        int w02 = xrb.w0(null, i, false);
+        int i2 = xrb.i6;
+        int v = xrb.v(w02, xrb.w0(null, i2, false));
+        Drawable i0 = xrb.i0(M, M, M, M, w0, v, v);
+        rsb M2 = vsb.M(i);
+        rsb p = vsb.p(i, i2);
+        frameLayout.setBackground(i0);
+        vsb.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new bf4(this, (byte) 0));
+        addView(frameLayout, rwe.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        xpa xpaVar = new xpa(activity);
+        this.b = xpaVar;
+        xpaVar.setTextSize(16);
+        int i3 = xrb.G6;
+        vsb.W(xpaVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        pqb pqbVar = new pqb();
+        pqbVar.a |= 256;
+        spannableString.setSpan(new qqb(pqbVar, 0), 0, spannableString.length(), 33);
+        xpaVar.l(spannableString, false);
+        xpaVar.setAlpha(1.0f);
+        frameLayout.addView(xpaVar, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        xpa xpaVar2 = new xpa(activity);
+        this.c = xpaVar2;
+        xpaVar2.setTextSize(16);
+        vsb.W(xpaVar2, i3, null);
+        xpaVar2.l(spannableString, false);
+        xpaVar2.setAlpha(0.0f);
+        frameLayout.addView(xpaVar2, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        vsb.s(imageView, xrb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(xd6.M0(2131754834, null));
+        imageView.setOnClickListener(new bf4(this, (byte) 1));
+        frameLayout.addView(imageView, rwe.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        df4 df4Var = new df4(activity);
+        this.e = df4Var;
+        addView(df4Var, rwe.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        xb xbVar = new xb(activity, (byte) 19);
+        this.f = xbVar;
+        xbVar.setGravity(17);
+        int i4 = xrb.Ji;
+        vsb.X(xbVar, i4, null);
+        xbVar.setBackground(xrb.Y(822083583, 8, 8));
+        xbVar.setTypeface(hl.o());
+        xbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new gn2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new yf3(hl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) xd6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new yf3(hl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        xbVar.setText(spannableStringBuilder);
+        xbVar.setOnClickListener(new bf4(this, (byte) 2));
+        xbVar.setAlpha(0.0f);
+        xbVar.setVisibility(8);
+        df4Var.addView(xbVar, rwe.e(-1, -1, 3));
+        xb xbVar2 = new xb(activity, (byte) 20);
+        this.h = xbVar2;
+        xbVar2.setGravity(17);
+        vsb.X(xbVar2, i4, null);
+        xbVar2.setBackground(xrb.Y(822083583, 8, 8));
+        xbVar2.setTypeface(hl.o());
+        xbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new gn2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new yf3(hl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) xd6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new yf3(hl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        xbVar2.setText(spannableStringBuilder2);
+        xbVar2.setOnClickListener(new bf4(this, (byte) 3));
+        xbVar2.setAlpha(0.0f);
+        xbVar2.setVisibility(8);
+        df4Var.addView(xbVar2, rwe.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        vsb.X(textView, i4, null);
+        textView.setBackground(xrb.Y(822083583, 8, 8));
+        textView.setTypeface(hl.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new x00(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        df4Var.addView(textView, rwe.c(-1.0f, -1));
     }
 }

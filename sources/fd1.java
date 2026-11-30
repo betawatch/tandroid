@@ -13,7 +13,7 @@ import java.util.Locale;
 import java.util.Set;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class fd1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,12 +22,12 @@ public final class fd1 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public fd1(kp9 kp9Var, gd1 gd1Var, n37 n37Var, j37 j37Var) {
+    public fd1(rq9 rq9Var, gd1 gd1Var, p47 p47Var, l47 l47Var) {
         this.a = (byte) 0;
-        this.e = kp9Var;
+        this.e = rq9Var;
         this.b = gd1Var;
-        this.c = n37Var;
-        this.d = j37Var;
+        this.c = p47Var;
+        this.d = l47Var;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
@@ -39,34 +39,34 @@ public final class fd1 implements Runnable {
     */
     private final void a() {
         String str;
-        fpf fpfVar;
-        g5f g5fVar = (g5f) this.b;
+        xqf xqfVar;
+        z6f z6fVar = (z6f) this.b;
         qx qxVar = (qx) this.c;
-        xoe xoeVar = (xoe) this.d;
+        pqe pqeVar = (pqe) this.d;
         String str2 = (String) this.e;
-        hba hbaVar = (hba) qxVar.c;
-        hbaVar.b = xoeVar;
-        p0f p0fVar = (p0f) hbaVar.a;
-        if (p0fVar != null) {
-            str = p0fVar.d;
-            int i = due.a;
+        nca ncaVar = (nca) qxVar.c;
+        ncaVar.b = pqeVar;
+        i2f i2fVar = (i2f) ncaVar.a;
+        if (i2fVar != null) {
+            str = i2fVar.d;
+            int i = wve.a;
             if (str != null) {
             }
         }
         str = "NA";
-        d0f d0fVar = new d0f();
-        d0fVar.a = g5fVar.a;
-        d0fVar.b = g5fVar.b;
-        synchronized (g5f.class) {
-            fpfVar = g5f.j;
-            if (fpfVar == null) {
-                uc6 a = e1e.a(Resources.getSystem().getConfiguration());
+        w1f w1fVar = new w1f();
+        w1fVar.a = z6fVar.a;
+        w1fVar.b = z6fVar.b;
+        synchronized (z6f.class) {
+            xqfVar = z6f.j;
+            if (xqfVar == null) {
+                zd6 a = j3e.a(Resources.getSystem().getConfiguration());
                 Object[] objArr = new Object[4];
                 int i2 = 0;
                 int i3 = 0;
                 while (i2 < a.a.size()) {
                     Locale locale = a.a.get(i2);
-                    j5 j5Var = rn2.a;
+                    j5 j5Var = sn2.a;
                     String languageTag = locale.toLanguageTag();
                     languageTag.getClass();
                     int i4 = i3 + 1;
@@ -85,20 +85,20 @@ public final class fd1 implements Runnable {
                     i2++;
                     i3 = i4;
                 }
-                fkf fkfVar = wmf.f;
-                fpfVar = i3 == 0 ? fpf.r : new fpf(i3, objArr);
-                g5f.j = fpfVar;
+                xlf xlfVar = oof.f;
+                xqfVar = i3 == 0 ? xqf.r : new xqf(i3, objArr);
+                z6f.j = xqfVar;
             }
         }
-        d0fVar.k = fpfVar;
-        d0fVar.g = Boolean.TRUE;
-        d0fVar.d = str;
-        d0fVar.c = str2;
-        d0fVar.e = g5fVar.f.isSuccessful() ? (String) g5fVar.f.getResult() : g5fVar.d.a();
-        d0fVar.i = 10;
-        d0fVar.j = Integer.valueOf(g5fVar.h);
-        qxVar.d = d0fVar;
-        g5fVar.c.a(qxVar);
+        w1fVar.k = xqfVar;
+        w1fVar.g = Boolean.TRUE;
+        w1fVar.d = str;
+        w1fVar.c = str2;
+        w1fVar.e = z6fVar.f.isSuccessful() ? (String) z6fVar.f.getResult() : z6fVar.d.a();
+        w1fVar.i = 10;
+        w1fVar.j = Integer.valueOf(z6fVar.h);
+        qxVar.d = w1fVar;
+        z6fVar.c.a(qxVar);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
@@ -110,34 +110,34 @@ public final class fd1 implements Runnable {
     */
     private final void b() {
         String str;
-        vmd vmdVar;
-        nbf nbfVar = (nbf) this.b;
+        nod nodVar;
+        fdf fdfVar = (fdf) this.b;
         qx qxVar = (qx) this.c;
-        s0f s0fVar = (s0f) this.d;
+        l2f l2fVar = (l2f) this.d;
         String str2 = (String) this.e;
         ep epVar = (ep) qxVar.c;
-        epVar.b = s0fVar;
-        r8f r8fVar = (r8f) epVar.a;
-        if (r8fVar != null) {
-            str = r8fVar.d;
-            int i = mif.a;
+        epVar.b = l2fVar;
+        jaf jafVar = (jaf) epVar.a;
+        if (jafVar != null) {
+            str = jafVar.d;
+            int i = ekf.a;
             if (str != null) {
             }
         }
         str = "NA";
-        d0f d0fVar = new d0f();
-        d0fVar.a = nbfVar.a;
-        d0fVar.b = nbfVar.b;
-        synchronized (nbf.class) {
-            vmdVar = nbf.k;
-            if (vmdVar == null) {
-                uc6 a = e1e.a(Resources.getSystem().getConfiguration());
+        w1f w1fVar = new w1f();
+        w1fVar.a = fdfVar.a;
+        w1fVar.b = fdfVar.b;
+        synchronized (fdf.class) {
+            nodVar = fdf.k;
+            if (nodVar == null) {
+                zd6 a = j3e.a(Resources.getSystem().getConfiguration());
                 Object[] objArr = new Object[4];
                 int i2 = 0;
                 int i3 = 0;
                 while (i2 < a.a.size()) {
                     Locale locale = a.a.get(i2);
-                    j5 j5Var = rn2.a;
+                    j5 j5Var = sn2.a;
                     String languageTag = locale.toLanguageTag();
                     languageTag.getClass();
                     int i4 = i3 + 1;
@@ -156,20 +156,20 @@ public final class fd1 implements Runnable {
                     i2++;
                     i3 = i4;
                 }
-                sjd sjdVar = dkd.f;
-                vmdVar = i3 == 0 ? vmd.r : new vmd(i3, objArr);
-                nbf.k = vmdVar;
+                kld kldVar = vld.f;
+                nodVar = i3 == 0 ? nod.r : new nod(i3, objArr);
+                fdf.k = nodVar;
             }
         }
-        d0fVar.k = vmdVar;
-        d0fVar.g = Boolean.TRUE;
-        d0fVar.d = str;
-        d0fVar.c = str2;
-        d0fVar.e = nbfVar.f.isSuccessful() ? (String) nbfVar.f.getResult() : nbfVar.d.a();
-        d0fVar.i = 10;
-        d0fVar.j = Integer.valueOf(nbfVar.h);
-        qxVar.d = d0fVar;
-        nbfVar.c.a(qxVar);
+        w1fVar.k = nodVar;
+        w1fVar.g = Boolean.TRUE;
+        w1fVar.d = str;
+        w1fVar.c = str2;
+        w1fVar.e = fdfVar.f.isSuccessful() ? (String) fdfVar.f.getResult() : fdfVar.d.a();
+        w1fVar.i = 10;
+        w1fVar.j = Integer.valueOf(fdfVar.h);
+        qxVar.d = w1fVar;
+        fdfVar.c.a(qxVar);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:8:0x0033, code lost:
@@ -184,118 +184,118 @@ public final class fd1 implements Runnable {
         byte b;
         Task task;
         String str;
-        ild ildVar;
-        uca ucaVar = null;
+        and andVar;
+        aea aeaVar = null;
         int i = 0;
         switch (this.a) {
             case 0:
-                hd1 hd1Var = (hd1) ((kp9) this.e).b;
-                n37 n37Var = (n37) this.c;
+                hd1 hd1Var = (hd1) ((rq9) this.e).b;
+                p47 p47Var = (p47) this.c;
                 gd1 gd1Var = (gd1) this.b;
                 if (gd1Var != null) {
                     hd1Var.Q = true;
                     gd1Var.b.c(false);
                     hd1Var.Q = false;
                 }
-                if (n37Var.isEnabled() && n37Var.hasSubMenu()) {
-                    ((j37) this.d).q(n37Var, null, 4);
+                if (p47Var.isEnabled() && p47Var.hasSubMenu()) {
+                    ((l47) this.d).q(p47Var, null, 4);
                     return;
                 }
                 return;
             case 1:
-                ljd ljdVar = (ljd) this.b;
-                nx6 nx6Var = (nx6) this.c;
-                nx6 nx6Var2 = (nx6) this.d;
+                dld dldVar = (dld) this.b;
+                oy6 oy6Var = (oy6) this.c;
+                oy6 oy6Var2 = (oy6) this.d;
                 v91 v91Var = (v91) this.e;
-                mld mldVar = ljdVar.a;
-                mldVar.getClass();
-                mf6 mf6Var = mld.i;
-                Set set = mldVar.b;
+                end endVar = dldVar.a;
+                endVar.getClass();
+                rg6 rg6Var = end.i;
+                Set set = endVar.b;
                 if (new HashSet(set).isEmpty()) {
-                    mf6Var.b("No need to prepare transfer without any callback", new Object[0]);
+                    rg6Var.b("No need to prepare transfer without any callback", new Object[0]);
                     v91Var.a();
                     return;
                 }
-                if (nx6Var.l != 1) {
-                    mf6Var.b("No need to prepare transfer when transferring from local", new Object[0]);
+                if (oy6Var.l != 1) {
+                    rg6Var.b("No need to prepare transfer when transferring from local", new Object[0]);
                     v91Var.a();
                     return;
                 }
-                dc9 a = mldVar.a();
+                kd9 a = endVar.a();
                 if (a == null || !a.h()) {
-                    mf6Var.b("No need to prepare transfer when there is no media session", new Object[0]);
+                    rg6Var.b("No need to prepare transfer when there is no media session", new Object[0]);
                     v91Var.a();
                     return;
                 }
-                mf6Var.b("Prepare route transfer for changing endpoint", new Object[0]);
-                if (nx6Var2.l == 0) {
-                    wcf.a(y8f.h0);
+                rg6Var.b("Prepare route transfer for changing endpoint", new Object[0]);
+                if (oy6Var2.l == 0) {
+                    oef.a(qaf.h0);
                     b = 1;
                 } else {
-                    b = CastDevice.b(nx6Var2.s) == null ? (byte) 3 : (byte) 2;
+                    b = CastDevice.b(oy6Var2.s) == null ? (byte) 3 : (byte) 2;
                 }
-                mldVar.e = b;
-                mldVar.g = v91Var;
-                mf6Var.b("notify transferring with type = %d", Integer.valueOf(b));
+                endVar.e = b;
+                endVar.g = v91Var;
+                rg6Var.b("notify transferring with type = %d", Integer.valueOf(b));
                 Iterator it = new HashSet(set).iterator();
                 while (it.hasNext()) {
-                    mue mueVar = (mue) it.next();
-                    byte b2 = mldVar.e;
-                    switch (mueVar.a) {
+                    fwe fweVar = (fwe) it.next();
+                    byte b2 = endVar.e;
+                    switch (fweVar.a) {
                         case 0:
-                            sze.j.b("onTransferring with type = %d", Integer.valueOf(b2));
-                            sze szeVar = (sze) mueVar.b;
-                            szeVar.i = true;
-                            szeVar.c();
-                            kbf b3 = szeVar.c.b(szeVar.g);
-                            yaf m = zaf.m(b3.d());
+                            l1f.j.b("onTransferring with type = %d", Integer.valueOf(b2));
+                            l1f l1fVar = (l1f) fweVar.b;
+                            l1fVar.i = true;
+                            l1fVar.c();
+                            cdf b3 = l1fVar.c.b(l1fVar.g);
+                            rcf m = scf.m(b3.d());
                             m.c();
-                            zaf.v((zaf) m.b, b2);
-                            b3.e((zaf) m.a());
-                            szeVar.a.a((mbf) b3.a(), 230);
+                            scf.v((scf) m.b, b2);
+                            b3.e((scf) m.a());
+                            l1fVar.a.a((edf) b3.a(), lq7.F3);
                             break;
                         default:
-                            rg8 rg8Var = new rg8(10);
-                            jm2 jm2Var = (jm2) mueVar.b;
-                            rg8Var.c = Boolean.valueOf(((fed) jm2Var.c).c == 2);
-                            jm2.K(jm2Var, new kpf(rg8Var));
-                            zof L = jm2Var.L();
-                            edd eddVar = new edd(new d00(b2));
-                            eddVar.c = L.h;
-                            L.c.add(eddVar);
+                            zh8 zh8Var = new zh8(10);
+                            km2 km2Var = (km2) fweVar.b;
+                            zh8Var.c = Boolean.valueOf(((xfd) km2Var.c).c == 2);
+                            km2.K(km2Var, new crf(zh8Var));
+                            rqf L = km2Var.L();
+                            wed wedVar = new wed(new d00(b2));
+                            wedVar.c = L.h;
+                            L.c.add(wedVar);
                             break;
                     }
                 }
-                mldVar.h = null;
-                vye.e("Must be called from the main thread.");
+                endVar.h = null;
+                r0f.e("Must be called from the main thread.");
                 if (a.w()) {
                     a.g = new TaskCompletionSource();
-                    dc9.k.b("create SessionState with cached mediaInfo and mediaStatus", new Object[0]);
+                    kd9.k.b("create SessionState with cached mediaInfo and mediaStatus", new Object[0]);
                     MediaInfo d = a.d();
-                    n17 e = a.e();
+                    o27 e = a.e();
                     if (d != null && e != null) {
                         Boolean bool = Boolean.TRUE;
                         long a2 = a.a();
-                        hv6 hv6Var = e.M;
+                        kw6 kw6Var = e.M;
                         double d2 = e.d;
                         if (Double.compare(d2, 2.0d) > 0 || Double.compare(d2, 0.5d) < 0) {
-                            kr5.i("playbackRate must be between PLAYBACK_RATE_MIN and PLAYBACK_RATE_MAX");
+                            wd6.i("playbackRate must be between PLAYBACK_RATE_MIN and PLAYBACK_RATE_MAX");
                             return;
                         }
-                        ucaVar = new uca(new ou6(d, hv6Var, bool, a2, d2, e.w, e.F, null, null, null, null, 0L), null);
+                        aeaVar = new aea(new qv6(d, kw6Var, bool, a2, d2, e.w, e.F, null, null, null, null, 0L), null);
                     }
                     TaskCompletionSource taskCompletionSource = a.g;
-                    if (ucaVar != null) {
-                        taskCompletionSource.setResult(ucaVar);
+                    if (aeaVar != null) {
+                        taskCompletionSource.setResult(aeaVar);
                     } else {
-                        taskCompletionSource.setException(new cgd());
+                        taskCompletionSource.setException(new uhd());
                     }
                     task = a.g.getTask();
                 } else {
-                    task = Tasks.forException(new cgd());
+                    task = Tasks.forException(new uhd());
                 }
-                task.addOnSuccessListener(new r29((Object) mldVar, (byte) 28)).addOnFailureListener(new dcd(mldVar, (byte) 1));
-                mldVar.c.postDelayed(mldVar.d, 10000L);
+                task.addOnSuccessListener(new eb9((Object) endVar, (byte) 25)).addOnFailureListener(new du8((Object) endVar, (byte) 29));
+                endVar.c.postDelayed(endVar.d, 10000L);
                 return;
             case 2:
                 a();
@@ -304,33 +304,33 @@ public final class fd1 implements Runnable {
                 b();
                 return;
             default:
-                fmf fmfVar = (fmf) this.b;
+                xnf xnfVar = (xnf) this.b;
                 qx qxVar = (qx) this.c;
-                ddf ddfVar = (ddf) this.d;
+                vef vefVar = (vef) this.d;
                 String str2 = (String) this.e;
-                f0c f0cVar = (f0c) qxVar.c;
-                f0cVar.b = ddfVar;
-                okf okfVar = (okf) f0cVar.a;
-                if (okfVar != null) {
-                    str = okfVar.d;
-                    int i2 = sje.a;
+                ie4 ie4Var = (ie4) qxVar.c;
+                ie4Var.b = vefVar;
+                gmf gmfVar = (gmf) ie4Var.a;
+                if (gmfVar != null) {
+                    str = gmfVar.d;
+                    int i2 = lle.a;
                     if (str != null) {
                         break;
                     }
                 }
                 str = "NA";
-                d0f d0fVar = new d0f();
-                d0fVar.a = fmfVar.a;
-                d0fVar.b = fmfVar.b;
-                synchronized (fmf.class) {
-                    ildVar = fmf.k;
-                    if (ildVar == null) {
-                        uc6 a3 = e1e.a(Resources.getSystem().getConfiguration());
+                w1f w1fVar = new w1f();
+                w1fVar.a = xnfVar.a;
+                w1fVar.b = xnfVar.b;
+                synchronized (xnf.class) {
+                    andVar = xnf.k;
+                    if (andVar == null) {
+                        zd6 a3 = j3e.a(Resources.getSystem().getConfiguration());
                         Object[] objArr = new Object[4];
                         int i3 = 0;
                         while (i < a3.a.size()) {
                             Locale locale = a3.a.get(i);
-                            j5 j5Var = rn2.a;
+                            j5 j5Var = sn2.a;
                             String languageTag = locale.toLanguageTag();
                             languageTag.getClass();
                             int i4 = i3 + 1;
@@ -349,19 +349,19 @@ public final class fd1 implements Runnable {
                             i++;
                             i3 = i4;
                         }
-                        ildVar = qhd.m(i3, objArr);
-                        fmf.k = ildVar;
+                        andVar = ijd.m(i3, objArr);
+                        xnf.k = andVar;
                     }
                 }
-                d0fVar.k = ildVar;
-                d0fVar.g = Boolean.TRUE;
-                d0fVar.d = str;
-                d0fVar.c = str2;
-                d0fVar.e = fmfVar.f.isSuccessful() ? (String) fmfVar.f.getResult() : fmfVar.d.a();
-                d0fVar.i = 10;
-                d0fVar.j = Integer.valueOf(fmfVar.h);
-                qxVar.d = d0fVar;
-                fmfVar.c.a(qxVar);
+                w1fVar.k = andVar;
+                w1fVar.g = Boolean.TRUE;
+                w1fVar.d = str;
+                w1fVar.c = str2;
+                w1fVar.e = xnfVar.f.isSuccessful() ? (String) xnfVar.f.getResult() : xnfVar.d.a();
+                w1fVar.i = 10;
+                w1fVar.j = Integer.valueOf(xnfVar.h);
+                qxVar.d = w1fVar;
+                xnfVar.c.a(qxVar);
                 return;
         }
     }

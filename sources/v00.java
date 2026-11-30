@@ -4,9 +4,9 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v00 implements zec {
+public final /* synthetic */ class v00 implements ggc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ i20 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class v00 implements zec {
         this.b = i20Var;
     }
 
-    @Override // zec
+    @Override // ggc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         i20 i20Var = this.b;
@@ -26,7 +26,7 @@ public final /* synthetic */ class v00 implements zec {
                 v7 v7Var = i20Var.Q1;
                 float floatValue = ((Float) obj).floatValue();
                 v7Var.getClass();
-                z.p0(true, (floatValue * 2.8f) + 0.2f);
+                z.o0(true, (floatValue * 2.8f) + 0.2f);
                 break;
             default:
                 i20Var.b2.setBackground(new BitmapDrawable((Bitmap) obj));

@@ -1,80 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class v49 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public int d;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-    public v49(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class v49 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final u49 c;
+    public static final u49 d;
+    public static final u49 e;
+    public static final u49 f;
+    public static final u49 g;
+    public static final u49 h;
+    public static final u49 i;
+    public static final u49 j;
+    public static final u49 k;
+    public static final u49 l;
+    public static final u49 m;
+    public static final u49 n;
+    public static final u49 o;
+    public static final u49 p;
+    public static final u49 q;
+    public static final u49 r;
+    public static final u49 s;
+    public static final u49 t;
 
-    public final v49 a(v49 v49Var, String str) {
-        v49 v49Var2;
-        long j;
-        String c = b5f.c(str, this.c);
-        if (v49Var == null) {
-            return null;
-        }
-        long j2 = v49Var.b;
-        if (!c.equals(b5f.c(str, v49Var.c))) {
-            return null;
-        }
-        long j3 = this.b;
-        if (j3 != -1) {
-            j = j2;
-            long j4 = this.a;
-            v49Var2 = null;
-            if (j4 + j3 == v49Var.a) {
-                return new v49(j4, j != -1 ? j3 + j : -1L, c);
-            }
-        } else {
-            v49Var2 = null;
-            j = j2;
-        }
-        if (j != -1) {
-            long j5 = v49Var.a;
-            if (j5 + j == this.a) {
-                return new v49(j5, j3 != -1 ? j + j3 : -1L, c);
-            }
-        }
-        return v49Var2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && v49.class == obj.getClass()) {
-            v49 v49Var = (v49) obj;
-            if (this.a == v49Var.a && this.b == v49Var.b && this.c.equals(v49Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.d;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-        this.d = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
-        sb.append(this.a);
-        sb.append(", length=");
-        return uv6.p(sb, this.b, ")");
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = w49.j(new DecelerateInterpolator(), 0, lq7.O3, lq7.O3, false);
+        d = w49.j(linearInterpolator, 0, lq7.O3, lq7.O3, false);
+        e = w49.j(new DecelerateInterpolator(), lq7.w3, lq7.O3, lq7.O3, false);
+        f = w49.j(new v43(0.7f, -0.6f, 0.4f, 1.0f), 0, lq7.d3, 560, false);
+        g = w49.j(new v43(0.7f, -0.6f, 0.4f, 1.0f), lq7.d3, 400, 560, true);
+        h = w49.j(new DecelerateInterpolator(), 0, lq7.f2, 560, false);
+        i = w49.j(new DecelerateInterpolator(), 210, 425, 560, false);
+        v43 v43Var = v43.h;
+        j = w49.j(v43Var, 0, lq7.q5, 560, false);
+        k = w49.j(v43Var, 40, lq7.q5, 560, false);
+        l = w49.j(new DecelerateInterpolator(), 0, lq7.Y3, 560, false);
+        m = w49.j(v43Var, 0, 460, 560, false);
+        n = w49.j(v43Var, 0, lq7.v5, 560, false);
+        o = w49.j(new DecelerateInterpolator(), lq7.f2, lq7.Y3, 560, false);
+        p = w49.j(new DecelerateInterpolator(), lq7.d3, 480, 560, false);
+        q = w49.j(v43Var, 60, lq7.q5, 560, false);
+        r = w49.j(v43Var, 90, 380, 560, false);
+        s = w49.j(v43Var, lq7.u1, 440, 560, false);
+        t = w49.j(new DecelerateInterpolator(), lq7.d3, 460, 560, false);
     }
 }

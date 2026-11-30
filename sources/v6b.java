@@ -1,175 +1,95 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class v6b extends da9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class v6b extends de0 implements hq7 {
+    public final int H;
+    public int I;
+    public String J;
 
-    public /* synthetic */ v6b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public v6b(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
-    @Override // da9
-    public final void a(RecyclerView recyclerView, int i) {
-        v89 v89Var;
-        hwc hwcVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                if (i == 0) {
-                    ((ftb) obj).t0 = false;
-                    break;
-                }
-                break;
-            case 3:
-                if (i == 1) {
-                    gl.u1(((mvb) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 4:
-                if (i == 1) {
-                    gl.u1(((rzb) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 6:
-                if (i == 1) {
-                    gl.u1(((jec) obj).U1.getEditText());
-                    break;
-                }
-                break;
-            case 7:
-                oec oecVar = (oec) obj;
-                ry9 ry9Var = oecVar.n1;
-                if (i == 0 && oecVar.A1) {
-                    if (gl.M(13.0f) + oecVar.x1 + oecVar.t0 < (gl.m << 1) && ry9Var.canScrollVertically(1) && (v89Var = (v89) ry9Var.L(0)) != null) {
-                        View view = v89Var.a;
-                        if (view.getTop() > 0) {
-                            ry9Var.z0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 8:
-                if (i == 1) {
-                    gl.u1(((UsersSelectActivity) obj).c);
-                    break;
-                }
-                break;
-            case 10:
-                if (i == 1 && (hwcVar = ((otc) obj).j0) != null) {
-                    hwcVar.a();
-                    break;
-                }
-                break;
-            case 13:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    gl.u1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                wallpapersListActivity.g0 = i != 0;
-                break;
+    @Override // hq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.y0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
+            }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00d0, code lost:
-    
-        if (r4.z() != false) goto L59;
-     */
-    @Override // da9
+    @Override // de0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        lq7.f(this.H).b(this, lq7.y0);
+    }
+
+    @Override // de0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        lq7.f(this.H).n(this, lq7.y0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        vna vnaVar;
-        ktc ktcVar;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((i7b) obj).V0();
-                break;
-            case 1:
-                ikb ikbVar = (ikb) obj;
-                fm0 fm0Var = ikbVar.Y;
-                if (!ikbVar.c.canScrollVertically(-1)) {
-                    vnaVar = ((e) ikbVar).simpleActionBar;
-                    break;
+    public final void v() {
+        TLRPC.Document document;
+        dkb d;
+        int i = this.H;
+        TLRPC.TL_messages_stickerSet q0 = qu6.d0(i).q0(this.J);
+        if (q0 == null) {
+            q0 = qu6.d0(i).o0(this.J);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.I;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? yp3.d(document.thumbs, xrb.c7, 0.2f, false) : null;
+                if (d != null) {
+                    d.e = 512;
+                    d.f = 512;
                 }
-                z = true;
-                fm0Var.a(z, true);
-                break;
-            case 2:
-                ftb ftbVar = (ftb) obj;
-                ftbVar.w0.k1();
-                ftbVar.t0 = true;
-                break;
-            case 5:
-                f2c f2cVar = (f2c) obj;
-                if (f2cVar.p0 && f2cVar.b0.M0() + 5 >= f2cVar.n0) {
-                    f2cVar.M(f2cVar.e0);
+                if (document == null) {
+                    o(mp5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
+                } else {
+                    this.a.f();
+                    qu6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
+                    return;
                 }
-                k2c k2cVar = f2cVar.w0;
-                if (k2cVar.t0) {
-                    if (i != 0 || i2 != 0) {
-                        gl.u1(k2cVar.q0.getSearchField());
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ((oec) obj).M0();
-                break;
-            case 9:
-                ((llc) obj).invalidate();
-                break;
-            case 10:
-                otc otcVar = (otc) obj;
-                if (i2 != 0 && recyclerView.getScrollState() == 1 && (ktcVar = otcVar.t0) != null && ktcVar.f) {
-                    ktcVar.d = true;
-                }
-                otcVar.W0();
-                break;
-            case 11:
-                int[] iArr = (int[]) obj;
-                iArr[0] = iArr[0] + i2;
-                break;
-            case 12:
-                hxc hxcVar = (hxc) obj;
-                if (hxcVar.a.J1) {
-                    gl.u1(hxcVar.O);
-                    break;
-                }
-                break;
-            case 13:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (wallpapersListActivity.G.getAdapter() == wallpapersListActivity.I) {
-                    int K0 = wallpapersListActivity.J.K0();
-                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.J.M0() - K0) + 1 : 0;
-                    if (abs > 0) {
-                        int A = wallpapersListActivity.J.A();
-                        if (abs != 0 && K0 + abs > A - 2) {
-                            yyc yycVar = wallpapersListActivity.I;
-                            if (!yycVar.f && yycVar.s == 0) {
-                                yycVar.F(yycVar.h, yycVar.r, true);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+            }
+        }
+        document = null;
+        d = document != null ? yp3.d(document.thumbs, xrb.c7, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
         }
     }
 }

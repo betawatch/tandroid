@@ -1,38 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class dmb {
+    public static final dmb a;
+    public static final dmb b;
+    public static final dmb c;
+    public static final /* synthetic */ dmb[] d;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class dmb extends ReplacementSpan {
-    public float a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Paint d;
-
-    public dmb(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    static {
+        dmb dmbVar = new dmb("LEFT", 0);
+        a = dmbVar;
+        dmb dmbVar2 = new dmb("CENTER", 1);
+        b = dmbVar2;
+        dmb dmbVar3 = new dmb("RIGHT", 2);
+        c = dmbVar3;
+        d = new dmb[]{dmbVar, dmbVar2, dmbVar3};
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        float M = gl.M(19.0f);
-        paint.setColor(this.c);
-        float f3 = M / 2.0f;
-        canvas.drawRoundRect(f, f2 - f3, f + this.a + gl.M(11.33f), f2 + f3, f3, f3, this.d);
-        canvas.drawText(this.b, gl.O(5.66f) + f, i5 - gl.M(6.0f), paint);
+    public static dmb valueOf(String str) {
+        return (dmb) Enum.valueOf(dmb.class, str);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = gl.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    public static dmb[] values() {
+        return (dmb[]) d.clone();
     }
 }

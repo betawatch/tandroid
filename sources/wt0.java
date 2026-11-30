@@ -7,12 +7,12 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public abstract class wt0 implements ap7, ag0, ey0 {
+public abstract class wt0 implements hq7, ag0, ey0 {
     public static void l(int i, long j) {
         TL_bots.BotInfo botInfo;
-        TLRPC.UserFull Y1 = ce7.s1(i).Y1(j);
+        TLRPC.UserFull Y1 = ef7.s1(i).Y1(j);
         if (Y1 == null || (botInfo = Y1.bot_info) == null) {
             return;
         }
@@ -23,7 +23,7 @@ public abstract class wt0 implements ap7, ag0, ey0 {
             int i2 = 0;
             while (true) {
                 if (i2 >= size) {
-                    str = sc6.M0(2131753083, null);
+                    str = xd6.M0(2131753083, null);
                     break;
                 }
                 TLRPC.BotCommand botCommand = arrayList.get(i2);
@@ -42,8 +42,8 @@ public abstract class wt0 implements ap7, ag0, ey0 {
             return;
         }
         if (!(S instanceof cv1) || ((cv1) S).a() != j) {
-            S.presentFragment(cv1.ga(j));
+            S.presentFragment(cv1.fa(j));
         }
-        gl.e3(new am0(i, j, (byte) 1), 150L);
+        hl.e3(new am0(i, j, (byte) 1), 150L);
     }
 }

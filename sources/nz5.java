@@ -1,46 +1,20 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class nz5 {
+    public static final /* synthetic */ nz5[] a = {new nz5("PUBLIC", 0), new nz5("PROTECTED", 1), new nz5("INTERNAL", 2), new nz5("PRIVATE", 3)};
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class nz5 extends cv1 {
-    public final /* synthetic */ yz5 Kd;
+    /* JADX INFO: Fake field, exist only in values array */
+    nz5 EF5;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nz5(yz5 yz5Var) {
-        super(null);
-        this.Kd = yz5Var;
+    public static nz5 valueOf(String str) {
+        return (nz5) Enum.valueOf(nz5.class, str);
     }
 
-    @Override // cv1
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override // cv1, nz1
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, yr5
-    public final Activity getParentActivity() {
-        return gl.X(this.Kd.getContext());
-    }
-
-    @Override // cv1, org.telegram.ui.ActionBar.e
-    public final kqb getResourceProvider() {
-        return this.Kd.A1;
-    }
-
-    @Override // cv1, nz1
-    public final TLRPC.User h() {
-        return pdc.h(this.currentAccount).f();
-    }
-
-    @Override // cv1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    public static nz5[] values() {
+        return (nz5[]) a.clone();
     }
 }

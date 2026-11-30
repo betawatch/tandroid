@@ -1,119 +1,102 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ng5 extends y1 {
-    public final /* synthetic */ byte a;
-    public final hk0 b;
-    public final Serializable c;
+public final class ng5 extends ay2 implements he3 {
+    public final Handler c;
+    public final boolean d;
+    public final ng5 e;
 
-    public ng5() {
-        this.a = (byte) 1;
-        this.b = new jq5();
-        this.c = new ArrayList();
+    public ng5(Handler handler, boolean z) {
+        this.c = handler;
+        this.d = z;
+        this.e = z ? this : new ng5(handler, true);
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                break;
+    @Override // he3
+    public final rp3 a(long j, kwb kwbVar, xx2 xx2Var) {
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(kwbVar, j)) {
+            return new mg5(this, kwbVar, (byte) 0);
+        }
+        f(xx2Var, kwbVar);
+        return tp7.a;
+    }
+
+    @Override // he3
+    public final void b(long j, xa1 xa1Var) {
+        avd avdVar = new avd(xa1Var, this, (byte) 5);
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(avdVar, j)) {
+            xa1Var.u(new x23(this, avdVar, (byte) 3));
+        } else {
+            f(xa1Var.e, avdVar);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
-    @Override // y1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                do {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                    }
-                    StringBuilder sb = new StringBuilder();
-                    for (i = 0; i < size + 1; i++) {
-                        sb.append((CharSequence) arrayList.get(i));
-                        sb.append('\n');
-                    }
-                    ((jq5) this.b).g = sb.toString();
-                    break;
-                } while (i2 == -1);
-                StringBuilder sb2 = new StringBuilder();
-                while (i < size + 1) {
-                }
-                ((jq5) this.b).g = sb2.toString();
-                break;
+    @Override // ay2
+    public final void c(xx2 xx2Var, Runnable runnable) {
+        if (this.c.post(runnable)) {
+            return;
         }
+        f(xx2Var, runnable);
     }
 
-    @Override // y1
-    public final hk0 e() {
-        byte b = this.a;
-        hk0 hk0Var = this.b;
-        switch (b) {
-            case 0:
-                return (mg5) hk0Var;
-            default:
-                return (jq5) hk0Var;
-        }
+    @Override // ay2
+    public final boolean d(xx2 xx2Var) {
+        return (this.d && xt5.a(Looper.myLooper(), this.c.getLooper())) ? false : true;
     }
 
-    @Override // y1
-    public final void g(sq5 sq5Var) {
-        switch (this.a) {
-            case 0:
-                sq5Var.a((String) this.c, (mg5) this.b);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ng5)) {
+            return false;
         }
+        ng5 ng5Var = (ng5) obj;
+        return ng5Var.c == this.c && ng5Var.d == this.d;
     }
 
-    @Override // y1
-    public final zk2 h(wp3 wp3Var) {
-        switch (this.a) {
-            case 0:
-                return null;
-            default:
-                if (wp3Var.g >= 4) {
-                    return new zk2(-1, wp3Var.c + 4, false);
-                }
-                if (wp3Var.h) {
-                    return zk2.a(wp3Var.e);
-                }
-                return null;
+    public final void f(xx2 xx2Var, Runnable runnable) {
+        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
+        ix5 ix5Var = (ix5) xx2Var.get(sh5.c);
+        if (ix5Var != null) {
+            ix5Var.cancel(cancellationException);
         }
+        cd3 cd3Var = op3.a;
+        cc3.c.c(xx2Var, runnable);
     }
 
-    public ng5(int i, String str) {
-        this.a = (byte) 0;
-        mg5 mg5Var = new mg5();
-        this.b = mg5Var;
-        mg5Var.g = i;
-        this.c = str;
+    public final int hashCode() {
+        return System.identityHashCode(this.c) ^ (this.d ? 1231 : 1237);
+    }
+
+    @Override // ay2
+    public final String toString() {
+        ng5 ng5Var;
+        String str;
+        cd3 cd3Var = op3.a;
+        ng5 ng5Var2 = il6.a;
+        if (this == ng5Var2) {
+            str = "Dispatchers.Main";
+        } else {
+            try {
+                ng5Var = ng5Var2.e;
+            } catch (UnsupportedOperationException unused) {
+                ng5Var = null;
+            }
+            str = this == ng5Var ? "Dispatchers.Main.immediate" : null;
+        }
+        if (str != null) {
+            return str;
+        }
+        String handler = this.c.toString();
+        return this.d ? se4.p(handler, ".immediate") : handler;
     }
 }

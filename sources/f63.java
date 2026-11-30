@@ -1,55 +1,41 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.content.Context;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class f63 extends g63 {
-    public final /* synthetic */ byte g;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class f63 implements x8d {
+    public Context a;
 
-    public f63() {
-        this.g = (byte) 0;
-        this.b.put(pqb.d6, -14537933);
-        this.b.put(pqb.h5, -14537933);
-        this.b.put(pqb.a7, -13616313);
-        this.b.put(pqb.e7, -14142917);
-        this.b.put(pqb.f7, -8090220);
-        this.b.put(pqb.Ti, -14142917);
-        this.b.put(pqb.G8, -13616313);
-        this.b.put(pqb.H8, -14733761);
-        this.b.put(pqb.F8, -1);
-        this.b.put(pqb.E8, -1);
-        this.b.put(pqb.wj, -231982259);
-        this.b.put(pqb.v6, -11683585);
-        this.b.put(pqb.u6, -10637330);
-        this.b.put(pqb.W6, -12692893);
-        this.b.put(pqb.i7, -15033089);
+    public f63(Context context) {
+        this.a = context;
     }
 
-    @Override // g63
-    public final void k() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(pqb.d7, 352321535);
-                break;
-            case 2:
-                sparseIntArray.append(pqb.h5, -14671840);
-                break;
-            case 3:
-                int i = pqb.a7;
-                int i2 = pqb.h5;
-                sparseIntArray.put(i, h(i2));
-                sparseIntArray.put(pqb.d7, -15264235);
-                sparseIntArray.put(pqb.Oe, pqb.p1(0.45f, -1));
-                sparseIntArray.put(pqb.i5, 352321535);
-                sparseIntArray.put(pqb.zf, h(i2));
-                break;
+    @Override // b9d
+    public final Object a() {
+        return this.a;
+    }
+
+    public final g63 b() {
+        Context context = this.a;
+        if (context == null) {
+            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
         }
-    }
-
-    public /* synthetic */ f63(byte b) {
-        this.g = b;
+        g63 g63Var = new g63();
+        g63Var.a = dq3.a(pid.a);
+        rs5 rs5Var = new rs5(context);
+        g63Var.b = rs5Var;
+        g63Var.c = dq3.a(new wn4((Object) rs5Var, (Object) new l23(rs5Var, (byte) 0), (byte) 12));
+        rs5 rs5Var2 = g63Var.b;
+        g63Var.d = new du8((Object) rs5Var2, (byte) 9);
+        j09 a = dq3.a(new ao4(g63Var.d, dq3.a(new l23(rs5Var2, (byte) 1)), (byte) 21));
+        g63Var.e = a;
+        obf obfVar = new obf((byte) 25);
+        rs5 rs5Var3 = g63Var.b;
+        er9 er9Var = new er9((Object) rs5Var3, (Object) a, (Object) obfVar, (byte) 3);
+        j09 j09Var = g63Var.a;
+        j09 j09Var2 = g63Var.c;
+        g63Var.f = dq3.a(new er9((Object) new km2(j09Var, j09Var2, er9Var, a, a, (byte) 4), (Object) new m1c(rs5Var3, j09Var2, a, er9Var, j09Var, a, a), (Object) new a3d(j09Var, a, er9Var, a, (byte) 19), (byte) 10));
+        return g63Var;
     }
 }

@@ -1,105 +1,178 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.PointF;
 import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class xmc extends jpc {
-    private final Path s;
-    public final RectF w;
-    public uo x;
-    public final /* synthetic */ enc y;
+public final class xmc implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public static final int[] f = new int[2];
+    public static final RectF h = new RectF();
+    public static final float[] n = new float[2];
+    public final View a;
+    public ViewTreeObserver b;
+    public boolean c;
+    public final WeakHashMap d = new WeakHashMap();
+    public final RectF e = new RectF();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xmc(Activity activity, boolean z, enc encVar) {
-        super(activity);
-        this.y = encVar;
-        this.c = new on(null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        gl.f2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public xmc(View view) {
+        this.a = view;
+        view.addOnAttachStateChangeListener(this);
+        a();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        enc encVar = this.y;
-        if (!encVar.E0 || getAlpha() == 0.0f) {
-            super.dispatchDraw(canvas);
-            return;
+    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
+        RectF rectF = h;
+        boolean c = c(view, viewGroup, rectF);
+        if (c) {
+            pointF.x = rectF.left;
+            pointF.y = rectF.top;
         }
-        float scaleX = encVar.d0.getScaleX() * encVar.d0.getWidth();
-        float scaleY = encVar.d0.getScaleY() * encVar.d0.getHeight();
-        float x = encVar.d0.getX() + ((encVar.d0.getWidth() - scaleX) / 2.0f);
-        float y = encVar.d0.getY() + ((encVar.d0.getHeight() - scaleY) / 2.0f);
-        canvas.save();
-        this.s.rewind();
-        RectF rectF = this.w;
-        rectF.set(x, y, scaleX + x, scaleY + y);
-        float M = gl.M(4.0f);
-        this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-        this.s.close();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        return c;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        enc encVar = this.y;
-        if (encVar.G0 || encVar.E0) {
+    public static boolean c(View view, View view2, RectF rectF) {
+        float f2 = 0.0f;
+        View view3 = view;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
+        while (view3 != null && view3 != view2) {
+            f3 += view3.getX();
+            f4 += view3.getY();
+            Object parent = view3.getParent();
+            if (!(parent instanceof View)) {
+                break;
+            }
+            view3 = (View) parent;
+            f3 -= view3.getScrollX();
+            f4 -= view3.getScrollY();
+        }
+        if (view3 != view2) {
+            if (view3 != null) {
+                float f5 = 0.0f;
+                while (view2 != view3) {
+                    float x = view2.getX() + f2;
+                    float y = view2.getY() + f5;
+                    Object parent2 = view2.getParent();
+                    if (parent2 instanceof View) {
+                        view2 = (View) parent2;
+                        f5 = y - view2.getScrollY();
+                        f2 = x - view2.getScrollX();
+                    }
+                }
+                float[] fArr = n;
+                fArr[0] = f2;
+                fArr[1] = f5;
+                f3 -= fArr[0];
+                f4 -= fArr[1];
+            }
             return false;
         }
-        int keyCode = keyEvent.getKeyCode();
-        if (keyCode == 4 && keyEvent.getAction() == 1) {
-            encVar.g();
-            return true;
-        }
-        if ((keyCode != 25 && keyCode != 24) || encVar.p0 != 15 || (sharedState = VoIPService.getSharedState()) == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        sharedState.stopRinging();
+        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
         return true;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.y.l1) {
-            return;
+    public final void a() {
+        ViewTreeObserver viewTreeObserver;
+        View view = this.a;
+        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
+            this.b = viewTreeObserver;
+            if (this.c) {
+                return;
+            }
+            viewTreeObserver.addOnPreDrawListener(this);
+            this.c = true;
         }
-        super.draw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT < 33 || this.x != null) {
-            return;
+    public final void d(View view, ViewGroup viewGroup, vmc vmcVar, boolean z) {
+        wmc wmcVar = new wmc(viewGroup, vmcVar);
+        wmcVar.d = z;
+        WeakHashMap weakHashMap = this.d;
+        List list = (List) weakHashMap.get(view);
+        if (list == null) {
+            list = new ArrayList(1);
+            weakHashMap.put(view, list);
         }
-        this.x = t4.j(this, new pmc(this.y, (byte) 14));
+        list.add(wmcVar);
+        RectF rectF = this.e;
+        c(view, viewGroup, rectF);
+        wmcVar.c.set(rectF);
+        if (!this.c) {
+            a();
+        }
+        if (z) {
+            new er9(view, this);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        uo uoVar;
-        if (Build.VERSION.SDK_INT >= 33 && (uoVar = this.x) != null) {
-            t4.l(this, uoVar);
-            this.x = null;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
+        ViewTreeObserver viewTreeObserver2 = this.b;
+        if (viewTreeObserver != viewTreeObserver2) {
+            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+            a();
         }
-        super.onDetachedFromWindow();
+        WeakHashMap weakHashMap = this.d;
+        if (!weakHashMap.isEmpty()) {
+            for (Map.Entry entry : weakHashMap.entrySet()) {
+                View view = (View) entry.getKey();
+                List<wmc> list = (List) entry.getValue();
+                if (view != null && list != null) {
+                    for (wmc wmcVar : list) {
+                        boolean z = wmcVar.d;
+                        RectF rectF = wmcVar.c;
+                        ViewGroup viewGroup = wmcVar.a;
+                        RectF rectF2 = this.e;
+                        if (z) {
+                            int[] iArr = f;
+                            view.getLocationOnScreen(iArr);
+                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
+                            viewGroup.getLocationOnScreen(iArr);
+                            rectF2.offset(-iArr[0], -iArr[1]);
+                        } else if (c(view, viewGroup, rectF2)) {
+                        }
+                        if (!wmcVar.e || !rectF2.equals(rectF)) {
+                            rectF.set(rectF2);
+                            wmcVar.e = true;
+                            try {
+                                wmcVar.b.a(view, new RectF(rectF2));
+                            } catch (Throwable unused) {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        a();
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (view == this.a) {
+            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+        }
     }
 }

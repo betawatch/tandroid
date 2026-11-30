@@ -11,29 +11,29 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class of1 extends wf1 {
-    public final wxc h0;
-    public final /* synthetic */ yf1 i0;
+    public final ozc n0;
+    public final /* synthetic */ yf1 o0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public of1(yf1 yf1Var, Context context) {
         super(yf1Var, context);
-        this.i0 = yf1Var;
-        this.h0 = new wxc();
+        this.o0 = yf1Var;
+        this.n0 = new ozc();
     }
 
-    @Override // jpa
+    @Override // rqa
     public final void T(Drawable drawable) {
-        if (drawable instanceof pi7) {
-            ((pi7) drawable).o();
+        if (drawable instanceof sj7) {
+            ((sj7) drawable).o();
         }
-        wxc wxcVar = this.h0;
-        j05 c = wxcVar.c(drawable);
-        wxcVar.a(c);
-        Typeface typeface = gl.a;
-        yf1 yf1Var = this.i0;
+        ozc ozcVar = this.n0;
+        e15 c = ozcVar.c(drawable);
+        ozcVar.a(c);
+        Typeface typeface = hl.a;
+        yf1 yf1Var = this.o0;
         yf1Var.a.a = c;
         mz1 mz1Var = yf1Var.X;
         if (mz1Var != null) {
@@ -43,11 +43,11 @@ public final class of1 extends wf1 {
 
     @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        si4 si4Var = si4.f;
-        if (si4Var == null || !si4Var.a) {
+        zi4 zi4Var = zi4.f;
+        if (zi4Var == null || !zi4Var.a) {
             return super.dispatchTouchEvent(motionEvent);
         }
-        tb0 tb0Var = (tb0) si4.r().d;
+        tb0 tb0Var = (tb0) zi4.t().d;
         if (tb0Var == null) {
             return true;
         }
@@ -55,17 +55,17 @@ public final class of1 extends wf1 {
         return true;
     }
 
-    @Override // jpa, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        y57 y57Var = MediaController.z().v0;
-        if (y57Var == null || !y57Var.g4() || y57Var.T == 0) {
+        a77 a77Var = MediaController.z().v0;
+        if (a77Var == null || !a77Var.g4() || a77Var.T == 0) {
             return;
         }
-        long B0 = y57.B0(y57Var.k);
-        yf1 yf1Var = this.i0;
+        long B0 = a77.B0(a77Var.k);
+        yf1 yf1Var = this.o0;
         if (B0 == (-yf1Var.f.id)) {
-            MediaController.z().t0(yf1Var.M0(false), yf1Var.f0, yf1Var.e0, true);
+            MediaController.z().s0(yf1Var.M0(false), yf1Var.f0, yf1Var.e0, true);
         }
     }
 
@@ -73,7 +73,7 @@ public final class of1 extends wf1 {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
     /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
     /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // jpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // rqa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -94,7 +94,7 @@ public final class of1 extends wf1 {
         int childCount = getChildCount();
         int i12 = 0;
         while (true) {
-            yf1 yf1Var = this.i0;
+            yf1 yf1Var = this.o0;
             if (i12 >= childCount) {
                 yf1Var.g1();
                 R();
@@ -109,7 +109,7 @@ public final class of1 extends wf1 {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & ep7.w1;
+                int i14 = i13 & lq7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -134,7 +134,7 @@ public final class of1 extends wf1 {
                             i9 = layoutParams.bottomMargin;
                         }
                         if (childAt == yf1Var.I) {
-                            int M = gl.M(24.0f);
+                            int M = hl.M(24.0f);
                             aVar2 = ((e) yf1Var).actionBar;
                             if (aVar2.getVisibility() == 0) {
                                 aVar3 = ((e) yf1Var).actionBar;
@@ -186,10 +186,10 @@ public final class of1 extends wf1 {
         a aVar4;
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
-        yf1 yf1Var = this.i0;
-        j05 j05Var = yf1Var.a.a;
-        if (j05Var instanceof k05) {
-            ((k05) j05Var).b(size, size2);
+        yf1 yf1Var = this.o0;
+        e15 e15Var = yf1Var.a.a;
+        if (e15Var instanceof f15) {
+            ((f15) e15Var).b(size, size2);
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();
@@ -208,7 +208,7 @@ public final class of1 extends wf1 {
                 aVar4 = ((e) yf1Var).actionBar;
                 if (childAt != aVar4) {
                     if (childAt == yf1Var.w || childAt == yf1Var.n) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), View.MeasureSpec.getSize(i2)) + (yf1Var.e << 1), TLObject.FLAG_30));
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(hl.M(10.0f), View.MeasureSpec.getSize(i2)) + (yf1Var.e << 1), TLObject.FLAG_30));
                     } else if (childAt == yf1Var.I) {
                         childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(paddingTop, TLObject.FLAG_30));
                     } else {

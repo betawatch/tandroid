@@ -1,11 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class uzd {
-    public static eq2 a() {
-        eq2 eq2Var = new eq2(true);
-        eq2Var.y(null);
-        return eq2Var;
+public final class uzd extends c4 {
+    public static final Parcelable.Creator<uzd> CREATOR = new xyd((byte) 2);
+    public final int a;
+    public final ArrayList b;
+
+    public uzd(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.p(parcel, 3, this.b);
+        u2f.s(parcel, r);
     }
 }

@@ -1,96 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.text.TextUtils;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class nva extends xga {
-    public final /* synthetic */ kxa U2;
+public final /* synthetic */ class nva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sya b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nva(kxa kxaVar, Context context, String str, String str2, kqb kqbVar) {
-        super(context, null, null, str, null, false, str2, null, false, false, true, null, kqbVar);
-        this.U2 = kxaVar;
-        this.V1 = true;
+    public /* synthetic */ nva(sya syaVar, String str, byte b) {
+        this.a = b;
+        this.b = syaVar;
+        this.c = str;
     }
 
-    @Override // xga
-    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            e31 j = j();
-            if (ej6Var.m() == 1) {
-                long j2 = ej6Var.j(0);
-                if (j2 == pdc.h(this.a).n) {
-                    w21 G = j.G(R.raw.saved_messages, 5000, gl.T2(sc6.a0(null, null, 2131748632, new Object[0])));
-                    G.s = false;
-                    G.u = true;
-                    G.j();
-                } else {
-                    int i2 = this.a;
-                    if (j2 < 0) {
-                        w21 G2 = j.G(R.raw.forward, 5000, gl.T2(sc6.a0(null, null, 2131748636, tL_forumTopic != null ? tL_forumTopic.title : ce7.s1(i2).M0(Long.valueOf(-j2)).title)));
-                        G2.s = false;
-                        G2.u = true;
-                        G2.j();
-                    } else {
-                        w21 G3 = j.G(R.raw.forward, 5000, gl.T2(sc6.a0(null, null, 2131748636, ce7.s1(i2).X1(Long.valueOf(j2)).first_name)));
-                        G3.s = false;
-                        G3.u = true;
-                        G3.j();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                sya syaVar = this.b;
+                String str = this.c;
+                n01.w(syaVar.getContext(), ef7.s1(syaVar.a).l4.P1.f + str, false);
+                break;
+            case 1:
+                sya syaVar2 = this.b;
+                String str2 = this.c;
+                n01.w(syaVar2.getContext(), ef7.s1(syaVar2.a).l4.P1.f + str2, false);
+                break;
+            case 2:
+                sya syaVar3 = this.b;
+                String str3 = this.c;
+                n01.w(syaVar3.getContext(), ef7.s1(syaVar3.a).l4.P1.f + str3, false);
+                break;
+            case 3:
+                sya syaVar4 = this.b;
+                String str4 = this.c;
+                n01.w(syaVar4.getContext(), ef7.s1(syaVar4.a).l4.P1.f + str4, false);
+                break;
+            case 4:
+                sya syaVar5 = this.b;
+                String str5 = this.c;
+                long j = syaVar5.S1;
+                syaVar5.f2.setLoading(false);
+                if (!TextUtils.isEmpty(str5)) {
+                    syaVar5.dismiss();
+                    e Q = LaunchActivity.Q();
+                    if (Q != null) {
+                        if (Q instanceof cv1) {
+                            cv1 cv1Var = (cv1) Q;
+                            if (cv1Var.a() == j) {
+                                e31.b0(cv1Var).I(R.raw.gift, xd6.M0(2131744745, null), hl.T2(xd6.a0(null, null, 2131744743, ig3.s(j)))).k(true);
+                                break;
+                            }
+                        }
+                        lq7 f = lq7.f(syaVar5.a);
+                        Long valueOf = Long.valueOf(j);
+                        Boolean bool = Boolean.FALSE;
+                        f.k(6, valueOf, bool);
+                        lq7.f(syaVar5.a).k(5, Long.valueOf(j), bool);
+                        cv1 fa = cv1.fa(j);
+                        fa.whenFullyVisible(new yaa(syaVar5, fa, (byte) 21));
+                        Q.presentFragment(fa);
+                        break;
                     }
+                } else {
+                    syaVar5.A2(0, true, null);
+                    break;
                 }
-            } else {
-                w21 Q = j.Q(R.raw.forward, 36, gl.T2(sc6.G(ej6Var.m(), "LinkSharedToManyChats", Integer.valueOf(ej6Var.m()))));
-                Q.s = false;
-                Q.u = true;
-                Q.j();
-            }
-            try {
-                this.c.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override // xga
-    public final void N0(View view) {
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity != null) {
-            ceb b = view instanceof aha ? eeb.b((aha) view) : null;
-            ArrayList arrayList = new ArrayList();
-            kxa kxaVar = this.U2;
-            y57 y57Var = kxaVar.C2;
-            byte b2 = 1;
-            if (y57Var != null) {
-                arrayList.add(y57Var);
-            } else {
-                if (!(kxaVar.s1() instanceof TL_stars.TL_starGiftUnique)) {
-                    return;
-                }
-                long e = pdc.h(kxaVar.a).e();
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) kxaVar.s1();
-                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                tL_messageService.peer_id = ce7.s1(kxaVar.a).y1(e);
-                tL_messageService.from_id = ce7.s1(kxaVar.a).y1(e);
-                tL_messageService.date = ConnectionsManager.getInstance(kxaVar.a).getCurrentTime();
-                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
-                tL_messageActionStarGiftUnique.gift = tL_starGiftUnique;
-                tL_messageActionStarGiftUnique.upgrade = true;
-                tL_messageService.action = tL_messageActionStarGiftUnique;
-                y57 y57Var2 = new y57(kxaVar.a, tL_messageService, false, false);
-                y57Var2.K5();
-                arrayList.add(y57Var2);
-            }
-            jeb D = jeb.D(launchActivity, kxaVar.a);
-            D.S = new bu1(kxaVar, D, view, b2);
-            D.U(b, rab.x(arrayList));
+                break;
+            case 5:
+                sya syaVar6 = this.b;
+                hl.g(this.c);
+                w21 k = syaVar6.j().k(false);
+                k.u = true;
+                k.j();
+                break;
+            case 6:
+                sya syaVar7 = this.b;
+                String str6 = this.c;
+                syaVar7.dismiss();
+                n01.u(syaVar7.getContext(), "https://" + ef7.s1(syaVar7.a).N2 + "/" + str6);
+                break;
+            case 7:
+                sya syaVar8 = this.b;
+                String str7 = this.c;
+                n01.w(syaVar8.getContext(), ef7.s1(syaVar8.a).l4.P1.f + str7, false);
+                break;
+            default:
+                sya syaVar9 = this.b;
+                String str8 = this.c;
+                n01.w(syaVar9.getContext(), ef7.s1(syaVar9.a).l4.P1.f + str8, false);
+                break;
         }
     }
 }

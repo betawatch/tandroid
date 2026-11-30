@@ -1,57 +1,101 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class rn7 extends da9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ vn7 b;
-    public final /* synthetic */ wn7 c;
-    public final /* synthetic */ zn7 d;
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 rn7, still in use, count: 1, list:
+  (r0v0 rn7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 rn7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class rn7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF15(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(10),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(15),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(16),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(17),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(18),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(19),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF236(100);
 
-    public rn7(zn7 zn7Var, int i, vn7 vn7Var, wn7 wn7Var) {
-        this.d = zn7Var;
-        this.a = i;
-        this.b = vn7Var;
-        this.c = wn7Var;
+    public static final SparseArray a;
+
+    static {
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r6);
+        sparseArray.put(17, r4);
+        sparseArray.put(18, r2);
+        sparseArray.put(19, r6);
     }
 
-    @Override // da9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            zn7 zn7Var = this.d;
-            tn7[] tn7VarArr = zn7Var.X;
-            int i2 = this.a;
-            tn7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (zn7Var.getParentActivity() != null) {
-                    gl.u1(zn7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (zn7Var.M && TextUtils.isEmpty(zn7Var.Q)) {
-                zn7Var.i0();
-            }
-        }
+    public rn7(int i) {
     }
 
-    @Override // da9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        zn7 zn7Var = this.d;
-        int i3 = this.a;
-        if (i3 != 2) {
-            zn7Var.T0();
-        }
-        wn7 wn7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.f3.M0() >= r1.g3.E.size() - 5 && !wn7Var.n) {
-                zn7Var.B0(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            zn7Var.C0(wn7Var);
-        }
-        zn7Var.S0(i3);
-        zn7Var.F0(i3);
+    public static rn7 valueOf(String str) {
+        return (rn7) Enum.valueOf(rn7.class, str);
+    }
+
+    public static rn7[] values() {
+        return (rn7[]) b.clone();
     }
 }

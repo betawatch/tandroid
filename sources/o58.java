@@ -1,34 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o58 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z58 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-    public /* synthetic */ o58(z58 z58Var, byte b) {
-        this.a = b;
-        this.b = z58Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class o58 implements f68 {
+    public final /* synthetic */ p a;
+
+    public o58(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z58 z58Var = this.b;
-        switch (b) {
-            case 0:
-                if (z58Var.H) {
-                    z58Var.b.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                z58Var.h();
-                break;
-            default:
-                int i = z58.r0;
-                z58Var.h();
-                break;
-        }
+    @Override // f68
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override // f68
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.G0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override // f68
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override // f68
+    public final void b() {
     }
 }

@@ -1,24 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public enum tg7 implements ry8 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
+public final /* synthetic */ class tg7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    tg7(int i) {
-        this.a = i;
+    public /* synthetic */ tg7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // ry8
-    public final int a() {
-        return this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((uh7) obj).C1(i4, i3, i2, i);
+                break;
+            default:
+                zqb zqbVar = (zqb) obj;
+                zqbVar.J = null;
+                zqbVar.h = i4;
+                zqbVar.n = i3;
+                zqbVar.e = i2;
+                zqbVar.f = i;
+                zqbVar.g();
+                zqbVar.requestLayout();
+                break;
+        }
     }
 }

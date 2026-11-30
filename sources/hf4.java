@@ -1,57 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hf4 implements ed, b99 {
+public final /* synthetic */ class hf4 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kg4 b;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ hf4(kg4 kg4Var, byte b) {
+    public /* synthetic */ hf4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = kg4Var;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // b99
-    public final boolean e(int i, View view) {
-        kg4 kg4Var = this.b;
-        bg4 bg4Var = (bg4) kg4Var.Q.get(i);
-        if (bg4Var == null || !(view instanceof mdc)) {
-            return false;
-        }
-        mdc mdcVar = (mdc) view;
-        kg4Var.A0(bg4Var, mdcVar.getName(), mdcVar.getCurrentObject(), bg4Var.g);
-        return true;
-    }
-
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        kg4 kg4Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                kg4Var.u0();
+                hl.d3(new l(editTextBoldCursor, (byte) 1));
                 break;
             case 1:
-            default:
-                kg4Var.finishFragment();
+                editTextBoldCursor.requestFocus();
+                hl.F3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
                 break;
             case 2:
-                hd hdVar2 = null;
-                if (kg4Var.getParentActivity() != null) {
-                    hd hdVar3 = new hd(3, null, kg4Var.getParentActivity());
-                    hdVar3.j0 = false;
-                    hdVar3.show();
-                    hdVar2 = hdVar3;
-                }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = kg4Var.r.a;
-                kg4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new vw3(kg4Var, hdVar2, (byte) 2));
+                editTextBoldCursor.requestFocus();
+                hl.F3(editTextBoldCursor);
                 break;
-            case 3:
-                kg4Var.u0();
+            default:
+                hl.d3(new l(editTextBoldCursor, (byte) 7));
                 break;
         }
     }

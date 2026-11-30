@@ -1,36 +1,58 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class z27 extends yo {
-    public final /* synthetic */ f37 c;
+public final class z27 extends k37 {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ Object F;
 
-    public z27(f37 f37Var) {
-        this.c = f37Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z27(qu0 qu0Var, qu0 qu0Var2, FrameLayout frameLayout, long j) {
+        super(qu0Var2, frameLayout, j, true);
+        this.F = qu0Var;
     }
 
-    @Override // yo
-    public final int i(int i) {
-        f37 f37Var = this.c;
-        v27 v27Var = f37Var.f;
-        if (i == 0) {
-            return 100;
+    @Override // k37
+    public final void f(String str, boolean z, boolean z2) {
+        a aVar;
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (!z2) {
+                    super.f(str, z, z2);
+                    break;
+                } else {
+                    aVar = ((e) ((qu0) obj)).actionBar;
+                    aVar.setSearchFieldText("");
+                    break;
+                }
+            default:
+                qz1 qz1Var = (qz1) obj;
+                u6b u6bVar = qz1Var.Q1;
+                if (!this.e.isEmpty()) {
+                    if (!z2) {
+                        super.f(str, z, z2);
+                        break;
+                    } else {
+                        qz1Var.v1.L.setText("");
+                        break;
+                    }
+                } else if (u6bVar.getVisibility() != 4) {
+                    u6bVar.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        int i2 = i - 1;
-        Object J = v27Var.J(i2);
-        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-            return 100;
-        }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (v27Var.I() != null || v27Var.V != null) {
-            i = i2;
-        }
-        y27 y27Var = f37Var.d;
-        y27Var.z1();
-        return y27Var.R.get(i);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z27(qz1 qz1Var, e eVar, ex0 ex0Var, long j) {
+        super(eVar, ex0Var, j, false);
+        this.F = qz1Var;
     }
 }

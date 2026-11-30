@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -38,9 +38,9 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 b1Var.dismiss();
                 break;
             case 1:
-                ju3 ju3Var = b1Var.x2;
-                gl.u1(ju3Var.d);
-                b1Var.F2 = ju3Var.getText().toString();
+                nu3 nu3Var = b1Var.x2;
+                hl.u1(nu3Var.d);
+                b1Var.F2 = nu3Var.getText().toString();
                 b1Var.v1();
                 b1Var.u1(true);
                 b1Var.m1();
@@ -67,8 +67,8 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 break;
             case 5:
                 final b1 b1Var2 = this.b;
-                gv5 I = gv5.I(b1Var2.c, b1Var2.J0, view);
-                I.i0 = gl.M(450.0f);
+                jw5 I = jw5.I(b1Var2.c, b1Var2.J0, view);
+                I.i0 = hl.M(450.0f);
                 I.t = false;
                 I.j0 = true;
                 I.s = (short) 51;
@@ -79,27 +79,27 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 LinearLayout linearLayout2 = new LinearLayout(b1Var2.getContext());
                 linearLayout2.setOrientation(1);
                 scrollView.addView(linearLayout2);
-                int min = Math.min(gl.M(468.0f), gl.M(48.0f) + (gl.q.y / 2));
+                int min = Math.min(hl.M(468.0f), hl.M(48.0f) + (hl.q.y / 2));
                 I.c0 = true;
-                int v0 = pqb.v0(pqb.E8, b1Var2.J0);
-                int v02 = pqb.v0(pqb.F8, b1Var2.J0);
+                int v0 = xrb.v0(xrb.E8, b1Var2.J0);
+                int v02 = xrb.v0(xrb.F8, b1Var2.J0);
                 LinearLayout linearLayout3 = new LinearLayout(b1Var2.getContext());
                 linearLayout3.setOrientation(1);
                 FrameLayout frameLayout = new FrameLayout(b1Var2.getContext());
                 ImageView imageView = new ImageView(b1Var2.getContext());
                 imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 imageView.setImageResource(R.drawable.msg_search);
-                int p1 = pqb.p1(0.45f, v0);
+                int p1 = xrb.p1(0.45f, v0);
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                 imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
-                frameLayout.addView(imageView, que.d(18, 18.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(imageView, rwe.d(18, 18.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(b1Var2.getContext());
                 editTextBoldCursor.setTextSize(1, 16.0f);
                 editTextBoldCursor.setTextColor(v0);
-                editTextBoldCursor.setHintText(sc6.M0(2131745556, null));
-                editTextBoldCursor.setHintColor(pqb.p1(0.45f, v0));
-                editTextBoldCursor.setCursorColor(pqb.v0(pqb.Fi, b1Var2.J0));
-                editTextBoldCursor.setCursorSize(gl.M(18.0f));
+                editTextBoldCursor.setHintText(xd6.M0(2131745556, null));
+                editTextBoldCursor.setHintColor(xrb.p1(0.45f, v0));
+                editTextBoldCursor.setCursorColor(xrb.v0(xrb.Fi, b1Var2.J0));
+                editTextBoldCursor.setCursorSize(hl.M(18.0f));
                 editTextBoldCursor.setCursorWidth(1.5f);
                 editTextBoldCursor.setBackground(null);
                 editTextBoldCursor.setPadding(0, 0, 0, 0);
@@ -109,35 +109,35 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 editTextBoldCursor.setImeOptions(268435459);
                 editTextBoldCursor.setGravity(19);
                 editTextBoldCursor.setOnEditorActionListener(new j(editTextBoldCursor, (byte) 0));
-                frameLayout.addView(editTextBoldCursor, que.d(-1, -1.0f, ep7.D1, 42.0f, 0.0f, 40.0f, 0.0f));
+                frameLayout.addView(editTextBoldCursor, rwe.d(-1, -1.0f, lq7.D1, 42.0f, 0.0f, 40.0f, 0.0f));
                 ImageView imageView2 = new ImageView(b1Var2.getContext());
                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
                 imageView2.setImageResource(R.drawable.ic_close_white);
-                imageView2.setColorFilter(new PorterDuffColorFilter(pqb.p1(0.75f, v02), mode));
-                imageView2.setBackground(pqb.f0(pqb.p1(0.12f, v0), 1, -1));
-                imageView2.setContentDescription(sc6.M0(2131752056, null));
+                imageView2.setColorFilter(new PorterDuffColorFilter(xrb.p1(0.75f, v02), mode));
+                imageView2.setBackground(xrb.f0(xrb.p1(0.12f, v0), 1, -1));
+                imageView2.setContentDescription(xd6.M0(2131752056, null));
                 imageView2.setVisibility(8);
                 imageView2.setOnClickListener(new k(editTextBoldCursor, (byte) 0));
-                frameLayout.addView(imageView2, que.d(36, 36.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-                linearLayout3.addView(frameLayout, que.o(-1, 48));
+                frameLayout.addView(imageView2, rwe.d(36, 36.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+                linearLayout3.addView(frameLayout, rwe.o(-1, 48));
                 View view2 = new View(b1Var2.getContext());
-                view2.setBackgroundColor(pqb.p1(0.1f, v0));
-                linearLayout3.addView(view2, new LinearLayout.LayoutParams(-1, Math.max(1, gl.M(0.66f))));
+                view2.setBackgroundColor(xrb.p1(0.1f, v0));
+                linearLayout3.addView(view2, new LinearLayout.LayoutParams(-1, Math.max(1, hl.M(0.66f))));
                 linearLayout3.addView(scrollView, new LinearLayout.LayoutParams(-1, 0, 1.0f));
                 TextView textView = new TextView(b1Var2.getContext());
                 textView.setTextSize(1, 15.0f);
-                textView.setTextColor(pqb.p1(0.5f, v0));
+                textView.setTextColor(xrb.p1(0.5f, v0));
                 textView.setGravity(17);
-                textView.setText(sc6.M0(2131747890, null));
+                textView.setText(xd6.M0(2131747890, null));
                 textView.setVisibility(8);
-                linearLayout2.addView(textView, que.o(-1, 96));
-                I.r(linearLayout3, new LinearLayout.LayoutParams(gl.M(196.0f), min));
+                linearLayout2.addView(textView, rwe.o(-1, 96));
+                I.r(linearLayout3, new LinearLayout.LayoutParams(hl.M(196.0f), min));
                 I.p = new l(editTextBoldCursor, (byte) 0);
                 I.o(false);
                 a1 a1Var = new a1(b1Var2.getContext(), b1Var2.a, 1, true, b1Var2.J0);
-                a1Var.setPadding(gl.M(6.0f), gl.M(6.0f), gl.M(6.0f), gl.M(6.0f));
+                a1Var.setPadding(hl.M(6.0f), hl.M(6.0f), hl.M(6.0f), hl.M(6.0f));
                 a1Var.setRoundRadius(12);
-                String M0 = sc6.M0(2131754952, null);
+                String M0 = xd6.M0(2131754952, null);
                 m mVar = new m(b1Var2, a1Var, (byte) 0);
                 x0 x0Var = a1Var.c;
                 int childCount = x0Var.getChildCount();
@@ -146,7 +146,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 z0Var.updateColors();
                 z0Var.a("❌", M0, null);
                 z0Var.setOnClickListener(new w0(mVar, childCount, (byte) 1));
-                x0Var.addView(z0Var, que.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() == 1 ? 0 : -1, 1.0f, ep7.D1));
+                x0Var.addView(z0Var, rwe.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() == 1 ? 0 : -1, 1.0f, lq7.D1));
                 ArrayList arrayList = b1Var2.r2.b;
                 int size = arrayList.size();
                 int i = 0;
@@ -161,7 +161,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 } else {
                     a1Var.c(0, false);
                 }
-                I.r(a1Var, new LinearLayout.LayoutParams(gl.M(84.0f), min));
+                I.r(a1Var, new LinearLayout.LayoutParams(hl.M(84.0f), min));
                 ViewParent parent = linearLayout3.getParent();
                 while (parent != null && !(parent instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
                     parent = parent.getParent();
@@ -175,41 +175,41 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 if (actionBarPopupWindow$ActionBarPopupWindowLayout != null && actionBarPopupWindow$ActionBarPopupWindowLayout2 != null) {
                     actionBarPopupWindow$ActionBarPopupWindowLayout.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
                     LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-                    layoutParams.leftMargin = (gl.M(8.0f) - actionBarPopupWindow$ActionBarPopupWindowLayout.getPadding().right) - actionBarPopupWindow$ActionBarPopupWindowLayout2.getPadding().left;
+                    layoutParams.leftMargin = (hl.M(8.0f) - actionBarPopupWindow$ActionBarPopupWindowLayout.getPadding().right) - actionBarPopupWindow$ActionBarPopupWindowLayout2.getPadding().left;
                     actionBarPopupWindow$ActionBarPopupWindowLayout2.setLayoutParams(layoutParams);
                 }
-                ArrayList n = r7c.n(null);
-                ArrayList m = r7c.m();
+                ArrayList n = y8c.n(null);
+                ArrayList m = y8c.m();
                 int childCount2 = linearLayout2.getChildCount();
                 if (TextUtils.isEmpty(b1Var2.n2)) {
                     linearLayout = linearLayout2;
                 } else {
                     linearLayout = linearLayout2;
-                    b1Var2.Z0(I, linearLayout, true, i6c.F0(i6c.K0(b1Var2.n2, null, null)), null);
+                    b1Var2.Z0(I, linearLayout, true, p7c.F0(p7c.K0(b1Var2.n2, null, null)), null);
                 }
                 int size2 = n.size();
                 int i2 = 0;
                 while (i2 < size2) {
                     Object obj2 = n.get(i2);
                     i2++;
-                    final k7c k7cVar = (k7c) obj2;
-                    if (!TextUtils.equals(k7cVar.a, b1Var2.n2)) {
+                    final r8c r8cVar = (r8c) obj2;
+                    if (!TextUtils.equals(r8cVar.a, b1Var2.n2)) {
                         final byte b2 = 0;
-                        b1Var2.Z0(I, linearLayout, false, k7cVar.b, new Runnable() { // from class: n
+                        b1Var2.Z0(I, linearLayout, false, r8cVar.b, new Runnable() { // from class: n
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b3 = b2;
-                                k7c k7cVar2 = k7cVar;
+                                r8c r8cVar2 = r8cVar;
                                 b1 b1Var3 = b1Var2;
                                 switch (b3) {
                                     case 0:
                                         b1Var3.b1();
-                                        b1Var3.n2 = k7cVar2.a;
+                                        b1Var3.n2 = r8cVar2.a;
                                         b1Var3.m1();
                                         break;
                                     default:
                                         b1Var3.b1();
-                                        b1Var3.n2 = k7cVar2.a;
+                                        b1Var3.n2 = r8cVar2.a;
                                         b1Var3.m1();
                                         break;
                                 }
@@ -219,34 +219,34 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 }
                 View j8Var = new j8(b1Var2.getContext(), b1Var2.J0);
                 j8Var.setTag(R.id.fit_width_tag, 1);
-                linearLayout.addView(j8Var, que.o(-1, 8));
+                linearLayout.addView(j8Var, rwe.o(-1, 8));
                 int childCount3 = linearLayout.getChildCount();
                 int size3 = m.size();
                 int i3 = 0;
                 final b1 b1Var3 = b1Var2;
-                gv5 gv5Var = I;
+                jw5 jw5Var = I;
                 while (i3 < size3) {
                     int i4 = i3 + 1;
-                    final k7c k7cVar2 = (k7c) m.get(i3);
-                    boolean equals = TextUtils.equals(k7cVar2.a, b1Var3.n2);
-                    String str = k7cVar2.b;
+                    final r8c r8cVar2 = (r8c) m.get(i3);
+                    boolean equals = TextUtils.equals(r8cVar2.a, b1Var3.n2);
+                    String str = r8cVar2.b;
                     int i5 = size3;
                     final byte b3 = 1;
                     Runnable runnable = new Runnable() { // from class: n
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b32 = b3;
-                            k7c k7cVar22 = k7cVar2;
+                            r8c r8cVar22 = r8cVar2;
                             b1 b1Var32 = b1Var3;
                             switch (b32) {
                                 case 0:
                                     b1Var32.b1();
-                                    b1Var32.n2 = k7cVar22.a;
+                                    b1Var32.n2 = r8cVar22.a;
                                     b1Var32.m1();
                                     break;
                                 default:
                                     b1Var32.b1();
-                                    b1Var32.n2 = k7cVar22.a;
+                                    b1Var32.n2 = r8cVar22.a;
                                     b1Var32.m1();
                                     break;
                             }
@@ -254,44 +254,44 @@ public final /* synthetic */ class b implements View.OnClickListener {
                     };
                     LinearLayout linearLayout4 = linearLayout;
                     b1 b1Var4 = b1Var3;
-                    gv5 gv5Var2 = gv5Var;
-                    b1Var4.Z0(gv5Var2, linearLayout4, equals, str, runnable);
+                    jw5 jw5Var2 = jw5Var;
+                    b1Var4.Z0(jw5Var2, linearLayout4, equals, str, runnable);
                     linearLayout = linearLayout4;
-                    gv5Var = gv5Var2;
+                    jw5Var = jw5Var2;
                     size3 = i5;
                     b1Var3 = b1Var4;
                     i3 = i4;
                 }
                 editTextBoldCursor.addTextChangedListener(new a0(imageView2, childCount2, childCount3, linearLayout, m, textView, scrollView));
-                gv5Var.c0();
+                jw5Var.c0();
                 break;
             case 6:
                 b1Var.q2 = !b1Var.q2;
                 b1Var.m1();
                 if (view instanceof LinearLayout) {
                     LinearLayout linearLayout5 = (LinearLayout) view;
-                    if (linearLayout5.getChildAt(0) instanceof xg2) {
-                        ((xg2) linearLayout5.getChildAt(0)).a(b1Var.q2, true);
+                    if (linearLayout5.getChildAt(0) instanceof yg2) {
+                        ((yg2) linearLayout5.getChildAt(0)).a(b1Var.q2, true);
                         break;
                     }
                 }
                 break;
             case 7:
                 if (!b1Var.X2) {
-                    gl.g(b1Var.h1());
+                    hl.g(b1Var.h1());
                     break;
                 }
                 break;
             case 8:
-                if (ec.b(b1Var.a, b1Var.g2) != null) {
-                    ec.e(b1Var.a, b1Var.g2, null);
+                if (fc.b(b1Var.a, b1Var.g2) != null) {
+                    fc.e(b1Var.a, b1Var.g2, null);
                 } else {
-                    dc c1 = b1Var.c1();
+                    ec c1 = b1Var.c1();
                     if (c1 == null) {
-                        gl.B3(4.0f, b1Var.S2, null);
+                        hl.B3(4.0f, b1Var.S2, null);
                         break;
                     } else {
-                        ec.e(b1Var.a, b1Var.g2, c1);
+                        fc.e(b1Var.a, b1Var.g2, c1);
                     }
                 }
                 b1Var.t1();

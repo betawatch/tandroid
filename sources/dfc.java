@@ -1,7 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface dfc {
-    void a(Object obj, Object obj2, Object obj3, Object obj4);
+public final class dfc {
+    public final mob a;
+    public mob b;
+    public final boolean c;
+    public final RectF d = new RectF();
+
+    public dfc(CharSequence charSequence, String str, boolean z) {
+        this.a = new mob(str, 12.0f, null);
+        this.b = new mob(charSequence, 12.0f, hl.o());
+        this.c = z;
+    }
 }

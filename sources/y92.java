@@ -1,42 +1,91 @@
 // default package
 
-import android.view.View;
-import android.widget.ScrollView;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class y92 implements z89 {
-    public final /* synthetic */ aa2 a;
+public final class y92 extends ry5 {
+    public final /* synthetic */ Context x;
+    public final /* synthetic */ ca2 y;
 
-    public y92(aa2 aa2Var) {
-        this.a = aa2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y92(ca2 ca2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = ca2Var;
+        this.x = context2;
     }
 
-    @Override // z89
-    public final void e(int i, View view) {
-        TLRPC.TL_username tL_username;
-        aa2 aa2Var = this.a;
-        ba2 ba2Var = aa2Var.i3;
-        if (!(view instanceof te1) || (tL_username = ((te1) view).w) == null) {
-            return;
+    @Override // ry5
+    public final boolean a(final boolean z, py5 py5Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        trb trbVar;
+        ca2 ca2Var = this.y;
+        final byte b = 1;
+        if (!ca2Var.W || (chatFull = ca2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
         }
-        if (tL_username.editable) {
-            if (ba2Var.fragmentView instanceof ScrollView) {
-                ba2Var.a.smoothScrollTo(0, ba2Var.E.getTop() - gl.M(128.0f));
+        String str = ca2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
+        Context context = this.x;
+        trbVar = ((e) ca2Var).resourceProvider;
+        final byte b2 = 0;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, trbVar, context);
+        String M0 = xd6.M0(2131754189, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        idVar.U = hl.T2(xd6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(xd6.M0(2131754191, null), new fd(this) { // from class: x92
+            public final /* synthetic */ y92 b;
+
+            {
+                this.b = this;
             }
-            ba2Var.b.requestFocus();
-            gl.F3(ba2Var.b);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ba2Var.getResourceProvider(), aa2Var.getContext());
-        String M0 = sc6.M0(tL_username.active ? 2131743311 : 2131743318, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = sc6.M0(tL_username.active ? 2131743310 : 2131743317, null);
-        alertDialog$Builder.j(sc6.M0(tL_username.active ? 2131749071 : 2131745073, null), new he((Object) this, (Object) tL_username, (Object) view, (byte) 27));
-        alertDialog$Builder.g(sc6.M0(2131752562, null), new h22((byte) 7));
-        alertDialog$Builder.o();
+
+            @Override // fd
+            public final void u(id idVar2, int i2) {
+                byte b3 = b2;
+                boolean z2 = z;
+                y92 y92Var = this.b;
+                switch (b3) {
+                    case 0:
+                        y92Var.setJoinRequest(z2);
+                        y92Var.y.X = true;
+                        break;
+                    default:
+                        y92Var.setJoinRequest(z2);
+                        y92Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        alertDialog$Builder.g(xd6.M0(2131754190, null), new fd(this) { // from class: x92
+            public final /* synthetic */ y92 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // fd
+            public final void u(id idVar2, int i2) {
+                byte b3 = b;
+                boolean z2 = z;
+                y92 y92Var = this.b;
+                switch (b3) {
+                    case 0:
+                        y92Var.setJoinRequest(z2);
+                        y92Var.y.X = true;
+                        break;
+                    default:
+                        y92Var.setJoinRequest(z2);
+                        y92Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        ca2Var.showDialog(idVar);
+        return false;
     }
 }

@@ -1,34 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class me2 implements etb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s12 b;
-    public final /* synthetic */ ch1 c;
+public final class me2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final /* synthetic */ rub b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ye2 e;
 
-    public /* synthetic */ me2(s12 s12Var, ch1 ch1Var, byte b) {
-        this.a = b;
-        this.b = s12Var;
-        this.c = ch1Var;
+    public me2(ye2 ye2Var, rub rubVar, float f, boolean z) {
+        this.e = ye2Var;
+        this.b = rubVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // etb
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        ch1 ch1Var = this.c;
-        s12 s12Var = this.b;
-        switch (b) {
-            case 0:
-                s12Var.H();
-                ch1Var.a(wallPaper);
-                break;
-            default:
-                s12Var.H();
-                ch1Var.a(wallPaper);
-                break;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ye2 ye2Var = this.e;
+        ye2Var.L1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || ye2Var.L1 <= 0.5f) {
+            return;
+        }
+        this.a = true;
     }
 }

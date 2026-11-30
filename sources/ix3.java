@@ -1,216 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Collections;
+import java.util.Timer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public class ix3 extends nx0 implements ap7 {
-    public static int C1 = 1;
-    public hfc A1;
-    public final ArrayList B1;
-    public String l1;
-    public int m1;
-    public final ew3 n1;
-    public final fw3 o1;
-    public final kr1 p1;
-    public final hx3 q1;
-    public float r1;
-    public final boolean s1;
-    public final boolean t1;
-    public boolean u1;
-    public int v1;
-    public vu4 w1;
-    public float x1;
-    public cfc y1;
-    public a41 z1;
+public final class ix3 extends fx3 {
+    public d79 i;
+    public d79 j;
+    public int k;
+    public final mm l;
+    public Timer m;
+    public final xdb n;
+    public final ArrayList o;
+    public final /* synthetic */ jx3 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ix3(kqb kqbVar, Context context, boolean z, boolean z2) {
-        super(1, kqbVar, context, true);
-        byte b = 1;
-        this.l1 = null;
-        this.m1 = -1;
-        this.n1 = new ew3();
-        this.o1 = new fw3();
-        this.r1 = -1.0f;
-        this.B1 = new ArrayList();
-        this.s1 = z;
-        this.t1 = z2;
-        this.G = true;
-        K(pqb.v0(pqb.h5, kqbVar));
-        this.v1 = this.H0;
-        this.x = true;
-        byte b2 = 0;
-        A0(false);
-        this.b = new hw3(this, context);
-        kr1 kr1Var = new kr1((byte) 2, context, this);
-        this.p1 = kr1Var;
-        kr1Var.b = z ? 0 : C1;
-        kr1Var.setAdapter(new gw3(this, z, context));
-        this.b.addView(kr1Var, que.e(-1, -1, 87));
-        new sy5(this.b, false, new dw3(this, b2));
-        if (!z) {
-            hx3 hx3Var = new hx3(context);
-            this.q1 = hx3Var;
-            hx3Var.H = new dw3(this, b);
-            hx3Var.G = kr1Var.b;
-            hx3Var.invalidate();
-            this.b.addView(hx3Var, que.e(-1, -2, 87));
-        }
-        ep7.f(this.a).b(this, ep7.x0);
-        ep7.f(this.a).b(this, ep7.B0);
-        boolean z3 = yc4.j;
-        if (!z) {
-            ot6.d0(this.a).D(5);
-            ot6.d0(this.a).y();
-            ot6.d0(this.a).Y0(true, true, false, 0);
-        }
-        ot6.d0(this.a).D(0);
-        ot6.d0(this.a).Y0(false, true, false, 0);
-        ot6.d0(this.a).Y0(false, true, false, 2);
-        ot6.d0(this.a).Y0(false, true, false, 7);
-    }
-
-    @Override // nx0
-    public final boolean D() {
-        return this.p1.getTranslationY() >= ((float) ((int) this.r1));
-    }
-
-    public boolean E0(Integer num) {
-        return true;
-    }
-
-    public boolean F0(Integer num) {
-        return num.intValue() != 6;
-    }
-
-    public boolean G0(Runnable runnable) {
-        return true;
-    }
-
-    public final void H0() {
-        bx3 bx3Var;
-        this.d = false;
-        this.c.animate().translationY(0.0f).setDuration(250L).setInterpolator(gb.w).start();
-        for (View view : this.p1.getViewPages()) {
-            if (view instanceof xw3) {
-                bx3 bx3Var2 = ((xw3) view).f;
-                if (bx3Var2 != null) {
-                    gl.u1(bx3Var2.e);
-                }
-            } else if ((view instanceof qw3) && (bx3Var = ((qw3) view).d) != null) {
-                gl.u1(bx3Var.e);
+    public ix3(jx3 jx3Var) {
+        super(jx3Var);
+        ArrayList arrayList;
+        this.p = jx3Var;
+        this.i = new d79(jx3Var);
+        this.j = new d79(jx3Var);
+        this.l = new mm(jx3Var);
+        this.n = new xdb(jx3Var);
+        this.o = new ArrayList();
+        this.a = (byte) 3;
+        this.b = hl.M(44.0f);
+        this.c = hl.M(36.0f);
+        lx3 lx3Var = jx3Var.f;
+        int i = lx3.C1;
+        ArrayList arrayList2 = qu6.d0(lx3Var.a).h;
+        int i2 = 0;
+        while (true) {
+            int min = Math.min(arrayList2.size(), 8);
+            arrayList = this.o;
+            if (i2 >= min) {
+                break;
             }
+            arrayList.add(k89.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
+            i2++;
         }
-    }
-
-    public final void I0(int i) {
-        if (E0(Integer.valueOf(i))) {
-            if ((i != 1 || G0(new rl3((Object) this, i, (byte) 3))) && ((Boolean) this.A1.a(Integer.valueOf(i))).booleanValue()) {
-                dismiss();
-            }
+        Collections.sort(arrayList, new p03((byte) 15));
+        if (!this.o.isEmpty()) {
+            this.i.e((k89) this.o.get(this.k));
         }
+        this.l.e(true, 1.0f);
     }
 
-    public final void J0() {
-        ArrayList arrayList = this.B1;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            gx3 gx3Var = (gx3) obj;
-            boolean F0 = gx3Var.f.F0(6);
-            ArrayList arrayList2 = gx3Var.c;
-            int size2 = arrayList2.size();
-            int i2 = -1;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList2.size()) {
-                    break;
-                }
-                byte b = ((cx3) arrayList2.get(i3)).a;
-                if (b == 6) {
-                    i2 = i3;
-                }
-                if (size2 == arrayList2.size() && (b == 1 || b == 2 || b == 3)) {
-                    size2 = i3;
-                }
-                i3++;
-            }
-            if (F0 != (i2 >= 0)) {
-                if (F0) {
-                    arrayList2.add(size2, new dx3(gx3Var, 6, R.drawable.filled_widget_captions, sc6.M0(2131744089, null)));
-                } else {
-                    arrayList2.remove(i2);
-                }
-                gx3Var.requestLayout();
-                gx3Var.invalidate();
-            }
+    @Override // fx3
+    public final void a(Canvas canvas, float f, float f2) {
+        float M = f2 - hl.M(4.0f);
+        float f3 = (int) f;
+        float f4 = (int) M;
+        float f5 = this.b;
+        float f6 = (int) (f + f5);
+        float f7 = (int) (M + f5);
+        RectF rectF = this.f;
+        rectF.set(f3, f4, f6, f7);
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        int i = (int) rectF.left;
+        int i2 = (int) rectF.top;
+        int i3 = (int) rectF.right;
+        int i4 = (int) rectF.bottom;
+        xdb xdbVar = this.n;
+        xdbVar.setBounds(i, i2, i3, i4);
+        xdbVar.draw(canvas);
+        float M2 = hl.M(30.0f);
+        Rect rect = hl.Q;
+        float f8 = M2 / 2.0f;
+        rect.set((int) (rectF.centerX() - f8), (int) (rectF.centerY() - f8), (int) (rectF.centerX() + f8), (int) (rectF.centerY() + f8));
+        float e = this.l.e(false, 1.0f);
+        this.j.c(rect);
+        this.i.c(rect);
+        if (e == 1.0f) {
+            this.i.a(canvas);
+        } else {
+            canvas.save();
+            float f9 = 1.0f - e;
+            canvas.scale(f9, f9, rectF.centerX(), rectF.top);
+            d79 d79Var = this.j;
+            d79Var.h = f9;
+            d79Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
+            d79 d79Var2 = this.i;
+            d79Var2.h = e;
+            d79Var2.a(canvas);
+            canvas.restore();
         }
+        canvas.restore();
     }
 
-    public final void K0(hfc hfcVar) {
-        this.A1 = hfcVar;
-        for (View view : this.p1.getViewPages()) {
-            if (view instanceof xw3) {
-                ww3 ww3Var = ((xw3) view).c;
-                if (ww3Var.I == null) {
-                    ww3Var.D(null);
-                }
-            }
+    @Override // fx3
+    public final void b(boolean z) {
+        this.i.b(z);
+        this.j.b(z);
+        Timer timer = this.m;
+        if (timer != null) {
+            timer.cancel();
+            this.m = null;
         }
-    }
-
-    @Override // nx0
-    public final int P() {
-        return this.b.getMeasuredHeight() <= 0 ? gl.q.y : (int) (this.b.getMeasuredHeight() - this.p1.getY());
-    }
-
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ep7.x0;
-        int i4 = ep7.B0;
-        if (i == i3 || i == i4) {
-            for (View view : this.p1.getViewPages()) {
-                if (view instanceof xw3) {
-                    xw3 xw3Var = (xw3) view;
-                    if (i == i4 || ((xw3Var.a == 0 && ((Integer) objArr[0]).intValue() == 5) || (xw3Var.a == 1 && ((Integer) objArr[0]).intValue() == 0))) {
-                        ww3 ww3Var = xw3Var.c;
-                        if (ww3Var.I == null) {
-                            ww3Var.D(null);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        ep7.f(this.a).n(this, ep7.x0);
-        ep7.f(this.a).n(this, ep7.B0);
-        H0();
-        super.dismiss();
-        boolean z = yc4.j;
-    }
-
-    @Override // nx0
-    public final void p0() {
-        int v0;
-        super.p0();
-        try {
-            if (this.G0 >= 0 || this.H0 != this.v1 || (v0 = pqb.v0(pqb.h5, this.J0)) == this.H0) {
-                return;
-            }
-            this.H0 = v0;
-            this.v1 = v0;
-            y0(v0);
-        } catch (Exception e) {
-            yc4.g(e, true);
+        if (z) {
+            Timer timer2 = new Timer();
+            this.m = timer2;
+            timer2.schedule(new hx3(this, (byte) 0), 2000L, 2000L);
         }
     }
 }

@@ -1,34 +1,31 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tzb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
-
-    public /* synthetic */ tzb(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum tzb extends p0c {
+    public tzb() {
+        super("Doctype", 50);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                vzb vzbVar = toolbar.f0;
-                n37 n37Var = vzbVar == null ? null : vzbVar.b;
-                if (n37Var != null) {
-                    n37Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
+    @Override // p0c
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        uzb uzbVar = p0c.p0;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            zxbVar.c = uzbVar;
+            return;
         }
+        if (d != '>') {
+            if (d != 65535) {
+                zxbVar.m(this);
+                zxbVar.c = uzbVar;
+                return;
+            }
+            zxbVar.l(this);
+        }
+        zxbVar.m(this);
+        zxbVar.m.s();
+        zxbVar.j();
+        zxbVar.c = p0c.a;
     }
 }

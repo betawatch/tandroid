@@ -1,8 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class pld {
-    public static final j94 a = new j94("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final j94 b = new j94("is_user_verifying_platform_authenticator_available", 1);
+public final class pld implements dr2, eof {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    @Override // dr2
+    public final Object b0(km2 km2Var) {
+        return new ak2((byte) 0);
+    }
 }

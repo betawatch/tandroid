@@ -4,9 +4,9 @@ import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bd0 implements efc, ed {
+public final /* synthetic */ class bd0 implements lgc, fd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ dd0 b;
 
@@ -15,16 +15,16 @@ public final /* synthetic */ class bd0 implements efc, ed {
         this.b = dd0Var;
     }
 
-    @Override // efc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        tac tacVar = (tac) obj;
+    @Override // lgc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        acc accVar = (acc) obj;
         final View view = (View) obj2;
         final dd0 dd0Var = this.b;
-        if (dd0Var.c.h(tacVar)) {
+        if (dd0Var.c.h(accVar)) {
             return;
         }
-        int i = tacVar.d;
-        if (i == 2 || tacVar.a == 17) {
+        int i = accVar.d;
+        if (i == 2 || accVar.a == 17) {
             Bundle bundle = new Bundle();
             bundle.putLong("user_id", dd0Var.getUserConfig().e());
             bundle.putInt("chatMode", 5);
@@ -36,7 +36,7 @@ public final /* synthetic */ class bd0 implements efc, ed {
         if (i == 1) {
             dd0Var.r = !dd0Var.r;
             dd0Var.b.g3.O(true);
-            dd0Var.X(true);
+            dd0Var.Y(true);
             return;
         }
         if (i == 6) {
@@ -44,7 +44,7 @@ public final /* synthetic */ class bd0 implements efc, ed {
             dd0Var.s = true;
             v41Var.h = true;
             dd0Var.b.g3.O(true);
-            dd0Var.X(true);
+            dd0Var.Y(true);
             return;
         }
         final byte b2 = 0;
@@ -53,29 +53,29 @@ public final /* synthetic */ class bd0 implements efc, ed {
             dd0Var.s = false;
             v41Var2.h = false;
             dd0Var.b.g3.O(true);
-            dd0Var.X(true);
+            dd0Var.Y(true);
             return;
         }
         if (i == 3) {
             dd0Var.x = (byte) 0;
             dd0Var.b.g3.O(true);
-            dd0Var.X(true);
+            dd0Var.Y(true);
             return;
         }
         if (i == 4) {
             dd0Var.x = (byte) 1;
             dd0Var.b.g3.O(true);
-            dd0Var.X(true);
+            dd0Var.Y(true);
             return;
         }
         if (i == 5) {
             dd0Var.x = (byte) 2;
             dd0Var.b.g3.O(true);
-            dd0Var.X(true);
+            dd0Var.Y(true);
         } else {
             if (i == 8) {
-                ij.x(dd0Var.getParentActivity(), sc6.M0(2131752796, null), sc6.M0(2131752798, null), dd0Var.F, new gj() { // from class: cd0
-                    @Override // gj
+                jj.x(dd0Var.getParentActivity(), xd6.M0(2131752796, null), xd6.M0(2131752798, null), dd0Var.F, new hj() { // from class: cd0
+                    @Override // hj
                     public final void y(int i2, int i3, boolean z) {
                         byte b3 = b2;
                         View view2 = view;
@@ -83,13 +83,13 @@ public final /* synthetic */ class bd0 implements efc, ed {
                         switch (b3) {
                             case 0:
                                 dd0Var2.F = i2;
-                                ((hnb) view2).w(sc6.Q(i2), true);
-                                dd0Var2.X(true);
+                                ((pob) view2).w(xd6.Q(i2), true);
+                                dd0Var2.Y(true);
                                 break;
                             default:
                                 dd0Var2.G = i2;
-                                ((hnb) view2).w(sc6.Q(i2), true);
-                                dd0Var2.X(true);
+                                ((pob) view2).w(xd6.Q(i2), true);
+                                dd0Var2.Y(true);
                                 break;
                         }
                     }
@@ -97,8 +97,8 @@ public final /* synthetic */ class bd0 implements efc, ed {
                 return;
             }
             if (i == 9) {
-                ij.x(dd0Var.getParentActivity(), sc6.M0(2131752799, null), sc6.M0(2131752798, null), dd0Var.G, new gj() { // from class: cd0
-                    @Override // gj
+                jj.x(dd0Var.getParentActivity(), xd6.M0(2131752799, null), xd6.M0(2131752798, null), dd0Var.G, new hj() { // from class: cd0
+                    @Override // hj
                     public final void y(int i2, int i3, boolean z) {
                         byte b3 = b;
                         View view2 = view;
@@ -106,13 +106,13 @@ public final /* synthetic */ class bd0 implements efc, ed {
                         switch (b3) {
                             case 0:
                                 dd0Var2.F = i2;
-                                ((hnb) view2).w(sc6.Q(i2), true);
-                                dd0Var2.X(true);
+                                ((pob) view2).w(xd6.Q(i2), true);
+                                dd0Var2.Y(true);
                                 break;
                             default:
                                 dd0Var2.G = i2;
-                                ((hnb) view2).w(sc6.Q(i2), true);
-                                dd0Var2.X(true);
+                                ((pob) view2).w(xd6.Q(i2), true);
+                                dd0Var2.Y(true);
                                 break;
                         }
                     }
@@ -120,19 +120,19 @@ public final /* synthetic */ class bd0 implements efc, ed {
             } else if (i == 10) {
                 boolean z = !dd0Var.w;
                 dd0Var.w = z;
-                ((lnb) view).setChecked(z);
-                dd0Var.X(true);
+                ((tob) view).setChecked(z);
+                dd0Var.Y(true);
             }
         }
     }
 
-    @Override // ed
-    public final void w(hd hdVar, int i) {
+    @Override // fd
+    public final void u(id idVar, int i) {
         byte b = this.a;
         dd0 dd0Var = this.b;
         switch (b) {
             case 1:
-                dd0Var.a0();
+                dd0Var.b0();
                 break;
             default:
                 dd0Var.finishFragment();

@@ -1,7 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import android.util.Log;
+
 /* loaded from: classes.dex */
-public abstract class xgd {
-    public static final w6f a = new w6f(19);
+public final class xgd extends ofd {
+    public final /* synthetic */ byte i;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xgd(er9 er9Var, String str, Object obj, byte b) {
+        super(er9Var, str, obj);
+        this.i = b;
+    }
+
+    @Override // ofd
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (vqf.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (vqf.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
+    }
 }

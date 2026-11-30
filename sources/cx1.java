@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class cx1 extends lz1 {
     public final Rect G;
@@ -26,7 +26,7 @@ public final class cx1 extends lz1 {
     public final void draw(Canvas canvas) {
         int i = ChatActivityEnterView.X7;
         ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.j0()) {
+        if (chatActivityEnterView.k0()) {
             if (chatActivityEnterView.p1 == null) {
                 Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
                 chatActivityEnterView.p1 = mutate;
@@ -34,7 +34,7 @@ public final class cx1 extends lz1 {
             }
             int measuredWidth = getMeasuredWidth() / 2;
             int measuredHeight = getMeasuredHeight() / 2;
-            int M = gl.M(12.0f);
+            int M = hl.M(12.0f);
             chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
             chatActivityEnterView.p1.draw(canvas);
             return;
@@ -47,7 +47,7 @@ public final class cx1 extends lz1 {
         int measuredHeight2 = getMeasuredHeight();
         Rect rect = this.G;
         rect.set(0, 0, measuredWidth2, measuredHeight2);
-        rect.inset(gl.M(7.5f), gl.M(7.5f));
+        rect.inset(hl.M(7.5f), hl.M(7.5f));
         Drawable drawable = getCurrentState() == jz1.b ? chatActivityEnterView.C4 : chatActivityEnterView.B4;
         drawable.setBounds(rect);
         drawable.draw(canvas);

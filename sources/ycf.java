@@ -1,56 +1,35 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ycf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fv6 b;
-
-    public /* synthetic */ ycf(fv6 fv6Var, byte b) {
-        this.a = b;
-        this.b = fv6Var;
+public abstract class ycf {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
+            }
+        }
+        throw mye.c();
     }
 
-    public final void a(sg9 sg9Var) {
-        byte b = this.a;
-        fv6 fv6Var = this.b;
-        lkd lkdVar = (lkd) sg9Var;
-        switch (b) {
-            case 0:
-                Status a = lkdVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    mf6 mf6Var = fv6Var.a;
-                    Log.w(mf6Var.a, mf6Var.d(a2f.d("Error fetching queue item ids, statusCode=", i, ", statusMessage=", a.b), new Object[0]));
-                }
-                fv6Var.l = null;
-                if (!fv6Var.h.isEmpty()) {
-                    jb9 jb9Var = fv6Var.i;
-                    ex3 ex3Var = fv6Var.j;
-                    jb9Var.removeCallbacks(ex3Var);
-                    jb9Var.postDelayed(ex3Var, 500L);
-                    break;
-                }
-                break;
-            default:
-                Status a2 = lkdVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    mf6 mf6Var2 = fv6Var.a;
-                    Log.w(mf6Var2.a, mf6Var2.d(a2f.d("Error fetching queue items, statusCode=", i2, ", statusMessage=", a2.b), new Object[0]));
-                }
-                fv6Var.k = null;
-                if (!fv6Var.h.isEmpty()) {
-                    jb9 jb9Var2 = fv6Var.i;
-                    ex3 ex3Var2 = fv6Var.j;
-                    jb9Var2.removeCallbacks(ex3Var2);
-                    jb9Var2.postDelayed(ex3Var2, 500L);
-                    break;
-                }
-                break;
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw mye.c();
         }
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw mye.c();
+        }
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    }
+
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

@@ -1,51 +1,50 @@
 // default package
 
-import java.util.UUID;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class c54 implements tr3 {
-    public final sr3 a;
+public enum c54 implements Parcelable {
+    b(9),
+    c(11),
+    d(18),
+    e(19),
+    f(20),
+    h(23),
+    n(27),
+    r(28),
+    s(29),
+    w(30),
+    x(35),
+    y(36);
 
-    public c54(sr3 sr3Var) {
-        this.a = sr3Var;
+    public static final Parcelable.Creator<c54> CREATOR = new cpf(7);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    c54(int i) {
+        this.a = i;
     }
 
-    @Override // tr3
-    public final UUID a() {
-        return p51.b;
+    public static c54 a(int i) {
+        for (c54 c54Var : values()) {
+            if (i == c54Var.a) {
+                return c54Var;
+            }
+        }
+        Locale locale = Locale.US;
+        throw new b54(se4.o(i, "Error code ", " is not supported"));
     }
 
-    @Override // tr3
-    public final boolean b() {
-        return false;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // tr3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // tr3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // tr3
-    public final sr3 g() {
-        return this.a;
-    }
-
-    @Override // tr3
-    public final ls4 h() {
-        return null;
-    }
-
-    @Override // tr3
-    public final void c(wr3 wr3Var) {
-    }
-
-    @Override // tr3
-    public final void d(wr3 wr3Var) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

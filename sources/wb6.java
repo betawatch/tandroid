@@ -1,64 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class wb6 extends al7 {
-    public final jbd l;
-    public k46 m;
-    public o31 n;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public wb6(jbd jbdVar) {
-        this.l = jbdVar;
-        if (jbdVar.a == null) {
-            jbdVar.a = this;
-        } else {
-            wtb.i("There is already a listener registered");
-            throw null;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class wb6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
+
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            vb6 vb6Var = (vb6) obj;
+            if (vb6Var.g > 0) {
+                i = Math.min(i, vb6Var.d);
+                i2 = Math.max(i2, gi5.b(this.a, (int) vb6Var.g, 0) + vb6Var.d);
+            }
         }
+        Typeface typeface = hl.a;
+        return (currentTime - i2) / (i - i2);
     }
 
-    @Override // al7
-    public final void e() {
-        jbd jbdVar = this.l;
-        jbdVar.b = true;
-        jbdVar.d = false;
-        jbdVar.c = false;
-        jbdVar.i.drainPermits();
-        jbdVar.c();
-    }
-
-    @Override // al7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // al7
-    public final void h(xs7 xs7Var) {
-        super.h(xs7Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        k46 k46Var = this.m;
-        o31 o31Var = this.n;
-        if (k46Var == null || o31Var == null) {
-            return;
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            vb6 vb6Var = (vb6) obj;
+            long j = vb6Var.g;
+            if (j > 0 && currentTime - vb6Var.d <= gi5.b(this.a, (int) j, 0)) {
+                i += (int) vb6Var.g;
+            }
         }
-        super.h(o31Var);
-        d(k46Var, o31Var);
+        this.d = Math.max(this.d, i);
+        return i;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            vb6 vb6Var = (vb6) obj;
+            if (vb6Var.g > 0) {
+                currentTime = Math.min(currentTime, vb6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

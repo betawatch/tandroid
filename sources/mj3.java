@@ -1,146 +1,78 @@
 // default package
 
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class mj3 {
-    public final /* synthetic */ dk3 a;
+public final class mj3 extends g1a {
+    public final f35 b1;
+    public final f35 c1;
+    public final /* synthetic */ gk3 d1;
 
-    public mj3(dk3 dk3Var) {
-        this.a = dk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mj3(gk3 gk3Var, Activity activity, gk3 gk3Var2, int i, int i2, int i3, long j, pdd pddVar) {
+        super(activity, gk3Var2, i, i2, i3, j, pddVar);
+        this.d1 = gk3Var;
+        this.b1 = new f35(2);
+        this.c1 = new f35(8);
     }
 
-    public final long a() {
-        dk3 dk3Var = this.a;
-        ui3 ui3Var = dk3Var.H3;
-        if (ui3Var == null || !(ui3Var.getFragment() instanceof k2c)) {
-            return 0L;
-        }
-        return -((k2c) dk3Var.H3.getFragment()).a;
+    public final void U() {
+        n05 n05Var;
+        n05Var = ((e) this.d1).glassEngine;
+        n05Var.g++;
     }
 
-    public final void b() {
-        dk3 dk3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dk3Var.getParentActivity());
-        sz9 sz9Var = dk3Var.D0.e0;
-        boolean z = sz9Var.O;
-        hd hdVar = alertDialog$Builder.a;
-        if (z && sz9Var.O()) {
-            hdVar.S = sc6.M0(2131752016, null);
-            sz9 sz9Var2 = dk3Var.D0.e0;
-            ArrayList arrayList = sz9Var2.O ? sz9Var2.w0 : sz9Var2.v0;
-            final byte b = 0;
-            hdVar.U = sc6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(sc6.M0(2131752058, null), new ed(this) { // from class: lj3
-                public final /* synthetic */ mj3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ed
-                public final void w(hd hdVar2, int i) {
-                    byte b2 = b;
-                    mj3 mj3Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            mj3Var.a.D0.e0.E();
-                            break;
-                        default:
-                            dk3 dk3Var2 = mj3Var.a;
-                            boolean O = dk3Var2.D0.e0.O();
-                            kj3 kj3Var = dk3Var2.D0;
-                            if (!O) {
-                                sz9 sz9Var3 = kj3Var.e0;
-                                sz9Var3.k0.c();
-                                sz9Var3.K.clear();
-                                sz9Var3.f();
-                                break;
-                            } else {
-                                kj3Var.e0.E();
-                                break;
-                            }
-                    }
-                }
-            });
-        } else {
-            hdVar.S = sc6.M0(2131752013, null);
-            hdVar.U = sc6.M0(2131752018, null);
-            final byte b2 = 1;
-            alertDialog$Builder.j(sc6.M0(2131752056, null), new ed(this) { // from class: lj3
-                public final /* synthetic */ mj3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ed
-                public final void w(hd hdVar2, int i) {
-                    byte b22 = b2;
-                    mj3 mj3Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            mj3Var.a.D0.e0.E();
-                            break;
-                        default:
-                            dk3 dk3Var2 = mj3Var.a;
-                            boolean O = dk3Var2.D0.e0.O();
-                            kj3 kj3Var = dk3Var2.D0;
-                            if (!O) {
-                                sz9 sz9Var3 = kj3Var.e0;
-                                sz9Var3.k0.c();
-                                sz9Var3.K.clear();
-                                sz9Var3.f();
-                                break;
-                            } else {
-                                kj3Var.e0.E();
-                                break;
-                            }
-                    }
-                }
-            });
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        super.dispatchDraw(canvas);
+        gk3 gk3Var = this.d1;
+        if (gk3Var.b0 != null || gk3Var.a3 != 0) {
+            int M = hl.M(54.0f);
+            aVar = ((e) gk3Var).actionBar;
+            int M2 = ((hl.M(gk3Var.a) + aVar.getMeasuredHeight()) - hl.M(2.0f)) - (gk3Var.a3 != 0 ? M : 0);
+            jk3 jk3Var = gk3Var.L1;
+            int c = M2 + (jk3Var != null ? (int) jk3Var.c(hl.M(7.0f)) : 0);
+            int p1 = xrb.p1(0.7f, gk3Var.getThemedColor(xrb.d6));
+            f35 f35Var = this.b1;
+            f35Var.b(p1);
+            f35Var.c(c, 0);
+            f35Var.setBounds(0, 0, getMeasuredWidth(), c + M);
+            f35Var.draw(canvas);
         }
-        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-        dk3Var.showDialog(hdVar);
-        TextView textView = (TextView) hdVar.c(-1);
-        if (textView != null) {
-            nrb.X(textView, pqb.q7, dk3Var.getResourceProvider());
+        if (gk3Var.m4 > hl.M(32.0f)) {
+            int p12 = xrb.p1(0.9f, gk3Var.getThemedColor(xrb.d6));
+            f35 f35Var2 = this.c1;
+            f35Var2.b(p12);
+            f35Var2.setBounds(0, getMeasuredHeight() - gk3Var.m4, getMeasuredWidth(), getMeasuredHeight());
+            f35Var2.draw(canvas);
         }
     }
 
-    public final void c() {
-        kj3 kj3Var = this.a.D0;
-        if (kj3Var != null) {
-            q89 q89Var = kj3Var.g0;
-            int i = kj3Var.V0;
-            q89Var.b(i > 0 ? i + 1 : 0);
-            kj3Var.V0 = kj3Var.e0.b();
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        n05 n05Var;
+        super.setAlpha(f);
+        n05Var = ((e) this.d1).glassEngine;
+        n05Var.g();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        vz9 vz9Var = this.d1.a0;
+        if (vz9Var != null) {
+            vz9Var.setTranslationY(f);
         }
     }
 
-    public final void d(boolean z, boolean z2) {
-        dk3 dk3Var = this.a;
-        if (dk3Var.D0.c0.getVisibility() == 0) {
-            z2 = true;
-        }
-        if (dk3Var.l2 && dk3Var.m2) {
-            kj3 kj3Var = dk3Var.D0;
-            if (kj3Var.c0 != null) {
-                if (z || kj3Var.e0.b() != 0) {
-                    dk3Var.D0.c0.e(true, z2);
-                } else {
-                    dk3Var.D0.c0.e(false, z2);
-                }
-            }
-        }
-        if (z && dk3Var.D0.e0.b() == 0) {
-            kj3 kj3Var2 = dk3Var.D0;
-            kj3Var2.g0.a();
-            kj3Var2.b0.invalidate();
-            kj3Var2.V0 = 0;
-        }
+    @Override // umc
+    public final void z(int i) {
+        bn0 bn0Var = this.W;
+        this.d1.z5(bn0Var != null && bn0Var.h(i) == 2);
     }
 }

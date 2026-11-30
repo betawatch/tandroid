@@ -1,52 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ub4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dc4 b;
-    public final /* synthetic */ ec4 c;
+public final class ub4 {
+    public final String a;
+    public final Map b;
 
-    public /* synthetic */ ub4(dc4 dc4Var, ec4 ec4Var, byte b) {
-        this.a = b;
-        this.b = dc4Var;
-        this.c = ec4Var;
+    public ub4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                dc4 dc4Var = this.b;
-                ec4 ec4Var = this.c;
-                ArrayList arrayList = dc4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    dc4Var.m = arrayList;
-                }
-                if (ec4Var != null && !arrayList.contains(ec4Var)) {
-                    dc4Var.m.add(ec4Var);
-                }
-                if (!dc4Var.m.isEmpty()) {
-                    Utilities.d.a(dc4Var.f1);
-                }
-                if (ec4Var != null && dc4Var.Y != 1 && dc4Var.Y != 0) {
-                    ec4Var.a();
-                    break;
-                }
-                break;
-            default:
-                dc4 dc4Var2 = this.b;
-                ec4 ec4Var2 = this.c;
-                if (dc4Var2.m != null) {
-                    yc4.d("FileLoadOperation " + dc4Var2.r + " removing stream listener " + ec4Var2);
-                    dc4Var2.m.remove(ec4Var2);
-                    break;
-                }
-                break;
+    public static uh2 a(String str) {
+        return new uh2(str);
+    }
+
+    public static ub4 c(String str) {
+        return new ub4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ub4)) {
+            return false;
+        }
+        ub4 ub4Var = (ub4) obj;
+        return this.a.equals(ub4Var.a) && this.b.equals(ub4Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class s02 extends View {
     public final /* synthetic */ byte a;
@@ -41,19 +41,19 @@ public final class s02 extends View {
                 s12 s12Var = this.b;
                 String format = String.format("%d", Integer.valueOf(Math.max(1, s12Var.v2.getSelectedItemsCount())));
                 TextPaint textPaint = s12Var.G2;
-                int max = Math.max(gl.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), gl.M(24.0f));
+                int max = Math.max(hl.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), hl.M(24.0f));
                 int measuredWidth = getMeasuredWidth() / 2;
-                textPaint.setColor(en2.o(pqb.v0(pqb.C5, s12Var.J0), (int) (((s12Var.S2 * 0.42d) + 0.58d) * Color.alpha(r6))));
+                textPaint.setColor(fn2.o(xrb.v0(xrb.C5, s12Var.J0), (int) (((s12Var.S2 * 0.42d) + 0.58d) * Color.alpha(r6))));
                 Paint paint = s12Var.I2;
-                paint.setColor(pqb.v0(pqb.h5, s12Var.J0));
+                paint.setColor(xrb.v0(xrb.h5, s12Var.J0));
                 RectF rectF = s12Var.H2;
                 int i = max / 2;
                 rectF.set(measuredWidth - i, 0.0f, i + measuredWidth, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), paint);
-                paint.setColor(pqb.v0(pqb.W9, s12Var.J0));
-                rectF.set(gl.M(2.0f) + r8, gl.M(2.0f), r4 - gl.M(2.0f), getMeasuredHeight() - gl.M(2.0f));
-                canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (r3 / 2), gl.M(16.2f), textPaint);
+                canvas.drawRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), paint);
+                paint.setColor(xrb.v0(xrb.W9, s12Var.J0));
+                rectF.set(hl.M(2.0f) + r8, hl.M(2.0f), r4 - hl.M(2.0f), getMeasuredHeight() - hl.M(2.0f));
+                canvas.drawRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), paint);
+                canvas.drawText(format, measuredWidth - (r3 / 2), hl.M(16.2f), textPaint);
                 break;
             default:
                 super.onDraw(canvas);
@@ -66,7 +66,7 @@ public final class s02 extends View {
         switch (this.a) {
             case 0:
                 super.onSizeChanged(i, i2, i3, i4);
-                this.b.V1.setBounds(0, (i2 - gl.n) - gl.M(48.0f), i, i2);
+                this.b.V1.setBounds(0, (i2 - hl.n) - hl.M(48.0f), i, i2);
                 break;
             default:
                 super.onSizeChanged(i, i2, i3, i4);

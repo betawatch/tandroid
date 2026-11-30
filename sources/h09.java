@@ -1,49 +1,102 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class h09 implements Parcelable {
+public final class h09 implements xgc {
+    public final /* synthetic */ byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public ub4 d;
+    public final du7 e;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    h09 EF5;
-    public static final /* synthetic */ h09[] a = {new h09("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<h09> CREATOR = new zgd((byte) 1);
+    public /* synthetic */ h09(du7 du7Var, byte b) {
+        this.a = b;
+        this.e = du7Var;
+    }
 
-    public static h09 a(String str) {
-        for (h09 h09Var : values()) {
-            h09Var.getClass();
-            if (str.equals("public-key")) {
-                return h09Var;
-            }
+    @Override // xgc
+    public final xgc b(String str) {
+        byte b = this.a;
+        du7 du7Var = this.e;
+        switch (b) {
+            case 0:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((f09) du7Var).i(this.d, str, this.c);
+                return this;
+            case 1:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ghd) du7Var).c(this.d, str, this.c);
+                return this;
+            case 2:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((whd) du7Var).c(this.d, str, this.c);
+                return this;
+            case 3:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((vrd) du7Var).c(this.d, str, this.c);
+                return this;
+            default:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ztd) du7Var).c(this.d, str, this.c);
+                return this;
         }
-        throw new g09(me4.y("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public static h09 valueOf(String str) {
-        return (h09) Enum.valueOf(h09.class, str);
-    }
-
-    public static h09[] values() {
-        return (h09[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+    @Override // xgc
+    public final xgc c(boolean z) {
+        byte b = this.a;
+        du7 du7Var = this.e;
+        switch (b) {
+            case 0:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((f09) du7Var).c(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 1:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ghd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 2:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((whd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 3:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((vrd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            default:
+                if (this.b) {
+                    throw new a44("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ztd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+        }
     }
 }

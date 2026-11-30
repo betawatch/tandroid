@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class n71 extends j71 {
     public final ArrayList f;
@@ -19,8 +19,8 @@ public final class n71 extends j71 {
         this.f = new ArrayList();
     }
 
-    @Override // k99
-    public final boolean D(na9 na9Var) {
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
         return true;
     }
 
@@ -43,11 +43,11 @@ public final class n71 extends j71 {
         E(arrayList, arrayList2);
     }
 
-    @Override // r99
-    public final void t(na9 na9Var, int i) {
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
         String G;
-        if (na9Var.f == 1) {
-            z61 z61Var = (z61) na9Var.a;
+        if (ub9Var.f == 1) {
+            z61 z61Var = (z61) ub9Var.a;
             ArrayList arrayList = this.e;
             u61 u61Var = ((q71) arrayList.get(i)).c;
             x71 x71Var = this.h;
@@ -55,22 +55,22 @@ public final class n71 extends j71 {
             u61 u61Var2 = z61Var.a;
             boolean z = u61Var2 != null && u61Var2.a == u61Var.a;
             if (u61Var.a == Long.MAX_VALUE) {
-                G = sc6.M0(2131752620, null);
+                G = xd6.M0(2131752620, null);
                 z61Var.getImageView().getAvatarDrawable().f(14);
                 z61Var.getImageView().g(null, z61Var.getImageView().getAvatarDrawable());
             } else {
                 de0 imageView = z61Var.getImageView();
-                G = imageView != null ? fg3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2) : fg3.G(null, null, b2);
+                G = imageView != null ? ig3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2) : ig3.G(null, null, b2);
             }
             z61Var.a = u61Var;
-            z61Var.getImageView().setRoundRadius(gl.M(((b2 instanceof TLRPC.Chat) && ((TLRPC.Chat) b2).forum) ? 12.0f : 19.0f));
-            String j0 = gl.j0(u61Var.c, false, false);
+            z61Var.getImageView().setRoundRadius(hl.M(((b2 instanceof TLRPC.Chat) && ((TLRPC.Chat) b2).forum) ? 12.0f : 19.0f));
+            String j0 = hl.j0(u61Var.c, false, false);
             boolean z2 = i < arrayList.size() - 1;
             TextView textView = z61Var.c;
-            textView.setText(yv3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            hn hnVar = z61Var.d;
-            hnVar.c(j0, false, true);
-            hnVar.setVisibility(0);
+            textView.setText(bw3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
+            in inVar = z61Var.d;
+            inVar.c(j0, false, true);
+            inVar.setVisibility(0);
             z61Var.f = z2;
             z61Var.setWillNotDraw(!z2);
             z61Var.requestLayout();
@@ -79,19 +79,19 @@ public final class n71 extends j71 {
                 if (!contains) {
                     return;
                 }
-                xg2 xg2Var = new xg2(21, z61Var.b, z61Var.getContext());
-                z61Var.n = xg2Var;
-                xg2Var.b(-1, pqb.d6, pqb.k7);
+                yg2 yg2Var = new yg2(21, z61Var.b, z61Var.getContext());
+                z61Var.n = yg2Var;
+                yg2Var.b(-1, xrb.d6, xrb.k7);
                 z61Var.n.setDrawUnchecked(false);
                 z61Var.n.setDrawBackgroundAsArc(3);
-                z61Var.addView(z61Var.n, que.d(24, 24.0f, (sc6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                z61Var.addView(z61Var.n, rwe.d(24, 24.0f, (xd6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
             }
             z61Var.n.a(contains, z);
         }
     }
 
-    @Override // r99
-    public final na9 x(ViewGroup viewGroup, int i) {
-        return new v89(i == 1 ? new z61(this.h.getContext(), null) : null);
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        return new ba9(i == 1 ? new z61(this.h.getContext(), null) : null);
     }
 }

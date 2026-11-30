@@ -1,136 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class e37 extends l99 {
-    public boolean f3;
-    public boolean g3;
-    public int h3;
-    public int i3;
-    public final /* synthetic */ f37 j3;
+public final /* synthetic */ class e37 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ KeyEvent.Callback g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e37(f37 f37Var, Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.j3 = f37Var;
-        setOnScrollListener(new cp2(this, (byte) 24));
-        i(new d37(this));
+    public /* synthetic */ e37(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        f37 f37Var = this.j3;
-        f37Var.invalidate();
-        f37Var.b();
-    }
-
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        f37 f37Var = this.j3;
-        v27 v27Var = f37Var.f;
-        qw7 qw7Var = f37Var.e;
-        boolean z = f37Var.c.t;
-        boolean z2 = this.g3;
-        if (!z ? z2 || qw7Var == null || qw7Var.e == null || !qw7Var.f || motionEvent.getY() >= qw7Var.e.getBottom() : z2 || qw7Var == null || qw7Var.e == null || !qw7Var.f || motionEvent.getY() <= qw7Var.e.getTop()) {
-            boolean z3 = !this.f3 && ax2.e().h(motionEvent, f37Var.b, null, this.o2);
-            if (((v27Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && v27Var.N()) {
-                if (v27Var.o0 == null) {
-                    q04 q04Var = new q04(v27Var, v27Var.f, v27Var.n, v27Var.r, (byte) 1);
-                    v27Var.o0 = q04Var;
-                    q04Var.a();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                j37 j37Var = (j37) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j37Var.y = floatValue;
+                float A = se4.A(1.0f, f4, floatValue, f4);
+                i37 i37Var = j37Var.E;
+                i37Var.setScaleX(A);
+                i37Var.setScaleY(A);
+                i37Var.setTranslationX((1.0f - j37Var.y) * f3);
+                i37Var.setTranslationY((1.0f - j37Var.y) * f2);
+                int i2 = (int) ((1.0f - j37Var.y) * f);
+                j37Var.h.N(i2, i2);
+                float a = xxe.a((j37Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                j37Var.c.setAlpha((int) (a * 255.0f));
+                j37Var.d.setAlpha(a);
+                j37Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = j37Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - j37Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = j37Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (j37Var.y * 255.0f));
                 }
-                v27Var.o0.b();
-            }
-            if (super.onInterceptTouchEvent(motionEvent) || z3) {
-                return true;
-            }
+                j37Var.n.setAlpha(a);
+                break;
+            default:
+                jyc jycVar = (jyc) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v43 v43Var = v43.h;
+                float interpolation = v43Var.getInterpolation(floatValue2);
+                float interpolation2 = v43Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                jycVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                jycVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = jycVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((jycVar.E - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                break;
         }
-        return false;
-    }
-
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        f37 f37Var = this.j3;
-        boolean g = f37Var.g();
-        a66 currentLayoutManager = f37Var.getCurrentLayoutManager();
-        int K0 = g ? currentLayoutManager.K0() : currentLayoutManager.M0();
-        View m = currentLayoutManager.m(K0);
-        if (m != null) {
-            i5 = m.getTop() - (g ? 0 : this.i3 - i7);
-        } else {
-            i5 = 0;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        if (f37Var.J) {
-            f37Var.I = true;
-            currentLayoutManager.g1(0, 100000);
-            super.onLayout(false, i, i2, i3, i4);
-            f37Var.I = false;
-            f37Var.J = false;
-        } else if (K0 != -1 && i6 == this.h3 && i7 - this.i3 != 0) {
-            f37Var.I = true;
-            currentLayoutManager.h1(K0, i5, false);
-            super.onLayout(false, i, i2, i3, i4);
-            f37Var.I = false;
-        }
-        this.i3 = i7;
-        this.h3 = i6;
-    }
-
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        f37 f37Var = this.j3;
-        qw7 qw7Var = f37Var.e;
-        if (qw7Var != null) {
-            qw7Var.d = Integer.valueOf(size);
-            sb sbVar = qw7Var.e;
-            if (sbVar != null) {
-                sbVar.requestLayout();
-            }
-        }
-        float min = (int) Math.min(gl.M(126.0f), gl.q.y * 0.22f);
-        f37Var.w = min;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), TLObject.FLAG_30));
-    }
-
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        f37 f37Var = this.j3;
-        qw7 qw7Var = f37Var.e;
-        boolean z = f37Var.c.t;
-        boolean z2 = this.g3;
-        if (z) {
-            if (!z2 && qw7Var != null && qw7Var.e != null && qw7Var.f && motionEvent.getY() > qw7Var.e.getTop()) {
-                return false;
-            }
-        } else if (!z2 && qw7Var != null && qw7Var.e != null && qw7Var.f && motionEvent.getY() < qw7Var.e.getBottom()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.j3.I) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // l99, android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        f37 f37Var = this.j3;
-        f37Var.invalidate();
-        f37Var.b();
     }
 }

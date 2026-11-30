@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements ap7 {
+public class NotificationImageProvider extends ContentProvider implements hq7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements ap7 {
         return 0;
     }
 
-    @Override // ap7
+    @Override // hq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.Y1) {
+        if (i == lq7.Y1) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements ap7 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < pdc.c(); i++) {
-            ep7.f(i).a(this, ep7.Y1);
+        for (int i = 0; i < wec.c(); i++) {
+            lq7.f(i).a(this, lq7.Y1);
         }
         return true;
     }
@@ -93,7 +93,7 @@ public class NotificationImageProvider extends ContentProvider implements ap7 {
         String queryParameter2 = uri.getQueryParameter("fallback");
         File file = new File(queryParameter);
         a.v();
-        if (gl.H1(Uri.fromFile(file), 0)) {
+        if (hl.H1(Uri.fromFile(file), 0)) {
             throw new SecurityException("trying to read internal file");
         }
         if (!file.exists()) {
@@ -105,13 +105,13 @@ public class NotificationImageProvider extends ContentProvider implements ap7 {
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
                     if (g11.a) {
-                        yc4.l("Waiting for " + str3 + " to download timed out");
+                        ed4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
                     }
                     File file2 = new File(queryParameter2);
-                    if (gl.H1(Uri.fromFile(file2), 0)) {
+                    if (hl.H1(Uri.fromFile(file2), 0)) {
                         throw new SecurityException("trying to read internal file");
                     }
                     return ParcelFileDescriptor.open(file2, TLObject.FLAG_28);
@@ -124,7 +124,7 @@ public class NotificationImageProvider extends ContentProvider implements ap7 {
                     }
                 }
             }
-            if (gl.H1(Uri.fromFile(file), 0)) {
+            if (hl.H1(Uri.fromFile(file), 0)) {
                 throw new SecurityException("trying to read internal file");
             }
         }
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements ap7 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < pdc.c(); i++) {
-            ep7.f(i).n(this, ep7.Y1);
+        for (int i = 0; i < wec.c(); i++) {
+            lq7.f(i).n(this, lq7.Y1);
         }
     }
 

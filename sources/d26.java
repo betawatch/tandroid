@@ -1,217 +1,99 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
+import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d26 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d26 implements ak3 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ int e;
 
-    public /* synthetic */ d26(int i, TLObject tLObject) {
-        this.a = (byte) 2;
-        this.c = i;
-        this.b = tLObject;
+    public /* synthetic */ d26(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+        this.b = launchActivity;
+        this.d = str;
+        this.e = i;
+        this.c = user;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x01c2  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x01f4 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        String q0;
-        oqb oqbVar;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        switch (this.a) {
+    @Override // ak3
+    public final boolean E() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // ak3
+    public final boolean q(gk3 gk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r3c r3cVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        TLRPC.User user = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
             case 0:
-                TLObject tLObject = this.b;
-                int i = this.c;
-                String str = LaunchActivity.C1;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    ot6.d0(i).H0(false, true, null);
-                    break;
-                }
-                break;
-            case 1:
-                TLObject tLObject2 = this.b;
-                int i2 = this.c;
                 String str2 = LaunchActivity.C1;
-                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                    ot6.d0(i2).H0(false, true, null);
+                long j = ((th7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = ef7.s1(i3).q1(user);
+                kba.B(i3).o0(ef7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
+                Bundle l = ls2.l("scrollToTopOnResume", true);
+                if (ig3.B(j)) {
+                    l.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (ig3.D(j)) {
+                    l.putLong("user_id", j);
+                } else {
+                    l.putLong("chat_id", -j);
+                }
+                if (ef7.s1(i3).C(l, gk3Var, null, null)) {
+                    lq7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new cv1(l), true, false);
                     break;
                 }
                 break;
             default:
-                int i3 = this.c;
-                TLObject tLObject3 = this.b;
-                pqb.C[i3] = false;
-                if (tLObject3 instanceof TL_account.TL_themes) {
-                    TL_account.TL_themes tL_themes = (TL_account.TL_themes) tLObject3;
-                    pqb.E[i3] = tL_themes.hash;
-                    pqb.D[i3] = (int) (System.currentTimeMillis() / 1000);
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int size = pqb.F.size();
-                    for (int i4 = 0; i4 < size; i4++) {
-                        oqb oqbVar2 = (oqb) pqb.F.get(i4);
-                        if (oqbVar2.G != null && oqbVar2.F == i3) {
-                            arrayList2.add(oqbVar2);
-                        } else if (oqbVar2.c0 != null) {
-                            for (int i5 = 0; i5 < oqbVar2.c0.size(); i5++) {
-                                nqb nqbVar = (nqb) oqbVar2.c0.get(i5);
-                                if (nqbVar.r != null && nqbVar.t == i3) {
-                                    arrayList2.add(nqbVar);
-                                }
-                            }
-                        }
-                    }
-                    int size2 = tL_themes.themes.size();
-                    boolean z2 = false;
-                    for (int i6 = 0; i6 < size2; i6++) {
-                        TLRPC.TL_theme tL_theme = tL_themes.themes.get(i6);
-                        if (tL_theme != null) {
-                            if (tL_theme.isDefault) {
-                                arrayList.add(tL_theme);
-                            }
-                            ArrayList<TLRPC.ThemeSettings> arrayList3 = tL_theme.settings;
-                            if (arrayList3 == null || arrayList3.size() <= 0) {
-                                String str3 = "remote" + tL_theme.id;
-                                HashMap hashMap = pqb.H;
-                                oqb oqbVar3 = (oqb) hashMap.get(str3);
-                                if (oqbVar3 == null) {
-                                    oqbVar3 = new oqb();
-                                    oqbVar3.F = i3;
-                                    oqbVar3.b = new File(a.h(), str3.concat(".attheme")).getAbsolutePath();
-                                    pqb.F.add(oqbVar3);
-                                    pqb.G.add(oqbVar3);
-                                    z2 = true;
-                                } else {
-                                    arrayList2.remove(oqbVar3);
-                                }
-                                oqbVar3.a = tL_theme.title;
-                                oqbVar3.G = tL_theme;
-                                hashMap.put(oqbVar3.k(), oqbVar3);
-                            } else {
-                                for (int i7 = 0; i7 < tL_theme.settings.size(); i7++) {
-                                    TLRPC.ThemeSettings themeSettings = tL_theme.settings.get(i7);
-                                    if (themeSettings != null && (q0 = pqb.q0(themeSettings)) != null && (oqbVar = (oqb) pqb.H.get(q0)) != null && oqbVar.c0 != null) {
-                                        nqb nqbVar2 = (nqb) oqbVar.d0.get(tL_theme.id);
-                                        if (nqbVar2 != null) {
-                                            if (!oqb.a(nqbVar2, themeSettings)) {
-                                                oqb.g(nqbVar2, themeSettings);
-                                                oqb oqbVar4 = pqb.I;
-                                                if (oqbVar4 == oqbVar && oqbVar4.Z == nqbVar2.a) {
-                                                    pqb.r1(false, false);
-                                                    oqb oqbVar5 = pqb.I;
-                                                    pqb.I1(oqbVar5, pqb.J == oqbVar5, -1, null);
-                                                }
-                                                z2 = true;
-                                            }
-                                            TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-                                            nqbVar2.q = (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null || !wallPaperSettings.motion) ? false : true;
-                                            arrayList2.remove(nqbVar2);
-                                        } else {
-                                            nqbVar2 = oqbVar.d(tL_theme, i3, i7);
-                                            TextUtils.isEmpty(nqbVar2.o);
-                                        }
-                                        nqbVar2.z = tL_theme.isDefault;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    int size3 = arrayList2.size();
-                    for (int i8 = 0; i8 < size3; i8++) {
-                        Object obj = arrayList2.get(i8);
-                        if (obj instanceof oqb) {
-                            oqb oqbVar6 = (oqb) obj;
-                            oqbVar6.s();
-                            pqb.G.remove(oqbVar6);
-                            HashMap hashMap2 = pqb.H;
-                            hashMap2.remove(oqbVar6.a);
-                            jqb jqbVar = oqbVar6.j0;
-                            if (jqbVar != null) {
-                                jqbVar.a();
-                            }
-                            pqb.F.remove(oqbVar6);
-                            new File(oqbVar6.b).delete();
-                            if (pqb.K == oqbVar6) {
-                                pqb.K = pqb.L;
-                            } else if (pqb.J == oqbVar6) {
-                                pqb.J = (oqb) hashMap2.get("Dark Blue");
-                                z = true;
-                                if (pqb.I == oqbVar6) {
-                                    pqb.t(z ? pqb.J : pqb.K, true, z);
-                                }
-                            }
-                            z = false;
-                            if (pqb.I == oqbVar6) {
-                            }
-                        } else if (obj instanceof nqb) {
-                            nqb nqbVar3 = (nqb) obj;
-                            if (pqb.j0(nqbVar3.b, nqbVar3, false) && pqb.I == nqbVar3.b) {
-                                pqb.r1(false, false);
-                                oqb oqbVar7 = pqb.I;
-                                pqb.I1(oqbVar7, pqb.J == oqbVar7, -1, null);
-                            }
-                        }
-                    }
-                    pqb.w1(true, false);
-                    Collections.sort(pqb.F, new spa((byte) 7));
-                    if (z2) {
-                        ep7.e().k(ep7.r4, new Object[0]);
-                    }
-                    ot6 d0 = ot6.d0(i3);
-                    SharedPreferences.Editor edit = a.b.getSharedPreferences("emojithemes_config_" + i3, 0).edit();
-                    edit.putInt("count", arrayList.size());
-                    for (int i9 = 0; i9 < arrayList.size(); i9++) {
-                        TLRPC.TL_theme tL_theme2 = (TLRPC.TL_theme) arrayList.get(i9);
-                        SerializedData serializedData = new SerializedData(tL_theme2.getObjectSize());
-                        tL_theme2.serializeToStream(serializedData);
-                        edit.putString("theme_" + i9, Utilities.f(serializedData.toByteArray()));
-                    }
-                    edit.apply();
-                    if (arrayList.isEmpty()) {
-                        d0.B0.clear();
-                        ep7.e().k(ep7.X4, new Object[0]);
-                        break;
-                    } else {
-                        ArrayList arrayList4 = new ArrayList();
-                        arrayList4.add(new we2(nz3.b(i3)));
-                        for (int i10 = 0; i10 < arrayList.size(); i10++) {
-                            nz3 c = nz3.c(i3, (TLRPC.TL_theme) arrayList.get(i10));
-                            we2 we2Var = new we2(c);
-                            if (c.f.size() >= 4) {
-                                arrayList4.add(we2Var);
-                            }
-                        }
-                        jf2.s.c(new jq(d0, arrayList4, i3));
-                        break;
-                    }
+                String str3 = LaunchActivity.C1;
+                long j2 = ((th7) arrayList.get(0)).a;
+                Bundle l2 = ls2.l("scrollToTopOnResume", true);
+                if (ig3.B(j2)) {
+                    l2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (ig3.D(j2)) {
+                    l2.putLong("user_id", j2);
+                } else {
+                    l2.putLong("chat_id", -j2);
+                }
+                l2.putString("attach_bot", jfc.p(user));
+                if (str != null) {
+                    l2.putString("attach_bot_start_command", str);
+                }
+                if (ef7.s1(i3).C(l2, gk3Var, null, null)) {
+                    lq7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new cv1(l2), true, false);
+                    break;
                 }
                 break;
         }
+        return true;
     }
 
-    public /* synthetic */ d26(TLObject tLObject, int i, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = i;
+    @Override // ak3
+    public final boolean s(gk3 gk3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    public /* synthetic */ d26(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
+        this.b = launchActivity;
+        this.c = user;
+        this.d = str;
+        this.e = i;
     }
 }

@@ -1,23 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class bi2 extends h2 {
-    public static final /* synthetic */ ui4 e;
+import java.util.Arrays;
 
-    static {
-        d94 d94Var = new d94(bi2.class, "ChunkOffsetBox.java");
-        e = d94Var.e(d94Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class bi2 implements r2a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
+
+    public bi2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+        }
+    }
+
+    @Override // r2a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // r2a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // r2a
+    public final q2a e(long j) {
+        long[] jArr = this.e;
+        int f = egc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        t2a t2aVar = new t2a(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new q2a(t2aVar, t2aVar);
+        }
+        int i = f + 1;
+        return new q2a(t2aVar, new t2a(jArr[i], jArr2[i]));
+    }
+
+    @Override // r2a
+    public final long h() {
+        return this.f;
     }
 
     public final String toString() {
-        i1d b = d94.b(e, this, this);
-        je9.a().getClass();
-        je9.b(b);
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[entryCount=");
-        b3b b3bVar = (b3b) this;
-        dp1.r(d94.b(b3b.h, b3bVar, b3bVar));
-        return ck9.l(sb, b3bVar.f.length, "]");
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

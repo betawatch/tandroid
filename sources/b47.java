@@ -1,47 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class b47 extends v86 implements m37 {
-    public static final Method U;
-    public kp9 T;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class b47 extends yo {
+    public final /* synthetic */ h47 c;
 
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
-        }
+    public b47(h47 h47Var) {
+        this.c = h47Var;
     }
 
-    @Override // m37
-    public final void C(j37 j37Var, n37 n37Var) {
-        kp9 kp9Var = this.T;
-        if (kp9Var != null) {
-            kp9Var.C(j37Var, n37Var);
+    @Override // yo
+    public final int i(int i) {
+        h47 h47Var = this.c;
+        x37 x37Var = h47Var.f;
+        if (i == 0) {
+            return 100;
         }
-    }
-
-    @Override // m37
-    public final void k0(j37 j37Var, n37 n37Var) {
-        kp9 kp9Var = this.T;
-        if (kp9Var != null) {
-            kp9Var.k0(j37Var, n37Var);
+        int i2 = i - 1;
+        Object J = x37Var.J(i2);
+        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+            return 100;
         }
-    }
-
-    @Override // v86
-    public final fs3 o(Context context, boolean z) {
-        a47 a47Var = new a47(context, z);
-        a47Var.setHoverListener(this);
-        return a47Var;
+        if (J instanceof TLRPC.Document) {
+            return 20;
+        }
+        if (x37Var.I() != null || x37Var.V != null) {
+            i = i2;
+        }
+        a47 a47Var = h47Var.d;
+        a47Var.z1();
+        return a47Var.R.get(i);
     }
 }

@@ -1,370 +1,117 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class x3c extends FrameLayout implements hqb {
-    public boolean E;
-    public gc0 F;
-    public float G;
-    public boolean H;
-    public ValueAnimator I;
-    public int J;
-    public int K;
-    public ValueAnimator L;
-    public int M;
-    public final int a;
-    public final kqb b;
-    public ffa c;
-    public final s76 d;
-    public final gn e;
-    public final sm4 f;
-    public final ImageView h;
-    public boolean n;
-    public final lm r;
-    public boolean s;
-    public int w;
-    public long x;
-    public boolean y;
+public final class x3c extends e {
+    public v3c a;
+    public ra9 b;
+    public long c;
+    public ArrayList d;
+    public HashSet e;
 
-    public x3c(int i, kqb kqbVar, Context context) {
-        super(context);
-        this.r = new lm(360L, this, t43.h);
-        this.s = false;
-        this.y = false;
-        this.E = false;
-        this.J = pqb.U8;
-        this.M = 0;
-        this.a = i;
-        this.b = kqbVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        s76 s76Var = new s76(context, kqbVar);
-        this.d = s76Var;
-        s76Var.setTextSize(1, 14.0f);
-        s76Var.setTypeface(gl.o());
-        addView(s76Var, que.d(-2, -2.0f, 19, 11.0f, 0.0f, 11.0f, 0.0f));
-        g1f.a(s76Var);
-        ImageView imageView = new ImageView(context);
-        this.h = imageView;
-        addView(imageView, que.e(34, 34, 17));
-        gn gnVar = new gn(false, false, false);
-        this.e = gnVar;
-        gnVar.w(gl.M(11.0f));
-        gnVar.x(gl.o());
-        gnVar.N = gl.q.x;
-        gnVar.b = 17;
-        sm4 sm4Var = new sm4(this, context, kqbVar);
-        this.f = sm4Var;
-        addView(sm4Var, que.d(-2, -2.0f, 21, 4.66f, 0.0f, 11.0f, 0.0f));
-        g1f.a(sm4Var);
-        h();
+    public final void Y(int i) {
+        zs7 zs7Var = getNotificationsController().h0;
+        zs7Var.getClass();
+        String p = ls7.p(this.c, i, true);
+        zs7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
+        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
+        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
+        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
+        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
+        tL_inputNotifyForumTopic.top_msg_id = i;
+        updatenotifysettings.peer = tL_inputNotifyForumTopic;
+        getConnectionsManager().sendRequest(updatenotifysettings, new hf2((byte) 0));
     }
 
-    private int getMeasuringWidth() {
-        float M = gl.M(16.66f);
-        gn gnVar = this.e;
-        return gl.M(11.0f) + this.d.getMeasuredWidth() + gl.M(11.0f) + (gnVar.d > 0.0f ? gl.M(4.66f) + ((int) Math.max(M, gnVar.d + gl.M(10.0f))) : 0) + this.M;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getTextColor() {
-        int i = pqb.z6;
-        kqb kqbVar = this.b;
-        return en2.f(this.y ? 1.0f : this.G, pqb.v0(i, kqbVar), pqb.v0(pqb.Fi, kqbVar));
-    }
-
-    private void setLayout(boolean z) {
-        if (this.E == z) {
-            return;
-        }
-        this.E = z;
-    }
-
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.z6));
-        hashSet.add(Integer.valueOf(pqb.Fi));
-    }
-
-    public final void b(long j, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        setLayout(false);
-        long j2 = this.x;
-        long j3 = tL_forumTopic.id;
-        boolean z2 = j2 == j3;
-        this.x = j3;
-        this.h.setVisibility(8);
-        s76 s76Var = this.d;
-        s76Var.setVisibility(0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (tL_forumTopic.id == 1) {
-            spannableStringBuilder.append((CharSequence) "#");
-            spannableStringBuilder.append((CharSequence) (tL_forumTopic.hidden ? "\u200b" : " "));
-            fn2 fn2Var = new fn2(R.drawable.msg_filled_general, 0);
-            fn2Var.I = 0.66f;
-            fn2Var.J = 0.66f;
-            spannableStringBuilder.setSpan(fn2Var, 0, 1, 18);
-        } else if (tL_forumTopic.icon_emoji_id != 0) {
-            spannableStringBuilder.append((CharSequence) "x ");
-            spannableStringBuilder.setSpan(new gm(tL_forumTopic.icon_emoji_id, s76Var.getPaint().getFontMetricsInt()), 0, 1, 33);
-        }
-        if (!tL_forumTopic.hidden) {
-            spannableStringBuilder.append((CharSequence) tL_forumTopic.title);
-        }
-        s76Var.setText(spannableStringBuilder);
-        setSelected(z);
-        h();
-        e(tL_forumTopic.unread_count, ce7.s1(this.a).p2(j, this.x, null), z2);
-        boolean z3 = tL_forumTopic.pinned;
-        if (this.s != z3) {
-            this.s = z3;
-        }
-    }
-
-    public final void c() {
-        setLayout(false);
-        this.x = 0L;
-        this.y = true;
-        this.h.setVisibility(8);
-        s76 s76Var = this.d;
-        s76Var.setVisibility(0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("e\u200b");
-        spannableStringBuilder.setSpan(new fn2(R.drawable.menu_topic_add, 0), 0, 1, 33);
-        s76Var.setText(spannableStringBuilder);
-        setSelected(false);
-        h();
-        e(0, true, false);
-        if (this.s) {
-            this.s = false;
-        }
-    }
-
-    public final void d(boolean z, boolean z2, boolean z3) {
-        int i;
-        setLayout(z2);
-        this.x = 0L;
-        this.y = false;
-        int i2 = z ? 0 : 8;
-        ImageView imageView = this.h;
-        imageView.setVisibility(i2);
-        if (z) {
-            u3c u3cVar = new u3c(getContext());
-            u3cVar.b.setColor(pqb.v0(pqb.Fi, this.b));
-            imageView.setImageDrawable(u3cVar);
-            i = 2131753049;
+    public final void Z() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        if (this.isPaused || this.a == null) {
+            arrayList = null;
         } else {
-            i = 2131754274;
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
-        String M0 = sc6.M0(i, null);
-        s76 s76Var = this.d;
-        s76Var.setText(M0);
-        s76Var.setVisibility(z ? 8 : 0);
-        setSelected(z3);
-        h();
-        e(0, true, false);
-        if (this.s) {
-            this.s = false;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.d) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        float d = this.r.d(this.n);
-        if (d > 0.0f) {
-            if (this.c == null) {
-                this.c = new ffa(this);
+        arrayList2.clear();
+        arrayList2.add(new w3c(1, null));
+        ArrayList l = getMessagesController().h4.l(-this.c);
+        int i = 0;
+        if (l != null) {
+            int i2 = 0;
+            while (i < l.size()) {
+                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
+                    arrayList2.add(new w3c(2, (TLRPC.TL_forumTopic) l.get(i)));
+                    i2 = 1;
+                }
+                i++;
             }
-            canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-            this.c.a(canvas, d);
-            canvas.translate((-getWidth()) / 2.0f, (-getHeight()) / 2.0f);
+            i = i2;
         }
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    public final void e(int i, boolean z, boolean z2) {
-        gn gnVar = this.e;
-        if (i > 0) {
-            this.J = z ? pqb.V8 : pqb.U8;
-            gnVar.t(sc6.E(i, ','), z2, true);
-        } else {
-            this.J = pqb.V8;
-            gnVar.t("", z2, true);
+        if (i != 0) {
+            arrayList2.add(new w3c(3, null));
+            arrayList2.add(new w3c(4, null));
         }
-        if (z2 && this.K < i) {
-            ValueAnimator valueAnimator = this.L;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.L = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.L = ofFloat;
-            ofFloat.addUpdateListener(new v3c(this, (byte) 0));
-            this.L.addListener(new epb(this, (byte) 6));
-            b00.o(2.0f, this.L);
-            this.L.setDuration(200L);
-            this.L.start();
-        }
-        this.K = i;
-        this.f.invalidate();
-        if (getMeasuringWidth() != getMeasuredWidth()) {
-            requestLayout();
+        arrayList2.add(new w3c(3, null));
+        v3c v3cVar = this.a;
+        if (v3cVar != null) {
+            v3cVar.E(arrayList, arrayList2);
         }
     }
 
-    public final void f() {
-        setLayout(false);
-        this.x = -1L;
-        this.h.setVisibility(8);
-        s76 s76Var = this.d;
-        s76Var.setVisibility(0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x");
-        cc6 cc6Var = new cc6(gl.M(42.0f), s76Var);
-        cc6Var.e = 0.95f;
-        spannableStringBuilder.setSpan(cc6Var, 0, 1, 33);
-        s76Var.setText(spannableStringBuilder);
-        setSelected(false);
-        h();
-        e(0, true, false);
-        if (this.s) {
-            this.s = false;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new gd0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new fr8(this, (byte) 23));
+        this.simpleActionBar.setTitle(xd6.M0(2131747631, null));
+        ra9 ra9Var = new ra9(context, null);
+        this.b = ra9Var;
+        ra9Var.u1();
+        this.b.setSectionsDrawBackground(true);
+        lc3 lc3Var = new lc3();
+        lc3Var.C = false;
+        lc3Var.m = false;
+        this.b.setItemAnimator(lc3Var);
+        this.b.setLayoutManager(new e76());
+        ra9 ra9Var2 = this.b;
+        v3c v3cVar = new v3c(this);
+        this.a = v3cVar;
+        ra9Var2.setAdapter(v3cVar);
+        this.b.setOnItemClickListener(new u3c(this));
+        frameLayout.addView(this.b);
+        return this.fragmentView;
     }
 
-    public final void g(long j, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        setLayout(true);
-        long n = fg3.n(tL_forumTopic.from_id);
-        boolean z2 = this.x == n;
-        this.x = n;
-        this.h.setVisibility(8);
-        s76 s76Var = this.d;
-        s76Var.setVisibility(0);
-        gc0 gc0Var = this.F;
-        int i = this.a;
-        if (gc0Var == null) {
-            gc0 gc0Var2 = new gc0(18.0f, i, s76Var);
-            this.F = gc0Var2;
-            gc0Var2.w = false;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TLObject b2 = ce7.s1(i).b2(n);
-        if (b2 != null) {
-            spannableStringBuilder.append((CharSequence) "x  ");
-            gc0 gc0Var3 = this.F;
-            rb0 rb0Var = gc0Var3.c;
-            rb0Var.o(b2);
-            gc0Var3.b.U(b2, rb0Var, null);
-            spannableStringBuilder.setSpan(this.F, 0, 1, 33);
-        }
-        spannableStringBuilder.append((CharSequence) fg3.k(pdc.t0, n));
-        s76Var.setText(TextUtils.ellipsize(spannableStringBuilder, s76Var.getPaint(), gl.M(150.0f), TextUtils.TruncateAt.END));
-        setSelected(z);
-        e(tL_forumTopic.unread_count, ce7.s1(i).p2(j, n, null), z2);
-        if (this.s) {
-            this.s = false;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final ra9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
-    public long getTopicId() {
-        return this.x;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public final void h() {
-        int textColor = getTextColor();
-        s76 s76Var = this.d;
-        s76Var.setTextColor(textColor);
-        s76Var.setEmojiColor(textColor);
-        this.f.invalidate();
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.c = this.arguments.getLong("dialog_id");
+        Z();
+        return super.onFragmentCreate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        ImageView imageView = this.h;
-        int measuredWidth = (i5 - imageView.getMeasuredWidth()) / 2;
-        int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
-        imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
-        int M = gl.M(11.0f);
-        int i7 = i6 / 2;
-        s76 s76Var = this.d;
-        s76Var.layout(M, i7 - (s76Var.getMeasuredHeight() / 2), s76Var.getMeasuredWidth() + gl.M(11.0f), (s76Var.getMeasuredHeight() / 2) + i7);
-        float f = this.e.d;
-        sm4 sm4Var = this.f;
-        if (f > 0.0f) {
-            sm4Var.layout(((i5 - gl.M(11.0f)) - this.M) - sm4Var.getMeasuredWidth(), i7 - (sm4Var.getMeasuredHeight() / 2), (i5 - gl.M(11.0f)) - this.M, (sm4Var.getMeasuredHeight() / 2) + i7);
-        } else {
-            sm4Var.layout(gl.M(4.66f) + s76Var.getMeasuredWidth() + gl.M(11.0f), i7 - (sm4Var.getMeasuredHeight() / 2), sm4Var.getMeasuredWidth() + gl.M(4.66f) + s76Var.getMeasuredWidth() + gl.M(11.0f), (sm4Var.getMeasuredHeight() / 2) + i7);
-        }
-        if (this.w != 0 && sm4Var.getLeft() != this.w) {
-            sm4Var.setTranslationX((-sm4Var.getLeft()) + this.w);
-            sm4Var.animate().translationX(0.0f).setDuration(320L).setInterpolator(t43.h).start();
-        }
-        this.w = sm4Var.getLeft();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.d.measure(i, i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getMeasuringWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), TLObject.FLAG_30));
-    }
-
-    public void setReorder(boolean z) {
-        this.n = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        if (this.H == z) {
-            return;
-        }
-        this.H = z;
-        ValueAnimator valueAnimator = this.I;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.G, z ? 1.0f : 0.0f);
-        this.I = ofFloat;
-        ofFloat.addUpdateListener(new v3c(this, (byte) 1));
-        this.I.addListener(new t3a((byte) 10, this, z));
-        this.I.setInterpolator(t43.h);
-        this.I.setDuration(320L);
-        this.I.start();
-    }
-
-    @Override // hqb
-    public final void updateColors() {
-        try {
-            if (this.d != null && this.f != null) {
-                h();
-            }
-            ImageView imageView = this.h;
-            if (imageView == null || !(imageView.getDrawable() instanceof u3c)) {
-                return;
-            }
-            u3c u3cVar = (u3c) imageView.getDrawable();
-            u3cVar.b.setColor(pqb.v0(pqb.Fi, this.b));
-            imageView.invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

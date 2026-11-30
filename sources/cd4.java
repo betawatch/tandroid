@@ -1,135 +1,65 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cd4 implements Runnable {
-    public final /* synthetic */ ed4 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Throwable b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cd4(ed4 ed4Var, long j, int i, int i2, String str, int i3) {
-        this.a = ed4Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
+    public /* synthetic */ cd4(Throwable th, byte b) {
+        this.a = b;
+        this.b = th;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0109  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        SQLitePreparedStatement sQLitePreparedStatement;
-        SQLitePreparedStatement sQLitePreparedStatement2;
-        boolean z = this.f;
-        ed4 ed4Var = this.a;
-        ConcurrentHashMap concurrentHashMap = ed4Var.f;
-        boolean z2 = g11.a;
-        StringBuilder sb = new StringBuilder("put file path id=");
-        long j = this.b;
-        sb.append(j);
-        sb.append(" dc=");
-        int i = this.c;
-        sb.append(i);
-        sb.append(" type=");
-        byte b = this.d;
-        sb.append((int) b);
-        sb.append(" path=");
-        String str = this.e;
-        sb.append(str);
-        yc4.b(sb.toString());
-        ed4Var.c();
-        SQLiteDatabase sQLiteDatabase = ed4Var.c;
-        if (sQLiteDatabase == null) {
-            return;
-        }
-        SQLitePreparedStatement sQLitePreparedStatement3 = null;
-        r9 = null;
-        SQLitePreparedStatement sQLitePreparedStatement4 = null;
-        sQLitePreparedStatement3 = null;
-        sQLitePreparedStatement3 = null;
-        try {
-            if (str != null) {
-                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("DELETE FROM paths WHERE path = ?");
+        byte b = this.a;
+        int i = 0;
+        Throwable th = this.b;
+        switch (b) {
+            case 0:
                 try {
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    sQLitePreparedStatement4 = ed4Var.c.executeFast("REPLACE INTO paths VALUES(?, ?, ?, ?, ?)");
-                    sQLitePreparedStatement4.requery();
-                    sQLitePreparedStatement4.bindLong(1, j);
-                    sQLitePreparedStatement4.bindInteger(2, i);
-                    sQLitePreparedStatement4.bindInteger(3, b);
-                    sQLitePreparedStatement4.bindString(4, str);
-                    sQLitePreparedStatement4.bindInteger(5, z ? 1 : 0);
-                    sQLitePreparedStatement4.step();
-                    sQLitePreparedStatement4.dispose();
-                    concurrentHashMap.put(j + "_" + i + "_" + ((int) b), str);
-                    sQLitePreparedStatement2 = sQLitePreparedStatement4;
-                    sQLitePreparedStatement3 = executeFast;
-                } catch (SQLiteException e) {
-                    e = e;
-                    sQLitePreparedStatement = sQLitePreparedStatement4;
-                    sQLitePreparedStatement3 = executeFast;
-                    try {
-                        yc4.g(e, true);
-                        if (sQLitePreparedStatement3 != null) {
-                            sQLitePreparedStatement3.dispose();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (sQLitePreparedStatement3 != null) {
-                            sQLitePreparedStatement3.dispose();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        throw th;
+                    ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace = th.getStackTrace();
+                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
+                        ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
                     }
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLitePreparedStatement = sQLitePreparedStatement4;
-                    sQLitePreparedStatement3 = executeFast;
-                    if (sQLitePreparedStatement3 != null) {
+                    Throwable cause = th.getCause();
+                    if (cause != null) {
+                        ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
+                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
+                        while (i < stackTrace2.length) {
+                            ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
+                            i++;
+                        }
                     }
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    throw th;
+                    ed4.j().a.flush();
+                    break;
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
-            } else {
-                sQLiteDatabase.executeFast("DELETE FROM paths WHERE document_id = " + j + " AND dc_id = " + i + " AND type = " + ((int) b)).stepThis().dispose();
-                concurrentHashMap.put(j + "_" + i + "_" + ((int) b), "~null~");
-                sQLitePreparedStatement2 = null;
-            }
-            if (sQLitePreparedStatement3 != null) {
-                sQLitePreparedStatement3.dispose();
-            }
-            if (sQLitePreparedStatement2 != null) {
-                sQLitePreparedStatement2.dispose();
-            }
-        } catch (SQLiteException e2) {
-            e = e2;
-            sQLitePreparedStatement = sQLitePreparedStatement3;
-        } catch (Throwable th3) {
-            th = th3;
-            sQLitePreparedStatement = sQLitePreparedStatement3;
+            default:
+                try {
+                    ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace3 = th.getStackTrace();
+                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
+                        ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
+                    }
+                    Throwable cause2 = th.getCause();
+                    if (cause2 != null) {
+                        ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
+                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
+                        while (i < stackTrace4.length) {
+                            ed4.j().a.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
+                            i++;
+                        }
+                    }
+                    ed4.j().a.flush();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                boolean z = g11.a;
+                break;
         }
     }
 }

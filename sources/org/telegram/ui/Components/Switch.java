@@ -19,9 +19,9 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public class Switch extends View implements hqb {
+public class Switch extends View implements qrb {
     public int E;
     public int F;
     public Drawable G;
@@ -40,7 +40,7 @@ public class Switch extends View implements hqb {
     public float T;
     public Paint U;
     public Paint V;
-    public final kqb W;
+    public final trb W;
     public final fm0 a;
     public int a0;
     public final RectF b;
@@ -56,24 +56,24 @@ public class Switch extends View implements hqb {
     public int x;
     public int y;
 
-    public Switch(Context context, kqb kqbVar) {
+    public Switch(Context context, trb trbVar) {
         super(context);
-        this.a = new fm0(0, new tg0(this, (byte) 2), t43.h, 380L, true);
+        this.a = new fm0(0, new tg0(this, (byte) 2), v43.h, 380L, true);
         this.w = 1.0f;
-        this.x = pqb.r7;
-        this.y = pqb.V6;
-        int i = pqb.d6;
+        this.x = xrb.r7;
+        this.y = xrb.V6;
+        int i = xrb.d6;
         this.E = i;
         this.F = i;
         this.K = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.W = kqbVar;
+        this.W = trbVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
         this.r = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         setHapticFeedbackEnabled(true);
     }
 
@@ -84,7 +84,7 @@ public class Switch extends View implements hqb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new cjb(this, (byte) 0));
+                this.d.addListener(new jkb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements hqb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new cjb(this, (byte) 1));
+                this.e.addListener(new jkb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements hqb {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        kqb kqbVar;
+        trb trbVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -196,19 +196,19 @@ public class Switch extends View implements hqb {
         hf0 hf0Var;
         Drawable drawable;
         if (getVisibility() == 0) {
-            int M = gl.M(31.0f);
+            int M = hl.M(31.0f);
             int i4 = 2;
             int measuredWidth = (getMeasuredWidth() - M) / 2;
             float f4 = 14.0f;
             float f5 = 2.0f;
-            float measuredHeight = (getMeasuredHeight() - gl.O(14.0f)) / 2.0f;
+            float measuredHeight = (getMeasuredHeight() - hl.O(14.0f)) / 2.0f;
             float f6 = 7.0f;
-            int M2 = gl.M(7.0f) + measuredWidth + ((int) (gl.M(17.0f) * this.c));
+            int M2 = hl.M(7.0f) + measuredWidth + ((int) (hl.M(17.0f) * this.c));
             int measuredHeight2 = getMeasuredHeight() / 2;
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                kqbVar = this.W;
+                trbVar = this.W;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements hqb {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(pqb.v0(this.x, kqbVar));
-                        int a2 = a(pqb.v0(this.y, kqbVar));
+                        int a = a(xrb.v0(this.x, trbVar));
+                        int a2 = a(xrb.v0(this.y, trbVar));
                         if (i6 == 0 && (drawable = this.G) != null) {
                             if (this.H != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,16 +256,16 @@ public class Switch extends View implements hqb {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & ep7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & ep7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & ep7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & ep7.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & lq7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & lq7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & lq7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & lq7.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
-                        float O = gl.O(f8) + measuredHeight;
+                        float O = hl.O(f8) + measuredHeight;
                         RectF rectF = this.b;
                         rectF.set(measuredWidth, measuredHeight, measuredWidth + i2, O);
-                        canvas3.drawRoundRect(rectF, gl.O(f2), gl.O(f2), paint5);
-                        canvas3.drawCircle(M2, measuredHeight2, gl.O(10.0f), paint5);
+                        canvas3.drawRoundRect(rectF, hl.O(f2), hl.O(f2), paint5);
+                        canvas3.drawCircle(M2, measuredHeight2, hl.O(10.0f), paint5);
                         if (i6 == 0 && (hf0Var = this.J) != null) {
-                            hf0Var.setBounds(M2 - gl.M(18.0f), measuredHeight2 - gl.M(18.0f), gl.M(18.0f) + M2, gl.M(18.0f) + measuredHeight2);
+                            hf0Var.setBounds(M2 - hl.M(18.0f), measuredHeight2 - hl.M(18.0f), hl.M(18.0f) + M2, hl.M(18.0f) + measuredHeight2);
                             this.J.draw(canvas3);
                         } else if (i6 == 1) {
                             canvas3.drawBitmap(this.P, 0.0f, 0.0f, this.V);
@@ -303,8 +303,8 @@ public class Switch extends View implements hqb {
                             f3 = this.c;
                         }
                     }
-                    int v0 = pqb.v0(this.E, kqbVar);
-                    int a3 = a(pqb.v0(this.F, kqbVar));
+                    int v0 = xrb.v0(this.E, trbVar);
+                    int a3 = a(xrb.v0(this.F, trbVar));
                     int red3 = Color.red(v0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(v0);
@@ -312,10 +312,10 @@ public class Switch extends View implements hqb {
                     int blue3 = Color.blue(v0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(v0))) & ep7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & ep7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & ep7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & ep7.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(v0))) & lq7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & lq7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & lq7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & lq7.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
-                    canvas4.drawCircle(f10, f11, gl.M(8.0f), paint6);
+                    canvas4.drawCircle(f10, f11, hl.M(8.0f), paint6);
                     if (i10 == 0) {
                         if (this.G != null) {
                             float f12 = this.a.e;
@@ -335,22 +335,22 @@ public class Switch extends View implements hqb {
                         } else {
                             int i13 = this.s;
                             if (i13 == 1) {
-                                M2 = (int) (f10 - (gl.M(10.8f) - (gl.M(1.3f) * this.c)));
-                                measuredHeight2 = (int) (f11 - (gl.M(8.5f) - (gl.M(0.5f) * this.c)));
-                                int O2 = ((int) gl.O(4.6f)) + M2;
-                                int O3 = (int) (gl.O(9.5f) + measuredHeight2);
-                                int M3 = gl.M(f) + O2;
-                                int M4 = gl.M(f) + O3;
-                                int O4 = ((int) gl.O(7.5f)) + M2;
-                                int O5 = ((int) gl.O(5.4f)) + measuredHeight2;
-                                int M5 = gl.M(f2) + O4;
-                                int M6 = gl.M(f2) + O5;
+                                M2 = (int) (f10 - (hl.M(10.8f) - (hl.M(1.3f) * this.c)));
+                                measuredHeight2 = (int) (f11 - (hl.M(8.5f) - (hl.M(0.5f) * this.c)));
+                                int O2 = ((int) hl.O(4.6f)) + M2;
+                                int O3 = (int) (hl.O(9.5f) + measuredHeight2);
+                                int M3 = hl.M(f) + O2;
+                                int M4 = hl.M(f) + O3;
+                                int O4 = ((int) hl.O(7.5f)) + M2;
+                                int O5 = ((int) hl.O(5.4f)) + measuredHeight2;
+                                int M5 = hl.M(f2) + O4;
+                                int M6 = hl.M(f2) + O5;
                                 paint3 = paint6;
                                 float f13 = this.c;
                                 paint4 = paint;
                                 canvas2 = canvas4;
                                 canvas2.drawLine((int) (((O2 - O4) * f13) + O4), (int) (((O3 - O5) * f13) + O5), (int) (((M3 - M5) * f13) + M5), (int) (((M4 - M6) * f13) + M6), paint4);
-                                canvas2.drawLine(((int) gl.O(7.5f)) + M2, ((int) gl.O(12.5f)) + measuredHeight2, gl.M(f2) + r3, r4 - gl.M(f2), paint4);
+                                canvas2.drawLine(((int) hl.O(7.5f)) + M2, ((int) hl.O(12.5f)) + measuredHeight2, hl.M(f2) + r3, r4 - hl.M(f2), paint4);
                                 i = 2;
                                 if (i10 == 1) {
                                     canvas2.drawBitmap(this.P, 0.0f, 0.0f, this.V);
@@ -363,10 +363,10 @@ public class Switch extends View implements hqb {
                                 if (i13 == 2 || this.e != null) {
                                     paint7.setAlpha((int) ((1.0f - this.w) * 255.0f));
                                     paint4 = paint7;
-                                    canvas2.drawLine(f10, f11, f10, measuredHeight2 - gl.M(5.0f), paint4);
+                                    canvas2.drawLine(f10, f11, f10, measuredHeight2 - hl.M(5.0f), paint4);
                                     canvas2.save();
                                     canvas2.rotate(this.w * (-90.0f), f10, f11);
-                                    canvas2.drawLine(f10, f11, gl.M(4.0f) + M2, f11, paint4);
+                                    canvas2.drawLine(f10, f11, hl.M(4.0f) + M2, f11, paint4);
                                     canvas2.restore();
                                 } else {
                                     paint4 = paint7;
@@ -425,32 +425,32 @@ public class Switch extends View implements hqb {
             new Paint(1).setColor(-1);
             hf0 hf0Var = new hf0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
             this.J = hf0Var;
-            hf0Var.setRadius(gl.M(18.0f));
+            hf0Var.setRadius(hl.M(18.0f));
             this.J.setCallback(this);
         }
         boolean z2 = this.h;
         byte b = this.L;
         if (!z2) {
             if (b != 1) {
-                i = pqb.S6;
-                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(pqb.v0(i, this.W))}));
+                i = xrb.S6;
+                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(xrb.v0(i, this.W))}));
                 z2 = this.h;
                 this.L = z2 ? (byte) 2 : (byte) 1;
             }
             if (Build.VERSION.SDK_INT >= 28) {
-                this.J.setHotspot(!z2 ? 0.0f : gl.M(100.0f), gl.M(18.0f));
+                this.J.setHotspot(!z2 ? 0.0f : hl.M(100.0f), hl.M(18.0f));
             }
             this.J.setState(!z ? this.K : StateSet.NOTHING);
             invalidate();
         }
         if (b != 2) {
-            i = pqb.T6;
-            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(pqb.v0(i, this.W))}));
+            i = xrb.T6;
+            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(xrb.v0(i, this.W))}));
             z2 = this.h;
             this.L = z2 ? (byte) 2 : (byte) 1;
         }
         if (Build.VERSION.SDK_INT >= 28 && z) {
-            this.J.setHotspot(!z2 ? 0.0f : gl.M(100.0f), gl.M(18.0f));
+            this.J.setHotspot(!z2 ? 0.0f : hl.M(100.0f), hl.M(18.0f));
         }
         this.J.setState(!z ? this.K : StateSet.NOTHING);
         invalidate();
@@ -461,7 +461,7 @@ public class Switch extends View implements hqb {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.G = mutate;
             if (mutate != null) {
-                int v0 = pqb.v0(this.h ? this.y : this.x, this.W);
+                int v0 = xrb.v0(this.h ? this.y : this.x, this.W);
                 this.H = v0;
                 mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements hqb {
         invalidate();
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void updateColors() {
         this.L = (byte) 0;
     }
@@ -538,10 +538,10 @@ public class Switch extends View implements hqb {
         return i;
     }
 
-    @Override // hqb
+    @Override // qrb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(djb djbVar) {
+    public void setOnCheckedChangeListener(kkb kkbVar) {
     }
 }

@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
 public final class ow0 extends n22 {
     public final /* synthetic */ byte d0;
@@ -37,8 +37,8 @@ public final class ow0 extends n22 {
                 xw0 xw0Var = (xw0) obj;
                 tw0 tw0Var = xw0Var.n0;
                 int size2 = View.MeasureSpec.getSize(i2);
-                if (!gl.P1()) {
-                    Point point = gl.q;
+                if (!hl.P1()) {
+                    Point point = hl.q;
                     if (point.x > point.y) {
                         i3 = (int) (size2 / 3.5f);
                         if (i3 < 0) {
@@ -51,18 +51,18 @@ public final class ow0 extends n22 {
                             xw0Var.H = false;
                             xw0Var.V0 = false;
                         }
-                        if (!xw0Var.f0 && gl.P1() && !gl.E && !gl.O1()) {
-                            Point point2 = gl.q;
+                        if (!xw0Var.f0 && hl.P1() && !hl.E && !hl.O1()) {
+                            Point point2 = hl.q;
                             i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point2.x, point2.y) * 0.8f), TLObject.FLAG_30);
                         }
                         size = View.MeasureSpec.getSize(i2);
                         if (!xw0Var.f0) {
-                            size = (size - gl.m) - a.getCurrentActionBarHeight();
+                            size = (size - hl.m) - a.getCurrentActionBarHeight();
                         }
                         if (tw0Var != null && tw0Var.getTotalHeight() > 0) {
                             size -= tw0Var.getTotalHeight();
                         }
-                        super.onMeasure(i, km8.E(24.0f, size, TLObject.FLAG_30));
+                        super.onMeasure(i, tn8.E(24.0f, size, TLObject.FLAG_30));
                         break;
                     }
                 }
@@ -77,7 +77,7 @@ public final class ow0 extends n22 {
                     xw0Var.V0 = false;
                 }
                 if (!xw0Var.f0) {
-                    Point point22 = gl.q;
+                    Point point22 = hl.q;
                     i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point22.x, point22.y) * 0.8f), TLObject.FLAG_30);
                 }
                 size = View.MeasureSpec.getSize(i2);
@@ -86,9 +86,9 @@ public final class ow0 extends n22 {
                 if (tw0Var != null) {
                     size -= tw0Var.getTotalHeight();
                 }
-                super.onMeasure(i, km8.E(24.0f, size, TLObject.FLAG_30));
+                super.onMeasure(i, tn8.E(24.0f, size, TLObject.FLAG_30));
             default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - a.getCurrentActionBarHeight()) - gl.M(84.0f)) + ((o22) obj).O, TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - a.getCurrentActionBarHeight()) - hl.M(84.0f)) + ((o22) obj).O, TLObject.FLAG_30));
                 break;
         }
     }
@@ -116,11 +116,11 @@ public final class ow0 extends n22 {
                 xw0 xw0Var = (xw0) this.e0;
                 yp0 yp0Var = xw0Var.o0;
                 if (yp0Var != null) {
-                    yp0Var.setTranslationY(gl.M(24.0f) + f);
+                    yp0Var.setTranslationY(hl.M(24.0f) + f);
                 }
                 FrameLayout frameLayout = xw0Var.r0;
                 if (frameLayout != null) {
-                    frameLayout.setTranslationY(xw0Var.x.getTranslationY() + gl.V1(xw0Var.h0, a.getCurrentActionBarHeight() - gl.M(24.0f), gl.M(70.0f) + xw0Var.n.top));
+                    frameLayout.setTranslationY(xw0Var.x.getTranslationY() + hl.V1(xw0Var.h0, a.getCurrentActionBarHeight() - hl.M(24.0f), hl.M(70.0f) + xw0Var.n.top));
                     break;
                 }
                 break;

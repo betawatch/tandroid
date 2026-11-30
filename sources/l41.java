@@ -7,50 +7,50 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class l41 extends EditTextBoldCursor {
-    public final kl N1;
+    public final ll N1;
     public int O1;
-    public final gn P1;
-    public final /* synthetic */ kqb Q1;
+    public final hn P1;
+    public final /* synthetic */ trb Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l41(Activity activity, kqb kqbVar) {
+    public l41(Activity activity, trb trbVar) {
         super(activity);
-        this.Q1 = kqbVar;
-        this.N1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.P1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+        this.Q1 = trbVar;
+        this.N1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.P1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.setCallback(this);
+        hnVar.b = 5;
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        int a = this.N1.a(pqb.v0(this.O1 < 0 ? pqb.p7 : pqb.P5, this.Q1), false);
-        gn gnVar = this.P1;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
+        int a = this.N1.a(xrb.v0(this.O1 < 0 ? xrb.p7 : xrb.P5, this.Q1), false);
+        hn hnVar = this.P1;
+        hnVar.u(a);
+        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        hnVar.draw(canvas);
     }
 
     @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), TLObject.FLAG_30));
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, lu3, android.widget.TextView
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.P1;
-        if (gnVar != null) {
+        hn hnVar = this.P1;
+        if (hnVar != null) {
             this.O1 = 32 - charSequence.length();
-            gnVar.a();
-            gnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+            hnVar.a();
+            hnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
         }
     }
 

@@ -1,34 +1,32 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class rq8 implements zy8 {
-    public final /* synthetic */ byte a = 0;
-    public final zy8 b;
-    public final jj3 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rq8 implements fd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacyControlActivity b;
 
-    public rq8(jj3 jj3Var, zy8 zy8Var) {
-        this.c = jj3Var;
-        this.b = zy8Var;
+    public /* synthetic */ rq8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
-    @Override // az8
-    public final Object get() {
+    @Override // fd
+    public final void u(id idVar, int i) {
         byte b = this.a;
-        jj3 jj3Var = this.c;
-        zy8 zy8Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                return new qq8((Context) jj3Var.b, (mfc) zy8Var.get());
+                privacyControlActivity.I0();
+                break;
+            case 1:
+                privacyControlActivity.finishFragment();
+                break;
             default:
-                return new kc9((sr) zy8Var.get(), (vx2) jj3Var.b);
+                privacyControlActivity.finishFragment();
+                break;
         }
-    }
-
-    public rq8(zy8 zy8Var, jj3 jj3Var) {
-        this.b = zy8Var;
-        this.c = jj3Var;
     }
 }

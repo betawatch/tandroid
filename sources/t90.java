@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class t90 extends o74 {
+public final class t90 extends q74 {
     public final byte[] a;
     public final byte[] b;
 
@@ -17,11 +17,11 @@ public final class t90 extends o74 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof o74) {
-            o74 o74Var = (o74) obj;
-            boolean z = o74Var instanceof t90;
-            if (Arrays.equals(this.a, ((t90) o74Var).a)) {
-                if (Arrays.equals(this.b, ((t90) o74Var).b)) {
+        if (obj instanceof q74) {
+            q74 q74Var = (q74) obj;
+            boolean z = q74Var instanceof t90;
+            if (Arrays.equals(this.a, ((t90) q74Var).a)) {
+                if (Arrays.equals(this.b, ((t90) q74Var).b)) {
                     return true;
                 }
             }

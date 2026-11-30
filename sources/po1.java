@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class po1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -29,7 +29,7 @@ public final /* synthetic */ class po1 implements Runnable {
         switch (b) {
             case 0:
                 cv1 cv1Var = (cv1) obj;
-                cv1Var.getMessagesController().b0(cv1Var.l6, fd2.T(cv1Var.e) ? cv1Var.l6 : 0L, this.b, this.d, this.c, new in1(cv1Var, (byte) 22));
+                cv1Var.getMessagesController().b0(cv1Var.l6, gd2.T(cv1Var.e) ? cv1Var.l6 : 0L, this.b, this.d, this.c, new in1(cv1Var, (byte) 22));
                 break;
             default:
                 final String str = (String) obj;
@@ -39,10 +39,10 @@ public final /* synthetic */ class po1 implements Runnable {
                 ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
                 final int i2 = this.d;
                 final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: tu7
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: bw7
                     @Override // org.telegram.tgnet.RequestDelegate
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        gl.d3(new f21(tLObject, i, z, i2, str));
+                        hl.d3(new f21(tLObject, i, z, i2, str));
                     }
                 });
                 break;

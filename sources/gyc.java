@@ -1,139 +1,63 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class gyc implements ap7 {
-    public static final ep3 e = new ep3("wallpaperMaskQueue", true);
-    public static final gyc[] f = new gyc[32];
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
+public final class gyc extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public iyc h;
+    public iyc n;
+    public final /* synthetic */ jyc r;
 
-    public gyc(int i) {
-        this.a = i;
+    public gyc(jyc jycVar, String str, boolean z, boolean z2) {
+        this.r = jycVar;
+        this.a = str;
+        this.b = z ? jycVar.Q : "";
+        this.c = z2;
     }
 
-    public static String b(TLRPC.WallPaper wallPaper) {
-        if (!TextUtils.isEmpty(wallPaper.slug)) {
-            return wallPaper.slug;
+    public final int a() {
+        return Math.round((jyc.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
-        return "id" + wallPaper.id;
-    }
-
-    public final void a(fyc fycVar, vxc vxcVar) {
-        oj5 oj5Var = fycVar.a;
-        ArrayList arrayList = fycVar.d;
-        String a = oj5Var.a();
-        HashMap hashMap = this.d;
-        if (vxcVar == null) {
-            hashMap.put(a, Long.valueOf(SystemClock.elapsedRealtime()));
+        float f2 = f - this.d;
+        iyc iycVar = this.n;
+        if (iycVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            iycVar.b(canvas2, paint2, this.b, f2, i6);
         } else {
-            hashMap.remove(a);
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
         }
-        this.b.remove(a);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((gfc) arrayList.get(i)).a(vxcVar);
-        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
-    public final void c(fyc fycVar) {
-        int i = this.a;
-        tc4.H(i);
-        File K = tc4.K(fycVar.e, null, true, true);
-        if (K.exists()) {
-            e.postRunnable(new avc(this, fycVar, K, (byte) 5));
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        String s = tc4.s(null, fycVar.e);
-        HashMap hashMap = this.c;
-        if (hashMap.isEmpty()) {
-            ep7.f(i).a(this, ep7.Y1);
-            ep7.f(i).a(this, ep7.Z1);
-        }
-        hashMap.put(s, fycVar);
-        tc4 H = tc4.H(i);
-        io5 b = io5.b(fycVar.e);
-        Object obj = fycVar.f;
-        if (obj == null) {
-            obj = "wallpaper";
-        }
-        H.W(b, obj, null, 1, 1);
-    }
-
-    public final void d(String str, boolean z, TLRPC.Document document, Object obj, gfc gfcVar) {
-        oj5 c = oj5.c(str);
-        String a = c.a();
-        Long l = (Long) this.d.get(a);
-        if (l != null && SystemClock.elapsedRealtime() - l.longValue() < 60000) {
-            gfcVar.a(null);
-            return;
-        }
-        HashMap hashMap = this.b;
-        fyc fycVar = (fyc) hashMap.get(a);
-        if (fycVar != null) {
-            fycVar.d.add(gfcVar);
-            return;
-        }
-        fyc fycVar2 = new fyc(c, str);
-        fycVar2.c = z ? str : null;
-        fycVar2.e = document;
-        fycVar2.f = obj;
-        fycVar2.d.add(gfcVar);
-        hashMap.put(a, fycVar2);
-        e.postRunnable(new csc(this, str, c, fycVar2, (byte) 6));
-    }
-
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ep7.Z1;
-        int i4 = ep7.Y1;
-        if (i == i4 || i == i3) {
-            String str = (String) objArr[0];
-            HashMap hashMap = this.c;
-            fyc fycVar = (fyc) hashMap.remove(str);
-            if (fycVar == null) {
-                return;
-            }
-            if (hashMap.isEmpty()) {
-                ep7.f(i2).n(this, i4);
-                ep7.f(i2).n(this, i3);
-            }
-            if (i != i4) {
-                e(fycVar);
-                return;
-            }
-            tc4.H(i2);
-            e.postRunnable(new avc(this, fycVar, tc4.K(fycVar.e, null, true, true), (byte) 5));
-        }
-    }
-
-    public final void e(fyc fycVar) {
-        boolean z = fycVar.g;
-        String str = fycVar.b;
-        if (!z && str.equals(fycVar.c)) {
-            long j = a.b.getSharedPreferences(ConnectionsManager.getInstance(this.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).getLong("rejected_".concat(str), 0L);
-            if (j == 0 || Math.abs(System.currentTimeMillis() - j) >= 86400000) {
-                fycVar.g = true;
-                TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                tL_inputWallPaperSlug.slug = str;
-                getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                ConnectionsManager.getInstance(this.a).sendRequest(getwallpaper, new tua(this, fycVar, (byte) 27));
-                return;
-            }
-        }
-        a(fycVar, null);
+        return a();
     }
 }

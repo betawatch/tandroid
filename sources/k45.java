@@ -1,30 +1,33 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class k45 extends BiometricPrompt$AuthenticationCallback {
-    public final /* synthetic */ m45 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class k45 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ byte[] f;
+    public final /* synthetic */ ggc h;
+    public final /* synthetic */ c n;
 
-    public k45(m45 m45Var) {
-        this.a = m45Var;
+    public k45(c cVar, String str, long j, String str2, byte[] bArr, ggc ggcVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = ggcVar;
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        m45 m45Var = this.a;
-        if (!m45Var.f() || m45Var.f) {
+    @Override // java.lang.Runnable
+    public final synchronized void run() {
+        if (this.a) {
             return;
         }
-        if (i == 10 || i == 5) {
-            m45Var.c("AUTH_CANCELED");
-        } else {
-            m45Var.a();
-        }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new af2((Object) this, (Object) this.h, (byte) 20));
     }
 }

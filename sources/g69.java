@@ -1,31 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class g69 extends ja {
-    public final e79 c;
+import android.os.Bundle;
 
-    public g69(int i, e79 e79Var) {
-        super(i, false);
-        this.c = e79Var;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public abstract class g69 {
+    public static final String a;
+
+    static {
+        String str = egc.a;
+        a = "0";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static g69 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = xh5.d;
+            u0f.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(xh5.d, false) ? new xh5(bundle.getBoolean(xh5.e, false)) : new xh5();
         }
-        if (obj != null && g69.class == obj.getClass()) {
-            g69 g69Var = (g69) obj;
-            int i = this.a;
-            int i2 = g69Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                e79 e79Var = this.c;
-                return e79Var != null && e79Var.equals(g69Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
+        if (i == 1) {
+            String str3 = z98.c;
+            u0f.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(z98.c, -1.0f);
+            return f == -1.0f ? new z98() : new z98(f);
         }
-        return false;
+        if (i == 2) {
+            String str4 = aza.d;
+            u0f.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(aza.d, 5);
+            float f2 = bundle.getFloat(aza.e, -1.0f);
+            return f2 == -1.0f ? new aza(i2) : new aza(i2, f2);
+        }
+        if (i != 3) {
+            wd6.i(jl9.j(i, "Unknown RatingType: "));
+            return null;
+        }
+        String str5 = hvb.d;
+        u0f.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(hvb.d, false) ? new hvb(bundle.getBoolean(hvb.e, false)) : new hvb();
     }
+
+    public abstract boolean b();
+
+    public abstract Bundle c();
 }

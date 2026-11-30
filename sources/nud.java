@@ -1,63 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class nud extends aqd {
-    public final transient Object s;
+public final class nud implements cu7 {
+    public static final nud a = new nud();
 
-    public nud(Object obj) {
-        super((byte) 4);
-        this.s = obj;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
     }
 
-    @Override // aqd
-    public final lpd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            rnd rndVar = lpd.n;
-            if (objArr[i] == null) {
-                m6d.h(ck9.k(i, "at index "));
-                return null;
-            }
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return lpd.A(1, objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override // aqd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return new urd(this.s);
-    }
-
-    @Override // y6d
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return me4.y("[", this.s.toString(), "]");
-    }
-
-    @Override // y6d
-    public final mcc u() {
-        return new urd(this.s);
+        throw null;
     }
 }

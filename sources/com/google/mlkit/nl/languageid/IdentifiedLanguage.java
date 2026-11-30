@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,20 +37,20 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        ewd ewdVar = new ewd("IdentifiedLanguage");
-        byte b = 28;
+        jwd jwdVar = new jwd("IdentifiedLanguage", (byte) 5);
+        byte b = 29;
         boolean z = false;
-        uq9 uq9Var = new uq9(b, z);
-        ((uq9) ewdVar.d).d = uq9Var;
-        ewdVar.d = uq9Var;
-        uq9Var.c = this.a;
-        uq9Var.b = "languageTag";
+        er9 er9Var = new er9(b, z);
+        ((er9) jwdVar.d).d = er9Var;
+        jwdVar.d = er9Var;
+        er9Var.c = this.a;
+        er9Var.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        iod iodVar = new iod(b, z);
-        ((uq9) ewdVar.d).d = iodVar;
-        ewdVar.d = iodVar;
-        iodVar.c = valueOf;
-        iodVar.b = "confidence";
-        return ewdVar.toString();
+        aqd aqdVar = new aqd(b, z);
+        ((er9) jwdVar.d).d = aqdVar;
+        jwdVar.d = aqdVar;
+        aqdVar.c = valueOf;
+        aqdVar.b = "confidence";
+        return jwdVar.toString();
     }
 }

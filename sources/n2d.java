@@ -1,143 +1,127 @@
 // default package
 
-import android.text.Layout;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class n2d {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = TLObject.FLAG_31;
-    public float j = 1.0f;
-    public int k = TLObject.FLAG_31;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class n2d extends FrameLayout {
+    public static final /* synthetic */ int f = 0;
+    public final trb a;
+    public final qe9 b;
+    public final RectF c;
+    public final RectF d;
+    private final Path e;
 
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
-    
-        if (r7 == false) goto L40;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final u43 a() {
-        Layout.Alignment alignment;
-        float f;
-        CharSequence charSequence;
-        float f2 = this.h;
-        float f3 = -3.4028235E38f;
-        if (f2 == -3.4028235E38f) {
-            byte b = this.d;
-            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
+    public n2d(Context context, trb trbVar) {
+        super(context);
+        qe9 qe9Var = new qe9(this);
+        this.b = qe9Var;
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new Path();
+        setWillNotDraw(false);
+        this.a = trbVar;
+        int v0 = xrb.v0(xrb.Zl, trbVar);
+        qe9Var.B = v0;
+        qe9Var.A = v0;
+        qe9Var.z = v0;
+        qe9Var.x = xrb.p1(0.1f, v0);
+        qe9Var.j = false;
+        qe9Var.i = false;
+        qe9Var.k();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, width, height);
+        qe9 qe9Var = this.b;
+        float[] fArr = qe9Var.e;
+        float M = hl.M(10.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float[] fArr2 = qe9Var.e;
+        float M2 = hl.M(10.0f);
+        fArr2[5] = M2;
+        fArr2[4] = M2;
+        fArr2[3] = M2;
+        fArr2[2] = M2;
+        this.e.rewind();
+        this.e.addRoundRect(rectF, fArr2, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.e);
+        this.b.e(canvas, rectF, 1.0f, false, false);
+        float M3 = hl.M(3.0f);
+        float height2 = getHeight();
+        RectF rectF2 = this.d;
+        rectF2.set(0.0f, 0.0f, M3, height2);
+        qe9Var.f(canvas, rectF2, 1.0f);
+        canvas.restore();
+    }
+
+    public void setWebPage(TLRPC.WebPage webPage) {
+        removeAllViews();
+        boolean z = webPage.photo != null;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        String str = webPage.site_name;
+        trb trbVar = this.a;
+        if (str != null) {
+            TextView textView = new TextView(getContext());
+            textView.setTypeface(hl.o());
+            textView.setText(webPage.site_name);
+            textView.setTextSize(1, 14.0f);
+            vsb.X(textView, xrb.Zl, trbVar);
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView, rwe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
-        int i = this.i;
-        if (i == Integer.MIN_VALUE) {
-            byte b2 = this.d;
-            if (b2 != 1) {
-                if (b2 != 3) {
-                    if (b2 != 4) {
-                        if (b2 != 5) {
-                            i = 1;
-                        }
-                    }
-                }
-                i = 2;
-            }
-            i = 0;
+        if (webPage.title != null) {
+            TextView textView2 = new TextView(getContext());
+            textView2.setTypeface(hl.o());
+            textView2.setText(webPage.title);
+            textView2.setTextSize(1, 14.0f);
+            vsb.X(textView2, xrb.j5, trbVar);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView2, rwe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
-        u43 u43Var = new u43();
-        byte b3 = this.d;
-        if (b3 != 1) {
-            if (b3 != 2) {
-                if (b3 != 3) {
-                    if (b3 != 4) {
-                        if (b3 != 5) {
-                            b00.p(b3, "Unknown textAlignment: ", "WebvttCueParser");
-                            alignment = null;
-                        }
-                    }
-                }
-                alignment = Layout.Alignment.ALIGN_OPPOSITE;
-            } else {
-                alignment = Layout.Alignment.ALIGN_CENTER;
-            }
-            u43Var.c = alignment;
-            f = this.e;
-            boolean z = this.f;
-            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
-                if (f == -3.4028235E38f) {
-                    f3 = f;
-                }
-                u43Var.e = f3;
-                u43Var.f = z ? 1 : 0;
-                u43Var.g = this.g;
-                u43Var.h = f2;
-                u43Var.i = i;
-                float f4 = this.j;
-                if (i == 0) {
-                    f2 = 1.0f - f2;
-                } else if (i == 1) {
-                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
-                } else if (i != 2) {
-                    wtb.i(String.valueOf(i));
-                    return null;
-                }
-                u43Var.l = Math.min(f4, f2);
-                u43Var.p = this.k;
-                charSequence = this.c;
-                if (charSequence != null) {
-                    u43Var.a = charSequence;
-                    u43Var.b = null;
-                }
-                return u43Var;
-            }
-            f3 = 1.0f;
-            u43Var.e = f3;
-            u43Var.f = z ? 1 : 0;
-            u43Var.g = this.g;
-            u43Var.h = f2;
-            u43Var.i = i;
-            float f42 = this.j;
-            if (i == 0) {
-            }
-            u43Var.l = Math.min(f42, f2);
-            u43Var.p = this.k;
-            charSequence = this.c;
-            if (charSequence != null) {
-            }
-            return u43Var;
+        if (webPage.description != null) {
+            TextView textView3 = new TextView(getContext());
+            textView3.setText(webPage.description);
+            textView3.setTextSize(1, 13.0f);
+            vsb.X(textView3, xrb.j5, trbVar);
+            textView3.setMaxLines(4);
+            textView3.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView3, rwe.o(-1, -2));
         }
-        alignment = Layout.Alignment.ALIGN_NORMAL;
-        u43Var.c = alignment;
-        f = this.e;
-        boolean z2 = this.f;
-        if (f != -3.4028235E38f) {
+        addView(linearLayout, rwe.d(-1, -2.0f, 51, 0.0f, 0.0f, z ? 56.0f : 0.0f, 0.0f));
+        if (z) {
+            de0 de0Var = new de0(getContext());
+            de0Var.setRoundRadius(hl.M(6.0f));
+            int M = hl.M(6.0f);
+            int i = xrb.j5;
+            ShapeDrawable b0 = xrb.b0(M, xrb.p1(0.08f, xrb.v0(i, trbVar)));
+            rsb K = vsb.K(0.08f, i);
+            de0Var.setBackground(b0);
+            vsb.j(de0Var, b0, K, null, trbVar);
+            addView(de0Var, rwe.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
+            TLRPC.PhotoSize x = zc4.x(webPage.photo.sizes, 40, false, null, false);
+            de0Var.i(1, 0L, mp5.f(zc4.x(webPage.photo.sizes, hl.M(36.0f), false, x, true), webPage.photo), mp5.f(x, webPage.photo), webPage, "48_48", "48_48_b", null);
         }
-        if (f == -3.4028235E38f) {
-        }
-        u43Var.e = f3;
-        u43Var.f = z2 ? 1 : 0;
-        u43Var.g = this.g;
-        u43Var.h = f2;
-        u43Var.i = i;
-        float f422 = this.j;
-        if (i == 0) {
-        }
-        u43Var.l = Math.min(f422, f2);
-        u43Var.p = this.k;
-        charSequence = this.c;
-        if (charSequence != null) {
-        }
-        return u43Var;
+        setPadding(hl.M(10.0f), hl.M(2.0f), hl.M(7.0f), hl.M(6.0f));
     }
 }

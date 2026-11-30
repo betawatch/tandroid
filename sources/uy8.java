@@ -1,61 +1,142 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class uy8 {
-    public static final uy8 c = new uy8();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final wbd a = new wbd((byte) 1);
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class uy8 extends mmc {
+    public boolean a;
+    public final /* synthetic */ zja b;
 
-    public final ow9 a(Class cls) {
-        f84 f84Var;
-        ow9 w;
-        Class cls2;
-        ps5.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        ow9 ow9Var = (ow9) concurrentHashMap.get(cls);
-        if (ow9Var != null) {
-            return ow9Var;
+    public uy8(zja zjaVar) {
+        this.b = zjaVar;
+    }
+
+    @Override // mmc
+    public final void a(ArrayList arrayList) {
+        zja zjaVar = this.b;
+        hk8 hk8Var = zjaVar.w;
+        tmc tmcVar = zjaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
+            }
         }
-        Class cls3 = rw9.a;
-        if (!gv4.class.isAssignableFrom(cls) && (cls2 = rw9.a) != null && !cls2.isAssignableFrom(cls)) {
-            kr5.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+        int f = f(tmcVar.getCurrentPosition());
+        o9b o9bVar = zjaVar.c;
+        o9bVar.getClass();
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList3 = o9bVar.h;
+        int size2 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList3.get(i3);
+            i3++;
+            t9b t9bVar = (t9b) obj2;
+            hashMap.put(Integer.valueOf(t9bVar.a), t9bVar);
+        }
+        ArrayList arrayList4 = new ArrayList();
+        int size3 = arrayList2.size();
+        while (i < size3) {
+            Object obj3 = arrayList2.get(i);
+            i++;
+            Integer num2 = (Integer) obj3;
+            num2.getClass();
+            t9b t9bVar2 = (t9b) hashMap.get(num2);
+            if (t9bVar2 != null) {
+                arrayList4.add(t9bVar2);
+            }
+        }
+        arrayList3.clear();
+        arrayList3.addAll(arrayList4);
+        if (f >= 0) {
+            int i4 = i(f);
+            tmcVar.f(0.0f, i4, i4);
+        }
+        hl.r(hk8Var);
+        hl.e3(hk8Var, 1000L);
+    }
+
+    @Override // mmc
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        return (this.a && i == e() - 1) ? false : true;
+    }
+
+    @Override // mmc
+    public final View d(int i) {
+        if (i == -1) {
             return null;
         }
-        d59 a = ((il6) this.a.b).a(cls);
-        if ((a.d & 2) == 2) {
-            if (gv4.class.isAssignableFrom(cls)) {
-                w = new y77(rw9.c, g84.a, a.a);
-            } else {
-                kcc kccVar = rw9.b;
-                f84 f84Var2 = g84.b;
-                if (f84Var2 == null) {
-                    wtb.i("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                w = new y77(kccVar, f84Var2, a.a);
-            }
-        } else if (gv4.class.isAssignableFrom(cls)) {
-            w = c77.w(a, en7.b, l86.b, rw9.c, km8.F(a.a()) != 1 ? g84.a : null, nl6.b);
-        } else {
-            dn7 dn7Var = en7.a;
-            k86 k86Var = l86.a;
-            kcc kccVar2 = rw9.b;
-            if (km8.F(a.a()) != 1) {
-                f84 f84Var3 = g84.b;
-                if (f84Var3 == null) {
-                    wtb.i("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                f84Var = f84Var3;
-            } else {
-                f84Var = null;
-            }
-            w = c77.w(a, dn7Var, k86Var, kccVar2, f84Var, nl6.a);
+        return new View(this.b.getContext());
+    }
+
+    @Override // mmc
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override // mmc
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
         }
-        ow9 ow9Var2 = (ow9) concurrentHashMap.putIfAbsent(cls, w);
-        return ow9Var2 != null ? ow9Var2 : w;
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return ((t9b) this.b.c.h.get(i - 1)).a;
+    }
+
+    @Override // mmc
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return xd6.M0(2131744435, null);
+        }
+        if (!this.a || i != e() - 1) {
+            return ((t9b) this.b.c.h.get(i - 1)).b;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) xd6.M0(2131744456, null));
+        gn2 gn2Var = new gn2(R.drawable.poll_add_plus, 0);
+        gn2Var.H = 0.8f;
+        spannableStringBuilder.setSpan(gn2Var, 0, 1, 33);
+        return spannableStringBuilder;
+    }
+
+    @Override // mmc
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override // mmc
+    public final void b(View view, int i, int i2) {
     }
 }

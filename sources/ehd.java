@@ -1,138 +1,197 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ehd extends cld {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ dc9 s;
-    public final /* synthetic */ Object t;
+public final class ehd extends c4 {
+    public static final Parcelable.Creator<ehd> CREATOR = new bed((byte) 21);
+    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
+    public final byte[][] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ehd(dc9 dc9Var, int[] iArr) {
-        super(dc9Var, true);
-        this.r = (byte) 0;
-        this.s = dc9Var;
-        this.t = iArr;
+    public ehd(byte[][] bArr) {
+        r0f.b(bArr != null);
+        r0f.b(1 == ((bArr.length & 1) ^ 1));
+        int i = 0;
+        while (i < bArr.length) {
+            r0f.b(i == 0 || bArr[i] != null);
+            int i2 = i + 1;
+            r0f.b(bArr[i2] != null);
+            int length = bArr[i2].length;
+            r0f.b(length == 32 || length == 64);
+            i += 2;
+        }
+        this.a = bArr;
     }
 
-    @Override // cld
-    public final void n() {
-        byte b = this.r;
-        Object obj = this.t;
-        dc9 dc9Var = this.s;
-        switch (b) {
-            case 0:
-                ogd ogdVar = dc9Var.c;
-                vgd o = o();
-                int[] iArr = (int[]) obj;
-                ogdVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = ogdVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
-                    jSONObject.put("mediaSessionId", ogdVar.p());
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i : iArr) {
-                        jSONArray.put(i);
-                    }
-                    jSONObject.put("itemIds", jSONArray);
-                } catch (JSONException unused) {
-                }
-                ogdVar.n(l, jSONObject.toString());
-                ogdVar.s.a(l, o);
-                break;
-            case 1:
-                ogd ogdVar2 = dc9Var.c;
-                vgd o2 = o();
-                ou6 ou6Var = (ou6) obj;
-                ogdVar2.getClass();
-                MediaInfo mediaInfo = ou6Var.a;
-                hv6 hv6Var = ou6Var.b;
-                if (mediaInfo != null || hv6Var != null) {
-                    long[] jArr = ou6Var.f;
-                    JSONObject jSONObject2 = new JSONObject();
-                    try {
-                        MediaInfo mediaInfo2 = ou6Var.a;
-                        if (mediaInfo2 != null) {
-                            jSONObject2.put("media", mediaInfo2.b());
-                        }
-                        if (hv6Var != null) {
-                            jSONObject2.put("queueData", hv6Var.b());
-                        }
-                        jSONObject2.putOpt("autoplay", ou6Var.c);
-                        long j = ou6Var.d;
-                        if (j != -1) {
-                            Pattern pattern = sd1.a;
-                            jSONObject2.put("currentTime", j / 1000.0d);
-                        }
-                        jSONObject2.put("playbackRate", ou6Var.e);
-                        jSONObject2.putOpt("credentials", ou6Var.r);
-                        jSONObject2.putOpt("credentialsType", ou6Var.s);
-                        jSONObject2.putOpt("atvCredentials", ou6Var.w);
-                        jSONObject2.putOpt("atvCredentialsType", ou6Var.x);
-                        if (jArr != null) {
-                            JSONArray jSONArray2 = new JSONArray();
-                            for (int i2 = 0; i2 < jArr.length; i2++) {
-                                jSONArray2.put(i2, jArr[i2]);
-                            }
-                            jSONObject2.put("activeTrackIds", jSONArray2);
-                        }
-                        jSONObject2.putOpt("customData", ou6Var.n);
-                        jSONObject2.put("requestId", ou6Var.y);
-                    } catch (JSONException e) {
-                        mf6 mf6Var = ou6.E;
-                        Log.e(mf6Var.a, mf6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
-                        jSONObject2 = new JSONObject();
-                    }
-                    long l2 = ogdVar2.l();
-                    try {
-                        jSONObject2.put("requestId", l2);
-                        jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
-                    } catch (JSONException unused2) {
-                    }
-                    ogdVar2.n(l2, jSONObject2.toString());
-                    ogdVar2.j.a(l2, o2);
-                    break;
+    public static ehd b(JSONObject jSONObject, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (jSONObject.has("eval")) {
+                arrayList.add(null);
+                if (z) {
+                    arrayList.add(e(jSONObject.getJSONObject("eval")));
                 } else {
-                    kr5.i("MediaInfo and MediaQueueData should not be both null");
-                    break;
+                    arrayList.add(f(jSONObject.getJSONObject("eval")));
                 }
-            default:
-                ogd ogdVar3 = dc9Var.c;
-                vgd o3 = o();
-                ogdVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = ogdVar3.l();
-                long j2 = ((wx6) obj).a;
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
-                    jSONObject3.put("mediaSessionId", ogdVar3.p());
-                    Pattern pattern2 = sd1.a;
-                    jSONObject3.put("currentTime", j2 / 1000.0d);
-                } catch (JSONException unused3) {
+            }
+            if (jSONObject.has("evalByCredential")) {
+                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
+                Iterator<String> keys = jSONObject2.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    arrayList.add(hxd.a(next));
+                    if (z) {
+                        arrayList.add(e(jSONObject2.getJSONObject(next)));
+                    } else {
+                        arrayList.add(f(jSONObject2.getJSONObject(next)));
+                    }
                 }
-                ogdVar3.n(l3, jSONObject3.toString());
-                ogdVar3.g = Long.valueOf(j2);
-                ogdVar3.m.a(l3, new qkc(ogdVar3, o3, (byte) 8));
-                break;
+            }
+            return new ehd((byte[][]) arrayList.toArray(new byte[0][]));
+        } catch (IllegalArgumentException unused) {
+            throw new JSONException("invalid base64url value");
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ehd(dc9 dc9Var, Object obj, byte b) {
-        super(dc9Var, false);
-        this.r = b;
-        this.s = dc9Var;
-        this.t = obj;
+    public static JSONObject c(byte[] bArr) {
+        JSONObject jSONObject = new JSONObject();
+        if (bArr.length == 32) {
+            jSONObject.put("first", Base64.encodeToString(bArr, 11));
+            return jSONObject;
+        }
+        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
+        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
+        return jSONObject;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:24:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0036  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] d(byte[] bArr) {
+        ahc ahcVar;
+        int i = iee.a;
+        nfe nfeVar = hee.a;
+        int i2 = nfeVar.b;
+        MessageDigest messageDigest = nfeVar.a;
+        try {
+            if (nfeVar.c) {
+                try {
+                    ahcVar = new ahc((MessageDigest) messageDigest.clone(), i2);
+                } catch (CloneNotSupportedException unused) {
+                }
+                MessageDigest messageDigest2 = (MessageDigest) ahcVar.c;
+                byte[] bArr2 = b;
+                bArr2.getClass();
+                int length = bArr2.length;
+                if (!ahcVar.a) {
+                    llb.g("Cannot re-use a Hasher after calling hash() on it");
+                    return null;
+                }
+                messageDigest2.update(bArr2, 0, length);
+                bArr.getClass();
+                int length2 = bArr.length;
+                if (ahcVar.a) {
+                    llb.g("Cannot re-use a Hasher after calling hash() on it");
+                    return null;
+                }
+                messageDigest2.update(bArr, 0, length2);
+                if (ahcVar.a) {
+                    llb.g("Cannot re-use a Hasher after calling hash() on it");
+                    return null;
+                }
+                ahcVar.a = true;
+                int i3 = ahcVar.b;
+                return (byte[]) (i3 == messageDigest2.getDigestLength() ? new ide(messageDigest2.digest()) : new ide(Arrays.copyOf(messageDigest2.digest(), i3))).b.clone();
+            }
+            ahcVar = new ahc(MessageDigest.getInstance(messageDigest.getAlgorithm()), i2);
+            MessageDigest messageDigest22 = (MessageDigest) ahcVar.c;
+            byte[] bArr22 = b;
+            bArr22.getClass();
+            int length3 = bArr22.length;
+            if (!ahcVar.a) {
+            }
+        } catch (NoSuchAlgorithmException e) {
+            j17.c(e);
+            return null;
+        }
+    }
+
+    public static byte[] e(JSONObject jSONObject) {
+        byte[] a = hxd.a(jSONObject.getString("first"));
+        if (a.length != 32) {
+            throw new JSONException("hashed PRF value with wrong length");
+        }
+        if (!jSONObject.has("second")) {
+            return a;
+        }
+        byte[] a2 = hxd.a(jSONObject.getString("second"));
+        if (a2.length == 32) {
+            return mbf.a(a, a2);
+        }
+        throw new JSONException("hashed PRF value with wrong length");
+    }
+
+    public static byte[] f(JSONObject jSONObject) {
+        byte[] d = d(hxd.a(jSONObject.getString("first")));
+        return !jSONObject.has("second") ? d : mbf.a(d, d(hxd.a(jSONObject.getString("second"))));
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ehd) {
+            return Arrays.deepEquals(this.a, ((ehd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = 0;
+        for (byte[] bArr : this.a) {
+            if (bArr != null) {
+                i ^= Arrays.hashCode(new Object[]{bArr});
+            }
+        }
+        return i;
+    }
+
+    public final String toString() {
+        byte[][] bArr = this.a;
+        try {
+            JSONObject jSONObject = new JSONObject();
+            JSONObject jSONObject2 = null;
+            for (int i = 0; i < bArr.length; i += 2) {
+                if (bArr[i] == null) {
+                    jSONObject.put("eval", c(bArr[i + 1]));
+                } else {
+                    if (jSONObject2 == null) {
+                        jSONObject2 = new JSONObject();
+                        jSONObject.put("evalByCredential", jSONObject2);
+                    }
+                    jSONObject2.put(hxd.b(bArr[i]), c(bArr[i + 1]));
+                }
+            }
+            return "PrfExtension{" + jSONObject.toString() + "}";
+        } catch (JSONException e) {
+            return uv6.o("PrfExtension{Exception:", e.getMessage(), "}");
+        }
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.d(parcel, 1, this.a);
+        u2f.s(parcel, r);
     }
 }

@@ -1,114 +1,189 @@
 // default package
 
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class xq4 implements LayoutInflater.Factory2 {
-    public final hr4 a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class xq4 extends s59 {
+    public boolean r;
+    public boolean s;
+    public final wq4 w;
+    public final wq4 x;
+    public final /* synthetic */ FragmentContextView y;
 
-    public xq4(hr4 hr4Var) {
-        this.a = hr4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Type inference failed for: r1v1, types: [wq4] */
+    /* JADX WARN: Type inference failed for: r1v2, types: [wq4] */
+    public xq4(FragmentContextView fragmentContextView, Context context) {
+        super(context);
+        this.y = fragmentContextView;
+        final byte b = 0;
+        this.w = new Runnable(this) { // from class: wq4
+            public final /* synthetic */ xq4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                xq4 xq4Var = this.b;
+                switch (b2) {
+                    case 0:
+                        FragmentContextView fragmentContextView2 = xq4Var.y;
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(false, true, false);
+                            if (fragmentContextView2.E.K(fragmentContextView2.P ? 15 : 29)) {
+                                boolean z = fragmentContextView2.P;
+                                p59 p59Var = fragmentContextView2.E;
+                                if (z) {
+                                    p59Var.H(0);
+                                } else {
+                                    p59Var.H(14);
+                                }
+                            }
+                            fragmentContextView2.y.d();
+                            xrb.E0().c(true);
+                            fragmentContextView2.a.h(true);
+                            break;
+                        }
+                        break;
+                    default:
+                        FragmentContextView fragmentContextView3 = xq4Var.y;
+                        if (xq4Var.r && VoIPService.getSharedInstance() != null) {
+                            xq4Var.r = false;
+                            xq4Var.s = true;
+                            fragmentContextView3.P = false;
+                            hl.e3(xq4Var.w, 90L);
+                            try {
+                                fragmentContextView3.y.performHapticFeedback(3, 2);
+                                break;
+                            } catch (Exception unused) {
+                                return;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.x = new Runnable(this) { // from class: wq4
+            public final /* synthetic */ xq4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                xq4 xq4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        FragmentContextView fragmentContextView2 = xq4Var.y;
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(false, true, false);
+                            if (fragmentContextView2.E.K(fragmentContextView2.P ? 15 : 29)) {
+                                boolean z = fragmentContextView2.P;
+                                p59 p59Var = fragmentContextView2.E;
+                                if (z) {
+                                    p59Var.H(0);
+                                } else {
+                                    p59Var.H(14);
+                                }
+                            }
+                            fragmentContextView2.y.d();
+                            xrb.E0().c(true);
+                            fragmentContextView2.a.h(true);
+                            break;
+                        }
+                        break;
+                    default:
+                        FragmentContextView fragmentContextView3 = xq4Var.y;
+                        if (xq4Var.r && VoIPService.getSharedInstance() != null) {
+                            xq4Var.r = false;
+                            xq4Var.s = true;
+                            fragmentContextView3.P = false;
+                            hl.e3(xq4Var.w, 90L);
+                            try {
+                                fragmentContextView3.y.performHapticFeedback(3, 2);
+                                break;
+                            } catch (Exception unused) {
+                                return;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
     }
 
-    @Override // android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        ur4 g;
-        boolean equals = iq4.class.getName().equals(str);
-        hr4 hr4Var = this.a;
-        if (equals) {
-            return new iq4(context, attributeSet, hr4Var);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setText(xd6.M0(this.y.P ? 2131742874 : 2131742937, null));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        FragmentContextView fragmentContextView = this.y;
+        int i = fragmentContextView.U;
+        if (i != 3 && i != 1) {
+            return super.onTouchEvent(motionEvent);
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, c49.a);
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = eq4.class.isAssignableFrom(br4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    int id = view != null ? view.getId() : 0;
-                    if (id == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    eq4 C = resourceId != -1 ? hr4Var.C(resourceId) : null;
-                    if (C == null && string != null) {
-                        C = hr4Var.D(string);
-                    }
-                    if (C == null && id != -1) {
-                        C = hr4Var.C(id);
-                    }
-                    if (C == null) {
-                        br4 H = hr4Var.H();
-                        context.getClassLoader();
-                        C = H.a(attributeValue);
-                        C.E = true;
-                        C.O = resourceId != 0 ? resourceId : id;
-                        C.P = id;
-                        C.Q = string;
-                        C.F = true;
-                        C.K = hr4Var;
-                        gq4 gq4Var = hr4Var.w;
-                        C.L = gq4Var;
-                        Context context2 = gq4Var.b;
-                        C.V = true;
-                        if ((gq4Var == null ? null : gq4Var.a) != null) {
-                            C.V = true;
-                        }
-                        g = hr4Var.a(C);
-                        if (hr4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        wq4 wq4Var = this.w;
+        wq4 wq4Var2 = this.x;
+        if (sharedInstance == null) {
+            hl.r(wq4Var2);
+            hl.r(wq4Var);
+            this.r = false;
+            this.s = false;
+            return true;
+        }
+        if (motionEvent.getAction() == 0 && sharedInstance.isMicMute()) {
+            hl.e3(wq4Var2, 300L);
+            this.r = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            hl.r(wq4Var);
+            if (this.r) {
+                hl.r(wq4Var2);
+                this.r = false;
+            } else if (this.s) {
+                fragmentContextView.P = true;
+                if (fragmentContextView.E.K(15)) {
+                    boolean z = fragmentContextView.P;
+                    p59 p59Var = fragmentContextView.E;
+                    if (z) {
+                        p59Var.H(0);
                     } else {
-                        if (C.F) {
-                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
-                        }
-                        C.F = true;
-                        C.K = hr4Var;
-                        gq4 gq4Var2 = hr4Var.w;
-                        C.L = gq4Var2;
-                        Context context3 = gq4Var2.b;
-                        C.V = true;
-                        if ((gq4Var2 == null ? null : gq4Var2.a) != null) {
-                            C.V = true;
-                        }
-                        g = hr4Var.g(C);
-                        if (hr4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
+                        p59Var.H(14);
                     }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    vr4 vr4Var = wr4.a;
-                    wr4.b(new mr4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
-                    wr4.a(C).getClass();
-                    C.W = viewGroup;
-                    g.j();
-                    g.i();
-                    wtb.i(me4.y("Fragment ", attributeValue, " did not create a view."));
-                    return null;
                 }
+                fragmentContextView.y.d();
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        fragmentContextView.y.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                this.s = false;
+                xrb.E0().c(true);
+                fragmentContextView.a.h(true);
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
             }
         }
-        return null;
-    }
-
-    @Override // android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+        return super.onTouchEvent(motionEvent);
     }
 }

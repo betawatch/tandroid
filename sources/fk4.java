@@ -1,48 +1,69 @@
 // default package
 
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.attribute.FileAttribute;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fk4 {
-    public static x83 a(fba fbaVar, r29 r29Var, gx2 gx2Var, ps4 ps4Var) {
-        g34 g34Var = g34.a;
-        byte b = 3;
-        ix2 ix2Var = null;
-        try {
-            System.loadLibrary("datastore_shared_counter");
-            return new x83(new xd4(fbaVar, new u83(gx2Var, (byte) 1), ps4Var), cm2.a(new ki1(g34Var, ix2Var, b)), r29Var, gx2Var);
-        } catch (SecurityException | UnsatisfiedLinkError unused) {
-            return new x83(new xd4(fbaVar, vd4.c, ps4Var), cm2.a(new ki1(g34Var, ix2Var, b)), r29Var, gx2Var);
+public final class fk4 implements s23 {
+    public final /* synthetic */ CancellationToken a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ f66 c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Runnable[] e;
+
+    public fk4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, f66 f66Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = f66Var;
+        this.d = i;
+        this.e = runnableArr;
+    }
+
+    @Override // s23
+    public final void a(Object obj) {
+        qw4 qw4Var = (qw4) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
+        }
+        boolean z = qw4Var instanceof qp7;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if ((qw4Var instanceof nw4) || (qw4Var instanceof rw4)) {
+            taskCompletionSource.trySetException(new CancellationException());
+        } else {
+            taskCompletionSource.trySetException(qw4Var);
         }
     }
 
-    public static void b(File file) {
-        File parentFile = file.getParentFile();
-        if (parentFile != null) {
-            if (parentFile.exists() && !parentFile.isDirectory() && us5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
-                ag.e(parentFile, "Failed to delete conflicting file: ");
-                return;
+    @Override // s23
+    public final void onResult(Object obj) {
+        tw4 tw4Var = (tw4) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (cancellationToken.isCancellationRequested()) {
+            return;
+        }
+        try {
+            String string = new JSONObject(((Bundle) tw4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+            this.c.run();
+            TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
+            tL_auth_finishFirebasePnvLogin.google_token = string;
+            int i = this.d;
+            jt2 jt2Var = new jt2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new ic((byte) 0), new af2(cancellationToken, taskCompletionSource, (byte) 13), 8), (byte) 3);
+            Runnable[] runnableArr = this.e;
+            runnableArr[0] = jt2Var;
+            if (cancellationToken.isCancellationRequested()) {
+                runnableArr[0].run();
             }
-            if (parentFile.isDirectory()) {
-                return;
-            }
-            if (Build.VERSION.SDK_INT < 26) {
-                if (parentFile.mkdirs() || parentFile.isDirectory()) {
-                    return;
-                }
-                ag.e(parentFile, "Failed to create directory: ");
-                return;
-            }
-            try {
-                Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
-            } catch (Exception e) {
-                throw new IOException("Failed to create directory: " + parentFile, e);
-            }
+        } catch (Exception e) {
+            taskCompletionSource.trySetException(e);
         }
     }
 }

@@ -1,73 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class vgf extends mmb implements kg0 {
-    public TaskCompletionSource d;
-    public final /* synthetic */ tod[] e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vgf(tod[] todVarArr) {
-        super(null, false, 9004);
-        this.e = todVarArr;
+public final class vgf extends v15 {
+    @Override // hg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        return queryLocalInterface instanceof vlf ? (vlf) queryLocalInterface : new vlf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
     }
 
-    @Override // kg0
-    public final void a(sg9 sg9Var) {
-        Exception hj4Var;
-        Status status = (Status) sg9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
-        }
-        String str = status.b;
-        if (str == null || str.isEmpty()) {
-            str = "User Action indexing error, please try again.";
-        }
-        switch (status.a) {
-            case 17510:
-                hj4Var = new hj4(str);
-                break;
-            case 17511:
-                hj4Var = new hj4(str);
-                break;
-            case 17512:
-            default:
-                hj4Var = new cj4(str);
-                break;
-            case 17513:
-                hj4Var = new hj4(str);
-                break;
-            case 17514:
-                hj4Var = new ocd(str);
-                break;
-        }
-        taskCompletionSource.setException(hj4Var);
+    @Override // hg0
+    public final l94[] f() {
+        return new l94[]{lnd.b, lnd.a};
     }
 
-    @Override // mmb
-    public final void c(a15 a15Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        xcd xcdVar = (xcd) ((ydd) a15Var).k();
-        y53 y53Var = new y53(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = dod.a;
-        obtain.writeStrongBinder(y53Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            xcdVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
+    @Override // hg0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
+        return bundle;
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 13000000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.fido.fido2.regular.START";
+    }
+
+    @Override // hg0
+    public final boolean x() {
+        return true;
     }
 }

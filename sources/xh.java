@@ -1,22 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class xh extends xac {
-    public final /* synthetic */ AlertDialog$Builder e;
+public final class xh implements TextWatcher {
+    public final /* synthetic */ short a;
+    public final /* synthetic */ NumberTextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xh(String str, AlertDialog$Builder alertDialog$Builder) {
-        super(str, (hpb) null);
-        this.e = alertDialog$Builder;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xh(int i, NumberTextView numberTextView) {
+        this.a = i;
+        this.b = numberTextView;
     }
 
-    @Override // xac, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.e.a.M0.run();
-        super.onClick(view);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
+        NumberTextView numberTextView = this.b;
+        if (codePointCount >= 30) {
+            hl.S3(numberTextView, false);
+        } else {
+            numberTextView.a(codePointCount, numberTextView.getVisibility() == 0);
+            hl.S3(numberTextView, true);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

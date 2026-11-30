@@ -3,7 +3,7 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public interface cl1 {
     void B(fl1 fl1Var, int i);
@@ -26,13 +26,13 @@ public interface cl1 {
 
     void j(fl1 fl1Var);
 
-    void k(fl1 fl1Var, String str);
+    void l(fl1 fl1Var, String str);
 
     void n(fl1 fl1Var, int i, int i2);
 
     void o(fl1 fl1Var);
 
-    void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+    void r(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
 
     e w();
 

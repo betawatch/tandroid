@@ -1,39 +1,17 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public class a07 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class a07 extends Handler {
+    public ij6 a;
+    public final /* synthetic */ d07 b;
 
-    public a07(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof a07)) {
-            return false;
-        }
-        a07 a07Var = (a07) obj;
-        int i = a07Var.c;
-        String str = a07Var.a;
-        int i2 = a07Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a07(d07 d07Var, Looper looper) {
+        super(looper);
+        this.b = d07Var;
     }
 }

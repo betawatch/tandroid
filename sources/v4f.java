@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class v4f implements us7 {
-    public static final v4f a = new v4f();
+public abstract class v4f {
+    public static final z4f a;
+    public static final z4f b;
 
     static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        z4f z4fVar = null;
+        try {
+            z4fVar = (z4f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = z4fVar;
+        b = new z4f();
     }
 }

@@ -1,157 +1,544 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class w8b extends View {
-    public final k88 a;
-    public boolean b;
-    public final lm c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public vl f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class w8b extends qa9 {
+    public int E;
+    public ImageView M;
+    public TextView N;
+    public int O;
+    public int P;
+    public int Q;
+    public boolean R;
+    public String S;
+    public final trb U;
+    public final Context d;
+    public final o9c e;
+    public final TLRPC.StickerSetCovered[] f;
+    public final LongSparseArray h;
+    public final LongSparseArray n;
+    public final int c = wec.t0;
+    public final SparseArray r = new SparseArray();
+    public final SparseArray s = new SparseArray();
+    public final SparseArray w = new SparseArray();
+    public final SparseIntArray x = new SparseIntArray();
+    public final SparseArray y = new SparseArray();
+    public final ArrayList F = new ArrayList();
+    public final ArrayList G = new ArrayList();
+    public final HashMap H = new HashMap();
+    public final HashMap I = new HashMap();
+    public final HashMap J = new HashMap();
+    public final ArrayList K = new ArrayList();
+    public final SparseArray L = new SparseArray();
+    public final v8b T = new v8b(this);
 
-    public w8b(Context context, k88 k88Var) {
-        super(context);
-        this.c = new lm(this);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        this.e = new ImageReceiver(this);
-        this.h = true;
-        this.a = k88Var;
-        imageReceiver.A1 = true;
-        imageReceiver.y = true;
+    public w8b(Context context, o9c o9cVar, TLRPC.StickerSetCovered[] stickerSetCoveredArr, LongSparseArray longSparseArray, LongSparseArray longSparseArray2, trb trbVar) {
+        this.d = context;
+        this.e = o9cVar;
+        this.f = stickerSetCoveredArr;
+        this.h = longSparseArray;
+        this.n = longSparseArray2;
+        this.U = trbVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
-        this.e.I();
-        this.s = true;
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.b(this);
-        }
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.K();
-        this.e.K();
-        this.s = false;
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00f7  */
-    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
-    @Override // android.view.View
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x00d5, code lost:
+    
+        if (r0 != false) goto L51;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onDraw(Canvas canvas) {
-        if (this.n) {
-            float e = this.c.e(false, this.b ? 1.0f : 0.0f);
-            k88 k88Var = this.a;
-            if (e < 1.0f) {
-                Drawable drawable = k88Var.o;
-                Drawable drawable2 = k88Var.o;
-                drawable.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-                drawable2.setAlpha(ep7.d4);
-                drawable2.draw(canvas);
+    public final void E(s94 s94Var, int i, boolean z) {
+        boolean z2;
+        s94 s94Var2;
+        boolean z3;
+        int i2 = this.c;
+        qu6 d0 = qu6.d0(i2);
+        ArrayList arrayList = d0.v0[0];
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.s.get(i);
+        boolean z4 = arrayList != null && arrayList.contains(Long.valueOf(stickerSetCovered.set.id));
+        int i3 = 0;
+        while (true) {
+            TLRPC.StickerSetCovered[] stickerSetCoveredArr = this.f;
+            if (i3 >= stickerSetCoveredArr.length) {
+                z2 = false;
+                break;
             }
-            if (e > 0.0f) {
-                Drawable drawable3 = k88Var.p;
-                Drawable drawable4 = k88Var.p;
-                drawable3.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-                drawable4.setAlpha((int) (e * 255.0f));
-                drawable4.draw(canvas);
-                return;
-            }
-            return;
-        }
-        if (!this.h) {
-            return;
-        }
-        vl vlVar = this.f;
-        ImageReceiver imageReceiver = this.d;
-        ImageReceiver imageReceiver2 = vlVar != null ? vlVar.k : imageReceiver;
-        if (this.r) {
-            ImageReceiver imageReceiver3 = this.e;
-            if (imageReceiver3.n() != null) {
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                float f = measuredWidth / 2.0f;
-                float f2 = measuredWidth << 1;
-                imageReceiver3.i0(getPaddingLeft() - f, getPaddingTop() - f, f2, f2);
-                if (imageReceiver3.y() != null && imageReceiver3.y().v()) {
-                    this.r = false;
-                    imageReceiver.l1 = (byte) 0;
+            if (stickerSetCoveredArr[i3] != null) {
+                TLRPC.TL_messages_stickerSet p0 = qu6.d0(i2).p0(stickerSetCoveredArr[i3].set.id);
+                if (p0 != null && !p0.set.archived) {
+                    stickerSetCoveredArr[i3] = null;
+                } else if (stickerSetCoveredArr[i3].set.id == stickerSetCovered.set.id) {
+                    z2 = true;
+                    break;
                 }
-                imageReceiver2 = imageReceiver3;
-                if (imageReceiver2 == null) {
-                    imageReceiver2.h(canvas, null);
+            }
+            i3++;
+        }
+        int z1 = TextUtils.isEmpty(this.S) ? -1 : hl.z1(stickerSetCovered.set.title, this.S);
+        if (z1 >= 0) {
+            s94Var2 = s94Var;
+            z3 = z;
+            s94Var2.c(stickerSetCovered, z4, z3, z1, this.S.length(), z2);
+        } else {
+            s94Var2 = s94Var;
+            z3 = z;
+            s94Var2.c(stickerSetCovered, z4, z3, 0, 0, z2);
+            if (!TextUtils.isEmpty(this.S) && hl.z1(stickerSetCovered.set.short_name, this.S) == 0) {
+                s94Var2.d(this.S.length(), stickerSetCovered.set.short_name);
+            }
+        }
+        if (z4) {
+            d0.g1(stickerSetCovered.set.id);
+        }
+        long j = stickerSetCovered.set.id;
+        LongSparseArray longSparseArray = this.h;
+        boolean z5 = longSparseArray.indexOfKey(j) >= 0;
+        long j2 = stickerSetCovered.set.id;
+        LongSparseArray longSparseArray2 = this.n;
+        boolean z6 = longSparseArray2.indexOfKey(j2) >= 0;
+        if (z5) {
+            if (s94Var2.r) {
+                longSparseArray.remove(stickerSetCovered.set.id);
+                z5 = false;
+            }
+            if (z6 && !s94Var2.r) {
+                longSparseArray2.remove(stickerSetCovered.set.id);
+            }
+        }
+        s94Var2.b(!z2 && z5, z3);
+        d0.r1(stickerSetCovered);
+        s94Var2.setNeedDivider(i > 0);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0038, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x003b, code lost:
+    
+        if (r1 >= r2.length) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x003f, code lost:
+    
+        if (r2[r1] != null) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0045, code lost:
+    
+        r1 = r1 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0041, code lost:
+    
+        r2[r1] = r8;
+        r1 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0049, code lost:
+    
+        if (r1 != false) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
+    
+        if (r9 == null) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x004d, code lost:
+    
+        r9.b(true, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0050, code lost:
+    
+        r7.h.put(r8.set.id, r8);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0059, code lost:
+    
+        if (r9 == null) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x005b, code lost:
+    
+        r7.e.a.g(r9.getStickerSet(), r1);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0066, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0067, code lost:
+    
+        r9 = r7.L;
+        r1 = r9.size();
+        r2 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x006e, code lost:
+    
+        if (r2 >= r1) goto L48;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0070, code lost:
+    
+        r3 = (org.telegram.tgnet.TLRPC.StickerSetCovered) r9.get(r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0076, code lost:
+    
+        if (r3 == null) goto L49;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0082, code lost:
+    
+        if (r3.set.id != r8.set.id) goto L50;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0084, code lost:
+    
+        h(r2, 0);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x008b, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x008c, code lost:
+    
+        r2 = r2 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:?, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0048, code lost:
+    
+        r1 = false;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void F(TLRPC.StickerSetCovered stickerSetCovered, s94 s94Var) {
+        int i = 0;
+        while (true) {
+            TLRPC.StickerSetCovered[] stickerSetCoveredArr = this.f;
+            if (i >= stickerSetCoveredArr.length) {
+                break;
+            }
+            if (stickerSetCoveredArr[i] != null) {
+                TLRPC.TL_messages_stickerSet p0 = qu6.d0(this.c).p0(stickerSetCoveredArr[i].set.id);
+                if (p0 != null && !p0.set.archived) {
+                    stickerSetCoveredArr[i] = null;
+                    break;
+                } else if (stickerSetCoveredArr[i].set.id == stickerSetCovered.set.id) {
                     return;
                 }
-                return;
             }
-        }
-        if (imageReceiver2 != null) {
-            imageReceiver2.i0(getPaddingLeft(), getPaddingTop(), (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom());
-        }
-        if (imageReceiver2 == null) {
+            i++;
         }
     }
 
-    public void setAllowDrawReaction(boolean z) {
-        if (this.h == z) {
+    @Override // xa9
+    public final int b() {
+        return Math.max(1, this.E + 1);
+    }
+
+    @Override // xa9
+    public final int d(int i) {
+        if (i == 0 && this.E == 0) {
+            return 5;
+        }
+        if (i == b() - 1) {
+            return 4;
+        }
+        Object obj = this.s.get(i);
+        if (obj == null) {
+            return 1;
+        }
+        if (obj instanceof TLRPC.Document) {
+            return 0;
+        }
+        return obj instanceof TLRPC.StickerSetCovered ? 3 : 2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v20, types: [org.telegram.tgnet.TLRPC$TL_messages_stickerSet, org.telegram.tgnet.TLRPC$messages_StickerSet] */
+    @Override // xa9
+    public final void f() {
+        o9c o9cVar;
+        int i;
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i2;
+        ArrayList<TLRPC.Document> arrayList3;
+        ArrayList arrayList4;
+        TLRPC.StickerSetCovered stickerSetCovered;
+        SparseArray sparseArray2 = this.r;
+        sparseArray2.clear();
+        SparseIntArray sparseIntArray = this.x;
+        sparseIntArray.clear();
+        SparseArray sparseArray3 = this.s;
+        sparseArray3.clear();
+        SparseArray sparseArray4 = this.L;
+        sparseArray4.clear();
+        SparseArray sparseArray5 = this.y;
+        sparseArray5.clear();
+        this.E = 0;
+        ArrayList arrayList5 = this.F;
+        int size = arrayList5.size();
+        ArrayList arrayList6 = this.G;
+        int size2 = arrayList6.size();
+        ArrayList arrayList7 = this.K;
+        int i3 = !arrayList7.isEmpty() ? 1 : 0;
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < size + size2 + i3) {
+            SparseArray sparseArray6 = this.w;
+            o9c o9cVar2 = this.e;
+            if (i4 < size2) {
+                o9cVar = o9cVar2;
+                ?? r6 = (TLRPC.TL_messages_stickerSet) arrayList6.get(i4);
+                i = size;
+                arrayList3 = r6.documents;
+                sparseArray = sparseArray5;
+                arrayList = arrayList6;
+                arrayList2 = arrayList7;
+                i2 = i3;
+                stickerSetCovered = r6;
+            } else {
+                o9cVar = o9cVar2;
+                i = size;
+                int i6 = i4 - size2;
+                if (i6 < i3) {
+                    int size3 = arrayList7.size();
+                    String str = "";
+                    arrayList = arrayList6;
+                    i2 = i3;
+                    int i7 = 0;
+                    int i8 = 0;
+                    while (i7 < size3) {
+                        int i9 = size3;
+                        ArrayList arrayList8 = (ArrayList) arrayList7.get(i7);
+                        int i10 = i7;
+                        String str2 = (String) this.J.get(arrayList8);
+                        if (str2 != null && !str.equals(str2)) {
+                            sparseArray5.put(this.E + i8, str2);
+                            str = str2;
+                        }
+                        int size4 = arrayList8.size();
+                        SparseArray sparseArray7 = sparseArray5;
+                        int i11 = 0;
+                        while (i11 < size4) {
+                            String str3 = str;
+                            int i12 = this.E + i8;
+                            int i13 = size4;
+                            int a = (i8 / o9cVar.a()) + i5;
+                            int i14 = i11;
+                            TLRPC.Document document = (TLRPC.Document) arrayList8.get(i11);
+                            sparseArray3.put(i12, document);
+                            ArrayList arrayList9 = arrayList7;
+                            int i15 = i8;
+                            TLRPC.TL_messages_stickerSet p0 = qu6.d0(this.c).p0(qu6.r0(document));
+                            if (p0 != null) {
+                                sparseArray6.put(i12, p0);
+                            }
+                            sparseIntArray.put(i12, a);
+                            i8 = i15 + 1;
+                            i11 = i14 + 1;
+                            str = str3;
+                            size4 = i13;
+                            arrayList7 = arrayList9;
+                        }
+                        i7 = i10 + 1;
+                        size3 = i9;
+                        sparseArray5 = sparseArray7;
+                    }
+                    sparseArray = sparseArray5;
+                    arrayList2 = arrayList7;
+                    int ceil = (int) Math.ceil(i8 / o9cVar.a());
+                    for (int i16 = 0; i16 < ceil; i16++) {
+                        sparseArray2.put(i5 + i16, Integer.valueOf(i8));
+                    }
+                    this.E = (o9cVar.a() * ceil) + this.E;
+                    i5 += ceil;
+                    arrayList4 = arrayList5;
+                    i4++;
+                    size = i;
+                    arrayList6 = arrayList;
+                    i3 = i2;
+                    sparseArray5 = sparseArray;
+                    arrayList5 = arrayList4;
+                    arrayList7 = arrayList2;
+                } else {
+                    sparseArray = sparseArray5;
+                    arrayList = arrayList6;
+                    arrayList2 = arrayList7;
+                    i2 = i3;
+                    TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList5.get(i6 - i2);
+                    arrayList3 = stickerSetCovered2.covers;
+                    stickerSetCovered = stickerSetCovered2;
+                }
+            }
+            if (!arrayList3.isEmpty()) {
+                int ceil2 = (int) Math.ceil(arrayList3.size() / o9cVar.a());
+                sparseArray3.put(this.E, stickerSetCovered);
+                if (i4 >= size2 && (stickerSetCovered instanceof TLRPC.StickerSetCovered)) {
+                    sparseArray4.put(this.E, stickerSetCovered);
+                }
+                sparseIntArray.put(this.E, i5);
+                int size5 = arrayList3.size();
+                int i17 = 0;
+                while (i17 < size5) {
+                    int i18 = i17 + 1;
+                    int i19 = ceil2;
+                    int i20 = this.E + i18;
+                    int a2 = i17 / o9cVar.a();
+                    ArrayList arrayList10 = arrayList5;
+                    sparseArray3.put(i20, arrayList3.get(i17));
+                    sparseArray6.put(i20, stickerSetCovered);
+                    sparseIntArray.put(i20, a2 + i5 + 1);
+                    if (i4 >= size2 && (stickerSetCovered instanceof TLRPC.StickerSetCovered)) {
+                        sparseArray4.put(i20, stickerSetCovered);
+                    }
+                    i17 = i18;
+                    ceil2 = i19;
+                    arrayList5 = arrayList10;
+                }
+                int i21 = ceil2;
+                arrayList4 = arrayList5;
+                int i22 = i21 + 1;
+                for (int i23 = 0; i23 < i22; i23++) {
+                    sparseArray2.put(i5 + i23, stickerSetCovered);
+                }
+                this.E = (o9cVar.a() * i21) + 1 + this.E;
+                i5 += i22;
+                i4++;
+                size = i;
+                arrayList6 = arrayList;
+                i3 = i2;
+                sparseArray5 = sparseArray;
+                arrayList5 = arrayList4;
+                arrayList7 = arrayList2;
+            }
+            arrayList4 = arrayList5;
+            i4++;
+            size = i;
+            arrayList6 = arrayList;
+            i3 = i2;
+            sparseArray5 = sparseArray;
+            arrayList5 = arrayList4;
+            arrayList7 = arrayList2;
+        }
+        super.f();
+    }
+
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        int i2 = ub9Var.f;
+        View view = ub9Var.a;
+        SparseArray sparseArray = this.s;
+        if (i2 == 0) {
+            ((s6b) view).d((TLRPC.Document) sparseArray.get(i), null, this.w.get(i), (String) this.y.get(i), false, false);
             return;
         }
-        this.h = z;
-        invalidate();
+        if (i2 == 1) {
+            ((f34) view).setHeight(0);
+            return;
+        }
+        if (i2 != 2) {
+            if (i2 == 3) {
+                E((s94) view, i, false);
+                return;
+            }
+            return;
+        }
+        p7b p7bVar = (p7b) view;
+        Object obj = sparseArray.get(i);
+        if (obj instanceof TLRPC.TL_messages_stickerSet) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+            if (!TextUtils.isEmpty(this.S) && this.H.containsKey(tL_messages_stickerSet)) {
+                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                if (stickerSet != null) {
+                    p7bVar.a(0, stickerSet.title);
+                }
+                p7bVar.c(this.S.length(), tL_messages_stickerSet.set.short_name);
+                return;
+            }
+            Integer num = (Integer) this.I.get(tL_messages_stickerSet);
+            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
+            if (stickerSet2 != null && num != null) {
+                p7bVar.b(stickerSet2.title, 0, null, num.intValue(), !TextUtils.isEmpty(this.S) ? this.S.length() : 0);
+            }
+            p7bVar.c(0, null);
+        }
     }
 
-    public void setReaction(e79 e79Var) {
-        String str;
-        String str2;
-        this.n = e79Var == null || ((str2 = e79Var.f) != null && str2.equals("❤"));
-        if (e79Var == null || (str = e79Var.f) == null || !str.equals("❤")) {
-            this.b = false;
+    @Override // xa9
+    public final void w(ub9 ub9Var, int i, List list) {
+        if (list.contains(0) && ub9Var.f == 3) {
+            E((s94) ub9Var.a, i, true);
         } else {
-            this.b = true;
+            t(ub9Var, i);
         }
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        this.f = null;
-        if (e79Var != null) {
-            if (e79Var.g != 0) {
-                vl vlVar2 = new vl(3, pdc.t0, e79Var.g);
-                this.f = vlVar2;
-                if (this.s) {
-                    vlVar2.b(this);
-                }
-            } else {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(pdc.t0).r.get(e79Var.f);
-                if (tL_availableReaction != null) {
-                    this.d.d0(io5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", vp3.f(tL_availableReaction.static_icon, pqb.a7, 1.0f, null), "webp", tL_availableReaction, 1);
-                }
+    }
+
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        View view;
+        byte b = 2;
+        trb trbVar = this.U;
+        Context context = this.d;
+        if (i == 0) {
+            r24 r24Var = new r24(context, false, trbVar, b);
+            r24Var.getImageView().m0(3);
+            view = r24Var;
+        } else if (i == 1) {
+            view = new f34(context);
+        } else if (i == 2) {
+            view = new p7b(this.d, false, true, this.U, false);
+        } else if (i == 3) {
+            s94 s94Var = new s94(17, this.U, this.d, true, true);
+            s94Var.setAddOnClickListener(new iwa(this, (byte) 10));
+            view = s94Var;
+        } else if (i != 4) {
+            view = null;
+            if (i == 5) {
+                LinearLayout linearLayout = new LinearLayout(context);
+                linearLayout.setOrientation(1);
+                linearLayout.setGravity(17);
+                ImageView imageView = new ImageView(context);
+                this.M = imageView;
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                this.M.setImageResource(R.drawable.stickers_empty);
+                ImageView imageView2 = this.M;
+                int i2 = xrb.Df;
+                vsb.s(imageView2, i2, trbVar, PorterDuff.Mode.MULTIPLY);
+                linearLayout.addView(this.M, rwe.o(-2, -2));
+                linearLayout.addView(new Space(context), rwe.o(-1, 15));
+                TextView textView = new TextView(context);
+                this.N = textView;
+                textView.setText(xd6.M0(2131747872, null));
+                this.N.setTextSize(1, 16.0f);
+                vsb.X(this.N, i2, trbVar);
+                linearLayout.addView(this.N, rwe.o(-2, -2));
+                linearLayout.setMinimumHeight(hl.M(112.0f));
+                linearLayout.setLayoutParams(rwe.c(-1.0f, -1));
+                view = linearLayout;
             }
+        } else {
+            view = new View(context);
         }
-        invalidate();
+        return new ba9(view);
     }
 }

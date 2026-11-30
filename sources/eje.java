@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class eje implements us7 {
-    public static final eje a = new eje();
-
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
-    }
-
-    @Override // u34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class eje {
+    public static nge a(int i) {
+        if (i == 0) {
+            return nge.b;
         }
-        throw null;
+        if (i == 1) {
+            return nge.c;
+        }
+        if (i == 2) {
+            return nge.d;
+        }
+        if (i == 3) {
+            return nge.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return nge.f;
     }
 }

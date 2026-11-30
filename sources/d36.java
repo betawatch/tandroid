@@ -1,35 +1,38 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class d36 implements OnBackInvokedCallback {
-    public final /* synthetic */ LaunchActivity a;
+public final /* synthetic */ class d36 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cv1 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.Chat d;
 
-    public d36(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public /* synthetic */ d36(cv1 cv1Var, long j, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = j;
+        this.d = chat;
     }
 
-    public final void onBackInvoked() {
-        boolean P1 = gl.P1();
-        LaunchActivity launchActivity = this.a;
-        if (P1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.d0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.j1) {
-                actionBarLayout.G();
-            } else {
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                e31.b0(cv1Var).I(R.raw.stars_send, xd6.M0(2131744643, null), hl.T2(xd6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                break;
+            default:
+                e31.b0(cv1Var).I(R.raw.stars_send, xd6.M0(2131744643, null), hl.T2(xd6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                break;
         }
     }
 }

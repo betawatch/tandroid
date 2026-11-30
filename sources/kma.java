@@ -1,214 +1,286 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
 import j$.util.Objects;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class kma {
-    public final oda a;
-    public final mca b;
-    public final lca c;
-    public final iub d;
-    public final x73 e;
-    public final qq8 f;
-    public final vx2 g;
-    public bca h;
-    public boolean i;
-    public boolean j;
-    public String k;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class kma extends qa9 {
+    public int F;
+    public final /* synthetic */ yma H;
+    public final Context c;
+    public final int d;
+    public boolean r;
+    public String x;
+    public k89 y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public boolean s = false;
+    public int w = 0;
+    public int E = -1;
+    public final q0a G = new q0a(this, (byte) 27);
 
-    public kma(oda odaVar, mca mcaVar, lca lcaVar, iub iubVar, x73 x73Var, qq8 qq8Var, vx2 vx2Var) {
-        odaVar.getClass();
-        mcaVar.getClass();
-        lcaVar.getClass();
-        iubVar.getClass();
-        x73Var.getClass();
-        qq8Var.getClass();
-        vx2Var.getClass();
-        this.a = odaVar;
-        this.b = mcaVar;
-        this.c = lcaVar;
-        this.d = iubVar;
-        this.e = x73Var;
-        this.f = qq8Var;
-        this.g = vx2Var;
-        this.k = "";
-        cxd.b(uge.a(vx2Var), new gma(this, null, (byte) 0));
+    public kma(yma ymaVar, Context context) {
+        this.H = ymaVar;
+        this.c = context;
+        this.d = ymaVar.y1.getCurrentAccount();
+        C(true);
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        cxd.b(uge.a(this.g), new gma(this, null, (byte) 1));
+    @Override // qa9
+    public final boolean D(ub9 ub9Var) {
+        return true;
     }
 
-    public final void b() {
-        byte b = 1;
-        this.i = true;
-        bca bcaVar = this.h;
-        if (bcaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-            return;
-        }
-        ix2 ix2Var = null;
-        if (bcaVar == null) {
-            us5.e("localSessionData");
-            throw null;
-        }
-        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-        if (d(bcaVar) || c(bcaVar)) {
-            cxd.b(uge.a(this.g), new ck4(this, bcaVar, ix2Var, b));
-        }
-    }
-
-    public final boolean c(bca bcaVar) {
-        Map map = bcaVar.c;
-        boolean z = true;
-        qq8 qq8Var = this.f;
-        if (map == null) {
-            Log.d("FirebaseSessions", "No process data for " + qq8Var.a());
-            return true;
-        }
-        qq8Var.getClass();
-        oq8 oq8Var = (oq8) map.get(qq8Var.a());
-        if (oq8Var != null && oq8Var.a == qq8Var.c && us5.a(oq8Var.b, (String) qq8Var.d.getValue())) {
-            z = false;
-        }
-        if (z) {
-            Log.d("FirebaseSessions", "Process " + qq8Var.a() + " is stale");
-        }
-        return z;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
-    
-        if (ls3.c(r8) == false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
-    
-        if (ls3.c(r8) == false) goto L17;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(bca bcaVar) {
-        long c;
-        eub eubVar = bcaVar.b;
-        fca fcaVar = bcaVar.a;
-        if (eubVar == null) {
-            Log.d("FirebaseSessions", "Session " + fcaVar.a + " has not backgrounded yet");
-            return false;
-        }
-        this.d.getClass();
-        eub a = iub.a();
-        int i = ls3.d;
-        long d = jme.d(a.a - eubVar.a, ps3.c);
-        oda odaVar = this.a;
-        ls3 c2 = odaVar.a.c();
-        if (c2 != null) {
-            c = c2.a;
-            if (c > 0) {
-            }
-        }
-        ls3 c3 = odaVar.b.c();
-        if (c3 != null) {
-            c = c3.a;
-            if (c > 0) {
-            }
-        }
-        c = jme.c(30, ps3.e);
-        boolean z = ls3.b(d, c) > 0;
-        if (z) {
-            Log.d("FirebaseSessions", "Session " + fcaVar.a + " is expired");
-        }
-        return z;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(String str, hma hmaVar, ix2 ix2Var) {
-        jma jmaVar;
-        int i;
+    public final void E(k89 k89Var, String str) {
         String str2;
-        if (ix2Var instanceof jma) {
-            jmaVar = (jma) ix2Var;
-            int i2 = jmaVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                jmaVar.e = i2 - TLObject.FLAG_31;
-                Object obj = jmaVar.c;
-                ey2 ey2Var = ey2.a;
-                i = jmaVar.e;
-                if (i != 0) {
-                    k0f.b(obj);
-                    if (us5.a(this.k, str)) {
-                        return xbc.a;
-                    }
-                    this.k = str;
-                    kk4 kk4Var = kk4.a;
-                    jmaVar.a = str;
-                    jmaVar.b = hmaVar;
-                    jmaVar.e = 1;
-                    obj = kk4Var.b(jmaVar);
-                    if (obj == ey2Var) {
-                        return ey2Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    hmaVar = jmaVar.b;
-                    str = jmaVar.a;
-                    k0f.b(obj);
+        if (TextUtils.equals(str, this.x)) {
+            k89 k89Var2 = this.y;
+            if (k89Var2 == null) {
+                if (k89Var == null) {
+                    return;
                 }
-                for (cz2 cz2Var : ((Map) obj).values()) {
-                    wca wcaVar = new wca(str);
-                    cz2Var.getClass();
-                    String str3 = "App Quality Sessions session changed: " + wcaVar;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", str3, null);
-                    }
-                    vy6 vy6Var = cz2Var.b;
-                    synchronized (vy6Var) {
-                        if (!Objects.equals((String) vy6Var.d, str)) {
-                            vy6.d0((ce4) vy6Var.b, (String) vy6Var.c, str);
-                            vy6Var.d = str;
-                        }
-                    }
-                    int ordinal = hmaVar.ordinal();
-                    if (ordinal == 0) {
-                        str2 = "Notified " + vca.a + " of new session " + str;
-                    } else {
-                        if (ordinal != 1) {
-                            throw new iq2();
-                        }
-                        str2 = "Notified " + vca.a + " of new fallback session " + str;
-                    }
-                    Log.d("FirebaseSessions", str2);
-                }
-                return xbc.a;
+            } else if (k89Var2.equals(k89Var)) {
+                return;
             }
         }
-        jmaVar = new jma(this, ix2Var);
-        Object obj2 = jmaVar.c;
-        ey2 ey2Var2 = ey2.a;
-        i = jmaVar.e;
-        if (i != 0) {
+        this.x = str;
+        this.y = k89Var;
+        int i = this.E;
+        int i2 = this.d;
+        if (i >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.E, true);
+            this.E = -1;
         }
-        while (r5.hasNext()) {
+        this.n.clear();
+        this.h.clear();
+        this.f.clear();
+        int i3 = 0;
+        this.w = 0;
+        this.s = false;
+        this.r = true;
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        if (this.y == null) {
+            ex9 F1 = ef7.s1(i2).F1();
+            int i4 = F1.a;
+            ArrayList arrayList2 = F1.j;
+            ArrayList arrayList3 = new ArrayList();
+            if (!TextUtils.isEmpty(str)) {
+                String J3 = hl.J3(str.toLowerCase());
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    dx9 dx9Var = (dx9) arrayList2.get(i5);
+                    long j = dx9Var.a;
+                    String str3 = null;
+                    if (j == 2666000) {
+                        str2 = xd6.M0(2131754237, null);
+                    } else if (j == wec.h(i4).e()) {
+                        str2 = xd6.M0(2131748049, null);
+                        str3 = xd6.M0(2131745621, null);
+                    } else if (dx9Var.a >= 0) {
+                        str2 = jfc.r(ef7.s1(i4).X1(Long.valueOf(dx9Var.a)));
+                    } else {
+                        TLRPC.Chat M0 = ef7.s1(i4).M0(Long.valueOf(-dx9Var.a));
+                        str2 = M0 != null ? M0.title : "";
+                    }
+                    if (str2 != null) {
+                        String J32 = hl.J3(str2.toLowerCase());
+                        if (J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
+                            arrayList3.add(dx9Var);
+                        } else if (str3 != null) {
+                            String J33 = hl.J3(str3.toLowerCase());
+                            if (J33.startsWith(J3) || J33.contains(" ".concat(J3))) {
+                                arrayList3.add(dx9Var);
+                            }
+                        }
+                    }
+                }
+            }
+            arrayList.addAll(arrayList3);
         }
-        return xbc.a;
+        while (true) {
+            tla[] tlaVarArr = this.H.n0;
+            if (i3 >= tlaVarArr.length) {
+                break;
+            }
+            tla tlaVar = tlaVarArr[i3];
+            if (tlaVar.F == 11) {
+                tlaVar.w.e(true, true);
+            }
+            i3++;
+        }
+        if (this.y == null) {
+            f();
+        }
+        q0a q0aVar = this.G;
+        hl.r(q0aVar);
+        hl.e3(q0aVar, this.y != null ? 60L : 600L);
+    }
+
+    public final void F() {
+        if (TextUtils.isEmpty(this.x) && this.y == null) {
+            this.r = false;
+            return;
+        }
+        TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+        int i = this.d;
+        tL_messages_search.peer = ef7.s1(i).j1(wec.h(i).e());
+        tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        tL_messages_search.q = this.x;
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            tL_messages_search.flags |= 8;
+            tL_messages_search.saved_reaction.add(k89Var.g());
+        }
+        ArrayList arrayList = this.h;
+        if (arrayList.size() > 0) {
+            tL_messages_search.offset_id = ((a77) b00.g(1, arrayList)).e1();
+        }
+        tL_messages_search.limit = 10;
+        this.s = false;
+        int i2 = this.F + 1;
+        this.F = i2;
+        o69 o69Var = new o69(this, i2, tL_messages_search, (byte) 9);
+        if (this.y == null) {
+            o69Var.run();
+            return;
+        }
+        uh7 a0 = uh7.a0(i);
+        a0.a.c(new jh7(a0, this.x, 0L, this.y.g(), 100, this.n.size(), false, new e45(this, o69Var, (byte) 2)));
+    }
+
+    public final void G(boolean z) {
+        ArrayList arrayList;
+        CharSequence a0;
+        CharSequence charSequence;
+        tla[] tlaVarArr = this.H.n0;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            a77 a77Var = (a77) arrayList3.get(i);
+            if (a77Var != null && !hashSet.contains(Integer.valueOf(a77Var.e1()))) {
+                hashSet.add(Integer.valueOf(a77Var.e1()));
+                arrayList2.add(a77Var);
+            }
+            i++;
+        }
+        int i2 = 0;
+        while (true) {
+            arrayList = this.n;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            a77 a77Var2 = (a77) arrayList.get(i2);
+            if (a77Var2 != null && !hashSet.contains(Integer.valueOf(a77Var2.e1()))) {
+                hashSet.add(Integer.valueOf(a77Var2.e1()));
+                arrayList2.add(a77Var2);
+            }
+            i2++;
+        }
+        if (!z || !arrayList.isEmpty()) {
+            for (int i3 = 0; i3 < tlaVarArr.length; i3++) {
+                if (tlaVarArr[i3].F == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
+                    nta ntaVar = tlaVarArr[i3].w.d;
+                    if (this.y == null || !TextUtils.isEmpty(this.x)) {
+                        a0 = xd6.a0(null, null, 2131747889, this.x);
+                    } else {
+                        String M0 = xd6.M0(2131747887, null);
+                        k89 k89Var = this.y;
+                        Paint.FontMetricsInt fontMetricsInt = tlaVarArr[i3].w.d.getPaint().getFontMetricsInt();
+                        if (TextUtils.isEmpty(k89Var.f)) {
+                            SpannableString spannableString = new SpannableString("😀");
+                            spannableString.setSpan(new hm(k89Var.g, fontMetricsInt), 0, spannableString.length(), 17);
+                            charSequence = spannableString;
+                        } else {
+                            charSequence = k89Var.f;
+                        }
+                        a0 = hl.H2(M0, charSequence, "%s");
+                    }
+                    ntaVar.setText(a0);
+                    tlaVarArr[i3].w.f.setVisibility(8);
+                    tlaVarArr[i3].w.e(false, true);
+                }
+            }
+        }
+        f();
+    }
+
+    @Override // xa9
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override // xa9
+    public final long c(int i) {
+        int hash;
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                hash = Objects.hash(1, Long.valueOf(((dx9) arrayList.get(i)).a));
+            } else {
+                i -= arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (i < arrayList2.size()) {
+                    hash = Objects.hash(2, Long.valueOf(((a77) arrayList2.get(i)).P1()), Integer.valueOf(((a77) arrayList2.get(i)).e1()));
+                }
+            }
+            return hash;
+        }
+        return i;
+    }
+
+    @Override // xa9
+    public final int d(int i) {
+        return 23;
+    }
+
+    @Override // xa9
+    public final void t(ub9 ub9Var, int i) {
+        if (i >= 0) {
+            View view = ub9Var.a;
+            if (view instanceof ag3) {
+                ag3 ag3Var = (ag3) view;
+                ag3Var.t2 = i + 1 < b();
+                ArrayList arrayList = this.e;
+                if (i < arrayList.size()) {
+                    dx9 dx9Var = (dx9) arrayList.get(i);
+                    ag3Var.f0(dx9Var.a, dx9Var.d, dx9Var.c(), false, false);
+                    return;
+                }
+                int size = i - arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (size < arrayList2.size()) {
+                    a77 a77Var = (a77) arrayList2.get(size);
+                    ag3Var.f0(a77Var.P1(), a77Var, a77Var.k.date, false, false);
+                }
+            }
+        }
+    }
+
+    @Override // xa9
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        zl3 zl3Var = new zl3((byte) 2, this.c, true);
+        yma ymaVar = this.H;
+        zl3Var.setDialogCellDelegate(ymaVar);
+        zl3Var.s0 = true;
+        vsb.h(xrb.d6, ymaVar.I1, zl3Var);
+        return new ba9(zl3Var);
     }
 }

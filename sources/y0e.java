@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class y0e extends n23 {
-    public final rh7 b;
+public abstract class y0e {
+    protected int zza;
 
-    public y0e(rh7 rh7Var) {
-        super((byte) 4);
-        this.b = rh7Var;
+    public final byte[] a() {
+        try {
+            jbe jbeVar = (jbe) this;
+            int e = jbeVar.e();
+            byte[] bArr = new byte[e];
+            i5e i5eVar = new i5e(e, bArr);
+            hke a = pje.c.a(jbeVar.getClass());
+            eb9 eb9Var = i5eVar.a;
+            if (eb9Var == null) {
+                eb9Var = new eb9(i5eVar);
+            }
+            a.e(jbeVar, eb9Var);
+            if (e - i5eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            fhc.g(uv6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
 
-    @Override // n23
-    public final Object a(Object obj) {
-        fmf b = nmf.b();
-        rh7 rh7Var = this.b;
-        return new jue(rh7Var, (ugb) obj, b, new qkc(rh7Var.b(), (byte) 21));
-    }
+    public abstract int b(hke hkeVar);
 }

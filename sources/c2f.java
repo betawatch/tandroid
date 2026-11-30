@@ -1,21 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class c2f {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length < 0 || length > 1) {
-            kr5.i("Invalid input received");
-            return null;
-        }
-        StringBuilder sb = new StringBuilder(str2.length() + str.length());
-        for (int i = 0; i < str.length(); i++) {
-            sb.append(str.charAt(i));
-            if (str2.length() > i) {
-                sb.append(str2.charAt(i));
+public final class c2f implements k3f {
+    public k3f[] a;
+
+    @Override // k3f
+    public final boolean zza(Class cls) {
+        for (k3f k3fVar : this.a) {
+            if (k3fVar.zza(cls)) {
+                return true;
             }
         }
-        return sb.toString();
+        return false;
+    }
+
+    @Override // k3f
+    public final y5f zzb(Class cls) {
+        for (k3f k3fVar : this.a) {
+            if (k3fVar.zza(cls)) {
+                return k3fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

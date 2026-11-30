@@ -1,37 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.widget.ImageView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class cd9 extends o21 {
-    public final dd9 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class cd9 extends sq5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public cd9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        dd9 dd9Var = new dd9();
-        this.c = dd9Var;
-        imageView.setImageDrawable(dd9Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public cd9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // a21
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        dd9 dd9Var = this.c;
-        dd9Var.getClass();
-        dd9Var.g = System.currentTimeMillis();
-        dd9Var.invalidateSelf();
+    @Override // java.util.List
+    public final Object get(int i) {
+        u0f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // a21
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        dd9 dd9Var = this.c;
-        dd9Var.g = -1L;
-        dd9Var.invalidateSelf();
+    @Override // mq5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

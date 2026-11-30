@@ -1,125 +1,22 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.os.Looper;
-import android.view.Surface;
-import java.nio.Buffer;
-import java.nio.FloatBuffer;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mg4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ og4 b;
+public final class mg4 extends kg4 {
+    public final /* synthetic */ ng4 F;
 
-    public /* synthetic */ mg4(og4 og4Var, byte b) {
-        this.a = b;
-        this.b = og4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mg4(ng4 ng4Var, Context context, e eVar, int i, int i2) {
+        super(context, eVar, i, i2);
+        this.F = ng4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        qg4 qg4Var;
-        byte b = this.a;
-        og4 og4Var = this.b;
-        switch (b) {
-            case 0:
-                og4Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            case 1:
-                if (og4Var.f) {
-                    og4Var.a();
-                    if (og4Var.y) {
-                        og4Var.x.updateTexImage();
-                        og4Var.x.getTransformMatrix(og4Var.E);
-                        og4Var.d();
-                        og4Var.y = false;
-                        rg4 rg4Var = og4Var.K;
-                        rg4Var.P0 = og4Var.E;
-                        rg4Var.W0 = false;
-                        og4Var.G = true;
-                    }
-                    if (og4Var.a0) {
-                        if (!og4Var.h || ((qg4Var = og4Var.K.f1) != null && !qg4Var.i())) {
-                            if (og4Var.c0 == null || og4Var.G) {
-                                GLES20.glViewport(0, 0, og4Var.V, og4Var.W);
-                                og4Var.K.f();
-                                og4Var.K.d();
-                                if (og4Var.c0 == null) {
-                                    og4Var.K.e();
-                                }
-                                og4Var.K.c();
-                                og4Var.U = og4Var.K.b();
-                                og4Var.d0 = true;
-                            }
-                            if (og4Var.d0) {
-                                GLES20.glViewport(0, 0, og4Var.n, og4Var.r);
-                                GLES20.glBindFramebuffer(36160, 0);
-                                int g = og4Var.K.g(!og4Var.U ? 1 : 0);
-                                GLES20.glUseProgram(og4Var.L);
-                                GLES20.glActiveTexture(33984);
-                                GLES20.glBindTexture(3553, g);
-                                GLES20.glUniform1i(og4Var.O, 0);
-                                GLES20.glEnableVertexAttribArray(og4Var.N);
-                                int i = og4Var.N;
-                                FloatBuffer floatBuffer = og4Var.Z;
-                                if (floatBuffer == null) {
-                                    floatBuffer = og4Var.K.a1;
-                                }
-                                GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
-                                GLES20.glEnableVertexAttribArray(og4Var.M);
-                                GLES20.glVertexAttribPointer(og4Var.M, 2, 5126, false, 8, (Buffer) og4Var.K.Z0);
-                                GLES20.glDrawArrays(5, 0, 4);
-                                og4Var.b.eglSwapBuffers(og4Var.c, og4Var.e);
-                                yl0 yl0Var = og4Var.J;
-                                if (yl0Var != null) {
-                                    yl0Var.a(g, og4Var.V, og4Var.W, null);
-                                    break;
-                                }
-                            }
-                        } else {
-                            GLES20.glViewport(0, 0, og4Var.n, og4Var.r);
-                            GLES20.glBindFramebuffer(36160, 0);
-                            GLES20.glUseProgram(og4Var.P);
-                            GLES20.glActiveTexture(33984);
-                            GLES20.glBindTexture(36197, og4Var.F[0]);
-                            GLES20.glUniform1i(og4Var.T, 0);
-                            GLES20.glEnableVertexAttribArray(og4Var.S);
-                            int i2 = og4Var.S;
-                            FloatBuffer floatBuffer2 = og4Var.Z;
-                            if (floatBuffer2 == null) {
-                                floatBuffer2 = og4Var.K.a1;
-                            }
-                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
-                            GLES20.glEnableVertexAttribArray(og4Var.Q);
-                            GLES20.glVertexAttribPointer(og4Var.Q, 2, 5126, false, 8, (Buffer) og4Var.K.b1);
-                            GLES20.glUniformMatrix4fv(og4Var.R, 1, false, og4Var.E, 0);
-                            GLES20.glDrawArrays(5, 0, 4);
-                            og4Var.b.eglSwapBuffers(og4Var.c, og4Var.e);
-                            yl0 yl0Var2 = og4Var.J;
-                            if (yl0Var2 != null) {
-                                yl0Var2.a(og4Var.F[0], og4Var.X, og4Var.Y, og4Var.E);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-            default:
-                lvb lvbVar = og4Var.c0;
-                SurfaceTexture surfaceTexture = og4Var.x;
-                bhc bhcVar = (bhc) lvbVar.b;
-                if (bhcVar.a != null) {
-                    bhcVar.a.x0(new Surface(surfaceTexture));
-                    break;
-                }
-                break;
-        }
+    @Override // kg4
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        this.F.e.q0(tL_exportedChatlistInvite);
     }
 }

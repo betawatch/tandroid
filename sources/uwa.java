@@ -1,40 +1,41 @@
 // default package
 
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class uwa extends rwa {
-    public final boolean c;
-    public final ImageReceiver d;
+public final /* synthetic */ class uwa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sya b;
 
-    public uwa(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        b2b.d1(imageReceiver, stargiftattributemodel.document, ep7.p2);
+    public /* synthetic */ uwa(sya syaVar, byte b) {
+        this.a = b;
+        this.b = syaVar;
     }
 
-    @Override // rwa
-    public final void a() {
-        if (this.c) {
-            this.d.K();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                syaVar.e2();
+                break;
+            case 1:
+                syaVar.onBackPressed();
+                break;
+            case 2:
+                syaVar.U1(false);
+                break;
+            case 3:
+                syaVar.g2();
+                break;
+            case 4:
+                syaVar.onBackPressed();
+                break;
+            default:
+                syaVar.Y1();
+                break;
         }
-    }
-
-    @Override // rwa
-    public final boolean b() {
-        return this.d.y() != null;
-    }
-
-    public uwa(de0 de0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = de0Var.getImageReceiver();
     }
 }

@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class u7f extends tcc {
-    @Override // tcc
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public abstract class u7f {
+    public abstract void a();
 
-    @Override // tcc
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
+    public abstract void c(boolean z);
 
-    @Override // tcc
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b() {
     }
 }

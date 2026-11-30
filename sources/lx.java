@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class lx implements ye3 {
+public final class lx implements bf3 {
     public final char a;
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
@@ -17,53 +17,53 @@ public final class lx implements ye3 {
         }
     }
 
-    @Override // ye3
-    public final void a(fnb fnbVar, fnb fnbVar2, int i) {
+    @Override // bf3
+    public final void a(nob nobVar, nob nobVar2, int i) {
         String.valueOf(this.a);
-        y24 y24Var = i == 1 ? new y24((byte) 0) : new y24((byte) 3);
-        dk6 dk6Var = (dk6) fnbVar.f;
-        while (dk6Var != null && dk6Var != fnbVar2) {
-            dk6 dk6Var2 = (dk6) dk6Var.f;
-            y24Var.b(dk6Var);
-            dk6Var = dk6Var2;
+        b34 b34Var = i == 1 ? new b34((byte) 0) : new b34((byte) 3);
+        hl6 hl6Var = (hl6) nobVar.f;
+        while (hl6Var != null && hl6Var != nobVar2) {
+            hl6 hl6Var2 = (hl6) hl6Var.f;
+            b34Var.b(hl6Var);
+            hl6Var = hl6Var2;
         }
-        y24Var.g();
-        dk6 dk6Var3 = (dk6) fnbVar.f;
-        y24Var.f = dk6Var3;
-        if (dk6Var3 != null) {
-            dk6Var3.e = y24Var;
+        b34Var.g();
+        hl6 hl6Var3 = (hl6) nobVar.f;
+        b34Var.f = hl6Var3;
+        if (hl6Var3 != null) {
+            hl6Var3.e = b34Var;
         }
-        y24Var.e = fnbVar;
-        fnbVar.f = y24Var;
-        dk6 dk6Var4 = (dk6) fnbVar.b;
-        y24Var.b = dk6Var4;
-        if (((dk6) y24Var.f) == null) {
-            dk6Var4.d = y24Var;
+        b34Var.e = nobVar;
+        nobVar.f = b34Var;
+        hl6 hl6Var4 = (hl6) nobVar.b;
+        b34Var.b = hl6Var4;
+        if (((hl6) b34Var.f) == null) {
+            hl6Var4.d = b34Var;
         }
     }
 
-    @Override // ye3
+    @Override // bf3
     public final char b() {
         return this.a;
     }
 
-    @Override // ye3
+    @Override // bf3
     public final int c() {
         return 1;
     }
 
-    @Override // ye3
-    public final int d(xe3 xe3Var, xe3 xe3Var2) {
-        if (xe3Var.d || xe3Var2.c) {
-            int i = xe3Var2.h;
-            if (i % 3 != 0 && (xe3Var.h + i) % 3 == 0) {
+    @Override // bf3
+    public final int d(af3 af3Var, af3 af3Var2) {
+        if (af3Var.d || af3Var2.c) {
+            int i = af3Var2.h;
+            if (i % 3 != 0 && (af3Var.h + i) % 3 == 0) {
                 return 0;
             }
         }
-        return (xe3Var.g < 2 || xe3Var2.g < 2) ? 1 : 2;
+        return (af3Var.g < 2 || af3Var2.g < 2) ? 1 : 2;
     }
 
-    @Override // ye3
+    @Override // bf3
     public final char e() {
         return this.a;
     }

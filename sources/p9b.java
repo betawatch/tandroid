@@ -1,13 +1,36 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final class p9b extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+public final /* synthetic */ class p9b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s9b b;
+
+    public /* synthetic */ p9b(s9b s9bVar, byte b) {
+        this.a = b;
+        this.b = s9bVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s9b s9bVar = this.b;
+        switch (b) {
+            case 0:
+                s9bVar.u = false;
+                s9bVar.w = true;
+                lq7.f(s9bVar.c).k(lq7.A5, s9bVar, Boolean.FALSE);
+                break;
+            case 1:
+                s9bVar.z = false;
+                break;
+            case 2:
+                s9bVar.k.clear();
+                s9bVar.d(true);
+                break;
+            default:
+                lq7.f(s9bVar.c).k(lq7.A5, s9bVar);
+                break;
+        }
     }
 }

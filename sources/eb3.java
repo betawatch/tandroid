@@ -1,24 +1,18 @@
 // default package
 
-import android.os.Handler;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class eb3 implements yr3 {
-    public final wr3 a;
-    public tr3 b;
-    public boolean c;
-    public final /* synthetic */ fb3 d;
+public final class eb3 {
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final Object d;
+    public int e;
 
-    public eb3(fb3 fb3Var, wr3 wr3Var) {
-        this.d = fb3Var;
-        this.a = wr3Var;
-    }
-
-    @Override // yr3
-    public final void release() {
-        Handler handler = this.d.K;
-        handler.getClass();
-        xec.X(handler, new ee2(this, (byte) 26));
+    public eb3(long j, boolean z, long j2, Object obj) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = obj;
     }
 }

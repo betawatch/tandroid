@@ -5,124 +5,117 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class xm2 extends View {
     public final Paint a;
     public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final /* synthetic */ bn2 n;
+    public byte c;
+    public int d;
+    public final /* synthetic */ cn2 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xm2(bn2 bn2Var, Context context) {
+    public xm2(cn2 cn2Var, Context context) {
         super(context);
-        this.n = bn2Var;
+        this.e = cn2Var;
         this.a = new Paint(1);
-        this.b = new Paint(1);
         Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(gl.M(14.0f), gl.M(3.0f), gl.M(14.0f), gl.M(3.0f));
+        this.b = paint;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
-        this.f = context.getDrawable(R.drawable.knob_shadow);
+        paint.setStrokeWidth(hl.M(3.0f));
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        if (f2 <= 0.22f) {
-            f = 1.0f - (f2 / 0.22f);
-        } else {
-            if (f2 < 0.78f) {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                bn2 bn2Var = this.n;
-                bn2Var.p1 = HSVToColor;
-                bn2Var.F0(HSVToColor, 0);
-                invalidate();
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        cn2 cn2Var = this.e;
+        if (b != 1) {
+            int i = cn2Var.p1;
+            if (b != 2) {
+                argb = Color.argb(lq7.d4, 0, Color.green(i), Color.blue(cn2Var.p1));
+                argb2 = Color.argb(lq7.d4, lq7.d4, Color.green(cn2Var.p1), Color.blue(cn2Var.p1));
+            } else {
+                argb = Color.argb(lq7.d4, Color.red(i), Color.green(cn2Var.p1), 0);
+                argb2 = Color.argb(lq7.d4, Color.red(cn2Var.p1), Color.green(cn2Var.p1), lq7.d4);
             }
-            f = (f2 - 0.78f) / 0.22000003f;
+        } else {
+            argb = Color.argb(lq7.d4, Color.red(cn2Var.p1), 0, Color.blue(cn2Var.p1));
+            argb2 = Color.argb(lq7.d4, Color.red(cn2Var.p1), lq7.d4, Color.blue(cn2Var.p1));
         }
-        fArr[1] = gl.S1(1.0f, 0.0f, f);
-        float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? gl.S1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        bn2 bn2Var2 = this.n;
-        bn2Var2.p1 = HSVToColor2;
-        bn2Var2.F0(HSVToColor2, 0);
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        int argb;
+        float M = hl.M(6.0f);
+        float a = xxe.a(((f - M) + (hl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        cn2 cn2Var = this.e;
+        if (b != 1) {
+            int i = cn2Var.p1;
+            argb = b != 2 ? Color.argb(lq7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(cn2Var.p1)) : Color.argb(lq7.d4, Color.red(i), Color.green(cn2Var.p1), (int) (a * 255.0f));
+        } else {
+            argb = Color.argb(lq7.d4, Color.red(cn2Var.p1), (int) (a * 255.0f), Color.blue(cn2Var.p1));
+        }
+        cn2Var.F0(fn2.o(argb, Color.alpha(cn2Var.p1)), 4);
         invalidate();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
+        int green;
         super.onDraw(canvas);
-        RectF rectF = gl.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.b);
-        float M = gl.M(13.0f);
-        Paint paint = this.c;
-        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
-        float M2 = gl.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = bwe.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = bwe.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = gl.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        int i = (int) ((a - M) - rect.left);
-        int i2 = (int) ((a2 - M) - rect.top);
-        float f3 = rect.bottom;
-        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        cx7.D1(a, a2, strokeWidth, en2.o(this.n.p1, ep7.d4), canvas);
+        float height = getHeight() / 2.0f;
+        float M = hl.M(6.0f);
+        RectF rectF = hl.P;
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), this.a);
+        byte b = this.c;
+        cn2 cn2Var = this.e;
+        if (b != 1) {
+            int i = cn2Var.p1;
+            green = b != 2 ? Color.red(i) : Color.blue(i);
+        } else {
+            green = Color.green(cn2Var.p1);
+        }
+        float f = green / 255.0f;
+        float M2 = hl.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        jy7.D1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+        a();
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
-        } else if (actionMasked == 1) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-            a(motionEvent);
-        } else if (actionMasked == 2) {
-            a(motionEvent);
-        } else if (actionMasked == 3) {
-            getParent().requestDisallowInterceptTouchEvent(false);
+        if (actionMasked != 0) {
+            if (actionMasked == 1) {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            return true;
         }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
         return true;
     }
 }

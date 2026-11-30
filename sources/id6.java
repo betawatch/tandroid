@@ -1,51 +1,48 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class id6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yd6 b;
-    public final /* synthetic */ wk5 c;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class id6 implements tfa {
+    public final Bundle a;
 
-    public /* synthetic */ id6(yd6 yd6Var, wk5 wk5Var, byte b) {
-        this.a = b;
-        this.b = yd6Var;
-        this.c = wk5Var;
+    public id6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yd6 yd6Var = this.b;
-                wk5 wk5Var = this.c;
-                if (yd6Var.H != null && yd6Var.getParentActivity() != null) {
-                    try {
-                        ((jm2) wk5Var).y();
-                        ((w6f) a.j()).initializeMaps(a.b);
-                        ((jm2) yd6Var.H).n(new gw(yd6Var, (byte) 9));
-                        yd6Var.x0 = true;
-                        if (yd6Var.y0) {
-                            ((jm2) yd6Var.H).B();
-                            break;
-                        }
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                yd6 yd6Var2 = this.b;
-                wk5 wk5Var2 = this.c;
-                try {
-                    ((jm2) wk5Var2).y();
-                } catch (Exception unused) {
-                }
-                gl.d3(new id6(yd6Var2, wk5Var2, (byte) 0));
-                break;
+    @Override // tfa
+    public final Object a(kx2 kx2Var) {
+        return edc.a;
+    }
+
+    @Override // tfa
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
+        return null;
+    }
+
+    @Override // tfa
+    public final ps3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new ps3(goe.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), ts3.d));
+        }
+        return null;
+    }
+
+    @Override // tfa
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

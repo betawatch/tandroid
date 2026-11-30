@@ -1,21 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
 public final class iqa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final /* synthetic */ jqa k;
+    public static final iqa b;
+    public final kl4 a = new kl4((byte) 0);
 
-    public iqa(jqa jqaVar) {
-        this.k = jqaVar;
+    static {
+        iqa iqaVar = new iqa();
+        synchronized (iqa.class) {
+            b = iqaVar;
+        }
     }
 }

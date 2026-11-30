@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vt1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,17 +27,17 @@ public final /* synthetic */ class vt1 implements Runnable {
                 break;
             case 1:
                 cv1 cv1Var2 = mu1Var.a;
-                new an8((e) cv1Var2, 8, true).show();
+                new io8((e) cv1Var2, 8, true).show();
                 cv1Var2.getMessagesController().O3();
                 break;
             case 2:
                 cv1 cv1Var3 = mu1Var.a;
-                new an8((e) cv1Var3, 8, true).show();
+                new io8((e) cv1Var3, 8, true).show();
                 cv1Var3.getMessagesController().O3();
                 break;
             case 3:
                 cv1 cv1Var4 = mu1Var.a;
-                new an8((e) cv1Var4, 8, true).show();
+                new io8((e) cv1Var4, 8, true).show();
                 cv1Var4.getMessagesController().O3();
                 break;
             case 4:
@@ -62,7 +62,7 @@ public final /* synthetic */ class vt1 implements Runnable {
                 break;
             default:
                 cv1 cv1Var7 = mu1Var.a;
-                cv1Var7.showDialog(new an8((e) cv1Var7, 39, false));
+                cv1Var7.showDialog(new io8((e) cv1Var7, 39, false));
                 break;
         }
     }

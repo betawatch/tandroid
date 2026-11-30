@@ -1,94 +1,110 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class bzc implements azc {
-    public final p84 a;
-    public final o4c b;
-    public final qq9 c;
-    public final ip4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class bzc extends LinearLayout {
+    public final trb a;
+    public final TextView b;
+    public final TextView c;
+    public final v86 d;
+    public final gtc e;
 
-    public bzc(p84 p84Var, o4c o4cVar, qq9 qq9Var, String str, int i) {
-        this.a = p84Var;
-        this.b = o4cVar;
-        this.c = qq9Var;
-        int i2 = qq9Var.a;
-        int i3 = qq9Var.b;
-        int i4 = (qq9Var.d * i2) / 8;
-        int i5 = qq9Var.c;
-        if (i5 != i4) {
-            throw e08.a("Expected block size: " + i4 + "; got: " + i5, null);
-        }
-        int i6 = i3 * i4;
-        int i7 = i6 << 3;
-        int max = Math.max(i4, i6 / 10);
-        this.e = max;
-        hp4 hp4Var = new hp4();
-        hp4Var.r = lh7.n("audio/wav");
-        hp4Var.s = lh7.n(str);
-        hp4Var.i = i7;
-        hp4Var.j = i7;
-        hp4Var.t = max;
-        hp4Var.M = i2;
-        int i8 = qq9Var.e;
-        hp4Var.N = i8 == 0 ? -1 : i8 << 2;
-        hp4Var.O = i3;
-        hp4Var.P = i;
-        this.d = new ip4(hp4Var);
+    public bzc(Context context, trb trbVar, gtc gtcVar, gtc gtcVar2) {
+        super(context);
+        this.a = trbVar;
+        this.e = gtcVar2;
+        setOrientation(1);
+        setPadding(hl.M(16.0f), 0, hl.M(16.0f), hl.M(12.0f));
+        setClickable(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        int i = xrb.d6;
+        int v0 = xrb.v0(i, trbVar);
+        int v02 = xrb.v0(i, trbVar);
+        int i2 = xrb.i6;
+        Drawable Z = xrb.Z(v0, xrb.v(v02, xrb.v0(i2, trbVar)), 20, 20);
+        rsb M = vsb.M(i);
+        rsb p = vsb.p(i, i2);
+        frameLayout.setBackground(Z);
+        vsb.j(frameLayout, Z, M, p, trbVar);
+        addView(frameLayout, rwe.o(-1, 72));
+        frameLayout.addView(dzc.f(context, 44), rwe.d(44, 44.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        frameLayout.addView(linearLayout, rwe.d(-1, -2.0f, 19, 72.0f, 0.0f, 40.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(hl.o());
+        vsb.X(textView, xrb.G6, trbVar);
+        linearLayout.addView(textView, rwe.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setTextSize(1, 14.0f);
+        linearLayout.addView(textView2, rwe.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.attach_arrow_right);
+        vsb.s(imageView, xrb.z6, trbVar, PorterDuff.Mode.SRC_IN);
+        frameLayout.addView(imageView, rwe.d(-2, -2.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
+        v86 v86Var = new v86(context, trbVar);
+        this.d = v86Var;
+        v86Var.setTextSize(1, 14.0f);
+        vsb.X(v86Var, xrb.B6, trbVar);
+        vsb.G(v86Var, xrb.Fi, trbVar);
+        addView(v86Var, rwe.k(16.0f, 10.0f, 16.0f, 4.0f, -1, -2));
+        frameLayout.setOnClickListener(new iwa(gtcVar, (byte) 29));
     }
 
-    @Override // azc
-    public final boolean a(lb3 lb3Var, long j) {
-        int i;
-        int i2;
-        long j2 = j;
-        while (j2 > 0 && (i = this.g) < (i2 = this.e)) {
-            int f = this.b.f(lb3Var, (int) Math.min(i2 - i, j2), true);
-            if (f == -1) {
-                j2 = 0;
+    public final void a(TL_wallet.walletStakingInfo walletstakinginfo, long j, boolean z) {
+        String b = dzc.b(walletstakinginfo.apr);
+        long j2 = walletstakinginfo.staked;
+        boolean z2 = j2 > 0;
+        trb trbVar = this.a;
+        TextView textView = this.c;
+        CharSequence charSequence = null;
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.setText(xd6.V(null, null, 2131742584, c.x(dzc.d(j2))));
+            if (z) {
+                tn8.x(textView, xrb.z6, trbVar, null, 2131742577);
             } else {
-                this.g += f;
-                j2 -= f;
+                vsb.X(textView, xrb.lk, trbVar);
+                textView.setText(xd6.V(null, null, 2131742621, b, dzc.c(dzc.j(walletstakinginfo.apr, walletstakinginfo.staked))));
+            }
+        } else {
+            textView2.setText(xd6.a0(null, null, 2131742620, b));
+            tn8.x(textView, xrb.z6, trbVar, null, 2131742619);
+        }
+        if (walletstakinginfo.halted) {
+            charSequence = xd6.M0(2131742606, null);
+        } else if (z2) {
+            if (walletstakinginfo.deposits_closed) {
+                charSequence = xd6.M0(2131742617, null);
+            } else if (!z) {
+                long max = Math.max(0L, j - 1060000000);
+                if (max >= 1000000000) {
+                    charSequence = hl.H2(hl.O2(xd6.M0(2131742607, null), xrb.Fi, 0, this.e, trbVar), dzc.c(dzc.j(walletstakinginfo.apr, max)), "%1$s");
+                }
             }
         }
-        qq9 qq9Var = this.c;
-        int i3 = qq9Var.c;
-        int i4 = this.g / i3;
-        if (i4 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = qq9Var.b;
-            String str = xec.a;
-            long b0 = j3 + xec.b0(j4, 1000000L, j5, RoundingMode.DOWN);
-            int i5 = i4 * i3;
-            int i6 = this.g - i5;
-            this.b.a(b0, 1, i5, i6, null);
-            this.h += i4;
-            this.g = i6;
-        }
-        return j2 <= 0;
-    }
-
-    @Override // azc
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
-    }
-
-    @Override // azc
-    public final void c(int i, long j) {
-        ezc ezcVar = new ezc(this.c, 1, i, j);
-        this.a.m0(ezcVar);
-        ip4 ip4Var = this.d;
-        o4c o4cVar = this.b;
-        o4cVar.g(ip4Var);
-        o4cVar.d(ezcVar.e);
+        v86 v86Var = this.d;
+        v86Var.setText(charSequence);
+        v86Var.setVisibility(charSequence == null ? 8 : 0);
     }
 }

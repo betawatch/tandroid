@@ -1,20 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class x9d extends mmb {
-    public final /* synthetic */ lmb d;
+public final class x9d implements bad, IInterface {
+    public final IBinder a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x9d(lmb lmbVar, j94[] j94VarArr, boolean z, int i) {
-        super(j94VarArr, z, i);
-        this.d = lmbVar;
+    public x9d(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // mmb
-    public final void c(a15 a15Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(a15Var, taskCompletionSource);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

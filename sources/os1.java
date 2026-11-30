@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final class os1 extends FrameLayout {
     public float a;
@@ -26,10 +26,10 @@ public final class os1 extends FrameLayout {
         cv1 cv1Var = this.c;
         if (view == cv1Var.O2) {
             canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), gl.M(48.0f));
+            canvas.clipRect(0, 0, getMeasuredWidth(), hl.M(48.0f));
         }
-        qoa[] qoaVarArr = cv1Var.S2;
-        if (view != qoaVarArr[0] && view != qoaVarArr[1]) {
+        xpa[] xpaVarArr = cv1Var.S2;
+        if (view != xpaVarArr[0] && view != xpaVarArr[1]) {
             boolean drawChild = super.drawChild(canvas, view, j);
             if (view == cv1Var.O2) {
                 canvas.restore();
@@ -37,7 +37,7 @@ public final class os1 extends FrameLayout {
             return drawChild;
         }
         canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - gl.M(38.0f), getMeasuredHeight());
+        canvas.clipRect(0, 0, getMeasuredWidth() - hl.M(38.0f), getMeasuredHeight());
         boolean drawChild2 = super.drawChild(canvas, view, j);
         canvas.restore();
         return drawChild2;

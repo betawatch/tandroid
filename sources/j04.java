@@ -1,23 +1,43 @@
 // default package
 
-import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class j04 extends l24 {
-    public final /* synthetic */ x24 I;
+public final class j04 extends u75 {
+    public final /* synthetic */ a34 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j04(x24 x24Var, Context context) {
-        super(x24Var, context, 0);
-        this.I = x24Var;
+    public j04(a34 a34Var) {
+        super(5);
+        this.Q = a34Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.y0.invalidate();
+    @Override // u75, e76, fb9
+    public final int n0(int i, xh2 xh2Var, rb9 rb9Var) {
+        int n0 = super.n0(i, xh2Var, rb9Var);
+        a34 a34Var = this.Q;
+        if (n0 != 0 && a34Var.E0.getScrollState() == 1) {
+            a34Var.Y1 = false;
+            a34Var.Z();
+        }
+        if (a34Var.U0 == null) {
+            t04 t04Var = new t04(a34Var, a34Var.d1, a34Var.u1.a(), a34Var.u1.f(), (byte) 0);
+            a34Var.U0 = t04Var;
+            t04Var.a();
+        }
+        a34Var.U0.b();
+        return n0;
+    }
+
+    @Override // fb9
+    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
+        try {
+            g76 g76Var = new g76(recyclerView.getContext(), 2);
+            g76Var.a = i;
+            v0(g76Var);
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
     }
 }

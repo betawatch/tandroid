@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class ru1 {
-    public y57 a;
+    public a77 a;
     public int b;
     public int c;
     public byte[] e;
@@ -25,41 +25,41 @@ public final class ru1 {
     public boolean g = false;
     public int d = -1;
 
-    public ru1(int i, int i2, y57 y57Var) {
+    public ru1(int i, int i2, a77 a77Var) {
         TLRPC.Message message;
-        this.a = y57Var;
+        this.a = a77Var;
         this.b = i;
         this.c = i2;
         boolean z = false;
-        if (y57Var != null && (message = y57Var.k) != null && message.rich_message != null) {
+        if (a77Var != null && (message = a77Var.k) != null && message.rich_message != null) {
             z = true;
         }
         this.m = z;
         f();
     }
 
-    public static ru1 b(int i, int i2, y57 y57Var) {
-        if (y57Var == null) {
+    public static ru1 b(int i, int i2, a77 a77Var) {
+        if (a77Var == null) {
             return null;
         }
-        y57.B0(y57Var.k);
-        return new ru1(i, i2, y57Var);
+        a77.B0(a77Var.k);
+        return new ru1(i, i2, a77Var);
     }
 
-    public static ru1 c(y57 y57Var) {
-        TLRPC.Message message = y57Var.k;
+    public static ru1 c(a77 a77Var) {
+        TLRPC.Message message = a77Var.k;
         if (message == null) {
             return null;
         }
         if (message.message == null && (message == null || message.rich_message == null)) {
             return null;
         }
-        return b(0, Math.min(ce7.s1(y57Var.K1).l4.V1.f(), d(y57Var)), y57Var);
+        return b(0, Math.min(ef7.s1(a77Var.K1).l4.W1.f(), d(a77Var)), a77Var);
     }
 
-    public static int d(y57 y57Var) {
+    public static int d(a77 a77Var) {
         CharSequence charSequence;
-        TLRPC.Message message = y57Var.k;
+        TLRPC.Message message = a77Var.k;
         if (message == null) {
             return 0;
         }
@@ -70,30 +70,30 @@ public final class ru1 {
             }
             return str.length();
         }
-        pn9 pn9Var = y57Var.y2;
-        if (pn9Var == null || (charSequence = pn9Var.q) == null) {
+        wo9 wo9Var = a77Var.y2;
+        if (wo9Var == null || (charSequence = wo9Var.q) == null) {
             return 0;
         }
         return charSequence.length();
     }
 
-    public final void a(y57 y57Var) {
+    public final void a(a77 a77Var) {
         String str;
         int i;
         int i2;
         TL_iv.RichMessage richMessage;
         boolean z = this.m;
-        TLRPC.Message message = y57Var.k;
+        TLRPC.Message message = a77Var.k;
         if (z) {
             if (message == null || (richMessage = message.rich_message) == null) {
-                yc4.d("ReplyQuote.checkEdit: rich message is null");
+                ed4.d("ReplyQuote.checkEdit: rich message is null");
                 this.f = false;
                 return;
             }
-            this.a = y57Var;
+            this.a = a77Var;
             String str2 = this.i;
             if (str2 != null && !TextUtils.isEmpty(str2)) {
-                ArrayList e = tn9.e(richMessage);
+                ArrayList e = ap9.e(richMessage);
                 StringBuilder sb = new StringBuilder();
                 int i3 = 0;
                 while (true) {
@@ -103,12 +103,12 @@ public final class ru1 {
                     if (i3 > 0) {
                         sb.append('\n');
                     }
-                    tn9.b((TL_iv.RichText) e.get(i3), sb, null);
+                    ap9.b((TL_iv.RichText) e.get(i3), sb, null);
                     i3++;
                 }
                 if (sb.indexOf(str2) >= 0) {
-                    int[] f = tn9.c(y57Var) ? tn9.f(y57Var, this.i, this.o) : null;
-                    tn9 k = f != null ? tn9.k(f[0], f[1], y57Var) : null;
+                    int[] f = ap9.c(a77Var) ? ap9.f(a77Var, this.i, this.o) : null;
+                    ap9 k = f != null ? ap9.k(f[0], f[1], a77Var) : null;
                     if (k != null) {
                         this.b = f[0];
                         this.c = f[1];
@@ -122,39 +122,39 @@ public final class ru1 {
                 }
             }
             this.b = 0;
-            this.c = Math.min(ce7.s1(y57Var.K1).l4.V1.f(), d(y57Var));
+            this.c = Math.min(ef7.s1(a77Var.K1).l4.W1.f(), d(a77Var));
             this.f = true;
             return;
         }
         if (message == null || (str = message.message) == null) {
-            yc4.d("ReplyQuote.checkEdit: message is null");
+            ed4.d("ReplyQuote.checkEdit: message is null");
             this.f = false;
             return;
         }
         int i4 = this.c;
-        if (i4 < this.b || i4 > str.length() || this.b > y57Var.k.message.length() || (i = this.b) < 0 || (i2 = this.c) < 0) {
-            yc4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + y57Var.k.message.length() + ")");
+        if (i4 < this.b || i4 > str.length() || this.b > a77Var.k.message.length() || (i = this.b) < 0 || (i2 = this.c) < 0) {
+            ed4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + a77Var.k.message.length() + ")");
             this.f = false;
             return;
         }
-        if (TextUtils.equals(this.i, y57Var.k.message.substring(i, i2))) {
-            this.a = y57Var;
+        if (TextUtils.equals(this.i, a77Var.k.message.substring(i, i2))) {
+            this.a = a77Var;
             f();
             this.f = false;
             return;
         }
-        int indexOf = y57Var.k.message.indexOf(this.i);
+        int indexOf = a77Var.k.message.indexOf(this.i);
         if (indexOf >= 0) {
-            this.a = y57Var;
+            this.a = a77Var;
             this.c = (this.c - this.b) + indexOf;
             this.b = indexOf;
             f();
             this.f = false;
             return;
         }
-        this.a = y57Var;
+        this.a = a77Var;
         this.b = 0;
-        this.c = y57Var.k.message.length();
+        this.c = a77Var.k.message.length();
         f();
         this.f = true;
     }
@@ -169,7 +169,7 @@ public final class ru1 {
         } else {
             ArrayList arrayList2 = new ArrayList();
             this.j = arrayList2;
-            this.i = tn9.h(arrayList, arrayList2);
+            this.i = ap9.h(arrayList, arrayList2);
         }
     }
 
@@ -190,24 +190,24 @@ public final class ru1 {
             if (i3 < 0 || (i2 = this.c) < 0) {
                 return;
             }
-            tn9 k = tn9.k(i3, i2, this.a);
+            ap9 k = ap9.k(i3, i2, this.a);
             if (k != null) {
                 e(k.b, k.a);
                 return;
             }
-            yc4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
+            ed4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
             e(0, null);
             return;
         }
-        y57 y57Var = this.a;
-        if (y57Var == null || (message = y57Var.k) == null || (str = message.message) == null) {
-            yc4.d("ReplyQuote: message is null");
+        a77 a77Var = this.a;
+        if (a77Var == null || (message = a77Var.k) == null || (str = message.message) == null) {
+            ed4.d("ReplyQuote: message is null");
             return;
         }
         if (this.g) {
-            TLRPC.TodoItem Z = y57.Z(this.d, y57Var);
+            TLRPC.TodoItem Z = a77.Z(this.d, a77Var);
             if (Z == null) {
-                yc4.d("ReplyQuote: todo task is not found");
+                ed4.d("ReplyQuote: todo task is not found");
                 return;
             } else {
                 this.k = Z;
@@ -215,9 +215,9 @@ public final class ru1 {
             }
         }
         if (this.h) {
-            TLRPC.PollAnswer X = y57.X(y57Var, this.e);
+            TLRPC.PollAnswer X = a77.X(a77Var, this.e);
             if (X == null) {
-                yc4.d("ReplyQuote: poll item is not found");
+                ed4.d("ReplyQuote: poll item is not found");
                 return;
             } else {
                 this.l = X;
@@ -226,7 +226,7 @@ public final class ru1 {
         }
         int i4 = this.c;
         if (i4 < this.b || i4 > str.length() || this.b > this.a.k.message.length() || (i = this.b) < 0 || this.c < 0) {
-            yc4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
+            ed4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
             return;
         }
         String str2 = this.a.k.message;
@@ -239,7 +239,7 @@ public final class ru1 {
             min--;
         }
         if (max == min) {
-            yc4.d("ReplyQuote: message is full of whitespace");
+            ed4.d("ReplyQuote: message is full of whitespace");
             return;
         }
         this.i = this.a.k.message.substring(max, min);
@@ -255,7 +255,7 @@ public final class ru1 {
             TLRPC.MessageEntity messageEntity = this.a.k.entities.get(i5);
             int i6 = messageEntity.offset;
             int i7 = messageEntity.length + i6;
-            Typeface typeface = gl.a;
+            Typeface typeface = hl.a;
             if (Math.max(max, min) >= Math.min(i6, i7) && Math.max(i6, i7) >= Math.min(max, min)) {
                 if (messageEntity instanceof TLRPC.TL_messageEntityBold) {
                     tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityBold();

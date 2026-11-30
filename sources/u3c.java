@@ -1,52 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class u3c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+public final class u3c implements fa9 {
+    public final /* synthetic */ x3c a;
 
-    public u3c(Context context) {
-        this.a = b00.e(context, R.drawable.menu_topic_add);
+    public u3c(x3c x3cVar) {
+        this.a = x3cVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawRoundRect(this.c, gl.M(10.0f), gl.M(10.0f), this.b);
-        this.a.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - gl.M(12.0f);
-        int centerY = rect.centerY() - gl.M(12.0f);
-        this.a.setBounds(centerX, centerY, gl.M(24.0f) + centerX, gl.M(24.0f) + centerY);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // fa9
+    public final void d(int i, View view) {
+        x3c x3cVar = this.a;
+        ArrayList arrayList = x3cVar.d;
+        if (((w3c) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -x3cVar.c);
+            bundle.putBoolean("for_select", true);
+            r3c r3cVar = new r3c(bundle);
+            r3cVar.B0 = x3cVar.e;
+            r3cVar.w = new s3c(this);
+            x3cVar.presentFragment(r3cVar);
+        }
+        if (((w3c) arrayList.get(i)).a == 2) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((w3c) arrayList.get(i)).c;
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", x3cVar.c);
+            bundle2.putLong("topic_id", tL_forumTopic.id);
+            bundle2.putBoolean("exception", false);
+            oy8 oy8Var = new oy8(bundle2, null);
+            oy8Var.s = new t3c(this, tL_forumTopic);
+            x3cVar.presentFragment(oy8Var);
+        }
+        if (((w3c) arrayList.get(i)).a == 4) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x3cVar.getParentActivity());
+            String M0 = xd6.M0(2131747632, null);
+            id idVar = alertDialog$Builder.a;
+            idVar.S = M0;
+            idVar.U = xd6.M0(2131747633, null);
+            alertDialog$Builder.j(xd6.M0(2131751555, null), new s3c(this));
+            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+            x3cVar.showDialog(idVar);
+            TextView textView = (TextView) idVar.c(-1);
+            if (textView != null) {
+                vsb.X(textView, xrb.q7, null);
+            }
+        }
     }
 }

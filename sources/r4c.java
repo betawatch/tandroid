@@ -1,43 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class r4c {
-    public static final r4c d = new r4c(new xz1());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        String str = xec.a;
-        e = "1";
-        f = "2";
-        g = "3";
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r4c implements d94, lgc, mgc {
+    public final /* synthetic */ j5c a;
+
+    public /* synthetic */ r4c(j5c j5cVar) {
+        this.a = j5cVar;
     }
 
-    public r4c(xz1 xz1Var) {
-        this.a = xz1Var.a;
-        this.b = xz1Var.b;
-        this.c = xz1Var.c;
+    @Override // d94
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        this.a.e();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && r4c.class == obj.getClass()) {
-            r4c r4cVar = (r4c) obj;
-            if (this.a == r4cVar.a && this.b == r4cVar.b && this.c == r4cVar.c) {
-                return true;
+    @Override // mgc
+    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
+        j5c j5cVar = this.a;
+        boolean z = false;
+        if (!j5cVar.K.k3 && !j5cVar.y.k3) {
+            Object obj = accVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = j5cVar.l((TLRPC.TL_forumTopic) obj, view, false);
             }
         }
-        return false;
+        return Boolean.valueOf(z);
     }
 
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    @Override // lgc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        acc accVar = (acc) obj;
+        j5c j5cVar = this.a;
+        if (j5cVar.n) {
+            ggc ggcVar = j5cVar.j0;
+            if (ggcVar != null) {
+                ggcVar.a(Long.valueOf(accVar.C), Boolean.FALSE);
+                return;
+            }
+            return;
+        }
+        if (accVar.C == -2) {
+            Runnable runnable = j5cVar.i0;
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        ggc ggcVar2 = j5cVar.h0;
+        if (ggcVar2 != null) {
+            ggcVar2.a(Integer.valueOf(accVar.d), Boolean.FALSE);
+        }
+    }
+
+    @Override // d94
+    public final void X(float f, int i) {
     }
 }

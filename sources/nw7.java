@@ -1,24 +1,63 @@
 // default package
 
-import java.util.HashSet;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public abstract class nw7 {
-    public static final HashSet a;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nw7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rw7 b;
 
-    static {
-        HashSet hashSet = new HashSet();
-        a = hashSet;
-        hashSet.add("com.google.android.projection.gearhead");
-        hashSet.add("com.google.android.mediasimulator");
-        hashSet.add("com.android.car.media");
-        hashSet.add("com.android.car.carlauncher");
-        hashSet.add("com.google.android.car.kitchensink");
-        hashSet.add("com.google.android.wearable.app");
-        hashSet.add("com.google.android.wearable.media.sessions");
-        hashSet.add("com.google.android.googlequicksearchbox");
-        hashSet.add("com.google.android.apps.gsa.staticplugins");
-        hashSet.add("com.google.android.bluetooth");
+    public /* synthetic */ nw7(rw7 rw7Var, byte b) {
+        this.a = b;
+        this.b = rw7Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        rw7 rw7Var = this.b;
+        switch (b) {
+            case 0:
+                TextView textView = rw7Var.u1;
+                jw5 I = jw5.I(rw7Var.c, rw7Var.J0, textView);
+                int[] iArr = rw7.z1;
+                for (int i = 0; i < 6; i++) {
+                    int i2 = iArr[i];
+                    I.h(new yg7((Object) rw7Var, i2, (byte) 4), xd6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == rw7Var.x1);
+                }
+                I.Y(5);
+                rw7Var.C0(textView, I, true);
+                break;
+            case 1:
+                rw7 rw7Var2 = this.b;
+                d51 d51Var = rw7Var2.v1;
+                if (d51Var.e0 && !d51Var.R) {
+                    if (ef7.s1(rw7Var2.a).x2()) {
+                        i5.b(rw7Var2.a);
+                        break;
+                    } else {
+                        hl.u1(rw7Var2.r1);
+                        long j = rw7Var2.w1;
+                        int i3 = rw7Var2.x1;
+                        d51Var.setLoading(true);
+                        int i4 = rw7Var2.a;
+                        String str = rw7Var2.l1.slug;
+                        pw7 pw7Var = new pw7(rw7Var2, j, i3, (byte) 0);
+                        HashMap hashMap = yv7.a;
+                        kba.B(i4);
+                        long D = kba.D();
+                        uh7 a0 = uh7.a0(i4);
+                        a0.a.c(new rc2(a0, D, str, j, i3, pw7Var));
+                        break;
+                    }
+                }
+                break;
+            default:
+                zuc.N0(rw7Var.a, rw7Var.J0, rw7Var.getContext());
+                break;
+        }
     }
 }

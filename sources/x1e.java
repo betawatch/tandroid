@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class x1e {
-    public static tx2 a(tx2 tx2Var, ux2 ux2Var) {
-        ux2Var.getClass();
-        if (us5.a(tx2Var.getKey(), ux2Var)) {
-            return tx2Var;
+public final class x1e implements cu7 {
+    public static final x1e a = new x1e();
+
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
+    }
+
+    @Override // x34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static vx2 b(tx2 tx2Var, ux2 ux2Var) {
-        ux2Var.getClass();
-        return us5.a(tx2Var.getKey(), ux2Var) ? d34.a : tx2Var;
-    }
-
-    public static vx2 c(tx2 tx2Var, vx2 vx2Var) {
-        vx2Var.getClass();
-        return vx2Var == d34.a ? tx2Var : (vx2) vx2Var.fold(tx2Var, new gn2((byte) 1));
+        throw null;
     }
 }

@@ -1,46 +1,57 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.util.LruCache;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class ou4 {
+    public static final p03 k = new p03(21);
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final long d;
+    public final String e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final long j;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public final class ou4 extends LruCache {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ou4(int i, byte b) {
-        super(i);
-        this.a = b;
+    public ou4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = j;
+        this.e = str;
+        this.f = i3;
+        this.g = i4;
+        this.h = i5;
+        this.i = i6;
+        this.j = j2;
     }
 
-    @Override // android.util.LruCache
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                if (!bitmap.isRecycled() && !pu4.f0.containsKey(str)) {
-                    bitmap.recycle();
-                    break;
-                }
-                break;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                break;
+    public static int a(ou4 ou4Var, ou4 ou4Var2) {
+        long j = ou4Var.d;
+        long j2 = ou4Var2.d;
+        if (j != j2) {
+            return j > j2 ? -1 : 1;
         }
+        boolean z = ou4Var.c;
+        return z != ou4Var2.c ? z ? 1 : -1 : Integer.compare(ou4Var2.a, ou4Var.a);
     }
 
-    @Override // android.util.LruCache
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
-            case 1:
-                return ((f05) obj2).d;
-            case 2:
-                sg8 sg8Var = (sg8) obj2;
-                return Math.max(1, xg8.a(sg8Var.q) + xg8.a(sg8Var.o) + xg8.a(sg8Var.n) + xg8.a(sg8Var.m) + xg8.a(sg8Var.l) + xg8.a(sg8Var.k) + xg8.a(sg8Var.j));
-            default:
-                return super.sizeOf(obj, obj2);
+    public final long b() {
+        return (this.c ? 4294967296L : 0L) | (this.a & 4294967295L);
+    }
+
+    public final boolean c(ou4 ou4Var) {
+        if (this.a != ou4Var.a || this.c != ou4Var.c || this.b != ou4Var.b || this.d != ou4Var.d || this.f != ou4Var.f || this.g != ou4Var.g || this.h != ou4Var.h || this.i != ou4Var.i || this.j != ou4Var.j) {
+            return false;
         }
+        String str = ou4Var.e;
+        String str2 = this.e;
+        return str2 == null ? str == null : str2.equals(str);
+    }
+
+    public final String toString() {
+        return (this.c ? "v" : "p") + this.a + "@" + this.d;
     }
 }

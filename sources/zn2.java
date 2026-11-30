@@ -1,191 +1,76 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final class zn2 extends e implements ap7 {
-    public l05 a;
-    public long b;
-    public TLRPC.Chat c;
-    public TLRPC.User d;
-    public FrameLayout e;
-    public hcc f;
-    public yn2 h;
-    public ArrayList n;
-    public hba r;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class zn2 extends FrameLayout implements qrb {
+    public final de0 a;
+    public final trb b;
+    public final TextView c;
+    public final TextView d;
 
-    public final void X(String str, boolean z) {
-        if (!fd2.T(this.c) && this.d == null) {
-            hd hdVar = new hd(3, null, getParentActivity());
-            hdVar.q(250L);
-            getMessagesController().R(getParentActivity(), -this.b, this, new zf(this, hdVar, str, z, (byte) 2), null);
-            return;
-        }
-        ce7 messagesController = getMessagesController();
-        long j = this.b;
-        vn2 vn2Var = new vn2(this, (byte) 1);
-        messagesController.getClass();
-        TL_communities.TL_communities_create tL_communities_create = new TL_communities.TL_communities_create();
-        tL_communities_create.title = str;
-        tL_communities_create.peer = messagesController.j1(j);
-        tL_communities_create.hidden = z;
-        messagesController.getConnectionsManager().sendRequestTypedAndProcessUpdates(tL_communities_create, new hc((byte) 0), new vu4(vn2Var, (byte) 19));
+    public zn2(Context context, trb trbVar) {
+        super(context);
+        this.b = trbVar;
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setRoundRadius(hl.M(20.0f));
+        addView(de0Var, rwe.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(hl.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, rwe.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(hl.M(2.0f), 1.0f);
+        addView(textView2, rwe.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
-    public final void Y(long j, boolean z) {
-        if (fd2.T(this.c) || this.d != null) {
-            int i = this.currentAccount;
-            long j2 = -this.b;
-            ce7.s1(i).Z2(-j2, j, false, z, new jy(this, j2, (byte) 1));
-        } else {
-            hd hdVar = new hd(3, null, getParentActivity());
-            hdVar.q(250L);
-            getMessagesController().R(getParentActivity(), -this.b, this, new xn2(this, hdVar, j, z, (byte) 0), null);
-        }
+    @Override // qrb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.z6));
     }
 
-    public final void Z(tac tacVar) {
-        zn2 zn2Var;
-        if (tacVar.d == 1) {
-            zn2Var = this;
-            ij.O(getParentActivity(), zn2Var, sc6.M0(2131751863, null), null, sc6.M0(2131751864, null), null, ConnectionsManager.DEFAULT_DATACENTER_ID, sc6.M0(2131751710, null), this.resourceProvider, new wn2(this));
-        } else {
-            zn2Var = this;
-        }
-        Object obj = tacVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            zn2Var.getMessagesController().M0(Long.valueOf(-zn2Var.b));
-            zn2Var.showDialog(new tn2(zn2Var.getParentActivity(), chat, zn2Var.b, new ux1(zn2Var, chat, (byte) 8)));
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = xrb.R0;
+        de0 de0Var = this.a;
+        or3.a(canvas, drawable, (de0Var.getWidth() / 2.0f) + de0Var.getLeft(), (de0Var.getHeight() / 2.0f) + de0Var.getTop(), de0Var.getHeight());
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setBackButtonDrawable(new gd0(false));
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new tg2(this, (byte) 1));
-        l05 l05Var = new l05();
-        l05Var.a(getThemedColor(pqb.d6));
-        this.a = l05Var;
-        ll0 ll0Var = new ll0(l05Var, l05Var, l05Var);
-        this.actionBar.setBackground(null);
-        this.actionBar.P(ll0Var, awd.o(this.resourceProvider), false);
-        this.actionBar.R0 = true;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        nrb.h(pqb.a7, null, frameLayout);
-        yn2 yn2Var = new yn2(context, this.resourceProvider);
-        this.h = yn2Var;
-        yn2Var.setTitle(sc6.M0(2131751804, null));
-        this.h.setSubtitle(sc6.M0(this.d != null ? 2131751890 : fd2.V(this.c) ? 2131751889 : 2131751888, null));
-        this.h.setTag(-33024);
-        TLRPC.User user = this.d;
-        if (user != null) {
-            this.h.a.g(user, new rb0(0, this.d));
-        } else {
-            TLRPC.Chat chat = this.c;
-            if (chat != null) {
-                this.h.a.g(chat, new rb0(this.c));
-            }
-        }
-        hcc hccVar = new hcc(this, new vn2(this, (byte) 0), new wn2(this), new h22(this, (byte) 25));
-        this.f = hccVar;
-        hccVar.setClipToPadding(false);
-        hcc hccVar2 = this.f;
-        ccc cccVar = hccVar2.g3;
-        cccVar.r = false;
-        cccVar.s = true;
-        hccVar2.u1();
-        this.e.addView(this.f, que.c(-1.0f, -1));
-        this.e.addView(this.actionBar, que.e(-1, -2, 48));
-        FrameLayout frameLayout2 = this.e;
-        this.fragmentView = frameLayout2;
-        return frameLayout2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(218.0f), TLObject.FLAG_30));
     }
 
-    @Override // ap7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.T) {
-            TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
-            long j = chatFull.id;
-            View E1 = this.f.E1((int) (j ^ (j >>> 32)));
-            if (!(E1 instanceof hx8)) {
-                this.f.g3.O(false);
-                return;
-            }
-            hx8 hx8Var = (hx8) E1;
-            ArrayList<TL_communities.CommunityPeer> arrayList = chatFull.linked_peers;
-            hx8Var.setSubLabel(sc6.G(arrayList != null ? arrayList.size() : 0, "Chats", new Object[0]));
-        }
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.b = this.arguments.getLong("dialog_id", 0L);
-        this.c = getMessagesController().M0(Long.valueOf(-this.b));
-        this.d = getMessagesController().X1(Long.valueOf(this.b));
-        this.n = getMessagesController().G4;
-        ce7 messagesController = getMessagesController();
-        cf2 cf2Var = new cf2(this, (byte) 26);
-        int i = this.classGuid;
-        messagesController.getClass();
-        messagesController.getConnectionsManager().bindRequestToGuid(messagesController.getConnectionsManager().sendRequestTyped(new TL_communities.TL_communities_getJoinedCommunities(), new hc((byte) 0), new qb7(messagesController, cf2Var, (byte) 0)), i);
-        ep7 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        hba hbaVar = new hba(notificationCenter, this);
-        hbaVar.b(ep7.T);
-        this.r = hbaVar;
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        hba hbaVar = this.r;
-        if (hbaVar != null) {
-            hbaVar.a();
-            this.r = null;
-        }
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        super.onInsets(i, i2, i3, i4);
-        this.f.setPadding(0, i2, 0, i4);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            l05 l05Var = this.a;
-            if (l05Var != null) {
-                l05Var.a(getThemedColor(pqb.d6));
-            }
-            a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.invalidate();
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    @Override // qrb
+    public final void updateColors() {
+        int i = xrb.G6;
+        trb trbVar = this.b;
+        this.c.setTextColor(xrb.v0(i, trbVar));
+        this.d.setTextColor(xrb.v0(xrb.z6, trbVar));
     }
 }

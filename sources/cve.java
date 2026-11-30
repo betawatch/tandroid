@@ -1,80 +1,38 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public abstract class cve {
-    public static void a(ygb ygbVar, int i, xt2 xt2Var) {
-        long i2 = ygbVar.i(i);
-        List l = ygbVar.l(i2);
-        if (l.isEmpty()) {
-            return;
-        }
-        if (i == ygbVar.q() - 1) {
-            wtb.g();
-            return;
-        }
-        long i3 = ygbVar.i(i + 1) - ygbVar.i(i);
-        if (i3 > 0) {
-            xt2Var.accept(new y43(i2, i3, l));
-        }
+    public static final void a(b6c b6cVar, String str) {
+        b6cVar.l(b6cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0059 A[LOOP:0: B:14:0x0053->B:16:0x0059, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(ygb ygbVar, hhb hhbVar, xt2 xt2Var) {
-        int b;
-        boolean z;
-        int i;
-        long j = hhbVar.a;
-        if (j == -9223372036854775807L) {
-            b = 0;
-        } else {
-            b = ygbVar.b(j);
-            if (b == -1) {
-                b = ygbVar.q();
-            }
-            if (b > 0 && ygbVar.i(b - 1) == j) {
-                b--;
-            }
-        }
-        if (j != -9223372036854775807L && b < ygbVar.q()) {
-            List l = ygbVar.l(j);
-            long i2 = ygbVar.i(b);
-            if (!l.isEmpty()) {
-                long j2 = hhbVar.a;
-                if (j2 < i2) {
-                    xt2Var.accept(new y43(j2, i2 - j2, l));
-                    z = true;
-                    for (i = b; i < ygbVar.q(); i++) {
-                        a(ygbVar, i, xt2Var);
-                    }
-                    if (hhbVar.b) {
-                        return;
-                    }
-                    if (z) {
-                        b--;
-                    }
-                    for (int i3 = 0; i3 < b; i3++) {
-                        a(ygbVar, i3, xt2Var);
-                    }
-                    if (z) {
-                        xt2Var.accept(new y43(ygbVar.i(b), j - ygbVar.i(b), ygbVar.l(j)));
-                        return;
-                    }
-                    return;
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            if (i != -1) {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                String str = i2 <= 0 ? "" : ".....";
+                String str2 = i3 >= charSequence.length() ? "" : ".....";
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
                 }
+                int length = charSequence.length();
+                if (i3 > length) {
+                    i3 = length;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
+            int length2 = charSequence.length() - 60;
+            if (length2 > 0) {
+                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
             }
         }
-        z = false;
-        while (i < ygbVar.q()) {
-        }
-        if (hhbVar.b) {
-        }
+        return charSequence;
     }
 }

@@ -22,7 +22,7 @@ import org.telegram.ui.j;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -89,7 +89,7 @@ public final /* synthetic */ class c1 implements Runnable {
                             try {
                                 e1Var.d.run();
                             } catch (Throwable th) {
-                                yc4.g(th, true);
+                                ed4.g(th, true);
                             }
                         }
                     } catch (InterruptedException unused2) {
@@ -98,19 +98,19 @@ public final /* synthetic */ class c1 implements Runnable {
                 break;
             case 1:
                 q1 q1Var = (q1) this.b;
-                zb6 zb6Var = q1Var.d;
-                if (zb6Var != null) {
-                    q1Var.h.F.m(zb6Var, true);
+                dd6 dd6Var = q1Var.d;
+                if (dd6Var != null) {
+                    q1Var.h.F.m(dd6Var, true);
                     return;
                 }
                 return;
             case 2:
-                ((ig7) this.b).run();
+                ((lh7) this.b).run();
                 return;
             case 3:
-                kq6 kq6Var = (kq6) this.b;
+                nr6 nr6Var = (nr6) this.b;
                 Drawable drawable = ActionBarLayout.w1;
-                gl.d3(kq6Var);
+                hl.d3(nr6Var);
                 return;
             case 4:
                 ((q7) this.b).setSelectedForDelete(false);
@@ -118,32 +118,32 @@ public final /* synthetic */ class c1 implements Runnable {
             case 5:
                 w7 w7Var = (w7) this.b;
                 w7Var.a0 = true;
-                gl.k2(new cf2(w7Var, r5), 8.0f);
+                hl.k2(new df2(w7Var, r5), 8.0f);
                 return;
             case 6:
-                ((eb) this.b).x.g3.O(true);
+                ((fb) this.b).x.g3.O(true);
                 return;
             case 7:
-                ((gb) this.b).c();
+                ((hb) this.b).c();
                 return;
             case 8:
-                cd cdVar = (cd) this.b;
-                hd hdVar = cdVar.d;
-                int i7 = gl.q.x;
-                hdVar.M = i7;
-                int min = Math.min(gl.P1() ? gl.O1() ? gl.M(446.0f) : gl.M(496.0f) : gl.M(356.0f), i7 - gl.M(56.0f));
-                Rect rect = hdVar.B0;
+                dd ddVar = (dd) this.b;
+                id idVar = ddVar.d;
+                int i7 = hl.q.x;
+                idVar.M = i7;
+                int min = Math.min(hl.P1() ? hl.O1() ? hl.M(446.0f) : hl.M(496.0f) : hl.M(356.0f), i7 - hl.M(56.0f));
+                Rect rect = idVar.B0;
                 int i8 = min + rect.left + rect.right;
-                if (hdVar.Y0) {
-                    ViewGroup.LayoutParams layoutParams = cdVar.getLayoutParams();
+                if (idVar.Y0) {
+                    ViewGroup.LayoutParams layoutParams = ddVar.getLayoutParams();
                     if (layoutParams == null || layoutParams.width == i8) {
                         return;
                     }
                     layoutParams.width = i8;
-                    cdVar.requestLayout();
+                    ddVar.requestLayout();
                     return;
                 }
-                Window window = hdVar.getWindow();
+                Window window = idVar.getWindow();
                 WindowManager.LayoutParams layoutParams2 = new WindowManager.LayoutParams();
                 layoutParams2.copyFrom(window.getAttributes());
                 layoutParams2.width = i8;
@@ -151,71 +151,71 @@ public final /* synthetic */ class c1 implements Runnable {
                     window.setAttributes(layoutParams2);
                     return;
                 } catch (Throwable th2) {
-                    yc4.g(th2, true);
+                    ed4.g(th2, true);
                     return;
                 }
             case 9:
                 Animation animation = null;
-                nd ndVar = (nd) this.b;
-                ndVar.n1.setVisibility(0);
-                ndVar.p1.setAlpha(0.0f);
-                int i9 = ndVar.l1;
+                od odVar = (od) this.b;
+                odVar.n1.setVisibility(0);
+                odVar.p1.setAlpha(0.0f);
+                int i9 = odVar.l1;
                 if (i9 != 0 && i9 != -1) {
                     try {
-                        animation = AnimationUtils.loadAnimation(ndVar.getContext(), i9);
+                        animation = AnimationUtils.loadAnimation(odVar.getContext(), i9);
                     } catch (Resources.NotFoundException e) {
-                        yc4.g(e, true);
+                        ed4.g(e, true);
                     }
                 }
-                ViewGroup viewGroup = ndVar.o1;
+                ViewGroup viewGroup = odVar.o1;
                 if (animation != null) {
                     viewGroup.startAnimation(animation);
                 } else {
                     viewGroup.setAlpha(0.0f);
-                    ndVar.o1.animate().setDuration(300L).alpha(1.0f).start();
+                    odVar.o1.animate().setDuration(300L).alpha(1.0f).start();
                 }
-                ndVar.p1.animate().setDuration(300L).alpha(1.0f).setListener(new kd(ndVar, (byte) 0)).start();
+                odVar.p1.animate().setDuration(300L).alpha(1.0f).setListener(new ld(odVar, (byte) 0)).start();
                 return;
             case 10:
-                hj hjVar = (hj) this.b;
-                hjVar.requestFocus();
-                gl.F3(hjVar);
+                ij ijVar = (ij) this.b;
+                ijVar.requestFocus();
+                hl.F3(ijVar);
                 return;
             case 11:
-                gl.F3((EditText) this.b);
+                hl.F3((EditText) this.b);
                 return;
             case 12:
-                xia xiaVar = (xia) this.b;
-                if (xiaVar.getAdapter() != null) {
-                    xiaVar.getAdapter().f();
+                dka dkaVar = (dka) this.b;
+                if (dkaVar.getAdapter() != null) {
+                    dkaVar.getAdapter().f();
                     return;
                 }
                 return;
             case 13:
-                vl vlVar = (vl) this.b;
-                SparseArray sparseArray = vl.r;
-                vlVar.u();
+                wl wlVar = (wl) this.b;
+                SparseArray sparseArray = wl.r;
+                wlVar.u();
                 return;
             case 14:
-                rl rlVar = (rl) this.b;
-                ArrayList arrayList = new ArrayList(rlVar.c);
-                rlVar.c.clear();
-                rg7.a0(rlVar.e).a.c(new nl(rlVar, arrayList, (byte) 0));
-                rlVar.d = null;
+                sl slVar = (sl) this.b;
+                ArrayList arrayList = new ArrayList(slVar.c);
+                slVar.c.clear();
+                uh7.a0(slVar.e).a.c(new ol(slVar, arrayList, (byte) 0));
+                slVar.d = null;
                 return;
             case 15:
-                ((tl) this.b).invalidate();
+                ((ul) this.b).invalidate();
                 return;
             case 16:
-                ((hsa) this.b).h();
+                ((pta) this.b).h();
                 return;
             case 17:
-                hn hnVar = (hn) this.b;
-                CharSequence charSequence = hnVar.f;
+                in inVar = (in) this.b;
+                CharSequence charSequence = inVar.f;
                 if (charSequence != null) {
-                    hnVar.c(charSequence, hnVar.h, true);
-                    hnVar.f = null;
-                    hnVar.h = false;
+                    inVar.c(charSequence, inVar.h, true);
+                    inVar.f = null;
+                    inVar.h = false;
                     return;
                 }
                 return;
@@ -239,7 +239,7 @@ public final /* synthetic */ class c1 implements Runnable {
                 o oVar2 = ((j) ((ru) this.b).b).y;
                 View view = oVar2.P;
                 if (view != null) {
-                    oVar2.Q.addView(view, que.c(-1.0f, -1));
+                    oVar2.Q.addView(view, rwe.c(-1.0f, -1));
                     oVar2.Q.setVisibility(0);
                     return;
                 }
@@ -267,7 +267,7 @@ public final /* synthetic */ class c1 implements Runnable {
                 if (mVar == null || (hwVar = mVar.b) == null) {
                     return;
                 }
-                Point point = gl.q;
+                Point point = hl.q;
                 int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(point.x, TLObject.FLAG_31);
                 int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31);
                 int i11 = 0;
@@ -289,7 +289,7 @@ public final /* synthetic */ class c1 implements Runnable {
                     }
                     TL_iv.PageBlock pageBlock = (i3 < 0 || i3 >= arrayList2.size()) ? null : (TL_iv.PageBlock) arrayList2.get(i3);
                     if (pageBlock == null || pageBlock.cachedHeight == 0 || pageBlock.cachedWidth != View.MeasureSpec.getSize(makeMeasureSpec)) {
-                        na9 a = dxVar.a(hwVar, dx.I(pageBlock));
+                        ub9 a = dxVar.a(hwVar, dx.I(pageBlock));
                         View view2 = a.a;
                         i4 = i11;
                         i5 = i12;
@@ -317,21 +317,21 @@ public final /* synthetic */ class c1 implements Runnable {
                         i6 = 0;
                     }
                 }
-                gl.d3(new ig7(dxVar, i12, iArr, iArr2));
+                hl.d3(new lh7(dxVar, i12, iArr, iArr2));
                 return;
             case 26:
                 a();
                 return;
             case 27:
                 ty tyVar = (ty) this.b;
-                tyVar.c2.setTranslationX(tyVar.b2.getAnimatedWidth() + gl.M(28.0f));
+                tyVar.c2.setTranslationX(tyVar.b2.getAnimatedWidth() + hl.M(28.0f));
                 return;
             case 28:
                 ((lz) this.b).onBackPressed();
                 return;
             default:
-                si4 si4Var = (si4) this.b;
-                ((Context) si4Var.b).unregisterReceiver((pz) si4Var.c);
+                zi4 zi4Var = (zi4) this.b;
+                ((Context) zi4Var.b).unregisterReceiver((pz) zi4Var.c);
                 return;
         }
     }

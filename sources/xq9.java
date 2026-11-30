@@ -1,44 +1,26 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xq9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final /* synthetic */ ar9 a;
+public final /* synthetic */ class xq9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ du8 b;
 
-    public /* synthetic */ xq9(ar9 ar9Var) {
-        this.a = ar9Var;
+    public /* synthetic */ xq9(du8 du8Var, byte b) {
+        this.a = b;
+        this.b = du8Var;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        ar9 ar9Var = this.a;
-        yq9 yq9Var = ar9Var.a;
-        if (ar9Var.c > 0) {
-            return;
-        }
-        CameraController.getInstance().recordVideo(yq9Var.getCameraSessionObject(), ar9Var.b, false, new xq9(ar9Var), new wq9(ar9Var, (byte) 1), yq9Var, true);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        ar9 ar9Var = this.a;
-        ar9Var.d = currentTimeMillis;
-        gl.r(ar9Var.h);
-        if (ar9Var.y) {
-            return;
-        }
-        if (j <= 1000) {
-            ar9Var.a(false);
-            return;
-        }
-        ar9Var.a.destroy(true, null);
-        qo0 qo0Var = ar9Var.n;
-        if (qo0Var != null) {
-            qo0Var.a(ar9Var.b, str, Long.valueOf(j));
+    public final void a(Exception exc) {
+        byte b = this.a;
+        du8 du8Var = this.b;
+        switch (b) {
+            case 0:
+                ((at9) du8Var.b).i.post(new qs9(du8Var, exc, (byte) 0));
+                break;
+            default:
+                ((at9) du8Var.b).i.post(new qs9(du8Var, exc, (byte) 1));
+                break;
         }
     }
 }

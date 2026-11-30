@@ -1,109 +1,31 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class qu8 {
-    public final int a;
-    public boolean b;
-    public su8 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+public final class qu8 implements wd2 {
+    public final /* synthetic */ gk3 a;
+    public final /* synthetic */ ru8 b;
 
-    public qu8(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = tu8.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            ot6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new uu7((Object) this, (Object) hashSet, (Object) arrayList, (byte) 4));
-        }
-        String str = tu8.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        ot6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new s45(this, str, (byte) 22));
+    public qu8(ru8 ru8Var, gk3 gk3Var) {
+        this.b = ru8Var;
+        this.a = gk3Var;
     }
 
-    public static qu8 c(int i, TLRPC.UserFull userFull, qu8 qu8Var) {
-        TL_account.TL_birthday tL_birthday;
-        if (!l96.e(2) || !pj0.d(userFull)) {
-            if (qu8Var == null) {
-                return null;
-            }
-            qu8Var.b(false);
-            return null;
-        }
-        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-        if (qu8Var != null) {
-            if (qu8Var.a == years) {
-                return qu8Var;
-            }
-            qu8Var.b(false);
-        }
-        return new qu8(i, years);
+    @Override // wd2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.N1 = true;
+        this.a.removeSelfFromStack();
+        lq7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = lq7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
     }
 
-    public final void a() {
-        if (this.b || this.f.size() < this.e.size()) {
-            return;
-        }
-        boolean[] zArr = this.g;
-        int i = 0;
-        if (zArr[0] && zArr[1]) {
-            this.b = true;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((Runnable) obj).run();
-            }
-            arrayList.clear();
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                return;
-            } else {
-                ((su8) arrayList.get(i)).K();
-                i++;
-            }
-        }
+    @Override // wd2
+    public final void a(TLRPC.User user) {
     }
 }

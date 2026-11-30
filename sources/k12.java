@@ -6,20 +6,20 @@ import android.view.MotionEvent;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
 public abstract class k12 extends FrameLayout {
-    public final kqb a;
+    public final trb a;
     public final s12 b;
-    public l99 c;
-    public l99 d;
+    public ra9 c;
+    public ra9 d;
     public int e;
     public boolean f;
     public boolean h;
 
-    public k12(s12 s12Var, kqb kqbVar, Context context) {
+    public k12(s12 s12Var, trb trbVar, Context context) {
         super(context);
-        this.a = kqbVar;
+        this.a = trbVar;
         this.b = s12Var;
     }
 
@@ -62,7 +62,7 @@ public abstract class k12 extends FrameLayout {
     }
 
     public int getButtonsHideOffset() {
-        return gl.M(j() != 0 ? 12.0f : 17.0f);
+        return hl.M(j() != 0 ? 12.0f : 17.0f);
     }
 
     public int getCurrentItemTop() {
@@ -89,7 +89,7 @@ public abstract class k12 extends FrameLayout {
         return 0;
     }
 
-    public ArrayList<prb> getThemeDescriptions() {
+    public ArrayList<xsb> getThemeDescriptions() {
         return null;
     }
 
@@ -125,43 +125,16 @@ public abstract class k12 extends FrameLayout {
         return true;
     }
 
-    public void setBlur3Capture(l99 l99Var) {
+    public void setBlur3Capture(ra9 ra9Var) {
         int i = s12.G4;
-        this.b.X0.b(l99Var);
-        this.c = l99Var;
+        this.b.X0.b(ra9Var);
+        this.c = ra9Var;
     }
 
-    public void B() {
+    public void A() {
     }
 
     public void D() {
-    }
-
-    public void I() {
-    }
-
-    public void J() {
-    }
-
-    public void d() {
-    }
-
-    public void l() {
-    }
-
-    public void p() {
-    }
-
-    public void u() {
-    }
-
-    public void v() {
-    }
-
-    public void y() {
-    }
-
-    public void z() {
     }
 
     public void E(int i) {
@@ -170,24 +143,51 @@ public abstract class k12 extends FrameLayout {
     public void H(k12 k12Var) {
     }
 
+    public void I() {
+    }
+
+    public void J() {
+    }
+
     public void a(Editable editable) {
+    }
+
+    public void d() {
+    }
+
+    public void l() {
     }
 
     public void m(float f) {
     }
 
+    public void p() {
+    }
+
     public void r(int i) {
     }
 
-    public void w(float f) {
+    public void t() {
     }
 
-    public void x(int i) {
+    public void u() {
     }
 
-    public void A(int i, boolean z) {
+    public void v(float f) {
+    }
+
+    public void w(int i) {
+    }
+
+    public void x() {
+    }
+
+    public void y() {
     }
 
     public void F(float f, float f2) {
+    }
+
+    public void z(int i, boolean z) {
     }
 }

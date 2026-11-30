@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class f70 implements us7 {
+public final class f70 implements cu7 {
     public static final f70 a = new f70();
-    public static final ob4 b = new ob4("eventsDroppedCount", b00.n(b00.m(ty8.class, new vx(1))));
-    public static final ob4 c = new ob4("reason", b00.n(b00.m(ty8.class, new vx(3))));
+    public static final ub4 b = new ub4("eventsDroppedCount", b00.n(b00.m(c09.class, new vx(1))));
+    public static final ub4 c = new ub4("reason", b00.n(b00.m(c09.class, new vx(3))));
 
-    @Override // u34
+    @Override // x34
     public final void a(Object obj, Object obj2) {
-        hf6 hf6Var = (hf6) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.g(b, hf6Var.a);
-        vs7Var.a(c, hf6Var.b);
+        mg6 mg6Var = (mg6) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.g(b, mg6Var.a);
+        du7Var.a(c, mg6Var.b);
     }
 }

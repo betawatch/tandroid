@@ -1,68 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes.dex */
-public final class zk7 {
-    public int[] a;
-    public int b;
+import android.content.Context;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zk7) {
-            zk7 zk7Var = (zk7) obj;
-            int i = zk7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = zk7Var.a;
-                is5 a = zze.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 > i4) {
-                    return true;
-                }
-                while (iArr[i3] == iArr2[i3]) {
-                    if (i3 == i4) {
-                        return true;
-                    }
-                    i3++;
-                }
-                return false;
-            }
-        }
-        return false;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes2.dex */
+public final class zk7 extends d51 {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ oy0 n0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zk7(oy0 oy0Var, Context context, trb trbVar, byte b) {
+        super(trbVar, context, true);
+        this.m0 = b;
+        this.n0 = oy0Var;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
-        }
-        return i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                sb.append((CharSequence) "]");
+    @Override // d51
+    public final float b(float f, float f2) {
+        boolean z;
+        byte b = this.m0;
+        oy0 oy0Var = this.n0;
+        switch (b) {
+            case 0:
+                bl7 bl7Var = (bl7) oy0Var;
+                z = bl7Var.i2 == 0.0f;
+                bl7Var.i2 = f;
+                if (z) {
+                    bl7Var.j2 = new dh2(bl7Var, (byte) 2);
+                    bl7Var.a1(false);
+                    break;
+                }
                 break;
-            }
-            int i3 = iArr[i2];
-            if (i2 == -1) {
-                sb.append((CharSequence) "...");
+            default:
+                qfc qfcVar = (qfc) oy0Var;
+                z = qfcVar.n2 == 0.0f;
+                qfcVar.n2 = f;
+                if (z) {
+                    qfcVar.o2 = new dh2(qfcVar, (byte) 4);
+                    qfcVar.f1(false);
+                    break;
+                }
                 break;
-            }
-            if (i2 != 0) {
-                sb.append((CharSequence) ", ");
-            }
-            sb.append(i3);
-            i2++;
         }
-        return sb.toString();
+        return f;
     }
 }

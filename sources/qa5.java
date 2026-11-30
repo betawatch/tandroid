@@ -1,6 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public interface qa5 {
+public final class qa5 extends lne {
+    public final /* synthetic */ lb5 a;
+
+    public qa5(lb5 lb5Var) {
+        this.a = lb5Var;
+    }
+
+    @Override // lne
+    public final boolean a(int i, int i2) {
+        return true;
+    }
+
+    @Override // lne
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        lb5 lb5Var = this.a;
+        gb5 gb5Var = lb5Var.I1;
+        int i8 = gb5Var.x;
+        if (i8 >= 0) {
+            if (i == lb5Var.W4) {
+                if (i2 != i8) {
+                    if (i2 != i8) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i8) {
+                return false;
+            }
+        }
+        int i9 = gb5Var.y;
+        if (i9 >= 0) {
+            if (i == lb5Var.j5) {
+                if (i2 != i9) {
+                    if (i2 != i9) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i9) {
+                return false;
+            }
+        }
+        int i10 = gb5Var.E;
+        if (i10 >= 0) {
+            if (i == lb5Var.k5) {
+                if (i2 != i10) {
+                    if (i2 != i10) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i10) {
+                return false;
+            }
+        }
+        int i11 = gb5Var.L;
+        if (i11 >= 0) {
+            if (i == lb5Var.V4) {
+                if (i2 != i11) {
+                    if (i2 != i11) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i11) {
+                return false;
+            }
+        }
+        int i12 = gb5Var.K;
+        if (i12 >= 0) {
+            if (i == lb5Var.i5) {
+                if (i2 != i12) {
+                    if (i2 != i12) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i12) {
+                return false;
+            }
+        }
+        int i13 = gb5Var.J;
+        if (i13 < 0 || i13 != i2 || i != lb5Var.h5) {
+            int i14 = lb5Var.C2 - 1;
+            int i15 = gb5Var.G - 1;
+            if (i == i14) {
+                if (i2 != i15) {
+                    return false;
+                }
+            } else {
+                if (i2 == i15) {
+                    return false;
+                }
+                if (i2 >= gb5Var.H && i2 < gb5Var.I && i >= (i7 = lb5Var.f5) && i < lb5Var.g5) {
+                    return ((fd2) lb5Var.y2.get(i - i7)).equals((fd2) lb5Var.j2.get(i2 - gb5Var.H));
+                }
+                if (i2 < gb5Var.d || i2 >= gb5Var.e || i < (i6 = lb5Var.X4) || i >= lb5Var.Y4) {
+                    if (i2 >= gb5Var.f && i2 < gb5Var.h && i >= (i5 = lb5Var.Z4) && i < lb5Var.a5) {
+                        return ((Long) lb5Var.z2.get(i - i5)).equals((Long) lb5Var.T2.j.get(i2 - gb5Var.f));
+                    }
+                    if (i2 >= gb5Var.n && i2 < gb5Var.r && i >= (i4 = lb5Var.b5) && i < lb5Var.c5) {
+                        return ((Long) lb5Var.A2.get(i - i4)).equals((Long) lb5Var.T2.m.get(i2 - gb5Var.n));
+                    }
+                    if (i2 < gb5Var.s || i2 >= gb5Var.w || i < (i3 = lb5Var.d5) || i >= lb5Var.e5) {
+                        return false;
+                    }
+                    return ((Long) lb5Var.B2.get(i - i3)).equals((Long) lb5Var.T2.l.get(i2 - gb5Var.s));
+                }
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) lb5Var.x2.get(i - i6);
+                if (a77.B1(groupCallParticipant.peer) != a77.B1(((TLRPC.GroupCallParticipant) lb5Var.T2.g.get(i2 - gb5Var.d)).peer)) {
+                    return false;
+                }
+                if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // lne
+    public final int c() {
+        return this.a.I1.G;
+    }
+
+    @Override // lne
+    public final int d() {
+        return this.a.C2;
+    }
 }

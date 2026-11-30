@@ -1,35 +1,50 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Date;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q93 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t93 b;
+public final class q93 extends FrameLayout {
+    public final xpa a;
+    public long b;
 
-    public /* synthetic */ q93(t93 t93Var, byte b) {
-        this.a = b;
-        this.b = t93Var;
+    public q93(Context context, trb trbVar) {
+        super(context);
+        xpa xpaVar = new xpa(context);
+        xpaVar.setTextSize(16);
+        vsb.W(xpaVar, xrb.j5, trbVar);
+        xpaVar.setGravity(xd6.a0 ? 5 : 3);
+        addView(xpaVar);
+        xpa xpaVar2 = new xpa(context);
+        this.a = xpaVar2;
+        xpaVar2.setTextSize(16);
+        vsb.W(xpaVar2, xrb.L6, trbVar);
+        xpaVar2.setGravity(xd6.a0 ? 3 : 5);
+        addView(xpaVar2);
+        xpaVar.l(xd6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
+        boolean z = xd6.a0;
+        xpaVar.setLayoutParams(rwe.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
+        boolean z2 = xd6.a0;
+        xpaVar2.setLayoutParams(rwe.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
+        vsb.h(xrb.h5, trbVar, this);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        t93 t93Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                t93Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new q93(t93Var, b2));
-                break;
-            default:
-                t93Var.getMessagesController().a3(true);
-                break;
-        }
+    public long getSelectedTime() {
+        return this.b;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), TLObject.FLAG_30));
+    }
+
+    public void setDate(long j) {
+        this.b = j;
+        Date date = new Date(j);
+        this.a.l(xd6.a0("formatDateAtTime", null, 2131742333, xd6.D0().p0().format(date), xd6.D0().o0().format(date)), false);
     }
 }

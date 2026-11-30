@@ -1,84 +1,116 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.os.Process;
+import android.util.Log;
+import java.util.LinkedHashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public abstract class ex5 extends nx0 {
-    public boolean l1;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class ex5 {
+    public static final /* synthetic */ kz5[] d;
+    public final String a;
+    public final ThreadLocal b;
+    public final in8 c;
 
-    public ex5(Context context, TLRPC.Chat chat) {
-        super(context, true);
-        this.w0 = false;
-        this.v0 = false;
-        LinearLayout j = ck9.j(context, 1);
-        this.O = j;
-        de0 de0Var = new de0(context);
-        de0Var.setRoundRadius(gl.M(45.0f));
-        j.addView(de0Var, que.t(90, 90, 49, 0, 29, 0, 0));
-        de0Var.g(chat, new rb0(chat));
-        TextView textView = new TextView(context);
-        km8.v(textView, 1, 18.0f);
-        nrb.X(textView, pqb.j5, null);
-        textView.setGravity(1);
-        TextView m = km8.m(j, textView, que.t(-2, -2, 49, 17, 24, 17, 0), context);
-        m.setTextSize(1, 14.0f);
-        nrb.X(m, pqb.r5, null);
-        m.setGravity(1);
-        j.addView(m, que.t(-2, -2, 49, 30, 8, 30, 0));
-        dd2 g1 = ce7.s1(k5.a(this.a).a).g1(chat.id, false, null);
-        if (g1 != null) {
-            if (TextUtils.isEmpty(g1.b.title)) {
-                textView.setText(chat.title);
-            } else {
-                textView.setText(g1.b.title);
-            }
-            int i = g1.b.participants_count;
-            if (i == 0) {
-                m.setText(sc6.M0(2131747909, null));
-            } else {
-                m.setText(sc6.G(i, "Participants", new Object[0]));
-            }
-        } else {
-            textView.setText(chat.title);
-            m.setText(sc6.M0(2131747909, null));
-        }
-        dx5 dx5Var = new dx5(context);
-        View view = new View(context);
-        dx5Var.a = view;
-        view.setBackground(gqb.f(pqb.Fi, 4.0f));
-        dx5Var.addView(view, que.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView2 = new TextView(context);
-        dx5Var.b = textView2;
-        textView2.setLines(1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setGravity(17);
-        me4.w(textView2, pqb.Ji, null, 1, 14.0f);
-        dx5Var.addView(textView2, que.e(-2, -2, 17));
-        dx5Var.setBackground(null);
-        if (fd2.W(chat)) {
-            dx5Var.setText(sc6.M0(2131743119, null));
-        } else {
-            dx5Var.setText(sc6.M0(2131743009, null));
-        }
-        view.setOnClickListener(new qb5(this, (byte) 13));
-        j.addView(dx5Var, que.t(-1, 50, 51, 0, 30, 0, 0));
+    static {
+        wz8 wz8Var = new wz8(u91.NO_RECEIVER, ex5.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
+        hc9.a.getClass();
+        d = new kz5[]{wz8Var};
     }
 
-    public abstract void E0();
+    public ex5(Context context, String str) {
+        in8 in8Var;
+        context.getClass();
+        this.a = str;
+        this.b = new ThreadLocal();
+        final byte b = 0;
+        final byte b2 = 1;
+        eb9 eb9Var = new eb9(new ws4(this) { // from class: bx5
+            public final /* synthetic */ ex5 b;
 
-    @Override // nx0
-    public final void H() {
-        super.H();
-        if (this.l1) {
-            E0();
+            {
+                this.b = this;
+            }
+
+            @Override // ws4
+            public final Object invoke(Object obj) {
+                byte b3 = b;
+                ex5 ex5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        ky2 ky2Var = (ky2) obj;
+                        ky2Var.getClass();
+                        Log.w(hc9.a(ex5.class).b(), "CorruptionException in " + ex5Var.a + " DataStore running in process " + Process.myPid(), ky2Var);
+                        return new dm7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = ex5Var.a;
+                        LinkedHashSet linkedHashSet = jna.a;
+                        linkedHashSet.getClass();
+                        return dm2.a(new hna(context2, str2, kna.a, new i83(linkedHashSet, null, (byte) 3), new ina(3, null)));
+                }
+            }
+        }, b2);
+        ws4 ws4Var = new ws4(this) { // from class: bx5
+            public final /* synthetic */ ex5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // ws4
+            public final Object invoke(Object obj) {
+                byte b3 = b2;
+                ex5 ex5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        ky2 ky2Var = (ky2) obj;
+                        ky2Var.getClass();
+                        Log.w(hc9.a(ex5.class).b(), "CorruptionException in " + ex5Var.a + " DataStore running in process " + Process.myPid(), ky2Var);
+                        return new dm7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = ex5Var.a;
+                        LinkedHashSet linkedHashSet = jna.a;
+                        linkedHashSet.getClass();
+                        return dm2.a(new hna(context2, str2, kna.a, new i83(linkedHashSet, null, (byte) 3), new ina(3, null)));
+                }
+            }
+        };
+        cd3 cd3Var = op3.a;
+        cc3 cc3Var = cc3.c;
+        ijb ijbVar = new ijb();
+        cc3Var.getClass();
+        ix2 a = yie.a(cie.c(cc3Var, ijbVar));
+        o46 o46Var = new o46(str, eb9Var, ws4Var, a);
+        d[0].getClass();
+        in8 in8Var2 = (in8) o46Var.c;
+        if (in8Var2 == null) {
+            synchronized (o46Var.b) {
+                if (((in8) o46Var.c) == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    applicationContext.getClass();
+                    List list = (List) ws4Var.invoke(applicationContext);
+                    jn8 jn8Var = new jn8((byte) 0, applicationContext, o46Var);
+                    o46Var.c = new in8(new in8(new a93(new de4(jnf.d, be4.c, new ce4(jn8Var, (byte) 2)), dm2.a(new ki1(list, null, (byte) 3)), eb9Var, a)));
+                }
+                in8Var = (in8) o46Var.c;
+                in8Var.getClass();
+            }
+            in8Var2 = in8Var;
         }
+        this.c = in8Var2;
+    }
+
+    public final void a(ws4 ws4Var) {
+    }
+
+    public final Object b(kn8 kn8Var, Long l) {
+        kn8Var.getClass();
+        return bzd.a(new cx5(this, kn8Var, l, null, (byte) 0));
     }
 }

@@ -1,149 +1,31 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public class yf6 extends TextView implements hqb {
-    public final hf0 a;
-    public final zb6 b;
-    public int c;
-    public final /* synthetic */ vi6 d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class yf6 extends c4 implements zh9 {
+    public static final Parcelable.Creator<yf6> CREATOR = new bed((byte) 3);
+    public final Status a;
+    public final zf6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf6(vi6 vi6Var, Context context) {
-        super(context);
-        this.d = vi6Var;
-        int i = pqb.I6;
-        hf0 f0 = pqb.f0(pqb.p1(0.1f, pqb.w0(null, i, false)), 7, -1);
-        this.a = f0;
-        zb6 zb6Var = new zb6();
-        this.b = zb6Var;
-        mrb mrbVar = nrb.a;
-        this.c = pqb.p1(0.1f, pqb.w0(null, i, false));
-        f0.setCallback(this);
-        zb6Var.D = true;
-        zb6Var.u = 0.8f;
+    public yf6(Status status, zf6 zf6Var) {
+        this.a = status;
+        this.b = zf6Var;
     }
 
-    public boolean a() {
-        return false;
+    @Override // zh9
+    public final Status a() {
+        return this.a;
     }
 
-    @Override // hqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.I6));
-        hashSet.add(Integer.valueOf(pqb.Ce));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
-        }
-        i76 i76Var = new i76(true);
-        float M = gl.M(3.0f);
-        float M2 = gl.M(6.0f);
-        i76Var.q = M;
-        i76Var.r = M2;
-        int length = text.length();
-        i76Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, i76Var);
-        RectF rectF = gl.P;
-        rectF.set(i76Var.s, i76Var.u, i76Var.t, i76Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        zb6 zb6Var = this.b;
-        zb6Var.l(i76Var);
-        zb6Var.j(4.0f);
-        int themedColor = this.d.getThemedColor(pqb.Ce);
-        zb6Var.g(pqb.p1(0.85f, themedColor), pqb.p1(2.0f, themedColor), pqb.p1(3.5f, themedColor), pqb.p1(6.0f, themedColor));
-        zb6Var.k();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
-        canvas.save();
-        if ((getGravity() & 16) == 0 || getLayout() == null) {
-            paddingTop = getPaddingTop();
-        } else {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        zb6 zb6Var = this.b;
-        if (a || zb6Var.d()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), paddingTop);
-            zb6Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        hf0 hf0Var = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            hf0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            hf0Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            hf0Var.setState(new int[0]);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override // hqb
-    public final void updateColors() {
-        try {
-            int p1 = pqb.p1(0.1f, pqb.w0(null, pqb.I6, false));
-            hf0 hf0Var = this.a;
-            if (hf0Var != null && p1 != this.c) {
-                pqb.F1(hf0Var, p1, true);
-            }
-            this.c = p1;
-            zb6 zb6Var = this.b;
-            if (zb6Var != null) {
-                int themedColor = this.d.getThemedColor(pqb.Ce);
-                zb6Var.g(pqb.p1(0.85f, themedColor), pqb.p1(2.0f, themedColor), pqb.p1(3.5f, themedColor), pqb.p1(6.0f, themedColor));
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 1, this.a, i);
+        u2f.k(parcel, 2, this.b, i);
+        u2f.s(parcel, r);
     }
 }

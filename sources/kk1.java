@@ -5,7 +5,7 @@ import java.io.StringReader;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
 public final class kk1 {
     public final char[] a;
@@ -22,7 +22,7 @@ public final class kk1 {
         str.getClass();
         this.h = new String[128];
         if (!stringReader.markSupported()) {
-            kr5.i("Must be true");
+            wd6.i("Must be true");
             throw null;
         }
         this.b = stringReader;
@@ -100,7 +100,7 @@ public final class kk1 {
                     this.d = read;
                 }
             } catch (IOException e) {
-                throw new iq2(e);
+                throw new jq2(e);
             }
         }
     }

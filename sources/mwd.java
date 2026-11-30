@@ -1,62 +1,38 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes3.dex */
-public abstract class mwd {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes.dex */
+public final class mwd extends c4 {
+    public static final Parcelable.Creator<mwd> CREATOR = new xyd((byte) 15);
+    public final long a;
+    public final qg5[] b;
+    public final int c;
+    public final boolean d;
 
-    public static ArrayList a(gfc gfcVar) {
-        boolean z;
-        if (gfcVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(gfcVar);
-            z = true;
-        }
-        b();
+    public mwd(long j, qg5[] qg5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = qg5VarArr;
+        this.d = z;
         if (z) {
-            return null;
-        }
-        return c;
-    }
-
-    public static void b() {
-        if (a || b) {
-            return;
-        }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.c(new jc((byte) 12));
-    }
-
-    public static void c(o01 o01Var) {
-        if (o01Var == null || o01Var.d == null) {
-            return;
-        }
-        b();
-        o01 o01Var2 = (o01) d.get(o01Var.a);
-        if (o01Var2 != null) {
-            o01Var2.d = o01Var.d;
+            this.c = i;
         } else {
-            c.add(o01Var);
-            d.put(o01Var.a, o01Var);
+            this.c = -1;
         }
-        byte b2 = 11;
-        gl.r(new jc(b2));
-        gl.e3(new jc(b2), 1000L);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        u2f.o(parcel, 3, this.b, i);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

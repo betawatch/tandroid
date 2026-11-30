@@ -1,56 +1,63 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w88 implements gfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ gfc d;
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* loaded from: classes3.dex */
+public final class w88 implements v79 {
+    public final /* synthetic */ t98 a;
 
-    public /* synthetic */ w88(String[] strArr, Activity activity, gfc gfcVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = gfcVar;
+    public w88(t98 t98Var) {
+        this.a = t98Var;
     }
 
-    @Override // gfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        gfc gfcVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                gfcVar.a(Boolean.valueOf(z));
-                break;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        z = true;
-                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                        i2++;
-                    }
-                }
-                gfcVar.a(Boolean.valueOf(z));
-                break;
+    @Override // v79
+    public final void a(View view, k89 k89Var, boolean z, boolean z2) {
+        t98 t98Var = this.a;
+        if (z) {
+            jj.X(t98Var.s2, t98Var.r1, 1, new zv1(this, z, k89Var, view));
+        } else {
+            t98Var.d0(new vd7(this, view, k89Var, z, z2));
         }
+    }
+
+    @Override // v79
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // v79
+    public final boolean c() {
+        return this.a.G0();
+    }
+
+    @Override // v79
+    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        t98 t98Var = this.a;
+        Paint paint = t98Var.d2;
+        ep epVar = t98Var.F1;
+        float f4 = -f2;
+        float f5 = -f3;
+        epVar.j(f4, f5, t98Var.getMeasuredWidth() + f4, t98Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) epVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, (Paint) epVar.a);
+            canvas.drawRect(rectF, paint);
+        }
+    }
+
+    @Override // v79
+    public final void n() {
+        ((agb) this.a.G1).b(false);
+    }
+
+    @Override // v79
+    public final boolean q() {
+        return false;
     }
 }

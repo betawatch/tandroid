@@ -1,132 +1,160 @@
 // default package
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class jrd extends aqd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient jrd w;
+public abstract class jrd implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient srd a;
 
-    public jrd(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static mtd E(Comparator comparator) {
-        if (qsd.b == comparator) {
-            return mtd.y;
+    @Override // java.util.Map
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final srd entrySet() {
+        srd srdVar = this.a;
+        if (srdVar == null) {
+            tsd tsdVar = (tsd) this;
+            srdVar = tsdVar.isEmpty() ? bvd.G : new lsd(tsdVar);
+            this.a = srdVar;
         }
-        rnd rndVar = lpd.n;
-        return new mtd(ctd.w, comparator);
+        return srdVar;
     }
 
-    @Override // java.util.NavigableSet
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final jrd descendingSet() {
-        jrd jrdVar = this.w;
-        if (jrdVar == null) {
-            mtd mtdVar = (mtd) this;
-            Comparator reverseOrder = Collections.reverseOrder(mtdVar.s);
-            jrdVar = mtdVar.isEmpty() ? E(reverseOrder) : new mtd(mtdVar.x.y(), reverseOrder);
-            this.w = jrdVar;
-            jrdVar.w = this;
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return get(obj) != null;
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        return ((tsd) this).d.contains(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return jrdVar;
+        if (obj instanceof java.util.Map) {
+            return ((tsd) this).entrySet().equals(((java.util.Map) obj).entrySet());
+        }
+        return false;
     }
 
-    @Override // java.util.NavigableSet
-    /* renamed from: D, reason: merged with bridge method [inline-methods] */
-    public final mtd subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) > 0) {
-            q09.c();
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override // java.util.Map
+    public abstract Object get(Object obj);
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 != null ? obj3 : obj2;
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return maf.a(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return ((tsd) this).size() == 0;
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        tsd tsdVar = (tsd) this;
+        int size = tsdVar.size();
+        if (size < 0) {
+            wd6.i(jl9.j(size, "size cannot be negative but was: "));
             return null;
         }
-        mtd mtdVar = (mtd) this;
-        mtd H = mtdVar.H(mtdVar.G(obj, z), mtdVar.x.size());
-        return H.H(0, H.F(obj2, z2));
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : tsdVar.entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
     }
 
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
     }
 
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return this.s;
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        mtd mtdVar = (mtd) this;
-        return mtdVar.H(0, mtdVar.F(obj, false));
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object last();
-
-    @Override // java.util.NavigableSet
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        mtd mtdVar = (mtd) this;
-        return mtdVar.H(mtdVar.G(obj, true), mtdVar.x.size());
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        mtd mtdVar = (mtd) this;
-        return mtdVar.H(0, mtdVar.F(obj, z));
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        mtd mtdVar = (mtd) this;
-        return mtdVar.H(mtdVar.G(obj, z), mtdVar.x.size());
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
+        return Map.-CC.$default$remove(this, obj, obj2);
     }
 }

@@ -1,43 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gw4 implements zec {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gfc b;
+public final class gw4 extends zn5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public /* synthetic */ gw4(gfc gfcVar, byte b) {
-        this.a = b;
-        this.b = gfcVar;
+    public gw4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
     }
 
-    @Override // zec
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        gfc gfcVar = this.b;
-        switch (b) {
-            case 0:
-                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
-                if (stargiftupgradeattributes == null) {
-                    gfcVar.a(null);
-                    break;
-                } else {
-                    gfcVar.a(stargiftupgradeattributes.attributes);
-                    break;
-                }
-            default:
-                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
-                if (!(messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets)) {
-                    gfcVar.a(new ArrayList());
-                    break;
-                } else {
-                    gfcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
-                    break;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || gw4.class != obj.getClass()) {
+            return false;
+        }
+        gw4 gw4Var = (gw4) obj;
+        return Objects.equals(this.b, gw4Var.b) && this.c.equals(gw4Var.c) && this.d.equals(gw4Var.d) && Arrays.equals(this.e, gw4Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + ls2.j(ls2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // zn5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class yq0 extends ila {
+public final class yq0 extends oma {
     public final /* synthetic */ gr0 v3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,12 +14,12 @@ public final class yq0 extends ila {
         this.v3 = gr0Var;
     }
 
-    @Override // ila
+    @Override // oma
     public final boolean D1() {
         return this.v3.b;
     }
 
-    @Override // ila, l99, android.view.ViewGroup, android.view.View
+    @Override // oma, ra9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         int i = 0;
@@ -33,37 +33,37 @@ public final class yq0 extends ila {
         gr0 gr0Var = this.v3;
         dr0 dr0Var = gr0Var.K;
         if (gr0Var.b) {
-            mka mkaVar = gr0Var.r;
+            sla slaVar = gr0Var.r;
             int i3 = 0;
-            for (int i4 = 0; i4 < mkaVar.getChildCount(); i4++) {
-                int bottom2 = mkaVar.getChildAt(i4).getBottom() - mkaVar.getPaddingTop();
+            for (int i4 = 0; i4 < slaVar.getChildCount(); i4++) {
+                int bottom2 = slaVar.getChildAt(i4).getBottom() - slaVar.getPaddingTop();
                 if (bottom2 > i3) {
                     i3 = bottom2;
                 }
             }
-            f = gl.S1(f, i3, gr0Var.c);
+            f = hl.S1(f, i3, gr0Var.c);
         }
         dr0Var.setVisibility(gr0Var.w.b() <= 0 ? 8 : 0);
         dr0Var.setTranslationY(f);
     }
 
-    @Override // ila
+    @Override // oma
     public final int getAnimateToColumnsCount() {
         return this.v3.e;
     }
 
-    @Override // ila
+    @Override // oma
     public final float getChangeColumnsProgress() {
         return this.v3.c;
     }
 
-    @Override // ila
+    @Override // oma
     public final int getColumnsCount() {
         return this.v3.d;
     }
 
-    @Override // ila
-    public final t89 getMovingAdapter() {
+    @Override // oma
+    public final z99 getMovingAdapter() {
         gr0 gr0Var = this.v3;
         if (gr0Var.H.E != 0 || gr0Var.a0.H.F1) {
             return null;
@@ -71,13 +71,13 @@ public final class yq0 extends ila {
         return gr0Var.w;
     }
 
-    @Override // ila
-    public final t89 getSupportingAdapter() {
+    @Override // oma
+    public final z99 getSupportingAdapter() {
         return this.v3.x;
     }
 
-    @Override // ila
-    public final mka getSupportingListView() {
+    @Override // oma
+    public final sla getSupportingListView() {
         return this.v3.r;
     }
 }

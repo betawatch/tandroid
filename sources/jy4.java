@@ -1,44 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes2.dex */
-public final class jy4 extends kxa {
-    public final /* synthetic */ byte y3 = 1;
-    public final /* synthetic */ oy0 z3;
+public final /* synthetic */ class jy4 implements ngc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ty4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy4(vy4 vy4Var, Context context, int i, long j, kqb kqbVar) {
-        super(context, i, j, kqbVar, null);
-        this.z3 = vy4Var;
+    public /* synthetic */ jy4(ty4 ty4Var, byte b) {
+        this.a = b;
+        this.b = ty4Var;
     }
 
-    @Override // nx0
-    public final int O() {
-        switch (this.y3) {
-            case 1:
-                return ((kxa) this.z3).O();
-            default:
-                return super.O();
-        }
-    }
-
-    @Override // kxa, nx0, ag0
-    public final e31 j() {
-        switch (this.y3) {
+    @Override // ngc
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
+        byte b = this.a;
+        ty4 ty4Var = this.b;
+        switch (b) {
             case 0:
-                vy4 vy4Var = (vy4) this.z3;
-                return new e31(vy4Var.c, vy4Var.J0);
+                ((Boolean) obj).getClass();
+                ty4Var.dismiss();
+                break;
+            case 1:
+                ArrayList arrayList = ty4Var.h2;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                break;
             default:
-                return super.j();
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                TLRPC.UserFull Y1 = ef7.s1(ty4Var.a).Y1(wec.h(ty4Var.a).e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                } else {
+                    tL_birthday = null;
+                }
+                ConnectionsManager.getInstance(ty4Var.a).sendRequest(updatebirthday, new fn0((Object) ty4Var, (Object) Y1, (Object) tL_birthday, (byte) 27), 1024);
+                ef7.s1(ty4Var.a).j2();
+                ef7.s1(ty4Var.a).v4(0L, "BIRTHDAY_SETUP");
+                lq7.f(ty4Var.a).k(lq7.s1, new Object[0]);
+                ty4Var.i2.O(true);
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy4(kxa kxaVar, Context context, int i, long j, kqb kqbVar, View view) {
-        super(context, i, j, kqbVar, view);
-        this.z3 = kxaVar;
     }
 }

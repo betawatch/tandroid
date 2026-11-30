@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public abstract class k1f {
-    public static final s1a a(Object obj) {
-        if (obj != ce3.a) {
-            return (s1a) obj;
-        }
-        wtb.i("Does not contain segment");
-        return null;
+public final class k1f extends dwe {
+    public final byte[] c;
+
+    public k1f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
-    public static final boolean b(Object obj) {
-        return obj == ce3.a;
+    @Override // dwe
+    public final byte[] T() {
+        return this.c;
     }
 }
